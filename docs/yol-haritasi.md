@@ -5,7 +5,7 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
-## Ana ekran ve on delik (29 Kasım 2026; öneri, `ajans/menu-ve-delikler`)
+## Ana ekran ve on delik (29 Kasım 2026; öneri, PR #18, `ajans/menu-ve-delikler`)
 
 Kemal'in isteği: "Ben sadece 3 delikte oynayabiliyorum ve bir menü yapısı yok" (seçtiği: ikisi birlikte; iki giriş de olsun).
 **Ana ekran:** adres artık doğrudan ana ekranı açar (maketteki ana ekran gerçek ekran oldu): oyunun adı yer tutucu, 3B stat

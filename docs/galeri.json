@@ -1701,7 +1701,7 @@
       "baslik": "Ana ekran · stat vitrini, tur kartı (oynanabilir 10 / 18 delik), Oyna, Delik seç, alt menü",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": null,
+      "pr": 18,
       "yol": "docs/ekranlar/menu-1-ana-ekran.png"
     },
     {
@@ -1709,7 +1709,7 @@
       "baslik": "Delik listesi · 18 delik; oynanabilir on delik, par (yeniler DENEME)",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": null,
+      "pr": 18,
       "yol": "docs/ekranlar/menu-2-delik-listesi.png"
     },
     {
@@ -1717,7 +1717,7 @@
       "baslik": "Turlar · Stadyum turu ve kilitli yer tutucular",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": null,
+      "pr": 18,
       "yol": "docs/ekranlar/menu-3-turlar.png"
     },
     {
@@ -1725,7 +1725,7 @@
       "baslik": "Pullar · yer tutucu (3 + 1 pul yuvası)",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": null,
+      "pr": 18,
       "yol": "docs/ekranlar/menu-4-pullar.png"
     },
     {
@@ -1733,7 +1733,7 @@
       "baslik": "Ayarlar · kolay mod, halka rengi, nasıl oynanır, yıldız kuralı",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": null,
+      "pr": 18,
       "yol": "docs/ekranlar/menu-5-ayarlar.png"
     },
     {
@@ -1741,7 +1741,7 @@
       "baslik": "Oynanabilir on delik · başlangıçlar (1–9 ve 14)",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": null,
+      "pr": 18,
       "yol": "docs/ekranlar/oyna-on-delik-kolaj.jpg"
     },
     {
@@ -1749,7 +1749,7 @@
       "baslik": "Tur sonu · on deliğin listesi",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": null,
+      "pr": 18,
       "yol": "docs/ekranlar/oyna-tur-sonu.png"
     },
     {
@@ -1757,7 +1757,7 @@
       "baslik": "Tek delik · delik sonu (Delik listesi düğmesi)",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": null,
+      "pr": 18,
       "yol": "docs/ekranlar/oyna-tek-delik-sonu.jpg"
     }
   ]

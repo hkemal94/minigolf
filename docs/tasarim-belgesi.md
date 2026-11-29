@@ -1225,7 +1225,7 @@ Yazılımla çizen tarayıcıda kare süresi yaklaşık 2–4 kat uzadı (ekran 
 toplam 4,32 → 4,46 MB. **Gerçek telefonda denenmedi; telefondaki kare hızı ölçülmedi.** Görüntüler:
 `ekranlar/oyna-arka-plan-kolaj.jpg`, `oyna-arka-plan-1-uzak-egik.jpg`.
 
-**Ana ekran ve on delik (29 Kasım; öneri, `ajans/menu-ve-delikler`; karar: Kemal, 29 Kasım).**
+**Ana ekran ve on delik (29 Kasım; öneri, PR #18, `ajans/menu-ve-delikler`; karar: Kemal, 29 Kasım).**
 - **Ana ekran** (adressiz açılış; kod `src/menu/`): maketteki ana ekran (11. bölüm, 1) gerçek ekran oldu. Oyunun adı yer
   tutucu, 3B stat vitrini, tur kartı (Dirlik Stadı, tur adı yer tutucu, 18 delik; 18 parçalı çubukta oynanabilir delikler
   dolu; "Oynanabilir: 10 / 18 delik", "Delikler 1–9 · 14"), "Oyna" (tur baştan, delik sırasıyla) ve "Delik seç", ayın turu
