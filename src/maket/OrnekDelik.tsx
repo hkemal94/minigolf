@@ -79,6 +79,17 @@ const BAKISLAR: Record<number, { genel: Bakis; atis: Bakis }> = {
     genel: { uzak: [11.2, 19, 2.45], ileri: [-1.25, -0.25, -0.2], zoom: 200, golge: 5 },
     atis: { uzak: [11.2, 19, 2.45], ileri: [-0.4, 0, -0.085], zoom: 340, golge: 3 },
   },
+  // 10: oyun yönü -z (sundurma boyunca). Kamera önerilen ilk vuruşun arkasından (duvara doğru) bakar: binanın duvarı
+  // sağda; köşedeki direk topun arkasında kalır, topu örtmez.
+  10: {
+    genel: { uzak: [-5.5, 17, 12.3], ileri: [0.2, 0, -1.9], zoom: 200, golge: 6 },
+    atis: { uzak: [-5.5, 17, 12.3], ileri: [0.32, 0, -0.62], zoom: 340, golge: 3 },
+  },
+  // 11: oyun yönü +z; kamera biraz doğudan bakar ki direğin gövdesi deliği örtmesin.
+  11: {
+    genel: { uzak: [3, 17, -13], ileri: [0, 0, 1.3], zoom: 200, golge: 6 },
+    atis: { uzak: [3, 17, -13], ileri: [0.05, 0, 0.42], zoom: 340, golge: 3 },
+  },
   14: {
     genel: { uzak: [-12, 17, 4.45], ileri: [1.2, 0, -0.45], zoom: 200, golge: 5 },
     atis: { uzak: [-12, 17, 4.45], ileri: [0.42, 0, -0.16], zoom: 340, golge: 3 },
@@ -483,6 +494,61 @@ function Kopru() {
   );
 }
 
+// Sundurmanın ve binanın çatısı (10. delik): modelin çatıları makette kesilir, yerlerine aynı ölçüde yarı saydam çatılar
+// çizilir ki altındaki pist, direkler, duvar ve top görünsün (oyunda engel şeffaflığı aynı işi görür, 6.4).
+// Model dosyası değişmedi. Binanın çatısı modelde x 94,6 … 102,4, z -62,4 … -49,6, 3,40 … 3,55.
+const SUNDURMA_KESIMI: Kesim = {
+  x0: MODEL.sundurmaCatiX - 0.05,
+  x1: MODEL.binaArkaX + 0.5,
+  z0: MODEL.sundurmaCatiZ0 - 0.4,
+  z1: MODEL.sundurmaCatiZ1 + 0.4,
+  y0: MODEL.sundurmaCatiAltDis - 0.05,
+  y1: MODEL.binaYukseklik + 0.2,
+  malzemeler: ['kiremit1'],
+};
+const SAYDAM_CATI = { color: '#C8613F', transparent: true, opacity: 0.22, depthWrite: false, roughness: 1 } as const;
+function SaydamCatilar() {
+  const derin = MODEL.binaOnX - MODEL.sundurmaCatiX;
+  const egim = MODEL.sundurmaCatiAltDuvar - MODEL.sundurmaCatiAltDis;
+  const boy = MODEL.sundurmaCatiZ1 - MODEL.sundurmaCatiZ0;
+  const k = MODEL.sundurmaCatiKalinlik;
+  const aci = Math.atan2(egim, derin);
+  return (
+    <group>
+      {/* Direklerin ve duvarın kameraya bakan yüzü karanlık kalmasın diye dolgu ışığı (yalnız yön; 14'teki gibi) */}
+      <directionalLight position={[-6, 9, 12]} intensity={0.9} />
+      <mesh
+        position={[(MODEL.sundurmaCatiX + MODEL.binaOnX) / 2, (MODEL.sundurmaCatiAltDis + MODEL.sundurmaCatiAltDuvar) / 2 + k / 2, (MODEL.sundurmaCatiZ0 + MODEL.sundurmaCatiZ1) / 2]}
+        rotation={[0, 0, aci]}
+      >
+        <boxGeometry args={[Math.hypot(derin, egim), k, boy]} />
+        <meshStandardMaterial {...SAYDAM_CATI} />
+      </mesh>
+      {/* Binanın çatısı (model: x 94,6 … 102,4, z -62,4 … -49,6, 3,40 … 3,55) */}
+      <mesh position={[98.5, 3.475, -56]}>
+        <boxGeometry args={[7.8, 0.15, 12.8]} />
+        <meshStandardMaterial {...SAYDAM_CATI} />
+      </mesh>
+    </group>
+  );
+}
+
+// Kum (11. delik): ışık direğinin dibinde, topu yavaşlatır. Yarıçapı DENEME; modelde ve künyede yok.
+function Kum({ n, r }: { n: [number, number]; r: number }) {
+  return (
+    <group>
+      <mesh position={[n[0], 0.004, n[1]]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <circleGeometry args={[r, 48]} />
+        <meshStandardMaterial color="#DCC9A0" roughness={1} />
+      </mesh>
+      <mesh position={[n[0], 0.005, n[1]]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[r - 0.03, r, 48]} />
+        <meshStandardMaterial color="#B8A47C" roughness={1} />
+      </mesh>
+    </group>
+  );
+}
+
 // Öne çıkarılan kenar (4. delikteki eğik sektirme kenarı): öbür kenardan yüksek, üstü krem şerit.
 function VurguKenar({ a, b, y }: { a: [number, number]; b: [number, number]; y: number }) {
   const dx = b[0] - a[0];
@@ -539,6 +605,7 @@ export function OrnekSahne({ no, atis = false, parmakBildir, delikBildir }: Sahn
     const liste: Kesim[] = [];
     if (KOLTUK_BOLGELERI[delik.no]) liste.push(tahtaKesimi(KOLTUK_BOLGELERI[delik.no]));
     if (delik.no === 8 || delik.no === 9) liste.push(KOPRU_KESIMI);
+    if (delik.no === 10) liste.push(SUNDURMA_KESIMI);
     return liste.length ? liste : undefined;
   }, [delik.no]);
   return (
@@ -559,6 +626,8 @@ export function OrnekSahne({ no, atis = false, parmakBildir, delikBildir }: Sahn
       {KOLTUK_BOLGELERI[delik.no] && <TribunKoltuklari bolge={KOLTUK_BOLGELERI[delik.no]} bos={delik.no === 7 ? BOS_KOLTUK : undefined} />}
       {(delik.no === 8 || delik.no === 9) && <Kopru />}
       {delik.no === 9 && <SahaKenariBanklari />}
+      {delik.no === 10 && <SaydamCatilar />}
+      {delik.kum && <Kum n={delik.kum.n} r={delik.kum.r} />}
       {delik.no === 14 && <DusOdasi />}
       {delik.birikinti && <Birikinti n={delik.birikinti.n} r={delik.birikinti.r} />}
       {delik.bordurler.map((b, i) => (

@@ -106,6 +106,18 @@ iç kesit, sundurma yakın, sokak kapısı. Oyun ekranında değişen bir şey y
 **Karar (Kemal, 22 Kasım):** 10. delikte sundurmanın direkleri engel: top direğe çarpıp seker (belge 10. delik).
 Delik adım 3'te kurulurken direkler çarpışan engel olarak eklenir (sekme oranı şimdilik direkle aynı, 0,6; DENEME).
 
+## Adım 3 · delik 10 ve 11 yeni dille (29 Kasım 2026; öneri, `ajans/delikler-adim-3`)
+
+B ucundaki iki delik yeni dille çizildi. **10 (kulüp binası):** pist sundurmanın altında, direklerin hattında; bir yanı binanın
+duvarı. Sundurmanın direkleri engel (Kemal, 22 Kasım; oyuna girince sekme 0,6, DENEME). Delik başlangıçtan sayınca üçüncü
+direğin arkasında; binanın duvarından bir kez sekip dönülür. Makette sundurmanın ve binanın çatısı yarı saydam (model dosyası
+değişmedi). **11 (ışık direği):** dar pist (0,90 m) direğin çevresinde 2,5 m'ye genişler; dibinde kum (DENEME, eski planda
+vardı); yan kenardan bir kez sekip dar çıkışa. Maketler `?maket=delik|atis|sema&no=10|11`; yerleşim şeması (`no=0`) ve delik
+planı on iki deliği gösterir, kalan 6 "yeniden çizilecek". Pistin eni, başlangıç ve deliğin yeri, kumun ölçüsü DENEME; bina,
+sundurma, direkler ve ışık direği modelden ölçüldü. Üç soru tasarım belgesinin 7. bölümünde (kum, çatının altındaki top,
+direklerin boyu). Önceki yerleşim ve plan `docs/galeri/eski/adim-3-oncesi/` altında. Oynanış yok (prototipteki 3, 1, 7
+değişmedi); gerçek telefonda denenmedi.
+
 ## Neredeyiz
 
 - 16 Kasım 2026 (PR #1, birleşti): iskelet. Dikey tek ekran: üstte ince şerit (oyunun adı
@@ -185,12 +197,12 @@ Delik adım 3'te kurulurken direkler çarpışan engel olarak eklenir (sekme ora
 
 ## Sıradaki
 
-1. **Kalan 8 delik yeni dille** (karar: Kemal, 18 Kasım; sıra öneri, tasarım belgesi 4.9). Her adım tek
+1. **Kalan 6 delik yeni dille** (karar: Kemal, 18 Kasım; sıra öneri, tasarım belgesi 4.9). Her adım tek
    PR (şema, delik ve atış maketi, tarif); bir sonraki adım Kemal bir öncekini gördükten sonra:
    - Adım 1: **1, 2, 4, 5** (saha, çim). Bitti (PR #4 birleşti).
    - Adım 2: **6, 8, 9** (açık tribünün önü, koridor köprüsü, duvar içi koridor). Bitti (PR #6 birleşti).
-   - Adım 3: **10, 11** (kulüp binası, ışık direği). 10. delik kulüp binasının sundurmasının altında (Kemal,
-     19 Kasım; bina açık tribün köşesinde, yeni modelde var).
+   - Adım 3: **10, 11** (kulüp binası, ışık direği). Çizildi (29 Kasım; öneri, `ajans/delikler-adim-3`); Kemal'in bakması
+     bekleniyor. Sorular: 11'de kum, 10'da çatının altındaki top, sundurma direklerinin boyu (tasarım belgesi 7. bölüm).
    - Adım 4: **12, 13, 15** (tünel, soyunma odası, kapı; yerler modelde yok, kodla çizilir).
    - Adım 5: **16, 17, 18** (kapalı tribün, bayrak direği, final; hareketli engeller en son).
 2. **Kemal'in bakması bekleniyor:** zorluk düzeltmesindeki yeni yerleşimler ve saha kenarı bankları (DENEME; tasarım

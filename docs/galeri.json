@@ -26,25 +26,25 @@
     {
       "bolum": "plan",
       "baslik": "Stadyum turu · 18 delik planı",
-      "tarih": "2026-11-19",
+      "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": 6,
+      "pr": 17,
       "yol": "docs/plan/stadyum-delik-plani.svg"
     },
     {
       "bolum": "plan",
       "baslik": "Stadyum turu · plan önizlemesi",
-      "tarih": "2026-11-19",
+      "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": 6,
+      "pr": 17,
       "yol": "docs/plan/plan-onizleme.png"
     },
     {
       "bolum": "plan",
       "baslik": "Yeni dille çizilen deliklerin yerleşimi",
-      "tarih": "2026-11-19",
+      "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": 10,
+      "pr": 17,
       "yol": "docs/plan/ornek-delikler-yerlesim.png"
     },
     {
@@ -679,6 +679,66 @@
     },
     {
       "bolum": "delik",
+      "delik": 10,
+      "tur": "delik",
+      "baslik": "Delik 10 · kulüp binası (sundurmanın altı) · delik ekranı",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 17,
+      "yol": "docs/ekranlar/ornek-delik-10-delik.png"
+    },
+    {
+      "bolum": "delik",
+      "delik": 10,
+      "tur": "atis",
+      "baslik": "Delik 10 · kulüp binası (sundurmanın altı) · atış ekranı",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 17,
+      "yol": "docs/ekranlar/ornek-delik-10-atis.png"
+    },
+    {
+      "bolum": "delik",
+      "delik": 10,
+      "tur": "sema",
+      "baslik": "Delik 10 · kulüp binası (sundurmanın altı) · ölçülü şema",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 17,
+      "yol": "docs/plan/ornek-delik-10.png"
+    },
+    {
+      "bolum": "delik",
+      "delik": 11,
+      "tur": "delik",
+      "baslik": "Delik 11 · ışık direği, kum · delik ekranı",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 17,
+      "yol": "docs/ekranlar/ornek-delik-11-delik.png"
+    },
+    {
+      "bolum": "delik",
+      "delik": 11,
+      "tur": "atis",
+      "baslik": "Delik 11 · ışık direği, kum · atış ekranı",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 17,
+      "yol": "docs/ekranlar/ornek-delik-11-atis.png"
+    },
+    {
+      "bolum": "delik",
+      "delik": 11,
+      "tur": "sema",
+      "baslik": "Delik 11 · ışık direği, kum · ölçülü şema",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 17,
+      "yol": "docs/plan/ornek-delik-11.png"
+    },
+    {
+      "bolum": "delik",
       "delik": 14,
       "tur": "delik",
       "baslik": "Delik 14 · duşlar · delik ekranı",
@@ -706,6 +766,36 @@
       "durum": "taslak",
       "pr": 6,
       "yol": "docs/plan/ornek-delik-14.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Adım 3 öncesi · on delikli hâl",
+      "baslik": "Stadyum turu · 18 delik planı · adım 3 öncesi",
+      "tarih": "2026-11-19",
+      "durum": "taslak",
+      "pr": 6,
+      "yol": "docs/galeri/eski/adim-3-oncesi/stadyum-delik-plani.svg",
+      "not": "On delikli hâli; adım 3'te on iki deliğe çıktı."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Adım 3 öncesi · on delikli hâl",
+      "baslik": "Stadyum turu · plan önizlemesi · adım 3 öncesi",
+      "tarih": "2026-11-19",
+      "durum": "taslak",
+      "pr": 6,
+      "yol": "docs/galeri/eski/adim-3-oncesi/plan-onizleme.png",
+      "not": "On delikli hâli; adım 3'te on iki deliğe çıktı."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Adım 3 öncesi · on delikli hâl",
+      "baslik": "Yeni dille çizilen deliklerin yerleşimi · adım 3 öncesi",
+      "tarih": "2026-11-19",
+      "durum": "taslak",
+      "pr": 10,
+      "yol": "docs/galeri/eski/adim-3-oncesi/ornek-delikler-yerlesim.png",
+      "not": "On delikli hâli; adım 3'te on iki deliğe çıktı."
     },
     {
       "bolum": "eski",

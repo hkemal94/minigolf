@@ -8,7 +8,7 @@ import { ORNEK_DELIKLER, KALAN_DELIK_SAYISI, YAY_BOYU, OVAL_BOY, ornekDelik, DUS
 
 const CIM = '#7E9A55'; // modeldeki çimin rengi
 const TOPRAK = '#BDB09A'; // modeldeki toprak zeminin rengi
-const ZEMIN: Record<number, string> = { 1: CIM, 2: CIM, 3: CIM, 4: CIM, 5: CIM, 6: CIM, 7: '#C8C0AF', 8: '#C8C0AF', 9: TOPRAK, 14: '#C8C0AF' };
+const ZEMIN: Record<number, string> = { 1: CIM, 2: CIM, 3: CIM, 4: CIM, 5: CIM, 6: CIM, 7: '#C8C0AF', 8: '#C8C0AF', 9: TOPRAK, 10: CIM, 11: TOPRAK, 14: '#C8C0AF' };
 // Şemada eşyaların rengi (modeldeki renkler): tribün duvarı, taş duvar, taş merdiven, köprü ayağı.
 const KUTU_RENGI: Partial<Record<OrnekDelik['kutular'][number]['tur'], string>> = {
   koltuk: renk.lacivert,
@@ -19,6 +19,10 @@ const KUTU_RENGI: Partial<Record<OrnekDelik['kutular'][number]['tur'], string>> 
   ayak: '#B9B09D',
   bank: '#D9DCE0', // saha kenarı bankının oturağı (alüminyum)
   bankAyak: '#6E7379',
+  sundurmaDirek: renk.lacivert, // modeldeki direklerin rengi
+  isikDirek: '#BDB6A6', // ışık direğinin beton gövdesi
+  bina: '#EDE6D8', // kulüp binasının badanası
+  kapi: '#3E6E8E', // binanın mavi kapısı
 };
 
 // Uzun eksen ekranda dikey, başlangıç altta: 'z' (x, z) -> (-x, -z); '-z' -> (x, z); 'x' -> (z, -x); '-x' -> (-z, x).
@@ -74,15 +78,18 @@ function Cizim({ delik, gen, yuk }: { delik: OrnekDelik; gen: number; yuk: numbe
         <path
           key={i}
           d={yol([l.a, l.b])}
-          stroke={l.tur === 'basamak' ? '#8F8776' : l.tur === 'merdiven' ? '#A58A5E' : l.tur === 'korkuluk' ? '#3F3B36' : '#FAF8F5'}
-          strokeWidth={l.tur === 'saha' ? (delik.yollar ? Math.max(2.2, MODEL.cizgiEn * olcek) : 2.2) : 1.2}
+          stroke={l.tur === 'basamak' ? '#8F8776' : l.tur === 'merdiven' ? '#A58A5E' : l.tur === 'korkuluk' ? '#3F3B36' : l.tur === 'cati' ? '#B85A3E' : '#FAF8F5'}
+          strokeWidth={l.tur === 'saha' ? (delik.yollar && delik.no < 10 ? Math.max(2.2, MODEL.cizgiEn * olcek) : 2.2) : l.tur === 'cati' ? 1.6 : 1.2}
           strokeLinecap={l.tur === 'saha' && delik.yollar ? 'round' : undefined}
-          strokeDasharray={l.tur === 'ag' ? '3 3' : undefined}
+          strokeDasharray={l.tur === 'ag' ? '3 3' : l.tur === 'cati' ? '7 4' : undefined}
           fill="none"
         />
       ))}
       {delik.birikinti && (
         <circle cx={P(delik.birikinti.n)[0]} cy={P(delik.birikinti.n)[1]} r={delik.birikinti.r * olcek} fill="#7FB0C8" opacity="0.8" />
+      )}
+      {delik.kum && (
+        <circle cx={P(delik.kum.n)[0]} cy={P(delik.kum.n)[1]} r={delik.kum.r * olcek} fill="#DCC9A0" stroke="#B8A47C" strokeWidth="1" />
       )}
       {delik.noktalar?.map((n, i) => (
         <circle key={i} cx={P(n.n)[0]} cy={P(n.n)[1]} r={n.r * olcek} fill="#FAF8F5" />
@@ -180,6 +187,13 @@ function Yerlesim({ gen, yuk }: { gen: number; yuk: number }) {
   // sekil: deliğin kenarı gerçek biçimiyle (adım 1 delikleri); yoksa gerçek ölçüsünde kutu.
   type Isaret = { no: number; n: N2; boyut: [number, number]; yazi: N2; hiza: 'start' | 'end'; sekil?: N2[] };
   const sekil = (no: number) => (ornekDelik(no).dis ?? ornekDelik(no).bordurler[0].noktalar).map((q) => P(q[0], q[1]));
+  // Deliğin kenarının kapladığı boy ve en (bordürün sınırı): [uzun, kısa].
+  const kenarOlcusu = (no: number): [number, number] => {
+    const ns = ornekDelik(no).bordurler[0].noktalar;
+    const gx = Math.max(...ns.map((q) => q[0])) - Math.min(...ns.map((q) => q[0]));
+    const gz = Math.max(...ns.map((q) => q[1])) - Math.min(...ns.map((q) => q[1]));
+    return [Math.max(gx, gz), Math.min(gx, gz)];
+  };
   const isaretler: Isaret[] = [
     { no: 1, n: P(40.4, -37), boyut: [YAY_BOYU, WMF.betonEn], yazi: P(31, -39), hiza: 'start', sekil: sekil(1) },
     { no: 2, n: P(22.5, -55), boyut: [WMF.minyaturBoy, WMF.betonEn], yazi: P(22.5, -45), hiza: 'start', sekil: sekil(2) },
@@ -190,6 +204,8 @@ function Yerlesim({ gen, yuk }: { gen: number; yuk: number }) {
     { no: 7, n: P(48.7, -66), boyut: [6.25, 2.55], yazi: P(48.7, -54), hiza: 'start' },
     { no: 8, n: P(60.5, -70), boyut: [MODEL.arkaDuvarIcZ - MODEL.tasDuvarDisZ, KARAR.kopruEn], yazi: P(60, -53), hiza: 'start', sekil: sekil(8) },
     { no: 9, n: P(63.5, -69.5), boyut: [ornekDelik(9).dis![4][0] - ornekDelik(9).dis![0][0], KORIDOR_EN], yazi: P(71, -60), hiza: 'start', sekil: sekil(9) },
+    { no: 10, n: P(93.75, -57.2), boyut: kenarOlcusu(10), yazi: P(81, -50), hiza: 'start', sekil: sekil(10) },
+    { no: 11, n: P(97, 8), boyut: kenarOlcusu(11), yazi: P(76, 12), hiza: 'end', sekil: sekil(11) },
     { no: 14, n: P(dusX + DUS_BOY / 2, dusZ + DUS_EN / 2), boyut: [DUS_BOY, DUS_EN], yazi: P(dusX + DUS_BOY / 2, -3), hiza: 'end' },
   ];
   return (
@@ -215,6 +231,10 @@ function Yerlesim({ gen, yuk }: { gen: number; yuk: number }) {
       <rect {...kutu(23, 67, 5, 13.5)} fill="#B9B2A4" stroke="#8F8776" />
       <rect {...kutu(28, 62, -68.1, -63)} fill="#B9B2A4" stroke="#8F8776" />
       <rect {...kutu(95, 102, -62, -50)} fill="#B85A3E" opacity="0.8" />
+      {/* Işık direkleri (dört köşe, model) */}
+      {MODEL.isikDirekleri.map(([x, z]) => (
+        <rect key={`${x}${z}`} {...kutu(x - 0.8, x + 0.8, z - 0.8, z + 0.8)} fill={renk.lacivert} opacity="0.7" />
+      ))}
       <text x={P(45, 16)[0]} y={P(45, 16)[1]} className="mk-sema-etiket koyu" textAnchor="middle" transform={`rotate(90 ${P(45, 16)[0]} ${P(45, 16)[1]})`}>{m('maket.yerlesim.kapaliTribun')}</text>
       <text x={P(45, -70.2)[0]} y={P(45, -70.2)[1]} className="mk-sema-etiket koyu" textAnchor="middle" transform={`rotate(-90 ${P(45, -70.2)[0]} ${P(45, -70.2)[1]})`}>{m('maket.yerlesim.acikTribun')}</text>
       <text x={P(99, -56)[0]} y={P(99, -56)[1] - 12} className="mk-sema-etiket koyu" textAnchor="middle">{m('maket.yerlesim.kulupBinasi')}</text>

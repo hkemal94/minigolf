@@ -15,7 +15,8 @@ export const ORTA_YUVARLAK: [number, number, number] = [45, 0, -29];
 // tek tek koltuk çizilir (Kemal, 18 Kasım 2026). Model dosyasına dokunulmaz.
 // malzemeler: kutunun içinde hangi malzemeler kesilir (yoksa oturma tahtaları: krem ve lacivert).
 // Adım 2: arka duvarda köprünün geçidi için 'tas2' de kesilir. Bir malzeme yalnız bir kutuyla kesilir.
-export type Kesim = { x0: number; x1: number; z0: number; z1: number; malzemeler?: string[] };
+// Adım 3: y0, y1 verilirse kutu yalnız o yükseklik arasını keser (10. delikte sundurmanın çatısı; binanın çatısı kalır).
+export type Kesim = { x0: number; x1: number; z0: number; z1: number; y0?: number; y1?: number; malzemeler?: string[] };
 
 function StatModeli({ kesimler }: { kesimler?: Kesim[] }) {
   const gltf = useLoader(GLTFLoader, STAT_MODELI);
@@ -29,6 +30,8 @@ function StatModeli({ kesimler }: { kesimler?: Kesim[] }) {
         new Plane(new Vector3(0, 0, -1), kesim.z0),
         new Plane(new Vector3(0, 0, 1), -kesim.z1),
       ];
+      if (kesim.y0 !== undefined) d.push(new Plane(new Vector3(0, -1, 0), kesim.y0));
+      if (kesim.y1 !== undefined) d.push(new Plane(new Vector3(0, 1, 0), -kesim.y1));
       for (const ad of kesim.malzemeler ?? ['krem', 'lacivert']) duzlemler.set(ad, d);
     }
     kopya.traverse((o: Object3D) => {

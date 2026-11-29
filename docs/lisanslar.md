@@ -33,7 +33,7 @@ malzemesinde hesaplanır. Yıldız ve rozet simgeleri kodla çizilen basit çizg
 model, doku, simge, ses ya da yazı tipi eklenmedi.
 
 Saha, bordür, top, tribün koltukları, duş odası (karosu dahil), köprü, antrenman hunisi, sulama başlığı, baraj
-mankeni ve maketlerdeki simgeler kodla çiziliyor (eşyaların üstünde yazı, logo yok; ölçü kaynakları tasarım belgesi 4.8'de);
+mankeni, 11. delikteki kum, 10. delikte makette yarı saydam çizilen sundurma ve bina çatısı ve maketlerdeki simgeler kodla çiziliyor (eşyaların üstünde yazı, logo yok; ölçü kaynakları tasarım belgesi 4.8'de);
 yeni dış model eklenmedi. Ses yok; hazır görsel yalnız yukarıdaki dokular. 3B stat modeli
 oyunda kullanılabilir (Kemal, 16 Kasım); tünel ve soyunma odası modelde yok, eklenecek.
 
