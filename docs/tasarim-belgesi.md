@@ -38,7 +38,7 @@ En yeni üstte.
 
 - **29 Kasım (Kemal: "Ben sadece 3 delikte oynayabiliyorum ve bir menü yapısı yok"; kesin):**
   1. **Menü ve delikler birlikte** ("ikisi birlikte"): ana ekran gerçek ekran olur (maketteki gibi) ve yeni dille çizimi
-     biten bütün delikler (1–9, 14) oynanır.
+     biten bütün delikler (1–9, 14) oynanır. Adım 3'te çizilen 10 ve 11 de aynı kuralla eklendi (öneri, PR #17).
   2. **İki giriş** ("ikisi de olsun"): "Oyna" turu baştan, delik sırasıyla oynatır (çizilmemiş delikler atlanır, turda kaç
      delik olduğu görünür); ayrıca delik listesinden tek delik seçilip oynanır. Uygulama: 6.4 "Ana ekran ve on delik" (öneri).
 - **19 Kasım (Kemal, oynanabilir prototip, PR #12 ve #13 cevapları; kesin):**
@@ -332,8 +332,8 @@ Değerler DENEME, veri yok.
 ### Delik şeması (4. bölümün eki)
 
 Kuşbakışı düzen ve 18 deliğin kartları (öneri, ölçeksiz; ad ve sayı yok). **18 Kasım:** 3, 7 ve 14
-yeni dille örnek çizildi, ardından adım 1'de 1, 2, 4 ve 5; **19 Kasım:** adım 2'de 6, 8 ve 9 (4.8, 4.9). Onu
-şemada kiremit çerçeveyle işaretli, gerçek ölçüleri yanlarında. Kalan 8 kart eski dildedir, "yeniden çizilecek" diye işaretli. Asıl dosya
+yeni dille örnek çizildi, ardından adım 1'de 1, 2, 4 ve 5; **19 Kasım:** adım 2'de 6, 8 ve 9; **29 Kasım:** adım 3'te 10 ve 11
+(4.8, 4.9). On ikisi şemada kiremit çerçeveyle işaretli, gerçek ölçüleri yanlarında. Kalan 6 kart eski dildedir, "yeniden çizilecek" diye işaretli. Asıl dosya
 `plan/stadyum-delik-plani.svg`, aşağıdaki önizlemesi `plan/plan-onizleme.png`.
 
 ![Stadyum turu delik planı (öneri)](plan/plan-onizleme.png)
@@ -407,6 +407,9 @@ Kullanılmayan parça: B ucundaki ceza sahası ve kale (yedek; Kemal isterse bir
   (eskisi orta; pist 0,90 m'ye daraldı) · **5 kolay (nefes; değişmedi)** · 6 orta (kol direğin üstüne iner, dar yanda
   uzun yol; etiket aynı, iş zorlaştı) · 7 zor · 8 zor (oluktaki yol 4,5 m'ye uzadı) · **9 kolay (nefes; bankla
   değişti, zorluk aynı)**. Bu turda nefes delikleri 5 ve 9 (4.4'teki dalga); ikisi de görece kolay kaldı.
+- **Adım 3 sonrası 10–11 (29 Kasım; öneri):** 10 orta (sundurmanın altında direklerin hattı; duvardan sekip direğin
+  arkasındaki deliğe; kapalı bölüm ilk kez) · 11 orta (dar pist ışık direğinin çevresinde genişler; dibinde kum, kum ilk kez).
+  9'daki nefesten sonra iki orta delik, ardından 12 nefes (eski dalga). Etiketler 4.4'teki dalgayla aynı.
 - Yeni engel türlerinin ilk geldiği delik: dar geçit (3), bant sektirme (4), yerin sabit eşyası arasından
   geçiş (6: korkuluk direkleri), basamak (7), köprü ve eğim (8: köprü duvara doğru iner), görünmeyen delik (9),
   kapalı bölüm (10), kum (11), tünel (12), dağınık engel (13), su (14), hareketli: kapı (15),
@@ -414,8 +417,8 @@ Kullanılmayan parça: B ucundaki ceza sahası ve kale (yedek; Kemal isterse bir
 
 ### 4.5 Delikler
 
-> **18 Kasım (Kemal):** bu bölümdeki delikler eski dildedir (jenerik pist, ölçeksiz). 1–9 ve 14'ün yeni
-> hâli 4.8'de (geçerli olan odur); kalan 8 delik aynı dille **yeniden çizilecek** (karar; adımlar 4.9'da).
+> **18 Kasım (Kemal):** bu bölümdeki delikler eski dildedir (jenerik pist, ölçeksiz). 1–11 ve 14'ün yeni
+> hâli 4.8'de (geçerli olan odur; 10 ve 11 adım 3'te, 29 Kasım); kalan 6 delik aynı dille **yeniden çizilecek** (karar; adımlar 4.9'da).
 > 6. delikteki eski "rampa" fikri kalktı: tribünün önünde eğim yok (model); eğim 8. delikte köprüyle gelir.
 
 Her delik aynı sırayla: yer (modelin hangi parçası) · standın yerleşimi · pist biçimi · engeller ·
@@ -653,6 +656,10 @@ Hareketli engel yok (en sona).
 | Pist eni (4. delik; minyatür norm pist) | 0,90 | Almanca Vikipedi "Bahnengolf" (yukarıdaki minyatür pist satırı) |
 | Köprünün eni (8. delik) | 0,6 | **Karar: Kemal, 19 Kasım** |
 | Baraj (serbest vuruş) mankeni: boy | 1,8 | Precision Training "Senior Pro Club Mannequin" ürün sayfası, 19 Kasım'da okundu |
+| Kulüp binası: boy (saha yüzü) × derinlik × yükseklik · saha yüzündeki kapı (en · boy) | 12 × 7 × 3,4 · 1,4 · 2,2 | 3B model (19 Kasım sürümü, Kems-Ajans #182); 29 Kasım'da ölçüldü |
+| Sundurma: direk kesiti · direğin boyu · direk aralığı · direğin iç yüzünden duvara · çatının duvardan çıkışı · çatının altı (dış kenar · duvar) | 0,2 × 0,2 · 2,5 · 3,8–3,9 · 1,8 · 2,15 · 2,47 · 2,90 | 3B model |
+| Işık direği: gövdenin kesiti · boyu (dört köşede; 11. delikteki B ucunda, kapalı tribün yanında) | 0,6 × 0,6 · 22 | 3B model |
+| Sahayı saran çimin bittiği yer: B ucunda · kapalı tribün yanında (ötesi toprak) | x 94 · z 4 | 3B model |
 
 Kaynak notları: IFAB sayfası (theifab.com, Kural 1) ve ÖBGV kural kitabı 2.3 (oebgv.at) 18 Kasım'da
 okundu. WMF'nin kendi sitesi açılamadı; minyatür ve keçe pist sayıları Almanca Vikipedi'den, birincil
@@ -675,7 +682,11 @@ delikte üç başlığın yeri (ikisi ortada, başlangıçtan 2 ve 4 m; üçünc
 yarısında), başlığın çimdeki yuvası (yarıçap 0,10) ve memenin üstü (0,02); 4. delikte eğik kenar (0,6); 6. delikte
 pistin yeri (kol x 42'de, direğin üstünde; kollar 3,25 + 3); 8. delikte oluktaki yol (4,5); 9. delikte saha kenarı
 bankları (boy 2,0, oturak derinliği 0,30, yüksekliği 0,45, kalınlığı 0,05; uçlardan 0,10 içeride iki ayak, ayak eni
-0,05, yerde taban 0,05 yüksek; banklar arası 0,9).
+0,05, yerde taban 0,05 yüksek; banklar arası 0,9). Adım 3'te eklenen DENEME değerleri (29 Kasım): 10. delikte pistin eni (2,5;
+iki beton pist eni), başlangıcın köşedeki direğe uzaklığı (0,8), deliğin direğin arkasındaki uzaklığı (0,8; pistin boyu 8,45
+bunlardan çıkar) ve makette çatının yarı saydamlığı; 11. delikte genişleyen ortanın eni (2,5) ve düz boyu (2,8; iki yanında 45°
+genişleme) ve kumun yarıçapı (0,85). Direğin sekmesi oyuna girince direkle aynı, 0,6 (DENEME; Kemal, 22 Kasım). Not: Kemal 19 Kasım'da
+"2 m direkli sundurma" dedi; modelde direkler 2,5 m boyunda, sundurma duvardan 2,15 m çıkıyor (7. bölüm, soru).
 
 **Ortak dil:**
 - Pistin eni ve boyu gerçek minigolf pistinden: boy 6–13,4 m; en 1,25 m (sahada; 5. delik oval, 2,5 m), tribünde
@@ -855,7 +866,46 @@ eninde bir geçit açıldı (model dosyası değişmedi). Tribünde 7. delikteki
 - Kems'in ön elemesi (19 Kasım): ilk hâlinde delik ekranı düz toprak gibiydi; başlangıç duvara ve ayağa
   yaklaştırıldı, taş sırası ve ikinci ayak eklendi. 19 Kasım (Kemal): taş sırası yerine saha kenarı bankları.
 
-Üstten şemalar (ölçü çizgili) ve on deliğin stattaki yeri (ölçekli):
+**Adım 3 (29 Kasım; öneri, Kemal görmedi): 10, 11.** Yer B ucu: kulüp binasının sundurması (açık tribün köşesi) ve kapalı
+tribün köşesindeki ışık direği. Bina, kapı, sundurma ve direkleri, ışık direği modelde var; ölçüleri modelden (tablo). Stat
+modelinin dosyası değişmedi. Hareketli engel yok.
+
+**10 · Kulüp binası (sundurmanın altı)** · zemin: çim ve toprak · zorluk: orta
+- Yer: B ucunda, açık tribün yanındaki köşede kulüp binasının saha yüzü; **sundurmanın altı (karar: Kemal, 19 Kasım)**.
+  Zemin modelden: direklerin altı sahayı saran çim, binanın dibinde 1 m toprak (çim x 94'te biter).
+- Ölçü: pist sundurma boyunca 8,45 m, en 2,5 m (DENEME): dış kenardan binanın duvarına. Bir yanı binanın duvarı (yerin kendi
+  duvarı: kenar konmaz), öbür üç yanı kiremit kenar. Direkler pistin içinde: dış yanlarında 0,47 m, iç yanlarında duvara 1,8 m
+  (model). Direk aralığı 3,8–3,9 m (model).
+- Engel: **sundurmanın direkleri (karar: Kemal, 22 Kasım)**: top direğe çarpıp seker; oyuna girince sekme direkle aynı, 0,6 (DENEME).
+- Bulmaca: başlangıç ve delik direklerin hattında. Başlangıç köşedeki direğin 0,8 m önünde; delik başlangıçtan sayınca üçüncü
+  direğin 0,8 m arkasında (DENEME), başlangıçtan görünmez. Düz giden top ikinci direğe çarpar. Önerilen yol: binanın duvarından
+  bir kez sekmek (kapının hemen yanında); top iki direğin de iç yanından geçip direğin arkasındaki deliğe döner. Dış yandan
+  sekmek de olur ama yol dar (0,47 m) ve son direği sıyırır. Tutmazsa iki vuruş: önce iç yana, sonra deliğe.
+- Kapalı bölüm (4.4'te ilk 10'da gelir): pistin neredeyse tamamı çatının altında. Makette sundurmanın ve binanın çatısı yarı
+  saydam çizildi (model dosyası değişmedi); oyunda engel şeffaflığı (6.4) aynı işi görür. Nasıl görüneceği soru (7. bölüm).
+- Öğretir: görünmeyen yerdeki deliğe duvardan sektirmek.
+- Deneme notu: direkler topu adil sektiriyor mu; çatının altında top okunuyor mu; dış yan kızdırıyor mu.
+
+**11 · Işık direği, kum** · zemin: toprak · zorluk: orta
+- Yer: B ucunda, kapalı tribün yanındaki köşenin ışık direği (modelde var; gövde 0,6 × 0,6 m, 22 m). Çim burada biter; direğin
+  çevresi toprak, taş duvara 6,5 m.
+- Ölçü: yolun boyu 6,25 m (minyatür norm pist boyu, WMF); dar yeri 0,90 m (minyatür pist eni, WMF); direğin çevresinde 2,5 m'ye
+  genişler (düz kısmı 2,8 m, iki yanında 45° genişleme; DENEME). Dört yanı kiremit kenar.
+- Eşya: direğin dibinde kum (yarıçap 0,85 m; DENEME). Kum eski planda vardı (4.4: "kum (11)"; 4.5); künyede ve modelde yok,
+  kalıp kalmayacağı soru (7. bölüm).
+- Bulmaca: direk yolun tam ortasında; düz giden top kuma girer, yavaşlar, direğe çarpar. Önerilen yol: dar ağızdan açıyla çıkıp
+  geniş yerin yan kenarından bir kez sekmek; top kumun dışından geçip dar çıkıştaki deliğe döner. Ağızdan çıkarken pay az: açı
+  tutmalı. Kumda kalan top fazla güç ister (yavaşlatma oyuna girince, DENEME).
+- Öğretir: kumda fazla güç; dar ağızdan açıyla çıkmak.
+- Deneme notu: kum ekranda ayırt ediliyor mu; kumdan çıkış adil mi; 22 m'lik direk kameranın önüne geçiyor mu (makette kamera
+  biraz doğudan bakar; oyunda engel şeffaflığı).
+
+Üstten şemalar (ölçü çizgili) ve on iki deliğin stattaki yeri (ölçekli):
+
+| | |
+|---|---|
+| ![10](plan/ornek-delik-10.png) | ![11](plan/ornek-delik-11.png) |
+| 10 · Kulüp binası | 11 · Işık direği, kum |
 
 | | | |
 |---|---|---|
@@ -885,11 +935,11 @@ Delikler yere göre toplandı; turun sırası (1–18) değişmez.
 |---|---|---|---|---|
 | 1 | 1, 2, 4, 5 | Saha: orta yuvarlak, kenar çizgisi, köşe, penaltı noktası | çim | **Çizildi (18 Kasım; birleşti, PR #4).** Tarifleri 4.8'de. Eşyalar 19 Kasım'da gerçeğe yakın çizildi |
 | 2 | 6, 8, 9 | Açık tribünün önü, koridor köprüsü, duvar içi koridor | çim ve toprak, beton basamak ve köprü, toprak yol | **Çizildi (19 Kasım; birleşti, PR #6).** Kemal'in aynı gün cevapları işlendi (taç, köprü, sulama, zorluk, banklar). Tarifleri 4.8'de |
-| 3 | 10, 11 | Kulüp binası, ışık direği | ~~binanın önü~~ binanın sundurmasının altı (zemini modelden bakılacak), toprak yol | B ucu; kulüp binası açık tribün köşesinde (Kemal, 19 Kasım) |
+| 3 | 10, 11 | Kulüp binası, ışık direği | ~~binanın önü~~ binanın sundurmasının altı (modelden: çim ve toprak), toprak | **Çizildi (29 Kasım; öneri, PR #17).** Sundurmanın direkleri engel (Kemal, 22 Kasım). Tarifleri 4.8'de |
 | 4 | 12, 13, 15 | Oyuncu tüneli, soyunma odası, soyunma odası kapısı | beton ya da zift, karo | Bu yerler modelde yok; 14 gibi kodla çizilir. 15'in hareketli kapısı en sona kalır, önce durağan hâli |
 | 5 | 16, 17, 18 | Kapalı tribün, bayrak direği, final (orta yuvarlak) | beton basamak ve koltuklar, toprak, çim | Hareketli engeller burada; en son |
 
-Toplam 4 + 3 + 2 + 3 + 3 = 15 delik; adım 2'den sonra yeni dille 10 delik var, kalan 8 (adım 3–5). Her delikte: gerçek ölçü, yerin kendi zemini, kiremit ince kenar, yerin
+Toplam 4 + 3 + 2 + 3 + 3 = 15 delik; adım 3'ten sonra yeni dille 12 delik var, kalan 6 (adım 4–5). Her delikte: gerçek ölçü, yerin kendi zemini, kiremit ince kenar, yerin
 şekli ve eşyasıyla kurulan bulmaca; kaynağı olmayan değer DENEME. 4.4'teki zorluk dalgası her adımda o
 deliklere göre yeniden yazılır. 18 delik bitince 4.5 ve eski kartlı şema (4. bölümün eki) yenisiyle değişir.
 
@@ -1280,6 +1330,34 @@ Görüntüler: `ekranlar/menu-1-ana-ekran.png` (ana ekran), `menu-2-delik-listes
 
 ![On delik](ekranlar/oyna-on-delik-kolaj.jpg)
 
+**10 ve 11 oynanır (29 Kasım; öneri, PR #17, `ajans/delikler-adim-3`).** Adım 3'te çizilen iki delik #18'in kalıbıyla oynanır
+listesine girdi (`OYNANABILIR`: 1–11, 14); tur, delik listesi ve ana ekrandaki "Oynanabilir: 12 / 18 delik" kendiliğinden değişti.
+- **10 · kulüp binası:** zemin çim, binanın dibinde 1 m toprak; binanın duvarı (yerin kendi duvarı) kenar gibi seker, kapı duvardan
+  3 cm taşar (maketteki gibi); öbür üç yan kiremit kenar; sundurmanın direkleri çarpışan engel (Kemal, 22 Kasım). Görüntü: modelin
+  çatıları kesilir, yerine makettekiyle aynı yarı saydam çatılar (7. bölümdeki 2. soru açık: oyunda şimdilik makettekiyle aynı;
+  seçenek (a), yalnız engel şeffaflığı, pisti çatının altında bırakıyor: `ekranlar/oyna-delik-10-cati-secenek-a.jpg`).
+- **11 · ışık direği:** zemin toprak; direğin gövdesi (modelde 0,6 × 0,6 m beton) engel; dibinde kum (yarıçap 0,85 m, DENEME)
+  topu yavaşlatır. Fizik çözücüsü değişmedi: kum toprağın üstünde aynı düzeyde yuvarlak ayrı bir zemin parçası, listede toprağın
+  önünde durur; top kumdayken yavaşlatmayı kum verir. Hesapta düz vurulan top orta güçte kumda durur, biraz daha güçlüsü direğe
+  çarpıp geri seker.
+
+| Ne | Değer | Not |
+|---|---|---|
+| Par: delik 10 · 11 | 3 · 3 | aynı kural (orta → 3; `PUAN.parZorluk`); ekranda "deneme" yazar |
+| Kumda yavaşlama (11) | 2,5 m/s² | kaynağı yok; toprağın (0,55) birkaç katı, kum belirgin yavaşlatsın diye (`FIZIK.kumYavaslama`) |
+| Binanın duvarından ve kapıdan sekme (10) | 0,72 | kiremit kenarla aynı (`FIZIK.bordurSekme`) |
+| Sundurma direği ve ışık direğinden sekme | 0,6 | kale direğiyle aynı (`FIZIK.direkSekme`; 10 için Kemal'in 22 Kasım notundaki değer) |
+
+**Nasıl denendi:** `scripts/delik-bot.mjs` telefon boyutunda (390 × 844), dokunmatik olarak ana ekranı, delik listesini, tek deliği
+(5) ve "Oyna" ile on iki deliğin hepsini oynadı: hepsi tamam (1 → 1, 2 → 1, 3 → 1, 4 → 1, 5 → 1, 6 → 1, 7 → 2, 8 → 1, 9 → 1,
+10 → 1, 11 → 1, 14 → 1; oyundaki sonuç hesapla aynı, sapma 0). Bot kusursuz oynar; sayılar zorluğu göstermez. Hesapta tek vuruşta
+giren yol 10'da ve 11'de az (1°'lik yön ve %2'lik güç adımlarıyla taranınca 16 920 vuruşun 51'i ve 47'si; ikisi de en az bir sekme
+ister). `scripts/oyna-bot.mjs` (`?tur=3,1,7`): hepsi tamam, vuruşlar önceki gibi (3 → 1, 1 → 1, 7 → 4). **Gerçek telefonda denenmedi.**
+
+| 10 · başlangıç | 10 · bütün delik | 11 · başlangıç | 11 · bütün delik |
+|---|---|---|---|
+| ![10 başlangıç](ekranlar/oyna-delik-10-baslangic.jpg) | ![10 genel](ekranlar/oyna-delik-10-genel.jpg) | ![11 başlangıç](ekranlar/oyna-delik-11-baslangic.jpg) | ![11 genel](ekranlar/oyna-delik-11-genel.jpg) |
+
 ### 6.5 Öneri havuzu (19 Kasım raporundan)
 
 **Öneri** (Kemal onaylamadı; karara bağlananlar ayrıca yazılı). Dışarıdan gelen rapordaki fikirler. ✓ = prototipte (#7, ana dalda) var; "1. PR'da" =
@@ -1315,7 +1393,7 @@ kamera ve güç PR'ında geliyor.
 Kemal'in kararını bekleyenler.
 
 - **Yeni oynanan deliklerin par'ı** (29 Kasım; 6.4 "Ana ekran ve on delik"): şimdi DENEME, aynı kuralla (2 → 3, 4 → 4, 5 → 2,
-  6 → 3, 8 → 4, 9 → 2, 14 → 4). Seçenekler: (a) bu kural kalsın, (b) Kemal oynadıktan sonra delik delik söyler.
+  6 → 3, 8 → 4, 9 → 2, 14 → 4; PR #17 ile 10 → 3, 11 → 3). Seçenekler: (a) bu kural kalsın, (b) Kemal oynadıktan sonra delik delik söyler.
 - **14. delikte süzgece eğim** (29 Kasım): belgede değeri yok, oyunda zemin düz. Seçenekler: (a) düz kalsın, (b) hafif eğim
   (değeri Kemal denedikten sonra).
 - **8. delik zor mu?** (29 Kasım): hesapta oluk boyunca orta güçte vurulan top çoğu açıda köşeden köprüye dönüp tek vuruşta
@@ -1335,7 +1413,17 @@ Kemal'in kararını bekleyenler.
   direğin üstüne inen kol (6), uzun oluk (8), bankların ölçüsü ve yeri (9). Hepsi DENEME; uygun mu, Kemal'in kararı.
 - ~~Huni, sulama başlığı, baraj mankeni kalsın mı?~~ Cevaplandı (Kemal, 19 Kasım): kalsın, gerçeğe yakın (4.8).
 - ~~3B model eksikleri (çim basamağı, orta yuvarlak, yaylar, noktalar, köşe bayrakları)~~ Düzeltildi (19 Kasım; model).
-- **Kalan 8 deliğin adım sırası** (4.9): öneri; Kemal değiştirebilir.
+- **Adım 3'ün soruları** (29 Kasım; 4.8):
+  1. **11. delikte kum kalsın mı?** (a) kalsın (öneri; eski planda vardı, kum ilk kez burada gelir); (b) kum yerine direğin dibinde
+     beton temel kaidesi (gerçek ışık direklerinde olur; bulmaca aynı, top yavaşlamaz, seker); (c) yalnız direk. Oyunda şimdilik (a):
+     kum yavaşlatır (2,5 m/s², DENEME; 6.4 "10 ve 11 oynanır").
+  2. **10. delikte çatının altındaki top oyunda nasıl görünsün?** (a) engel şeffaflığı, bugünkü pencere (6.4; opaklık 0,25, öneri);
+     (b) sundurmanın çatısı bu delikte hep yarı saydam (makette olduğu gibi); (c) top çatının altında hiç görünmesin (yalnız ok
+     ve küçük plan). Oyunda şimdilik (b) gibi kuruldu (makettekiyle aynı); (a)'nın görüntüsü:
+     `ekranlar/oyna-delik-10-cati-secenek-a.jpg` (çatı pistin çoğunu örtüyor). Karar Kemal'in.
+  3. **Sundurmanın direkleri:** 19 Kasım'da "2 m direkli" denmişti; modelde direkler 2,5 m boyunda, sundurma duvardan 2,15 m
+     çıkıyor. (a) model böyle kalsın (öneri); (b) direkler 2 m olsun (3B iş; deliğin bulmacası değişmez).
+- **Kalan 6 deliğin adım sırası** (4.9): öneri; Kemal değiştirebilir.
 - **İki parmakla yakınlaştırma ve çevirmenin sınırları:** DENEME, ilk delik denemesinde. 19 Kasım: en uzak 25'e indi;
   engel şeffaflığının süresi (0,3 sn) ve penceresi (110 piksel) de DENEME (6.4). Opaklık (0,25), başlangıç yakınlığı
   (200) ve halka rengi seçimi karar (Kemal, 19 Kasım).
@@ -1437,14 +1525,16 @@ ekranına karışmaz. Görüntüler iPhone 13 boyutunda çekildi.
    **29 Kasım: gerçek ekran oldu** (6.4 "Ana ekran ve on delik"); maket olduğu gibi duruyor.
 2. **Tur seçimi** (`?maket=tur-secimi`): Stadyum turu kartı 3B statın küçük görüntüsüyle; sonraki turlar
    kilitli, yer tutucu (açılma kuralı [Kemal]).
-3. **Delik ekranı** (`?maket=delik&no=1`–`9`, `14`): **18 Kasım'da yeniden yapıldı.**
-   Yeni dille çizilen on delik (4.8). Üstteki numara şeridi on deliği gösterir; zemin yazısı sahnenin sol üst köşesinde. Kamera topun yanında; top ve delik gerçek ölçüde. Delik ekranda değilse kenarda ok ve uzaklığı,
+3. **Delik ekranı** (`?maket=delik&no=1`–`11`, `14`): **18 Kasım'da yeniden yapıldı.**
+   Yeni dille çizilen on iki delik (4.8). Üstteki numara şeridi on iki deliği gösterir; zemin yazısı sahnenin sol üst köşesinde. Kamera topun yanında; top ve delik gerçek ölçüde. Delik ekranda değilse kenarda ok ve uzaklığı,
    köşede deliğin tamamını gösteren küçük plan. Zemin yerin kendi zemini, kenar kiremit ince bordür.
 4. **Atış ve nişan** (`?maket=atis&no=…`, aynı numaralar): kamera topa daha da yaklaşır; parmakla geri çekme
    göstergesi, kiremit kesik nişan çizgisi, topun çevresinde güç halkası. 2 ve 4'te atış ekranı ikinci
    vuruşun anıdır (top deliğin ya da dönüşün yakınında), yerin eşyası görünsün diye.
    6 ve 8'de de atış ekranı ikinci vuruşun anıdır (6: dar yanda, nişan dar yan boyunca; 6'da kamera sahadan bakar ki korkuluğun borusu topu örtmesin; 8: köprünün üstü); 9'da ilk vuruş (nişan iki bankın arasına).
-   Ayrıca **üstten şema** (`?maket=sema&no=…`; `no=0` on deliğin stattaki yeri): ölçü çizgili.
+   10 ve 11'de ilk vuruş: 10'da nişan direğin yanından binanın duvarına (kamera nişanın arkasından; sundurmanın ve binanın çatısı
+   makette yarı saydam), 11'de nişan dar ağızdan geniş yerin yan kenarına (kamera biraz doğudan, direk deliği örtmesin).
+   Ayrıca **üstten şema** (`?maket=sema&no=…`; `no=0` on iki deliğin stattaki yeri): ölçü çizgili.
 5. **Skor kartı** (`?maket=skor-karti`): 18 deliğin listesi (plandaki yerleriyle), vuruşlar "–", DENEME.
 6. **Tur sonu** (`?maket=tur-sonu`): toplam vuruş "–", ayın turu ilerlemesi (18 parça, boş), ayın pulu yer
    tutucusu ve 3+1 pul dizisi.
@@ -1459,6 +1549,13 @@ Eski 3. ve 4. maket (büyük krem pist) 18 Kasım'da kaldırıldı.
 | 1 · Ana ekran | 2 · Tur seçimi | 5 · Skor kartı |
 | ![Tur sonu](ekranlar/maket-6-tur-sonu.png) | | |
 | 6 · Tur sonu | | |
+
+Adım 3 (29 Kasım; kulüp binasının sundurması, ışık direği): üstte delik ekranı, altta atış ekranı.
+
+| 10 · Kulüp binası | 11 · Işık direği, kum |
+|---|---|
+| ![10 delik](ekranlar/ornek-delik-10-delik.png) | ![11 delik](ekranlar/ornek-delik-11-delik.png) |
+| ![10 atış](ekranlar/ornek-delik-10-atis.png) | ![11 atış](ekranlar/ornek-delik-11-atis.png) |
 
 Adım 2 (19 Kasım; açık tribünün önü, köprü, koridor): üstte delik ekranı, altta atış ekranı.
 

@@ -106,6 +106,44 @@ export const MODEL = {
   // Taşlar tek tek, boyları 2,2–2,5 m arasında değişir. Tribünle arasındaki toprak koridor 3,1 m.
   tasDuvarIcZ: -71.5,
   tasDuvarDisZ: -72,
+  // --- Adım 3 (delik 10, 11) için ölçülenler (model, 19 Kasım sürümü; Kems-Ajans #182)
+  // Kulüp binası: B ucunda, açık tribün yanındaki köşe. Saha yüzündeki duvar x = 95, arkası 102; z -62 … -50; boy 3,4.
+  binaOnX: 95,
+  binaArkaX: 102,
+  binaZ0: -62,
+  binaZ1: -50,
+  binaYukseklik: 3.4,
+  // Saha yüzündeki kapı (mavi): z -56,6 … -55,2 (en 1,4 m), boy 2,2 m; duvarla bir hizada.
+  kapiZ0: -56.6,
+  kapiZ1: -55.2,
+  // Sundurma: binanın saha yüzünde, bütün boyunca. Dört direk, 0,2 × 0,2 m, boyları 2,5 m; aralarında 3,8–3,9 m.
+  // Direklerin iç yüzü ile binanın duvarı arası 1,8 m.
+  sundurmaDirekX0: 93.0,
+  sundurmaDirekX1: 93.2,
+  sundurmaDirekleriZ: [-61.8, -57.9, -54.1, -50.2],
+  sundurmaDirekBoy: 2.5,
+  // Sundurmanın çatısı: duvardan 2,15 m çıkar (x 92,85 … 95), z -62,1 … -49,9; altı dış kenarda 2,47, duvarda 2,90; kalınlık 0,12.
+  sundurmaCatiX: 92.85,
+  sundurmaCatiZ0: -62.1,
+  sundurmaCatiZ1: -49.9,
+  sundurmaCatiAltDis: 2.47,
+  sundurmaCatiAltDuvar: 2.9,
+  sundurmaCatiKalinlik: 0.12,
+  // Sahayı saran çim B ucunda x = 94'te, kapalı tribün yanında z = 4'te biter; ötesi toprak (taş duvara kadar).
+  cevreCimBUcuX: 94,
+  cevreCimKapaliZ: 4,
+  // Işık direkleri: dört köşede, 0,6 × 0,6 m beton gövde, 22 m (tepede dört fener). B ucunda kapalı tribün yanındaki: (97, 8).
+  isikDirekleri: [
+    [-7, -66],
+    [-7, 8],
+    [97, -66],
+    [97, 8],
+  ],
+  isikDirekEn: 0.6,
+  isikDirekBoy: 22,
+  // Taş duvarın B ucundaki iç yüzü (x) ve kapalı tribün arkasındaki iç yüzü (z).
+  tasDuvarBIcX: 103.5,
+  tasDuvarKapaliIcZ: 17.5,
 } as const;
 // Tribün basamağı için dış kaynak (standart) bu oturumda doğrulanamadı; ölçü modelin kendisinden.
 
@@ -167,6 +205,13 @@ export const DENEME = {
   kosePahDar: 0.6, // 4. delik: pist 0,90 m'ye inince eğik kenarın iki yana boyu
   koridorCepBoy: 2.2, // 9. delik: tribünün köşesinden sonraki cebin boyu (x) ve derinliği (z)
   koridorCepDerinlik: 1.4,
+  // Adım 3 (delik 10, 11). Hepsi kaynaksız, Kemal onaylamadı.
+  sundurmaPistEn: 2.5, // 10: pistin eni, dış kenardan binanın duvarına (iki beton pist eni); direklerin dışında 0,47 m kalır
+  sundurmaBaslangicPayi: 0.8, // 10: başlangıç direklerin hattında, köşedeki direkten (z -50,2) 0,8 m ileride
+  sundurmaDelikArkasi: 0.8, // 10: delik direklerin hattında, başlangıçtan sayınca üçüncü direğin (z -57,9) 0,8 m arkasında
+  isikGenisEn: 2.5, // 11: pistin direğin çevresinde genişleyen ortası (iki beton pist eni)
+  isikGenisBoy: 2.8, // 11: genişleyen ortanın düz kısmı (iki yanında 45° genişleme)
+  kumYaricap: 0.85, // 11: direğin dibindeki kumun yarıçapı (kum topu yavaşlatır; yavaşlatma oyuna girince, DENEME)
   // Atış işaretleri (yerde): güç halkası ve nişan çizgisi
   gucHalkasiIc: 0.085,
   gucHalkasiDis: 0.11,

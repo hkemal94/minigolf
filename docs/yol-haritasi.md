@@ -5,6 +5,20 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## 10 ve 11 oynanır (29 Kasım 2026; öneri, PR #17, `ajans/delikler-adim-3`)
+
+Ana dal (PR #18) bu dala alındı; adım 3'te çizilen 10 ve 11 oynanır listesine girdi. Tur ve delik listesi kendiliğinden on iki
+deliğe çıktı: "Oyna" 1–11 ve 14'ü sırayla oynatır (üstte "1 / 12"), ana ekranda "Oynanabilir: 12 / 18 delik", "Delikler 1–11 · 14".
+**10 (kulüp binası):** zemin çim, binanın dibinde toprak; binanın duvarı kenar gibi seker (kapı duvardan 3 cm taşar), öbür üç yan
+kiremit kenar; sundurmanın direkleri çarpışan engel (Kemal, 22 Kasım; sekme 0,6, DENEME). Sundurmanın ve binanın çatısı oyunda
+da makettekiyle aynı yarı saydam (7. bölümdeki soru açık; seçenek (a) görüntüsü galeride). **11 (ışık direği):** zemin toprak;
+direğin gövdesi (modelde 0,6 × 0,6 m) engel; dibindeki kum topu yavaşlatır (2,5 m/s², DENEME; fizik çözücüsü değişmedi, kum
+toprağın üstünde aynı düzeyde ayrı bir zemin parçası). Par ikisinde de 3 (orta → 3; DENEME, aynı kural).
+Bot (`scripts/delik-bot.mjs`): ana ekran, delik listesi, tek delik (5) ve on iki deliğin hepsi deliğe girdi; hepsi tamam (vuruşlar
+1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1; bot kusursuz oynar, zorluğu göstermez). Eski bot (`?tur=3,1,7`) önceki gibi (3 → 1, 1 → 1, 7 → 4).
+**Gerçek telefonda denenmedi.** Görüntüler: `docs/ekranlar/oyna-delik-10-baslangic.jpg`, `oyna-delik-10-genel.jpg`,
+`oyna-delik-11-baslangic.jpg`, `oyna-delik-11-genel.jpg`, `oyna-delik-10-cati-secenek-a.jpg`.
+
 ## Ana ekran ve on delik (29 Kasım 2026; öneri, PR #18, `ajans/menu-ve-delikler`)
 
 Kemal'in isteği: "Ben sadece 3 delikte oynayabiliyorum ve bir menü yapısı yok" (seçtiği: ikisi birlikte; iki giriş de olsun).
@@ -123,6 +137,18 @@ iç kesit, sundurma yakın, sokak kapısı. Oyun ekranında değişen bir şey y
 **Karar (Kemal, 22 Kasım):** 10. delikte sundurmanın direkleri engel: top direğe çarpıp seker (belge 10. delik).
 Delik adım 3'te kurulurken direkler çarpışan engel olarak eklenir (sekme oranı şimdilik direkle aynı, 0,6; DENEME).
 
+## Adım 3 · delik 10 ve 11 yeni dille (29 Kasım 2026; öneri, PR #17, `ajans/delikler-adim-3`)
+
+B ucundaki iki delik yeni dille çizildi. **10 (kulüp binası):** pist sundurmanın altında, direklerin hattında; bir yanı binanın
+duvarı. Sundurmanın direkleri engel (Kemal, 22 Kasım; oyuna girince sekme 0,6, DENEME). Delik başlangıçtan sayınca üçüncü
+direğin arkasında; binanın duvarından bir kez sekip dönülür. Makette sundurmanın ve binanın çatısı yarı saydam (model dosyası
+değişmedi). **11 (ışık direği):** dar pist (0,90 m) direğin çevresinde 2,5 m'ye genişler; dibinde kum (DENEME, eski planda
+vardı); yan kenardan bir kez sekip dar çıkışa. Maketler `?maket=delik|atis|sema&no=10|11`; yerleşim şeması (`no=0`) ve delik
+planı on iki deliği gösterir, kalan 6 "yeniden çizilecek". Pistin eni, başlangıç ve deliğin yeri, kumun ölçüsü DENEME; bina,
+sundurma, direkler ve ışık direği modelden ölçüldü. Üç soru tasarım belgesinin 7. bölümünde (kum, çatının altındaki top,
+direklerin boyu). Önceki yerleşim ve plan `docs/galeri/eski/adim-3-oncesi/` altında. Oynanış aynı PR'da geldi (yukarıda "10 ve 11
+oynanır"); gerçek telefonda denenmedi.
+
 ## Neredeyiz
 
 - 16 Kasım 2026 (PR #1, birleşti): iskelet. Dikey tek ekran: üstte ince şerit (oyunun adı
@@ -202,12 +228,12 @@ Delik adım 3'te kurulurken direkler çarpışan engel olarak eklenir (sekme ora
 
 ## Sıradaki
 
-1. **Kalan 8 delik yeni dille** (karar: Kemal, 18 Kasım; sıra öneri, tasarım belgesi 4.9). Her adım tek
+1. **Kalan 6 delik yeni dille** (karar: Kemal, 18 Kasım; sıra öneri, tasarım belgesi 4.9). Her adım tek
    PR (şema, delik ve atış maketi, tarif); bir sonraki adım Kemal bir öncekini gördükten sonra:
    - Adım 1: **1, 2, 4, 5** (saha, çim). Bitti (PR #4 birleşti).
    - Adım 2: **6, 8, 9** (açık tribünün önü, koridor köprüsü, duvar içi koridor). Bitti (PR #6 birleşti).
-   - Adım 3: **10, 11** (kulüp binası, ışık direği). 10. delik kulüp binasının sundurmasının altında (Kemal,
-     19 Kasım; bina açık tribün köşesinde, yeni modelde var).
+   - Adım 3: **10, 11** (kulüp binası, ışık direği). Çizildi (29 Kasım; öneri, PR #17); Kemal'in bakması
+     bekleniyor. Sorular: 11'de kum, 10'da çatının altındaki top, sundurma direklerinin boyu (tasarım belgesi 7. bölüm).
    - Adım 4: **12, 13, 15** (tünel, soyunma odası, kapı; yerler modelde yok, kodla çizilir).
    - Adım 5: **16, 17, 18** (kapalı tribün, bayrak direği, final; hareketli engeller en son).
 2. **Kemal'in bakması bekleniyor:** zorluk düzeltmesindeki yeni yerleşimler ve saha kenarı bankları (DENEME; tasarım
@@ -217,12 +243,13 @@ Delik adım 3'te kurulurken direkler çarpışan engel olarak eklenir (sekme ora
    (yeri karar, Kemal 16 Kasım; 3B iş). Makette o zamana kadar kodla çizilir.
 4. **İlk delik denemesi:** yapıldı (PR #7 birleşti; yukarıda "Oynanabilir prototip"): 3, 1 ve 7. delik oynanıyor.
    29 Kasım: yeni dille çizilen on delik oynanıyor, ana ekran ve delik listesiyle (yukarıda "Ana ekran ve on delik").
+   10 ve 11 de oynanır (öneri, PR #17): on iki delik.
    Kemal telefonda dener; DENEME değerleri (güç sınırı, çimin hızı, sekme, kamera, dışarı çıkma kuralı) onun
    denemesinden sonra ayarlanır. Eksik kalan: geri al, kaldığı yerden devam.
    Par, yıldız eşikleri ve rozetler karara bağlandı (Kemal, 19 Kasım; PR #14); rozetlerin adları [Kemal]. Kutlama ve
    kuşların sayıları DENEME. Uzaktaki insanlar bir müddet kapalı; ileride dönülür.
-5. Sonraki delikler oynanışa, delik delik; her biri Kemal denedikten sonra; hareketliler en son. 10 ve 11 çizilince
-   (adım 3) oynanır listesine eklenir (`src/oyun/dunya.ts` → `OYNANABILIR`).
+5. Sonraki delikler oynanışa, delik delik; her biri Kemal denedikten sonra; hareketliler en son. 10 ve 11 oynanır
+   listesinde (PR #17; `src/oyun/dunya.ts` → `OYNANABILIR`); 12, 13, 15–18 yeni dille çizilince eklenir.
 
 ## Sona kalanlar
 

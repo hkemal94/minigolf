@@ -2,7 +2,8 @@ import type { MetinAnahtari } from '../metinler';
 import { IFAB, WMF, MODEL, DENEME, ESYA, KARAR, TOP_YARICAP } from './olculer';
 
 // YENİ DİLLE DELİKLER (öneri; Kemal, 18 Kasım 2026): önce üç örnek (3, 7, 14), sonra adım adım öbürleri
-// (tasarım belgesi 4.9). Adım 1: 1, 2, 4, 5 (saha, çim). Adım 2: 6, 8, 9 (açık tribünün önü, köprü, koridor). Pist gerçek minigolf ölçüsünde,
+// (tasarım belgesi 4.9). Adım 1: 1, 2, 4, 5 (saha, çim). Adım 2: 6, 8, 9 (açık tribünün önü, köprü, koridor).
+// Adım 3: 10, 11 (kulüp binasının sundurması, ışık direği). Pist gerçek minigolf ölçüsünde,
 // zemin mekânın kendi zemini, sınır ince bordür; bulmacayı yerin şekli, eğimi ve eşyası kurar.
 // Koordinatlar 3B modelin koordinatları (x, z; metre). Aynı veri hem 3B makette hem üstten şemada kullanılır.
 
@@ -24,8 +25,12 @@ export type OrnekDelik = {
   cukur: N3;
   // Şemada: çerçeve, zemin çizgileri, eşyalar
   cerceve: Dikdortgen;
-  cizgiler: { a: N2; b: N2; tur: 'saha' | 'basamak' | 'merdiven' | 'ag' | 'korkuluk' }[];
-  kutular: (Dikdortgen & { tur: 'direk' | 'koltuk' | 'koltukAcik' | 'bolme' | 'duvar' | 'tas' | 'merdivenTas' | 'ayak' | 'huni' | 'sulama' | 'manken' | 'bank' | 'bankAyak' })[];
+  // cati: üstü kapalı yerin kenarı (10. delikte sundurmanın çatısı; şemada kesik çizgi).
+  cizgiler: { a: N2; b: N2; tur: 'saha' | 'basamak' | 'merdiven' | 'ag' | 'korkuluk' | 'cati' }[];
+  // Adım 3: sundurmaDirek (10; oyuna girince direk gibi seker, Kemal 22 Kasım), isikDirek (11), bina ve kapi (10).
+  kutular: (Dikdortgen & {
+    tur: 'direk' | 'koltuk' | 'koltukAcik' | 'bolme' | 'duvar' | 'tas' | 'merdivenTas' | 'ayak' | 'huni' | 'sulama' | 'manken' | 'bank' | 'bankAyak' | 'sundurmaDirek' | 'isikDirek' | 'bina' | 'kapi';
+  })[];
   // Şemada zeminin parçaları (çim, toprak, beton, köprü): çerçevenin rengi tek zemine yetmediğinde.
   alanlar?: (Dikdortgen & { renk: string })[];
   // Kenarı olmayan pist sınırı (köprünün yanları): şemada ve küçük planda kesik kiremit çizgi.
@@ -33,6 +38,8 @@ export type OrnekDelik = {
   // Deliğin dış çizgisi (yerleşim şemasında kiremit biçim); yoksa ilk bordür.
   dis?: N2[];
   birikinti?: { n: N2; r: number };
+  // Kum (11. delik): direğin dibinde yuvarlak; topu yavaşlatır (DENEME).
+  kum?: { n: N2; r: number };
   // Yere boyanmış yuvarlak işaretler (penaltı noktası)
   noktalar?: { n: N2; r: number }[];
   // Önerilen yol (şemada kesik lacivert çizgi; oynanışta çizilmez). İkincisi varsa: başka bir örnek yol.
@@ -750,7 +757,148 @@ const koridor: OrnekDelik = {
   atis: { top: [ara9[0], 0, ara9[1]], yon: yon9, boy: 1.2 },
 };
 
-// Tur sırasıyla. Yeni dille çizilen delikler: 1–9 ve 14; kalan 8 delik eski dilde.
-export const ORNEK_DELIKLER: OrnekDelik[] = [ortaYuvarlak, kenarCizgisi, kale, koseDeligi, penalti, tribunOnu, tribun, kopru, koridor, dus];
+// ---------- 10 · Kulüp binası: sundurmanın altında, direklerin hattında; binanın duvarından sekip direğin arkasına ----------
+// Yer karar (Kemal, 19 Kasım 2026: sundurmanın altında). Direkler engel (Kemal, 22 Kasım 2026: top direğe çarpıp seker;
+// oyuna girince sekme direkle aynı, 0,6, DENEME). Pistin eni, başlangıcın ve deliğin yeri DENEME.
+// Bina, kapı, direkler ve çatı modelden; zemin modelden: direklerin altı çim, binanın dibinde 1 m toprak.
+// Oyun yönü -z: binanın kuzey ucundan (köşedeki direğin yanından) güneye, sundurma boyunca.
+export const SUNDURMA_DIREKLERI = MODEL.sundurmaDirekleriZ; // -61,8 · -57,9 · -54,1 · -50,2
+const xDirek = (MODEL.sundurmaDirekX0 + MODEL.sundurmaDirekX1) / 2; // 93,1
+const xDuvar = MODEL.binaOnX; // 95
+const xDis10 = xDuvar - DENEME.sundurmaPistEn; // 92,5: pistin dış kenarı
+const bas10: N2 = [xDirek, SUNDURMA_DIREKLERI[3] - DENEME.sundurmaBaslangicPayi]; // (93,1, -51)
+const cukur10: N2 = [xDirek, SUNDURMA_DIREKLERI[1] - DENEME.sundurmaDelikArkasi]; // (93,1, -58,7)
+const z10a = bas10[1] + DENEME.baslangicPayi; // başlangıç ucu (kuzey)
+const z10b = cukur10[1] - DENEME.delikPayi; // delik ucu (güney)
+// Önerilen yol: binanın duvarından tek sekme. Başlangıç ve delik aynı hatta: sekme tam ortada.
+const xSek10 = xDuvar - TOP_YARICAP;
+const sek10: N2 = [xSek10, (bas10[1] + cukur10[1]) / 2];
+const c10 = { x0: 90.85, x1: 96.4, z0: -59.75, z1: -49.45 };
+const yd = (MODEL.sundurmaDirekX1 - MODEL.sundurmaDirekX0) / 2;
+const yon10 = ((): N2 => {
+  const dx = sek10[0] - bas10[0];
+  const dz = sek10[1] - bas10[1];
+  const b = Math.hypot(dx, dz);
+  return [dx / b, dz / b];
+})();
+
+const kulupBinasi: OrnekDelik = {
+  no: 10,
+  zorluk: 'maket.zorluk.orta',
+  eksen: '-z',
+  // Bir yanı binanın duvarı (yerin kendi duvarı: kenar konmaz); öbür üç yanda kiremit kenar.
+  bordurler: [
+    {
+      y: 0,
+      noktalar: [
+        [xDuvar, z10a],
+        [xDis10, z10a],
+        [xDis10, z10b],
+        [xDuvar, z10b],
+      ],
+    },
+  ],
+  baslangic: [bas10[0], 0, bas10[1]],
+  cukur: [cukur10[0], 0, cukur10[1]],
+  cerceve: c10,
+  alanlar: [
+    { renk: '#7E9A55', x0: c10.x0, x1: MODEL.cevreCimBUcuX, z0: c10.z0, z1: c10.z1 }, // çim
+    { renk: '#BDB09A', x0: MODEL.cevreCimBUcuX, x1: c10.x1, z0: c10.z0, z1: c10.z1 }, // binanın dibinde toprak
+  ],
+  cizgiler: [
+    { a: [MODEL.sundurmaCatiX, c10.z0], b: [MODEL.sundurmaCatiX, MODEL.sundurmaCatiZ1], tur: 'cati' },
+    { a: [MODEL.sundurmaCatiX, MODEL.sundurmaCatiZ1], b: [xDuvar, MODEL.sundurmaCatiZ1], tur: 'cati' },
+  ],
+  kutular: [
+    { tur: 'bina', x0: xDuvar, x1: c10.x1, z0: c10.z0, z1: MODEL.binaZ1 },
+    { tur: 'kapi', x0: xDuvar - 0.03, x1: xDuvar + 0.09, z0: MODEL.kapiZ0, z1: MODEL.kapiZ1 },
+    ...SUNDURMA_DIREKLERI.filter((z) => z > c10.z0 && z < c10.z1).map((z) => ({ tur: 'sundurmaDirek' as const, x0: MODEL.sundurmaDirekX0, x1: MODEL.sundurmaDirekX1, z0: z - yd, z1: z + yd })),
+  ],
+  yollar: [[bas10, sek10, cukur10]],
+  olculer: [
+    { a: [xDis10, z10b], b: [xDuvar, z10b], kaydir: -0.4, deger: DENEME.sundurmaPistEn, kaynak: 'deneme' },
+    { a: [xDis10, z10b], b: [xDis10, z10a], kaydir: 0.45, deger: z10a - z10b, kaynak: 'deneme' },
+    { a: [xDirek, SUNDURMA_DIREKLERI[1]], b: [xDirek, SUNDURMA_DIREKLERI[2]], kaydir: -1.05, deger: SUNDURMA_DIREKLERI[2] - SUNDURMA_DIREKLERI[1], kaynak: 'model' },
+    { a: [MODEL.sundurmaDirekX1, SUNDURMA_DIREKLERI[2]], b: [xDuvar, SUNDURMA_DIREKLERI[2]], kaydir: 0.3, deger: xDuvar - MODEL.sundurmaDirekX1, kaynak: 'model' },
+  ],
+  etiketler: [
+    { n: [95.7, -53.6], metin: 'maket.yerlesim.kulupBinasi', hiza: 'orta' },
+    { n: [xDuvar + 0.2, (MODEL.kapiZ0 + MODEL.kapiZ1) / 2 + 0.07], metin: 'maket.sema.kapi', hiza: 'sol' },
+    { n: [MODEL.sundurmaDirekX0 - 0.1, SUNDURMA_DIREKLERI[1] + 0.07], metin: 'maket.sema.sundurmaDiregi', hiza: 'sag' },
+    { n: [xSek10 - 0.12, sek10[1] - 0.3], metin: 'maket.sema.duvardanSekme', hiza: 'sag' },
+    { n: [xDirek - 0.15, cukur10[1] + 0.45], metin: 'maket.sema.direginArkasi', hiza: 'sag' },
+    { n: [93.3, -49.6], metin: 'maket.sema.sundurmaCatisi', hiza: 'sol' },
+    { n: [91.45, -51.6], metin: 'maket.sema.cim', hiza: 'orta' },
+    { n: [94.5, -52.2], metin: 'maket.sema.toprak', hiza: 'orta' },
+  ],
+  // Atış anı: ilk vuruş; nişan direğin yanından binanın duvarına
+  atis: { top: [bas10[0], 0, bas10[1]], yon: yon10, boy: 1.2 },
+};
+
+// ---------- 11 · Işık direği: dar pist direğin çevresinde genişler; dibinde kum, yan kenardan sekip dar çıkışa ----------
+// Yer: B ucunda, kapalı tribün yanındaki köşenin ışık direği (model); zemin toprak. Kum ve pistin biçimi DENEME
+// (kum eski planda vardı: 4.4, 4.5; Kemal onaylamadı). Pistin dar yeri minyatür norm pistin eni (0,90 m, WMF).
+export const ISIK_DIREGI: N2 = [MODEL.isikDirekleri[3][0], MODEL.isikDirekleri[3][1]]; // (97, 8)
+const [xI, zI] = ISIK_DIREGI;
+const yDar = WMF.minyaturEn / 2; // 0,45
+const yGenis = DENEME.isikGenisEn / 2; // 1,25
+const zGenis0 = zI - DENEME.isikGenisBoy / 2; // düz geniş kısmın başı
+const zGenis1 = zI + DENEME.isikGenisBoy / 2;
+const zBoyun0 = zGenis0 - (yGenis - yDar); // 45° genişleme
+const zBoyun1 = zGenis1 + (yGenis - yDar);
+const bas11: N2 = [xI, zI - WMF.minyaturBoy / 2]; // yolun boyu 6,25 m (minyatür norm pist)
+const cukur11: N2 = [xI, zI + WMF.minyaturBoy / 2];
+const z11a = bas11[1] - DENEME.baslangicPayi;
+const z11b = cukur11[1] + DENEME.delikPayi;
+// Önerilen yol: geniş yerin yan kenarından tek sekme (direğin yanından, kumun dışından).
+const xSek11 = xI + yGenis - DENEME.bordurEn / 2 - TOP_YARICAP;
+const sek11: N2 = [xSek11, zI];
+const c11 = { x0: 95.15, x1: 98.85, z0: 3.75, z1: 12.15 };
+const yi = MODEL.isikDirekEn / 2;
+const yon11 = ((): N2 => {
+  const dx = sek11[0] - bas11[0];
+  const dz = sek11[1] - bas11[1];
+  const b = Math.hypot(dx, dz);
+  return [dx / b, dz / b];
+})();
+const kenar11 = (s: 1 | -1): N2[] => [
+  [xI + s * yDar, z11a],
+  [xI + s * yDar, zBoyun0],
+  [xI + s * yGenis, zGenis0],
+  [xI + s * yGenis, zGenis1],
+  [xI + s * yDar, zBoyun1],
+  [xI + s * yDar, z11b],
+];
+
+const isikDiregi: OrnekDelik = {
+  no: 11,
+  zorluk: 'maket.zorluk.orta',
+  eksen: 'z',
+  bordurler: [{ y: 0, noktalar: [...kenar11(-1), ...kenar11(1).reverse(), kenar11(-1)[0]] }],
+  baslangic: [bas11[0], 0, bas11[1]],
+  cukur: [cukur11[0], 0, cukur11[1]],
+  cerceve: c11,
+  cizgiler: [],
+  kutular: [{ tur: 'isikDirek', x0: xI - yi, x1: xI + yi, z0: zI - yi, z1: zI + yi }],
+  kum: { n: ISIK_DIREGI, r: DENEME.kumYaricap },
+  yollar: [[bas11, sek11, cukur11]],
+  olculer: [
+    { a: [xI - yDar, z11a], b: [xI + yDar, z11a], kaydir: -0.4, deger: WMF.minyaturEn, kaynak: 'wmf' },
+    { a: [xI - yGenis, zGenis1], b: [xI + yGenis, zGenis1], kaydir: -0.0, deger: DENEME.isikGenisEn, kaynak: 'deneme' },
+    { a: [xI - yGenis, bas11[1]], b: [xI - yGenis, cukur11[1]], kaydir: 0.35, deger: WMF.minyaturBoy, kaynak: 'wmf' },
+  ],
+  etiketler: [
+    { n: [xI, zI - yi - 0.2], metin: 'maket.sema.isikDiregi', hiza: 'orta' },
+    { n: [xI, zI + DENEME.kumYaricap - 0.18], metin: 'maket.sema.kum', hiza: 'orta' },
+    { n: [xSek11 - 0.05, zI + 0.55], metin: 'maket.sema.yanKenar', hiza: 'sol' },
+    { n: [xI - 0.6, z11a + 0.8], metin: 'maket.sema.darAgiz', hiza: 'sol' },
+    { n: [96.0, 11.6], metin: 'maket.sema.toprak', hiza: 'orta' },
+  ],
+  // Atış anı: ilk vuruş; nişan dar ağızdan geniş yerin yan kenarına
+  atis: { top: [bas11[0], 0, bas11[1]], yon: yon11, boy: 1.2 },
+};
+
+// Tur sırasıyla. Yeni dille çizilen delikler: 1–11 ve 14; kalan 6 delik eski dilde.
+export const ORNEK_DELIKLER: OrnekDelik[] = [ortaYuvarlak, kenarCizgisi, kale, koseDeligi, penalti, tribunOnu, tribun, kopru, koridor, kulupBinasi, isikDiregi, dus];
 export const KALAN_DELIK_SAYISI = 18 - ORNEK_DELIKLER.length;
 export const ornekDelik = (no: number): OrnekDelik => ORNEK_DELIKLER.find((d) => d.no === no) ?? kale;

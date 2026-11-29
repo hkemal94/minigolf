@@ -15,7 +15,7 @@
 </defs>
 <rect width="1200" height="1530" fill="#FAF8F5"/>
 <text x="20" y="42" class="b">Minigolf · Stadyum turu (Dirlik Stadı) · 18 delik</text>
-<text x="20" y="66" class="a">Taslak · 16-11-2026 (not: 19-11-2026) · Oyun Tasarımcısı · Kemal'in 16 Kasım kararları işli · 3B Dirlik Stadı modelinin kuşbakışı düzeni (kaba, ölçeksiz) · ad, sayı yok</text>
+<text x="20" y="66" class="a">Taslak · 16-11-2026 (not: 29-11-2026) · Oyun Tasarımcısı · Kemal'in 16 Kasım kararları işli · 3B Dirlik Stadı modelinin kuşbakışı düzeni (kaba, ölçeksiz) · ad, sayı yok</text>
 
 <!-- Harita: 3B modelin kuşbakışı -->
 <rect x="20" y="84" width="1160" height="572" rx="12" fill="#F3EFE8" stroke="#0E1C4F" stroke-opacity=".3"/>
@@ -88,7 +88,12 @@
 <circle cx="840" cy="140" r="19" fill="none" stroke="#F26B6F" stroke-width="3"/><rect x="826" y="166" width="150" height="32" rx="6" fill="#FAF8F5" stroke="#F26B6F"/><text x="901" y="180" text-anchor="middle">8 · gerçek ölçü</text><text x="901" y="193" text-anchor="middle">köprü 3,1 × 0,6 m</text>
 <circle cx="950" cy="150" r="19" fill="none" stroke="#F26B6F" stroke-width="3"/><rect x="976" y="106" width="150" height="32" rx="6" fill="#FAF8F5" stroke="#F26B6F"/><text x="1051" y="120" text-anchor="middle">9 · gerçek ölçü</text><text x="1051" y="133" text-anchor="middle">koridor eni 3,1 m · taş sırası</text>
 </g>
-<g transform="translate(664,592)"><rect width="496" height="56" rx="8" fill="#F26B6F"/><text x="12" y="18" font-size="11" font-weight="600" fill="#FAF8F5">18 Kasım (Kemal): pist gerçek ölçüde, zemin yerin kendi zemini, delik yere özgü.</text><text x="12" y="33" font-size="11" fill="#FAF8F5">1–9 ve 14 yeni dille, gerçek ölçüde (ornek-delik-N.png, ornek-delikler-yerlesim.png).</text><text x="12" y="48" font-size="11" fill="#FAF8F5">Kalan 8 delik yeniden çizilecek; bu sayfadaki harita ölçeksiz, o kartlar eski dildir.</text></g>
+<!-- 29 Kasım 2026, adım 3: 10, 11 (kulüp binasının sundurması, ışık direği) aynı dille -->
+<g font-size="11" font-weight="600" fill="#0E1C4F">
+<circle cx="1095" cy="220" r="19" fill="none" stroke="#F26B6F" stroke-width="3"/><rect x="1000" y="298" width="150" height="32" rx="6" fill="#FAF8F5" stroke="#F26B6F"/><text x="1075" y="312" text-anchor="middle">10 · gerçek ölçü</text><text x="1075" y="325" text-anchor="middle">sundurma 8,45 × 2,5 m</text>
+<circle cx="1090" cy="570" r="19" fill="none" stroke="#F26B6F" stroke-width="3"/><rect x="940" y="514" width="126" height="32" rx="6" fill="#FAF8F5" stroke="#F26B6F"/><text x="1003" y="528" text-anchor="middle">11 · gerçek ölçü</text><text x="1003" y="541" text-anchor="middle">yol 6,25 m · direk · kum</text>
+</g>
+<g transform="translate(664,592)"><rect width="496" height="56" rx="8" fill="#F26B6F"/><text x="12" y="18" font-size="11" font-weight="600" fill="#FAF8F5">18 Kasım (Kemal): pist gerçek ölçüde, zemin yerin kendi zemini, delik yere özgü.</text><text x="12" y="33" font-size="11" fill="#FAF8F5">1–11 ve 14 yeni dille, gerçek ölçüde (ornek-delik-N.png, ornek-delikler-yerlesim.png).</text><text x="12" y="48" font-size="11" fill="#FAF8F5">Kalan 6 delik yeniden çizilecek; bu sayfadaki harita ölçeksiz, o kartlar eski dildir.</text></g>
 
 </g>
 
@@ -222,25 +227,30 @@
 <g transform="translate(605,972)">
 <rect width="185" height="250" rx="10" class="kart"/>
 <circle cx="20" cy="22" r="12" class="no"/><text x="20" y="26.5" class="not">10</text>
-<text x="38" y="21" class="kb">Kulüp binası</text><text x="38" y="36" class="ks">Pist: düz, ortası kapalı</text>
-<rect x="124" y="80" width="40" height="90" fill="#F26B6F" fill-opacity=".6"/>
-<rect x="66" y="58" width="52" height="140" rx="6" class="pist"/>
-<rect x="58" y="100" width="70" height="46" class="kapali"/>
-<line x1="92" y1="178" x2="92" y2="82" class="nisan"/>
-<use xlink:href="#bas" x="92" y="184"/><use xlink:href="#delik" x="92" y="78"/>
-<text x="12" y="220" class="ks">Öğretir: görünmeyenden geçir</text><text x="12" y="236" class="ks">Zorluk: orta · modelde var</text>
+<text x="38" y="21" class="kb">Kulüp binası</text><text x="38" y="36" class="ks">Pist: sundurma · direk · duvar</text>
+<rect x="70" y="60" width="58" height="138" class="pist"/>
+<rect x="79" y="50" width="49" height="156" class="kapali" fill-opacity=".15"/>
+<rect x="128" y="50" width="34" height="156" fill="#0E1C4F" fill-opacity=".18"/>
+<rect x="126" y="108" width="5" height="16" class="engel" fill-opacity="1"/>
+<text x="134" y="150" class="ks">bina</text><text x="134" y="120" class="ks">kapı</text>
+<g class="engel" fill-opacity="1"><rect x="82" y="77" width="5" height="5"/><rect x="82" y="138" width="5" height="5"/><rect x="82" y="200" width="5" height="5"/></g>
+<text x="24" y="143" class="ks">direk</text><text x="24" y="70" class="ks">çatı</text>
+<path d="M84.5 189L126 128L84.5 67" class="nisan"/>
+<use xlink:href="#bas" x="84.5" y="189"/><use xlink:href="#delik" x="84.5" y="67"/>
+<text x="12" y="220" class="ks">Öğretir: görünmeyenden geçir</text><text x="12" y="236" class="ks">Zorluk: orta · yerler DENEME</text>
 </g>
 <!-- 11 -->
 <g transform="translate(800,972)">
 <rect width="185" height="250" rx="10" class="kart"/>
 <circle cx="20" cy="22" r="12" class="no"/><text x="20" y="26.5" class="not">11</text>
-<text x="38" y="21" class="kb">Işık direği, kum</text><text x="38" y="36" class="ks">Pist: dar, ortası geniş</text>
-<path d="M76 58L108 58L108 98Q126 112 126 128Q126 144 108 158L108 198L76 198L76 158Q58 144 58 128Q58 112 76 98Z" class="pist"/>
-<ellipse cx="92" cy="128" rx="22" ry="18" class="kum"/>
-<circle cx="138" cy="128" r="6" fill="#0E1C4F"/><text x="134" y="150" class="ks">direk</text>
-<line x1="92" y1="72" x2="92" y2="180" class="nisan"/>
-<use xlink:href="#bas" x="92" y="66"/><use xlink:href="#delik" x="92" y="190"/>
-<text x="12" y="220" class="ks">Öğretir: kumda fazla güç</text><text x="12" y="236" class="ks">Zorluk: orta · modelde var</text>
+<text x="38" y="21" class="kb">Işık direği, kum</text><text x="38" y="36" class="ks">Pist: dar · ortası geniş · kum</text>
+<path d="M77.6 198L77.6 170.5L52 154.5L52 98.5L77.6 82.5L77.6 58L106.4 58L106.4 82.5L132 98.5L132 154.5L106.4 170.5L106.4 198Z" class="pist"/>
+<ellipse cx="92" cy="126.5" rx="27" ry="17" class="kum"/>
+<rect x="87" y="121.5" width="10" height="10" fill="#0E1C4F"/>
+<text x="138" y="130" class="ks">direk</text><text x="138" y="143" class="ks">ve kum</text>
+<path d="M92 189L54 126.5L92 64" class="nisan"/>
+<use xlink:href="#bas" x="92" y="189"/><use xlink:href="#delik" x="92" y="64"/>
+<text x="12" y="220" class="ks">Öğretir: kumda fazla güç</text><text x="12" y="236" class="ks">Zorluk: orta · kum DENEME</text>
 </g>
 <!-- 12 -->
 <g transform="translate(995,972)">
@@ -342,15 +352,15 @@
 <g transform="translate(995,710)"><rect x="0" y="0" width="185" height="250" rx="8" fill="none" stroke="#F26B6F" stroke-width="3"/><rect x="30" y="-11" width="150" height="21" rx="6" fill="#F26B6F"/><text x="105" y="3.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FAF8F5">yeni: ornek-delik-6.png</text></g>
 <g transform="translate(215,972)"><rect x="0" y="0" width="185" height="250" rx="8" fill="none" stroke="#F26B6F" stroke-width="3"/><rect x="30" y="-11" width="150" height="21" rx="6" fill="#F26B6F"/><text x="105" y="3.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FAF8F5">yeni: ornek-delik-8.png</text></g>
 <g transform="translate(410,972)"><rect x="0" y="0" width="185" height="250" rx="8" fill="none" stroke="#F26B6F" stroke-width="3"/><rect x="30" y="-11" width="150" height="21" rx="6" fill="#F26B6F"/><text x="105" y="3.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FAF8F5">yeni: ornek-delik-9.png</text></g>
-<!-- Kalan 8 delik: eski dilde, yeniden çizilecek -->
-<g transform="translate(605,972)"><rect x="70" y="-10" width="107" height="19" rx="6" fill="#FAF8F5" stroke="#0E1C4F" stroke-opacity=".45"/><text x="123.5" y="3.5" text-anchor="middle" font-size="10" font-weight="600" fill="#0E1C4F" fill-opacity=".7">yeniden çizilecek</text></g>
-<g transform="translate(800,972)"><rect x="70" y="-10" width="107" height="19" rx="6" fill="#FAF8F5" stroke="#0E1C4F" stroke-opacity=".45"/><text x="123.5" y="3.5" text-anchor="middle" font-size="10" font-weight="600" fill="#0E1C4F" fill-opacity=".7">yeniden çizilecek</text></g>
+<g transform="translate(605,972)"><rect x="0" y="0" width="185" height="250" rx="8" fill="none" stroke="#F26B6F" stroke-width="3"/><rect x="30" y="-11" width="150" height="21" rx="6" fill="#F26B6F"/><text x="105" y="3.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FAF8F5">yeni: ornek-delik-10.png</text></g>
+<g transform="translate(800,972)"><rect x="0" y="0" width="185" height="250" rx="8" fill="none" stroke="#F26B6F" stroke-width="3"/><rect x="30" y="-11" width="150" height="21" rx="6" fill="#F26B6F"/><text x="105" y="3.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FAF8F5">yeni: ornek-delik-11.png</text></g>
+<!-- Kalan 6 delik: eski dilde, yeniden çizilecek -->
 <g transform="translate(995,972)"><rect x="70" y="-10" width="107" height="19" rx="6" fill="#FAF8F5" stroke="#0E1C4F" stroke-opacity=".45"/><text x="123.5" y="3.5" text-anchor="middle" font-size="10" font-weight="600" fill="#0E1C4F" fill-opacity=".7">yeniden çizilecek</text></g>
 <g transform="translate(20,1234)"><rect x="70" y="-10" width="107" height="19" rx="6" fill="#FAF8F5" stroke="#0E1C4F" stroke-opacity=".45"/><text x="123.5" y="3.5" text-anchor="middle" font-size="10" font-weight="600" fill="#0E1C4F" fill-opacity=".7">yeniden çizilecek</text></g>
 <g transform="translate(410,1234)"><rect x="70" y="-10" width="107" height="19" rx="6" fill="#FAF8F5" stroke="#0E1C4F" stroke-opacity=".45"/><text x="123.5" y="3.5" text-anchor="middle" font-size="10" font-weight="600" fill="#0E1C4F" fill-opacity=".7">yeniden çizilecek</text></g>
 <g transform="translate(605,1234)"><rect x="70" y="-10" width="107" height="19" rx="6" fill="#FAF8F5" stroke="#0E1C4F" stroke-opacity=".45"/><text x="123.5" y="3.5" text-anchor="middle" font-size="10" font-weight="600" fill="#0E1C4F" fill-opacity=".7">yeniden çizilecek</text></g>
 <g transform="translate(800,1234)"><rect x="70" y="-10" width="107" height="19" rx="6" fill="#FAF8F5" stroke="#0E1C4F" stroke-opacity=".45"/><text x="123.5" y="3.5" text-anchor="middle" font-size="10" font-weight="600" fill="#0E1C4F" fill-opacity=".7">yeniden çizilecek</text></g>
 <g transform="translate(995,1234)"><rect x="70" y="-10" width="107" height="19" rx="6" fill="#FAF8F5" stroke="#0E1C4F" stroke-opacity=".45"/><text x="123.5" y="3.5" text-anchor="middle" font-size="10" font-weight="600" fill="#0E1C4F" fill-opacity=".7">yeniden çizilecek</text></g>
-<text x="20" y="1506" class="ks">Kartlar: pist kuşbakışı, dikey ekrana göre; ölçeksiz (kiremit çerçeveli 10 kartın ölçülü şeması ornek-delik-N.png). Yerleşim Kems Ajans assetler/3b/binalar/dirlik-stadi.glb önizlemesinden.</text>
+<text x="20" y="1506" class="ks">Kartlar: pist kuşbakışı, dikey ekrana göre; ölçeksiz (kiremit çerçeveli 12 kartın ölçülü şeması ornek-delik-N.png). Yerleşim Kems Ajans assetler/3b/binalar/dirlik-stadi.glb önizlemesinden.</text>
 <text x="20" y="1520" class="ks">Tünel ve soyunma odası (duşlarıyla) modelde yok, eklenecek. Yerleri karar (Kemal, 16 Kasım): kapalı tribünün altı; tünel oradan sahaya açılır. Tur orta yuvarlakta başlar ve biter.</text>
 </svg>

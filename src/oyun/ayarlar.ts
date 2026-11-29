@@ -18,6 +18,9 @@ export const FIZIK = {
   // Kaynağı yok: toprak çimle, karo betonla aynı alındı (29 Kasım 2026); hız farkı denemede.
   toprakYavaslama: 0.55,
   karoYavaslama: 0.4,
+  // DENEME · 11. delikte ışık direğinin dibindeki kumda yavaşlama (m/s²); kaynağı yok (29 Kasım 2026). Kum topu
+  // belirgin yavaşlatsın, kumdan çıkmak daha çok güç istesin diye toprağın birkaç katı alındı; değer denemede.
+  kumYavaslama: 2.5,
   // DENEME · Sekme katsayıları (çarpmadan sonra kalan hızın oranı); kaynağı yok.
   bordurSekme: 0.72,
   direkSekme: 0.6,
