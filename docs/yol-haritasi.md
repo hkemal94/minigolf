@@ -106,7 +106,7 @@ iç kesit, sundurma yakın, sokak kapısı. Oyun ekranında değişen bir şey y
 **Karar (Kemal, 22 Kasım):** 10. delikte sundurmanın direkleri engel: top direğe çarpıp seker (belge 10. delik).
 Delik adım 3'te kurulurken direkler çarpışan engel olarak eklenir (sekme oranı şimdilik direkle aynı, 0,6; DENEME).
 
-## Adım 3 · delik 10 ve 11 yeni dille (29 Kasım 2026; öneri, `ajans/delikler-adim-3`)
+## Adım 3 · delik 10 ve 11 yeni dille (29 Kasım 2026; öneri, PR #17, `ajans/delikler-adim-3`)
 
 B ucundaki iki delik yeni dille çizildi. **10 (kulüp binası):** pist sundurmanın altında, direklerin hattında; bir yanı binanın
 duvarı. Sundurmanın direkleri engel (Kemal, 22 Kasım; oyuna girince sekme 0,6, DENEME). Delik başlangıçtan sayınca üçüncü
@@ -201,7 +201,7 @@ değişmedi); gerçek telefonda denenmedi.
    PR (şema, delik ve atış maketi, tarif); bir sonraki adım Kemal bir öncekini gördükten sonra:
    - Adım 1: **1, 2, 4, 5** (saha, çim). Bitti (PR #4 birleşti).
    - Adım 2: **6, 8, 9** (açık tribünün önü, koridor köprüsü, duvar içi koridor). Bitti (PR #6 birleşti).
-   - Adım 3: **10, 11** (kulüp binası, ışık direği). Çizildi (29 Kasım; öneri, `ajans/delikler-adim-3`); Kemal'in bakması
+   - Adım 3: **10, 11** (kulüp binası, ışık direği). Çizildi (29 Kasım; öneri, PR #17); Kemal'in bakması
      bekleniyor. Sorular: 11'de kum, 10'da çatının altındaki top, sundurma direklerinin boyu (tasarım belgesi 7. bölüm).
    - Adım 4: **12, 13, 15** (tünel, soyunma odası, kapı; yerler modelde yok, kodla çizilir).
    - Adım 5: **16, 17, 18** (kapalı tribün, bayrak direği, final; hareketli engeller en son).
