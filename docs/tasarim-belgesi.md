@@ -1473,7 +1473,7 @@ ister). `scripts/oyna-bot.mjs` (`?tur=3,1,7`): hepsi tamam, vuruşlar önceki gi
 |---|---|---|---|
 | ![10 başlangıç](ekranlar/oyna-delik-10-baslangic.jpg) | ![10 genel](ekranlar/oyna-delik-10-genel.jpg) | ![11 başlangıç](ekranlar/oyna-delik-11-baslangic.jpg) | ![11 genel](ekranlar/oyna-delik-11-genel.jpg) |
 
-**18 delik oynanır: adım 4 ve 5 (29 Kasım; öneri, PR #@PR@, `ajans/delikler-adim-4-5`).** Çizilen altı delik (12, 13, 15, 16, 17, 18)
+**18 delik oynanır: adım 4 ve 5 (29 Kasım; öneri, PR #19, `ajans/delikler-adim-4-5`).** Çizilen altı delik (12, 13, 15, 16, 17, 18)
 aynı kalıpla oynanır listesine girdi (`OYNANABILIR`: 1–18); tur, delik listesi ve ana ekrandaki "Oynanabilir: 18 / 18 delik" kendiliğinden
 değişti; tur sonunda "Bu turda 18 / 18 delik oynandı." yazar. Hareketli engellerin olduğu deliklerde (15–18) üstteki bilgide "Hareketli
 engel bugün sabit" yazar.

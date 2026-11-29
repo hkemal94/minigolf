@@ -5,7 +5,7 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
-## Adım 4 ve 5 · son altı delik, 18 deliğin hepsi oynanır (29 Kasım 2026; öneri, PR #@PR@, `ajans/delikler-adim-4-5`)
+## Adım 4 ve 5 · son altı delik, 18 deliğin hepsi oynanır (29 Kasım 2026; öneri, PR #19, `ajans/delikler-adim-4-5`)
 
 Kemal (29 Kasım): "Tüm deliklerle ilgili belki yorumlarım olacak ama önce oyunun büyük oranda bitmesini istiyorum." Kalan altı delik
 yeni dille çizildi ve aynı PR'da oynanır listesine girdi: tur, delik listesi ve ana ekran kendiliğinden **18 / 18**.
@@ -254,7 +254,7 @@ oynanır"); gerçek telefonda denenmedi.
    - Adım 2: **6, 8, 9** (açık tribünün önü, koridor köprüsü, duvar içi koridor). Bitti (PR #6 birleşti).
    - Adım 3: **10, 11** (kulüp binası, ışık direği). Çizildi (29 Kasım; öneri, PR #17); Kemal'in bakması
      bekleniyor. Sorular: 11'de kum, 10'da çatının altındaki top, sundurma direklerinin boyu (tasarım belgesi 7. bölüm).
-   - Adım 4: **12, 13, 15** (tünel, soyunma odası, kapı). Çizildi ve oynanır (29 Kasım; öneri, PR #@PR@); yerler kodla çizildi.
+   - Adım 4: **12, 13, 15** (tünel, soyunma odası, kapı). Çizildi ve oynanır (29 Kasım; öneri, PR #19); yerler kodla çizildi.
    - Adım 5: **16, 17, 18** (kapalı tribün, bayrak direği, final). Çizildi ve oynanır (aynı PR); hareketli engeller bugün sabit.
 2. **Kemal'in bakması bekleniyor:** zorluk düzeltmesindeki yeni yerleşimler ve saha kenarı bankları (DENEME; tasarım
    belgesi 7. bölüm). Köprü (karar: kenarsız düz beton, 0,6 m) ve arka duvardaki geçit modele eklenir (3B iş; makette
@@ -268,7 +268,7 @@ oynanır"); gerçek telefonda denenmedi.
    denemesinden sonra ayarlanır. Eksik kalan: geri al, kaldığı yerden devam.
    Par, yıldız eşikleri ve rozetler karara bağlandı (Kemal, 19 Kasım; PR #14); rozetlerin adları [Kemal]. Kutlama ve
    kuşların sayıları DENEME. Uzaktaki insanlar bir müddet kapalı; ileride dönülür.
-5. ~~Sonraki delikler oynanışa~~ 18 deliğin hepsi oynanır (PR #@PR@). Sırada **hareketli engeller**: 15 kapı, 16 kayan blok,
+5. ~~Sonraki delikler oynanışa~~ 18 deliğin hepsi oynanır (PR #19). Sırada **hareketli engeller**: 15 kapı, 16 kayan blok,
    17 ve 18 dönen kol (bugün sabit hâlleri duruyor; sıra soru, tasarım belgesi 7. bölüm). Ardından bir kez baştan sona oynama (4.6).
 
 ## Sona kalanlar

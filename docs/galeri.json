@@ -28,7 +28,7 @@
       "baslik": "Stadyum turu · 18 delik planı",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@",
+      "pr": 19,
       "yol": "docs/plan/stadyum-delik-plani.svg"
     },
     {
@@ -36,7 +36,7 @@
       "baslik": "Stadyum turu · plan önizlemesi",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@",
+      "pr": 19,
       "yol": "docs/plan/plan-onizleme.png"
     },
     {
@@ -44,7 +44,7 @@
       "baslik": "Yeni dille çizilen deliklerin yerleşimi",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@",
+      "pr": 19,
       "yol": "docs/plan/ornek-delikler-yerlesim.png"
     },
     {
@@ -1791,7 +1791,7 @@
       "baslik": "Ana ekran · oyunun adı (Düzada Minigolf Club), stat vitrini, tur kartı (oynanabilir 18 / 18 delik), Oyna, Delik seç, alt menü",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@",
+      "pr": 19,
       "yol": "docs/ekranlar/menu-1-ana-ekran.png"
     },
     {
@@ -1799,7 +1799,7 @@
       "baslik": "Delik listesi · 18 deliğin hepsi oynanır",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@",
+      "pr": 19,
       "yol": "docs/ekranlar/menu-2-delik-listesi.png"
     },
     {
@@ -1839,7 +1839,7 @@
       "baslik": "Tur sonu · 18 deliğin listesi",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@",
+      "pr": 19,
       "yol": "docs/ekranlar/oyna-tur-sonu.png"
     },
     {
@@ -1896,7 +1896,7 @@
       "yol": "docs/ekranlar/ornek-delik-12-delik.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "delik",
@@ -1904,7 +1904,7 @@
       "yol": "docs/ekranlar/ornek-delik-12-atis.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "delik",
@@ -1912,7 +1912,7 @@
       "yol": "docs/plan/ornek-delik-12.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "delik",
@@ -1920,7 +1920,7 @@
       "yol": "docs/ekranlar/ornek-delik-13-delik.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "delik",
@@ -1928,7 +1928,7 @@
       "yol": "docs/ekranlar/ornek-delik-13-atis.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "delik",
@@ -1936,7 +1936,7 @@
       "yol": "docs/plan/ornek-delik-13.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "delik",
@@ -1944,7 +1944,7 @@
       "yol": "docs/ekranlar/ornek-delik-15-delik.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "delik",
@@ -1952,7 +1952,7 @@
       "yol": "docs/ekranlar/ornek-delik-15-atis.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "delik",
@@ -1960,7 +1960,7 @@
       "yol": "docs/plan/ornek-delik-15.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "delik",
@@ -1968,7 +1968,7 @@
       "yol": "docs/ekranlar/ornek-delik-16-delik.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "delik",
@@ -1976,7 +1976,7 @@
       "yol": "docs/ekranlar/ornek-delik-16-atis.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "delik",
@@ -1984,7 +1984,7 @@
       "yol": "docs/plan/ornek-delik-16.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "delik",
@@ -1992,7 +1992,7 @@
       "yol": "docs/ekranlar/ornek-delik-17-delik.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "delik",
@@ -2000,7 +2000,7 @@
       "yol": "docs/ekranlar/ornek-delik-17-atis.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "delik",
@@ -2008,7 +2008,7 @@
       "yol": "docs/plan/ornek-delik-17.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "delik",
@@ -2016,7 +2016,7 @@
       "yol": "docs/ekranlar/ornek-delik-18-delik.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "delik",
@@ -2024,7 +2024,7 @@
       "yol": "docs/ekranlar/ornek-delik-18-atis.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "delik",
@@ -2032,7 +2032,7 @@
       "yol": "docs/plan/ornek-delik-18.png",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "oyun",
@@ -2040,7 +2040,7 @@
       "yol": "docs/ekranlar/oyna-delik-12-baslangic.jpg",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "oyun",
@@ -2048,7 +2048,7 @@
       "yol": "docs/ekranlar/oyna-delik-12-genel.jpg",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "oyun",
@@ -2056,7 +2056,7 @@
       "yol": "docs/ekranlar/oyna-delik-13-baslangic.jpg",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "oyun",
@@ -2064,7 +2064,7 @@
       "yol": "docs/ekranlar/oyna-delik-13-genel.jpg",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "oyun",
@@ -2072,7 +2072,7 @@
       "yol": "docs/ekranlar/oyna-delik-15-baslangic.jpg",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "oyun",
@@ -2080,7 +2080,7 @@
       "yol": "docs/ekranlar/oyna-delik-15-genel.jpg",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "oyun",
@@ -2088,7 +2088,7 @@
       "yol": "docs/ekranlar/oyna-delik-16-baslangic.jpg",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "oyun",
@@ -2096,7 +2096,7 @@
       "yol": "docs/ekranlar/oyna-delik-16-genel.jpg",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "oyun",
@@ -2104,7 +2104,7 @@
       "yol": "docs/ekranlar/oyna-delik-17-baslangic.jpg",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "oyun",
@@ -2112,7 +2112,7 @@
       "yol": "docs/ekranlar/oyna-delik-17-genel.jpg",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "oyun",
@@ -2120,7 +2120,7 @@
       "yol": "docs/ekranlar/oyna-delik-18-baslangic.jpg",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "oyun",
@@ -2128,7 +2128,7 @@
       "yol": "docs/ekranlar/oyna-delik-18-genel.jpg",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": "@PR@"
+      "pr": 19
     },
     {
       "bolum": "eski",
