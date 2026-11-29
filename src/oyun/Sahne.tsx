@@ -6,7 +6,7 @@ import { BoxGeometry, BufferGeometry, Color, DirectionalLight, DoubleSide, Float
 import { renk } from '../sahne/renkler';
 import { DENEME, GOLF, MODEL, TOP_YARICAP, WMF } from '../maket/olculer';
 import { BOS_KOLTUK, MERDIVEN_X0, koltukX, koltukZ, siraOn, siraY } from '../maket/ornekDelikler';
-import { BarajMankenleri, Birikinti, DusOdasi, KOLTUK_BOLGELERI, KOPRU_KESIMI, Kopru, SahaKenariBanklari, SulamaBasliklari, VurguKenar } from '../maket/OrnekDelik';
+import { BarajMankenleri, Birikinti, DusOdasi, KOLTUK_BOLGELERI, KOPRU_KESIMI, Kopru, Kum, SUNDURMA_KESIMI, SahaKenariBanklari, SaydamCatilar, SulamaBasliklari, VurguKenar } from '../maket/OrnekDelik';
 import type { Kesim } from '../maket/StatSahnesi';
 import { FIZIK, GORUNTU, GORUNUS, KAMERA, KUTLAMA, ORTAM, OYUNCU, SEFFAFLIK, VURUS, type HalkaRengi } from './ayarlar';
 import { engelArkasinda, seffafDegerler, seffafYap } from './seffaflik';
@@ -125,6 +125,8 @@ function kesimler(no: number): Kesim[] {
   const liste: Kesim[] = [];
   if (KOLTUK_BOLGELERI[no]) liste.push(tahtaKesimi(KOLTUK_BOLGELERI[no]));
   if (no === 8 || no === 9) liste.push(KOPRU_KESIMI);
+  // 10: sundurmanın ve binanın çatısı kesilir, yerine maketteki yarı saydam çatı (altındaki pist ve top görünsün).
+  if (no === 10) liste.push(SUNDURMA_KESIMI);
   return liste;
 }
 
@@ -139,6 +141,9 @@ function StatModeli({ no, dokular }: { no: number; dokular: Dokular }) {
     const duzlemler = new Map<string, Plane[]>();
     for (const k of kesimler(no)) {
       const d = [new Plane(new Vector3(-1, 0, 0), k.x0), new Plane(new Vector3(1, 0, 0), -k.x1), new Plane(new Vector3(0, 0, -1), k.z0), new Plane(new Vector3(0, 0, 1), -k.z1)];
+      // Yükseklik verilmişse yalnız o arası kesilir (10: sundurmanın çatısı; maketteki StatSahnesi ile aynı).
+      if (k.y0 !== undefined) d.push(new Plane(new Vector3(0, -1, 0), k.y0));
+      if (k.y1 !== undefined) d.push(new Plane(new Vector3(0, 1, 0), -k.y1));
       for (const ad of k.malzemeler ?? ['krem', 'lacivert']) duzlemler.set(ad, d);
     }
     kopya.traverse((o: Object3D) => {
@@ -763,6 +768,9 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
           {delik.veri.birikinti && <Birikinti n={delik.veri.birikinti.n} r={delik.veri.birikinti.r} />}
         </SeffafGrup>
       </group>
+      {/* 10: yarı saydam çatılar (engel değil, top altından geçer); 11: direğin dibindeki kum (zemin) */}
+      {delik.no === 10 && <SaydamCatilar />}
+      {delik.veri.kum && <Kum n={delik.veri.kum.n} r={delik.veri.kum.r} />}
       {!kapali && <KaleFilesi />}
       {kapali && <color attach="background" args={[renk.kremKoyu]} />}
 

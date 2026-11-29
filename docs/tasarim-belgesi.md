@@ -38,7 +38,7 @@ En yeni üstte.
 
 - **29 Kasım (Kemal: "Ben sadece 3 delikte oynayabiliyorum ve bir menü yapısı yok"; kesin):**
   1. **Menü ve delikler birlikte** ("ikisi birlikte"): ana ekran gerçek ekran olur (maketteki gibi) ve yeni dille çizimi
-     biten bütün delikler (1–9, 14) oynanır.
+     biten bütün delikler (1–9, 14) oynanır. Adım 3'te çizilen 10 ve 11 de aynı kuralla eklendi (öneri, PR #17).
   2. **İki giriş** ("ikisi de olsun"): "Oyna" turu baştan, delik sırasıyla oynatır (çizilmemiş delikler atlanır, turda kaç
      delik olduğu görünür); ayrıca delik listesinden tek delik seçilip oynanır. Uygulama: 6.4 "Ana ekran ve on delik" (öneri).
 - **19 Kasım (Kemal, oynanabilir prototip, PR #12 ve #13 cevapları; kesin):**
@@ -1330,6 +1330,34 @@ Görüntüler: `ekranlar/menu-1-ana-ekran.png` (ana ekran), `menu-2-delik-listes
 
 ![On delik](ekranlar/oyna-on-delik-kolaj.jpg)
 
+**10 ve 11 oynanır (29 Kasım; öneri, PR #17, `ajans/delikler-adim-3`).** Adım 3'te çizilen iki delik #18'in kalıbıyla oynanır
+listesine girdi (`OYNANABILIR`: 1–11, 14); tur, delik listesi ve ana ekrandaki "Oynanabilir: 12 / 18 delik" kendiliğinden değişti.
+- **10 · kulüp binası:** zemin çim, binanın dibinde 1 m toprak; binanın duvarı (yerin kendi duvarı) kenar gibi seker, kapı duvardan
+  3 cm taşar (maketteki gibi); öbür üç yan kiremit kenar; sundurmanın direkleri çarpışan engel (Kemal, 22 Kasım). Görüntü: modelin
+  çatıları kesilir, yerine makettekiyle aynı yarı saydam çatılar (7. bölümdeki 2. soru açık: oyunda şimdilik makettekiyle aynı;
+  seçenek (a), yalnız engel şeffaflığı, pisti çatının altında bırakıyor: `ekranlar/oyna-delik-10-cati-secenek-a.jpg`).
+- **11 · ışık direği:** zemin toprak; direğin gövdesi (modelde 0,6 × 0,6 m beton) engel; dibinde kum (yarıçap 0,85 m, DENEME)
+  topu yavaşlatır. Fizik çözücüsü değişmedi: kum toprağın üstünde aynı düzeyde yuvarlak ayrı bir zemin parçası, listede toprağın
+  önünde durur; top kumdayken yavaşlatmayı kum verir. Hesapta düz vurulan top orta güçte kumda durur, biraz daha güçlüsü direğe
+  çarpıp geri seker.
+
+| Ne | Değer | Not |
+|---|---|---|
+| Par: delik 10 · 11 | 3 · 3 | aynı kural (orta → 3; `PUAN.parZorluk`); ekranda "deneme" yazar |
+| Kumda yavaşlama (11) | 2,5 m/s² | kaynağı yok; toprağın (0,55) birkaç katı, kum belirgin yavaşlatsın diye (`FIZIK.kumYavaslama`) |
+| Binanın duvarından ve kapıdan sekme (10) | 0,72 | kiremit kenarla aynı (`FIZIK.bordurSekme`) |
+| Sundurma direği ve ışık direğinden sekme | 0,6 | kale direğiyle aynı (`FIZIK.direkSekme`; 10 için Kemal'in 22 Kasım notundaki değer) |
+
+**Nasıl denendi:** `scripts/delik-bot.mjs` telefon boyutunda (390 × 844), dokunmatik olarak ana ekranı, delik listesini, tek deliği
+(5) ve "Oyna" ile on iki deliğin hepsini oynadı: hepsi tamam (1 → 1, 2 → 1, 3 → 1, 4 → 1, 5 → 1, 6 → 1, 7 → 2, 8 → 1, 9 → 1,
+10 → 1, 11 → 1, 14 → 1; oyundaki sonuç hesapla aynı, sapma 0). Bot kusursuz oynar; sayılar zorluğu göstermez. Hesapta tek vuruşta
+giren yol 10'da ve 11'de az (1°'lik yön ve %2'lik güç adımlarıyla taranınca 16 920 vuruşun 51'i ve 47'si; ikisi de en az bir sekme
+ister). `scripts/oyna-bot.mjs` (`?tur=3,1,7`): hepsi tamam, vuruşlar önceki gibi (3 → 1, 1 → 1, 7 → 4). **Gerçek telefonda denenmedi.**
+
+| 10 · başlangıç | 10 · bütün delik | 11 · başlangıç | 11 · bütün delik |
+|---|---|---|---|
+| ![10 başlangıç](ekranlar/oyna-delik-10-baslangic.jpg) | ![10 genel](ekranlar/oyna-delik-10-genel.jpg) | ![11 başlangıç](ekranlar/oyna-delik-11-baslangic.jpg) | ![11 genel](ekranlar/oyna-delik-11-genel.jpg) |
+
 ### 6.5 Öneri havuzu (19 Kasım raporundan)
 
 **Öneri** (Kemal onaylamadı; karara bağlananlar ayrıca yazılı). Dışarıdan gelen rapordaki fikirler. ✓ = prototipte (#7, ana dalda) var; "1. PR'da" =
@@ -1365,7 +1393,7 @@ kamera ve güç PR'ında geliyor.
 Kemal'in kararını bekleyenler.
 
 - **Yeni oynanan deliklerin par'ı** (29 Kasım; 6.4 "Ana ekran ve on delik"): şimdi DENEME, aynı kuralla (2 → 3, 4 → 4, 5 → 2,
-  6 → 3, 8 → 4, 9 → 2, 14 → 4). Seçenekler: (a) bu kural kalsın, (b) Kemal oynadıktan sonra delik delik söyler.
+  6 → 3, 8 → 4, 9 → 2, 14 → 4; PR #17 ile 10 → 3, 11 → 3). Seçenekler: (a) bu kural kalsın, (b) Kemal oynadıktan sonra delik delik söyler.
 - **14. delikte süzgece eğim** (29 Kasım): belgede değeri yok, oyunda zemin düz. Seçenekler: (a) düz kalsın, (b) hafif eğim
   (değeri Kemal denedikten sonra).
 - **8. delik zor mu?** (29 Kasım): hesapta oluk boyunca orta güçte vurulan top çoğu açıda köşeden köprüye dönüp tek vuruşta
@@ -1387,10 +1415,12 @@ Kemal'in kararını bekleyenler.
 - ~~3B model eksikleri (çim basamağı, orta yuvarlak, yaylar, noktalar, köşe bayrakları)~~ Düzeltildi (19 Kasım; model).
 - **Adım 3'ün soruları** (29 Kasım; 4.8):
   1. **11. delikte kum kalsın mı?** (a) kalsın (öneri; eski planda vardı, kum ilk kez burada gelir); (b) kum yerine direğin dibinde
-     beton temel kaidesi (gerçek ışık direklerinde olur; bulmaca aynı, top yavaşlamaz, seker); (c) yalnız direk.
+     beton temel kaidesi (gerçek ışık direklerinde olur; bulmaca aynı, top yavaşlamaz, seker); (c) yalnız direk. Oyunda şimdilik (a):
+     kum yavaşlatır (2,5 m/s², DENEME; 6.4 "10 ve 11 oynanır").
   2. **10. delikte çatının altındaki top oyunda nasıl görünsün?** (a) engel şeffaflığı, bugünkü pencere (6.4; opaklık 0,25, öneri);
      (b) sundurmanın çatısı bu delikte hep yarı saydam (makette olduğu gibi); (c) top çatının altında hiç görünmesin (yalnız ok
-     ve küçük plan).
+     ve küçük plan). Oyunda şimdilik (b) gibi kuruldu (makettekiyle aynı); (a)'nın görüntüsü:
+     `ekranlar/oyna-delik-10-cati-secenek-a.jpg` (çatı pistin çoğunu örtüyor). Karar Kemal'in.
   3. **Sundurmanın direkleri:** 19 Kasım'da "2 m direkli" denmişti; modelde direkler 2,5 m boyunda, sundurma duvardan 2,15 m
      çıkıyor. (a) model böyle kalsın (öneri); (b) direkler 2 m olsun (3B iş; deliğin bulmacası değişmez).
 - **Kalan 6 deliğin adım sırası** (4.9): öneri; Kemal değiştirebilir.

@@ -1849,6 +1849,46 @@
       "durum": "taslak",
       "pr": 18,
       "yol": "docs/ekranlar/oyna-tek-delik-sonu.jpg"
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Oynanır delik 10 · kulüp binası · başlangıç (oyunda)",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 17,
+      "yol": "docs/ekranlar/oyna-delik-10-baslangic.jpg"
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Oynanır delik 10 · kulüp binası · bütün delik, uzaktan (oyunda)",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 17,
+      "yol": "docs/ekranlar/oyna-delik-10-genel.jpg"
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Oynanır delik 11 · ışık direği ve kum · başlangıç (oyunda)",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 17,
+      "yol": "docs/ekranlar/oyna-delik-11-baslangic.jpg"
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Oynanır delik 11 · ışık direği ve kum · bütün delik, uzaktan (oyunda)",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 17,
+      "yol": "docs/ekranlar/oyna-delik-11-genel.jpg"
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Delik 10 · soru için: çatı yarı saydam olmasaydı (7. bölüm, adım 3'ün 2. sorusu, seçenek a)",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 17,
+      "yol": "docs/ekranlar/oyna-delik-10-cati-secenek-a.jpg"
     }
   ]
 }

@@ -15,7 +15,7 @@ import './oyun.css';
 
 // OYNANABİLİR PROTOTİP (Kemal, 19 Kasım 2026: telefonda denenecek ilk oynanış). Ana ekrandan açılır
 // (29 Kasım 2026: "Oyna" turu baştan, delik listesi tek delik); ?oyna=1 doğrudan turu açar.
-// Delikler: yeni dille çizimi biten on delik (dunya.ts → OYNANABILIR). Değerler DENEME (ayarlar.ts).
+// Delikler: yeni dille çizimi biten delikler (dunya.ts → OYNANABILIR). Değerler DENEME (ayarlar.ts).
 // Ekrandaki her yazı src/metinler'den; ses yok.
 
 type Asama = 'oyun' | 'kutlama' | 'delikSonu' | 'turSonu';

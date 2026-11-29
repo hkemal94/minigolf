@@ -1,5 +1,5 @@
-// ANA EKRAN VE ON DELİK · deneme botu (29 Kasım 2026). Oyunu telefon boyutunda (390 × 844), dokunmatik olarak açar:
-// ana ekrandan delik listesine gider, tek delik oynar, ana ekrana döner; sonra "Oyna" ile turu baştan sona (on delik)
+// ANA EKRAN VE OYNANABİLİR DELİKLER · deneme botu (29 Kasım 2026; 10 ve 11 eklenince on iki delik). Oyunu telefon boyutunda (390 × 844), dokunmatik olarak açar:
+// ana ekrandan delik listesine gider, tek delik oynar, ana ekrana döner; sonra "Oyna" ile turu baştan sona (oynanabilir bütün delikler)
 // gerçek parmak hareketleriyle oynar ve tur sonu listesine bakar. Vuruşu oyunun kendi fizik koduyla arayarak bulur
 // (scripts/oyna-bot.mjs gibi); oyunun içine müdahale etmez, yalnız ?bot=1 ile açılan okuma kancasını okur.
 //
@@ -177,7 +177,7 @@ await bekle(9000); // 3B vitrin yüklensin
 yaz('Ana ekran');
 dogrula(await sayfa.isVisible('[data-deneme="oyna"]'), '"Oyna" düğmesi ekranda');
 dogrula(await sayfa.isVisible('[data-deneme="delik-sec"]'), '"Delik seç" düğmesi ekranda');
-dogrula((await metin('[data-deneme="oynanabilir"]')).includes('10 / 18'), `turda kaç delik oynandığı yazıyor ("${await metin('[data-deneme="oynanabilir"]')}")`);
+dogrula((await metin('[data-deneme="oynanabilir"]')).includes(`${F.OYNANABILIR.length} / 18`), `turda kaç delik oynandığı yazıyor ("${await metin('[data-deneme="oynanabilir"]')}")`);
 dogrula((await sayfa.locator('[data-deneme="alt-menu"] [data-sekme]').count()) === 4, 'alt menü: Oyna, Turlar, Pullar, Ayarlar');
 await goruntu('menu-1-ana-ekran');
 for (const s of ['turlar', 'pullar', 'ayarlar']) {

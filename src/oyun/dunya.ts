@@ -10,6 +10,7 @@ import {
   BANKLAR,
   DUS_BOLMELER,
   KOPRU,
+  ISIK_DIREGI,
   KOPRU_AYAKLAR,
   MANKENLER,
   SULAMA,
@@ -59,10 +60,14 @@ const BAKISLAR: Record<number, N2> = {
   7: [-11.2, -2.45],
   8: [12, -4.45],
   9: [12, -4.45],
+  // 10 ve 11 (29 Kasım 2026): maketin bakışı; 10'da binanın duvarı sağda, 11'de biraz doğudan (direk deliği örtmesin).
+  10: [5.5, -12.3],
+  11: [-3, 13],
   14: [12, -4.45],
 };
 const toprakSurtunme = FIZIK.toprakYavaslama / FIZIK.yercekimi;
 const karoSurtunme = FIZIK.karoYavaslama / FIZIK.yercekimi;
+const kumSurtunme = FIZIK.kumYavaslama / FIZIK.yercekimi;
 
 function bordurKutulari(noktalar: N2[], y: number): Kutu[] {
   return noktalar.slice(0, -1).map((a, i) => duvar(a, noktalar[i + 1], y, y + DENEME.bordurYukseklik, DENEME.bordurEn, FIZIK.bordurSekme, FIZIK.duvarSurtunme));
@@ -313,6 +318,70 @@ function koridorDeligi(): OyunDeligi {
   };
 }
 
+// 10 · Kulüp binasının sundurması: zemin çim, binanın dibinde 1 m toprak (y 0). Bir yan binanın duvarı (yerin kendi
+// duvarı, kenar gibi seker); öbür üç yan kiremit kenar. Sundurmanın direkleri engel (Kemal, 22 Kasım 2026: top direğe
+// çarpıp seker; sekme direkle aynı, 0,6, DENEME). Kapı duvardan 3 cm taşar (maketteki gibi).
+function sundurmaDeligi(): OyunDeligi {
+  const veri = ornekDelik(10);
+  const kutular: Kutu[] = [];
+  const c = veri.cerceve;
+  kutular.push(kutu(c.x0 - 1, MODEL.cevreCimBUcuX, c.z0 - 1, c.z1 + 1, -3, 0, FIZIK.cimZeminSekme, cimSurtunme, true));
+  kutular.push(kutu(MODEL.cevreCimBUcuX, MODEL.binaOnX, c.z0 - 1, c.z1 + 1, -3, 0, FIZIK.cimZeminSekme, toprakSurtunme));
+  kutular.push(kutu(MODEL.binaOnX, MODEL.binaArkaX, MODEL.binaZ0, MODEL.binaZ1, 0, MODEL.binaYukseklik, FIZIK.bordurSekme, FIZIK.duvarSurtunme));
+  for (const k of veri.kutular) {
+    if (k.tur === 'kapi') kutular.push(kutu(k.x0, k.x1, k.z0, k.z1, 0, MODEL.binaYukseklik, FIZIK.bordurSekme, FIZIK.duvarSurtunme));
+    else if (k.tur === 'sundurmaDirek') kutular.push(kutu(k.x0, k.x1, k.z0, k.z1, 0, MODEL.sundurmaDirekBoy, FIZIK.direkSekme, FIZIK.duvarSurtunme));
+  }
+  for (const b of veri.bordurler) kutular.push(...bordurKutulari(b.noktalar, b.y));
+  const alan = sinir(tumNoktalar(veri), 0.3);
+  const icerde = (x: number, y: number, z: number) => icindeMi(alan, x, z) && y > -0.5;
+  const [cx, , cz] = veri.cukur;
+  return {
+    no: 10,
+    veri,
+    dunya: { kutular, delik: { x: cx, y: 0, z: cz, yaricap: GOLF.delikCap / 2, derinlik: FIZIK.delikDerinlik }, topYaricap: TOP_YARICAP, icerde, pistte: icerde },
+    baslangic: [veri.baslangic[0], TOP_YARICAP, veri.baslangic[2]],
+    bordurler: veri.bordurler,
+    zeminY: 0,
+    baslangicY: 0,
+    yon: YONLER[veri.eksen],
+    bakis: BAKISLAR[10],
+    kaldirma: 0,
+    cerceve: sinir(tumNoktalar(veri), 0.25),
+  };
+}
+
+// 11 · Işık direği: zemin toprak (y 0); direğin gövdesi (modelde 0,6 × 0,6 m beton) engel, dibinde kum (DENEME:
+// yarıçapı ve yavaşlatması; kum topu yavaşlatır). Kum, toprağın üstünde aynı düzeyde yuvarlak bir zemin parçası;
+// listede toprağın önünde durur ki top kumdayken yavaşlatmayı kum versin (fizik çözücüsü değişmedi: üstteki
+// parçaya değen top alttakine artık değmez).
+function isikDiregiDeligi(): OyunDeligi {
+  const veri = ornekDelik(11);
+  const kutular: Kutu[] = [];
+  const c = veri.cerceve;
+  if (veri.kum) kutular.push(silindir(veri.kum.n[0], veri.kum.n[1], veri.kum.r, -3, 0, FIZIK.cimZeminSekme, kumSurtunme));
+  kutular.push(kutu(c.x0 - 1, c.x1 + 1, c.z0 - 1, c.z1 + 1, -3, 0, FIZIK.cimZeminSekme, toprakSurtunme, true));
+  const yi = MODEL.isikDirekEn / 2;
+  kutular.push(kutu(ISIK_DIREGI[0] - yi, ISIK_DIREGI[0] + yi, ISIK_DIREGI[1] - yi, ISIK_DIREGI[1] + yi, 0, MODEL.isikDirekBoy, FIZIK.direkSekme, FIZIK.duvarSurtunme));
+  for (const b of veri.bordurler) kutular.push(...bordurKutulari(b.noktalar, b.y));
+  const alan = sinir(tumNoktalar(veri), 0.3);
+  const icerde = (x: number, y: number, z: number) => icindeMi(alan, x, z) && y > -0.5;
+  const [cx, , cz] = veri.cukur;
+  return {
+    no: 11,
+    veri,
+    dunya: { kutular, delik: { x: cx, y: 0, z: cz, yaricap: GOLF.delikCap / 2, derinlik: FIZIK.delikDerinlik }, topYaricap: TOP_YARICAP, icerde, pistte: icerde },
+    baslangic: [veri.baslangic[0], TOP_YARICAP, veri.baslangic[2]],
+    bordurler: veri.bordurler,
+    zeminY: 0,
+    baslangicY: 0,
+    yon: YONLER[veri.eksen],
+    bakis: BAKISLAR[11],
+    kaldirma: 0,
+    cerceve: sinir(tumNoktalar(veri), 0.25),
+  };
+}
+
 // 14 · Duşlar (oda modelde yok; maketteki gibi kodla çizilir): zemin karo, çevresi kenar, üç bölme engel.
 // Birikintiye giren top dışarı sayılır (DENEME; tasarım belgesi 4.8). Süzgece doğru eğim henüz yok (değeri yok).
 function dusDeligi(): OyunDeligi {
@@ -345,8 +414,9 @@ function dusDeligi(): OyunDeligi {
 }
 
 // Oynanabilir delikler (Kemal, 29 Kasım 2026: "ben sadece 3 delikte oynayabiliyorum"): yeni dille çizimi biten
-// bütün delikler, turun delik sırasıyla. Öbürleri (10–13, 15–18) yeni dille çizilmedi; turda atlanır.
-export const OYNANABILIR = [1, 2, 3, 4, 5, 6, 7, 8, 9, 14];
+// bütün delikler, turun delik sırasıyla. Öbürleri (12, 13, 15–18) yeni dille çizilmedi; turda atlanır.
+// 10 ve 11 adım 3'te çizildi, 29 Kasım'da oynanır listesine girdi.
+export const OYNANABILIR = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14];
 // Turun sırası (Stadyum turu, 18 delik): oynanabilir delikler delik numarasıyla.
 export const OYUN_SIRASI = OYNANABILIR;
 
@@ -355,6 +425,8 @@ export function oyunDeligi(no: number): OyunDeligi {
   if (no === 7) return tribunDeligi();
   if (no === 8) return kopruDeligi();
   if (no === 9) return koridorDeligi();
+  if (no === 10) return sundurmaDeligi();
+  if (no === 11) return isikDiregiDeligi();
   if (no === 14) return dusDeligi();
   return cimDeligi(no);
 }

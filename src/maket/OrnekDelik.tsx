@@ -497,7 +497,7 @@ export function Kopru() {
 // Sundurmanın ve binanın çatısı (10. delik): modelin çatıları makette kesilir, yerlerine aynı ölçüde yarı saydam çatılar
 // çizilir ki altındaki pist, direkler, duvar ve top görünsün (oyunda engel şeffaflığı aynı işi görür, 6.4).
 // Model dosyası değişmedi. Binanın çatısı modelde x 94,6 … 102,4, z -62,4 … -49,6, 3,40 … 3,55.
-const SUNDURMA_KESIMI: Kesim = {
+export const SUNDURMA_KESIMI: Kesim = {
   x0: MODEL.sundurmaCatiX - 0.05,
   x1: MODEL.binaArkaX + 0.5,
   z0: MODEL.sundurmaCatiZ0 - 0.4,
@@ -507,7 +507,7 @@ const SUNDURMA_KESIMI: Kesim = {
   malzemeler: ['kiremit1'],
 };
 const SAYDAM_CATI = { color: '#C8613F', transparent: true, opacity: 0.22, depthWrite: false, roughness: 1 } as const;
-function SaydamCatilar() {
+export function SaydamCatilar() {
   const derin = MODEL.binaOnX - MODEL.sundurmaCatiX;
   const egim = MODEL.sundurmaCatiAltDuvar - MODEL.sundurmaCatiAltDis;
   const boy = MODEL.sundurmaCatiZ1 - MODEL.sundurmaCatiZ0;
@@ -534,7 +534,7 @@ function SaydamCatilar() {
 }
 
 // Kum (11. delik): ışık direğinin dibinde, topu yavaşlatır. Yarıçapı DENEME; modelde ve künyede yok.
-function Kum({ n, r }: { n: [number, number]; r: number }) {
+export function Kum({ n, r }: { n: [number, number]; r: number }) {
   return (
     <group>
       <mesh position={[n[0], 0.004, n[1]]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
