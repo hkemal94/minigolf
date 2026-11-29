@@ -1,9 +1,16 @@
 import { PUAN } from './ayarlar';
+import { ORNEK_DELIKLER } from '../maket/ornekDelikler';
 
 // Par, yıldız ve rozet hesabı (değerler DENEME: ayarlar.ts → PUAN). Ekrandan ayrı tutulur.
 export type RozetTuru = (typeof PUAN.rozetler)[number];
 
-export const parDegeri = (no: number): number => PUAN.par[no] ?? 0;
+// Par: 1, 3, 7 Kemal'in kararı (19 Kasım); öbürleri zorluk kelimesinden DENEME (parKarar false).
+export const parKarar = (no: number): boolean => PUAN.par[no] !== undefined;
+export function parDegeri(no: number): number {
+  if (PUAN.par[no] !== undefined) return PUAN.par[no];
+  const d = ORNEK_DELIKLER.find((o) => o.no === no);
+  return d ? (PUAN.parZorluk[d.zorluk] ?? 0) : 0;
+}
 
 // Vuruş sayısına göre yıldız (bitmemiş delikte 0). Par ya da altı en çok yıldız; her eşik aşıldıkça bir eksilir; en az 1.
 export function yildizSayisi(no: number, vurus: number): number {

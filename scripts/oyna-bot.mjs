@@ -233,7 +233,9 @@ async function deligiOyna(no, ad) {
   return d.vuruslar[d.sira];
 }
 
-await sayfa.goto(`${adres}?oyna=1&bot=1${ek ? `&${ek}` : ''}`);
+// Bu bot ilk üç deliği (3, 1, 7) sınar; tur 29 Kasım'dan beri on delik (delik-bot.mjs), burada ?tur ile üçe indirilir.
+const UC_DELIK = [3, 1, 7];
+await sayfa.goto(`${adres}?oyna=1&bot=1&tur=${UC_DELIK.join(',')}${ek ? `&${ek}` : ''}`);
 await hazirOl();
 const sonuc = {};
 
@@ -553,8 +555,8 @@ dogrula(toplam === d.vuruslar.reduce((a, b) => a + b, 0), `kartta delik delik vu
 // Par, yıldız ve rozetler listede (değerler DENEME).
 {
   const satirlar = await sayfa.$$eval('[data-deneme="liste-satir"]', (l) => l.map((s) => ({ rozet: [...s.querySelectorAll('[data-rozet]')].map((r) => r.getAttribute('data-rozet')), yildiz: Number(s.querySelector('[data-deneme="yildiz"]').getAttribute('data-adet')) })));
-  const beklenen = F.OYUN_SIRASI.map((n, i) => ({ rozet: F.rozetler(n, d.vuruslar[i], d.cezalar[i]), yildiz: F.yildizSayisi(n, d.vuruslar[i]) }));
-  dogrula(JSON.stringify(satirlar) === JSON.stringify(beklenen), `listede yıldız ve rozetler: ${satirlar.map((s, i) => `delik ${F.OYUN_SIRASI[i]}: ${s.yildiz} yıldız [${s.rozet.join(', ') || 'rozet yok'}]`).join(' · ')}`);
+  const beklenen = UC_DELIK.map((n, i) => ({ rozet: F.rozetler(n, d.vuruslar[i], d.cezalar[i]), yildiz: F.yildizSayisi(n, d.vuruslar[i]) }));
+  dogrula(JSON.stringify(satirlar) === JSON.stringify(beklenen), `listede yıldız ve rozetler: ${satirlar.map((s, i) => `delik ${UC_DELIK[i]}: ${s.yildiz} yıldız [${s.rozet.join(', ') || 'rozet yok'}]`).join(' · ')}`);
   dogrula(d.cezalar.join() === '0,0,1' && !satirlar[2].rozet.includes('cezasiz') && satirlar[0].rozet.includes('cezasiz'), 'cezalı delikte "cezasız" rozeti yok, cezasız delikte var');
   const ty = await sayfa.textContent('[data-deneme="toplam-yildiz"]');
   dogrula(ty.includes(String(beklenen.reduce((a, b) => a + b.yildiz, 0))), `toplam yıldız listede (${ty.trim()})`);

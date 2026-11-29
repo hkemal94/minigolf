@@ -5,6 +5,23 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Ana ekran ve on delik (29 Kasım 2026; öneri, `ajans/menu-ve-delikler`)
+
+Kemal'in isteği: "Ben sadece 3 delikte oynayabiliyorum ve bir menü yapısı yok" (seçtiği: ikisi birlikte; iki giriş de olsun).
+**Ana ekran:** adres artık doğrudan ana ekranı açar (maketteki ana ekran gerçek ekran oldu): oyunun adı yer tutucu, 3B stat
+vitrini, tur kartı (Dirlik Stadı, 18 parçalı çubukta oynanabilir delikler dolu, "Oynanabilir: 10 / 18 delik"), "Oyna" ve
+"Delik seç" düğmeleri, ayın turu ve pullar kutuları, alt menü (Oyna, Turlar, Pullar, Ayarlar). Turlar ve Pullar maketteki
+hâliyle yer tutucu; Ayarlar'da kolay mod ve halka rengi (oyundaki küçük menüyle aynı ayar, telefonda hatırlanır), kısa
+"nasıl oynanır" ve yıldız kuralı. Oyunun içinde sol üstte ana ekrana dönüş düğmesi. **İki giriş:** "Oyna" turu baştan, delik
+sırasıyla oynatır (1–9 ve 14; çizilmemiş 10–13, 15–18 atlanır, üstte "1 / 10" yazar, tur sonunda "10 / 18 delik oynandı");
+"Delik seç" 18 deliğin listesini açar, oynanabilir olana dokununca yalnız o delik oynanır, sonunda listeye dönülür.
+**Oynanabilir delikler:** 3, 1, 7'nin yanına 2, 4, 5, 6, 8, 9 ve 14 geldi (yerleri ve ölçüleri maketin verisinden; köprü
+için fiziğe hafif eğimli yüzey, sulama başlığı ve manken tabanı için yuvarlak engel eklendi). Yeni deliklerin par'ı
+**DENEME** (aynı kural: kolay 2, orta 3, zor 4; Kemal'e soru), ekranda "deneme" diye işaretli. 14. delikte zeminin süzgece
+eğimi yok (değeri yok); birikintiye giren top dışarı sayılır (DENEME). Toprak çimle, karo betonla aynı hızda (DENEME).
+Bot (`scripts/delik-bot.mjs`): ana ekran, alt menü, delik listesi, tek delik (5) ve on deliğin hepsi deliğe girdi; hepsi tamam (vuruşlar 1, 1, 1, 1, 1, 1, 2, 1, 1, 1; bot kusursuz oynar, zorluğu göstermez). Eski bot (`?tur=3,1,7`) önceki gibi. **Gerçek telefonda denenmedi.**
+Görüntüler: `docs/ekranlar/menu-1-ana-ekran.png` … `menu-5-ayarlar.png`, `oyna-on-delik-kolaj.jpg`, `oyna-tur-sonu.png`.
+
 ## Oynanabilir prototip (19 Kasım 2026; birleşti, PR #7)
 
 Kemal'in telefonda deneyeceği ilk oynanış: https://hkemal94.github.io/minigolf/?oyna=1.
@@ -199,11 +216,13 @@ Delik adım 3'te kurulurken direkler çarpışan engel olarak eklenir (sekme ora
 3. **Tünel ve soyunma odası** (duşlarıyla) modele eklenir: kapalı tribünün altı, tünel oradan sahaya
    (yeri karar, Kemal 16 Kasım; 3B iş). Makette o zamana kadar kodla çizilir.
 4. **İlk delik denemesi:** yapıldı (PR #7 birleşti; yukarıda "Oynanabilir prototip"): 3, 1 ve 7. delik oynanıyor.
+   29 Kasım: yeni dille çizilen on delik oynanıyor, ana ekran ve delik listesiyle (yukarıda "Ana ekran ve on delik").
    Kemal telefonda dener; DENEME değerleri (güç sınırı, çimin hızı, sekme, kamera, dışarı çıkma kuralı) onun
    denemesinden sonra ayarlanır. Eksik kalan: geri al, kaldığı yerden devam.
    Par, yıldız eşikleri ve rozetler karara bağlandı (Kemal, 19 Kasım; PR #14); rozetlerin adları [Kemal]. Kutlama ve
    kuşların sayıları DENEME. Uzaktaki insanlar bir müddet kapalı; ileride dönülür.
-5. Sonraki delikler oynanışa, delik delik; her biri Kemal denedikten sonra; hareketliler en son.
+5. Sonraki delikler oynanışa, delik delik; her biri Kemal denedikten sonra; hareketliler en son. 10 ve 11 çizilince
+   (adım 3) oynanır listesine eklenir (`src/oyun/dunya.ts` → `OYNANABILIR`).
 
 ## Sona kalanlar
 

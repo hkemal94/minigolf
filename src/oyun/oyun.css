@@ -100,3 +100,21 @@
 .oy-rozet-aciklama span { display: inline-flex; align-items: center; gap: 3px; }
 .oy-rozet-aciklama .oy-rozet-simge { width: 12px; height: 12px; }
 .oy-yildiz-toplam { vertical-align: -1px; margin-right: 3px; }
+
+/* Ana ekrana dönüş (29 Kasım): künyenin solunda yuvarlak düğme */
+.oy-ust { justify-content: flex-start; }
+.oy-ust .oy-plan { margin-left: auto; }
+.oy-ev { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--lacivert); color: var(--krem); cursor: pointer; pointer-events: auto; box-shadow: 0 2px 10px rgba(14, 28, 79, 0.18); }
+.oy-kunye { min-width: 0; }
+.oy-kart-satir { display: flex; justify-content: center; gap: 8px; }
+
+/* Tur sonu: çok delikli turda liste sık (ekrana yayılmasın) */
+.oy-tablo-sik { font-size: 12px; margin-bottom: 0; }
+.oy-tablo-sik td, .oy-tablo-sik th { padding: 3px 4px; }
+.oy-tablo-sik .oy-tablo-yer { font-size: 10px; line-height: 1.2; }
+.oy-tablo-sik .oy-tablo-sayi { font-size: 13px; }
+.oy-tablo-sik .oy-tablo-toplam .oy-tablo-sayi { font-size: 16px; }
+.oy-deneme-isaret { font-size: 7px; font-weight: 600; letter-spacing: 0.06em; color: var(--kiremit); margin-left: 1px; }
+.oy-kart:has(.oy-tablo-sik) { gap: 5px; padding: 12px 14px 10px; }
+.oy-sayilar { gap: 9px; }
+.oy-sayilar > span { white-space: nowrap; }
