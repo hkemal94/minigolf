@@ -6,7 +6,7 @@ import { BoxGeometry, BufferGeometry, Color, DirectionalLight, DoubleSide, Float
 import { renk } from '../sahne/renkler';
 import { DENEME, GOLF, MODEL, TOP_YARICAP, WMF } from '../maket/olculer';
 import { BOS_KOLTUK, MERDIVEN_X0, koltukX, koltukZ, siraOn, siraY } from '../maket/ornekDelikler';
-import { BarajMankenleri, Birikinti, DusOdasi, KOLTUK_BOLGELERI, KOPRU_KESIMI, Kopru, Kum, SUNDURMA_KESIMI, SahaKenariBanklari, SaydamCatilar, SulamaBasliklari, VurguKenar } from '../maket/OrnekDelik';
+import { BarajMankenleri, BayrakKolu, Birikinti, DusOdasi, FinalEngelleri, KAPALI_TRIBUN_KESIMI, KapaliKoltuklar, KOLTUK_BOLGELERI, KOPRU_KESIMI, KapaliSaydamCati, KapaliTribunBlok, KapiYeri, Kopru, Kum, ODALAR, SUNDURMA_KESIMI, SahaKenariBanklari, SaydamCatilar, SoyunmaOdasi, SulamaBasliklari, TUNEL_KESIMI, Tunel, VurguKenar } from '../maket/OrnekDelik';
 import type { Kesim } from '../maket/StatSahnesi';
 import { FIZIK, GORUNTU, GORUNUS, KAMERA, KUTLAMA, ORTAM, OYUNCU, SEFFAFLIK, VURUS, type HalkaRengi } from './ayarlar';
 import { engelArkasinda, seffafDegerler, seffafYap } from './seffaflik';
@@ -127,6 +127,10 @@ function kesimler(no: number): Kesim[] {
   if (no === 8 || no === 9) liste.push(KOPRU_KESIMI);
   // 10: sundurmanın ve binanın çatısı kesilir, yerine maketteki yarı saydam çatı (altındaki pist ve top görünsün).
   if (no === 10) liste.push(SUNDURMA_KESIMI);
+  // 12: tünelin geçtiği yerde tribünün basamakları, tahtaları ve korkuluğu kesilir (tünel kodla çizilir).
+  if (no === 12) liste.push(TUNEL_KESIMI);
+  // 12 ve 16: kapalı tribünün tahtaları ve çatısı kesilir; yerine tek tek koltuk ve yarı saydam çatı (10'daki gibi).
+  if (no === 12 || no === 16) liste.push(KAPALI_TRIBUN_KESIMI);
   return liste;
 }
 
@@ -461,9 +465,9 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
   const ucgen = useUcgen();
   const bordurler = useMemo(() => bordurKutulari(delik), [delik]);
   const koltuklar = useMemo(() => koltukKutulari(delik.no), [delik]);
-  // 14. delik: duşlar kapalı tribünün altında; oda modelde yok, maketteki gibi kodla çizilir (stat, arka plan,
-  // kuşlar çizilmez).
-  const kapali = delik.no === 14;
+  // 13, 14, 15: soyunma odası, duşlar, soyunma odasının kapısı kapalı tribünün altında; odalar modelde yok, maketteki gibi
+  // kodla çizilir (stat, arka plan, kuşlar çizilmez).
+  const kapali = ODALAR.includes(delik.no);
   const c = delik.dunya.delik;
   const r = GOLF.delikCap / 2;
   const isaretY = delik.zeminY + delik.kaldirma;
@@ -756,7 +760,8 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
       <group ref={engelRef}>
         {!kapali && <StatModeli no={delik.no} dokular={dokular} />}
         {koltuklar.length > 0 && <KutuYigini kutular={koltuklar} />}
-        <Bordurler kutular={bordurler} dokular={dokular} />
+        {/* 13'te kenar yok (odanın duvarları ve dolaplar) */}
+        {bordurler.length > 0 && <Bordurler kutular={bordurler} dokular={dokular} />}
         <Huniler delik={delik} />
         <SeffafGrup>
           {delik.no === 2 && <SulamaBasliklari />}
@@ -764,12 +769,20 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
           {delik.veri.vurguKenar && <VurguKenar a={delik.veri.vurguKenar[0]} b={delik.veri.vurguKenar[1]} y={delik.bordurler[0].y} />}
           {(delik.no === 8 || delik.no === 9) && <Kopru />}
           {delik.no === 9 && <SahaKenariBanklari />}
-          {kapali && <DusOdasi />}
+          {delik.no === 14 && <DusOdasi />}
+          {delik.no === 12 && <Tunel />}
+          {(delik.no === 12 || delik.no === 16) && <KapaliKoltuklar no={delik.no} />}
+          {delik.no === 13 && <SoyunmaOdasi />}
+          {delik.no === 15 && <KapiYeri />}
+          {delik.no === 16 && <KapaliTribunBlok />}
+          {delik.no === 17 && <BayrakKolu />}
+          {delik.no === 18 && <FinalEngelleri />}
           {delik.veri.birikinti && <Birikinti n={delik.veri.birikinti.n} r={delik.veri.birikinti.r} />}
         </SeffafGrup>
       </group>
       {/* 10: yarı saydam çatılar (engel değil, top altından geçer); 11: direğin dibindeki kum (zemin) */}
       {delik.no === 10 && <SaydamCatilar />}
+      {(delik.no === 12 || delik.no === 16) && <KapaliSaydamCati />}
       {delik.veri.kum && <Kum n={delik.veri.kum.n} r={delik.veri.kum.r} />}
       {!kapali && <KaleFilesi />}
       {kapali && <color attach="background" args={[renk.kremKoyu]} />}

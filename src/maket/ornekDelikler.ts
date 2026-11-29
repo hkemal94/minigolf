@@ -3,7 +3,8 @@ import { IFAB, WMF, MODEL, DENEME, ESYA, KARAR, TOP_YARICAP } from './olculer';
 
 // YENİ DİLLE DELİKLER (öneri; Kemal, 18 Kasım 2026): önce üç örnek (3, 7, 14), sonra adım adım öbürleri
 // (tasarım belgesi 4.9). Adım 1: 1, 2, 4, 5 (saha, çim). Adım 2: 6, 8, 9 (açık tribünün önü, köprü, koridor).
-// Adım 3: 10, 11 (kulüp binasının sundurması, ışık direği). Pist gerçek minigolf ölçüsünde,
+// Adım 3: 10, 11 (kulüp binasının sundurması, ışık direği). Adım 4: 12, 13, 15 (tünel, soyunma odası, kapı).
+// Adım 5: 16, 17, 18 (kapalı tribün, bayrak direği, final). Pist gerçek minigolf ölçüsünde,
 // zemin mekânın kendi zemini, sınır ince bordür; bulmacayı yerin şekli, eğimi ve eşyası kurar.
 // Koordinatlar 3B modelin koordinatları (x, z; metre). Aynı veri hem 3B makette hem üstten şemada kullanılır.
 
@@ -28,9 +29,14 @@ export type OrnekDelik = {
   // cati: üstü kapalı yerin kenarı (10. delikte sundurmanın çatısı; şemada kesik çizgi).
   cizgiler: { a: N2; b: N2; tur: 'saha' | 'basamak' | 'merdiven' | 'ag' | 'korkuluk' | 'cati' }[];
   // Adım 3: sundurmaDirek (10; oyuna girince direk gibi seker, Kemal 22 Kasım), isikDirek (11), bina ve kapi (10).
+  // Adım 4–5: tunelDuvar (12, 15), dolap ve soyunmaBank (13), kanat (15; kapı kanadı, sabit), catiDirek (16; üstte, engel
+  // değil), blok (16, 18; kayan blok, sabit), kol (17, 18; dönen kol, sabit), bayrakDirek (17), kapiAyak (17).
   kutular: (Dikdortgen & {
-    tur: 'direk' | 'koltuk' | 'koltukAcik' | 'bolme' | 'duvar' | 'tas' | 'merdivenTas' | 'ayak' | 'huni' | 'sulama' | 'manken' | 'bank' | 'bankAyak' | 'sundurmaDirek' | 'isikDirek' | 'bina' | 'kapi';
+    tur: 'direk' | 'koltuk' | 'koltukAcik' | 'bolme' | 'duvar' | 'tas' | 'merdivenTas' | 'ayak' | 'huni' | 'sulama' | 'manken' | 'bank' | 'bankAyak' | 'sundurmaDirek' | 'isikDirek' | 'bina' | 'kapi'
+      | 'tunelDuvar' | 'dolap' | 'soyunmaBank' | 'kanat' | 'catiDirek' | 'blok' | 'kol' | 'bayrakDirek' | 'kapiAyak' | 'kulube';
   })[];
+  // Hareketli engelin bugünkü sabit hâli (tasarım belgesi 4.9: hareketliler en sona). Şemada "sabit; hareketli sonra" yazar.
+  sabitHareketli?: boolean;
   // Şemada zeminin parçaları (çim, toprak, beton, köprü): çerçevenin rengi tek zemine yetmediğinde.
   alanlar?: (Dikdortgen & { renk: string })[];
   // Kenarı olmayan pist sınırı (köprünün yanları): şemada ve küçük planda kesik kiremit çizgi.
@@ -898,7 +904,423 @@ const isikDiregi: OrnekDelik = {
   atis: { top: [bas11[0], 0, bas11[1]], yon: yon11, boy: 1.2 },
 };
 
-// Tur sırasıyla. Yeni dille çizilen delikler: 1–11 ve 14; kalan 6 delik eski dilde.
-export const ORNEK_DELIKLER: OrnekDelik[] = [ortaYuvarlak, kenarCizgisi, kale, koseDeligi, penalti, tribunOnu, tribun, kopru, koridor, kulupBinasi, isikDiregi, dus];
+// =====================================================================================================
+// ADIM 4 (tasarım belgesi 4.9): 12, 13, 15. Yer: kapalı tribünün altı (Kemal, 16 Kasım 2026: soyunma odası ve duşlar
+// kapalı tribünün altında; tünel oradan sahaya açılır). Bu yerler 3B modelde yok: kodla çizilir (model dosyası
+// değişmedi). Tünel (12) stadın koordinatlarında, kapalı tribünün içinden kesilir; soyunma odası (13) ve kapı (15)
+// 14'teki duşlar gibi kendi başına çizilen odalardır (stat çizilmez). Ölçülerin çoğu DENEME (olculer.ts).
+// 15'teki kapı hareketli engeldir: bugün sabit (tam açık); hareketli hâli sonra (tasarım belgesi 4.9).
+// =====================================================================================================
+const birim = (a: N2, b: N2): N2 => {
+  const dx = b[0] - a[0];
+  const dz = b[1] - a[1];
+  const l = Math.hypot(dx, dz);
+  return [dx / l, dz / l];
+};
+
+// ---------- 12 · Oyuncu tüneli (nefes): sahadan hafif bir kıvrımla tünele, kapalı tribünün altına ----------
+// Tünel kapalı tribünün ortasında, orta çizginin hizasında; iki yedek kulübesinin (model) arasından sahaya açılır.
+export const TUNEL = { x0: DENEME.tunelX0, x1: DENEME.tunelX1, z0: MODEL.kapaliTribunOnZ, z1: DENEME.tunelSonZ } as const;
+const TD = DENEME.tunelDuvar;
+const tOrta = (TUNEL.x0 + TUNEL.x1) / 2; // 40
+const tYari = (TUNEL.x1 - TUNEL.x0) / 2; // 1,0
+const tAci = (DENEME.tunelAgizAci * Math.PI) / 180;
+const tYon: N2 = [Math.sin(tAci), Math.cos(tAci)]; // sahadan tünele: +z'den 30° batıdan gelir
+const tDik: N2 = [Math.cos(tAci), -Math.sin(tAci)];
+const tAgiz: N2 = [tOrta, MODEL.cevreCimKapaliZ]; // kolun bittiği yer: çimin kenarı (z 4)
+const tArka: N2 = [tAgiz[0] - tYon[0] * DENEME.tunelAgizBoy, tAgiz[1] - tYon[1] * DENEME.tunelAgizBoy];
+const tArkaSol: N2 = [tArka[0] - tDik[0] * tYari, tArka[1] - tDik[1] * tYari];
+const tArkaSag: N2 = [tArka[0] + tDik[0] * tYari, tArka[1] + tDik[1] * tYari];
+// Kolun iki kenarının tünel duvarlarının hizasını kestiği yer.
+const kes = (bas: N2, x: number): N2 => [x, bas[1] + ((x - bas[0]) / tYon[0]) * tYon[1]];
+const tSol = kes([tAgiz[0] - tDik[0] * tYari, tAgiz[1] - tDik[1] * tYari], TUNEL.x0);
+const tSag = kes([tAgiz[0] + tDik[0] * tYari, tAgiz[1] + tDik[1] * tYari], TUNEL.x1);
+const bas12: N2 = [tArka[0] + tYon[0] * DENEME.baslangicPayi, tArka[1] + tYon[1] * DENEME.baslangicPayi];
+const cukur12: N2 = [tOrta, TUNEL.z1 - DENEME.tunelDelikPayi];
+const ara12: N2 = [tOrta, TUNEL.z0 + 1.2]; // önerilen ilk vuruşun durduğu yer: tünelin içi, ağzından 1,2 m
+const c12 = { x0: 40.6, x1: 47.6, z0: -0.7, z1: 12.4 };
+// Kapalı tribünün basamakları (şemada): ön kenarlar.
+export const kapaliSiraOn = (k: number) => MODEL.kapaliTribunOnZ + MODEL.basamakDerinlik * (k - 1);
+export const kapaliSiraY = (k: number) => MODEL.basamakYukseklik * k;
+// Tünelin geçtiği yerde tribünün basamakları, tahtaları ve önündeki korkuluk kesilir (model dosyası değişmedi).
+export const TUNEL_KESIM = { x0: TUNEL.x0 - TD, x1: TUNEL.x1 + TD, z0: MODEL.kapaliKorkulukZ0 - 0.05, z1: TUNEL.z1 + 0.2 } as const;
+
+const tunel: OrnekDelik = {
+  no: 12,
+  zorluk: 'maket.zorluk.kolay',
+  eksen: 'z',
+  // Kiremit kenar yalnız sahadaki kolda; tünelin içinde sınır tünelin duvarları (yerin kendi duvarı).
+  bordurler: [{ y: 0, noktalar: [[TUNEL.x0, TUNEL.z0], tSol, tArkaSol, tArkaSag, tSag, [TUNEL.x1, TUNEL.z0]] }],
+  dis: [[TUNEL.x0, TUNEL.z1], [TUNEL.x0, TUNEL.z0], tSol, tArkaSol, tArkaSag, tSag, [TUNEL.x1, TUNEL.z0], [TUNEL.x1, TUNEL.z1]],
+  baslangic: [bas12[0], MODEL.cimUstu, bas12[1]],
+  cukur: [cukur12[0], 0, cukur12[1]],
+  cerceve: c12,
+  alanlar: [
+    { renk: '#7E9A55', x0: c12.x0, x1: c12.x1, z0: c12.z0, z1: MODEL.cevreCimKapaliZ }, // sahayı saran çim
+    { renk: '#BDB09A', x0: c12.x0, x1: c12.x1, z0: MODEL.cevreCimKapaliZ, z1: MODEL.kapaliTribunOnZ }, // toprak
+    { renk: '#B9B2A4', x0: c12.x0, x1: c12.x1, z0: MODEL.kapaliTribunOnZ, z1: c12.z1 }, // kapalı tribün
+    { renk: '#C8C0AF', x0: TUNEL.x0, x1: TUNEL.x1, z0: TUNEL.z0, z1: TUNEL.z1 }, // tünelin zemini (beton)
+  ],
+  cizgiler: [
+    ...[2, 3, 4, 5, 6, 7, 8, 9].flatMap((k) => [
+      { a: [c12.x0, kapaliSiraOn(k)] as N2, b: [TUNEL.x0 - TD, kapaliSiraOn(k)] as N2, tur: 'basamak' as const },
+      { a: [TUNEL.x1 + TD, kapaliSiraOn(k)] as N2, b: [c12.x1, kapaliSiraOn(k)] as N2, tur: 'basamak' as const },
+    ]),
+    { a: [c12.x0, (MODEL.kapaliKorkulukZ0 + MODEL.kapaliKorkulukZ1) / 2], b: [TUNEL.x0 - TD, (MODEL.kapaliKorkulukZ0 + MODEL.kapaliKorkulukZ1) / 2], tur: 'korkuluk' },
+    { a: [TUNEL.x1 + TD, (MODEL.kapaliKorkulukZ0 + MODEL.kapaliKorkulukZ1) / 2], b: [c12.x1, (MODEL.kapaliKorkulukZ0 + MODEL.kapaliKorkulukZ1) / 2], tur: 'korkuluk' },
+    { a: [c12.x0, 0], b: [c12.x1, 0], tur: 'saha' }, // taç çizgisi (sahanın kenarı)
+  ],
+  kutular: [
+    { tur: 'tunelDuvar', x0: TUNEL.x0 - TD, x1: TUNEL.x0, z0: TUNEL.z0, z1: TUNEL.z1 + TD },
+    { tur: 'tunelDuvar', x0: TUNEL.x1, x1: TUNEL.x1 + TD, z0: TUNEL.z0, z1: TUNEL.z1 + TD },
+    { tur: 'tunelDuvar', x0: TUNEL.x0, x1: TUNEL.x1, z0: TUNEL.z1, z1: TUNEL.z1 + TD },
+    { tur: 'kapi', x0: TUNEL.x0 - 0.06, x1: TUNEL.x0, z0: DENEME.tunelKapiZ0, z1: DENEME.tunelKapiZ1 },
+    // Yedek kulübeleri (model): tünel ikisinin arasından çıkar.
+    ...MODEL.yedekKulubeleri.map(([x0, x1]) => ({ tur: 'kulube' as const, x0, x1, z0: MODEL.yedekKulubeZ0, z1: MODEL.yedekKulubeZ1 })),
+  ],
+  yollar: [[bas12, ara12, cukur12]],
+  olculer: [
+    { a: [TUNEL.x0, 7], b: [TUNEL.x1, 7], kaydir: 0.0, deger: TUNEL.x1 - TUNEL.x0, kaynak: 'deneme' },
+    { a: [TUNEL.x1 + TD, TUNEL.z0], b: [TUNEL.x1 + TD, TUNEL.z1], kaydir: -0.35, deger: TUNEL.z1 - TUNEL.z0, kaynak: 'deneme' },
+    { a: tArkaSag, b: [tAgiz[0] + tDik[0] * tYari, tAgiz[1] + tDik[1] * tYari], kaydir: -0.35, deger: DENEME.tunelAgizBoy, kaynak: 'deneme' },
+    { a: [c12.x0 + 0.3, MODEL.cevreCimKapaliZ], b: [c12.x0 + 0.3, MODEL.kapaliTribunOnZ], kaydir: 0, deger: MODEL.kapaliTribunOnZ - MODEL.cevreCimKapaliZ, kaynak: 'model' },
+  ],
+  etiketler: [
+    { n: [tOrta, 8.6], metin: 'maket.sema.tunel', hiza: 'orta' },
+    { n: [TUNEL.x0 - 0.35, (DENEME.tunelKapiZ0 + DENEME.tunelKapiZ1) / 2], metin: 'maket.sema.soyunmaKapisi', hiza: 'orta' },
+    { n: [42.2, 7.4], metin: 'maket.yerlesim.kapaliTribun', hiza: 'orta' },
+    { n: [42.4, 4.25], metin: 'maket.sema.korkulukAcik', hiza: 'orta' },
+    { n: [46.9, 2.6], metin: 'maket.sema.cim', hiza: 'orta' },
+    { n: [46.6, 0.4], metin: 'maket.sema.tacCizgisi', hiza: 'orta' },
+    { n: [41.1, 2.2], metin: 'maket.sema.yedekKulubesi', hiza: 'orta' },
+    { n: [tSol[0] - 0.25, tSol[1] - 0.7], metin: 'maket.sema.hafifKivrim', hiza: 'sag' },
+    { n: [tOrta, 11.95], metin: 'maket.sema.tunelUcu', hiza: 'orta' },
+  ],
+  // Atış anı: ilk vuruş; nişan kolun boyunca tünelin içine
+  atis: { top: [bas12[0], MODEL.cimUstu, bas12[1]], yon: birim(bas12, ara12), boy: 1.3 },
+};
+
+// ---------- 13 · Soyunma odası: dolapların arasında, banklar dağınık engel ----------
+// Oda kendi başına çizilir (14 gibi): yerel x 0 … 6,25 (kapıdan duşlara doğru), z 0 … 4. Kapı x = 0'da (tünelden).
+export const SOYUNMA_BOY = WMF.minyaturBoy;
+export const SOYUNMA_EN = DENEME.soyunmaEn;
+const DD = DENEME.dolapDerinlik;
+export const SOYUNMA_KAPI: [number, number] = [(SOYUNMA_EN - DENEME.kapiEn) / 2, (SOYUNMA_EN + DENEME.kapiEn) / 2];
+// Banklar (altı kapalı ahşap bank; DENEME): biri ortada odanın boyunca, ikisi deliğin önünde enine; aralarında dar geçit.
+export const SOYUNMA_BANKLARI: Dikdortgen[] = [
+  { x0: 1.3, x1: 3.3, z0: SOYUNMA_EN / 2 - 0.2, z1: SOYUNMA_EN / 2 + 0.2 },
+  { x0: 4.2, x1: 4.2 + DENEME.soyunmaBankDerinlik, z0: 2.3, z1: SOYUNMA_EN - DD },
+  { x0: 4.2, x1: 4.2 + DENEME.soyunmaBankDerinlik, z0: DD, z1: 1.6 },
+];
+const bas13: N2 = [0.6, SOYUNMA_EN / 2];
+const cukur13: N2 = [5.6, 1.95];
+const sek13: N2 = [2.2, SOYUNMA_EN - DD - TOP_YARICAP];
+const ara13: N2 = [3.85, 1.95];
+
+const soyunma: OrnekDelik = {
+  no: 13,
+  zorluk: 'maket.zorluk.zor',
+  eksen: 'x',
+  // Kenar yok: dört yan odanın kendi duvarı ve dolapların önü.
+  bordurler: [],
+  dis: [[0, DD], [SOYUNMA_BOY, DD], [SOYUNMA_BOY, SOYUNMA_EN - DD], [0, SOYUNMA_EN - DD], [0, DD]],
+  baslangic: [bas13[0], 0, bas13[1]],
+  cukur: [cukur13[0], 0, cukur13[1]],
+  cerceve: { x0: -0.8, x1: SOYUNMA_BOY + 0.8, z0: -1.0, z1: SOYUNMA_EN + 0.8 },
+  alanlar: [{ renk: '#F4F1EA', x0: 0, x1: SOYUNMA_BOY, z0: 0, z1: SOYUNMA_EN }],
+  cizgiler: [],
+  kutular: [
+    { tur: 'dolap', x0: 0, x1: SOYUNMA_BOY, z0: 0, z1: DD },
+    { tur: 'dolap', x0: 0, x1: SOYUNMA_BOY, z0: SOYUNMA_EN - DD, z1: SOYUNMA_EN },
+    ...SOYUNMA_BANKLARI.map((b) => ({ tur: 'soyunmaBank' as const, ...b })),
+    { tur: 'kapi', x0: -0.08, x1: 0, z0: SOYUNMA_KAPI[0], z1: SOYUNMA_KAPI[1] },
+  ],
+  yollar: [[bas13, sek13, ara13, cukur13]],
+  olculer: [
+    { a: [0, 0], b: [SOYUNMA_BOY, 0], kaydir: -0.3, deger: WMF.minyaturBoy, kaynak: 'wmf' },
+    { a: [0.25, DD], b: [0.25, SOYUNMA_EN - DD], kaydir: 0, deger: SOYUNMA_EN - 2 * DD, kaynak: 'deneme' },
+    { a: [SOYUNMA_BANKLARI[0].x0, SOYUNMA_BANKLARI[0].z0], b: [SOYUNMA_BANKLARI[0].x1, SOYUNMA_BANKLARI[0].z0], kaydir: -0.5, deger: SOYUNMA_BANKLARI[0].x1 - SOYUNMA_BANKLARI[0].x0, kaynak: 'deneme' },
+    { a: [4.75, 1.6], b: [4.75, 2.3], kaydir: 0.15, deger: 0.7, kaynak: 'deneme' },
+  ],
+  etiketler: [
+    { n: [3.1, 0.3], metin: 'maket.sema.dolaplar', hiza: 'orta' },
+    { n: [3.1, SOYUNMA_EN - 0.2], metin: 'maket.sema.dolaplar', hiza: 'orta' },
+    { n: [2.3, SOYUNMA_EN / 2 + 0.07], metin: 'maket.sema.bank', hiza: 'orta' },
+    { n: [4.4, 2.95], metin: 'maket.sema.bank', hiza: 'orta' },
+    { n: [4.4, 1.05], metin: 'maket.sema.bank', hiza: 'orta' },
+    { n: [5.0, 1.95], metin: 'maket.sema.darGecit', hiza: 'orta' },
+    { n: [-0.45, SOYUNMA_EN / 2], metin: 'maket.sema.kapiTunel', hiza: 'orta' },
+    { n: [SOYUNMA_BOY + 0.45, SOYUNMA_EN / 2], metin: 'maket.sema.duslara', hiza: 'orta' },
+  ],
+  // Atış anı: ilk vuruş; nişan üstteki dolapların önüne (sektirme)
+  atis: { top: [bas13[0], 0, bas13[1]], yon: birim(bas13, sek13), boy: 1.2 },
+};
+
+// ---------- 15 · Soyunma odasının kapısı (ilk hareketli; bugün sabit): tünelden kapıdan geçip kanadın arkasına ----------
+// Kendi başına çizilir: yerel x 0 … 2 tünel (zemin beton), 2 … 2,2 tünelin duvarı ve kapı, 2,2 … 6,25 oda (karo).
+// Kapı kanadı bugün tam açık durur (sabit); açılıp kapanan kapı sonra (4.9). Delik kanadın arkasındaki köşede.
+export const KAPI_BOY = WMF.minyaturBoy;
+export const KAPI_EN = DENEME.kapiOdaEn;
+const KX = DENEME.kapiDuvarX; // 2,0
+const KX1 = KX + 0.2; // duvarın oda yüzü
+export const KAPI_ACIKLIK: [number, number] = [0.8, 0.8 + DENEME.kapiEn]; // 0,8 … 1,7
+export const KAPI_KANADI: Dikdortgen = { x0: KX1, x1: KX1 + DENEME.kapiEn, z0: KAPI_ACIKLIK[1] - DENEME.kapiKanatKalinlik, z1: KAPI_ACIKLIK[1] };
+export const KAPI_DUVARI = { x0: KX, x1: KX1 };
+const bas15: N2 = [0.6, 1.25];
+const cukur15: N2 = [2.65, 2.05];
+const ara15: N2 = [3.7, 1.45];
+
+const kapiDeligi: OrnekDelik = {
+  no: 15,
+  zorluk: 'maket.zorluk.orta',
+  eksen: 'x',
+  sabitHareketli: true,
+  // Kiremit kenar açık yanlarda: tünel iki yana devam eder, oda kanadın tarafında devam eder.
+  bordurler: [
+    { y: 0, noktalar: [[0, 0], [KX, 0]] },
+    { y: 0, noktalar: [[0, KAPI_EN], [KX, KAPI_EN]] },
+    { y: 0, noktalar: [[KX1, KAPI_EN], [KAPI_BOY, KAPI_EN]] },
+  ],
+  dis: [[0, 0], [KAPI_BOY, 0], [KAPI_BOY, KAPI_EN], [0, KAPI_EN], [0, 0]],
+  baslangic: [bas15[0], 0, bas15[1]],
+  cukur: [cukur15[0], 0, cukur15[1]],
+  cerceve: { x0: -0.7, x1: KAPI_BOY + 0.7, z0: -0.7, z1: KAPI_EN + 0.8 },
+  alanlar: [
+    { renk: '#C8C0AF', x0: 0, x1: KX, z0: 0, z1: KAPI_EN }, // tünelin zemini (beton)
+    { renk: '#F4F1EA', x0: KX1, x1: KAPI_BOY, z0: 0, z1: KAPI_EN }, // odanın karosu
+  ],
+  cizgiler: [],
+  kutular: [
+    { tur: 'tunelDuvar', x0: KX, x1: KX1, z0: 0, z1: KAPI_ACIKLIK[0] },
+    { tur: 'tunelDuvar', x0: KX, x1: KX1, z0: KAPI_ACIKLIK[1], z1: KAPI_EN },
+    { tur: 'tunelDuvar', x0: -0.2, x1: 0, z0: 0, z1: KAPI_EN }, // tünelin öbür duvarı
+    { tur: 'kanat', ...KAPI_KANADI },
+  ],
+  yollar: [[bas15, ara15, cukur15]],
+  olculer: [
+    { a: [0, 0], b: [KAPI_BOY, 0], kaydir: -0.4, deger: WMF.minyaturBoy, kaynak: 'wmf' },
+    { a: [KX, KAPI_ACIKLIK[0]], b: [KX, KAPI_ACIKLIK[1]], kaydir: 0.35, deger: DENEME.kapiEn, kaynak: 'deneme' },
+    { a: [0, KAPI_EN], b: [KX, KAPI_EN], kaydir: -0.35, deger: KX, kaynak: 'deneme' },
+  ],
+  etiketler: [
+    { n: [1.0, 0.55], metin: 'maket.sema.tunel', hiza: 'orta' },
+    { n: [4.6, 0.9], metin: 'maket.sema.soyunmaOdasi', hiza: 'orta' },
+    { n: [2.9, KAPI_ACIKLIK[1] - 0.12], metin: 'maket.sema.kanat', hiza: 'sag' },
+    { n: [3.4, 2.0], metin: 'maket.sema.kanadinArkasi', hiza: 'orta' },
+    { n: [KX + 0.1, 0.45], metin: 'maket.sema.tunelDuvari', hiza: 'orta' },
+  ],
+  // Atış anı: ilk vuruş; nişan kapının açıklığından odaya
+  atis: { top: [bas15[0], 0, bas15[1]], yon: birim(bas15, ara15), boy: 1.2 },
+};
+
+// =====================================================================================================
+// ADIM 5 (tasarım belgesi 4.9): 16, 17, 18. Yer: kapalı tribünün üst sırası, kompleksin A ucundaki bayrak direği, orta
+// yuvarlak (final). Tribün, çatı, direkler, taş duvar, kapı ve bayrak direği modelde var (ölçüleri MODEL). Hareketli
+// engeller (kayan blok, dönen kol) bugün sabit hâlleriyle durur; hareketli hâlleri sonra (4.9).
+// =====================================================================================================
+
+// ---------- 16 · Kapalı tribün: üst sıra, iki çatı direğinin arası; ortada kayan blok (sabit) ----------
+const S16 = MODEL.kapaliTribunSira; // 10. (en üst) sıra
+const z16a = kapaliSiraOn(S16); // 12,65: sıranın ön kenarı (alt sıraya düşülür)
+const z16b = MODEL.kapaliArkaDuvarIcZ; // 13,5: arka duvar
+const y16 = kapaliSiraY(S16); // 4,2
+const be = DENEME.bordurEn / 2;
+// Pist iki çatı direğinin arası (direklerin iç yüzleri; direkler arka duvarın üstünde, topun yolunda değil).
+const x16a = 31 + MODEL.kapaliCatiDirekYariEn;
+const x16b = 39 - MODEL.kapaliCatiDirekYariEn;
+const z16o = (z16a + be * 2 + z16b) / 2; // pistin ortası (ön kenarın iç yüzü ile arka duvar arası)
+export const BLOK16: Dikdortgen = { x0: 35 - DENEME.blokEn / 2, x1: 35 + DENEME.blokEn / 2, z0: z16o - DENEME.blokDerinlik / 2, z1: z16o + DENEME.blokDerinlik / 2 };
+export const KAPALI_PIST = { x0: x16a, x1: x16b, z0: z16a, z1: z16b, y: y16 } as const;
+const bas16: N2 = [x16a + be * 2 + DENEME.baslangicPayi, z16o];
+const cukur16: N2 = [38.3, z16o];
+// Önerilen yol: arka duvardan tek sekme; bloğun arkasındaki boşluktan geçer.
+const zDuvar16 = z16b - TOP_YARICAP;
+const sek16: N2 = [bas16[0] + ((cukur16[0] - bas16[0]) * (zDuvar16 - bas16[1])) / (2 * zDuvar16 - bas16[1] - cukur16[1]), zDuvar16];
+const c16 = { x0: 30.3, x1: 39.7, z0: 11.3, z1: 14.3 };
+
+const kapaliTribun: OrnekDelik = {
+  no: 16,
+  zorluk: 'maket.zorluk.zor',
+  eksen: 'x',
+  sabitHareketli: true,
+  // Arkası tribünün arka duvarı (yerin duvarı); önü açık (alt sıraya düşülür) ve iki ucu kiremit kenar.
+  bordurler: [{ y: y16, noktalar: [[x16a + be, z16b], [x16a + be, z16a + be], [x16b - be, z16a + be], [x16b - be, z16b]] }],
+  baslangic: [bas16[0], y16, bas16[1]],
+  cukur: [cukur16[0], y16, cukur16[1]],
+  cerceve: c16,
+  alanlar: [{ renk: '#C8C0AF', x0: c16.x0, x1: c16.x1, z0: c16.z0, z1: z16b }],
+  cizgiler: [
+    ...[8, 9, 10].map((k) => ({ a: [c16.x0, kapaliSiraOn(k)] as N2, b: [c16.x1, kapaliSiraOn(k)] as N2, tur: 'basamak' as const })),
+  ],
+  kutular: [
+    { tur: 'duvar', x0: c16.x0, x1: c16.x1, z0: z16b, z1: MODEL.kapaliArkaDuvarDisZ },
+    ...[31, 39].map((x) => ({ tur: 'catiDirek' as const, x0: x - MODEL.kapaliCatiDirekYariEn, x1: x + MODEL.kapaliCatiDirekYariEn, z0: MODEL.kapaliCatiDirekZ0, z1: MODEL.kapaliCatiDirekZ1 })),
+    { tur: 'blok', ...BLOK16 },
+  ],
+  yollar: [[bas16, sek16, cukur16]],
+  olculer: [
+    { a: [x16a, z16a], b: [x16b, z16a], kaydir: -1.05, deger: x16b - x16a, kaynak: 'model' },
+    { a: [x16b, z16a], b: [x16b, z16b], kaydir: -0.35, deger: z16b - z16a, kaynak: 'model' },
+    { a: [BLOK16.x0, BLOK16.z0], b: [BLOK16.x1, BLOK16.z0], kaydir: -0.4, deger: DENEME.blokEn, kaynak: 'deneme' },
+    { a: [BLOK16.x1, BLOK16.z1], b: [BLOK16.x1, z16b], kaydir: -0.25, deger: z16b - BLOK16.z1, kaynak: 'deneme' },
+  ],
+  etiketler: [
+    { n: [35.7, 12.05], metin: 'maket.sema.kayanBlok', hiza: 'orta' },
+    { n: [33.2, z16b + 0.22], metin: 'maket.sema.arkaDuvar', hiza: 'orta' },
+    { n: [31, z16b + 0.62], metin: 'maket.sema.catiDiregi', hiza: 'orta' },
+    { n: [39, z16b + 0.62], metin: 'maket.sema.catiDiregi', hiza: 'orta' },
+    { n: [32.3, z16a - 0.1], metin: 'maket.sema.acikOn', hiza: 'sag' },
+    { n: [36.9, z16a - 0.7], metin: 'maket.sema.sira', deger: 9, hiza: 'orta' },
+    { n: [36.9, z16a + 0.12], metin: 'maket.sema.sira', deger: 10, hiza: 'orta' },
+    { n: [sek16[0] - 0.55, 13.95], metin: 'maket.sema.duvardanSekme', hiza: 'orta' },
+  ],
+  // Atış anı: ilk vuruş; nişan arka duvara (bloğun arkasındaki boşluk)
+  atis: { top: [bas16[0], y16, bas16[1]], yon: birim(bas16, sek16), boy: 1.2 },
+};
+
+// ---------- 17 · Bayrak direği (nefes): duvarın dibinde L pist; dönüş bayrak direğinin önünde, dönen kol (sabit) ----------
+// Bayrak direkleri modelde duvarın dışında, kompleksin kapısının iki yanında. Duvarın dışı arka planda sokak ve evler
+// (KKM haritası); pist bu yüzden duvarın içinde, doğudaki direğin tam önünde kurulur: direk duvarın ardından görünür.
+// Dönen kol bugün sabit (kendi göbeğinde); hareketli kol sonra. Yer seçimi soru (tasarım belgesi 7. bölüm).
+export const BAYRAK_DIREGI: N2 = [MODEL.bayrakDirekleri[1][0], MODEL.bayrakDirekleri[1][1]]; // (14,5; 19,2)
+const h17 = WMF.betonEn / 2;
+const xW17 = BAYRAK_DIREGI[0] - h17; // 13,875
+const xE17 = BAYRAK_DIREGI[0] + h17; // 15,125
+const zDuvar17 = MODEL.tasDuvarKapaliIcZ; // 17,5: taş duvarın iç yüzü
+const zIc17 = zDuvar17 - WMF.betonEn; // 16,25: duvar boyunca giden kolun iç kenarı
+const cukur17: N2 = [13.0, zDuvar17 - 0.35];
+const xUc17 = MODEL.kapiAyagiDoguX1; // 12,6: kapının taş ayağı (kol orada biter)
+// Yolun toplamı 6,25 m (minyatür norm pist): duvara çıkan kol + duvar boyunca kol (ortalarından).
+const bas17: N2 = [BAYRAK_DIREGI[0], zDuvar17 - h17 - (WMF.minyaturBoy - (BAYRAK_DIREGI[0] - cukur17[0]))];
+const zArka17 = bas17[1] - DENEME.baslangicPayi;
+const pah17 = DENEME.bayrakPah;
+const bd = MODEL.bayrakDirekEn / 2;
+// Dönen kol (sabit hâli): göbeği dönüşün ortasında; kol batıya, duvara çıkan kolun batı yanını kapatır.
+export const KOL17_GOBEK: N2 = [BAYRAK_DIREGI[0], zIc17 + 0.35];
+export const KOL17: Dikdortgen = { x0: KOL17_GOBEK[0] - DENEME.kol17Boy, x1: KOL17_GOBEK[0], z0: KOL17_GOBEK[1] - DENEME.kolKalinlik / 2, z1: KOL17_GOBEK[1] + DENEME.kolKalinlik / 2 };
+const sek17: N2 = [14.85, 32.025 - 14.85];
+const c17 = { x0: 11.5, x1: 16.6, z0: 11.0, z1: 19.8 };
+
+const bayrakDiregi: OrnekDelik = {
+  no: 17,
+  zorluk: 'maket.zorluk.orta',
+  eksen: 'z',
+  sabitHareketli: true,
+  // Duvar yanı kenarsız (taş duvarın kendisi); dış köşede eğik kenar; kolun ucu kapının taş ayağında.
+  bordurler: [{ y: 0, noktalar: [[xUc17, MODEL.kapiAyagiZ1 - 1.1], [xUc17, zIc17], [xW17, zIc17], [xW17, zArka17], [xE17, zArka17], [xE17, zDuvar17 - pah17], [xE17 - pah17, zDuvar17]] }],
+  dis: [[xUc17, zDuvar17], [xUc17, zIc17], [xW17, zIc17], [xW17, zArka17], [xE17, zArka17], [xE17, zDuvar17 - pah17], [xE17 - pah17, zDuvar17], [xUc17, zDuvar17]],
+  baslangic: [bas17[0], 0, bas17[1]],
+  cukur: [cukur17[0], 0, cukur17[1]],
+  cerceve: c17,
+  alanlar: [
+    { renk: '#BDB09A', x0: c17.x0, x1: c17.x1, z0: c17.z0, z1: zDuvar17 },
+    { renk: '#D8C9A8', x0: c17.x0, x1: c17.x1, z0: MODEL.tasDuvarKapaliDisZ, z1: c17.z1 }, // duvarın dışı
+  ],
+  cizgiler: [],
+  kutular: [
+    { tur: 'tas', x0: c17.x0, x1: c17.x1, z0: zDuvar17, z1: MODEL.tasDuvarKapaliDisZ },
+    { tur: 'kapiAyak', x0: MODEL.kapiAyagiDoguX0, x1: MODEL.kapiAyagiDoguX1, z0: 17.2, z1: MODEL.kapiAyagiZ1 },
+    { tur: 'bayrakDirek', x0: BAYRAK_DIREGI[0] - bd, x1: BAYRAK_DIREGI[0] + bd, z0: BAYRAK_DIREGI[1] - 0.06, z1: BAYRAK_DIREGI[1] + 0.06 },
+    { tur: 'kol', ...KOL17 },
+  ],
+  vurguKenar: [
+    [xE17, zDuvar17 - pah17],
+    [xE17 - pah17, zDuvar17],
+  ],
+  yollar: [[bas17, sek17, cukur17]],
+  olculer: [
+    { a: [xW17, zArka17], b: [xE17, zArka17], kaydir: -0.4, deger: WMF.betonEn, kaynak: 'wmf' },
+    { a: [xW17, bas17[1]], b: [xW17, zIc17], kaydir: -0.35, deger: zIc17 - bas17[1], kaynak: 'deneme' },
+    { a: [KOL17.x0, KOL17.z0], b: [KOL17.x1, KOL17.z0], kaydir: -0.3, deger: DENEME.kol17Boy, kaynak: 'deneme' },
+    { a: [BAYRAK_DIREGI[0], MODEL.tasDuvarKapaliDisZ], b: [BAYRAK_DIREGI[0], BAYRAK_DIREGI[1]], kaydir: 0.3, deger: BAYRAK_DIREGI[1] - MODEL.tasDuvarKapaliDisZ, kaynak: 'model' },
+  ],
+  etiketler: [
+    { n: [BAYRAK_DIREGI[0] + 0.2, BAYRAK_DIREGI[1] + 0.35], metin: 'maket.sema.bayrakDiregi', hiza: 'orta' },
+    { n: [KOL17.x0 - 0.1, KOL17_GOBEK[1] - 0.25], metin: 'maket.sema.donenKol', hiza: 'sag' },
+    { n: [15.9, 17.85], metin: 'maket.sema.tasDuvar', hiza: 'orta' },
+    { n: [12.3, 18.6], metin: 'maket.sema.kompleksKapisi', hiza: 'orta' },
+    { n: [xE17 + 0.1, zDuvar17 - 0.45], metin: 'maket.sema.sektirme', hiza: 'sag' },
+    { n: [15.9, 19.5], metin: 'maket.sema.duvarinDisi', hiza: 'orta' },
+    { n: [12.9, 13.0], metin: 'maket.sema.toprak', hiza: 'orta' },
+  ],
+  // Atış anı: ilk vuruş; nişan kolun doğusundan eğik kenara
+  atis: { top: [bas17[0], 0, bas17[1]], yon: birim(bas17, sek17), boy: 1.3 },
+};
+
+// ---------- 18 · Final: orta yuvarlak. Pist yuvarlağın çizgisinden orta noktaya; ortada dönen kol, önde kayan blok (sabit) ----------
+// Tur orta yuvarlakta başlar ve biter (Kemal, 16 Kasım 2026). Başlangıç yuvarlağın çizgisinin kapalı tribün yanında orta
+// çizgiyi kestiği yer; delik orta noktanın kendisi (5'teki penaltı noktası gibi). Pistin eni ve engellerin yeri DENEME.
+const h18 = DENEME.finalEn / 2;
+const x18a = ORTA[0] - h18;
+const x18b = ORTA[0] + h18;
+const bas18: N2 = [ORTA[0], ORTA[1] + R]; // (45, -19,85)
+const z18a = bas18[1] + DENEME.baslangicPayi;
+const z18b = ORTA[1] - DENEME.delikPayi;
+const zKol18 = bas18[1] - DENEME.kol18Uzaklik;
+export const KOL18: Dikdortgen = { x0: ORTA[0] - DENEME.kol18Boy / 2, x1: ORTA[0] + DENEME.kol18Boy / 2, z0: zKol18 - DENEME.kolKalinlik / 2, z1: zKol18 + DENEME.kolKalinlik / 2 };
+const zBlok18 = ORTA[1] + DENEME.blok18Uzaklik;
+export const BLOK18: Dikdortgen = { x0: ORTA[0] - DENEME.blok18En / 2, x1: ORTA[0] + DENEME.blok18En / 2, z0: zBlok18 - DENEME.blok18Derinlik / 2, z1: zBlok18 + DENEME.blok18Derinlik / 2 };
+const ara18a: N2 = [KOL18.x1 + 0.13, zKol18];
+const ara18b: N2 = [45.75, -28.0];
+const c18 = { x0: 41.7, x1: 48.3, z0: -30.0, z1: -18.9 };
+
+const final: OrnekDelik = {
+  no: 18,
+  zorluk: 'maket.zorluk.zor',
+  eksen: '-z',
+  sabitHareketli: true,
+  bordurler: [{ y: yCim, noktalar: [[x18a, z18a], [x18b, z18a], [x18b, z18b], [x18a, z18b], [x18a, z18a]] }],
+  baslangic: [bas18[0], yCizgi, bas18[1]],
+  cukur: [ORTA[0], MODEL.noktaUstu, ORTA[1]],
+  cerceve: c18,
+  noktalar: [{ n: ORTA, r: MODEL.penaltiNoktasiCap / 2 }],
+  cizgiler: [
+    { a: [ORTA[0], c18.z0], b: [ORTA[0], c18.z1], tur: 'saha' }, // orta çizgi
+    ...parcala(yay(R, Math.PI - 0.42, Math.PI + 0.42, 24)), // orta yuvarlak
+  ],
+  kutular: [
+    { tur: 'kol', ...KOL18 },
+    { tur: 'blok', ...BLOK18 },
+  ],
+  yollar: [[bas18, ara18a, ara18b, ORTA]],
+  olculer: [
+    { a: [x18a, z18b], b: [x18b, z18b], kaydir: -0.35, deger: DENEME.finalEn, kaynak: 'deneme' },
+    { a: [x18b, bas18[1]], b: [x18b, ORTA[1]], kaydir: 0.55, deger: R, kaynak: 'ifab' },
+    { a: [KOL18.x0, zKol18], b: [KOL18.x1, zKol18], kaydir: -0.4, deger: DENEME.kol18Boy, kaynak: 'deneme' },
+  ],
+  etiketler: [
+    { n: [ORTA[0], zKol18 + 0.25], metin: 'maket.sema.donenKol', hiza: 'orta' },
+    { n: [ORTA[0], BLOK18.z1 + 0.25], metin: 'maket.sema.kayanBlok', hiza: 'orta' },
+    { n: [ORTA[0] - 0.2, ORTA[1] - 0.6], metin: 'maket.sema.ortaNokta', hiza: 'orta' },
+    { n: [ORTA[0] + 2.2, bas18[1] + 0.25], metin: 'maket.sema.ortaYuvarlak', hiza: 'orta' },
+    { n: [ORTA[0] - 0.35, -21.3], metin: 'maket.sema.ortaCizgi', hiza: 'sag' },
+    { n: [ORTA[0] + 2.0, (zKol18 + bas18[1]) / 2], metin: 'maket.sema.birinciBolum', hiza: 'orta' },
+    { n: [ORTA[0] + 2.0, (zKol18 + ORTA[1]) / 2], metin: 'maket.sema.ikinciBolum', hiza: 'orta' },
+  ],
+  // Atış anı: ilk vuruş; nişan kolun yanındaki boşluğa
+  atis: { top: [bas18[0], yCizgi, bas18[1]], yon: birim(bas18, ara18a), boy: 1.3 },
+};
+
+// Tur sırasıyla. 18 deliğin hepsi yeni dille (29 Kasım 2026: adım 4 ve 5).
+export const ORNEK_DELIKLER: OrnekDelik[] = [
+  ortaYuvarlak,
+  kenarCizgisi,
+  kale,
+  koseDeligi,
+  penalti,
+  tribunOnu,
+  tribun,
+  kopru,
+  koridor,
+  kulupBinasi,
+  isikDiregi,
+  tunel,
+  soyunma,
+  dus,
+  kapiDeligi,
+  kapaliTribun,
+  bayrakDiregi,
+  final,
+];
 export const KALAN_DELIK_SAYISI = 18 - ORNEK_DELIKLER.length;
 export const ornekDelik = (no: number): OrnekDelik => ORNEK_DELIKLER.find((d) => d.no === no) ?? kale;

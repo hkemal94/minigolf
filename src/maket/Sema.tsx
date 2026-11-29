@@ -2,13 +2,13 @@ import { m, seciliDil, type MetinAnahtari } from '../metinler';
 import { renk } from '../sahne/renkler';
 import { metre } from './metre';
 import { DENEME, GOLF, IFAB, KARAR, MODEL, WMF } from './olculer';
-import { ORNEK_DELIKLER, KALAN_DELIK_SAYISI, YAY_BOYU, OVAL_BOY, ornekDelik, DUS_BOY, DUS_EN, MERDIVEN_X1, KORIDOR_EN, type Kaynak, type N2, type OrnekDelik } from './ornekDelikler';
+import { ORNEK_DELIKLER, KALAN_DELIK_SAYISI, YAY_BOYU, OVAL_BOY, ornekDelik, DUS_BOY, DUS_EN, MERDIVEN_X1, KORIDOR_EN, TUNEL, SOYUNMA_BOY, SOYUNMA_EN, KAPI_BOY, KAPI_EN, type Kaynak, type N2, type OrnekDelik } from './ornekDelikler';
 
 // MAKET (öneri): yeni dille çizilen deliklerin üstten şeması, ölçü çizgileriyle. Veri 3B maketle aynı (ornekDelikler.ts).
 
 const CIM = '#7E9A55'; // modeldeki çimin rengi
 const TOPRAK = '#BDB09A'; // modeldeki toprak zeminin rengi
-const ZEMIN: Record<number, string> = { 1: CIM, 2: CIM, 3: CIM, 4: CIM, 5: CIM, 6: CIM, 7: '#C8C0AF', 8: '#C8C0AF', 9: TOPRAK, 10: CIM, 11: TOPRAK, 14: '#C8C0AF' };
+const ZEMIN: Record<number, string> = { 1: CIM, 2: CIM, 3: CIM, 4: CIM, 5: CIM, 6: CIM, 7: '#C8C0AF', 8: '#C8C0AF', 9: TOPRAK, 10: CIM, 11: TOPRAK, 12: CIM, 13: '#C8C0AF', 14: '#C8C0AF', 15: '#C8C0AF', 16: '#C8C0AF', 17: TOPRAK, 18: CIM };
 // Şemada eşyaların rengi (modeldeki renkler): tribün duvarı, taş duvar, taş merdiven, köprü ayağı.
 const KUTU_RENGI: Partial<Record<OrnekDelik['kutular'][number]['tur'], string>> = {
   koltuk: renk.lacivert,
@@ -23,6 +23,16 @@ const KUTU_RENGI: Partial<Record<OrnekDelik['kutular'][number]['tur'], string>> 
   isikDirek: '#BDB6A6', // ışık direğinin beton gövdesi
   bina: '#EDE6D8', // kulüp binasının badanası
   kapi: '#3E6E8E', // binanın mavi kapısı
+  tunelDuvar: '#D9D2C3', // tünelin ve odaların boyalı duvarı (DENEME)
+  dolap: '#5E7389',
+  soyunmaBank: '#A9845C',
+  kanat: '#3E6E8E',
+  catiDirek: '#3F3B36',
+  blok: renk.lacivert,
+  kol: renk.lacivert,
+  bayrakDirek: '#3F3B36',
+  kapiAyak: '#BFA987',
+  kulube: '#2C3C72', // yedek kulübesi (model: lacivert)
 };
 
 // Uzun eksen ekranda dikey, başlangıç altta: 'z' (x, z) -> (-x, -z); '-z' -> (x, z); 'x' -> (z, -x); '-x' -> (-z, x).
@@ -95,7 +105,7 @@ function Cizim({ delik, gen, yuk }: { delik: OrnekDelik; gen: number; yuk: numbe
         <circle key={i} cx={P(n.n)[0]} cy={P(n.n)[1]} r={n.r * olcek} fill="#FAF8F5" />
       ))}
       {delik.kutular.map((k, i) => (
-        <rect key={i} {...kutu(k)} rx={k.tur.startsWith('koltuk') ? 2 : 0} fill={KUTU_RENGI[k.tur] ?? '#FAF8F5'} stroke={renk.lacivert} strokeWidth={k.tur === 'koltuk' ? 0 : 0.8} />
+        <rect key={i} {...kutu(k)} rx={k.tur.startsWith('koltuk') ? 2 : 0} fill={KUTU_RENGI[k.tur] ?? '#FAF8F5'} stroke={renk.lacivert} strokeWidth={k.tur === 'koltuk' ? 0 : 0.8} strokeDasharray={k.tur === 'catiDirek' ? '2 2' : undefined} opacity={k.tur === 'catiDirek' ? 0.6 : 1} />
       ))}
       {delik.bordurler.map((b, i) => (
         <path key={i} d={yol(b.noktalar)} stroke={renk.kiremit} strokeWidth="2.6" fill="none" strokeLinejoin="round" strokeLinecap="round" />
@@ -168,7 +178,7 @@ function Cizim({ delik, gen, yuk }: { delik: OrnekDelik; gen: number; yuk: numbe
 
 // Yeni dille çizilen deliklerin stattaki yeri: saha, tribünler ve delikler aynı ölçekte.
 function Yerlesim({ gen, yuk }: { gen: number; yuk: number }) {
-  const x0 = -14, x1 = 104, z0 = -72, z1 = 18; // taş duvarın çevresi (model)
+  const x0 = -14, x1 = 104, z0 = -72, z1 = 23.5; // taş duvarın çevresi (model) ve A ucundaki kapının dışı (17)
   const olcek = Math.min(gen / (z1 - z0), yuk / (x1 - x0));
   const ox = (gen - (z1 - z0) * olcek) / 2;
   const oy = (yuk - (x1 - x0) * olcek) / 2;
@@ -182,14 +192,17 @@ function Yerlesim({ gen, yuk }: { gen: number; yuk: number }) {
   const kaleOrta = -MODEL.sahaEn / 2;
   const yanCeza = IFAB.kaleGenislik / 2 + IFAB.cezaSahasi;
   const yanKale = IFAB.kaleGenislik / 2 + IFAB.kaleSahasi;
-  // Duşların yeri: kapalı tribünün altı (Kemal, 16 Kasım); tam yeri öneri.
-  const dusX = 40, dusZ = 9.5;
+  // Kapalı tribünün altındaki odalar (Kemal, 16 Kasım: kapalı tribünün altı); tam yerleri öneri. Tünel (12) ortaya yakın,
+  // batısında soyunma odası (13; kapısı tünelde, 15), onun batısında duşlar (14).
+  const soyX = TUNEL.x0 - DENEME.tunelDuvar - SOYUNMA_BOY, soyZ = (DENEME.tunelKapiZ0 + DENEME.tunelKapiZ1) / 2 - SOYUNMA_EN / 2;
+  const dusX = soyX - DUS_BOY, dusZ = soyZ + (SOYUNMA_EN - DUS_EN) / 2;
   // sekil: deliğin kenarı gerçek biçimiyle (adım 1 delikleri); yoksa gerçek ölçüsünde kutu.
-  type Isaret = { no: number; n: N2; boyut: [number, number]; yazi: N2; hiza: 'start' | 'end'; sekil?: N2[] };
+  // kucuk: yerinde yalnız işaret (15: kapı; çizimi tünelle odanın arasında, ölçüsü yazıda).
+  type Isaret = { no: number; n: N2; boyut: [number, number]; yazi: N2; hiza: 'start' | 'end'; sekil?: N2[]; kucuk?: boolean };
   const sekil = (no: number) => (ornekDelik(no).dis ?? ornekDelik(no).bordurler[0].noktalar).map((q) => P(q[0], q[1]));
   // Deliğin kenarının kapladığı boy ve en (bordürün sınırı): [uzun, kısa].
   const kenarOlcusu = (no: number): [number, number] => {
-    const ns = ornekDelik(no).bordurler[0].noktalar;
+    const ns = ornekDelik(no).dis ?? ornekDelik(no).bordurler[0].noktalar;
     const gx = Math.max(...ns.map((q) => q[0])) - Math.min(...ns.map((q) => q[0]));
     const gz = Math.max(...ns.map((q) => q[1])) - Math.min(...ns.map((q) => q[1]));
     return [Math.max(gx, gz), Math.min(gx, gz)];
@@ -206,11 +219,18 @@ function Yerlesim({ gen, yuk }: { gen: number; yuk: number }) {
     { no: 9, n: P(63.5, -69.5), boyut: [ornekDelik(9).dis![4][0] - ornekDelik(9).dis![0][0], KORIDOR_EN], yazi: P(71, -60), hiza: 'start', sekil: sekil(9) },
     { no: 10, n: P(93.75, -57.2), boyut: kenarOlcusu(10), yazi: P(81, -50), hiza: 'start', sekil: sekil(10) },
     { no: 11, n: P(97, 8), boyut: kenarOlcusu(11), yazi: P(76, 12), hiza: 'end', sekil: sekil(11) },
-    { no: 14, n: P(dusX + DUS_BOY / 2, dusZ + DUS_EN / 2), boyut: [DUS_BOY, DUS_EN], yazi: P(dusX + DUS_BOY / 2, -3), hiza: 'end' },
+    { no: 12, n: P(45, 6), boyut: kenarOlcusu(12), yazi: P(47, 21), hiza: 'end', sekil: sekil(12) },
+    { no: 13, n: P(soyX + SOYUNMA_BOY / 2, soyZ + SOYUNMA_EN / 2), boyut: [SOYUNMA_BOY, SOYUNMA_EN], yazi: P(32, 21), hiza: 'end' },
+    { no: 14, n: P(dusX + DUS_BOY / 2, dusZ + DUS_EN / 2), boyut: [DUS_BOY, DUS_EN], yazi: P(27, 21), hiza: 'end' },
+    { no: 15, n: P(TUNEL.x0 - 0.5, (DENEME.tunelKapiZ0 + DENEME.tunelKapiZ1) / 2), boyut: [KAPI_BOY, KAPI_EN], yazi: P(42, 21), hiza: 'end', kucuk: true },
+    { no: 16, n: P(35, 13.1), boyut: kenarOlcusu(16), yazi: P(37, 21), hiza: 'end', sekil: sekil(16) },
+    { no: 17, n: P(15.3, 19.5), boyut: kenarOlcusu(17), yazi: P(8, 21.5), hiza: 'end', sekil: sekil(17) },
+    { no: 18, n: P(45, -24.5), boyut: kenarOlcusu(18), yazi: P(58, -33), hiza: 'start', sekil: sekil(18) },
   ];
   return (
     <svg viewBox={`0 0 ${gen} ${yuk}`} width="100%" height="100%" className="mk-sema-cizim">
-      <rect {...kutu(x0, x1, z0, z1)} fill="#C2A67A" rx="4" />
+      <rect {...kutu(x0, x1, z0, z1)} fill="#D8C9A8" rx="4" />
+      <rect {...kutu(x0, x1, z0, 18)} fill="#C2A67A" rx="4" />
       <rect {...kutu(-4, 94, -62, 4)} fill="#7E9A55" />
       <rect {...kutu(0, MODEL.sahaBoy, -MODEL.sahaEn, 0)} {...cizgi} />
       <path d={`M${P(45, -58)[0]} ${P(45, -58)[1]} L${P(45, 0)[0]} ${P(45, 0)[1]}`} {...cizgi} />
@@ -231,6 +251,11 @@ function Yerlesim({ gen, yuk }: { gen: number; yuk: number }) {
       <rect {...kutu(23, 67, 5, 13.5)} fill="#B9B2A4" stroke="#8F8776" />
       <rect {...kutu(28, 62, -68.1, -63)} fill="#B9B2A4" stroke="#8F8776" />
       <rect {...kutu(95, 102, -62, -50)} fill="#B85A3E" opacity="0.8" />
+      {/* A ucundaki kapı ve iki bayrak direği (duvarın dışında; model) */}
+      <rect {...kutu(6, 12, 17.5, 18)} fill="#3F3B36" />
+      {MODEL.bayrakDirekleri.map(([x, z]) => (
+        <circle key={`b${x}`} cx={P(x, z)[0]} cy={P(x, z)[1]} r="1.6" fill="#3F3B36" />
+      ))}
       {/* Işık direkleri (dört köşe, model) */}
       {MODEL.isikDirekleri.map(([x, z]) => (
         <rect key={`${x}${z}`} {...kutu(x - 0.8, x + 0.8, z - 0.8, z + 0.8)} fill={renk.lacivert} opacity="0.7" />
@@ -243,7 +268,9 @@ function Yerlesim({ gen, yuk }: { gen: number; yuk: number }) {
       {/* Yeni dille çizilen delikler: gerçek ölçüsünde kiremit biçim, yanında numara ve ölçü */}
       {isaretler.map((i) => (
         <g key={i.no}>
-          {i.sekil ? (
+          {i.kucuk ? (
+            <circle cx={i.n[0]} cy={i.n[1]} r="3" fill={renk.kiremit} stroke={renk.lacivert} strokeWidth="0.8" />
+          ) : i.sekil ? (
             <path d={i.sekil.map((q, k) => `${k ? 'L' : 'M'}${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' ')} fill={renk.kiremit} stroke={renk.lacivert} strokeWidth="0.8" strokeLinejoin="round" />
           ) : (
             <rect x={i.n[0] - (i.boyut[1] * olcek) / 2} y={i.n[1] - (i.boyut[0] * olcek) / 2} width={i.boyut[1] * olcek} height={i.boyut[0] * olcek} fill={renk.kiremit} stroke={renk.lacivert} strokeWidth="0.8" />
@@ -304,6 +331,7 @@ export function Sema({ no }: { no: number }) {
           <li key={k}>{m(k)}</li>
         ))}
         <li>{m('maket.sema.topNotu', santim(GOLF.topCap), santim(GOLF.delikCap))}</li>
+        {delik.sabitHareketli && <li>{m('maket.sema.sabitHareketli')}</li>}
       </ul>
     </div>
   );

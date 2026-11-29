@@ -22,7 +22,7 @@ const TUR = Array.from({ length: TUR_DELIK }, (_, i) => i + 1);
 const oynanir = (no: number) => OYNANABILIR.includes(no);
 const yer = (no: number) => m(`maket.yer.${no}` as MetinAnahtari);
 
-// Oynanabilir deliklerin kısa yazısı: "1–9 · 14".
+// Oynanabilir deliklerin kısa yazısı: "1–18" (eksik varsa "1–9 · 14" gibi).
 function araliklar(nolar: number[]): string {
   const parca: string[] = [];
   for (let i = 0; i < nolar.length; ) {
@@ -216,7 +216,7 @@ function DelikListesi({ sec, git }: { sec: (no: number) => void; git: (s: Sekme)
           );
         })}
       </div>
-      <div className="mn-not">{m('menu.listeNotu', OYNANMAYAN_YAZI)}</div>
+      <div className="mn-not">{OYNANMAYAN_YAZI ? m('menu.listeNotu', OYNANMAYAN_YAZI) : m('menu.listeNotuTam')}</div>
       <AltMenu secili="delikler" git={git} />
     </div>
   );

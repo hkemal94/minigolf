@@ -434,7 +434,11 @@ export default function Oyun({ delikler, mod, turDelikSayisi, anaEkran, delikLis
             <b data-deneme="delik-no">{m('oyna.delik', no)}</b>
             <span data-deneme="sira">{mod === 'tur' ? m('oyna.sira', sira + 1, OYUN_SIRASI.length) : m('oyna.tekDelik')}</span>
           </div>
-          <div className="oy-yer">{yerAdi(no)}</div>
+          <div className="oy-yer">
+            {yerAdi(no)}
+            {/* Hareketli engel bugün sabit (tasarım belgesi 4.9: hareketliler en sona) */}
+            {durum.delik.veri.sabitHareketli && <span data-deneme="sabit-hareketli"> · {m('oyna.sabitHareketli')}</span>}
+          </div>
           <div className="oy-sayilar">
             <span className="oy-vurus">
               {m('oyna.vurus')} <b data-deneme="vurus">{vuruslar[sira]}</b>
@@ -553,9 +557,9 @@ export default function Oyun({ delikler, mod, turDelikSayisi, anaEkran, delikLis
           <div className="oy-kart" data-deneme="tur-sonu">
             <div className="oy-kart-ust">{m('oyna.turBitti')}</div>
             <div className="oy-kart-alt" data-deneme="tur-notu">
-              {m('oyna.turNotu', OYUN_SIRASI.length, turDelikSayisi)}
+              {OYUN_SIRASI.length < turDelikSayisi ? m('oyna.turNotu', OYUN_SIRASI.length, turDelikSayisi) : m('oyna.turNotuTam', OYUN_SIRASI.length, turDelikSayisi)}
             </div>
-            <table className={OYUN_SIRASI.length > 4 ? 'oy-tablo oy-tablo-sik' : 'oy-tablo'}>
+            <table className={OYUN_SIRASI.length > 12 ? 'oy-tablo oy-tablo-sik oy-tablo-cok-sik' : OYUN_SIRASI.length > 4 ? 'oy-tablo oy-tablo-sik' : 'oy-tablo'}>
               <thead>
                 <tr>
                   <th>{m('oyna.liste.delik')}</th>

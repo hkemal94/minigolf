@@ -144,6 +144,57 @@ export const MODEL = {
   // Taş duvarın B ucundaki iç yüzü (x) ve kapalı tribün arkasındaki iç yüzü (z).
   tasDuvarBIcX: 103.5,
   tasDuvarKapaliIcZ: 17.5,
+  // --- Adım 4 ve 5 (delik 12, 13, 15, 16, 17, 18) için ölçülenler (model, 19 Kasım sürümü; 29 Kasım'da ölçüldü)
+  // Kapalı tribün: x 23–67, ilk basamağın alnı z = 5, on basamak (derinlik ve yükseklik açık tribünle aynı: 0,85 · 0,42).
+  // Basamağın önünde oturma tahtası (0,1 m içeride, eni 0,4; krem ve lacivert). Arka duvar z 13,5 … 13,8, boyu 5,3
+  // (üst sıradan 1,1 m yüksek); yan duvarlar x 22,7 … 23 ve 67 … 67,3. Üç merdiven: x 23–24,2 · 44,4–45,6 · 65,8–67.
+  kapaliTribunOnZ: 5,
+  kapaliTribunX0: 23,
+  kapaliTribunX1: 67,
+  kapaliTribunSira: 10,
+  kapaliArkaDuvarIcZ: 13.5,
+  kapaliArkaDuvarDisZ: 13.8,
+  kapaliArkaDuvarYukseklik: 5.3,
+  kapaliMerdivenOrtaX0: 44.4,
+  kapaliMerdivenOrtaX1: 45.6,
+  // Kapalı tribünün önündeki demir korkuluk: z 4,55 … 4,65, her 2 m'de bir direk (x 23, 25 … 67), üstte boru (1,02 m).
+  kapaliKorkulukZ0: 4.55,
+  kapaliKorkulukZ1: 4.65,
+  // Çatı: kiremit, x 22,4 … 67,6, z 7,12 … 14; altı 7,82 (düz, lacivert), üstü önde 7,9, arkada 9,1 (eğimli).
+  kapaliCatiX0: 22.4,
+  kapaliCatiX1: 67.6,
+  kapaliCatiZ0: 7.12,
+  kapaliCatiZ1: 14,
+  kapaliCatiAlt: 7.82,
+  kapaliCatiOnUst: 7.9,
+  kapaliCatiArkaUst: 9.1,
+  // Çatının direkleri: arka duvarın üstünde (y 5,3 … 9), her 8 m'de bir (x 23, 31 … 63); kesit 0,28 × 0,25 (z 13,4 … 13,65).
+  // Topun yolunda değiller (üst sıradan 1,1 m yukarıda başlarlar).
+  kapaliCatiDirekleriX: [23, 31, 39, 47, 55, 63],
+  kapaliCatiDirekYariEn: 0.14,
+  kapaliCatiDirekZ0: 13.4,
+  kapaliCatiDirekZ1: 13.65,
+  // Kompleksin A ucundaki kapısı (kapalı tribün yanındaki taş duvarda): demir kanat x 6 … 12, boy 2,6; iki yanında taş
+  // ayak (x 5,4 … 6 ve 12 … 12,6; z 17,2 … 18,3; boy 3,6). Taş duvarın dış yüzü z = 18.
+  tasDuvarKapaliDisZ: 18,
+  kapiAyagiDoguX0: 12,
+  kapiAyagiDoguX1: 12.6,
+  kapiAyagiZ1: 18.3,
+  // Kapalı tribünün önünde iki yedek kulübesi (lacivert, içinde ahşap bank): x 34,8 … 41,2 ve 48,8 … 55,2; z 1,3 … 3,1; boy 2,3.
+  yedekKulubeleri: [
+    [34.8, 41.2],
+    [48.8, 55.2],
+  ],
+  yedekKulubeZ0: 1.3,
+  yedekKulubeZ1: 3.1,
+  yedekKulubeBoy: 2.3,
+  // Bayrak direkleri: duvarın dışında, kapının iki yanında (x 4 ve 14,5; z 19,2); kesit 0,14 × 0,12, boy 8 m.
+  bayrakDirekleri: [
+    [4, 19.2],
+    [14.5, 19.2],
+  ],
+  bayrakDirekEn: 0.14,
+  bayrakDirekBoy: 8,
 } as const;
 // Tribün basamağı için dış kaynak (standart) bu oturumda doğrulanamadı; ölçü modelin kendisinden.
 
@@ -212,6 +263,41 @@ export const DENEME = {
   isikGenisEn: 2.5, // 11: pistin direğin çevresinde genişleyen ortası (iki beton pist eni)
   isikGenisBoy: 2.8, // 11: genişleyen ortanın düz kısmı (iki yanında 45° genişleme)
   kumYaricap: 0.85, // 11: direğin dibindeki kumun yarıçapı (kum topu yavaşlatır; yavaşlatma oyuna girince, DENEME)
+  // Adım 4 (delik 12, 13, 15; yerler modelde yok, kodla çizilir). Hepsi kaynaksız, Kemal onaylamadı.
+  tunelX0: 44, // 12: tünelin iç yüzleri (en 2,0); kapalı tribünün ortasında, orta çizginin hizasında (orta merdiven orada kesilir),
+  tunelX1: 46, // iki yedek kulübesinin arasında
+  tunelSonZ: 11.6, // 12: tünelin iç ucu (kapalı tribünün altında; ilk basamaktan 6,6 m)
+  tunelDuvar: 0.25, // tünelin duvar kalınlığı
+  tunelAgizAci: 30, // 12: sahadan tünele gelen kolun tünelle yaptığı açı (derece; tek hafif kıvrım)
+  tunelAgizBoy: 4.0, // 12: o kolun boyu (ortasından, tünelin ağzına kadar)
+  tunelDelikPayi: 0.7, // 12: deliğin tünelin ucuna uzaklığı
+  tunelKapiZ0: 9.15, // 12: soyunma odasının kapısı tünelin batı duvarında (görüntü; 15. delik bu kapı)
+  tunelKapiZ1: 10.05,
+  kapiEn: 0.9, // 13, 15: soyunma odasının kapısı (kasanın içi)
+  soyunmaEn: 4.0, // 13: odanın eni (boyu minyatür norm pist, 6,25 m)
+  dolapDerinlik: 0.5, // 13: duvar boyunca dolaplar (önleri kenar gibi seker)
+  dolapEn: 0.4, // 13: bir dolap kapağının eni (görüntü)
+  dolapBoy: 1.8, // 13: dolabın boyu (fizikte; çizimde içi görünsün diye kesik)
+  soyunmaBankDerinlik: 0.4, // 13: soyunma bankının oturağı; altı kapalı (top altından geçmez)
+  soyunmaBankYukseklik: 0.45,
+  kapiOdaEn: 2.4, // 15: kapının çizildiği yerin eni (tünelin bir parçası ve odanın bir parçası)
+  kapiKanatKalinlik: 0.04, // 15: kapı kanadı (sabit: tam açık; hareketli kapı sonra)
+  kapiDuvarX: 2.0, // 15: tünelin duvarı (yerel x 2,0 … 2,2; tünelin eni 2,0)
+  // Adım 5 (delik 16, 17, 18). Hepsi kaynaksız, Kemal onaylamadı. Hareketli engeller sonra; şimdi sabit hâlleri.
+  blokEn: 0.5, // 16: kayan blok (sabit hâli): pist boyunca eni
+  blokDerinlik: 0.4, // 16: pistin enine kalınlığı
+  blokYukseklik: 0.25,
+  blok18Derinlik: 0.25, // 18: deliğin önündeki blok
+  blok18En: 0.6,
+  blok18Uzaklik: 0.6, // 18: bloğun ortasının deliğe uzaklığı
+  kolKalinlik: 0.06, // 17, 18: dönen kol (sabit hâli): kesit ve yerden yüksekliği
+  kolAlt: 0.01,
+  kolUst: 0.08,
+  kol17Boy: 0.6, // 17: göbekten batıya; kolla kenar arası topa yetmez
+  kol18Boy: 1.9, // 18: iki kanatlı kol, pistin ortasında enine; iki yanında 0,27 m boşluk
+  kol18Uzaklik: 4.55, // 18: kolun başlangıca uzaklığı (iki bölümün sınırı)
+  finalEn: 2.5, // 18: pistin eni (1. delikten geniş; iki beton pist eni)
+  bayrakPah: 0.6, // 17: dış köşedeki eğik kenar (duvarın dibinde)
   // Atış işaretleri (yerde): güç halkası ve nişan çizgisi
   gucHalkasiIc: 0.085,
   gucHalkasiDis: 0.11,
