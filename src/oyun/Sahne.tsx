@@ -1,11 +1,13 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { BoxGeometry, BufferGeometry, Color, DirectionalLight, DoubleSide, Float32BufferAttribute, Mesh, MeshStandardMaterial, Object3D, Plane, Quaternion, TextureLoader, Vector3, type Group, type InstancedMesh, type Material, type OrthographicCamera } from 'three';
 import { renk } from '../sahne/renkler';
 import { DENEME, GOLF, MODEL, TOP_YARICAP, WMF } from '../maket/olculer';
-import { BOS_KOLTUK, MERDIVEN_X0, TRIBUN_X1, koltukX, koltukZ, siraOn, siraY } from '../maket/ornekDelikler';
+import { BOS_KOLTUK, MERDIVEN_X0, koltukX, koltukZ, siraOn, siraY } from '../maket/ornekDelikler';
+import { BarajMankenleri, Birikinti, DusOdasi, KOLTUK_BOLGELERI, KOPRU_KESIMI, Kopru, SahaKenariBanklari, SulamaBasliklari, VurguKenar } from '../maket/OrnekDelik';
+import type { Kesim } from '../maket/StatSahnesi';
 import { FIZIK, GORUNTU, GORUNUS, KAMERA, KUTLAMA, ORTAM, OYUNCU, SEFFAFLIK, VURUS, type HalkaRengi } from './ayarlar';
 import { engelArkasinda, seffafDegerler, seffafYap } from './seffaflik';
 import { ArkaPlan } from './ArkaPlan';
@@ -115,23 +117,30 @@ export function ekranNoktasi(d: Durum, x: number, y: number, z: number): [number
 }
 
 // ---------- Stat modeli ----------
-// Tribün deliğinde modelin oturma tahtaları bu kutunun içinde çizilmez; yerlerine tek tek koltuk gelir
-// (Kemal, 18 Kasım 2026). Model dosyasına dokunulmaz. (Maketteki OrnekDelik.tsx ile aynı bölge.)
-const KOLTUK_BOLGE = { x0: MERDIVEN_X0 - 4.5, x1: TRIBUN_X1 + 3.5, z0: siraOn(MODEL.acikTribunSira) - 0.7, z1: siraOn(1) };
+// Tribün deliklerinde (6, 7, 8) modelin oturma tahtaları koltuk bölgesinde çizilmez; yerlerine tek tek koltuk gelir
+// (Kemal, 18 Kasım 2026). 8 ve 9'da arka duvarda köprünün geçidi açılır. Model dosyasına dokunulmaz.
+// (Maketteki OrnekDelik.tsx ile aynı bölgeler.)
+const tahtaKesimi = (b: { x0: number; x1: number }): Kesim => ({ x0: b.x0, x1: b.x1, z0: siraOn(MODEL.acikTribunSira) - 0.7, z1: siraOn(1), malzemeler: ['krem', 'lacivert'] });
+function kesimler(no: number): Kesim[] {
+  const liste: Kesim[] = [];
+  if (KOLTUK_BOLGELERI[no]) liste.push(tahtaKesimi(KOLTUK_BOLGELERI[no]));
+  if (no === 8 || no === 9) liste.push(KOPRU_KESIMI);
+  return liste;
+}
 
 // Modelin zemin malzemeleri: topun üstünde durduğu yer; engel sayılmaz, şeffaflaşmaz. File oyunda çizilmez.
 const ZEMIN_MALZEMELERI = new Set(['zemin', 'cim', 'cim2', 'cizgi', 'file']);
 
-function StatModeli({ koltuklu, dokular }: { koltuklu: boolean; dokular: Dokular }) {
+function StatModeli({ no, dokular }: { no: number; dokular: Dokular }) {
   const gltf = useLoader(GLTFLoader, STAT_MODELI);
   const sahne = useMemo(() => {
     const kopya = gltf.scene.clone(true);
-    const duzlemler = [
-      new Plane(new Vector3(-1, 0, 0), KOLTUK_BOLGE.x0),
-      new Plane(new Vector3(1, 0, 0), -KOLTUK_BOLGE.x1),
-      new Plane(new Vector3(0, 0, -1), KOLTUK_BOLGE.z0),
-      new Plane(new Vector3(0, 0, 1), -KOLTUK_BOLGE.z1),
-    ];
+    // Malzemeye göre kesilecek bölge (bir malzemede en çok bir bölge).
+    const duzlemler = new Map<string, Plane[]>();
+    for (const k of kesimler(no)) {
+      const d = [new Plane(new Vector3(-1, 0, 0), k.x0), new Plane(new Vector3(1, 0, 0), -k.x1), new Plane(new Vector3(0, 0, -1), k.z0), new Plane(new Vector3(0, 0, 1), -k.z1)];
+      for (const ad of k.malzemeler ?? ['krem', 'lacivert']) duzlemler.set(ad, d);
+    }
     kopya.traverse((o: Object3D) => {
       if (!(o instanceof Mesh)) return;
       o.castShadow = true;
@@ -169,9 +178,10 @@ function StatModeli({ koltuklu, dokular }: { koltuklu: boolean; dokular: Dokular
         // yerine KaleFilesi gelir. Model dosyasına dokunulmaz.
         o.visible = false;
       }
-      if (koltuklu && (ad === 'krem' || ad === 'lacivert')) {
+      const kes = duzlemler.get(ad);
+      if (kes) {
         const kesik = (o.material as Material).clone();
-        kesik.clippingPlanes = duzlemler;
+        kesik.clippingPlanes = kes;
         kesik.clipIntersection = true;
         kesik.clipShadows = true;
         o.material = kesik;
@@ -181,7 +191,7 @@ function StatModeli({ koltuklu, dokular }: { koltuklu: boolean; dokular: Dokular
       else seffafYap(o.material as Material);
     });
     return kopya;
-  }, [gltf, koltuklu, dokular]);
+  }, [gltf, no, dokular]);
   return <primitive object={sahne} />;
 }
 
@@ -215,8 +225,12 @@ function KutuYigini({ kutular, golge = true }: { kutular: KutuCizimi[]; golge?: 
   );
 }
 
-// Tribün koltukları: oturak, ayak, sırtlık (maketteki çizimle aynı ölçüler; koltuk ölçüsü DENEME).
-function koltukKutulari(): KutuCizimi[] {
+// Tribün koltukları: oturak, ayak, sırtlık (maketteki çizimle aynı ölçüler; koltuk ölçüsü DENEME). Koltuk dizisi
+// merdivenden merdivene; boş koltuklar yalnız 7. delikte (topun alt sıraya geçtiği yerler).
+function koltukKutulari(no: number): KutuCizimi[] {
+  const bolge = KOLTUK_BOLGELERI[no];
+  if (!bolge) return [];
+  const bos: Record<number, number> = no === 7 ? BOS_KOLTUK : {};
   const liste: KutuCizimi[] = [];
   const kalin = MODEL.tahtaKalinlik;
   const derin = MODEL.tahtaEn;
@@ -227,8 +241,8 @@ function koltukKutulari(): KutuCizimi[] {
     const koltukRengi = acik ? renk.krem : renk.lacivertAcik;
     const ayakRengi = acik ? renk.kremKoyu : renk.lacivert;
     const xler: number[] = [];
-    for (let i = 0; koltukX(i)[1] <= KOLTUK_BOLGE.x1; i++) if (BOS_KOLTUK[sira] !== i) xler.push((koltukX(i)[0] + koltukX(i)[1]) / 2);
-    for (let x = MERDIVEN_X0 - DENEME.koltukAralik / 2; x - DENEME.koltukEn / 2 >= KOLTUK_BOLGE.x0; x -= DENEME.koltukAralik) xler.push(x);
+    for (let i = 0; koltukX(i)[1] <= Math.min(bolge.x1, MODEL.bMerdivenX0); i++) if (bos[sira] !== i && koltukX(i)[0] >= bolge.x0) xler.push((koltukX(i)[0] + koltukX(i)[1]) / 2);
+    for (let x = MERDIVEN_X0 - DENEME.koltukAralik / 2; x - DENEME.koltukEn / 2 >= bolge.x0; x -= DENEME.koltukAralik) if (x + DENEME.koltukEn / 2 <= bolge.x1) xler.push(x);
     const [z0, z1] = koltukZ(sira);
     const y = siraY(sira);
     for (const x of xler) {
@@ -238,6 +252,21 @@ function koltukKutulari(): KutuCizimi[] {
     }
   }
   return liste;
+}
+
+// Maketten gelen eşya çizimleri (sulama, manken, köprü, bank, duş odası): engel sayılır, top arkalarında kalınca
+// şeffaflaşır. Yer gibi yatan yüzeyler (duşun zemini, birikinti) zemin sayılır, şeffaflaşmaz.
+function SeffafGrup({ children }: { children: ReactNode }) {
+  const ref = useRef<Group>(null);
+  useLayoutEffect(() => {
+    ref.current?.traverse((o) => {
+      if (!(o instanceof Mesh)) return;
+      const tur = o.geometry.type;
+      if (tur === 'PlaneGeometry' || tur === 'CircleGeometry') o.userData.engelDegil = true;
+      else seffafYap(o.material as Material);
+    });
+  });
+  return <group ref={ref}>{children}</group>;
 }
 
 function bordurKutulari(delik: OyunDeligi): KutuCizimi[] {
@@ -426,7 +455,10 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
   const tahminHalkaRef = useRef<Mesh>(null);
   const ucgen = useUcgen();
   const bordurler = useMemo(() => bordurKutulari(delik), [delik]);
-  const koltuklar = useMemo(() => (delik.no === 7 ? koltukKutulari() : []), [delik]);
+  const koltuklar = useMemo(() => koltukKutulari(delik.no), [delik]);
+  // 14. delik: duşlar kapalı tribünün altında; oda modelde yok, maketteki gibi kodla çizilir (stat, arka plan,
+  // kuşlar çizilmez).
+  const kapali = delik.no === 14;
   const c = delik.dunya.delik;
   const r = GOLF.delikCap / 2;
   const isaretY = delik.zeminY + delik.kaldirma;
@@ -717,12 +749,22 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
       <primitive object={isik.target} position={[ox, 0, oz]} />
       {/* Engeller: top arkalarında kalınca topun çevresinde şeffaflaşır (seffaflik.ts). File zaten ağ; dışarıda. */}
       <group ref={engelRef}>
-        <StatModeli koltuklu={delik.no === 7} dokular={dokular} />
+        {!kapali && <StatModeli no={delik.no} dokular={dokular} />}
         {koltuklar.length > 0 && <KutuYigini kutular={koltuklar} />}
         <Bordurler kutular={bordurler} dokular={dokular} />
         <Huniler delik={delik} />
+        <SeffafGrup>
+          {delik.no === 2 && <SulamaBasliklari />}
+          {delik.no === 5 && <BarajMankenleri />}
+          {delik.veri.vurguKenar && <VurguKenar a={delik.veri.vurguKenar[0]} b={delik.veri.vurguKenar[1]} y={delik.bordurler[0].y} />}
+          {(delik.no === 8 || delik.no === 9) && <Kopru />}
+          {delik.no === 9 && <SahaKenariBanklari />}
+          {kapali && <DusOdasi />}
+          {delik.veri.birikinti && <Birikinti n={delik.veri.birikinti.n} r={delik.veri.birikinti.r} />}
+        </SeffafGrup>
       </group>
-      <KaleFilesi />
+      {!kapali && <KaleFilesi />}
+      {kapali && <color attach="background" args={[renk.kremKoyu]} />}
 
       {/* Başlangıç işareti: krem halka (çap WMF beton pistteki gibi 30 cm) */}
       <mesh position={[delik.baslangic[0], delik.baslangicY + delik.kaldirma + 0.003, delik.baslangic[2]]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -767,10 +809,10 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
       ))}
 
       {/* Arka plan: gökyüzü, çevredeki mahalle, ağaçlar, uzakta ada ve deniz (engel değil; gölgeye girmez) */}
-      <ArkaPlan dusuk={() => golgeKapandi} />
+      {!kapali && <ArkaPlan dusuk={() => golgeKapandi} />}
 
       {/* Maçsız gün: kuşlar ve uzakta birkaç kişi (rüzgâr ağaçta, çimde ve bayrakta) */}
-      <Ortam delik={delik} hal={durum.ortam} dusuk={() => golgeKapandi} />
+      {!kapali && <Ortam delik={delik} hal={durum.ortam} dusuk={() => golgeKapandi} />}
 
       {/* Kolay mod: topun duracağı yer (halka; top dışarı çıkacaksa kiremit). Engellerin arkasında da görünür. */}
       <group ref={tahminRef} visible={false} renderOrder={10}>

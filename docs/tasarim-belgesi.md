@@ -36,6 +36,11 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **29 Kasım (Kemal: "Ben sadece 3 delikte oynayabiliyorum ve bir menü yapısı yok"; kesin):**
+  1. **Menü ve delikler birlikte** ("ikisi birlikte"): ana ekran gerçek ekran olur (maketteki gibi) ve yeni dille çizimi
+     biten bütün delikler (1–9, 14) oynanır.
+  2. **İki giriş** ("ikisi de olsun"): "Oyna" turu baştan, delik sırasıyla oynatır (çizilmemiş delikler atlanır, turda kaç
+     delik olduğu görünür); ayrıca delik listesinden tek delik seçilip oynanır. Uygulama: 6.4 "Ana ekran ve on delik" (öneri).
 - **19 Kasım (Kemal, oynanabilir prototip, PR #12 ve #13 cevapları; kesin):**
   1. **Par ve yıldız şimdiki gibi:** par delik 1 → 2, delik 3 → 3, delik 7 → 4; par ya da altı 3 yıldız, par + 1
      vuruş 2 yıldız, daha fazlası 1 yıldız. Artık DENEME değil (3.3, 6.4).
@@ -1188,8 +1193,8 @@ oynak; 7. delikte sonrası biraz düşük görünüyor ama aralıklar üst üste
 Görüntüler: `ekranlar/oyna-seffaf-1-tas-duvar.jpg` … `oyna-seffaf-4-oncesi-sonrasi.jpg`; önceki hâlleri
 `galeri/eski/seffaf-kamera-oncesi/`.
 
-**Bu prototipte yok:** geri al, kaldığı yerden devam, ses, vuruş sınırı, zorluk yazısı, ana ekran, skor kartı
-ekranı, pul. Nişan oku yalnız yönü ve gücü gösterir; sekmeyi yalnız kolay moddaki durma yeri halkası hesaba katar.
+**Bu prototipte yok:** geri al, kaldığı yerden devam, ses, vuruş sınırı, zorluk yazısı (oyun ekranında; delik listesinde
+var), skor kartı ekranı, pul. Ana ekran 29 Kasım'da geldi (aşağıda). Nişan oku yalnız yönü ve gücü gösterir; sekmeyi yalnız kolay moddaki durma yeri halkası hesaba katar.
 
 **Nasıl denendi:** bilgisayarda telefon boyutunda (390 × 844), dokunmatik olarak; bot gerçek parmak hareketiyle
 üç deliği de deliğe soktu, sekmeyi, güç sınırını, kamerayı ve dışarı çıkıp geri dönmeyi doğruladı
@@ -1219,6 +1224,61 @@ delik 3 başlangıç 49 → 53 çizim, 25,6 bin → 62,9 bin üçgen; delik 7 53
 Yazılımla çizen tarayıcıda kare süresi yaklaşık 2–4 kat uzadı (ekran kartı yok; telefondaki hızı göstermez). İndirilen
 toplam 4,32 → 4,46 MB. **Gerçek telefonda denenmedi; telefondaki kare hızı ölçülmedi.** Görüntüler:
 `ekranlar/oyna-arka-plan-kolaj.jpg`, `oyna-arka-plan-1-uzak-egik.jpg`.
+
+**Ana ekran ve on delik (29 Kasım; öneri, PR #18, `ajans/menu-ve-delikler`; karar: Kemal, 29 Kasım).**
+- **Ana ekran** (adressiz açılış; kod `src/menu/`): maketteki ana ekran (11. bölüm, 1) gerçek ekran oldu. Oyunun adı yer
+  tutucu, 3B stat vitrini, tur kartı (Dirlik Stadı, tur adı yer tutucu, 18 delik; 18 parçalı çubukta oynanabilir delikler
+  dolu; "Oynanabilir: 10 / 18 delik", "Delikler 1–9 · 14"), "Oyna" (tur baştan, delik sırasıyla) ve "Delik seç", ayın turu
+  (Ocak 2027) ve pullar (– / 3) kutuları, alt menü: Oyna, Turlar, Pullar, Ayarlar. "Yakında" gibi söz verilmez; boş yerler
+  `[YER TUTUCU: …]`.
+- **Turlar** maketteki tur seçimi gibi: Stadyum turu kartı ("Başla" turu açar), üç kilitli yer tutucu (açılma kuralı [Kemal]).
+  **Pullar** yer tutucu: 3 + 1 pul yuvası (`[YER TUTUCU: ayın pulu]`), ayın turu ve pul kuralı (8, 9. bölüm). **Ayarlar:** oyundaki
+  küçük menünün iki seçeneği (kolay mod, halka rengi; aynı yere yazar, telefonda hatırlanır), kısa "nasıl oynanır", yıldız
+  kuralı ve rozetler (adları [Kemal]), sürüm.
+- **Delik listesi** ("Delik seç"): 18 delik, yeri, zorluğu ve par'ı; oynanabilir deliğe dokununca yalnız o delik açılır, delik
+  sonunda "Delik listesi" düğmesi listeye döndürür. Çizilmemiş delikler (10–13, 15–18) soluk: "yeni dille çizilmedi".
+- **Tur:** "Oyna" on deliği delik sırasıyla oynatır (1, 2, 3, 4, 5, 6, 7, 8, 9, 14); üstte "1 / 10", delik sonunda "Sonraki delik:
+  N", tur sonunda on satırlık sık liste ve "Bu turda 10 / 18 delik oynandı" notu. Eski sıra (3, 1, 7) kalktı; tur 1. delikte
+  (orta yuvarlak) başlar (Kemal, 16 Kasım: tur orta yuvarlakta başlar). `?oyna=1` turu doğrudan açar.
+- **Ana ekrana dönüş:** oyunun içinde sol üstte ev simgeli düğme; delik sonu ve tur sonu kartlarında "Ana ekran".
+- **Yeni deliklerin fiziği** (`src/oyun/dunya.ts`; yer ve ölçüler maketin verisinden, yeniden yazılmadı):
+  2 · sulama başlıklarının yükselen gövdesi yuvarlak engel (gerçek ölçü, 6,9 cm), taç çizgisini tamamen geçen top dışarı;
+  4 · köşe bayrağının direği ve eğik kenar; 5 · mankenlerin topun boyundaki kısmı (yuvarlak ayak tabanı ve direk) engel;
+  6 · çim ve toprak, ilk basamağın alnı (0,42 m) kenar, korkuluğun direkleri engel; 8 · üst sıranın oluğu ve koltuklar,
+  arka duvardaki geçit, köprü **gerçekten iner** (2,52 → 2,40 m; fiziğe hafif eğimli yüzey eklendi), kenarsız: düşen top
+  dışarı; delik taş duvarın üstündeki sahanlıkta; 9 · tribünün arka duvarı ve taş duvar, köprünün iki ayağı, bankların
+  ayakları engel (top oturağın altından geçer); 14 · oda kodla çizilir (stat ve arka plan çizilmez), üç bölme engel,
+  birikintiye giren top dışarı (DENEME). Çözücü aynı; yalnız iki yeni engel biçimi geldi (dik silindir, eğik yüzey).
+  1, 3, 7'nin fiziği değişmedi.
+- Görüntü: 2'de sulama başlıkları, 4'te öne çıkarılan eğik kenar, 5'te mankenler, 6 ve 8'de tribün koltukları, 8 ve 9'da
+  köprü (arka duvarda geçit açılır), 9'da banklar, 14'te duş odası ve birikinti: maketteki çizimlerin aynısı; top
+  arkalarında kalınca şeffaflaşırlar.
+
+DENEME değerleri (Kemal onaylamadı):
+
+| Ne | Değer | Not |
+|---|---|---|
+| Par: delik 2 · 4 · 5 · 6 · 8 · 9 · 14 | 3 · 4 · 2 · 3 · 4 · 2 · 4 | aynı kural, zorluk kelimesinden (kolay 2, orta 3, zor 4; 3.3); belge: "kalan deliklerin par'ı Kemal'e sorulur". Ekranda "deneme" yazar (`PUAN.parZorluk`) |
+| Toprakta yavaşlama (6, 9) | 0,55 m/s² | çimle aynı; kaynağı yok (`FIZIK.toprakYavaslama`) |
+| Karoda yavaşlama (14) | 0,4 m/s² | betonla aynı; kaynağı yok (`FIZIK.karoYavaslama`) |
+| Tribün basamağı, duvarlar, taş duvar, köprü ayağı, duş bölmesinden sekme | 0,4 | 7. delikteki basamakla aynı (`FIZIK.betonZeminSekme`) |
+| Korkuluk direği ve bank ayağından sekme | 0,6 | kale direğiyle aynı (`FIZIK.direkSekme`) |
+| 14 · birikinti | top merkezi birikintiye girince dışarı | birikintinin çizilen biçimi (yatayda 1,25, derinlikte 0,85 katı basık daire) |
+| 14 · süzgece eğim | yok | belgede değeri yok; zemin düz |
+
+**Nasıl denendi:** bilgisayarda telefon boyutunda (390 × 844), dokunmatik olarak; yeni bot (`scripts/delik-bot.mjs`) ana
+ekranı, alt menüyü, delik listesini, tek deliği (5) ve "Oyna" ile on deliğin hepsini gerçek parmak hareketiyle oynadı,
+tur sonu listesine ve ana ekrana dönüşe baktı. Sonuç: hepsi tamam. Vuruşlar: 1 → 1, 2 → 1, 3 → 1, 4 → 1, 5 → 1, 6 → 1, 7 → 2, 8 → 1, 9 → 1, 14 → 1 (tek delik olarak 5 → 1); oyundaki sonuç hesapla aynı (sapma 0). Bot fizikle arayıp en iyi vuruşu bulan kusursuz bir oyuncudur: bu sayılar deliklerin zorluğunu göstermez, yalnız her deliğin bitirilebildiğini gösterir. Hesapta tek vuruşta giren yol sayısı (2°'lik yön ve %2'lik güç adımlarıyla taranınca) 8'de ve 5'te çok, 14'te az. Eski bot (`scripts/oyna-bot.mjs`, kontroller) `?tur=3,1,7`
+ile üç delikte: hepsi tamam, vuruşlar önceki gibi (3 → 1, 1 → 1, 7 → 4; ilki dışarı çıkan vuruş). **Gerçek telefonda denenmedi; telefondaki kare hızı ölçülmedi.**
+Görüntüler: `ekranlar/menu-1-ana-ekran.png` (ana ekran), `menu-2-delik-listesi.png`, `menu-3-turlar.png`, `menu-4-pullar.png`,
+`menu-5-ayarlar.png`, `oyna-on-delik-kolaj.jpg` (on deliğin başlangıcı), `oyna-tur-sonu.png`, `oyna-tek-delik-sonu.jpg`.
+
+| | | |
+|---|---|---|
+| ![Ana ekran](ekranlar/menu-1-ana-ekran.png) | ![Delik listesi](ekranlar/menu-2-delik-listesi.png) | ![Tur sonu](ekranlar/oyna-tur-sonu.png) |
+| Ana ekran | Delik listesi | Tur sonu (on delik) |
+
+![On delik](ekranlar/oyna-on-delik-kolaj.jpg)
 
 ### 6.5 Öneri havuzu (19 Kasım raporundan)
 
@@ -1253,6 +1313,15 @@ kamera ve güç PR'ında geliyor.
 ## 7. Açık sorular
 
 Kemal'in kararını bekleyenler.
+
+- **Yeni oynanan deliklerin par'ı** (29 Kasım; 6.4 "Ana ekran ve on delik"): şimdi DENEME, aynı kuralla (2 → 3, 4 → 4, 5 → 2,
+  6 → 3, 8 → 4, 9 → 2, 14 → 4). Seçenekler: (a) bu kural kalsın, (b) Kemal oynadıktan sonra delik delik söyler.
+- **14. delikte süzgece eğim** (29 Kasım): belgede değeri yok, oyunda zemin düz. Seçenekler: (a) düz kalsın, (b) hafif eğim
+  (değeri Kemal denedikten sonra).
+- **8. delik zor mu?** (29 Kasım): hesapta oluk boyunca orta güçte vurulan top çoğu açıda köşeden köprüye dönüp tek vuruşta
+  sahanlıktaki deliğe giriyor (6.4, bot sonucu). Seçenekler: (a) böyle kalsın, (b) zorlaşsın (ör. sahanlığın arka kenarı
+  alçalır ya da köşe topu yavaşlatır).
+- **Toprak ve karonun hızı** (29 Kasım): çimle ve betonla aynı alındı (DENEME); telefonda denedikten sonra.
 
 - ~~2. delik: taç çizgisi duvarsız sınır mı olacak?~~ Cevaplandı (Kemal, 19 Kasım): **(a)**, uç duvarsız, sınır taç
   çizgisinin kendisi. Çizgiyi geçen top dışarı sayılır (kuralın ayrıntısı 2. bölümde, DENEME). Seçilmeyenler: (b) uca
@@ -1365,6 +1434,7 @@ ekranına karışmaz. Görüntüler iPhone 13 boyutunda çekildi.
 
 1. **Ana ekran** (`?maket=ana-ekran`): oyunun adı yer tutucu, 3B stat vitrini, tur kartı (Dirlik Stadı,
    18 delik, ilerleme boş), "Oyna", ayın turu ve pullar kutuları, alt menü (Oyna, Turlar, Pullar, Ayarlar).
+   **29 Kasım: gerçek ekran oldu** (6.4 "Ana ekran ve on delik"); maket olduğu gibi duruyor.
 2. **Tur seçimi** (`?maket=tur-secimi`): Stadyum turu kartı 3B statın küçük görüntüsüyle; sonraki turlar
    kilitli, yer tutucu (açılma kuralı [Kemal]).
 3. **Delik ekranı** (`?maket=delik&no=1`–`9`, `14`): **18 Kasım'da yeniden yapıldı.**

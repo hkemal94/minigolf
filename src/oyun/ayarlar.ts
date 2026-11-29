@@ -14,6 +14,10 @@ export const FIZIK = {
   cimYavaslama: 0.55,
   // DENEME · Beton basamakta yavaşlama (m/s²); kaynağı yok.
   betonYavaslama: 0.4,
+  // DENEME · Toprakta (6. delikte tribünün önü, 9. delikte koridor) ve duşun karosunda (14) yavaşlama (m/s²).
+  // Kaynağı yok: toprak çimle, karo betonla aynı alındı (29 Kasım 2026); hız farkı denemede.
+  toprakYavaslama: 0.55,
+  karoYavaslama: 0.4,
   // DENEME · Sekme katsayıları (çarpmadan sonra kalan hızın oranı); kaynağı yok.
   bordurSekme: 0.72,
   direkSekme: 0.6,
@@ -199,6 +203,9 @@ export const GORUNUS = {
 export const PUAN = {
   // Karar: Kemal, 19 Kasım 2026 · Par (hedef vuruş sayısı): delik 1 → 2, delik 3 → 3, delik 7 → 4.
   par: { 1: 2, 3: 3, 7: 4 } as Record<number, number>,
+  // DENEME · Öbür oynanabilir deliklerin par'ı (29 Kasım 2026; Kemal onaylamadı, Kemal'e soru): aynı kural, zorluk
+  // kelimesinden (tasarım belgesi 3.3: kolay 2, orta 3, zor 4). Belge: "kalan deliklerin par'ı Kemal'e sorulur".
+  parZorluk: { 'maket.zorluk.kolay': 2, 'maket.zorluk.orta': 3, 'maket.zorluk.zor': 4 } as Record<string, number>,
   // Karar: Kemal, 19 Kasım 2026 · Yıldız: en çok 3. Par ya da altı 3 yıldız; par + 1 vuruş 2 yıldız; daha fazlası 1.
   // Liste: [3 yıldız için par'dan en çok kaç fazla, 2 yıldız için en çok kaç fazla].
   yildizSayisi: 3,

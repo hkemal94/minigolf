@@ -90,7 +90,7 @@ const BAKISLAR: Record<number, { genel: Bakis; atis: Bakis }> = {
 // bir üst basamağa bakan yanda. Boş bırakılan koltuklar topun alt sıraya geçtiği yerlerdir (yalnız 7. delik).
 // Koltuk dizisi merdivenden merdivene: ortadaki merdivenin doğusunda B ucundaki merdivene, batısında A ucundakine kadar.
 type KoltukBolge = { x0: number; x1: number };
-const KOLTUK_BOLGELERI: Record<number, KoltukBolge> = {
+export const KOLTUK_BOLGELERI: Record<number, KoltukBolge> = {
   6: { x0: 35.5, x1: 50.5 },
   7: { x0: MERDIVEN_X0 - 4.5, x1: MERDIVEN_X1 + 9.75 },
   8: { x0: 51, x1: MODEL.yanDuvarX0 },
@@ -170,7 +170,7 @@ function useKaro(zeminRengi: string, derzRengi: string, tekrarX: number, tekrarY
 
 // Duşlar: oda 3B modelde yok (kapalı tribünün altına eklenecek); maket için kodla çizildi.
 // Zemin karo, duvarlar içi görünsün diye kesik. Bütün ölçüler DENEME (oda boyu dışında).
-function DusOdasi() {
+export function DusOdasi() {
   const k = DENEME.karo;
   const h = DENEME.dusDuvarYukseklik;
   const hb = DENEME.dusBolmeYukseklik;
@@ -254,7 +254,7 @@ function DusOdasi() {
   );
 }
 
-function Birikinti({ n, r }: { n: [number, number]; r: number }) {
+export function Birikinti({ n, r }: { n: [number, number]; r: number }) {
   return (
     <mesh position={[n[0], 0.006, n[1]]} rotation={[-Math.PI / 2, 0, 0]} scale={[1.25, 0.85, 1]}>
       <circleGeometry args={[r, 36]} />
@@ -305,7 +305,7 @@ function Huniler() {
 // (pop-up) rotor, gerçek ölçüsünde (Rain Bird 11000 serisi; ESYA, kaynak olculer.ts): yerle bir duran lastik kapaklı
 // gövde ağzı (dış çap 13,3 cm), ondan yükselen gövde (çap 6,9 cm; memenin ortasına kadar 9,1 cm) ve memeli başlık.
 // Çimdeki yuva ve memenin üstü DENEME. Renkler gerçek üründeki gibi koyu; yazı, logo yok.
-function SulamaBasliklari() {
+export function SulamaBasliklari() {
   const r = ESYA.sulamaCap / 2;
   const R = ESYA.sulamaGovdeCap / 2;
   const boy = ESYA.sulamaBoy + DENEME.sulamaUstPay; // görünen boy: meme ortası + üstü
@@ -346,7 +346,7 @@ function SulamaBasliklari() {
 // Baraj mankenleri (5. delik). Kemal, 19 Kasım 2026: kalsın, gerçeğe yakın. Gerçek antrenman mankeni biçimi:
 // baş, omuz ve gövde silueti tek parça düz kalıp (insan yüzü yok), altta direk ve yuvarlak ayak tabanı.
 // Boy 1,80 m (ESYA; kaynak olculer.ts); en, kalınlık ve taban DENEME. Renk lacivert. Yazı, logo yok.
-function BarajMankenleri() {
+export function BarajMankenleri() {
   const en = DENEME.mankenEn;
   const boy = ESYA.mankenBoy;
   const kalin = DENEME.mankenKalinlik;
@@ -396,7 +396,7 @@ function BarajMankenleri() {
 // Saha kenarı bankları (9. delik; Kemal, 19 Kasım 2026: taş sırasının yerine). Sırtsız alüminyum oyuncu bankı:
 // oturak, uçlarda iki ayak (önde ve arkada dik direk, yerde bütün derinlik boyunca taban, oturağın altında kiriş).
 // Bütün ölçüler DENEME. Top oturağın altından geçer; ayağın tabanı topu durdurur.
-function SahaKenariBanklari() {
+export function SahaKenariBanklari() {
   const z0 = MODEL.tasDuvarIcZ;
   const d = DENEME.bankDerinlik;
   const y = DENEME.bankYukseklik;
@@ -442,8 +442,8 @@ function SahaKenariBanklari() {
 // düz beton döşeme, kenarsız ve korkuluksuz; koridorda iki ayak. Tribünün arka duvarında köprünün eninde
 // bir geçit açılır (modelin duvarı orada kesilir, basamak düzeyine kadar olan altı kodla doldurulur).
 // Döşeme tribünden (2,52 m) taş duvarın üstüne (2,40 m) hafif iner; duvarın üstünde düz bir sahanlık olur.
-const KOPRU_KESIMI: Kesim = { x0: KOPRU.x0, x1: KOPRU.x1, z0: MODEL.arkaDuvarDisZ - 0.05, z1: MODEL.arkaDuvarIcZ, malzemeler: ['tas2'] };
-function Kopru() {
+export const KOPRU_KESIMI: Kesim = { x0: KOPRU.x0, x1: KOPRU.x1, z0: MODEL.arkaDuvarDisZ - 0.05, z1: MODEL.arkaDuvarIcZ, malzemeler: ['tas2'] };
+export function Kopru() {
   const en = KOPRU.x1 - KOPRU.x0;
   const x = (KOPRU.x0 + KOPRU.x1) / 2;
   const k = DENEME.kopruKalinlik;
@@ -484,7 +484,7 @@ function Kopru() {
 }
 
 // Öne çıkarılan kenar (4. delikteki eğik sektirme kenarı): öbür kenardan yüksek, üstü krem şerit.
-function VurguKenar({ a, b, y }: { a: [number, number]; b: [number, number]; y: number }) {
+export function VurguKenar({ a, b, y }: { a: [number, number]; b: [number, number]; y: number }) {
   const dx = b[0] - a[0];
   const dz = b[1] - a[1];
   const boy = Math.hypot(dx, dz);
