@@ -23,6 +23,11 @@ export type Kutu = {
   surtunme: number; // değme yüzeyinde sürtünme katsayısı
   delikli?: boolean; // üst yüzünde delik var
   kap: number; // kaba eleme için yarıçap
+  // Dik silindir (sulama başlığı, mankenin ayak tabanı): yarıçap hx; hz kullanılmaz.
+  silindir?: boolean;
+  // Eğik üst yüz (köprü): üst yüzün yüksekliği y1 + egim × (kutunun kendi z ekseninde merkeze uzaklık).
+  // Yalnız üst yüzle değer; kenarları açıktır (yandan düşen top aşağı iner).
+  egim?: number;
 };
 
 export type Delik = { x: number; y: number; z: number; yaricap: number; derinlik: number };
@@ -74,6 +79,19 @@ export function kutu(x0: number, x1: number, z0: number, z1: number, y0: number,
   return { cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, hx, hz, cos: 1, sin: 0, y0, y1, sekme, surtunme, delikli, kap: Math.hypot(hx, hz) };
 }
 
+// Dik silindir: merkez (x, z), yarıçap, alt ve üst.
+export function silindir(x: number, z: number, r: number, y0: number, y1: number, sekme: number, surtunme: number): Kutu {
+  return { cx: x, cz: z, hx: r, hz: r, cos: 1, sin: 0, y0, y1, sekme, surtunme, kap: r * Math.SQRT2, silindir: true };
+}
+
+// Eksenlere paralel, z boyunca eğik üst yüzlü döşeme: z0'da üst yüz yA, z1'de yB. Kalınlık aşağıya doğru.
+export function rampa(x0: number, x1: number, z0: number, z1: number, yA: number, yB: number, kalinlik: number, sekme: number, surtunme: number, delikli = false): Kutu {
+  const hx = (x1 - x0) / 2;
+  const hz = (z1 - z0) / 2;
+  const orta = (yA + yB) / 2;
+  return { cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, hx, hz, cos: 1, sin: 0, y0: Math.min(yA, yB) - kalinlik, y1: orta, sekme, surtunme, delikli, kap: Math.hypot(hx, hz), egim: (yB - yA) / (z1 - z0) };
+}
+
 // Topu değme noktasından dışarı iter, hızını düzeltir. (nx, ny, nz): yüzeyden topa doğru birim yön.
 function degme(t: Top, nx: number, ny: number, nz: number, girme: number, sekme: number, surtunme: number): void {
   t.x += nx * girme;
@@ -122,7 +140,7 @@ export function adimAt(t: Top, d: Dunya, dt: number = FIZIK.adim): void {
     const dz = t.z - k.cz;
     const kap = k.kap + R;
     if (dx > kap || dx < -kap || dz > kap || dz < -kap) continue;
-    if (t.y - R > k.y1 || t.y + R < k.y0) continue;
+    if (t.y - R > k.y1 + (k.egim !== undefined ? Math.abs(k.egim) * k.hz : 0) || t.y + R < k.y0) continue;
 
     // Delik: top deliğin ağzının üstündeyse ya da içindeyse zemin yerine deliğin kenarı, duvarı ve tabanı.
     if (k.delikli) {
@@ -153,6 +171,51 @@ export function adimAt(t: Top, d: Dunya, dt: number = FIZIK.adim): void {
         if (t.y < c.y - R * 0.5) t.delikte = true;
         continue;
       }
+    }
+
+    // Eğik üst yüz: yalnız yüzün kendisiyle değer (top döşemenin üstündeyse).
+    if (k.egim !== undefined) {
+      const lx = dx * k.cos + dz * k.sin;
+      const lz = -dx * k.sin + dz * k.cos;
+      if (lx < -k.hx || lx > k.hx || lz < -k.hz || lz > k.hz) continue;
+      const yuz = k.y1 + k.egim * lz;
+      const ters = 1 / Math.sqrt(1 + k.egim * k.egim);
+      const uzak = (t.y - yuz) * ters; // yüzden topun merkezine dik uzaklık
+      if (uzak >= R || t.y < yuz - (yuz - k.y0) * 0.5) continue;
+      const ez = -k.egim * ters;
+      yerde = true;
+      degme(t, -ez * k.sin, ters, ez * k.cos, R - uzak, k.sekme, k.surtunme);
+      continue;
+    }
+
+    // Dik silindir: eksene en yakın nokta.
+    if (k.silindir) {
+      const ro = Math.hypot(dx, dz);
+      const qy = t.y > k.y1 ? k.y1 : t.y < k.y0 ? k.y0 : t.y;
+      const ic = ro <= k.hx;
+      const qx = ic ? dx : (dx / ro) * k.hx;
+      const qz = ic ? dz : (dz / ro) * k.hx;
+      let ex = dx - qx;
+      let ey = t.y - qy;
+      let ez = dz - qz;
+      const u2 = ex * ex + ey * ey + ez * ez;
+      if (u2 >= R * R) continue;
+      let girme: number;
+      if (u2 > 1e-14) {
+        const u = Math.sqrt(u2);
+        ex /= u;
+        ey /= u;
+        ez /= u;
+        girme = R - u;
+      } else if (k.y1 - t.y < k.hx - ro) {
+        ex = 0; ey = 1; ez = 0; girme = k.y1 - t.y + R;
+      } else {
+        const b = ro > 1e-9 ? ro : 1;
+        ex = ro > 1e-9 ? dx / b : 1; ey = 0; ez = ro > 1e-9 ? dz / b : 0; girme = k.hx - ro + R;
+      }
+      if (ey > 0.7) yerde = true;
+      degme(t, ex, ey, ez, girme, k.sekme, k.surtunme);
+      continue;
     }
 
     // Küre ile kutu: kutunun topa en yakın noktası.

@@ -2,18 +2,20 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type Point
 import { Canvas } from '@react-three/fiber';
 import { m, type MetinAnahtari } from '../metinler';
 import { metre } from '../maket/metre';
-import { ARKA_PLAN, HALKA_RENKLERI, KAMERA, KURAL, KUTLAMA, OYUNCU, PUAN, VURUS, type HalkaRengi } from './ayarlar';
-import { renk } from '../sahne/renkler';
-import { OYUN_SIRASI, oyunDeligi } from './dunya';
+import { ARKA_PLAN, KAMERA, KURAL, KUTLAMA, PUAN, VURUS } from './ayarlar';
+import { oyunDeligi } from './dunya';
+import { AyarSecenekleri } from './AyarSecenekleri';
+import { halkaOku, halkaYaz, kolayOku, kolayYaz } from './oyuncuAyarlari';
 import { vur, yeniTop } from './fizik';
 import { vurusHizi } from './tahmin';
 import { KucukPlan, planNoktasi } from './KucukPlan';
 import { OyunSahnesi, delikYonu, ekranNoktasi, yeniDurum, yerNoktasi, type Durum, type Olay } from './Sahne';
-import { parDegeri, rozetler, yildizSayisi, type RozetTuru } from './puan';
+import { parDegeri, parKarar, rozetler, yildizSayisi, type RozetTuru } from './puan';
 import './oyun.css';
 
-// OYNANABİLİR PROTOTİP (Kemal, 19 Kasım 2026: telefonda denenecek ilk oynanış). ?oyna=1 ile açılır.
-// Üç delik: 3 (kale), 1 (orta yuvarlak), 7 (tribün sıraları). Değerler DENEME (ayarlar.ts).
+// OYNANABİLİR PROTOTİP (Kemal, 19 Kasım 2026: telefonda denenecek ilk oynanış). Ana ekrandan açılır
+// (29 Kasım 2026: "Oyna" turu baştan, delik listesi tek delik); ?oyna=1 doğrudan turu açar.
+// Delikler: yeni dille çizimi biten on delik (dunya.ts → OYNANABILIR). Değerler DENEME (ayarlar.ts).
 // Ekrandaki her yazı src/metinler'den; ses yok.
 
 type Asama = 'oyun' | 'kutlama' | 'delikSonu' | 'turSonu';
@@ -26,26 +28,6 @@ type Hareket =
 
 const yerAdi = (no: number) => m(`maket.yer.${no}` as MetinAnahtari);
 
-// Kolay mod oyuncunun telefonunda hatırlanır (yalnız bu ayar; kaldığı yerden devam bu prototipte yok).
-const KOLAY_ANAHTARI = 'minigolf.kolayMod';
-function kolayOku(): boolean {
-  try {
-    const v = window.localStorage.getItem(KOLAY_ANAHTARI);
-    return v === null ? OYUNCU.kolayMod : v === '1';
-  } catch {
-    return OYUNCU.kolayMod;
-  }
-}
-// Engelin arkasındaki topun halkasının rengi de hatırlanır (Kemal, 19 Kasım).
-const HALKA_ANAHTARI = 'minigolf.halkaRengi';
-function halkaOku(): HalkaRengi {
-  try {
-    const v = window.localStorage.getItem(HALKA_ANAHTARI);
-    return (HALKA_RENKLERI as readonly string[]).includes(v ?? '') ? (v as HalkaRengi) : OYUNCU.halkaRengi;
-  } catch {
-    return OYUNCU.halkaRengi;
-  }
-}
 const sinirla = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 // Yıldızlar: dolu lacivert, boş ince çizgi (sayı PUAN.yildizSayisi; DENEME).
@@ -74,8 +56,23 @@ function RozetSimgesi({ tur }: { tur: RozetTuru }) {
   );
 }
 
-export default function Oyun() {
-  // Deneme için (yalnız ?bot=1 ile): ?delik=3|1|7 turu o delikten açar (görüntü almak için).
+// tur: delikler sırayla, sonunda tur sonu listesi. tek: delik listesinden seçilen tek delik.
+export type OyunModu = 'tur' | 'tek';
+type Ozellik = {
+  delikler: number[];
+  mod: OyunModu;
+  turDelikSayisi: number; // turun bütün delik sayısı (18); oynanamayanlar atlanır, sayısı görünür
+  anaEkran: () => void;
+  delikListesi: () => void;
+};
+
+export default function Oyun({ delikler, mod, turDelikSayisi, anaEkran, delikListesi }: Ozellik) {
+  // Deneme için (yalnız ?bot=1 ile): ?tur=3,1,7 turun deliklerini değiştirir, ?delik=N turu o delikten açar.
+  const [OYUN_SIRASI] = useState(() => {
+    const adres = new URLSearchParams(window.location.search);
+    const tur = adres.has('bot') ? adres.get('tur') : null;
+    return tur ? tur.split(',').map(Number) : delikler;
+  });
   const [sira, setSira] = useState(() => {
     const adres = new URLSearchParams(window.location.search);
     const i = adres.has('bot') ? OYUN_SIRASI.indexOf(Number(adres.get('delik'))) : -1;
@@ -98,20 +95,8 @@ export default function Oyun() {
   const durum = useMemo<Durum>(() => yeniDurum(oyunDeligi(no)), [no, tekrar]);
   durum.kolay = kolay;
   durum.halkaRengi = halkaRengi;
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(KOLAY_ANAHTARI, kolay ? '1' : '0');
-    } catch {
-      // Tarayıcı saklamaya izin vermiyorsa ayar yalnız bu açılışta geçerli.
-    }
-  }, [kolay]);
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(HALKA_ANAHTARI, halkaRengi);
-    } catch {
-      // Saklanamazsa seçim yalnız bu açılışta geçerli.
-    }
-  }, [halkaRengi]);
+  useEffect(() => kolayYaz(kolay), [kolay]);
+  useEffect(() => halkaYaz(halkaRengi), [halkaRengi]);
 
   const alanRef = useRef<HTMLDivElement>(null);
   const uzaklikRef = useRef<HTMLSpanElement>(null);
@@ -135,6 +120,8 @@ export default function Oyun() {
       durum: () => ({
         no,
         sira,
+        mod,
+        liste: OYUN_SIRASI,
         asama,
         vuruslar,
         cezalar,
@@ -175,7 +162,7 @@ export default function Oyun() {
     return () => {
       delete w.__minigolf;
     };
-  }, [durum, no, sira, asama, vuruslar, cezalar, yuklendi]);
+  }, [durum, no, sira, asama, vuruslar, cezalar, yuklendi, mod, OYUN_SIRASI]);
 
   // --- Sahnedeki olaylar
   const olay = useCallback(
@@ -437,17 +424,25 @@ export default function Oyun() {
 
       {/* Üst bilgi: delik numarası, yer, vuruş, deliğe uzaklık */}
       <div className="oy-ust">
+        <button type="button" className="oy-ev" onClick={anaEkran} aria-label={m('oyna.anaEkran')} title={m('oyna.anaEkran')} data-deneme="ana-ekran">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M4 11l8-6.5 8 6.5M6.5 9.5V19h11V9.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
         <div className="oy-kunye">
           <div className="oy-delik">
             <b data-deneme="delik-no">{m('oyna.delik', no)}</b>
-            <span>{m('oyna.sira', sira + 1, OYUN_SIRASI.length)}</span>
+            <span data-deneme="sira">{mod === 'tur' ? m('oyna.sira', sira + 1, OYUN_SIRASI.length) : m('oyna.tekDelik')}</span>
           </div>
           <div className="oy-yer">{yerAdi(no)}</div>
           <div className="oy-sayilar">
             <span className="oy-vurus">
               {m('oyna.vurus')} <b data-deneme="vurus">{vuruslar[sira]}</b>
             </span>
-            <span data-deneme="par">{m('oyna.par', parDegeri(no))}</span>
+            <span data-deneme="par">
+              {m('oyna.par', parDegeri(no))}
+              {!parKarar(no) && <sup className="oy-deneme-isaret">{m('oyna.denemeKisa')}</sup>}
+            </span>
             <span ref={uzaklikRef} data-deneme="uzaklik" />
           </div>
         </div>
@@ -516,36 +511,7 @@ export default function Oyun() {
       {ayarAcik && asama === 'oyun' && (
         <div className="oy-ayar" data-deneme="ayar-menusu">
           <div className="oy-ayar-baslik">{m('oyna.ayarlar')}</div>
-          <label className="oy-ayar-satir">
-            <span>
-              <b>{m('oyna.kolayMod')}</b>
-              <small>{m('oyna.kolayModAciklama')}</small>
-            </span>
-            <input type="checkbox" checked={kolay} onChange={(e) => setKolay(e.target.checked)} data-deneme="kolay-mod" />
-            <i className="oy-anahtar" aria-hidden="true" />
-          </label>
-          <div className="oy-ayar-satir" data-deneme="halka-rengi">
-            <span>
-              <b>{m('oyna.halkaRengi')}</b>
-              <small>{m('oyna.halkaRengiAciklama')}</small>
-            </span>
-            <span className="oy-renkler" role="radiogroup" aria-label={m('oyna.halkaRengi')}>
-              {HALKA_RENKLERI.map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  role="radio"
-                  aria-checked={halkaRengi === r}
-                  aria-label={m(`oyna.renk.${r}` as MetinAnahtari)}
-                  title={m(`oyna.renk.${r}` as MetinAnahtari)}
-                  className={`oy-renk${halkaRengi === r ? ' secili' : ''}`}
-                  style={{ background: renk[r] }}
-                  onClick={() => setHalkaRengi(r)}
-                  data-renk={r}
-                />
-              ))}
-            </span>
-          </div>
+          <AyarSecenekleri kolay={kolay} setKolay={setKolay} halkaRengi={halkaRengi} setHalkaRengi={setHalkaRengi} />
           <button type="button" className="oy-dugme-ince" onClick={() => setAyarAcik(false)}>
             {m('oyna.kapat')}
           </button>
@@ -558,15 +524,26 @@ export default function Oyun() {
             <div className="oy-kart-ust">{m('oyna.delikBitti', no)}</div>
             <div className="oy-kart-sayi">{vuruslar[sira]}</div>
             <div className="oy-kart-alt">
-              {m('oyna.vurus')} · <span data-deneme="delik-par">{m('oyna.par', parDegeri(no))}</span>
+              {m('oyna.vurus')} · <span data-deneme="delik-par">{m(parKarar(no) ? 'oyna.par' : 'oyna.parDeneme', parDegeri(no))}</span>
             </div>
             <Yildizlar adet={yildizSayisi(no, vuruslar[sira])} />
-            <button type="button" className="oy-dugme" onClick={sonraki} data-deneme="sonraki">
-              {sira + 1 < OYUN_SIRASI.length ? m('oyna.sonraki') : m('oyna.sonuclar')}
-            </button>
-            <button type="button" className="oy-dugme-ince" onClick={delikYeniden}>
-              {m('oyna.yeniden')}
-            </button>
+            {mod === 'tur' ? (
+              <button type="button" className="oy-dugme" onClick={sonraki} data-deneme="sonraki">
+                {sira + 1 < OYUN_SIRASI.length ? m('oyna.sonrakiNo', OYUN_SIRASI[sira + 1]) : m('oyna.sonuclar')}
+              </button>
+            ) : (
+              <button type="button" className="oy-dugme" onClick={delikListesi} data-deneme="delik-listesi">
+                {m('oyna.delikListesi')}
+              </button>
+            )}
+            <div className="oy-kart-satir">
+              <button type="button" className="oy-dugme-ince" onClick={delikYeniden} data-deneme="yeniden">
+                {m('oyna.yeniden')}
+              </button>
+              <button type="button" className="oy-dugme-ince" onClick={anaEkran}>
+                {m('oyna.anaEkran')}
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -575,7 +552,10 @@ export default function Oyun() {
         <div className="oy-perde">
           <div className="oy-kart" data-deneme="tur-sonu">
             <div className="oy-kart-ust">{m('oyna.turBitti')}</div>
-            <table className="oy-tablo">
+            <div className="oy-kart-alt" data-deneme="tur-notu">
+              {m('oyna.turNotu', OYUN_SIRASI.length, turDelikSayisi)}
+            </div>
+            <table className={OYUN_SIRASI.length > 4 ? 'oy-tablo oy-tablo-sik' : 'oy-tablo'}>
               <thead>
                 <tr>
                   <th>{m('oyna.liste.delik')}</th>
@@ -599,7 +579,10 @@ export default function Oyun() {
                       </div>
                       <div className="oy-tablo-yer">{yerAdi(d)}</div>
                     </td>
-                    <td className="oy-tablo-orta">{parDegeri(d)}</td>
+                    <td className="oy-tablo-orta">
+                      {parDegeri(d)}
+                      {!parKarar(d) && <sup className="oy-deneme-isaret">{m('oyna.denemeKisa')}</sup>}
+                    </td>
                     <td className="oy-tablo-orta oy-tablo-sayi">{vuruslar[i]}</td>
                     <td className="oy-tablo-sag">
                       <Yildizlar adet={yildizSayisi(d, vuruslar[i])} kucuk />
@@ -633,6 +616,9 @@ export default function Oyun() {
             </div>
             <button type="button" className="oy-dugme" onClick={bastan}>
               {m('oyna.bastan')}
+            </button>
+            <button type="button" className="oy-dugme-ince" onClick={anaEkran} data-deneme="tur-sonu-ana">
+              {m('oyna.anaEkran')}
             </button>
           </div>
         </div>
