@@ -1,6 +1,6 @@
 # Düzada Minigolf Club · marka kiti
 
-Güncel hâl: 1 Aralık 2026. Kemal'in kararları: logoda hiç bayrak yok; şimdilik tek renk lacivert #0E1C4F, koyu zeminde krem #F3EFE8; renk sürümleri sonra ayrıca.
+Güncel hâl: 1 Aralık 2026. Kemal'in kararları: logoda hiç bayrak yok; tek renk lacivert #0E1C4F, koyu zeminde krem #F3EFE8; renk sürümü yapılmayacak (Kemal, 1 Aralık: "tek renk yeterli").
 
 - `logo/`: logo ailesi, temiz vektör (SVG) ve şeffaf PNG, her biri lacivert ve krem (`-krem`):
   - `yazi-logo`: Nano Banana tek renk aileden, vektöre çevrildi (yalnız kenar temizliği, harf şekli değişmedi);
