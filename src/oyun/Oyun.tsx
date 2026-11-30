@@ -11,12 +11,16 @@ import { vurusHizi } from './tahmin';
 import { KucukPlan, planNoktasi } from './KucukPlan';
 import { OyunSahnesi, delikYonu, ekranNoktasi, yeniDurum, yerNoktasi, type Durum, type Olay } from './Sahne';
 import { parDegeri, parKarar, rozetler, yildizSayisi, type RozetTuru } from './puan';
+import { Logo } from '../marka/Logo';
+import { Simge } from '../marka/Simge';
+import { Kurdele, YildizRozet } from '../marka/Parcalar';
 import './oyun.css';
 
 // OYNANABİLİR PROTOTİP (Kemal, 19 Kasım 2026: telefonda denenecek ilk oynanış). Ana ekrandan açılır
 // (29 Kasım 2026: "Oyna" turu baştan, delik listesi tek delik); ?oyna=1 doğrudan turu açar.
 // Delikler: yeni dille çizimi biten delikler (dunya.ts → OYNANABILIR). Değerler DENEME (ayarlar.ts).
 // Ekrandaki her yazı src/metinler'den; ses yok.
+// Marka kiti (1 Aralık 2026): göstergeler, delik sonu ve tur sonu (skor kartı) kitin diliyle; oynanış değişmedi.
 
 type Asama = 'oyun' | 'kutlama' | 'delikSonu' | 'turSonu';
 type Parmak = { x: number; y: number };
@@ -30,15 +34,12 @@ const yerAdi = (no: number) => m(`maket.yer.${no}` as MetinAnahtari);
 
 const sinirla = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
-// Yıldızlar: dolu lacivert, boş ince çizgi (sayı PUAN.yildizSayisi; DENEME).
+// Yıldızlar: kazanılan yeşil yıldız rozeti, kazanılmayan soluk çizgi (sayı PUAN.yildizSayisi; DENEME).
 function Yildizlar({ adet, kucuk = false }: { adet: number; kucuk?: boolean }) {
-  const boy = kucuk ? 13 : 26;
   return (
     <div className={kucuk ? 'oy-yildizlar oy-yildizlar-kucuk' : 'oy-yildizlar'} role="img" aria-label={m('oyna.yildiz', adet, PUAN.yildizSayisi)} data-deneme="yildiz" data-adet={adet}>
       {Array.from({ length: PUAN.yildizSayisi }, (_, i) => (
-        <svg key={i} viewBox="0 0 24 24" width={boy} height={boy} className={i < adet ? 'oy-yildiz-dolu' : 'oy-yildiz-bos'} aria-hidden="true">
-          <path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6-4.4-4.2 6-.8z" strokeWidth="1.6" strokeLinejoin="round" />
-        </svg>
+        <YildizRozet key={i} renk={i < adet ? 'yesil' : 'bos'} boy={kucuk ? 12 : 34} />
       ))}
     </div>
   );
@@ -425,9 +426,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, anaEkran, delikLis
       {/* Üst bilgi: delik numarası, yer, vuruş, deliğe uzaklık */}
       <div className="oy-ust">
         <button type="button" className="oy-ev" onClick={anaEkran} aria-label={m('oyna.anaEkran')} title={m('oyna.anaEkran')} data-deneme="ana-ekran">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-            <path d="M4 11l8-6.5 8 6.5M6.5 9.5V19h11V9.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <Simge ad="anaSayfa" boy={20} kalinlik={1.8} />
         </button>
         <div className="oy-kunye">
           <div className="oy-delik">
@@ -441,6 +440,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, anaEkran, delikLis
           </div>
           <div className="oy-sayilar">
             <span className="oy-vurus">
+              <Simge ad="top" boy={13} kalinlik={1.7} />
               {m('oyna.vurus')} <b data-deneme="vurus">{vuruslar[sira]}</b>
             </span>
             <span data-deneme="par">
@@ -485,10 +485,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, anaEkran, delikLis
         </div>
         <div className="oy-arac">
           <button type="button" className="oy-dugme-kucuk" onClick={deligeBak} data-deneme="delige-bak">
-            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-              <circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" strokeWidth="2" />
-              <circle cx="12" cy="12" r="2.4" fill="currentColor" />
-            </svg>
+            <Simge ad="bayrak" boy={16} kalinlik={1.8} />
             {m('oyna.deligeBak')}
           </button>
         </div>
@@ -502,21 +499,20 @@ export default function Oyun({ delikler, mod, turDelikSayisi, anaEkran, delikLis
           </div>
           <span className="oy-rozet">{m('oyna.deneme')}</span>
           <button type="button" className="oy-dugme-simge" onClick={() => setAyarAcik((a) => !a)} aria-label={m('oyna.ayarlar')} data-deneme="ayarlar">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-              <path d="M4 7h10M18 7h2M4 17h2M10 17h10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              <circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" strokeWidth="2" />
-              <circle cx="8" cy="17" r="2.2" fill="none" stroke="currentColor" strokeWidth="2" />
-            </svg>
+            <Simge ad="ayarlar" boy={19} kalinlik={1.6} />
           </button>
         </div>
       </div>
 
       {/* Küçük ayar menüsü: kolay mod, engelin arkasındaki topun halkasının rengi */}
       {ayarAcik && asama === 'oyun' && (
-        <div className="oy-ayar" data-deneme="ayar-menusu">
-          <div className="oy-ayar-baslik">{m('oyna.ayarlar')}</div>
+        <div className="oy-ayar cift-cerceve ince" data-deneme="ayar-menusu">
+          <div className="oy-ayar-baslik">
+            <Simge ad="ayarlar" boy={15} kalinlik={1.6} />
+            {m('oyna.ayarlar')}
+          </div>
           <AyarSecenekleri kolay={kolay} setKolay={setKolay} halkaRengi={halkaRengi} setHalkaRengi={setHalkaRengi} />
-          <button type="button" className="oy-dugme-ince" onClick={() => setAyarAcik(false)}>
+          <button type="button" className="hap hap-cizgili hap-kucuk" onClick={() => setAyarAcik(false)}>
             {m('oyna.kapat')}
           </button>
         </div>
@@ -524,27 +520,28 @@ export default function Oyun({ delikler, mod, turDelikSayisi, anaEkran, delikLis
 
       {asama === 'delikSonu' && (
         <div className="oy-perde">
-          <div className="oy-kart" data-deneme="delik-sonu">
-            <div className="oy-kart-ust">{m('oyna.delikBitti', no)}</div>
+          <div className="oy-kart cift-cerceve" data-deneme="delik-sonu">
+            <Kurdele className="oy-kurdele">{m('oyna.delikBitti', no)}</Kurdele>
             <div className="oy-kart-sayi">{vuruslar[sira]}</div>
             <div className="oy-kart-alt">
               {m('oyna.vurus')} · <span data-deneme="delik-par">{m(parKarar(no) ? 'oyna.par' : 'oyna.parDeneme', parDegeri(no))}</span>
             </div>
             <Yildizlar adet={yildizSayisi(no, vuruslar[sira])} />
             {mod === 'tur' ? (
-              <button type="button" className="oy-dugme" onClick={sonraki} data-deneme="sonraki">
+              <button type="button" className="hap" onClick={sonraki} data-deneme="sonraki">
                 {sira + 1 < OYUN_SIRASI.length ? m('oyna.sonrakiNo', OYUN_SIRASI[sira + 1]) : m('oyna.sonuclar')}
               </button>
             ) : (
-              <button type="button" className="oy-dugme" onClick={delikListesi} data-deneme="delik-listesi">
+              <button type="button" className="hap" onClick={delikListesi} data-deneme="delik-listesi">
                 {m('oyna.delikListesi')}
               </button>
             )}
             <div className="oy-kart-satir">
-              <button type="button" className="oy-dugme-ince" onClick={delikYeniden} data-deneme="yeniden">
+              <button type="button" className="hap hap-cizgili hap-kucuk" onClick={delikYeniden} data-deneme="yeniden">
                 {m('oyna.yeniden')}
               </button>
-              <button type="button" className="oy-dugme-ince" onClick={anaEkran}>
+              <button type="button" className="hap hap-cizgili hap-kucuk" onClick={anaEkran}>
+                <Simge ad="anaSayfa" boy={14} kalinlik={1.8} />
                 {m('oyna.anaEkran')}
               </button>
             </div>
@@ -554,8 +551,17 @@ export default function Oyun({ delikler, mod, turDelikSayisi, anaEkran, delikLis
 
       {asama === 'turSonu' && (
         <div className="oy-perde">
-          <div className="oy-kart" data-deneme="tur-sonu">
-            <div className="oy-kart-ust">{m('oyna.turBitti')}</div>
+          <div className="oy-kart oy-skor cift-cerceve" data-deneme="tur-sonu">
+            {/* Skor kartı (kit sayfa 8): solda flama, ortada yazı logosu, sağda mühür */}
+            <div className="oy-skor-bas">
+              <Logo ad="flama" boy={30} />
+              <Logo ad="yazi" boy={50} />
+              <Logo ad="muhur" boy={46} />
+            </div>
+            <div className="oy-kart-ust">
+              <Simge ad="kupa" boy={15} kalinlik={1.7} />
+              {m('oyna.turBitti')}
+            </div>
             <div className="oy-kart-alt" data-deneme="tur-notu">
               {OYUN_SIRASI.length < turDelikSayisi ? m('oyna.turNotu', OYUN_SIRASI.length, turDelikSayisi) : m('oyna.turNotuTam', OYUN_SIRASI.length, turDelikSayisi)}
             </div>
@@ -600,9 +606,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, anaEkran, delikLis
                     {toplam}
                   </td>
                   <td className="oy-tablo-sag" data-deneme="toplam-yildiz">
-                    <svg viewBox="0 0 24 24" width="12" height="12" className="oy-yildiz-dolu oy-yildiz-toplam" aria-hidden="true">
-                      <path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6-4.4-4.2 6-.8z" strokeWidth="1.6" strokeLinejoin="round" />
-                    </svg>
+                    <YildizRozet renk="yesil" boy={13} className="oy-yildiz-toplam" />
                     {m('oyna.yildizToplam', toplamYildiz, OYUN_SIRASI.length * PUAN.yildizSayisi)}
                   </td>
                 </tr>
@@ -618,12 +622,16 @@ export default function Oyun({ delikler, mod, turDelikSayisi, anaEkran, delikLis
                 </span>
               ))}
             </div>
-            <button type="button" className="oy-dugme" onClick={bastan}>
-              {m('oyna.bastan')}
-            </button>
-            <button type="button" className="oy-dugme-ince" onClick={anaEkran} data-deneme="tur-sonu-ana">
-              {m('oyna.anaEkran')}
-            </button>
+            <div className="oy-skor-dugmeler">
+              <button type="button" className="hap" onClick={bastan}>
+                <Simge ad="oyna" boy={15} kalinlik={1.9} />
+                {m('oyna.bastan')}
+              </button>
+              <button type="button" className="hap hap-cizgili" onClick={anaEkran} data-deneme="tur-sonu-ana">
+                <Simge ad="anaSayfa" boy={15} kalinlik={1.8} />
+                {m('oyna.anaEkran')}
+              </button>
+            </div>
           </div>
         </div>
       )}

@@ -1,10 +1,13 @@
-// Renkler marka kitinden (KKM docs/02-marka-kiti.md): lacivert, krem, kiremit (az).
-// Açık ve koyu tonlar aynı renklerin ışık farkıdır; yeni renk değil.
-// Sahanın gerçek renkleri (çim, taş, ahşap) delik planıyla gelir; Kemal'e sorulur.
+// Renkler tek yerden: src/marka/tema.ts (Düzada Minigolf Club marka kiti, 1 Aralık 2026). Bu dosya yalnız 3B sahnenin
+// ve halka renginin kullandığı adları verir; değerleri jeton dosyasından okur. Sahnenin görünüşü değişmedi.
+// Sahanın gerçek renkleri (çim, taş, ahşap) dokulardan gelir.
+import { PALET, TONLAR } from '../marka/tema';
+
 export const renk = {
-  lacivert: '#0E1C4F',
-  lacivertAcik: '#2C3C72',
-  krem: '#F3EFE8',
-  kremKoyu: '#E2DACB',
-  kiremit: '#F26B6F',
+  lacivert: PALET.lacivert,
+  lacivertAcik: TONLAR.lacivertAcik,
+  krem: PALET.krem,
+  kremKoyu: TONLAR.kremKoyu,
+  kiremit: PALET.kiremit,
+  golfYesili: PALET.golfYesili,
 } as const;

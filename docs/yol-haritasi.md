@@ -5,6 +5,40 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## 13 ve 15 Kemal'in cevaplarıyla, PR #19'un soruları (1 Aralık 2026; öneri, aynı PR, `ajans/marka-arayuz`)
+
+Kemal PR #19'daki 11 soruyu cevapladı. **Değişen:** 13'te bankların altı açık (top oturağın altından geçer, yalnız uçlardaki ayaklar
+engel; 9'daki gibi), 15'te kapı yarı açık (45°; hareketli kapı gelene kadar). Bot 13'ü 1 vuruşta (önce 2), 15'i 2 vuruşta (önce 1) soktu.
+**Onaylanan** (şimdiki hâl kalır): 12'de tünel tribünün ortasında, üstü açık; 16'da direkler böyle, engel kayan blok; 17 duvarın içinde,
+direğin önünde; 18'de delik orta noktanın kendisi; kapalı tribünün tamamında tek tek koltuk; hareketli engeller Kemal denedikten sonra
+tek tek (15, 16, 17, 18); par kuralı kalır (kolay 2, orta 3, zor 4). Tasarım belgesinde eski 4.5 kalktı, geçerli tarif 4.8. Şemalar ve
+maketler yenilendi (`docs/plan/ornek-delik-13.png`, `-15.png`, `docs/ekranlar/ornek-delik-13-*`, `-15-*`, `oyna-delik-13-*`, `-15-*`);
+önceki hâlleri `docs/galeri/eski/delik-13-15-oncesi/`. Yerleşim şeması (`docs/plan/stadyum-delik-plani.svg`) yenilenmedi.
+
+## Uygulama ikonu (30 Kasım 2026, Kemal onayladı; aynı PR)
+
+Onaylı ikon (lacivert zemin, golf topu üstünde DMC v3) değiştirilmeden boyutlandırıldı: `public/ikon/` (1024, 512, 192,
+apple-touch-icon 180, favicon 32, 16 ve ico) ve `public/manifest.webmanifest` (ad Düzada Minigolf Club, kısa ad "minigolf" (depo adı),
+tema #0E1C4F, arka plan #F3EFE8). Tarayıcı sekmesinde ve telefonda "ana ekrana ekle" ile görünür. Gerçek telefonda denenmedi.
+
+## Marka kiti arayüzde (1 Aralık 2026; öneri, `ajans/marka-arayuz`)
+
+Kemal (30 Kasım / 1 Aralık): "Bunu oyuna uygulat bakalım"; sonra "Yazı tiplerini değiştirme, UI ve logo işine özen göster, Poppins
+ile devam edebiliriz." **Yalnız görünüm:** oynanış, fizik, turlar, delikler, sıralama değişmedi. **Yazı tipi: Poppins (Kemal, 1 Aralık).**
+Renkler tek yerde (`src/marka/tema.ts`: lacivert, krem, golf yeşili, kiremit az; logo rengi); logo ailesi bileşen (`src/marka/Logo.tsx`;
+yazı logosu, DMC v3, flama, mühür; şekiller SVG'lerden aynen, renk dışarıdan), 12 ikon kodla (`src/marka/Simge.tsx`), arayüz parçaları
+(`src/marka/Parcalar.tsx`: flama sekme, hap düğme, çift çizgili çerçeve, yıldız rozet, kurdele). **Ana ekran** kitin telefon sayfasına
+yakın (krem zemin, çift çerçeve, yazı logosu, hap düğmeler, alt menüde dört flama sekme); **alt ekranlar** kurdele başlıklı; **oyun
+içi** göstergeler aynı dille; **delik sonu** çift çerçeveli kart, kurdele, yıldız rozetleri; **tur sonu** skor kartı (flama, yazı logosu,
+mühür; DELİK, PAR, VURUŞ, YILDIZ tablosu). Parçaların tek sayfası: `?marka=1`. Duraklat ikonu oyunda kullanılmadı (oyunda duraklatma yok).
+Üç soru tasarım belgesinin 7. bölümünde (ana ekrandaki resim, alt menüde sekme sayısı, skor kartının biçimi); oyunda şimdilik (a).
+Bot (`scripts/delik-bot.mjs`, aşağıdaki iki değişiklikle birlikte): ana ekran, alt menü, delik listesi, tek delik (5) ve 18 deliğin hepsi
+deliğe girdi; hepsi tamam (vuruşlar 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 2; görünüm değişikliğinden önce de aynıydı, yalnız 13
+2 → 1, 15 1 → 2). Eski bot (`scripts/oyna-bot.mjs`, `?tur=3,1,7`) hepsi tamam (3 → 1, 1 → 1, 7 → 4).
+**Gerçek telefonda denenmedi.** Görüntüler: `docs/ekranlar/once-*` ve `sonra-*` (ana ekran, delik listesi, oyun içi, tur sonu, delik
+sonu, ayarlar), `sonra-7-marka-parcalari.png`; `menu-1` … `menu-5` ve `oyna-tur-sonu.png` yeni hâliyle; önceki hâlleri
+`docs/galeri/eski/marka-arayuz-oncesi/`.
+
 ## Adım 4 ve 5 · son altı delik, 18 deliğin hepsi oynanır (29 Kasım 2026; öneri, PR #19, `ajans/delikler-adim-4-5`)
 
 Kemal (29 Kasım): "Tüm deliklerle ilgili belki yorumlarım olacak ama önce oyunun büyük oranda bitmesini istiyorum." Kalan altı delik
@@ -249,7 +283,8 @@ oynanır"); gerçek telefonda denenmedi.
 ## Sıradaki
 
 - **Marka kiti güncellemesi (1 Aralık):** logo ailesi tek renk ve bayraksız (yazı logosu, DMC v3, flama, mühür; SVG ve PNG) `docs/marka/logo/` altında; sayfalar ve parçalar yeni aileyle güncellendi. Renk sürümleri sonra.
-- **Marka kiti (30 Kasım, taslak):** Düzada Minigolf Club logo ailesi, renkler, yazı tipleri ve ikonlar `docs/marka/` altında (Nano Banana'nın 10 sayfası ve kesilen parçalar). Arayüze henüz uygulanmadı; düzeltme turu (bayrak d'nin sapına, Türkçe başlıklar, monogram) sırada.
+- **Marka kiti arayüze uygulandı (1 Aralık; öneri, `ajans/marka-arayuz`):** yukarıda. Kemal'in bakması bekleniyor; renk sürümleri gelince yalnız `src/marka/tema.ts` değişir.
+- **Marka kiti (30 Kasım, taslak):** Düzada Minigolf Club logo ailesi, renkler, yazı tipleri ve ikonlar `docs/marka/` altında (Nano Banana'nın 10 sayfası ve kesilen parçalar). Düzeltme turu bitti (1 Aralık); arayüze uygulanması yukarıda.
 
 1. **Kalan 6 delik yeni dille** (karar: Kemal, 18 Kasım; sıra öneri, tasarım belgesi 4.9). Her adım tek
    PR (şema, delik ve atış maketi, tarif); bir sonraki adım Kemal bir öncekini gördükten sonra:
@@ -272,7 +307,7 @@ oynanır"); gerçek telefonda denenmedi.
    Par, yıldız eşikleri ve rozetler karara bağlandı (Kemal, 19 Kasım; PR #14); rozetlerin adları [Kemal]. Kutlama ve
    kuşların sayıları DENEME. Uzaktaki insanlar bir müddet kapalı; ileride dönülür.
 5. ~~Sonraki delikler oynanışa~~ 18 deliğin hepsi oynanır (PR #19). Sırada **hareketli engeller**: 15 kapı, 16 kayan blok,
-   17 ve 18 dönen kol (bugün sabit hâlleri duruyor; sıra soru, tasarım belgesi 7. bölüm). Ardından bir kez baştan sona oynama (4.6).
+   17 ve 18 dönen kol (bugün sabit hâlleri duruyor; 15 yarı açık). Sıra: Kemal denedikten sonra tek tek, 15, 16, 17, 18 (karar, 1 Aralık). Ardından bir kez baştan sona oynama (4.6).
 
 ## Sona kalanlar
 

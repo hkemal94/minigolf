@@ -2178,42 +2178,42 @@
     },
     {
       "bolum": "oyun",
-      "baslik": "Ana ekran · oyunun adı (Düzada Minigolf Club), stat vitrini, tur kartı (oynanabilir 18 / 18 delik), Oyna, Delik seç, alt menü",
-      "tarih": "2026-11-29",
+      "baslik": "Ana ekran · marka kiti (yazı logosu, çift çerçeve, hap düğmeler, flama sekmeler) · oyunun adı (Düzada Minigolf Club), stat vitrini, tur kartı (oynanabilir 18 / 18 delik), Oyna, Delik seç, alt menü",
+      "tarih": "2026-12-01",
       "durum": "taslak",
-      "pr": 19,
+      "pr": 22,
       "yol": "docs/ekranlar/menu-1-ana-ekran.png"
     },
     {
       "bolum": "oyun",
-      "baslik": "Delik listesi · 18 deliğin hepsi oynanır",
-      "tarih": "2026-11-29",
+      "baslik": "Delik listesi · 18 deliğin hepsi oynanır · marka kiti (kurdele başlık, çift çerçeve)",
+      "tarih": "2026-12-01",
       "durum": "taslak",
-      "pr": 19,
+      "pr": 22,
       "yol": "docs/ekranlar/menu-2-delik-listesi.png"
     },
     {
       "bolum": "oyun",
-      "baslik": "Turlar · Stadyum turu ve kilitli yer tutucular",
-      "tarih": "2026-11-29",
+      "baslik": "Turlar · Stadyum turu ve kilitli yer tutucular · marka kiti (kurdele başlık, çift çerçeve)",
+      "tarih": "2026-12-01",
       "durum": "taslak",
-      "pr": 18,
+      "pr": 22,
       "yol": "docs/ekranlar/menu-3-turlar.png"
     },
     {
       "bolum": "oyun",
-      "baslik": "Pullar · yer tutucu (3 + 1 pul yuvası)",
-      "tarih": "2026-11-29",
+      "baslik": "Pullar · yer tutucu (3 + 1 pul yuvası) · marka kiti (kurdele başlık, çift çerçeve)",
+      "tarih": "2026-12-01",
       "durum": "taslak",
-      "pr": 18,
+      "pr": 22,
       "yol": "docs/ekranlar/menu-4-pullar.png"
     },
     {
       "bolum": "oyun",
-      "baslik": "Ayarlar · kolay mod, halka rengi, nasıl oynanır, yıldız kuralı",
-      "tarih": "2026-11-29",
+      "baslik": "Ayarlar · kolay mod, halka rengi, nasıl oynanır, yıldız kuralı · marka kiti (kurdele başlık, çift çerçeve)",
+      "tarih": "2026-12-01",
       "durum": "taslak",
-      "pr": 18,
+      "pr": 22,
       "yol": "docs/ekranlar/menu-5-ayarlar.png"
     },
     {
@@ -2226,10 +2226,10 @@
     },
     {
       "bolum": "oyun",
-      "baslik": "Tur sonu · 18 deliğin listesi",
-      "tarih": "2026-11-29",
+      "baslik": "Tur sonu · skor kartı (flama, yazı logosu, mühür; DELİK, PAR, VURUŞ, YILDIZ)",
+      "tarih": "2026-12-01",
       "durum": "taslak",
-      "pr": 19,
+      "pr": 22,
       "yol": "docs/ekranlar/oyna-tur-sonu.png"
     },
     {
@@ -2306,51 +2306,51 @@
     },
     {
       "bolum": "delik",
-      "baslik": "Delik 13 · soyunma odası · delik ekranı",
+      "baslik": "Delik 13 · soyunma odası (bankların altı açık) · delik ekranı",
       "yol": "docs/ekranlar/ornek-delik-13-delik.png",
-      "tarih": "2026-11-29",
+      "tarih": "2026-12-01",
       "durum": "taslak",
-      "pr": 19
+      "pr": 22
     },
     {
       "bolum": "delik",
-      "baslik": "Delik 13 · soyunma odası · atış ekranı",
+      "baslik": "Delik 13 · soyunma odası (bankların altı açık) · atış ekranı",
       "yol": "docs/ekranlar/ornek-delik-13-atis.png",
-      "tarih": "2026-11-29",
+      "tarih": "2026-12-01",
       "durum": "taslak",
-      "pr": 19
+      "pr": 22
     },
     {
       "bolum": "delik",
-      "baslik": "Delik 13 · soyunma odası · ölçülü şema",
+      "baslik": "Delik 13 · soyunma odası (bankların altı açık) · ölçülü şema",
       "yol": "docs/plan/ornek-delik-13.png",
-      "tarih": "2026-11-29",
+      "tarih": "2026-12-01",
       "durum": "taslak",
-      "pr": 19
+      "pr": 22
     },
     {
       "bolum": "delik",
-      "baslik": "Delik 15 · soyunma odasının kapısı (kanat sabit) · delik ekranı",
+      "baslik": "Delik 15 · soyunma odasının kapısı (kanat sabit, yarı açık) · delik ekranı",
       "yol": "docs/ekranlar/ornek-delik-15-delik.png",
-      "tarih": "2026-11-29",
+      "tarih": "2026-12-01",
       "durum": "taslak",
-      "pr": 19
+      "pr": 22
     },
     {
       "bolum": "delik",
-      "baslik": "Delik 15 · soyunma odasının kapısı (kanat sabit) · atış ekranı",
+      "baslik": "Delik 15 · soyunma odasının kapısı (kanat sabit, yarı açık) · atış ekranı",
       "yol": "docs/ekranlar/ornek-delik-15-atis.png",
-      "tarih": "2026-11-29",
+      "tarih": "2026-12-01",
       "durum": "taslak",
-      "pr": 19
+      "pr": 22
     },
     {
       "bolum": "delik",
-      "baslik": "Delik 15 · soyunma odasının kapısı (kanat sabit) · ölçülü şema",
+      "baslik": "Delik 15 · soyunma odasının kapısı (kanat sabit, yarı açık) · ölçülü şema",
       "yol": "docs/plan/ornek-delik-15.png",
-      "tarih": "2026-11-29",
+      "tarih": "2026-12-01",
       "durum": "taslak",
-      "pr": 19
+      "pr": 22
     },
     {
       "bolum": "delik",
@@ -2442,35 +2442,35 @@
     },
     {
       "bolum": "oyun",
-      "baslik": "Oynanır delik 13 · soyunma odası · başlangıç (oyunda)",
+      "baslik": "Oynanır delik 13 · soyunma odası (bankların altı açık) · başlangıç (oyunda)",
       "yol": "docs/ekranlar/oyna-delik-13-baslangic.jpg",
-      "tarih": "2026-11-29",
+      "tarih": "2026-12-01",
       "durum": "taslak",
-      "pr": 19
+      "pr": 22
     },
     {
       "bolum": "oyun",
-      "baslik": "Oynanır delik 13 · soyunma odası · bütün delik, uzaktan (oyunda)",
+      "baslik": "Oynanır delik 13 · soyunma odası (bankların altı açık) · bütün delik, uzaktan (oyunda)",
       "yol": "docs/ekranlar/oyna-delik-13-genel.jpg",
-      "tarih": "2026-11-29",
+      "tarih": "2026-12-01",
       "durum": "taslak",
-      "pr": 19
+      "pr": 22
     },
     {
       "bolum": "oyun",
-      "baslik": "Oynanır delik 15 · soyunma odasının kapısı (kanat sabit) · başlangıç (oyunda)",
+      "baslik": "Oynanır delik 15 · soyunma odasının kapısı (kanat sabit, yarı açık) · başlangıç (oyunda)",
       "yol": "docs/ekranlar/oyna-delik-15-baslangic.jpg",
-      "tarih": "2026-11-29",
+      "tarih": "2026-12-01",
       "durum": "taslak",
-      "pr": 19
+      "pr": 22
     },
     {
       "bolum": "oyun",
-      "baslik": "Oynanır delik 15 · soyunma odasının kapısı (kanat sabit) · bütün delik, uzaktan (oyunda)",
+      "baslik": "Oynanır delik 15 · soyunma odasının kapısı (kanat sabit, yarı açık) · bütün delik, uzaktan (oyunda)",
       "yol": "docs/ekranlar/oyna-delik-15-genel.jpg",
-      "tarih": "2026-11-29",
+      "tarih": "2026-12-01",
       "durum": "taslak",
-      "pr": 19
+      "pr": 22
     },
     {
       "bolum": "oyun",
@@ -2966,6 +2966,219 @@
       "durum": "taslak",
       "yol": "docs/galeri/eski/marka-30-kasim/parcalar/skor-karti.png",
       "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Marka kiti arayüze uygulanmadan önce · 29 Kasım hâli",
+      "baslik": "Ana ekran · oyunun adı (Düzada Minigolf Club), stat vitrini, tur kartı (oynanabilir 18 / 18 delik), Oyna, Delik seç, alt menü · marka kitinden önce",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19,
+      "yol": "docs/galeri/eski/marka-arayuz-oncesi/menu-1-ana-ekran.png",
+      "not": "Marka kiti arayüze uygulanmadan önceki hâli (lacivert ana ekran, düz kartlar)."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Marka kiti arayüze uygulanmadan önce · 29 Kasım hâli",
+      "baslik": "Delik listesi · 18 deliğin hepsi oynanır · marka kitinden önce",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19,
+      "yol": "docs/galeri/eski/marka-arayuz-oncesi/menu-2-delik-listesi.png",
+      "not": "Marka kiti arayüze uygulanmadan önceki hâli (lacivert ana ekran, düz kartlar)."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Marka kiti arayüze uygulanmadan önce · 29 Kasım hâli",
+      "baslik": "Turlar · Stadyum turu ve kilitli yer tutucular · marka kitinden önce",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 18,
+      "yol": "docs/galeri/eski/marka-arayuz-oncesi/menu-3-turlar.png",
+      "not": "Marka kiti arayüze uygulanmadan önceki hâli (lacivert ana ekran, düz kartlar)."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Marka kiti arayüze uygulanmadan önce · 29 Kasım hâli",
+      "baslik": "Pullar · yer tutucu (3 + 1 pul yuvası) · marka kitinden önce",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 18,
+      "yol": "docs/galeri/eski/marka-arayuz-oncesi/menu-4-pullar.png",
+      "not": "Marka kiti arayüze uygulanmadan önceki hâli (lacivert ana ekran, düz kartlar)."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Marka kiti arayüze uygulanmadan önce · 29 Kasım hâli",
+      "baslik": "Ayarlar · kolay mod, halka rengi, nasıl oynanır, yıldız kuralı · marka kitinden önce",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 18,
+      "yol": "docs/galeri/eski/marka-arayuz-oncesi/menu-5-ayarlar.png",
+      "not": "Marka kiti arayüze uygulanmadan önceki hâli (lacivert ana ekran, düz kartlar)."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Marka kiti arayüze uygulanmadan önce · 29 Kasım hâli",
+      "baslik": "Tur sonu · 18 deliğin listesi · marka kitinden önce",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19,
+      "yol": "docs/galeri/eski/marka-arayuz-oncesi/oyna-tur-sonu.png",
+      "not": "Marka kiti arayüze uygulanmadan önceki hâli (lacivert ana ekran, düz kartlar)."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Delik 13 ve 15 · 1 Aralık öncesi (bankların altı kapalı, kanat tam açık)",
+      "baslik": "Delik 13 · soyunma odası · delik ekranı · 1 Aralık öncesi",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19,
+      "yol": "docs/galeri/eski/delik-13-15-oncesi/ornek-delik-13-delik.png",
+      "not": "Kemal'in 1 Aralık kararlarından önceki hâli."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Delik 13 ve 15 · 1 Aralık öncesi (bankların altı kapalı, kanat tam açık)",
+      "baslik": "Delik 13 · soyunma odası · atış ekranı · 1 Aralık öncesi",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19,
+      "yol": "docs/galeri/eski/delik-13-15-oncesi/ornek-delik-13-atis.png",
+      "not": "Kemal'in 1 Aralık kararlarından önceki hâli."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Delik 13 ve 15 · 1 Aralık öncesi (bankların altı kapalı, kanat tam açık)",
+      "baslik": "Delik 13 · soyunma odası · ölçülü şema · 1 Aralık öncesi",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19,
+      "yol": "docs/galeri/eski/delik-13-15-oncesi/plan-ornek-delik-13.png",
+      "not": "Kemal'in 1 Aralık kararlarından önceki hâli."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Delik 13 ve 15 · 1 Aralık öncesi (bankların altı kapalı, kanat tam açık)",
+      "baslik": "Delik 15 · soyunma odasının kapısı (kanat sabit) · delik ekranı · 1 Aralık öncesi",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19,
+      "yol": "docs/galeri/eski/delik-13-15-oncesi/ornek-delik-15-delik.png",
+      "not": "Kemal'in 1 Aralık kararlarından önceki hâli."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Delik 13 ve 15 · 1 Aralık öncesi (bankların altı kapalı, kanat tam açık)",
+      "baslik": "Delik 15 · soyunma odasının kapısı (kanat sabit) · atış ekranı · 1 Aralık öncesi",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19,
+      "yol": "docs/galeri/eski/delik-13-15-oncesi/ornek-delik-15-atis.png",
+      "not": "Kemal'in 1 Aralık kararlarından önceki hâli."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Delik 13 ve 15 · 1 Aralık öncesi (bankların altı kapalı, kanat tam açık)",
+      "baslik": "Delik 15 · soyunma odasının kapısı (kanat sabit) · ölçülü şema · 1 Aralık öncesi",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19,
+      "yol": "docs/galeri/eski/delik-13-15-oncesi/plan-ornek-delik-15.png",
+      "not": "Kemal'in 1 Aralık kararlarından önceki hâli."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Delik 13 ve 15 · 1 Aralık öncesi (bankların altı kapalı, kanat tam açık)",
+      "baslik": "Oynanır delik 13 · soyunma odası · başlangıç (oyunda) · 1 Aralık öncesi",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19,
+      "yol": "docs/galeri/eski/delik-13-15-oncesi/oyna-delik-13-baslangic.jpg",
+      "not": "Kemal'in 1 Aralık kararlarından önceki hâli."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Delik 13 ve 15 · 1 Aralık öncesi (bankların altı kapalı, kanat tam açık)",
+      "baslik": "Oynanır delik 13 · soyunma odası · bütün delik, uzaktan (oyunda) · 1 Aralık öncesi",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19,
+      "yol": "docs/galeri/eski/delik-13-15-oncesi/oyna-delik-13-genel.jpg",
+      "not": "Kemal'in 1 Aralık kararlarından önceki hâli."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Delik 13 ve 15 · 1 Aralık öncesi (bankların altı kapalı, kanat tam açık)",
+      "baslik": "Oynanır delik 15 · soyunma odasının kapısı (kanat sabit) · başlangıç (oyunda) · 1 Aralık öncesi",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19,
+      "yol": "docs/galeri/eski/delik-13-15-oncesi/oyna-delik-15-baslangic.jpg",
+      "not": "Kemal'in 1 Aralık kararlarından önceki hâli."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Delik 13 ve 15 · 1 Aralık öncesi (bankların altı kapalı, kanat tam açık)",
+      "baslik": "Oynanır delik 15 · soyunma odasının kapısı (kanat sabit) · bütün delik, uzaktan (oyunda) · 1 Aralık öncesi",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19,
+      "yol": "docs/galeri/eski/delik-13-15-oncesi/oyna-delik-15-genel.jpg",
+      "not": "Kemal'in 1 Aralık kararlarından önceki hâli."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Marka kiti arayüze uygulanmadan önce · 29 Kasım hâli",
+      "baslik": "Oyun içi · delik 3 · marka kitinden önce",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/once-3-oyun-ici-delik-3.jpg",
+      "not": "Marka kiti arayüze uygulanmadan önceki hâli."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Marka kiti arayüze uygulanmadan önce · 29 Kasım hâli",
+      "baslik": "Delik sonu kartı · marka kitinden önce",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/once-5-delik-sonu.jpg",
+      "not": "Marka kiti arayüze uygulanmadan önceki hâli."
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Oyun içi · delik 3 · marka kiti (künye, plan, ikonlar, alt şerit)",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/sonra-3-oyun-ici-delik-3.jpg",
+      "pr": 22
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Delik sonu · marka kiti (çift çerçeve, kurdele, yıldız rozetleri, hap düğmeler)",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/sonra-5-delik-sonu.jpg",
+      "pr": 22
+    },
+    {
+      "bolum": "marka",
+      "grup": "Arayüzde (oyunun kendisi)",
+      "baslik": "Arayüz parçaları · logolar, renkler, 12 ikon, flama sekme, hap düğme, çift çerçeve, yıldız rozet, kurdele (?marka=1)",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/sonra-7-marka-parcalari.png",
+      "pr": 22
+    },
+    {
+      "bolum": "marka",
+      "grup": "Uygulama ikonu",
+      "baslik": "Uygulama ikonu (onaylı)",
+      "tarih": "2026-11-30",
+      "durum": "onayli",
+      "yol": "public/ikon/ikon-1024.png",
+      "not": "Kemal onayladı (30 Kasım). Tarayıcı sekmesinde ve telefonda ana ekrana eklenince görünür; görsel değiştirilmedi, yalnız boyutlandırıldı.",
+      "pr": 22
     }
   ]
 }

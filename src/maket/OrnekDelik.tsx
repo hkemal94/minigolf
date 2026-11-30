@@ -34,10 +34,11 @@ import {
   SOYUNMA_EN,
   SOYUNMA_KAPI,
   SOYUNMA_BANKLARI,
+  SOYUNMA_BANK_AYAKLARI,
   KAPI_BOY,
   KAPI_EN,
   KAPI_ACIKLIK,
-  KAPI_KANADI,
+  KAPI_KANAT,
   KAPI_DUVARI,
   BLOK16,
   KOL17,
@@ -690,7 +691,8 @@ function Dolaplar({ z0, z1, uzak }: { z0: number; z1: number; uzak: boolean }) {
 }
 
 // 13 · Soyunma odası (modelde yok; kapalı tribünün altında, Kemal 16 Kasım). Zemin karo; iki yanda dolaplar; ortada ve
-// deliğin önünde altı kapalı ahşap banklar. Bütün ölçüler DENEME (oda boyu minyatür norm pist, 6,25 m).
+// deliğin önünde ahşap banklar; altları açık, uçlarda ayaklar (Kemal, 1 Aralık 2026). Bütün ölçüler DENEME (oda boyu minyatür
+// norm pist, 6,25 m).
 export function SoyunmaOdasi() {
   const k = DENEME.karo;
   const zemin = useKaro('#E9E4DA', '#B9B2A4', SOYUNMA_BOY / k, SOYUNMA_EN / k);
@@ -722,18 +724,20 @@ export function SoyunmaOdasi() {
         <boxGeometry args={[0.01, 0.98, 0.9]} />
         <meshStandardMaterial color="#9C968A" roughness={1} />
       </mesh>
+      {/* Banklar: oturak yüksekte (altı açık), uçlardaki ayaklar yerden oturağa */}
       {SOYUNMA_BANKLARI.map((b, i) => (
-        <group key={i}>
-          <Kutu k={{ x0: b.x0 + 0.03, x1: b.x1 - 0.03, z0: b.z0 + 0.03, z1: b.z1 - 0.03 }} y0={0} y1={DENEME.soyunmaBankYukseklik - 0.05} renkKodu={AHSAP} />
-          <Kutu k={b} y0={DENEME.soyunmaBankYukseklik - 0.05} y1={DENEME.soyunmaBankYukseklik} renkKodu={AHSAP_ACIK} />
-        </group>
+        <Kutu key={i} k={b} y0={DENEME.soyunmaBankYukseklik - DENEME.bankOturakKalinlik} y1={DENEME.soyunmaBankYukseklik} renkKodu={AHSAP_ACIK} />
+      ))}
+      {SOYUNMA_BANK_AYAKLARI.map((a, i) => (
+        <Kutu key={`a${i}`} k={a} y0={0} y1={DENEME.soyunmaBankYukseklik - DENEME.bankOturakKalinlik} renkKodu={AHSAP} />
       ))}
     </group>
   );
 }
 
 // 15 · Soyunma odasının kapısı (modelde yok). Bir yanda tünelin bir parçası (beton), öbür yanda odanın bir parçası (karo);
-// arada tünelin duvarı ve kapı. Kanat bugün tam açık durur (sabit); açılıp kapanan kapı sonra. Ölçüler DENEME.
+// arada tünelin duvarı ve kapı. Kanat bugün yarı açık durur (sabit; Kemal, 1 Aralık 2026); açılıp kapanan kapı sonra.
+// Ölçüler DENEME.
 export function KapiYeri() {
   const k = DENEME.karo;
   const odaBoy = KAPI_BOY - KAPI_DUVARI.x1;
@@ -763,9 +767,17 @@ export function KapiYeri() {
       {/* Odanın duvarları: uzak uzun duvar ve uç kesik yükseklikte */}
       <OdaDuvari k={{ x0: KAPI_DUVARI.x1, x1: KAPI_BOY + d, z0: -d, z1: 0 }} uzak />
       <OdaDuvari k={{ x0: KAPI_BOY, x1: KAPI_BOY + d, z0: 0, z1: KAPI_EN }} uzak />
-      {/* Kapı kanadı: menteşesi kasanın oda yanında, tam açık (sabit; hareketli kapı sonra). Kesik yükseklikte. */}
-      <Kutu k={KAPI_KANADI} y0={0.01} y1={h} renkKodu={KAPI_MAVI} />
-      <mesh position={[KAPI_KANADI.x0 + 0.02, h / 2, KAPI_KANADI.z1 - 0.02]}>
+      {/* Kapı kanadı: menteşesi kasanın oda yanında, yarı açık (sabit; hareketli kapı sonra). Kesik yükseklikte. */}
+      <mesh
+        position={[(KAPI_KANAT.a[0] + KAPI_KANAT.b[0]) / 2, (0.01 + h) / 2, (KAPI_KANAT.a[1] + KAPI_KANAT.b[1]) / 2]}
+        rotation={[0, -Math.atan2(KAPI_KANAT.b[1] - KAPI_KANAT.a[1], KAPI_KANAT.b[0] - KAPI_KANAT.a[0]), 0]}
+        castShadow
+        receiveShadow
+      >
+        <boxGeometry args={[Math.hypot(KAPI_KANAT.b[0] - KAPI_KANAT.a[0], KAPI_KANAT.b[1] - KAPI_KANAT.a[1]) + DENEME.kapiKanatKalinlik, h - 0.01, DENEME.kapiKanatKalinlik]} />
+        <meshStandardMaterial color={KAPI_MAVI} roughness={0.8} />
+      </mesh>
+      <mesh position={[KAPI_KANAT.a[0], h / 2, KAPI_KANAT.a[1]]}>
         <cylinderGeometry args={[0.025, 0.025, h, 10]} />
         <meshStandardMaterial color="#8C9299" roughness={0.5} metalness={0.4} />
       </mesh>

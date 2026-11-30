@@ -278,10 +278,10 @@ export const DENEME = {
   dolapDerinlik: 0.5, // 13: duvar boyunca dolaplar (önleri kenar gibi seker)
   dolapEn: 0.4, // 13: bir dolap kapağının eni (görüntü)
   dolapBoy: 1.8, // 13: dolabın boyu (fizikte; çizimde içi görünsün diye kesik)
-  soyunmaBankDerinlik: 0.4, // 13: soyunma bankının oturağı; altı kapalı (top altından geçmez)
+  soyunmaBankDerinlik: 0.4, // 13: soyunma bankının oturağı; altı açık (Kemal, 1 Aralık 2026), ayaklar 9. delikteki gibi
   soyunmaBankYukseklik: 0.45,
   kapiOdaEn: 2.4, // 15: kapının çizildiği yerin eni (tünelin bir parçası ve odanın bir parçası)
-  kapiKanatKalinlik: 0.04, // 15: kapı kanadı (sabit: tam açık; hareketli kapı sonra)
+  kapiKanatKalinlik: 0.04, // 15: kapı kanadı (sabit: yarı açık, Kemal 1 Aralık 2026; hareketli kapı sonra)
   kapiDuvarX: 2.0, // 15: tünelin duvarı (yerel x 2,0 … 2,2; tünelin eni 2,0)
   // Adım 5 (delik 16, 17, 18). Hepsi kaynaksız, Kemal onaylamadı. Hareketli engeller sonra; şimdi sabit hâlleri.
   blokEn: 0.5, // 16: kayan blok (sabit hâli): pist boyunca eni

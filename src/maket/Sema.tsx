@@ -88,8 +88,8 @@ function Cizim({ delik, gen, yuk }: { delik: OrnekDelik; gen: number; yuk: numbe
         <path
           key={i}
           d={yol([l.a, l.b])}
-          stroke={l.tur === 'basamak' ? '#8F8776' : l.tur === 'merdiven' ? '#A58A5E' : l.tur === 'korkuluk' ? '#3F3B36' : l.tur === 'cati' ? '#B85A3E' : '#FAF8F5'}
-          strokeWidth={l.tur === 'saha' ? (delik.yollar && delik.no < 10 ? Math.max(2.2, MODEL.cizgiEn * olcek) : 2.2) : l.tur === 'cati' ? 1.6 : 1.2}
+          stroke={l.tur === 'basamak' ? '#8F8776' : l.tur === 'merdiven' ? '#A58A5E' : l.tur === 'korkuluk' ? '#3F3B36' : l.tur === 'cati' ? '#B85A3E' : l.tur === 'kanat' ? KUTU_RENGI.kanat : '#FAF8F5'}
+          strokeWidth={l.tur === 'saha' ? (delik.yollar && delik.no < 10 ? Math.max(2.2, MODEL.cizgiEn * olcek) : 2.2) : l.tur === 'cati' ? 1.6 : l.tur === 'kanat' ? 4 : 1.2}
           strokeLinecap={l.tur === 'saha' && delik.yollar ? 'round' : undefined}
           strokeDasharray={l.tur === 'ag' ? '3 3' : l.tur === 'cati' ? '7 4' : undefined}
           fill="none"
@@ -367,6 +367,9 @@ export function KucukHarita({ delik, top }: { delik: OrnekDelik; top: [number, n
         ))}
       {delik.cizgiler.filter((l) => l.tur === 'korkuluk').map((l, i) => (
         <path key={`k${i}`} d={yol([l.a, l.b])} stroke={renk.lacivert} strokeWidth="0.8" fill="none" opacity="0.45" />
+      ))}
+      {delik.cizgiler.filter((l) => l.tur === 'kanat').map((l, i) => (
+        <path key={`kn${i}`} d={yol([l.a, l.b])} stroke={renk.lacivert} strokeWidth="1.6" fill="none" opacity="0.6" />
       ))}
       {delik.acikKenarlar?.map((b, i) => (
         <path key={`ak${i}`} d={yol(b)} stroke={renk.kiremit} strokeWidth="1.1" strokeDasharray="2.5 2" fill="none" />

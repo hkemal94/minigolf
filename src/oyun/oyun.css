@@ -1,4 +1,5 @@
-/* OYNANABİLİR PROTOTİP · ekran. Renkler marka kitinden (lacivert, krem, kiremit az); yazı Poppins.
+/* OYNANABİLİR PROTOTİP · ekran. Renkler yalnız jetonlardan (src/marka/tema.ts: lacivert, krem, golf yeşili, kiremit az);
+   yazı Poppins (Kemal, 1 Aralık). Marka kiti dili (1 Aralık 2026) dosyanın sonunda.
    Dikey, tek el: bilgi üstte, vuruş başparmağın ulaştığı alt yarıda. */
 .oy { position: relative; max-width: 480px; height: 100dvh; margin: 0 auto; overflow: hidden; background: var(--krem); color: var(--lacivert); }
 .oy-alan { position: absolute; inset: 0; touch-action: none; -webkit-touch-callout: none; }
@@ -79,8 +80,6 @@
 /* Par ve yıldız (değerler deneme): delik sonu kartında büyük, listede küçük. Dolu yıldız lacivert. */
 .oy-yildizlar { display: flex; justify-content: center; gap: 4px; margin: 0 0 6px; }
 .oy-yildizlar-kucuk { display: inline-flex; gap: 1px; margin: 0; vertical-align: middle; }
-.oy-yildiz-dolu path { fill: var(--lacivert); stroke: var(--lacivert); }
-.oy-yildiz-bos path { fill: none; stroke: var(--lacivert); opacity: 0.3; }
 
 /* Tur sonu listesi: delik (rozetleriyle), par, vuruş, yıldız */
 .oy-tablo th { padding: 0 4px 4px; font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.55; text-align: left; }
@@ -125,3 +124,52 @@
 .oy-tablo-cok-sik .oy-tablo-toplam td:first-child { display: table-cell; }
 .oy-sayilar { gap: 9px; }
 .oy-sayilar > span { white-space: nowrap; }
+
+/* ---- MARKA KİTİ (1 Aralık 2026): göstergeler, delik sonu, tur sonu skor kartı. Yalnız görünüm. ---- */
+.oy-kunye { padding: 8px 13px 9px; box-shadow: inset 0 0 0 3px var(--lacivert), inset 0 0 0 4px rgba(243, 239, 232, 0.55), 0 2px 10px rgba(14, 28, 79, 0.18); }
+.oy-ev { box-shadow: inset 0 0 0 3px var(--lacivert), inset 0 0 0 4px rgba(243, 239, 232, 0.55), 0 2px 10px rgba(14, 28, 79, 0.18); }
+.oy-vurus { display: inline-flex; align-items: center; gap: 4px; }
+.oy-vurus b { color: var(--krem); }
+.oy-plan { background: rgba(243, 239, 232, 0.94); border: 2px solid var(--lacivert); border-radius: 12px; box-shadow: inset 0 0 0 2px rgba(243, 239, 232, 0.94), inset 0 0 0 3px var(--yesil), 0 2px 10px rgba(14, 28, 79, 0.14); }
+.oy-dugme-kucuk { border: 1.6px solid var(--lacivert); padding: 6px 13px 6px 10px; }
+.oy-alt-satir { background: var(--lacivert); box-shadow: inset 0 0 0 3px var(--lacivert), inset 0 0 0 4px rgba(243, 239, 232, 0.5); padding: 7px 9px; }
+.oy-ok { box-shadow: inset 0 0 0 2px var(--lacivert), inset 0 0 0 3px rgba(243, 239, 232, 0.55), 0 2px 8px rgba(14, 28, 79, 0.25); }
+.oy-guc-dolu { background: var(--yesil); }
+.oy-guc-cubuk { background: rgba(14, 28, 79, 0.2); }
+.oy-guc-centik { background: var(--krem); opacity: 0.95; width: 2px; }
+
+/* Delik sonu ve tur sonu kartı: çift çizgili çerçeve, kurdele başlık, hap düğmeler */
+.oy-kart.cift-cerceve { border-radius: 22px; padding: 14px 16px 14px; box-shadow: inset 0 0 0 3px var(--krem), inset 0 0 0 4.5px var(--yesil), 0 8px 30px rgba(14, 28, 79, 0.3); }
+.oy-kurdele { width: 210px; height: 46px; margin-bottom: -2px; }
+.oy-kart-sayi { color: var(--lacivert); }
+.oy-kart .hap { flex: none; }
+.oy-kart-satir .hap { flex: 1; }
+.oy-yildizlar { gap: 6px; }
+.oy-yildizlar-kucuk { gap: 1px; }
+.oy-ayar.cift-cerceve { box-shadow: inset 0 0 0 2.5px var(--krem), inset 0 0 0 3.5px var(--yesil), 0 6px 24px rgba(14, 28, 79, 0.28); }
+.oy-ayar-baslik { display: flex; align-items: center; gap: 6px; }
+.oy-ayar .hap { align-self: flex-end; }
+
+/* Tur sonu: skor kartı (kit sayfa 8) */
+.oy-kart.oy-skor { gap: 6px; padding: 12px 14px 12px; }
+.oy-skor-bas { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px 0; }
+.oy-skor .oy-kart-ust { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; }
+.oy-skor .oy-kart-alt { margin: -4px 0 0; }
+.oy-skor .oy-tablo { border: 1.5px solid var(--lacivert); margin: 0; }
+.oy-skor .oy-tablo th { background: var(--yesil); color: var(--krem); opacity: 1; padding: 4px 5px; font-size: 9.5px; letter-spacing: 0.1em; }
+.oy-skor .oy-tablo td { border-bottom: 1px solid rgba(14, 28, 79, 0.4); }
+.oy-skor .oy-tablo td + td, .oy-skor .oy-tablo th + th { border-left: 1px solid rgba(14, 28, 79, 0.4); }
+.oy-skor .oy-tablo th + th { border-left-color: rgba(243, 239, 232, 0.35); }
+.oy-skor .oy-tablo td:first-child { padding-left: 6px; }
+.oy-skor .oy-tablo .oy-tablo-sag { padding-right: 5px; }
+.oy-skor .oy-tablo-sayi { text-align: center; }
+.oy-skor .oy-tablo-toplam td { border-top: 1.5px solid var(--lacivert); text-transform: uppercase; letter-spacing: 0.04em; }
+.oy-skor .oy-tablo-toplam .oy-tablo-sayi { color: var(--lacivert); }
+.oy-yildiz-toplam { display: inline-block; vertical-align: -2px; margin-right: 3px; }
+.oy-skor-dugmeler { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.oy-skor-dugmeler .hap { font-size: 13.5px; min-height: 40px; padding: 6px 10px; }
+.oy-skor .oy-tablo { table-layout: auto; }
+.oy-skor .oy-tablo-cok-sik .oy-tablo-yer { max-width: 64px; }
+.oy-skor .oy-tablo-cok-sik td { padding: 2px 4px; }
+.oy-skor .oy-tablo td.oy-tablo-sag { width: 1%; }
+.oy-skor .oy-tablo-toplam .oy-tablo-sag { white-space: nowrap; font-size: 11px; }

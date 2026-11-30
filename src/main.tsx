@@ -4,17 +4,28 @@ import '@fontsource/poppins/400.css';
 import '@fontsource/poppins/600.css';
 import './stil.css';
 import { AnaMenu } from './menu/AnaMenu';
+import { temayiUygula } from './marka/tema';
+
+// Renk jetonları tek yerden (src/marka/tema.ts): CSS değişkenleri ilk çizimden önce yazılır.
+temayiUygula();
 
 // ?maket=<ekran> ile ekran maketleri açılır (öneri, oynanış değil). Maket kodu ayrı yüklenir,
 // oyunun kendi ekranına karışmaz.
 const adres = new URLSearchParams(window.location.search);
 const maket = adres.get('maket');
 const Maket = lazy(() => import('./maket/Maket'));
+// ?marka=1 marka parçalarının tek sayfasını açar (bakmak için; oyunun bir ekranı değil).
+const marka = adres.has('marka');
+const MarkaSayfasi = lazy(() => import('./marka/MarkaSayfasi'));
 
 // Adressiz açılış: ana ekran (29 Kasım 2026). ?oyna=1 doğrudan turu açar; oyundan ana ekrana dönülür.
 createRoot(document.getElementById('kok')!).render(
   <StrictMode>
-    {maket ? (
+    {marka ? (
+      <Suspense fallback={null}>
+        <MarkaSayfasi />
+      </Suspense>
+    ) : maket ? (
       <Suspense fallback={null}>
         <Maket ekran={maket} />
       </Suspense>
