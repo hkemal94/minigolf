@@ -2,6 +2,10 @@
   "aciklama": "Minigolf çizimlerinin listesi; KKM → Oyunlar → Mini Golf Duzada → Planlar ve çizimler bunu okur. Her yeni çizim aynı PR'la buraya eklenir; değişen çizimin eski hâli docs/galeri/eski/ altına kopyalanır ve \"eski\" bölümüne girer, silinmez. durum: taslak (Kemal onaylamadı) ya da onayli (Kemal açıkça onayladı). pr: çizimin bu hâlinin geldiği PR.",
   "bolumler": [
     {
+      "id": "marka",
+      "baslik": "Marka kiti (Düzada Minigolf Club)"
+    },
+    {
       "id": "plan",
       "baslik": "Stadyum delik planı"
     },
@@ -2189,6 +2193,251 @@
       "pr": 18,
       "yol": "docs/galeri/eski/adim-4-5-oncesi/oyna-tur-sonu.png",
       "not": "Adım 4 ve 5'ten önceki hâli; 29 Kasım'da 18 deliğe çıktı."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–5 / 10)",
+      "baslik": "Kapak: ana logo",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/01-kapak.png",
+      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–5 / 10)",
+      "baslik": "Logo ailesi: 4 logo × 3 renk",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/02-logo-ailesi.png",
+      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–5 / 10)",
+      "baslik": "Renk paletleri",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/03-renk-paletleri.png",
+      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–5 / 10)",
+      "baslik": "Yazı tipleri",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/04-yazi-tipleri.png",
+      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–5 / 10)",
+      "baslik": "İkonlar (12)",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/05-ikonlar.png",
+      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ikon ana sayfa",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-ana-sayfa.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ikon ayarlar",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-ayarlar.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ikon bayrak",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-bayrak.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ikon duraklat",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-duraklat.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ikon harita",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-harita.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ikon kilit",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-kilit.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ikon kupa",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-kupa.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ikon oyna",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-oyna.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ikon pullar",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-pullar.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ikon top",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-top.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ikon turlar",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-turlar.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ikon yildiz",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-yildiz.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "logo ana kapak",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-ana-kapak.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "logo damga krem lacivert",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-damga-krem-lacivert.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "logo damga lacivert krem",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-damga-lacivert-krem.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "logo damga yesil krem",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-damga-yesil-krem.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "logo flama krem lacivert",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-flama-krem-lacivert.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "logo flama lacivert krem",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-flama-lacivert-krem.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "logo flama yesil krem",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-flama-yesil-krem.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "logo monogram krem lacivert",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-monogram-krem-lacivert.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "logo monogram lacivert krem",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-monogram-lacivert-krem.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "logo monogram yesil krem",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-monogram-yesil-krem.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "logo yazi logo krem lacivert",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-yazi-logo-krem-lacivert.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "logo yazi logo lacivert krem",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-yazi-logo-lacivert-krem.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "logo yazi logo yesil krem",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-yazi-logo-yesil-krem.png"
     }
   ]
 }

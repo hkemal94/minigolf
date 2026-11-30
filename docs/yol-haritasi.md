@@ -248,6 +248,8 @@ oynanır"); gerçek telefonda denenmedi.
 
 ## Sıradaki
 
+- **Marka kiti (30 Kasım, taslak):** Düzada Minigolf Club logo ailesi, renkler, yazı tipleri ve ikonlar `docs/marka/` altında (Nano Banana sayfaları 1–5 ve kesilen parçalar). Arayüze henüz uygulanmadı; 6–10. sayfalar ve düzeltme turu (bayrak d'nin sapına, Türkçe başlıklar, monogram) sırada.
+
 1. **Kalan 6 delik yeni dille** (karar: Kemal, 18 Kasım; sıra öneri, tasarım belgesi 4.9). Her adım tek
    PR (şema, delik ve atış maketi, tarif); bir sonraki adım Kemal bir öncekini gördükten sonra:
    - Adım 1: **1, 2, 4, 5** (saha, çim). Bitti (PR #4 birleşti).
