@@ -45,7 +45,7 @@ En yeni üstte.
   par kuralı kalır (kolay 2, orta 3, zor 4). Eski 4.5 kalktı; geçerli tarif 4.8.
 - **1 Aralık (Kemal; kesin): marka kiti arayüze uygulanır** ("Bunu oyuna uygulat bakalım"). Yalnız görünüm: oynanış, fizik,
   turlar, delikler, sıralama değişmez. Logo tek renk (açık zeminde lacivert, koyu zeminde krem), logoda bayrak yok; renk
-  sürümleri sonra. Palet: lacivert `#0E1C4F`, krem `#F3EFE8`, golf yeşili `#16432A`, kiremit `#F26B6F` (az).
+  sürümü yok (Kemal, 1 Aralık: "tek renk yeterli"). Palet: lacivert `#0E1C4F`, krem `#F3EFE8`, golf yeşili `#16432A`, kiremit `#F26B6F` (az).
   **Yazı tipi: Poppins (Kemal, 1 Aralık)**: "Yazı tiplerini değiştirme, UI ve logo işine özen göster, Poppins ile devam
   edebiliriz." Kitteki el yazısı başlık yazı tipi eklenmez; logonun yazısı logonun kendisidir (SVG). Uygulama: 5.3 (öneri, PR).
 - **29 Kasım (Kemal; kesin): oyunun adı Düzada Minigolf Club** (Düzada ü ile, Minigolf bitişik). Ana ekranda ve
@@ -933,7 +933,7 @@ yeni yazı tipi yok. Hedef görünüm kitin sayfaları: 07 telefon ana ekranı, 
 
 - **Renkler tek yerde:** `src/marka/tema.ts` (palet, tonlar, logo rengi). Açılışta CSS değişkenleri olarak yazılır
   (`--lacivert`, `--krem`, `--yesil`, `--kiremit` …); stil dosyaları yalnız bunları kullanır. 3B sahnenin arayüz renkleri de
-  buradan (`src/sahne/renkler.ts`). Renk sürümleri gelince yalnız bu dosya değişir. Sahnenin görünüşü değişmedi.
+  buradan (`src/sahne/renkler.ts`). Logo tek renk kalır (Kemal, 1 Aralık: "tek renk yeterli"); renk sürümü yok. Sahnenin görünüşü değişmedi.
 - **Logo ailesi** bileşen (`src/marka/Logo.tsx`): yazı logosu, DMC monogramı (v3), flama, mühür. Şekiller SVG dosyalarından
   aynen (`src/marka/logoYollari.ts`, `scripts/logo-yollari.py` üretir); renk dışarıdan (açık zeminde lacivert, koyu zeminde krem).
 - **12 ikon** kodla çizildi (`src/marka/Simge.tsx`; ince çizgi, yuvarlak uç): ana sayfa, ayarlar, oyna, turlar (pusula), pullar,

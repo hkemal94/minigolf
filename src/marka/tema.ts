@@ -18,8 +18,7 @@ export const TONLAR = {
   kagit: '#FAF8F5',
 } as const;
 
-// Logonun rengi (Kemal, 1 Aralık: şimdilik tek renk). Açık zeminde lacivert, koyu zeminde krem.
-// Renk sürümleri gelince yalnız burası değişir.
+// Logonun rengi (Kemal, 1 Aralık: tek renk yeterli, renk sürümü yok). Açık zeminde lacivert, koyu zeminde krem.
 export const LOGO_RENGI = {
   acikZemin: PALET.lacivert,
   koyuZemin: PALET.krem,
