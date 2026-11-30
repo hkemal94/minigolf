@@ -11,8 +11,9 @@ Kemal PR #17'deki adım 3'ün üç sorusunu cevapladı (29 Kasım); **üçü de 
 11'de kum kalır (ölçüsü ve yavaşlatması DENEME kalır); 10'da sundurmanın ve binanın çatısı hep yarı saydam (şimdiki gibi);
 sundurmanın direkleri modeldeki gibi 2,5 m (19 Kasım'daki "2 m" yerine). Tasarım belgesinde kararlar işlendi (geçmiş, 4.2, 4.8,
 4.9, 6.4, 7. bölüm). Ekranda değişen tek şey 11'in şemasındaki yazı: kumun yanındaki "(DENEME)" yerine "(karar: Kemal; ölçüsü
-DENEME)" (`docs/plan/ornek-delik-11.png`; önceki hâli `docs/galeri/eski/delik-10-11-kararlar-oncesi/`). Bot (`scripts/delik-bot.mjs`)
-ile 10 ve 11 yeniden oynandı (aşağıdaki sonuç). Gerçek telefonda denenmedi.
+DENEME)" (`docs/plan/ornek-delik-11.png`; önceki hâli `docs/galeri/eski/delik-10-11-kararlar-oncesi/`). Bot (`scripts/delik-bot.mjs`):
+ana ekran, delik listesi, tek delik (5) ve 18 deliğin hepsi deliğe girdi; hepsi tamam, vuruşlar öncekiyle aynı (10 → 1, 11 → 1; tur
+toplamı 21). Gerçek telefonda denenmedi.
 
 ## 13 ve 15 Kemal'in cevaplarıyla, PR #19'un soruları (1 Aralık 2026; öneri, aynı PR, `ajans/marka-arayuz`)
 
