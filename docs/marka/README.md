@@ -1,14 +1,17 @@
-# Düzada Minigolf Club · marka kiti (taslak)
+# Düzada Minigolf Club · marka kiti
 
-Nano Banana (Gemini) ile üretilen 10 sayfalık kitin ilk hâli (30 Kasım 2026). Kemal: "Hepsi iyi." Uygulamanın arayüzüne henüz girmedi; Kemal "önce ekranlar, sonra tarz, sonra renk" dedi.
+Güncel hâl: 1 Aralık 2026. Kemal'in kararları: logoda hiç bayrak yok; şimdilik tek renk lacivert #0E1C4F, koyu zeminde krem #F3EFE8; renk sürümleri sonra ayrıca.
 
-- `sayfalar/`: gelen 10 sayfa (16:9): kapak, logo ailesi, renk paletleri, yazı tipleri, ikonlar, arayüz parçaları, telefon ana ekranı, skor kartı, ürünler, hepsi bir arada.
-- `parcalar/`: sayfalardan kesilen parçalar: ana logo, 4 logo × 3 renk (lacivert-krem, krem-lacivert, yeşil-krem), 12 ikon, arayüz parçaları (flama sekmeler, dolu ve çizgili düğmeler, çift çizgili kart, yıldız rozetler, kurdele), telefon ana ekranı, skor kartı.
+- `logo/`: logo ailesi, temiz vektör (SVG) ve şeffaf PNG, her biri lacivert ve krem (`-krem`):
+  - `yazi-logo`: Nano Banana tek renk aileden, vektöre çevrildi (yalnız kenar temizliği, harf şekli değişmedi);
+  - `dmc-monogram`: DMC monogramı v3, Kemal onaylı kesin hâl (Kemal'in dosyası, şekline dokunulmadı);
+  - `flama`, `muhur`: Nano Banana tek renk aileden, vektöre çevrildi.
+- `sayfalar/`: 10 sayfa. Logo geçen yerler (kapak, skor kartı, telefon, ürünler, köşedeki küçük logo, 10. sayfa) yeni aileyle değiştirildi; mevcut görsellerin üzerine yerleştirildi, yapay zekâyla yeniden çizilmedi. Başlıklar Türkçe.
+- `parcalar/`: sayfalardan ve logo ailesinden kesilen parçalar.
+- Canva beyaz tahta: DAHcYBEphBE (Kemal parçaların arka planlarını orada kaldırdı; güncel hâl tahtadaki).
 
-Renkler: lacivert #0E1C4F, krem #F3EFE8, kiremit #F26B6F (az), golf yeşili #16432A.
+Eski hâller (30 Kasım, bayraklı, renkli logolar): `docs/galeri/eski/marka-30-kasim/`.
 
-## Sonraki güncelleme turu için notlar
-
-- Kemal: logodaki bayrak direği harflerden ayrı duruyor; bayrak "d"nin sapına bağlı olmalı.
-- Kol: monogram "DNC" gibi okunuyor; sayfa başlıkları İngilizce (COLOR PALETTES, TYPOGRAPHY, ICON SET, UI PIECES), Türkçe olacak; 10. sayfadaki (kolaj) damgada "DÜZADA DÜZADA" yazıyor, kolajdaki skor kartı ve telefon yazıları bozuk (8. sayfadaki skor kartı temiz); 10. sayfada monogram "DNC" okunuyor.
-- İkon kesimleri yapay zekâ görselinden; uygulamaya girerken çizgiden (SVG) yeniden çizilir.
+Notlar:
+- İkon setindeki bayrak ikonu depodaki görselde zaten tek çizgi lacivert; içinde kırmızı dolgu yok.
+- Ürünlerdeki yeşil flama ürünün rengi; üzerindeki logo krem.
