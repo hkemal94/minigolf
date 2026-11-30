@@ -2196,7 +2196,7 @@
     },
     {
       "bolum": "marka",
-      "grup": "Sayfalar (1–5 / 10)",
+      "grup": "Sayfalar (1–10)",
       "baslik": "Kapak: ana logo",
       "tarih": "2026-11-30",
       "durum": "taslak",
@@ -2205,7 +2205,7 @@
     },
     {
       "bolum": "marka",
-      "grup": "Sayfalar (1–5 / 10)",
+      "grup": "Sayfalar (1–10)",
       "baslik": "Logo ailesi: 4 logo × 3 renk",
       "tarih": "2026-11-30",
       "durum": "taslak",
@@ -2214,7 +2214,7 @@
     },
     {
       "bolum": "marka",
-      "grup": "Sayfalar (1–5 / 10)",
+      "grup": "Sayfalar (1–10)",
       "baslik": "Renk paletleri",
       "tarih": "2026-11-30",
       "durum": "taslak",
@@ -2223,7 +2223,7 @@
     },
     {
       "bolum": "marka",
-      "grup": "Sayfalar (1–5 / 10)",
+      "grup": "Sayfalar (1–10)",
       "baslik": "Yazı tipleri",
       "tarih": "2026-11-30",
       "durum": "taslak",
@@ -2232,11 +2232,56 @@
     },
     {
       "bolum": "marka",
-      "grup": "Sayfalar (1–5 / 10)",
+      "grup": "Sayfalar (1–10)",
       "baslik": "İkonlar (12)",
       "tarih": "2026-11-30",
       "durum": "taslak",
       "yol": "docs/marka/sayfalar/05-ikonlar.png",
+      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–10)",
+      "baslik": "Arayüz parçaları",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/06-arayuz-parcalari.png",
+      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–10)",
+      "baslik": "Telefon ana ekranı",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/07-telefon-ana-ekran.png",
+      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–10)",
+      "baslik": "Skor kartı",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/08-skor-karti.png",
+      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–10)",
+      "baslik": "Ürünler: şapka, top, flama",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/09-urunler.png",
+      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–10)",
+      "baslik": "Hepsi bir arada",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/10-hepsi-bir-arada.png",
       "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
     },
     {
@@ -2438,6 +2483,70 @@
       "tarih": "2026-11-30",
       "durum": "taslak",
       "yol": "docs/marka/parcalar/logo-yazi-logo-yesil-krem.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ui flama sekmeler",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ui-flama-sekmeler.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ui dugmeler dolu",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ui-dugmeler-dolu.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ui dugmeler cizgili",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ui-dugmeler-cizgili.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ui kart cift cizgi",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ui-kart-cift-cizgi.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ui yildiz rozetler",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ui-yildiz-rozetler.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "ui kurdele",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ui-kurdele.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "telefon ana ekran",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/telefon-ana-ekran.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar (sayfalardan kesildi)",
+      "baslik": "skor karti",
+      "tarih": "2026-11-30",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/skor-karti.png"
     }
   ]
 }
