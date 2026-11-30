@@ -28,6 +28,392 @@
   ],
   "gorseller": [
     {
+      "bolum": "marka",
+      "grup": "Logo ailesi (tek renk, bayraksız)",
+      "baslik": "Yazı logosu · lacivert",
+      "tarih": "2026-12-01",
+      "durum": "onayli",
+      "yol": "docs/marka/logo/yazi-logo.svg",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Logo ailesi (tek renk, bayraksız)",
+      "baslik": "Yazı logosu · krem (koyu zemin)",
+      "tarih": "2026-12-01",
+      "durum": "onayli",
+      "yol": "docs/marka/logo/yazi-logo-krem.svg",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Logo ailesi (tek renk, bayraksız)",
+      "baslik": "DMC monogramı v3 · lacivert",
+      "tarih": "2026-12-01",
+      "durum": "onayli",
+      "yol": "docs/marka/logo/dmc-monogram.svg",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Logo ailesi (tek renk, bayraksız)",
+      "baslik": "DMC monogramı v3 · krem (koyu zemin)",
+      "tarih": "2026-12-01",
+      "durum": "onayli",
+      "yol": "docs/marka/logo/dmc-monogram-krem.svg",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Logo ailesi (tek renk, bayraksız)",
+      "baslik": "Flama · lacivert",
+      "tarih": "2026-12-01",
+      "durum": "onayli",
+      "yol": "docs/marka/logo/flama.svg",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Logo ailesi (tek renk, bayraksız)",
+      "baslik": "Flama · krem (koyu zemin)",
+      "tarih": "2026-12-01",
+      "durum": "onayli",
+      "yol": "docs/marka/logo/flama-krem.svg",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Logo ailesi (tek renk, bayraksız)",
+      "baslik": "Mühür · lacivert",
+      "tarih": "2026-12-01",
+      "durum": "onayli",
+      "yol": "docs/marka/logo/muhur.svg",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Logo ailesi (tek renk, bayraksız)",
+      "baslik": "Mühür · krem (koyu zemin)",
+      "tarih": "2026-12-01",
+      "durum": "onayli",
+      "yol": "docs/marka/logo/muhur-krem.svg",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–10)",
+      "baslik": "Kapak",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/01-kapak.png",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–10)",
+      "baslik": "Logo ailesi",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/02-logo-ailesi.png",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–10)",
+      "baslik": "Renkler",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/03-renk-paletleri.png",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–10)",
+      "baslik": "Yazı tipleri",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/04-yazi-tipleri.png",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–10)",
+      "baslik": "İkonlar",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/05-ikonlar.png",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–10)",
+      "baslik": "Arayüz parçaları",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/06-arayuz-parcalari.png",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–10)",
+      "baslik": "Telefon ana ekranı",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/07-telefon-ana-ekran.png",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–10)",
+      "baslik": "Skor kartı",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/08-skor-karti.png",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–10)",
+      "baslik": "Ürünler",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/09-urunler.png",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Sayfalar (1–10)",
+      "baslik": "Hepsi bir arada",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/sayfalar/10-hepsi-bir-arada.png",
+      "not": "Kemal onayladı (logo ailesi, tek renk, bayraksız). Sayfalar mevcut görsellerin üzerine yeni logo konarak düzeltildi; yapay zekâyla yeniden çizilmedi."
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ikon ana sayfa",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-ana-sayfa.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ikon ayarlar",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-ayarlar.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ikon bayrak",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-bayrak.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ikon duraklat",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-duraklat.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ikon harita",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-harita.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ikon kilit",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-kilit.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ikon kupa",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-kupa.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ikon oyna",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-oyna.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ikon pullar",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-pullar.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ikon top",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-top.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ikon turlar",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-turlar.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ikon yildiz",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ikon-yildiz.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "logo dmc monogram krem",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-dmc-monogram-krem.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "logo dmc monogram",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-dmc-monogram.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "logo flama krem",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-flama-krem.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "logo flama",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-flama.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "logo muhur krem",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-muhur-krem.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "logo muhur",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-muhur.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "logo yazi logo krem",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-yazi-logo-krem.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "logo yazi logo",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/logo-yazi-logo.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "skor karti",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/skor-karti.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "telefon ana ekran",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/telefon-ana-ekran.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ui dugmeler cizgili",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ui-dugmeler-cizgili.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ui dugmeler dolu",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ui-dugmeler-dolu.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ui flama sekmeler",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ui-flama-sekmeler.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ui kart cift cizgi",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ui-kart-cift-cizgi.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ui kurdele",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ui-kurdele.png"
+    },
+    {
+      "bolum": "marka",
+      "grup": "Parçalar",
+      "baslik": "ui yildiz rozetler",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/marka/parcalar/ui-yildiz-rozetler.png"
+    },
+    {
       "bolum": "plan",
       "baslik": "Stadyum turu · 18 delik planı",
       "tarih": "2026-11-29",
@@ -2195,358 +2581,391 @@
       "not": "Adım 4 ve 5'ten önceki hâli; 29 Kasım'da 18 deliğe çıktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Sayfalar (1–10)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "Kapak: ana logo",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/sayfalar/01-kapak.png",
-      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+      "yol": "docs/galeri/eski/marka-30-kasim/sayfalar/01-kapak.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Sayfalar (1–10)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "Logo ailesi: 4 logo × 3 renk",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/sayfalar/02-logo-ailesi.png",
-      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+      "yol": "docs/galeri/eski/marka-30-kasim/sayfalar/02-logo-ailesi.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Sayfalar (1–10)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "Renk paletleri",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/sayfalar/03-renk-paletleri.png",
-      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+      "yol": "docs/galeri/eski/marka-30-kasim/sayfalar/03-renk-paletleri.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Sayfalar (1–10)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "Yazı tipleri",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/sayfalar/04-yazi-tipleri.png",
-      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+      "yol": "docs/galeri/eski/marka-30-kasim/sayfalar/04-yazi-tipleri.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Sayfalar (1–10)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "İkonlar (12)",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/sayfalar/05-ikonlar.png",
-      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+      "yol": "docs/galeri/eski/marka-30-kasim/sayfalar/05-ikonlar.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Sayfalar (1–10)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "Arayüz parçaları",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/sayfalar/06-arayuz-parcalari.png",
-      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+      "yol": "docs/galeri/eski/marka-30-kasim/sayfalar/06-arayuz-parcalari.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Sayfalar (1–10)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "Telefon ana ekranı",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/sayfalar/07-telefon-ana-ekran.png",
-      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+      "yol": "docs/galeri/eski/marka-30-kasim/sayfalar/07-telefon-ana-ekran.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Sayfalar (1–10)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "Skor kartı",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/sayfalar/08-skor-karti.png",
-      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+      "yol": "docs/galeri/eski/marka-30-kasim/sayfalar/08-skor-karti.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Sayfalar (1–10)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "Ürünler: şapka, top, flama",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/sayfalar/09-urunler.png",
-      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+      "yol": "docs/galeri/eski/marka-30-kasim/sayfalar/09-urunler.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Sayfalar (1–10)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "Hepsi bir arada",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/sayfalar/10-hepsi-bir-arada.png",
-      "not": "Nano Banana (Gemini) taslağı, Kol üretti; Kemal: \"Hepsi iyi.\" Uygulamaya girmedi."
+      "yol": "docs/galeri/eski/marka-30-kasim/sayfalar/10-hepsi-bir-arada.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ikon ana sayfa",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ikon-ana-sayfa.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ikon-ana-sayfa.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ikon ayarlar",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ikon-ayarlar.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ikon-ayarlar.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ikon bayrak",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ikon-bayrak.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ikon-bayrak.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ikon duraklat",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ikon-duraklat.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ikon-duraklat.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ikon harita",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ikon-harita.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ikon-harita.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ikon kilit",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ikon-kilit.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ikon-kilit.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ikon kupa",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ikon-kupa.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ikon-kupa.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ikon oyna",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ikon-oyna.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ikon-oyna.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ikon pullar",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ikon-pullar.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ikon-pullar.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ikon top",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ikon-top.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ikon-top.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ikon turlar",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ikon-turlar.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ikon-turlar.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ikon yildiz",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ikon-yildiz.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ikon-yildiz.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "logo ana kapak",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/logo-ana-kapak.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/logo-ana-kapak.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "logo damga krem lacivert",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/logo-damga-krem-lacivert.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/logo-damga-krem-lacivert.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "logo damga lacivert krem",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/logo-damga-lacivert-krem.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/logo-damga-lacivert-krem.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "logo damga yesil krem",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/logo-damga-yesil-krem.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/logo-damga-yesil-krem.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "logo flama krem lacivert",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/logo-flama-krem-lacivert.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/logo-flama-krem-lacivert.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "logo flama lacivert krem",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/logo-flama-lacivert-krem.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/logo-flama-lacivert-krem.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "logo flama yesil krem",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/logo-flama-yesil-krem.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/logo-flama-yesil-krem.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "logo monogram krem lacivert",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/logo-monogram-krem-lacivert.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/logo-monogram-krem-lacivert.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "logo monogram lacivert krem",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/logo-monogram-lacivert-krem.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/logo-monogram-lacivert-krem.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "logo monogram yesil krem",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/logo-monogram-yesil-krem.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/logo-monogram-yesil-krem.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "logo yazi logo krem lacivert",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/logo-yazi-logo-krem-lacivert.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/logo-yazi-logo-krem-lacivert.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "logo yazi logo lacivert krem",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/logo-yazi-logo-lacivert-krem.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/logo-yazi-logo-lacivert-krem.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "logo yazi logo yesil krem",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/logo-yazi-logo-yesil-krem.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/logo-yazi-logo-yesil-krem.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ui flama sekmeler",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ui-flama-sekmeler.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ui-flama-sekmeler.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ui dugmeler dolu",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ui-dugmeler-dolu.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ui-dugmeler-dolu.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ui dugmeler cizgili",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ui-dugmeler-cizgili.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ui-dugmeler-cizgili.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ui kart cift cizgi",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ui-kart-cift-cizgi.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ui-kart-cift-cizgi.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ui yildiz rozetler",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ui-yildiz-rozetler.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ui-yildiz-rozetler.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "ui kurdele",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/ui-kurdele.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/ui-kurdele.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "telefon ana ekran",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/telefon-ana-ekran.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/telefon-ana-ekran.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     },
     {
-      "bolum": "marka",
-      "grup": "Parçalar (sayfalardan kesildi)",
+      "bolum": "eski",
+      "grup": "Marka kiti · 30 Kasım ilk hâli",
       "baslik": "skor karti",
       "tarih": "2026-11-30",
       "durum": "taslak",
-      "yol": "docs/marka/parcalar/skor-karti.png"
+      "yol": "docs/galeri/eski/marka-30-kasim/parcalar/skor-karti.png",
+      "not": "İlk hâl (bayraklı logolar, renkli logo sürümleri); 1 Aralık güncellemesinde yerini tek renk aileye bıraktı."
     }
   ]
 }

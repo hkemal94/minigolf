@@ -248,6 +248,7 @@ oynanır"); gerçek telefonda denenmedi.
 
 ## Sıradaki
 
+- **Marka kiti güncellemesi (1 Aralık):** logo ailesi tek renk ve bayraksız (yazı logosu, DMC v3, flama, mühür; SVG ve PNG) `docs/marka/logo/` altında; sayfalar ve parçalar yeni aileyle güncellendi. Renk sürümleri sonra.
 - **Marka kiti (30 Kasım, taslak):** Düzada Minigolf Club logo ailesi, renkler, yazı tipleri ve ikonlar `docs/marka/` altında (Nano Banana'nın 10 sayfası ve kesilen parçalar). Arayüze henüz uygulanmadı; düzeltme turu (bayrak d'nin sapına, Türkçe başlıklar, monogram) sırada.
 
 1. **Kalan 6 delik yeni dille** (karar: Kemal, 18 Kasım; sıra öneri, tasarım belgesi 4.9). Her adım tek
