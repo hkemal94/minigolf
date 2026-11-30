@@ -3,7 +3,7 @@
 Bu depoda çalışan her oturum önce bu dosyayı, sonra `docs/tasarim-belgesi.md`
 ve `docs/yol-haritasi.md`'yi okur. Tasarım belgesi oyunun tek kaynağıdır.
 
-Oyunun çalışma adı: depo adı "minigolf", KKM'deki başlığı "Mini Golf Duzada" (Kemal'in yazdığı hâliyle, ü'süz; oyun içi ve belgelerde yazım Düzada).
+Oyunun çalışma adı: depo adı "minigolf", KKM'deki başlığı "Düzada Minigolf Club" (Kemal, 29 Kasım; KKM'de oyun künyesindeki Ad alanından gelir).
 Oyunun adı: Düzada Minigolf Club (Kemal, 29 Kasım 2026); depo adı minigolf çalışma adı olarak kalır.
 
 ## Kim için

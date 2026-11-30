@@ -10,7 +10,7 @@ import { vur, yeniTop } from './fizik';
 import { vurusHizi } from './tahmin';
 import { KucukPlan, planNoktasi } from './KucukPlan';
 import { OyunSahnesi, delikYonu, ekranNoktasi, yeniDurum, yerNoktasi, type Durum, type Olay } from './Sahne';
-import { parDegeri, parKarar, rozetler, yildizSayisi, type RozetTuru } from './puan';
+import { parDegeri, rozetler, yildizSayisi, type RozetTuru } from './puan';
 import { Logo } from '../marka/Logo';
 import { Simge } from '../marka/Simge';
 import { Kurdele, YildizRozet } from '../marka/Parcalar';
@@ -445,7 +445,6 @@ export default function Oyun({ delikler, mod, turDelikSayisi, anaEkran, delikLis
             </span>
             <span data-deneme="par">
               {m('oyna.par', parDegeri(no))}
-              {!parKarar(no) && <sup className="oy-deneme-isaret">{m('oyna.denemeKisa')}</sup>}
             </span>
             <span ref={uzaklikRef} data-deneme="uzaklik" />
           </div>
@@ -524,7 +523,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, anaEkran, delikLis
             <Kurdele className="oy-kurdele">{m('oyna.delikBitti', no)}</Kurdele>
             <div className="oy-kart-sayi">{vuruslar[sira]}</div>
             <div className="oy-kart-alt">
-              {m('oyna.vurus')} · <span data-deneme="delik-par">{m(parKarar(no) ? 'oyna.par' : 'oyna.parDeneme', parDegeri(no))}</span>
+              {m('oyna.vurus')} · <span data-deneme="delik-par">{m('oyna.par', parDegeri(no))}</span>
             </div>
             <Yildizlar adet={yildizSayisi(no, vuruslar[sira])} />
             {mod === 'tur' ? (
@@ -591,7 +590,6 @@ export default function Oyun({ delikler, mod, turDelikSayisi, anaEkran, delikLis
                     </td>
                     <td className="oy-tablo-orta">
                       {parDegeri(d)}
-                      {!parKarar(d) && <sup className="oy-deneme-isaret">{m('oyna.denemeKisa')}</sup>}
                     </td>
                     <td className="oy-tablo-orta oy-tablo-sayi">{vuruslar[i]}</td>
                     <td className="oy-tablo-sag">

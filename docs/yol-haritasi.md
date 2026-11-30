@@ -205,6 +205,8 @@ oynanır"); gerçek telefonda denenmedi.
 
 ## Neredeyiz
 
+- **Par "deneme" işareti kalktı (1 Aralık, Kemal):** par kuralı onaylı (kolay 2, orta 3, zor 4; 1, 3, 7 Kemal'in sayıları). Par sayılarının yanındaki "deneme" yazısı delik listesinden, oyun içi göstergeden ve skor kartından kalktı; delik listesindeki "DENEME yazan par henüz onaylanmadı" notu da kalktı. Ana ekranda 3B stat, alt menüde dört flama sekme, skor kartında tek tablo kaldı (Kemal'in cevapları).
+
 - 16 Kasım 2026 (PR #1, birleşti): iskelet. Dikey tek ekran: üstte ince şerit (oyunun adı
   yer tutucu, "Deneme sürümü"), ortada eğik yukarıdan bakan kamerayla boş, düz bir saha ve yer
   tutucu bir top. Fizik ve vuruş yok. Türkçe ve İngilizce yazı dosyaları, deneme bağlantısı için
@@ -241,7 +243,7 @@ oynanır"); gerçek telefonda denenmedi.
   yok: DENEME, Kemal onaylamadı (Kems'in ön elemesinden sonra eklendi). Oynanış yok; gerçek telefonda denenmedi.
 
 - 19 Kasım 2026 (öneri; `ajans/galeri-listesi`): çizimlerin listesi `docs/galeri.json` (Kemal: "Bu minigolf
-  planlarını sakla, bayıldım; KKM'nin içinde oyun galerisine koy"). KKM → Oyunlar → Mini Golf Duzada →
+  planlarını sakla, bayıldım; KKM'nin içinde oyun galerisine koy"). KKM → Oyunlar → Düzada Minigolf Club →
   "Planlar ve çizimler" bu listeyi okur: stadyum delik planı (3), ekran maketleri (4), delikler (7 delik × delik
   ekranı, atış ekranı, ölçülü şema = 21) ve eski sürümler (26; git geçmişinden `docs/galeri/eski/` altına
   kopyalandı: ilk maketler, örnek deliklerin ve adım 1'in ilk hâli). Hepsi taslak (Kemal açıkça onaylamadı),
