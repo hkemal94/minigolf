@@ -5,6 +5,26 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Adım 4 ve 5 · son altı delik, 18 deliğin hepsi oynanır (29 Kasım 2026; öneri, PR #19, `ajans/delikler-adim-4-5`)
+
+Kemal (29 Kasım): "Tüm deliklerle ilgili belki yorumlarım olacak ama önce oyunun büyük oranda bitmesini istiyorum." Kalan altı delik
+yeni dille çizildi ve aynı PR'da oynanır listesine girdi: tur, delik listesi ve ana ekran kendiliğinden **18 / 18**.
+**12 (oyuncu tüneli, nefes):** tünel kapalı tribünün ortasında, orta çizginin hizasında, iki yedek kulübesinin (model) arasından
+sahaya açılır; sahadan hafif bir kıvrımla girilir. Tünel modelde yok, kodla çizildi (geçtiği yerde tribün kesilir, üstü açık).
+**13 (soyunma odası):** iki yanda dolaplar, altı kapalı banklar ve dar geçit. **15 (soyunma odasının kapısı):** kapıdan geçip
+kanadın arkasındaki deliğe; kanat bugün sabit (tam açık). **16 (kapalı tribün):** üst sıra, iki çatı direğinin arası; ortada kayan
+blok bugün sabit. **17 (bayrak direği, nefes):** duvarın dibinde L; bayrak direkleri modelde duvarın dışında olduğu için pist içeride,
+direğin önünde; dönüşteki kol bugün sabit. **18 (final):** orta yuvarlağın çizgisinden orta noktaya; ortada kol, önde blok, ikisi de
+bugün sabit. **Hareketli engeller sonra** (kapı, blok, kollar). 12 ve 16'da kapalı tribünün tahtaları yerine tek tek koltuk, çatısı
+yarı saydam. Par DENEME, aynı kural (12 → 2, 13 → 4, 15 → 3, 16 → 4, 17 → 3, 18 → 4). Kaynaksız ölçüler DENEME; stat modelinin dosyası
+değişmedi; yeni model ya da doku yok. On soru tasarım belgesinin 7. bölümünde. **Oyunun adı** (Kemal, 29 Kasım): Düzada Minigolf
+Club; ana ekranda ve sayfa başlığında yer tutucunun yerine. Logo yok.
+Bot (`scripts/delik-bot.mjs`): ana ekran, delik listesi, tek delik (5) ve 18 deliğin hepsi deliğe girdi; hepsi tamam (vuruşlar 1, 1, 1, 1,
+1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 2; bot kusursuz oynar, zorluğu göstermez). Eski bot (`?tur=3,1,7`) önceki gibi (3 → 1, 1 → 1, 7 → 4).
+**Gerçek telefonda denenmedi.** Görüntüler: `docs/ekranlar/oyna-delik-12-baslangic.jpg` … `oyna-delik-18-genel.jpg`,
+`ornek-delik-12-delik.png` … `ornek-delik-18-atis.png`, `docs/plan/ornek-delik-12.png` … `ornek-delik-18.png`, `menu-1-ana-ekran.png`,
+`oyna-tur-sonu.png`; önceki hâller `docs/galeri/eski/adim-4-5-oncesi/`.
+
 ## 10 ve 11 oynanır (29 Kasım 2026; öneri, PR #17, `ajans/delikler-adim-3`)
 
 Ana dal (PR #18) bu dala alındı; adım 3'te çizilen 10 ve 11 oynanır listesine girdi. Tur ve delik listesi kendiliğinden on iki
@@ -234,8 +254,8 @@ oynanır"); gerçek telefonda denenmedi.
    - Adım 2: **6, 8, 9** (açık tribünün önü, koridor köprüsü, duvar içi koridor). Bitti (PR #6 birleşti).
    - Adım 3: **10, 11** (kulüp binası, ışık direği). Çizildi (29 Kasım; öneri, PR #17); Kemal'in bakması
      bekleniyor. Sorular: 11'de kum, 10'da çatının altındaki top, sundurma direklerinin boyu (tasarım belgesi 7. bölüm).
-   - Adım 4: **12, 13, 15** (tünel, soyunma odası, kapı; yerler modelde yok, kodla çizilir).
-   - Adım 5: **16, 17, 18** (kapalı tribün, bayrak direği, final; hareketli engeller en son).
+   - Adım 4: **12, 13, 15** (tünel, soyunma odası, kapı). Çizildi ve oynanır (29 Kasım; öneri, PR #19); yerler kodla çizildi.
+   - Adım 5: **16, 17, 18** (kapalı tribün, bayrak direği, final). Çizildi ve oynanır (aynı PR); hareketli engeller bugün sabit.
 2. **Kemal'in bakması bekleniyor:** zorluk düzeltmesindeki yeni yerleşimler ve saha kenarı bankları (DENEME; tasarım
    belgesi 7. bölüm). Köprü (karar: kenarsız düz beton, 0,6 m) ve arka duvardaki geçit modele eklenir (3B iş; makette
    kodla çizili).
@@ -248,8 +268,8 @@ oynanır"); gerçek telefonda denenmedi.
    denemesinden sonra ayarlanır. Eksik kalan: geri al, kaldığı yerden devam.
    Par, yıldız eşikleri ve rozetler karara bağlandı (Kemal, 19 Kasım; PR #14); rozetlerin adları [Kemal]. Kutlama ve
    kuşların sayıları DENEME. Uzaktaki insanlar bir müddet kapalı; ileride dönülür.
-5. Sonraki delikler oynanışa, delik delik; her biri Kemal denedikten sonra; hareketliler en son. 10 ve 11 oynanır
-   listesinde (PR #17; `src/oyun/dunya.ts` → `OYNANABILIR`); 12, 13, 15–18 yeni dille çizilince eklenir.
+5. ~~Sonraki delikler oynanışa~~ 18 deliğin hepsi oynanır (PR #19). Sırada **hareketli engeller**: 15 kapı, 16 kayan blok,
+   17 ve 18 dönen kol (bugün sabit hâlleri duruyor; sıra soru, tasarım belgesi 7. bölüm). Ardından bir kez baştan sona oynama (4.6).
 
 ## Sona kalanlar
 

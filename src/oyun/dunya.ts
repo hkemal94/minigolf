@@ -12,6 +12,22 @@ import {
   KOPRU,
   ISIK_DIREGI,
   KOPRU_AYAKLAR,
+  TUNEL,
+  SOYUNMA_BOY,
+  SOYUNMA_EN,
+  SOYUNMA_BANKLARI,
+  KAPI_BOY,
+  KAPI_EN,
+  KAPI_ACIKLIK,
+  KAPI_KANADI,
+  KAPI_DUVARI,
+  BLOK16,
+  KAPALI_PIST,
+  BAYRAK_DIREGI,
+  KOL17,
+  KOL17_GOBEK,
+  kapaliSiraOn,
+  kapaliSiraY,
   MANKENLER,
   SULAMA,
   TRIBUN_X0,
@@ -64,6 +80,14 @@ const BAKISLAR: Record<number, N2> = {
   10: [5.5, -12.3],
   11: [-3, 13],
   14: [12, -4.45],
+  // Adım 4 ve 5 (29 Kasım 2026): maketin bakışı. 12 sahadan tünele; 13 ve 15 odalar (14 gibi); 16 sahadan üst sıraya;
+  // 17 ve 18 topun arkasından.
+  12: [6.2, 11.3],
+  13: [12, -4.45],
+  15: [12, -4.45],
+  16: [12, 4.45],
+  17: [1.5, 13.3],
+  18: [1.5, -13.3],
 };
 const toprakSurtunme = FIZIK.toprakYavaslama / FIZIK.yercekimi;
 const karoSurtunme = FIZIK.karoYavaslama / FIZIK.yercekimi;
@@ -77,6 +101,14 @@ function sinir(noktalar: N2[], pay: number) {
   const xs = noktalar.map((n) => n[0]);
   const zs = noktalar.map((n) => n[1]);
   return { x0: Math.min(...xs) - pay, x1: Math.max(...xs) + pay, z0: Math.min(...zs) - pay, z1: Math.max(...zs) + pay };
+}
+
+// Dönen kol (sabit hâli): yere yakın kol ve ortasındaki göbek (göbek yalnız 18'de; 17'de kol direğin dibinde).
+function kolKutulari(k: OrnekDelik['kutular'][number], y: number, gobek: N2 = [(k.x0 + k.x1) / 2, (k.z0 + k.z1) / 2]): Kutu[] {
+  return [
+    kutu(k.x0, k.x1, k.z0, k.z1, y + DENEME.kolAlt, y + DENEME.kolUst, FIZIK.direkSekme, FIZIK.duvarSurtunme),
+    silindir(gobek[0], gobek[1], 0.08, y, y + 0.14, FIZIK.direkSekme, FIZIK.duvarSurtunme),
+  ];
 }
 
 // Sahadaki delikler (1, 3): zemin sahanın çimi, tek düzey (model 19 Kasım 2026: çim 0'da).
@@ -94,6 +126,9 @@ function cimDeligi(no: number): OyunDeligi {
   for (const k of veri.kutular) {
     if (k.tur === 'direk') kutular.push(kutu(k.x0, k.x1, k.z0, k.z1, y, y + GORUNTU.direkBoy, FIZIK.direkSekme, FIZIK.duvarSurtunme));
     else if (k.tur === 'huni') kutular.push(kutu(k.x0, k.x1, k.z0, k.z1, y, y + GORUNTU.huniBoy, FIZIK.esyaSekme, FIZIK.duvarSurtunme));
+    // 18 · Dönen kol ve kayan blok: bugün sabit (hareketli hâlleri sonra). Kol direk gibi, blok kenar gibi seker (DENEME).
+    else if (k.tur === 'kol') kutular.push(...kolKutulari(k, y));
+    else if (k.tur === 'blok') kutular.push(kutu(k.x0, k.x1, k.z0, k.z1, y, y + DENEME.blokYukseklik, FIZIK.bordurSekme, FIZIK.duvarSurtunme));
   }
   // 2 · Sulama başlıkları: yükselen gövde (gerçek ölçü, ESYA); yerle bir kapak engel değil.
   if (no === 2) for (const n of SULAMA) kutular.push(silindir(n[0], n[1], ESYA.sulamaCap / 2, y, y + ESYA.sulamaBoy + DENEME.sulamaUstPay, FIZIK.esyaSekme, FIZIK.duvarSurtunme));
@@ -413,10 +448,124 @@ function dusDeligi(): OyunDeligi {
   };
 }
 
+// Ortak: tek düzeyli (zemin y'de) bir deliğin oyun hâli; kutular verilir, sınır deliğin kenarından.
+// alt: zeminin ne kadar altına inen top dışarı sayılır (16'da alt sıra 0,42 m aşağıda).
+function duzDelik(no: number, kutular: Kutu[], y = 0, alt = 0.5): OyunDeligi {
+  const veri = ornekDelik(no);
+  for (const b of veri.bordurler) kutular.push(...bordurKutulari(b.noktalar, b.y));
+  const alan = sinir(tumNoktalar(veri), 0.3);
+  const icerde = (x: number, yy: number, z: number) => icindeMi(alan, x, z) && yy > y - alt;
+  const [cx, , cz] = veri.cukur;
+  return {
+    no,
+    veri,
+    dunya: { kutular, delik: { x: cx, y, z: cz, yaricap: GOLF.delikCap / 2, derinlik: FIZIK.delikDerinlik }, topYaricap: TOP_YARICAP, icerde, pistte: icerde },
+    baslangic: [veri.baslangic[0], y + TOP_YARICAP, veri.baslangic[2]],
+    bordurler: veri.bordurler,
+    zeminY: y,
+    baslangicY: y,
+    yon: YONLER[veri.eksen],
+    bakis: BAKISLAR[no] ?? YONLER[veri.eksen],
+    kaldirma: 0,
+    cerceve: sinir(tumNoktalar(veri), 0.25),
+  };
+}
+
+// 12 · Oyuncu tüneli: sahayı saran çim (y 0), çimle tribün arasında toprak, tünelin zemini beton. Kiremit kenar sahadaki
+// kolda; tünelin içinde sınır tünelin duvarları (yerin duvarı; betondan sekme, DENEME). Yer modelde yok (kodla çizilir).
+function tunelDeligi(): OyunDeligi {
+  const veri = ornekDelik(12);
+  const c = veri.cerceve;
+  const td = DENEME.tunelDuvar;
+  const kutular: Kutu[] = [
+    kutu(TUNEL.x0, TUNEL.x1, TUNEL.z0, TUNEL.z1, -3, 0, FIZIK.betonZeminSekme, betonSurtunme, true),
+    kutu(c.x0 - 1, c.x1 + 1, c.z0 - 1, MODEL.cevreCimKapaliZ, -3, 0, FIZIK.cimZeminSekme, cimSurtunme),
+    kutu(c.x0 - 1, c.x1 + 1, MODEL.cevreCimKapaliZ, TUNEL.z0, -3, 0, FIZIK.cimZeminSekme, toprakSurtunme),
+    kutu(TUNEL.x0 - td, TUNEL.x0, TUNEL.z0, TUNEL.z1 + td, 0, 3, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
+    kutu(TUNEL.x1, TUNEL.x1 + td, TUNEL.z0, TUNEL.z1 + td, 0, 3, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
+    kutu(TUNEL.x0, TUNEL.x1, TUNEL.z1, TUNEL.z1 + td, 0, 3, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
+  ];
+  // Yedek kulübeleri (model; oyun alanının dışında, kenarı aşan top çarpar).
+  for (const [a, b] of MODEL.yedekKulubeleri) kutular.push(kutu(a, b, MODEL.yedekKulubeZ0, MODEL.yedekKulubeZ1, 0, MODEL.yedekKulubeBoy, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme));
+  // Tünelin dışında kalan tribün (top kenarı aşarsa çarpar; oyun alanının dışı).
+  for (let k = 1; k <= MODEL.kapaliTribunSira; k++) {
+    for (const [a, b] of [[c.x0 - 1, TUNEL.x0 - td], [TUNEL.x1 + td, c.x1 + 1]]) {
+      kutular.push(kutu(a, b, kapaliSiraOn(k), kapaliSiraOn(k + 1), -1, kapaliSiraY(k), FIZIK.betonZeminSekme, betonSurtunme));
+    }
+  }
+  return duzDelik(12, kutular);
+}
+
+// 13 · Soyunma odası (kendi başına; 14 gibi): zemin karo; iki yanda dolaplar (önleri seker; metal, direkle aynı 0,6,
+// DENEME); altı kapalı banklar (eşya gibi 0,5); kapı kapalı (duvar). Bütün ölçüler DENEME.
+function soyunmaDeligi(): OyunDeligi {
+  const DD = DENEME.dolapDerinlik;
+  const B = SOYUNMA_BOY;
+  const E = SOYUNMA_EN;
+  const kutular: Kutu[] = [
+    kutu(-0.5, B + 0.5, -0.5, E + 0.5, -3, 0, FIZIK.betonZeminSekme, karoSurtunme, true),
+    kutu(-0.5, B + 0.5, -0.5, DD, 0, DENEME.dolapBoy, FIZIK.direkSekme, FIZIK.duvarSurtunme),
+    kutu(-0.5, B + 0.5, E - DD, E + 0.5, 0, DENEME.dolapBoy, FIZIK.direkSekme, FIZIK.duvarSurtunme),
+    kutu(-0.3, 0, -0.5, E + 0.5, 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
+    kutu(B, B + 0.3, -0.5, E + 0.5, 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
+    ...SOYUNMA_BANKLARI.map((b) => kutu(b.x0, b.x1, b.z0, b.z1, 0, DENEME.soyunmaBankYukseklik, FIZIK.esyaSekme, FIZIK.duvarSurtunme)),
+  ];
+  return duzDelik(13, kutular);
+}
+
+// 15 · Soyunma odasının kapısı (kendi başına): tünelin parçası beton, oda karo; arada tünelin duvarı ve açıklık. Kapı
+// kanadı bugün tam açık (sabit; eşya gibi 0,5, DENEME); açılıp kapanan kapı sonra. Açık yanlarda kiremit kenar.
+function kapiDeligi(): OyunDeligi {
+  const B = KAPI_BOY;
+  const E = KAPI_EN;
+  const kutular: Kutu[] = [
+    kutu(-0.5, KAPI_DUVARI.x0, -0.5, E + 0.5, -3, 0, FIZIK.betonZeminSekme, betonSurtunme),
+    kutu(KAPI_DUVARI.x0, B + 0.5, -0.5, E + 0.5, -3, 0, FIZIK.betonZeminSekme, karoSurtunme, true),
+    kutu(-0.3, 0, -0.5, E + 0.5, 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
+    kutu(KAPI_DUVARI.x0, KAPI_DUVARI.x1, -0.5, KAPI_ACIKLIK[0], 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
+    kutu(KAPI_DUVARI.x0, KAPI_DUVARI.x1, KAPI_ACIKLIK[1], E + 0.5, 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
+    kutu(KAPI_DUVARI.x1, B + 0.3, -0.3, 0, 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
+    kutu(B, B + 0.3, -0.3, E + 0.5, 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
+    kutu(KAPI_KANADI.x0, KAPI_KANADI.x1, KAPI_KANADI.z0, KAPI_KANADI.z1, 0, 2, FIZIK.esyaSekme, FIZIK.duvarSurtunme),
+  ];
+  return duzDelik(15, kutular);
+}
+
+// 16 · Kapalı tribünün üst sırası (y 4,2): arkası tribünün arka duvarı (model; betondan sekme), önü açık: alt sıraya düşen
+// top dışarı. İki ucu kiremit kenar. Kayan blok bugün sabit (kenar gibi seker, DENEME); kayan hâli sonra.
+function kapaliTribunDeligi(): OyunDeligi {
+  const P = KAPALI_PIST;
+  const S = MODEL.kapaliTribunSira;
+  const kutular: Kutu[] = [
+    kutu(P.x0 - 1, P.x1 + 1, kapaliSiraOn(S), P.z1, -1, P.y, FIZIK.betonZeminSekme, betonSurtunme, true),
+    kutu(P.x0 - 1, P.x1 + 1, kapaliSiraOn(S - 1), kapaliSiraOn(S), -1, kapaliSiraY(S - 1), FIZIK.betonZeminSekme, betonSurtunme),
+    kutu(P.x0 - 1, P.x1 + 1, P.z1, MODEL.kapaliArkaDuvarDisZ, 0, MODEL.kapaliArkaDuvarYukseklik, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
+    kutu(BLOK16.x0, BLOK16.x1, BLOK16.z0, BLOK16.z1, P.y, P.y + DENEME.blokYukseklik, FIZIK.bordurSekme, FIZIK.duvarSurtunme),
+  ];
+  return duzDelik(16, kutular, P.y, 0.2);
+}
+
+// 17 · Bayrak direği: duvarın dibinde (içinde), zemin toprak (y 0). Duvar yanı taş duvarın kendisi (betondan sekme, 9'daki
+// gibi), kolun ucu kapının taş ayağı; dönüşteki kol (sabit hâli; direk gibi seker, DENEME) engel. Dönen kol sonra.
+// Bayrak direği duvarın dışında (model): topun yolunda değil.
+function bayrakDeligi(): OyunDeligi {
+  const veri = ornekDelik(17);
+  const c = veri.cerceve;
+  const bd = MODEL.bayrakDirekEn / 2;
+  const kutular: Kutu[] = [
+    kutu(c.x0 - 1, c.x1 + 1, c.z0 - 1, MODEL.tasDuvarKapaliIcZ, -3, 0, FIZIK.cimZeminSekme, toprakSurtunme, true),
+    kutu(c.x0 - 1, c.x1 + 1, MODEL.tasDuvarKapaliIcZ, MODEL.tasDuvarKapaliDisZ, 0, 2.2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
+    kutu(MODEL.kapiAyagiDoguX0, MODEL.kapiAyagiDoguX1, 17.2, MODEL.kapiAyagiZ1, 0, 3.6, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
+    kutu(BAYRAK_DIREGI[0] - bd, BAYRAK_DIREGI[0] + bd, BAYRAK_DIREGI[1] - 0.06, BAYRAK_DIREGI[1] + 0.06, 0, MODEL.bayrakDirekBoy, FIZIK.direkSekme, FIZIK.duvarSurtunme),
+    ...kolKutulari({ tur: 'kol', ...KOL17 }, 0, KOL17_GOBEK),
+  ];
+  return duzDelik(17, kutular);
+}
+
 // Oynanabilir delikler (Kemal, 29 Kasım 2026: "ben sadece 3 delikte oynayabiliyorum"): yeni dille çizimi biten
-// bütün delikler, turun delik sırasıyla. Öbürleri (12, 13, 15–18) yeni dille çizilmedi; turda atlanır.
-// 10 ve 11 adım 3'te çizildi, 29 Kasım'da oynanır listesine girdi.
-export const OYNANABILIR = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14];
+// bütün delikler, turun delik sırasıyla. 10 ve 11 adım 3'te; 12, 13, 15 adım 4'te, 16, 17, 18 adım 5'te çizildi
+// (29 Kasım 2026): 18 deliğin hepsi oynanır. Hareketli engeller bugün sabit (hareketli hâlleri sonra).
+export const OYNANABILIR = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
 // Turun sırası (Stadyum turu, 18 delik): oynanabilir delikler delik numarasıyla.
 export const OYUN_SIRASI = OYNANABILIR;
 
@@ -427,6 +576,11 @@ export function oyunDeligi(no: number): OyunDeligi {
   if (no === 9) return koridorDeligi();
   if (no === 10) return sundurmaDeligi();
   if (no === 11) return isikDiregiDeligi();
+  if (no === 12) return tunelDeligi();
+  if (no === 13) return soyunmaDeligi();
   if (no === 14) return dusDeligi();
+  if (no === 15) return kapiDeligi();
+  if (no === 16) return kapaliTribunDeligi();
+  if (no === 17) return bayrakDeligi();
   return cimDeligi(no);
 }

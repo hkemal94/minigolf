@@ -28,7 +28,7 @@
       "baslik": "Stadyum turu · 18 delik planı",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": 17,
+      "pr": 19,
       "yol": "docs/plan/stadyum-delik-plani.svg"
     },
     {
@@ -36,7 +36,7 @@
       "baslik": "Stadyum turu · plan önizlemesi",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": 17,
+      "pr": 19,
       "yol": "docs/plan/plan-onizleme.png"
     },
     {
@@ -44,7 +44,7 @@
       "baslik": "Yeni dille çizilen deliklerin yerleşimi",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": 17,
+      "pr": 19,
       "yol": "docs/plan/ornek-delikler-yerlesim.png"
     },
     {
@@ -1788,18 +1788,18 @@
     },
     {
       "bolum": "oyun",
-      "baslik": "Ana ekran · stat vitrini, tur kartı (oynanabilir 10 / 18 delik), Oyna, Delik seç, alt menü",
+      "baslik": "Ana ekran · oyunun adı (Düzada Minigolf Club), stat vitrini, tur kartı (oynanabilir 18 / 18 delik), Oyna, Delik seç, alt menü",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": 18,
+      "pr": 19,
       "yol": "docs/ekranlar/menu-1-ana-ekran.png"
     },
     {
       "bolum": "oyun",
-      "baslik": "Delik listesi · 18 delik; oynanabilir on delik, par (yeniler DENEME)",
+      "baslik": "Delik listesi · 18 deliğin hepsi oynanır",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": 18,
+      "pr": 19,
       "yol": "docs/ekranlar/menu-2-delik-listesi.png"
     },
     {
@@ -1836,10 +1836,10 @@
     },
     {
       "bolum": "oyun",
-      "baslik": "Tur sonu · on deliğin listesi",
+      "baslik": "Tur sonu · 18 deliğin listesi",
       "tarih": "2026-11-29",
       "durum": "taslak",
-      "pr": 18,
+      "pr": 19,
       "yol": "docs/ekranlar/oyna-tur-sonu.png"
     },
     {
@@ -1889,6 +1889,306 @@
       "durum": "taslak",
       "pr": 17,
       "yol": "docs/ekranlar/oyna-delik-10-cati-secenek-a.jpg"
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 12 · oyuncu tüneli · delik ekranı",
+      "yol": "docs/ekranlar/ornek-delik-12-delik.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 12 · oyuncu tüneli · atış ekranı",
+      "yol": "docs/ekranlar/ornek-delik-12-atis.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 12 · oyuncu tüneli · ölçülü şema",
+      "yol": "docs/plan/ornek-delik-12.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 13 · soyunma odası · delik ekranı",
+      "yol": "docs/ekranlar/ornek-delik-13-delik.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 13 · soyunma odası · atış ekranı",
+      "yol": "docs/ekranlar/ornek-delik-13-atis.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 13 · soyunma odası · ölçülü şema",
+      "yol": "docs/plan/ornek-delik-13.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 15 · soyunma odasının kapısı (kanat sabit) · delik ekranı",
+      "yol": "docs/ekranlar/ornek-delik-15-delik.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 15 · soyunma odasının kapısı (kanat sabit) · atış ekranı",
+      "yol": "docs/ekranlar/ornek-delik-15-atis.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 15 · soyunma odasının kapısı (kanat sabit) · ölçülü şema",
+      "yol": "docs/plan/ornek-delik-15.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 16 · kapalı tribün, üst sıra (blok sabit) · delik ekranı",
+      "yol": "docs/ekranlar/ornek-delik-16-delik.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 16 · kapalı tribün, üst sıra (blok sabit) · atış ekranı",
+      "yol": "docs/ekranlar/ornek-delik-16-atis.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 16 · kapalı tribün, üst sıra (blok sabit) · ölçülü şema",
+      "yol": "docs/plan/ornek-delik-16.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 17 · bayrak direği (kol sabit) · delik ekranı",
+      "yol": "docs/ekranlar/ornek-delik-17-delik.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 17 · bayrak direği (kol sabit) · atış ekranı",
+      "yol": "docs/ekranlar/ornek-delik-17-atis.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 17 · bayrak direği (kol sabit) · ölçülü şema",
+      "yol": "docs/plan/ornek-delik-17.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 18 · final, orta yuvarlak (kol ve blok sabit) · delik ekranı",
+      "yol": "docs/ekranlar/ornek-delik-18-delik.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 18 · final, orta yuvarlak (kol ve blok sabit) · atış ekranı",
+      "yol": "docs/ekranlar/ornek-delik-18-atis.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "delik",
+      "baslik": "Delik 18 · final, orta yuvarlak (kol ve blok sabit) · ölçülü şema",
+      "yol": "docs/plan/ornek-delik-18.png",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Oynanır delik 12 · oyuncu tüneli · başlangıç (oyunda)",
+      "yol": "docs/ekranlar/oyna-delik-12-baslangic.jpg",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Oynanır delik 12 · oyuncu tüneli · bütün delik, uzaktan (oyunda)",
+      "yol": "docs/ekranlar/oyna-delik-12-genel.jpg",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Oynanır delik 13 · soyunma odası · başlangıç (oyunda)",
+      "yol": "docs/ekranlar/oyna-delik-13-baslangic.jpg",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Oynanır delik 13 · soyunma odası · bütün delik, uzaktan (oyunda)",
+      "yol": "docs/ekranlar/oyna-delik-13-genel.jpg",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Oynanır delik 15 · soyunma odasının kapısı (kanat sabit) · başlangıç (oyunda)",
+      "yol": "docs/ekranlar/oyna-delik-15-baslangic.jpg",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Oynanır delik 15 · soyunma odasının kapısı (kanat sabit) · bütün delik, uzaktan (oyunda)",
+      "yol": "docs/ekranlar/oyna-delik-15-genel.jpg",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Oynanır delik 16 · kapalı tribün, üst sıra (blok sabit) · başlangıç (oyunda)",
+      "yol": "docs/ekranlar/oyna-delik-16-baslangic.jpg",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Oynanır delik 16 · kapalı tribün, üst sıra (blok sabit) · bütün delik, uzaktan (oyunda)",
+      "yol": "docs/ekranlar/oyna-delik-16-genel.jpg",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Oynanır delik 17 · bayrak direği (kol sabit) · başlangıç (oyunda)",
+      "yol": "docs/ekranlar/oyna-delik-17-baslangic.jpg",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Oynanır delik 17 · bayrak direği (kol sabit) · bütün delik, uzaktan (oyunda)",
+      "yol": "docs/ekranlar/oyna-delik-17-genel.jpg",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Oynanır delik 18 · final, orta yuvarlak (kol ve blok sabit) · başlangıç (oyunda)",
+      "yol": "docs/ekranlar/oyna-delik-18-baslangic.jpg",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "oyun",
+      "baslik": "Oynanır delik 18 · final, orta yuvarlak (kol ve blok sabit) · bütün delik, uzaktan (oyunda)",
+      "yol": "docs/ekranlar/oyna-delik-18-genel.jpg",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19
+    },
+    {
+      "bolum": "eski",
+      "grup": "Adım 4 ve 5 öncesi · on iki delikli hâl",
+      "baslik": "Stadyum turu · 18 delik planı · adım 4–5 öncesi",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 17,
+      "yol": "docs/galeri/eski/adim-4-5-oncesi/stadyum-delik-plani.svg",
+      "not": "Adım 4 ve 5'ten önceki hâli; 29 Kasım'da 18 deliğe çıktı."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Adım 4 ve 5 öncesi · on iki delikli hâl",
+      "baslik": "Stadyum turu · plan önizlemesi · adım 4–5 öncesi",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 17,
+      "yol": "docs/galeri/eski/adim-4-5-oncesi/plan-onizleme.png",
+      "not": "Adım 4 ve 5'ten önceki hâli; 29 Kasım'da 18 deliğe çıktı."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Adım 4 ve 5 öncesi · on iki delikli hâl",
+      "baslik": "Yeni dille çizilen deliklerin yerleşimi · adım 4–5 öncesi",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 17,
+      "yol": "docs/galeri/eski/adim-4-5-oncesi/ornek-delikler-yerlesim.png",
+      "not": "Adım 4 ve 5'ten önceki hâli; 29 Kasım'da 18 deliğe çıktı."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Adım 4 ve 5 öncesi · on iki delikli hâl",
+      "baslik": "Ana ekran · on delikli hâl (oyunun adı yer tutucu)",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 18,
+      "yol": "docs/galeri/eski/adim-4-5-oncesi/menu-1-ana-ekran.png",
+      "not": "Adım 4 ve 5'ten önceki hâli; 29 Kasım'da 18 deliğe çıktı."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Adım 4 ve 5 öncesi · on iki delikli hâl",
+      "baslik": "Delik listesi · on delikli hâl",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 18,
+      "yol": "docs/galeri/eski/adim-4-5-oncesi/menu-2-delik-listesi.png",
+      "not": "Adım 4 ve 5'ten önceki hâli; 29 Kasım'da 18 deliğe çıktı."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Adım 4 ve 5 öncesi · on iki delikli hâl",
+      "baslik": "Tur sonu · on delikli hâl",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 18,
+      "yol": "docs/galeri/eski/adim-4-5-oncesi/oyna-tur-sonu.png",
+      "not": "Adım 4 ve 5'ten önceki hâli; 29 Kasım'da 18 deliğe çıktı."
     }
   ]
 }

@@ -1,4 +1,4 @@
-// ANA EKRAN VE OYNANABİLİR DELİKLER · deneme botu (29 Kasım 2026; 10 ve 11 eklenince on iki delik). Oyunu telefon boyutunda (390 × 844), dokunmatik olarak açar:
+// ANA EKRAN VE OYNANABİLİR DELİKLER · deneme botu (29 Kasım 2026; 10 ve 11 eklenince on iki, adım 4 ve 5 ile 18 delik). Oyunu telefon boyutunda (390 × 844), dokunmatik olarak açar:
 // ana ekrandan delik listesine gider, tek delik oynar, ana ekrana döner; sonra "Oyna" ile turu baştan sona (oynanabilir bütün delikler)
 // gerçek parmak hareketleriyle oynar ve tur sonu listesine bakar. Vuruşu oyunun kendi fizik koduyla arayarak bulur
 // (scripts/oyna-bot.mjs gibi); oyunun içine müdahale etmez, yalnız ?bot=1 ile açılan okuma kancasını okur.
@@ -63,10 +63,12 @@ function kalan(delik, t) {
   }
   return Math.min(yolKalan(delik, t.x, t.z), 3 * Math.hypot(t.x - c.x, t.z - c.z));
 }
+// Oyunda en kısa çekmenin altı vuruş sayılmaz (VURUS.enAzCekme); bot ondan kısa çekmez (29 Kasım: 18'de delik ağzına yakın top).
+const EN_AZ_GUC = F.VURUS.enAzCekme / F.VURUS.enCokCekme + 0.01;
 function ara(delik, bas) {
   const adaylar = [];
   for (let derece = 0; derece < 360; derece += 2) {
-    for (let guc = 0.08; guc <= 1.0001; guc += 0.04) {
+    for (let guc = EN_AZ_GUC; guc <= 1.0001; guc += 0.04) {
       const aci = (derece * Math.PI) / 180;
       adaylar.push({ aci, guc, puan: kalan(delik, dene(delik, bas, aci, guc)) + guc * 0.01 });
     }
@@ -78,7 +80,7 @@ function ara(delik, bas) {
     for (let da = -1.5; da <= 1.5; da += 0.5) {
       for (let dg = -0.03; dg <= 0.0301; dg += 0.01) {
         const aci = a.aci + (da * Math.PI) / 180;
-        const guc = Math.min(1, Math.max(0.05, a.guc + dg));
+        const guc = Math.min(1, Math.max(EN_AZ_GUC, a.guc + dg));
         let enKotu = -Infinity;
         for (const [sa, sg] of [[0, 0], [0.3, 0], [-0.3, 0], [0, 0.012], [0, -0.012]]) {
           enKotu = Math.max(enKotu, kalan(delik, dene(delik, bas, aci + (sa * Math.PI) / 180, guc * (1 + sg))));

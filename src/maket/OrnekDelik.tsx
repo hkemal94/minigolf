@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
-import { CanvasTexture, RepeatWrapping, Shape, SRGBColorSpace } from 'three';
+import { useLayoutEffect, useMemo, useRef } from 'react';
+import { CanvasTexture, Color, Object3D, RepeatWrapping, Shape, SRGBColorSpace, type InstancedMesh } from 'three';
 
 import { renk } from '../sahne/renkler';
 import { StatSahnesi, EkranKonumu, type Kesim } from './StatSahnesi';
@@ -26,6 +26,25 @@ import {
   HUNILER,
   SULAMA,
   MANKENLER,
+  TUNEL,
+  TUNEL_KESIM,
+  kapaliSiraOn,
+  kapaliSiraY,
+  SOYUNMA_BOY,
+  SOYUNMA_EN,
+  SOYUNMA_KAPI,
+  SOYUNMA_BANKLARI,
+  KAPI_BOY,
+  KAPI_EN,
+  KAPI_ACIKLIK,
+  KAPI_KANADI,
+  KAPI_DUVARI,
+  BLOK16,
+  KOL17,
+  KOL17_GOBEK,
+  KOL18,
+  BLOK18,
+  type Dikdortgen,
   type N3,
   type OrnekDelik,
 } from './ornekDelikler';
@@ -94,6 +113,32 @@ const BAKISLAR: Record<number, { genel: Bakis; atis: Bakis }> = {
     genel: { uzak: [-12, 17, 4.45], ileri: [1.2, 0, -0.45], zoom: 200, golge: 5 },
     atis: { uzak: [-12, 17, 4.45], ileri: [0.42, 0, -0.16], zoom: 340, golge: 3 },
   },
+  // 12: oyun yönü sahadan tünele (+z'den 30° batıdan); kamera kolun arkasından, sahadan bakar.
+  12: {
+    genel: { uzak: [-6.2, 17, -11.3], ileri: [0.75, 0, 1.6], zoom: 200, golge: 6 },
+    atis: { uzak: [-6.2, 17, -11.3], ileri: [0.25, 0, 0.5], zoom: 340, golge: 3 },
+  },
+  // 13 ve 15: odalar 14 gibi; oyun yönü +x.
+  13: {
+    genel: { uzak: [-12, 17, 4.45], ileri: [1.4, 0, -0.1], zoom: 200, golge: 5 },
+    atis: { uzak: [-12, 17, 4.45], ileri: [0.42, 0, 0.1], zoom: 340, golge: 3 },
+  },
+  15: {
+    genel: { uzak: [-12, 17, 4.45], ileri: [1.25, 0, -0.1], zoom: 200, golge: 5 },
+    atis: { uzak: [-12, 17, 4.45], ileri: [0.42, 0, -0.05], zoom: 340, golge: 3 },
+  },
+  // 16: oyun yönü +x (üst sıra boyunca); kamera sahadan bakar, arka duvar topun arkasında kalır.
+  16: {
+    genel: { uzak: [-12, 17, -4.45], ileri: [1.5, 0, 0], zoom: 200, golge: 6 },
+    atis: { uzak: [-12, 17, -4.45], ileri: [0.45, 0, 0.05], zoom: 340, golge: 3 },
+  },
+  // 18: oyun yönü -z; kamera topun arkasından.
+  // 17: oyun yönü +z (duvara doğru); kamera topun arkasından, sahadan.
+  17: {
+    genel: { uzak: [-1.5, 17, -13.3], ileri: [0.05, 0, 1.6], zoom: 200, golge: 6 },
+    atis: { uzak: [-1.5, 17, -13.3], ileri: [0.05, 0, 0.5], zoom: 340, golge: 3 },
+  },
+  18: { genel: { ...eksiZ.genel, ileri: [0.15, 0, -1.6] }, atis: eksiZ.atis },
 };
 
 // Tribün koltukları (Kemal, 18 Kasım 2026: oturma tahtası yerine tek tek koltuk). Modelde yok; kodla
@@ -549,6 +594,324 @@ export function Kum({ n, r }: { n: [number, number]; r: number }) {
   );
 }
 
+// =====================================================================================================
+// Adım 4 ve 5 (delik 12, 13, 15, 16, 17, 18). Modelde olmayan yerler ve eşyalar kodla çizilir; model dosyası değişmedi.
+// Ölçüleri DENEME (olculer.ts). Hareketli engeller (kapı kanadı, kayan blok, dönen kol) bugün sabit hâlleriyle.
+// =====================================================================================================
+
+// Kendi başına çizilen odalar (stat çizilmez): duşlar (14), soyunma odası (13), soyunma odasının kapısı (15).
+export const ODALAR = [13, 14, 15];
+
+const BETON = '#C9C1B0';
+const DUVAR_BOYA = '#D9D2C3'; // tünelin ve odaların boyalı duvarı (DENEME)
+const KAPI_MAVI = '#3E6E8E'; // modeldeki mavi kapının rengi (kulüp binası)
+const AHSAP = '#8A6A4A';
+const AHSAP_ACIK = '#A9845C';
+const DOLAP = '#5E7389';
+
+function Kutu({ k, y0, y1, renkKodu, golge = true }: { k: Dikdortgen; y0: number; y1: number; renkKodu: string; golge?: boolean }) {
+  return (
+    <mesh position={[(k.x0 + k.x1) / 2, (y0 + y1) / 2, (k.z0 + k.z1) / 2]} castShadow={golge} receiveShadow>
+      <boxGeometry args={[k.x1 - k.x0, y1 - y0, k.z1 - k.z0]} />
+      <meshStandardMaterial color={renkKodu} roughness={0.9} />
+    </mesh>
+  );
+}
+
+// 12 · Oyuncu tüneli: kapalı tribünün içinden geçer. Tünelin geçtiği yerde modelin basamakları ve korkuluğu kesilir
+// (TUNEL_KESIMI; orta merdiven de; tahtalar ve çatı KAPALI_TRIBUN_KESIMI ile); kesilen yerin iki yanı tünelin duvarıdır, üstleri basamakların hizasında. Tünelin üstü açık
+// çizildi, içi görünsün diye (14'teki duşların kesik duvarları gibi; DENEME).
+export const TUNEL_KESIMI: Kesim = { ...TUNEL_KESIM, y0: -0.5, y1: 5, malzemeler: ['beton', 'beton2', 'demir', 'tas3'] };
+export function Tunel() {
+  const td = DENEME.tunelDuvar;
+  const zSon = TUNEL.z1 + td;
+  const parcalar = useMemo(() => {
+    const liste: { x0: number; x1: number; z0: number; z1: number; y: number }[] = [];
+    for (let k = 1; k <= MODEL.kapaliTribunSira; k++) {
+      const z0 = Math.max(TUNEL.z0, kapaliSiraOn(k));
+      const z1 = Math.min(zSon, kapaliSiraOn(k + 1));
+      if (z1 <= z0) continue;
+      const y = kapaliSiraY(k);
+      liste.push({ x0: TUNEL.x0 - td, x1: TUNEL.x0, z0, z1, y });
+      liste.push({ x0: TUNEL.x1, x1: TUNEL.x1 + td, z0, z1, y });
+    }
+    return liste;
+  }, [td, zSon]);
+  const kapiY = 2.0; // kapının boyu, DENEME
+  return (
+    <group>
+      <directionalLight position={[-6, 9, -12]} intensity={0.8} />
+      {/* Tünelin zemini: beton */}
+      <mesh position={[(TUNEL.x0 + TUNEL.x1) / 2, 0.003, (TUNEL.z0 + TUNEL.z1) / 2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[TUNEL.x1 - TUNEL.x0, TUNEL.z1 - TUNEL.z0]} />
+        <meshStandardMaterial color={BETON} roughness={1} />
+      </mesh>
+      {parcalar.map((p, i) => (
+        <Kutu key={i} k={p} y0={0} y1={p.y} renkKodu={DUVAR_BOYA} />
+      ))}
+      {/* Tünelin ucu: duvar (üstü bir üst basamağın hizasında) */}
+      <Kutu k={{ x0: TUNEL.x0 - td, x1: TUNEL.x1 + td, z0: TUNEL.z1, z1: zSon }} y0={0} y1={kapaliSiraY(9)} renkKodu={DUVAR_BOYA} />
+      {/* Soyunma odasının kapısı: batı duvarında (15. delik bu kapıdır; burada kapalı) */}
+      <Kutu k={{ x0: TUNEL.x0 - 0.01, x1: TUNEL.x0 + 0.015, z0: DENEME.tunelKapiZ0, z1: DENEME.tunelKapiZ1 }} y0={0} y1={kapiY} renkKodu={KAPI_MAVI} golge={false} />
+    </group>
+  );
+}
+
+// Odaların duvarı: uzak yanlar kesik yükseklikte (1,1 m), yakın yanlar alçak (içi görünsün; 14'teki gibi). DENEME.
+function OdaDuvari({ k, uzak }: { k: Dikdortgen; uzak: boolean }) {
+  return <Kutu k={k} y0={0} y1={uzak ? DENEME.dusDuvarYukseklik : 0.18} renkKodu={uzak ? DUVAR_BOYA : '#DAD4C7'} golge={uzak} />;
+}
+
+// Dolaplar (13): duvar boyunca, kapak kapak. Uzak yandakiler kesik yükseklikte, yakın yandakiler alçak.
+function Dolaplar({ z0, z1, uzak }: { z0: number; z1: number; uzak: boolean }) {
+  const boy = uzak ? DENEME.dusDuvarYukseklik : 0.3;
+  const say = Math.floor(SOYUNMA_BOY / DENEME.dolapEn);
+  const en = SOYUNMA_BOY / say;
+  const on = uzak ? z1 : z0; // dolabın odaya bakan yüzü
+  const yon = uzak ? 1 : -1;
+  return (
+    <group>
+      <Kutu k={{ x0: 0, x1: SOYUNMA_BOY, z0, z1 }} y0={0} y1={boy} renkKodu={DOLAP} />
+      {Array.from({ length: say }, (_, i) => (
+        <group key={i}>
+          {/* Kapakların arası (ince koyu çizgi) ve küçük kulp: yalnız görüntü */}
+          <mesh position={[i * en, boy / 2, on + yon * 0.004]}>
+            <boxGeometry args={[0.012, boy - 0.02, 0.006]} />
+            <meshStandardMaterial color="#33404E" roughness={0.8} />
+          </mesh>
+          <mesh position={[i * en + en * 0.78, Math.min(boy - 0.08, 0.85), on + yon * 0.012]}>
+            <boxGeometry args={[0.02, 0.08, 0.016]} />
+            <meshStandardMaterial color="#B8BEC5" roughness={0.4} metalness={0.4} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+}
+
+// 13 · Soyunma odası (modelde yok; kapalı tribünün altında, Kemal 16 Kasım). Zemin karo; iki yanda dolaplar; ortada ve
+// deliğin önünde altı kapalı ahşap banklar. Bütün ölçüler DENEME (oda boyu minyatür norm pist, 6,25 m).
+export function SoyunmaOdasi() {
+  const k = DENEME.karo;
+  const zemin = useKaro('#E9E4DA', '#B9B2A4', SOYUNMA_BOY / k, SOYUNMA_EN / k);
+  const d = 0.12;
+  const DD = DENEME.dolapDerinlik;
+  return (
+    <group>
+      <directionalLight position={[-6, 5, 7]} intensity={1.1} />
+      <mesh position={[SOYUNMA_BOY / 2, 0, SOYUNMA_EN / 2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[SOYUNMA_BOY, SOYUNMA_EN]} />
+        <meshStandardMaterial map={zemin} roughness={0.85} />
+      </mesh>
+      <mesh position={[SOYUNMA_BOY / 2, -0.02, SOYUNMA_EN / 2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[SOYUNMA_BOY + 6, SOYUNMA_EN + 6]} />
+        <meshStandardMaterial color="#C8C0AF" roughness={1} />
+      </mesh>
+      <Dolaplar z0={0} z1={DD} uzak />
+      <Dolaplar z0={SOYUNMA_EN - DD} z1={SOYUNMA_EN} uzak={false} />
+      {/* Duvarlar: uzak uzun duvar ve duşlara bakan uç kesik yükseklikte; kapının olduğu uç alçak */}
+      <OdaDuvari k={{ x0: -d, x1: SOYUNMA_BOY + d, z0: -d, z1: 0 }} uzak />
+      <OdaDuvari k={{ x0: SOYUNMA_BOY, x1: SOYUNMA_BOY + d, z0: 0, z1: SOYUNMA_EN }} uzak />
+      <OdaDuvari k={{ x0: -d, x1: SOYUNMA_BOY + d, z0: SOYUNMA_EN, z1: SOYUNMA_EN + d }} uzak={false} />
+      <OdaDuvari k={{ x0: -d, x1: 0, z0: 0, z1: SOYUNMA_KAPI[0] }} uzak={false} />
+      <OdaDuvari k={{ x0: -d, x1: 0, z0: SOYUNMA_KAPI[1], z1: SOYUNMA_EN }} uzak={false} />
+      {/* Kapı (tünelden; kapalı): alçak çizilir */}
+      <Kutu k={{ x0: -d, x1: 0, z0: SOYUNMA_KAPI[0], z1: SOYUNMA_KAPI[1] }} y0={0} y1={0.16} renkKodu={KAPI_MAVI} golge={false} />
+      {/* Duşlara geçit: uzak uçta koyu bir açıklık (yalnız görüntü; top geçmez) */}
+      <mesh position={[SOYUNMA_BOY - 0.005, 0.5, SOYUNMA_EN / 2]}>
+        <boxGeometry args={[0.01, 0.98, 0.9]} />
+        <meshStandardMaterial color="#9C968A" roughness={1} />
+      </mesh>
+      {SOYUNMA_BANKLARI.map((b, i) => (
+        <group key={i}>
+          <Kutu k={{ x0: b.x0 + 0.03, x1: b.x1 - 0.03, z0: b.z0 + 0.03, z1: b.z1 - 0.03 }} y0={0} y1={DENEME.soyunmaBankYukseklik - 0.05} renkKodu={AHSAP} />
+          <Kutu k={b} y0={DENEME.soyunmaBankYukseklik - 0.05} y1={DENEME.soyunmaBankYukseklik} renkKodu={AHSAP_ACIK} />
+        </group>
+      ))}
+    </group>
+  );
+}
+
+// 15 · Soyunma odasının kapısı (modelde yok). Bir yanda tünelin bir parçası (beton), öbür yanda odanın bir parçası (karo);
+// arada tünelin duvarı ve kapı. Kanat bugün tam açık durur (sabit); açılıp kapanan kapı sonra. Ölçüler DENEME.
+export function KapiYeri() {
+  const k = DENEME.karo;
+  const odaBoy = KAPI_BOY - KAPI_DUVARI.x1;
+  const zemin = useKaro('#E9E4DA', '#B9B2A4', odaBoy / k, KAPI_EN / k);
+  const h = DENEME.dusDuvarYukseklik;
+  const d = 0.12;
+  return (
+    <group>
+      <directionalLight position={[-6, 5, 7]} intensity={1.1} />
+      <mesh position={[KAPI_DUVARI.x0 / 2, 0, KAPI_EN / 2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[KAPI_DUVARI.x0, KAPI_EN]} />
+        <meshStandardMaterial color={BETON} roughness={1} />
+      </mesh>
+      <mesh position={[KAPI_DUVARI.x1 + odaBoy / 2, 0, KAPI_EN / 2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[odaBoy, KAPI_EN]} />
+        <meshStandardMaterial map={zemin} roughness={0.85} />
+      </mesh>
+      <mesh position={[KAPI_BOY / 2, -0.02, KAPI_EN / 2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[KAPI_BOY + 6, KAPI_EN + 6]} />
+        <meshStandardMaterial color="#C8C0AF" roughness={1} />
+      </mesh>
+      {/* Tünelin öbür duvarı (yakın; alçak) */}
+      <OdaDuvari k={{ x0: -0.2, x1: 0, z0: -0.4, z1: KAPI_EN + 0.4 }} uzak={false} />
+      {/* Tünelin duvarı ve kapının kasası (kesik yükseklikte) */}
+      <Kutu k={{ x0: KAPI_DUVARI.x0, x1: KAPI_DUVARI.x1, z0: -0.4, z1: KAPI_ACIKLIK[0] }} y0={0} y1={h} renkKodu={DUVAR_BOYA} />
+      <Kutu k={{ x0: KAPI_DUVARI.x0, x1: KAPI_DUVARI.x1, z0: KAPI_ACIKLIK[1], z1: KAPI_EN }} y0={0} y1={h} renkKodu={DUVAR_BOYA} />
+      {/* Odanın duvarları: uzak uzun duvar ve uç kesik yükseklikte */}
+      <OdaDuvari k={{ x0: KAPI_DUVARI.x1, x1: KAPI_BOY + d, z0: -d, z1: 0 }} uzak />
+      <OdaDuvari k={{ x0: KAPI_BOY, x1: KAPI_BOY + d, z0: 0, z1: KAPI_EN }} uzak />
+      {/* Kapı kanadı: menteşesi kasanın oda yanında, tam açık (sabit; hareketli kapı sonra). Kesik yükseklikte. */}
+      <Kutu k={KAPI_KANADI} y0={0.01} y1={h} renkKodu={KAPI_MAVI} />
+      <mesh position={[KAPI_KANADI.x0 + 0.02, h / 2, KAPI_KANADI.z1 - 0.02]}>
+        <cylinderGeometry args={[0.025, 0.025, h, 10]} />
+        <meshStandardMaterial color="#8C9299" roughness={0.5} metalness={0.4} />
+      </mesh>
+    </group>
+  );
+}
+
+// Kapalı tribün (12 ve 16): modelin oturma tahtaları ve çatısı bütün tribün boyunca kesilir (model dosyası değişmedi).
+// Tahtaların yerine tek tek koltuk (Kemal, 18 Kasım: tribünde tahta yerine koltuk), çatının yerine aynı ölçüde yarı saydam
+// çatı (10'daki gibi) çizilir: çatının altındaki tünel ve üst sıra yukarıdan görünür.
+export const KAPALI_TRIBUN_KESIMI: Kesim = {
+  x0: MODEL.kapaliCatiX0 - 0.1,
+  x1: MODEL.kapaliCatiX1 + 0.1,
+  z0: MODEL.kapaliTribunOnZ - 0.1,
+  z1: MODEL.kapaliCatiZ1 + 0.1,
+  y0: -0.5,
+  y1: MODEL.kapaliCatiArkaUst + 0.2,
+  malzemeler: ['krem', 'lacivert', 'kiremit1'],
+};
+// Kapalı tribünün koltukları: tahtanın yerinde (basamağın önünden 0,1 m içeride, derinliği tahtanın eni), sırtlık arkada.
+// Merdivenlerde ve haric verilen yerlerde (12: tünel, 16: pist) koltuk yok. Renkler tahtaların sırasıyla: 2, 5, 8 krem.
+const KAPALI_MERDIVENLER: [number, number][] = [
+  [23, 24.2],
+  [MODEL.kapaliMerdivenOrtaX0, MODEL.kapaliMerdivenOrtaX1],
+  [65.8, 67],
+];
+export function kapaliKoltukKutulari(haric: (Dikdortgen & { sira0: number; sira1: number })[]) {
+  const liste: { x: number; y: number; z: number; sx: number; sy: number; sz: number; renk: string }[] = [];
+  const kalin = MODEL.tahtaKalinlik;
+  const derin = MODEL.tahtaEn;
+  const sirt = DENEME.koltukSirt;
+  const oturakEn = DENEME.koltukEn - 0.07;
+  for (let sira = 1; sira <= MODEL.kapaliTribunSira; sira++) {
+    const acik = sira === 2 || sira === 5 || sira === 8;
+    const koltukRengi = acik ? renk.krem : renk.lacivertAcik;
+    const ayakRengi = acik ? renk.kremKoyu : renk.lacivert;
+    const z0 = kapaliSiraOn(sira) + MODEL.tahtaOndenBosluk;
+    const z1 = z0 + derin;
+    const y = kapaliSiraY(sira);
+    for (let x = MODEL.kapaliTribunX0 + DENEME.koltukAralik / 2; x + DENEME.koltukEn / 2 <= MODEL.kapaliTribunX1; x += DENEME.koltukAralik) {
+      const a = x - DENEME.koltukEn / 2;
+      const b = x + DENEME.koltukEn / 2;
+      if (KAPALI_MERDIVENLER.some(([m0, m1]) => b > m0 && a < m1)) continue;
+      if (haric.some((h) => sira >= h.sira0 && sira <= h.sira1 && b > h.x0 && a < h.x1)) continue;
+      liste.push({ x, y: y + kalin / 4, z: (z0 + z1) / 2, sx: DENEME.koltukEn, sy: kalin / 2, sz: derin, renk: ayakRengi });
+      liste.push({ x, y: y + kalin * 0.75, z: (z0 + z1) / 2 - 0.01, sx: oturakEn, sy: kalin / 2, sz: derin - 0.04, renk: koltukRengi });
+      liste.push({ x, y: y + kalin + sirt / 2, z: z1 - 0.03, sx: oturakEn, sy: sirt, sz: 0.05, renk: koltukRengi });
+    }
+  }
+  return liste;
+}
+// 12 ve 16'da koltuk konmayan yerler.
+export const KAPALI_HARIC: Record<number, (Dikdortgen & { sira0: number; sira1: number })[]> = {
+  12: [{ x0: TUNEL.x0 - DENEME.tunelDuvar, x1: TUNEL.x1 + DENEME.tunelDuvar, z0: 0, z1: 0, sira0: 1, sira1: 8 }],
+  16: [{ x0: 31, x1: 39, z0: 0, z1: 0, sira0: MODEL.kapaliTribunSira, sira1: MODEL.kapaliTribunSira }],
+};
+// Çok sayıda kutuyu tek çizimle çizer (koltuklar; telefonda akıcılık).
+export function KutuTopu({ kutular }: { kutular: { x: number; y: number; z: number; sx: number; sy: number; sz: number; renk: string }[] }) {
+  const ref = useRef<InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const ag = ref.current;
+    if (!ag) return;
+    const o = new Object3D();
+    const c = new Color();
+    kutular.forEach((k, i) => {
+      o.position.set(k.x, k.y, k.z);
+      o.scale.set(k.sx, k.sy, k.sz);
+      o.updateMatrix();
+      ag.setMatrixAt(i, o.matrix);
+      ag.setColorAt(i, c.set(k.renk));
+    });
+    ag.instanceMatrix.needsUpdate = true;
+    if (ag.instanceColor) ag.instanceColor.needsUpdate = true;
+    ag.computeBoundingSphere();
+  }, [kutular]);
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, kutular.length]} castShadow receiveShadow>
+      <boxGeometry args={[1, 1, 1]} />
+      <meshStandardMaterial roughness={0.7} />
+    </instancedMesh>
+  );
+}
+export function KapaliKoltuklar({ no }: { no: number }) {
+  const kutular = useMemo(() => kapaliKoltukKutulari(KAPALI_HARIC[no] ?? []), [no]);
+  return <KutuTopu kutular={kutular} />;
+}
+function KayanBlok({ k, y }: { k: Dikdortgen; y: number }) {
+  const h = DENEME.blokYukseklik;
+  return (
+    <group>
+      <Kutu k={k} y0={y} y1={y + h} renkKodu={renk.lacivert} />
+      <Kutu k={{ x0: k.x0, x1: k.x1, z0: k.z0, z1: k.z1 }} y0={y + h} y1={y + h + 0.012} renkKodu={renk.krem} golge={false} />
+    </group>
+  );
+}
+// 16 · Üst sıradaki kayan blok (sabit hâli; kayan blok sonra).
+export function KapaliTribunBlok() {
+  return <KayanBlok k={BLOK16} y={kapaliSiraY(MODEL.kapaliTribunSira)} />;
+}
+export function KapaliSaydamCati() {
+  const x0 = MODEL.kapaliCatiX0;
+  const x1 = MODEL.kapaliCatiX1;
+  const derin = MODEL.kapaliCatiZ1 - MODEL.kapaliCatiZ0;
+  const egim = MODEL.kapaliCatiArkaUst - MODEL.kapaliCatiOnUst;
+  const aci = -Math.atan2(egim, derin);
+  return (
+    <group>
+      {/* Tribünün arka duvarı ve blok karanlık kalmasın diye dolgu ışığı (yalnız yön; 10'daki gibi) */}
+      <directionalLight position={[-8, 9, -12]} intensity={0.9} />
+      {/* Yarı saydam çatı: eğimli üst (önde 7,9, arkada 9,1) ve düz alt (7,82) */}
+      <mesh position={[(x0 + x1) / 2, (MODEL.kapaliCatiOnUst + MODEL.kapaliCatiArkaUst) / 2 - 0.05, (MODEL.kapaliCatiZ0 + MODEL.kapaliCatiZ1) / 2]} rotation={[aci, 0, 0]}>
+        <boxGeometry args={[x1 - x0, 0.1, Math.hypot(derin, egim)]} />
+        <meshStandardMaterial color="#C8613F" transparent opacity={0.22} depthWrite={false} roughness={1} />
+      </mesh>
+    </group>
+  );
+}
+
+// Dönen kol (sabit hâli): yere yakın lacivert kol, ortasında krem göbek. Hareketli kol sonra.
+function SabitKol({ k, gobek }: { k: Dikdortgen; gobek: [number, number] }) {
+  return (
+    <group>
+      <Kutu k={k} y0={DENEME.kolAlt} y1={DENEME.kolUst} renkKodu={renk.lacivert} />
+      <mesh position={[gobek[0], 0.07, gobek[1]]} castShadow>
+        <cylinderGeometry args={[0.07, 0.08, 0.14, 20]} />
+        <meshStandardMaterial color={renk.krem} roughness={0.9} />
+      </mesh>
+    </group>
+  );
+}
+
+// 17 · Bayrak direğinin önündeki dönüşte kol (sabit). Direk modelde var (duvarın dışında).
+export function BayrakKolu() {
+  return <SabitKol k={KOL17} gobek={KOL17_GOBEK} />;
+}
+
+// 18 · Final: ortada iki kanatlı kol ve deliğin önünde kayan blok (ikisi de sabit hâli).
+export function FinalEngelleri() {
+  return (
+    <group>
+      <SabitKol k={KOL18} gobek={[(KOL18.x0 + KOL18.x1) / 2, (KOL18.z0 + KOL18.z1) / 2]} />
+      <KayanBlok k={BLOK18} y={MODEL.cimUstu} />
+    </group>
+  );
+}
+
 // Öne çıkarılan kenar (4. delikteki eğik sektirme kenarı): öbür kenardan yüksek, üstü krem şerit.
 export function VurguKenar({ a, b, y }: { a: [number, number]; b: [number, number]; y: number }) {
   const dx = b[0] - a[0];
@@ -606,6 +969,8 @@ export function OrnekSahne({ no, atis = false, parmakBildir, delikBildir }: Sahn
     if (KOLTUK_BOLGELERI[delik.no]) liste.push(tahtaKesimi(KOLTUK_BOLGELERI[delik.no]));
     if (delik.no === 8 || delik.no === 9) liste.push(KOPRU_KESIMI);
     if (delik.no === 10) liste.push(SUNDURMA_KESIMI);
+    if (delik.no === 12) liste.push(TUNEL_KESIMI);
+    if (delik.no === 12 || delik.no === 16) liste.push(KAPALI_TRIBUN_KESIMI);
     return liste.length ? liste : undefined;
   }, [delik.no]);
   return (
@@ -615,9 +980,9 @@ export function OrnekSahne({ no, atis = false, parmakBildir, delikBildir }: Sahn
       zoom={bakis.zoom}
       golgeMerkez={hedef}
       golgeYaricap={bakis.golge}
-      modelsiz={delik.no === 14}
+      modelsiz={ODALAR.includes(delik.no)}
       kesimler={kesimler}
-      arkaPlan={delik.no === 14 ? renk.kremKoyu : renk.krem}
+      arkaPlan={ODALAR.includes(delik.no) ? renk.kremKoyu : renk.krem}
     >
       {delik.no === 1 && <Huniler />}
       {delik.no === 2 && <SulamaBasliklari />}
@@ -629,6 +994,15 @@ export function OrnekSahne({ no, atis = false, parmakBildir, delikBildir }: Sahn
       {delik.no === 10 && <SaydamCatilar />}
       {delik.kum && <Kum n={delik.kum.n} r={delik.kum.r} />}
       {delik.no === 14 && <DusOdasi />}
+      {delik.no === 12 && <Tunel />}
+      {(delik.no === 12 || delik.no === 16) && <KapaliKoltuklar no={delik.no} />}
+      {delik.no === 12 && <KapaliSaydamCati />}
+      {delik.no === 13 && <SoyunmaOdasi />}
+      {delik.no === 15 && <KapiYeri />}
+      {delik.no === 16 && <KapaliTribunBlok />}
+      {delik.no === 16 && <KapaliSaydamCati />}
+      {delik.no === 17 && <BayrakKolu />}
+      {delik.no === 18 && <FinalEngelleri />}
       {delik.birikinti && <Birikinti n={delik.birikinti.n} r={delik.birikinti.r} />}
       {delik.bordurler.map((b, i) => (
         <Bordur key={i} noktalar={b.noktalar} y={b.y} />

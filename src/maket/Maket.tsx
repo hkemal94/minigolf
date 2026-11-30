@@ -236,7 +236,7 @@ function DelikAlt({ ipucu }: { ipucu: ReactNode }) {
   );
 }
 
-// Yeni dille çizilen delikler (Kemal, 18 Kasım 2026): ?maket=delik&no=1–9 | 14.
+// Yeni dille çizilen delikler (Kemal, 18 Kasım 2026): ?maket=delik&no=1–18 (29 Kasım 2026: hepsi).
 const ornekNo = () => ornekDelik(Number(new URLSearchParams(window.location.search).get('no') ?? ORNEK_DELIKLER[0].no)).no;
 
 // Yeni dille çizilen delikler arasında geçiş (maketin kendi gezintisi; oyunda olmayacak).
@@ -349,7 +349,7 @@ function AtisEkrani() {
   );
 }
 
-// Üstten şema (ölçü çizgili): ?maket=sema&no=1–9 | 14; no=0 bu deliklerin stattaki yeri (ölçekli).
+// Üstten şema (ölçü çizgili): ?maket=sema&no=1–18; no=0 bu deliklerin stattaki yeri (ölçekli).
 function SemaEkrani() {
   const ham = Number(new URLSearchParams(window.location.search).get('no') ?? 0);
   return (
