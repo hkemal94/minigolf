@@ -117,6 +117,7 @@ export const MODEL = {
   kapiZ0: -56.6,
   kapiZ1: -55.2,
   // Sundurma: binanın saha yüzünde, bütün boyunca. Dört direk, 0,2 × 0,2 m, boyları 2,5 m; aralarında 3,8–3,9 m.
+  // Boy modeldeki gibi kalır (karar: Kemal, 29 Kasım 2026; 19 Kasım'daki "2 m" yerine).
   // Direklerin iç yüzü ile binanın duvarı arası 1,8 m.
   sundurmaDirekX0: 93.0,
   sundurmaDirekX1: 93.2,

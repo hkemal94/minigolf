@@ -387,8 +387,8 @@ function sundurmaDeligi(): OyunDeligi {
   };
 }
 
-// 11 · Işık direği: zemin toprak (y 0); direğin gövdesi (modelde 0,6 × 0,6 m beton) engel, dibinde kum (DENEME:
-// yarıçapı ve yavaşlatması; kum topu yavaşlatır). Kum, toprağın üstünde aynı düzeyde yuvarlak bir zemin parçası;
+// 11 · Işık direği: zemin toprak (y 0); direğin gövdesi (modelde 0,6 × 0,6 m beton) engel, dibinde kum (kum kalır:
+// Kemal, 29 Kasım 2026; yarıçapı ve yavaşlatması DENEME; kum topu yavaşlatır). Kum, toprağın üstünde aynı düzeyde yuvarlak bir zemin parçası;
 // listede toprağın önünde durur ki top kumdayken yavaşlatmayı kum versin (fizik çözücüsü değişmedi: üstteki
 // parçaya değen top alttakine artık değmez).
 function isikDiregiDeligi(): OyunDeligi {
