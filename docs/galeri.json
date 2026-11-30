@@ -482,11 +482,11 @@
     },
     {
       "bolum": "plan",
-      "baslik": "Dirlik Stadı · kulüp binası, saha yüzündeki 2 m direkli sundurma (yakın)",
+      "baslik": "Dirlik Stadı · kulüp binası, saha yüzündeki 2,5 m direkli sundurma (yakın)",
       "tarih": "2026-11-22",
       "durum": "taslak",
       "yol": "docs/plan/kulup-binasi-sundurma.jpg",
-      "not": "Modelin 19 Kasım hâli; sundurma ölçüleri DENEME. 10. delik bunun altında. Henüz PR yok."
+      "not": "Modelin 19 Kasım hâli. Direklerin boyu 2,5 m, modeldeki gibi (Kemal, 29 Kasım; '2 m' yerine). 10. delik bunun altında. Henüz PR yok."
     },
     {
       "bolum": "plan",
@@ -1149,10 +1149,11 @@
       "delik": 11,
       "tur": "sema",
       "baslik": "Delik 11 · ışık direği, kum · ölçülü şema",
-      "tarih": "2026-11-29",
+      "tarih": "2026-11-30",
       "durum": "taslak",
       "pr": 17,
-      "yol": "docs/plan/ornek-delik-11.png"
+      "yol": "docs/plan/ornek-delik-11.png",
+      "not": "Kemal'in 29 Kasım kararıyla yazı değişti: kum kalır (karar), ölçüsü DENEME. Önceki hâli eski sürümlerde."
     },
     {
       "bolum": "delik",
@@ -2301,7 +2302,7 @@
     },
     {
       "bolum": "oyun",
-      "baslik": "Delik 10 · soru için: çatı yarı saydam olmasaydı (7. bölüm, adım 3'ün 2. sorusu, seçenek a)",
+      "baslik": "Delik 10 · seçilmeyen seçenek (a): çatı yarı saydam olmasaydı (karar: şimdiki gibi yarı saydam; Kemal, 29 Kasım)",
       "tarih": "2026-11-29",
       "durum": "taslak",
       "pr": 17,
@@ -3206,6 +3207,16 @@
       "yol": "public/ikon/ikon-1024.png",
       "not": "Kemal onayladı (30 Kasım). Tarayıcı sekmesinde ve telefonda ana ekrana eklenince görünür; görsel değiştirilmedi, yalnız boyutlandırıldı.",
       "pr": 22
+    },
+    {
+      "bolum": "eski",
+      "grup": "Delik 11 · 29 Kasım kararları öncesi (kum DENEME yazıyordu)",
+      "baslik": "Delik 11 · ışık direği, kum · ölçülü şema · kararlar öncesi",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 17,
+      "yol": "docs/galeri/eski/delik-10-11-kararlar-oncesi/ornek-delik-11.png",
+      "not": "Kemal'in 29 Kasım kararlarından (kum kalır) önceki hâli."
     }
   ]
 }

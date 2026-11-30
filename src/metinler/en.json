@@ -219,7 +219,7 @@
   "maket.zemin.10": "Ground: grass and dirt (under the porch)",
   "maket.zemin.11": "Ground: dirt",
   "maket.bulmaca.10": "The lane runs under the porch of the club building, on the line of its posts. One side is the building wall, the other three sides a terracotta edge. The porch posts are obstacles (decision: Kemal): a straight ball hits a post and bounces. The hole is right behind the third post, out of sight from the start. Bounce once off the building wall to come back to the hole behind the post; the outer side of the posts is narrow (0.47 m, TRIAL). The roof is overhead: semi-transparent in the mockup.",
-  "maket.bulmaca.11": "The lane starts narrow (0.90 m), widens around the floodlight mast and narrows again. The mast stands in the middle with sand at its foot (TRIAL): a straight ball runs into the sand, slows down and hits the mast. Leave the narrow mouth at an angle, bounce once off the side edge of the wide part, pass beside the sand and turn into the hole in the narrow exit. Getting out of the sand takes more power.",
+  "maket.bulmaca.11": "The lane starts narrow (0.90 m), widens around the floodlight mast and narrows again. The mast stands in the middle with sand at its foot (decision: Kemal; size TRIAL): a straight ball runs into the sand, slows down and hits the mast. Leave the narrow mouth at an angle, bounce once off the side edge of the wide part, pass beside the sand and turn into the hole in the narrow exit. Getting out of the sand takes more power.",
   "maket.sema.sundurmaDiregi": "porch post: obstacle",
   "maket.sema.duvardanSekme": "bounce off the wall",
   "maket.sema.direginArkasi": "hole behind the post",

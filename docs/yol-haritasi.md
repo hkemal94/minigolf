@@ -5,6 +5,15 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## 10 ve 11 Kemal'in cevaplarıyla (30 Kasım 2026; öneri, `ajans/delik-10-11-kararlar`)
+
+Kemal PR #17'deki adım 3'ün üç sorusunu cevapladı (29 Kasım); **üçü de oyundaki hâliyle kalır**, oynanış değişmedi:
+11'de kum kalır (ölçüsü ve yavaşlatması DENEME kalır); 10'da sundurmanın ve binanın çatısı hep yarı saydam (şimdiki gibi);
+sundurmanın direkleri modeldeki gibi 2,5 m (19 Kasım'daki "2 m" yerine). Tasarım belgesinde kararlar işlendi (geçmiş, 4.2, 4.8,
+4.9, 6.4, 7. bölüm). Ekranda değişen tek şey 11'in şemasındaki yazı: kumun yanındaki "(DENEME)" yerine "(karar: Kemal; ölçüsü
+DENEME)" (`docs/plan/ornek-delik-11.png`; önceki hâli `docs/galeri/eski/delik-10-11-kararlar-oncesi/`). Bot (`scripts/delik-bot.mjs`)
+ile 10 ve 11 yeniden oynandı (aşağıdaki sonuç). Gerçek telefonda denenmedi.
+
 ## 13 ve 15 Kemal'in cevaplarıyla, PR #19'un soruları (1 Aralık 2026; öneri, aynı PR, `ajans/marka-arayuz`)
 
 Kemal PR #19'daki 11 soruyu cevapladı. **Değişen:** 13'te bankların altı açık (top oturağın altından geçer, yalnız uçlardaki ayaklar
@@ -292,8 +301,8 @@ oynanır"); gerçek telefonda denenmedi.
    PR (şema, delik ve atış maketi, tarif); bir sonraki adım Kemal bir öncekini gördükten sonra:
    - Adım 1: **1, 2, 4, 5** (saha, çim). Bitti (PR #4 birleşti).
    - Adım 2: **6, 8, 9** (açık tribünün önü, koridor köprüsü, duvar içi koridor). Bitti (PR #6 birleşti).
-   - Adım 3: **10, 11** (kulüp binası, ışık direği). Çizildi (29 Kasım; öneri, PR #17); Kemal'in bakması
-     bekleniyor. Sorular: 11'de kum, 10'da çatının altındaki top, sundurma direklerinin boyu (tasarım belgesi 7. bölüm).
+   - Adım 3: **10, 11** (kulüp binası, ışık direği). Çizildi ve oynanır (29 Kasım; öneri, PR #17). Üç soru cevaplandı
+     (Kemal, 29 Kasım): kum kalır, çatı yarı saydam kalır, sundurmanın direkleri 2,5 m.
    - Adım 4: **12, 13, 15** (tünel, soyunma odası, kapı). Çizildi ve oynanır (29 Kasım; öneri, PR #19); yerler kodla çizildi.
    - Adım 5: **16, 17, 18** (kapalı tribün, bayrak direği, final). Çizildi ve oynanır (aynı PR); hareketli engeller bugün sabit.
 2. **Kemal'in bakması bekleniyor:** zorluk düzeltmesindeki yeni yerleşimler ve saha kenarı bankları (DENEME; tasarım

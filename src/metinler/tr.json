@@ -219,7 +219,7 @@
   "maket.zemin.10": "Zemin: çim ve toprak (sundurmanın altı)",
   "maket.zemin.11": "Zemin: toprak",
   "maket.bulmaca.10": "Pist kulüp binasının sundurmasının altında, direklerin hattında. Bir yanı binanın duvarı, öbür üç yanı kiremit kenar. Sundurmanın direkleri engel (karar: Kemal): düz giden top direğe çarpıp seker. Delik üçüncü direğin hemen arkasında, başlangıçtan görünmez. Binanın duvarından bir kez sekip direğin arkasındaki deliğe dönülür; direklerin dış yanı dar (0,47 m, DENEME). Çatı üstte: makette yarı saydam.",
-  "maket.bulmaca.11": "Pist dar başlar (0,90 m), ışık direğinin çevresinde genişler, yine daralır. Direk tam ortada, dibinde kum (DENEME): düz giden top kuma girip yavaşlar, direğe çarpar. Top dar ağızdan açıyla çıkıp geniş yerin yan kenarından bir kez seker, kumun yanından geçip dar çıkıştaki deliğe döner. Kumdan çıkmak için fazla güç gerekir.",
+  "maket.bulmaca.11": "Pist dar başlar (0,90 m), ışık direğinin çevresinde genişler, yine daralır. Direk tam ortada, dibinde kum (karar: Kemal; ölçüsü DENEME): düz giden top kuma girip yavaşlar, direğe çarpar. Top dar ağızdan açıyla çıkıp geniş yerin yan kenarından bir kez seker, kumun yanından geçip dar çıkıştaki deliğe döner. Kumdan çıkmak için fazla güç gerekir.",
   "maket.sema.sundurmaDiregi": "sundurma direği: engel",
   "maket.sema.duvardanSekme": "duvardan sekme",
   "maket.sema.direginArkasi": "delik direğin arkasında",

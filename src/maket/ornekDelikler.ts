@@ -45,7 +45,7 @@ export type OrnekDelik = {
   // Deliğin dış çizgisi (yerleşim şemasında kiremit biçim); yoksa ilk bordür.
   dis?: N2[];
   birikinti?: { n: N2; r: number };
-  // Kum (11. delik): direğin dibinde yuvarlak; topu yavaşlatır (DENEME).
+  // Kum (11. delik): direğin dibinde yuvarlak; topu yavaşlatır. Kum karar (Kemal, 29 Kasım 2026); ölçüsü ve yavaşlatması DENEME.
   kum?: { n: N2; r: number };
   // Yere boyanmış yuvarlak işaretler (penaltı noktası)
   noktalar?: { n: N2; r: number }[];
@@ -843,8 +843,8 @@ const kulupBinasi: OrnekDelik = {
 };
 
 // ---------- 11 · Işık direği: dar pist direğin çevresinde genişler; dibinde kum, yan kenardan sekip dar çıkışa ----------
-// Yer: B ucunda, kapalı tribün yanındaki köşenin ışık direği (model); zemin toprak. Kum ve pistin biçimi DENEME
-// (kum eski planda vardı: 4.4, 4.5; Kemal onaylamadı). Pistin dar yeri minyatür norm pistin eni (0,90 m, WMF).
+// Yer: B ucunda, kapalı tribün yanındaki köşenin ışık direği (model); zemin toprak. Kum kalır (karar: Kemal, 29 Kasım
+// 2026); kumun yarıçapı, yavaşlatması ve pistin biçimi DENEME. Pistin dar yeri minyatür norm pistin eni (0,90 m, WMF).
 export const ISIK_DIREGI: N2 = [MODEL.isikDirekleri[3][0], MODEL.isikDirekleri[3][1]]; // (97, 8)
 const [xI, zI] = ISIK_DIREGI;
 const yDar = WMF.minyaturEn / 2; // 0,45
