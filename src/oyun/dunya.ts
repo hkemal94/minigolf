@@ -16,10 +16,11 @@ import {
   SOYUNMA_BOY,
   SOYUNMA_EN,
   SOYUNMA_BANKLARI,
+  SOYUNMA_BANK_AYAKLARI,
   KAPI_BOY,
   KAPI_EN,
   KAPI_ACIKLIK,
-  KAPI_KANADI,
+  KAPI_KANAT,
   KAPI_DUVARI,
   BLOK16,
   KAPALI_PIST,
@@ -497,7 +498,8 @@ function tunelDeligi(): OyunDeligi {
 }
 
 // 13 · Soyunma odası (kendi başına; 14 gibi): zemin karo; iki yanda dolaplar (önleri seker; metal, direkle aynı 0,6,
-// DENEME); altı kapalı banklar (eşya gibi 0,5); kapı kapalı (duvar). Bütün ölçüler DENEME.
+// DENEME); banklar 9. delikteki gibi (Kemal, 1 Aralık 2026): altları açık, oturak yüksekte, uçlardaki ayaklar yerden
+// oturağa (direk gibi seker); kapı kapalı (duvar). Bütün ölçüler DENEME.
 function soyunmaDeligi(): OyunDeligi {
   const DD = DENEME.dolapDerinlik;
   const B = SOYUNMA_BOY;
@@ -508,13 +510,15 @@ function soyunmaDeligi(): OyunDeligi {
     kutu(-0.5, B + 0.5, E - DD, E + 0.5, 0, DENEME.dolapBoy, FIZIK.direkSekme, FIZIK.duvarSurtunme),
     kutu(-0.3, 0, -0.5, E + 0.5, 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
     kutu(B, B + 0.3, -0.5, E + 0.5, 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
-    ...SOYUNMA_BANKLARI.map((b) => kutu(b.x0, b.x1, b.z0, b.z1, 0, DENEME.soyunmaBankYukseklik, FIZIK.esyaSekme, FIZIK.duvarSurtunme)),
+    ...SOYUNMA_BANKLARI.map((b) => kutu(b.x0, b.x1, b.z0, b.z1, DENEME.soyunmaBankYukseklik - DENEME.bankOturakKalinlik, DENEME.soyunmaBankYukseklik, FIZIK.esyaSekme, FIZIK.duvarSurtunme)),
+    ...SOYUNMA_BANK_AYAKLARI.map((a) => kutu(a.x0, a.x1, a.z0, a.z1, 0, DENEME.soyunmaBankYukseklik, FIZIK.direkSekme, FIZIK.duvarSurtunme)),
   ];
   return duzDelik(13, kutular);
 }
 
 // 15 · Soyunma odasının kapısı (kendi başına): tünelin parçası beton, oda karo; arada tünelin duvarı ve açıklık. Kapı
-// kanadı bugün tam açık (sabit; eşya gibi 0,5, DENEME); açılıp kapanan kapı sonra. Açık yanlarda kiremit kenar.
+// kanadı bugün yarı açık (sabit, Kemal 1 Aralık 2026; eğik ince duvar, eşya gibi 0,5, DENEME); açılıp kapanan kapı sonra.
+// Açık yanlarda kiremit kenar.
 function kapiDeligi(): OyunDeligi {
   const B = KAPI_BOY;
   const E = KAPI_EN;
@@ -526,7 +530,7 @@ function kapiDeligi(): OyunDeligi {
     kutu(KAPI_DUVARI.x0, KAPI_DUVARI.x1, KAPI_ACIKLIK[1], E + 0.5, 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
     kutu(KAPI_DUVARI.x1, B + 0.3, -0.3, 0, 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
     kutu(B, B + 0.3, -0.3, E + 0.5, 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
-    kutu(KAPI_KANADI.x0, KAPI_KANADI.x1, KAPI_KANADI.z0, KAPI_KANADI.z1, 0, 2, FIZIK.esyaSekme, FIZIK.duvarSurtunme),
+    duvar(KAPI_KANAT.a, KAPI_KANAT.b, 0, 2, DENEME.kapiKanatKalinlik, FIZIK.esyaSekme, FIZIK.duvarSurtunme),
   ];
   return duzDelik(15, kutular);
 }

@@ -27,7 +27,8 @@ export type OrnekDelik = {
   // Şemada: çerçeve, zemin çizgileri, eşyalar
   cerceve: Dikdortgen;
   // cati: üstü kapalı yerin kenarı (10. delikte sundurmanın çatısı; şemada kesik çizgi).
-  cizgiler: { a: N2; b: N2; tur: 'saha' | 'basamak' | 'merdiven' | 'ag' | 'korkuluk' | 'cati' }[];
+  // kanat: 15. delikte yarı açık kapı kanadı (eğik; Kemal, 1 Aralık 2026). Şemada ve küçük planda kalın çizgi.
+  cizgiler: { a: N2; b: N2; tur: 'saha' | 'basamak' | 'merdiven' | 'ag' | 'korkuluk' | 'cati' | 'kanat' }[];
   // Adım 3: sundurmaDirek (10; oyuna girince direk gibi seker, Kemal 22 Kasım), isikDirek (11), bina ve kapi (10).
   // Adım 4–5: tunelDuvar (12, 15), dolap ve soyunmaBank (13), kanat (15; kapı kanadı, sabit), catiDirek (16; üstte, engel
   // değil), blok (16, 18; kayan blok, sabit), kol (17, 18; dönen kol, sabit), bayrakDirek (17), kapiAyak (17).
@@ -1000,18 +1001,27 @@ const tunel: OrnekDelik = {
   atis: { top: [bas12[0], MODEL.cimUstu, bas12[1]], yon: birim(bas12, ara12), boy: 1.3 },
 };
 
-// ---------- 13 · Soyunma odası: dolapların arasında, banklar dağınık engel ----------
+// ---------- 13 · Soyunma odası: dolapların arasında, banklar dağınık engel (altları açık) ----------
 // Oda kendi başına çizilir (14 gibi): yerel x 0 … 6,25 (kapıdan duşlara doğru), z 0 … 4. Kapı x = 0'da (tünelden).
 export const SOYUNMA_BOY = WMF.minyaturBoy;
 export const SOYUNMA_EN = DENEME.soyunmaEn;
 const DD = DENEME.dolapDerinlik;
 export const SOYUNMA_KAPI: [number, number] = [(SOYUNMA_EN - DENEME.kapiEn) / 2, (SOYUNMA_EN + DENEME.kapiEn) / 2];
-// Banklar (altı kapalı ahşap bank; DENEME): biri ortada odanın boyunca, ikisi deliğin önünde enine; aralarında dar geçit.
+// Banklar (ahşap bank; yerleri ve ölçüleri DENEME): biri ortada odanın boyunca, ikisi deliğin önünde enine; aralarında dar geçit.
+// Altları açık (Kemal, 1 Aralık 2026: 9. delikteki gibi): top oturağın altından geçer, yalnız uçlardaki ayaklar engel.
 export const SOYUNMA_BANKLARI: Dikdortgen[] = [
   { x0: 1.3, x1: 3.3, z0: SOYUNMA_EN / 2 - 0.2, z1: SOYUNMA_EN / 2 + 0.2 },
   { x0: 4.2, x1: 4.2 + DENEME.soyunmaBankDerinlik, z0: 2.3, z1: SOYUNMA_EN - DD },
   { x0: 4.2, x1: 4.2 + DENEME.soyunmaBankDerinlik, z0: DD, z1: 1.6 },
 ];
+// Bankların ayakları: uzun yanın iki ucunda, bütün derinlik boyunca (9. delikteki banklarla aynı ölçü; DENEME).
+export const SOYUNMA_BANK_AYAKLARI: Dikdortgen[] = SOYUNMA_BANKLARI.flatMap((b) => {
+  const p = DENEME.bankAyakPayi;
+  const e = DENEME.bankAyakEn;
+  return b.x1 - b.x0 >= b.z1 - b.z0
+    ? [b.x0 + p, b.x1 - p - e].map((x) => ({ x0: x, x1: x + e, z0: b.z0, z1: b.z1 }))
+    : [b.z0 + p, b.z1 - p - e].map((z) => ({ x0: b.x0, x1: b.x1, z0: z, z1: z + e }));
+});
 const bas13: N2 = [0.6, SOYUNMA_EN / 2];
 const cukur13: N2 = [5.6, 1.95];
 const sek13: N2 = [2.2, SOYUNMA_EN - DD - TOP_YARICAP];
@@ -1033,6 +1043,7 @@ const soyunma: OrnekDelik = {
     { tur: 'dolap', x0: 0, x1: SOYUNMA_BOY, z0: 0, z1: DD },
     { tur: 'dolap', x0: 0, x1: SOYUNMA_BOY, z0: SOYUNMA_EN - DD, z1: SOYUNMA_EN },
     ...SOYUNMA_BANKLARI.map((b) => ({ tur: 'soyunmaBank' as const, ...b })),
+    ...SOYUNMA_BANK_AYAKLARI.map((b) => ({ tur: 'bankAyak' as const, ...b })),
     { tur: 'kapi', x0: -0.08, x1: 0, z0: SOYUNMA_KAPI[0], z1: SOYUNMA_KAPI[1] },
   ],
   yollar: [[bas13, sek13, ara13, cukur13]],
@@ -1058,17 +1069,26 @@ const soyunma: OrnekDelik = {
 
 // ---------- 15 · Soyunma odasının kapısı (ilk hareketli; bugün sabit): tünelden kapıdan geçip kanadın arkasına ----------
 // Kendi başına çizilir: yerel x 0 … 2 tünel (zemin beton), 2 … 2,2 tünelin duvarı ve kapı, 2,2 … 6,25 oda (karo).
-// Kapı kanadı bugün tam açık durur (sabit); açılıp kapanan kapı sonra (4.9). Delik kanadın arkasındaki köşede.
+// Kapı kanadı bugün yarı açık durur (sabit; Kemal, 1 Aralık 2026); açılıp kapanan kapı sonra (4.9). Delik kanadın arkasındaki köşede.
 export const KAPI_BOY = WMF.minyaturBoy;
 export const KAPI_EN = DENEME.kapiOdaEn;
 const KX = DENEME.kapiDuvarX; // 2,0
 const KX1 = KX + 0.2; // duvarın oda yüzü
 export const KAPI_ACIKLIK: [number, number] = [0.8, 0.8 + DENEME.kapiEn]; // 0,8 … 1,7
-export const KAPI_KANADI: Dikdortgen = { x0: KX1, x1: KX1 + DENEME.kapiEn, z0: KAPI_ACIKLIK[1] - DENEME.kapiKanatKalinlik, z1: KAPI_ACIKLIK[1] };
 export const KAPI_DUVARI = { x0: KX, x1: KX1 };
+// Yarı açık kanat (Kemal, 1 Aralık 2026: hareketli kapı gelene kadar). Açı kapalı hâlden: 0 kapalı, 90 tam açık.
+// Menteşe kasanın oda yanında, açıklığın kanat tarafındaki ucunda; kanat odaya, açıklığın önüne doğru açılır.
+export const KAPI_ACISI = 45;
+export const KAPI_KANAT: { a: N2; b: N2 } = (() => {
+  const t = DENEME.kapiKanatKalinlik;
+  const a: N2 = [KX1 + t / 2, KAPI_ACIKLIK[1] - t / 2];
+  const r = (KAPI_ACISI * Math.PI) / 180;
+  const boy = DENEME.kapiEn - t;
+  return { a, b: [a[0] + boy * Math.sin(r), a[1] - boy * Math.cos(r)] };
+})();
 const bas15: N2 = [0.6, 1.25];
 const cukur15: N2 = [2.65, 2.05];
-const ara15: N2 = [3.7, 1.45];
+const ara15: N2 = [3.6, 0.9]; // kanadın ucunun altından (yarı açık kanat, 1 Aralık)
 
 const kapiDeligi: OrnekDelik = {
   no: 15,
@@ -1089,12 +1109,11 @@ const kapiDeligi: OrnekDelik = {
     { renk: '#C8C0AF', x0: 0, x1: KX, z0: 0, z1: KAPI_EN }, // tünelin zemini (beton)
     { renk: '#F4F1EA', x0: KX1, x1: KAPI_BOY, z0: 0, z1: KAPI_EN }, // odanın karosu
   ],
-  cizgiler: [],
+  cizgiler: [{ a: KAPI_KANAT.a, b: KAPI_KANAT.b, tur: 'kanat' }],
   kutular: [
     { tur: 'tunelDuvar', x0: KX, x1: KX1, z0: 0, z1: KAPI_ACIKLIK[0] },
     { tur: 'tunelDuvar', x0: KX, x1: KX1, z0: KAPI_ACIKLIK[1], z1: KAPI_EN },
     { tur: 'tunelDuvar', x0: -0.2, x1: 0, z0: 0, z1: KAPI_EN }, // tünelin öbür duvarı
-    { tur: 'kanat', ...KAPI_KANADI },
   ],
   yollar: [[bas15, ara15, cukur15]],
   olculer: [
@@ -1105,7 +1124,7 @@ const kapiDeligi: OrnekDelik = {
   etiketler: [
     { n: [1.0, 0.55], metin: 'maket.sema.tunel', hiza: 'orta' },
     { n: [4.6, 0.9], metin: 'maket.sema.soyunmaOdasi', hiza: 'orta' },
-    { n: [2.9, KAPI_ACIKLIK[1] - 0.12], metin: 'maket.sema.kanat', hiza: 'sag' },
+    { n: [(KAPI_KANAT.a[0] + KAPI_KANAT.b[0]) / 2, (KAPI_KANAT.a[1] + KAPI_KANAT.b[1]) / 2 - 0.12], metin: 'maket.sema.kanat', hiza: 'sag' },
     { n: [3.4, 2.0], metin: 'maket.sema.kanadinArkasi', hiza: 'orta' },
     { n: [KX + 0.1, 0.45], metin: 'maket.sema.tunelDuvari', hiza: 'orta' },
   ],

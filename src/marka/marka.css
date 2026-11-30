@@ -1,0 +1,80 @@
+/* MARKA PARÇALARI (Düzada Minigolf Club kiti, sayfa 6). Renkler yalnız jetonlardan (src/marka/tema.ts → CSS değişkenleri).
+   Yazı Poppins (Kemal, 1 Aralık). */
+
+.logo { display: block; flex: none; }
+
+/* Hap düğmeler: dolu lacivert ya da çizgili (krem zemin, lacivert çizgi). Koyu zeminde tersi. */
+.hap {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+  min-height: 42px; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--lacivert);
+  background: var(--lacivert); color: var(--krem); font: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0.01em;
+  cursor: pointer; text-align: center; line-height: 1.15;
+}
+.hap.hap-cizgili { background: transparent; color: var(--lacivert); }
+.hap.hap-kucuk { min-height: 34px; padding: 5px 14px; font-size: 12.5px; width: auto; border-width: 1.6px; }
+.hap.hap-yesil { background: var(--yesil); border-color: var(--yesil); }
+.koyu-zemin .hap { background: var(--krem); color: var(--lacivert); border-color: var(--krem); }
+.koyu-zemin .hap.hap-cizgili { background: transparent; color: var(--krem); }
+
+/* Çift çizgili kart çerçevesi: dışta kalın lacivert, arada krem, içte ince yeşil. */
+.cift-cerceve {
+  border: 3px solid var(--lacivert); border-radius: 20px; background: var(--krem);
+  box-shadow: inset 0 0 0 3px var(--krem), inset 0 0 0 4.5px var(--yesil);
+}
+.cift-cerceve.ince { border-width: 2px; border-radius: 14px; box-shadow: inset 0 0 0 2.5px var(--krem), inset 0 0 0 3.5px var(--yesil); }
+
+/* Flama sekme */
+.flama-sekme {
+  position: relative; display: flex; align-items: center; height: 40px; min-width: 0; padding: 0 0 0 9px;
+  border: 0; background: none; color: var(--lacivert); font: inherit; cursor: pointer;
+}
+.flama-sekme-zemin { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.flama-sekme-zemin path { fill: var(--krem); stroke: var(--lacivert); stroke-width: 1.6; stroke-linejoin: round; }
+.flama-sekme-serit { fill: var(--kiremit); }
+.flama-sekme.secili { color: var(--krem); }
+.flama-sekme.secili .flama-sekme-zemin path { fill: var(--lacivert); }
+.flama-sekme-ic { position: relative; display: flex; align-items: center; gap: 3px; max-width: 68%; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.flama-sekme-nokta { position: absolute; left: 77%; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: var(--kiremit); }
+
+/* Yıldız rozet */
+.yildiz-rozet { flex: none; display: block; }
+.yildiz-rozet .yr-dis { fill: var(--krem); stroke: var(--lacivert); stroke-width: 1.5; }
+.yildiz-rozet .yr-halka { fill: none; stroke: var(--lacivert); stroke-width: 0.9; }
+.yildiz-rozet .yr-yildiz { fill: var(--lacivert); stroke: var(--lacivert); stroke-width: 0.6; stroke-linejoin: round; }
+.yildiz-rozet-yesil .yr-dis { fill: var(--yesil); stroke: var(--yesil); }
+.yildiz-rozet-yesil .yr-halka { stroke: var(--krem); }
+.yildiz-rozet-yesil .yr-yildiz { fill: var(--krem); stroke: var(--krem); }
+.yildiz-rozet-kiremit .yr-yildiz { fill: var(--kiremit); stroke: var(--kiremit); }
+.yildiz-rozet-bos .yr-dis { fill: none; stroke-opacity: 0.28; }
+.yildiz-rozet-bos .yr-halka { stroke-opacity: 0.22; }
+.yildiz-rozet-bos .yr-yildiz { fill: none; stroke-opacity: 0.3; stroke-width: 0.9; }
+
+/* Kurdele başlık */
+.kurdele { position: relative; width: 236px; height: 50px; flex: none; margin: 0 auto; color: var(--krem); }
+.kurdele-zemin { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kurdele-govde, .kurdele-kuyruk { fill: var(--yesil); }
+.kurdele-kivrim { fill: var(--lacivert); }
+.kurdele-cizgi { fill: none; stroke: var(--krem); stroke-width: 1; opacity: 0.85; }
+.kurdele-yazi {
+  position: absolute; left: 14%; right: 14%; top: 13%; height: 46%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ?marka=1 · parçaların tek sayfası */
+.mk-marka { max-width: 480px; min-height: 100dvh; margin: 0 auto; padding: 14px 14px 18px; background: var(--krem); color: var(--lacivert); display: flex; flex-direction: column; gap: 10px; font-family: 'Poppins', system-ui, sans-serif; overflow: auto; touch-action: pan-y; }
+.mk-marka section { display: flex; flex-direction: column; gap: 8px; }
+.mk-marka h2 { margin: 0; font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.7; }
+.mk-marka-logolar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 1.5px solid var(--lacivert); border-radius: 14px; }
+.mk-marka-logolar.koyu { background: var(--lacivert); }
+.mk-marka-renkler { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.mk-marka-renkler div { display: flex; flex-direction: column; gap: 2px; font-size: 10.5px; font-weight: 600; }
+.mk-marka-renkler i { height: 40px; border-radius: 8px; border: 1.5px solid var(--lacivert); }
+.mk-marka-renkler small { font-weight: 400; opacity: 0.7; }
+.mk-marka-ikonlar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px 4px; }
+.mk-marka-ikonlar div { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9px; text-align: center; }
+.mk-marka-sekmeler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mk-marka-iki { display: grid; grid-template-columns: 1fr 110px; gap: 10px; }
+.mk-marka-haplar { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; align-content: center; }
+.mk-marka-kart { display: flex; align-items: flex-end; justify-content: center; padding: 10px; min-height: 130px; }
+.mk-marka-rozetler { display: flex; justify-content: space-around; }

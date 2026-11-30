@@ -6,7 +6,8 @@
 
 **Proje:** Minigolf (Kems Company). Çalışma adı: depo "minigolf", KKM'de "Mini Golf Duzada"
 (Kemal'in yazdığı hâliyle; oyun içinde ve belgelerde yazım Düzada). **Oyunun adı: Düzada Minigolf Club** (karar: Kemal,
-29 Kasım 2026); depo adı "minigolf" çalışma adı olarak kalır. Logo yok (konuşulacak).
+29 Kasım 2026); depo adı "minigolf" çalışma adı olarak kalır. Logo ailesi ve marka kiti: `docs/marka/` (1 Aralık 2026); arayüzdeki
+uygulaması 5.3.
 **Depo:** `hkemal94/minigolf` · **Yol haritası:** `docs/yol-haritasi.md` · **Delik şeması:**
 `docs/plan/stadyum-delik-plani.svg` (öneri; önizlemesi `docs/plan/plan-onizleme.png`, 4. bölümde).
 **Ekran maketleri:** `docs/ekranlar/` (öneri; 11. bölüm).
@@ -37,6 +38,16 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **1 Aralık (Kemal; kesin): PR #19'un 11 sorusu cevaplandı** (7. bölüm). Değişen: **13'te bankların altı açık** (top altından
+  geçer, yalnız ayaklar engel; 9'daki gibi), **15'te kapı yarı açık** (hareketli kapı gelene kadar). Şimdiki hâliyle onaylanan: 12'de
+  tünel tribünün ortasında, üstü açık; 16'da direkler böyle, engel kayan blok; 17 duvarın içinde, direğin önünde; 18'de delik orta
+  noktanın kendisi; kapalı tribünün tamamında tek tek koltuk; hareketli engeller Kemal denedikten sonra tek tek (15, 16, 17, 18);
+  par kuralı kalır (kolay 2, orta 3, zor 4). Eski 4.5 kalktı; geçerli tarif 4.8.
+- **1 Aralık (Kemal; kesin): marka kiti arayüze uygulanır** ("Bunu oyuna uygulat bakalım"). Yalnız görünüm: oynanış, fizik,
+  turlar, delikler, sıralama değişmez. Logo tek renk (açık zeminde lacivert, koyu zeminde krem), logoda bayrak yok; renk
+  sürümleri sonra. Palet: lacivert `#0E1C4F`, krem `#F3EFE8`, golf yeşili `#16432A`, kiremit `#F26B6F` (az).
+  **Yazı tipi: Poppins (Kemal, 1 Aralık)**: "Yazı tiplerini değiştirme, UI ve logo işine özen göster, Poppins ile devam
+  edebiliriz." Kitteki el yazısı başlık yazı tipi eklenmez; logonun yazısı logonun kendisidir (SVG). Uygulama: 5.3 (öneri, PR).
 - **29 Kasım (Kemal; kesin): oyunun adı Düzada Minigolf Club** (Düzada ü ile, Minigolf bitişik). Ana ekranda ve
   maketteki yer tutucunun yerine bu ad yazar (iki dilde aynı); sayfa başlığı da. Depo adı "minigolf" kalır. Logo yok; arayüzün
   tarzı ve renkleri değişmedi (Kemal: önce ekranlar netleşecek).
@@ -424,7 +435,7 @@ Kullanılmayan parça: B ucundaki ceza sahası ve kale (yedek; Kemal isterse bir
   arkasındaki deliğe; kapalı bölüm ilk kez) · 11 orta (dar pist ışık direğinin çevresinde genişler; dibinde kum, kum ilk kez).
   9'daki nefesten sonra iki orta delik, ardından 12 nefes (eski dalga). Etiketler 4.4'teki dalgayla aynı.
 - **Adım 4–5 sonrası 12–18 (29 Kasım; öneri):** 12 kolay (nefes; çimden hafif kıvrımla tünele) · 13 zor (soyunma odası; dolaplar
-  ve altı kapalı banklar, dar geçit) · 14 zor (değişmedi) · 15 orta (kapıdan geçip kanadın arkasına; kanat bugün sabit) · 16 zor (üst
+  ve altı açık banklar (1 Aralık), dar geçit) · 14 zor (değişmedi) · 15 orta (kapıdan geçip kanadın arkasına; kanat bugün sabit, yarı açık) · 16 zor (üst
   sıra; kayan blok bugün sabit, iki yanında dar boşluk) · 17 orta (nefes; duvarın dibinde L, kol bugün sabit) · 18 zor ("en zor";
   final, kol ve blok bugün sabit). Etiketler 4.4'teki dalgayla aynı; 18'in "en zor"u etikette "zor" (par kuralı kolay/orta/zor).
   Hareketli engeller gelince 15–18 zorlaşır; dalga o zaman yeniden bakılır.
@@ -433,186 +444,10 @@ Kullanılmayan parça: B ucundaki ceza sahası ve kale (yedek; Kemal isterse bir
   kapalı bölüm (10), kum (11), tünel (12), dağınık engel (13), su (14), hareketli: kapı (15),
   kayan blok (16), dönen kol (17).
 
-### 4.5 Delikler
+### 4.5 (kalktı)
 
-> **18 Kasım (Kemal):** bu bölümdeki delikler eski dildedir (jenerik pist, ölçeksiz). **29 Kasım: 18 deliğin hepsinin yeni
-> hâli 4.8'de** (geçerli olan odur; 10 ve 11 adım 3'te, 12, 13, 15 adım 4'te, 16, 17, 18 adım 5'te). 4.9'da "18 delik bitince 4.5
-> ve eski kartlı şema yenisiyle değişir" yazıyordu; şemanın kartları yenilendi, bu bölüm kayıt olarak duruyor (kalkması soru, 7. bölüm).
-> 6. delikteki eski "rampa" fikri kalktı: tribünün önünde eğim yok (model); eğim 8. delikte köprüyle gelir.
-
-Her delik aynı sırayla: yer (modelin hangi parçası) · standın yerleşimi · pist biçimi · engeller ·
-zorluk · öğretir · deneme notu. Hepsi **Öneri**.
-
-**1 · Orta yuvarlak**
-- Yer: çim saha, orta yuvarlak (modelde var).
-- Standın yerleşimi: pist orta çizgiye dik, orta yuvarlağın üstünden geçer; iki tribün iki yanda dekor.
-- Pist: düz, kısa.
-- Engeller: yok. Saha çizgileri yalnız çizgi.
-- Zorluk: en kolay.
-- Öğretir: çek-bırak ve nişan çizgisi.
-- Deneme notu: delik dikey ekranda tek bakışta sığıyor mu; başparmakla çekmek rahat mı; geri al
-  çalışıyor mu. Kamera açısı, güç-çekme oranı: DENEME.
-
-**2 · Kenar çizgisi**
-- Yer: çim saha, açık tribün tarafındaki kenar çizgisi, A yarısı (modelde var).
-- Standın yerleşimi: pist kenar çizgisine paralel; bir yanında saha, öbür yanında toprak koridor.
-- Pist: uzun, düz.
-- Engeller: yok; yalnız kenar bantları.
-- Zorluk: kolay.
-- Öğretir: güç ayarı.
-- Deneme notu: uzun pist tek ekrana sığıyor mu (sığmazsa kısalır, tek ekran kuralı önde).
-
-**3 · Kale (A ucu)**
-- Yer: A ucundaki ceza sahası ve kale (modelde var).
-- Standın yerleşimi: pist ceza sahasından kaleye; delik kalenin içinde.
-- Pist: düz, sonunda dar geçit.
-- Engeller: iki kale direği (geçit), kale ağı (deliğin arkasında yumuşak duvar, topu sektirmeden durdurur).
-- Zorluk: kolay.
-- Öğretir: dar aralıktan geçirmek.
-- Deneme notu: direkten sekme doğal mı; ağ yumuşak durduruyor mu. Geçit genişliği: DENEME.
-
-**4 · Köşe (A ucu)**
-- Yer: A ucunda, açık tribün tarafındaki saha köşesi (köşe bayrağı eklenecek).
-- Standın yerleşimi: pist kenar çizgisi boyunca gider, köşede döner.
-- Pist: L.
-- Engeller: köşe bayrağı direği, dönüşün köşesinde (kestirmeyi kapatır).
-- Zorluk: orta.
-- Öğretir: banttan sektirme.
-- Deneme notu: bant topu tahmin edilir açıyla veriyor mu; nişan çizgisi sekmeyi göstersin mi (DENEME, karar Kemal'in).
-
-**5 · Penaltı noktası (nefes)**
-- Yer: A ucundaki ceza sahası, penaltı noktası (eklenecek küçük işaret).
-- Standın yerleşimi: kısa pist penaltı noktasından kaleye doğru.
-- Pist: kısa, düz.
-- Engeller: yok.
-- Zorluk: kolay.
-- Öğretir: yeni şey yok; tek vuruşla bitirme, nefes.
-- Deneme notu: fazla mı kolay, sıkıcı mı.
-
-**6 · Açık tribün önü, rampa**
-- Yer: açık tribünün önü, sahayla ilk sıra arası (modelde var).
-- Standın yerleşimi: pist sahadan başlar, rampayla tribünün ilk sırasının hizasına çıkar.
-- Pist: düz, ortada yukarı rampa.
-- Engeller: rampa (klasik); tribünün önü pistin bir kenarı.
-- Zorluk: orta.
-- Öğretir: yokuş yukarı vurmak; az güç topu geri getirir.
-- Deneme notu: izometrik açıda rampa "yukarı" okunuyor mu; top geri kayıp başlangıca dönüyor mu. Eğim: DENEME.
-
-**7 · Açık tribün sıraları**
-- Yer: açık tribünün sıraları (modelde var).
-- Standın yerleşimi: pist üst sıradan aşağı, sıraların üstüne kurulmuş.
-- Pist: basamaklı iniş.
-- Engeller: sıralar (basamak); iki sırada oturak parçası pistin bir yanını kapatır.
-- Zorluk: orta.
-- Öğretir: inişte gücü azaltmak.
-- Deneme notu: basamak yüksekliği izometrik açıda görünüyor mu; top basamakta takılıyor mu. Basamak
-  sayısı modelin sıra sayısına bağlı; yükseklik DENEME.
-
-**8 · Koridor köprüsü**
-- Yer: açık tribünün B ucuna yakın ucu ve arkasındaki duvar içi toprak koridor (modelde var).
-- Standın yerleşimi: pistin bir parçası tribünün ucunda, öbür parçası koridorun karşı yanında; arada
-  koridor boşluğu, üstünde dar köprü.
-- Pist: iki parça, ortada köprü.
-- Engeller: köprü (klasik). Köprüden düşen top dışarı kaçmış sayılır (DENEME).
-- Zorluk: zor.
-- Öğretir: düz ve kararlı vuruş.
-- Deneme notu: köprü tek elle vurulabilir genişlikte mi; düşmek kızdırıyor mu. Genişlik: DENEME.
-
-**9 · Duvar içi koridor (nefes)**
-- Yer: açık tribün tarafında, B ucuna doğru giden toprak koridor (modelde var).
-- Standın yerleşimi: pist koridor boyunca; bir yanı taş duvar, öbür yanı saha.
-- Pist: geniş, kısa.
-- Engeller: ortada tek sade blok; duvar bant gibi.
-- Zorluk: kolay.
-- Öğretir: yeni şey yok; sektirmenin rahat tekrarı.
-- Deneme notu: duvarın arkasında ufuk ve zeytinlik görünüyor mu, ekranı kalabalık yapıyor mu.
-
-**10 · Kulüp binası**
-- Yer: B ucundaki, açık tribün tarafındaki köşede kiremit çatılı kulüp binası (modelde var). **Karar (Kemal,
-  16 Kasım)**: ~~delik binanın önünde ve saçağının altında~~. **Karar (Kemal, 19 Kasım):** delik kulüp
-  binasının **sundurmasının altında** (saha yüzünde, 2 m direkli sundurma).
-- Standın yerleşimi: ~~pist binanın önünden geçer; bir bölümü saçağın altında~~ pist sundurmanın altında;
-  ayrıntısı adım 3'te çizilir (4.9).
-- Pist: düz, ortası üstü kapalı.
-- Engeller: ~~saçak~~ sundurma (pistin bir bölümü üstü kapalı, top kısa bir an görünmez; sundurmayla
-  yeniden bakılacak, adım 3); binanın duvarı bant; ~~sundurmanın direkleri (öneri)~~ **Karar (Kemal, 22 Kasım):** sundurmanın
-  direkleri engeldir: top direğe çarpıp seker.
-- Zorluk: orta.
-- Öğretir: görünmeyen bölümden geçirmek.
-- Deneme notu: kapalı bölümde top saydam mı görünsün, hiç mi görünmesin: DENEME.
-
-**11 · Işık direği, kum**
-- Yer: B ucunda, kapalı tribün tarafındaki köşe; ışık direğinin dibi, toprak koridor (modelde var).
-- Standın yerleşimi: dar pist koridor boyunca; direk pistin kenarında.
-- Pist: dar, ortası genişleyen.
-- Engeller: direğin dibinde kum tuzağı (klasik; toprak yolun kumu), topu yavaşlatır; direğin gövdesi.
-- Zorluk: orta.
-- Öğretir: kumda fazla güç gerekir.
-- Deneme notu: kum ekranda ayırt ediliyor mu; kumdan çıkış adil mi. Yavaşlatma: DENEME.
-
-**12 · Oyuncu tüneli (nefes)**
-- Yer: oyuncu tüneli (**modelde yok, eklenecek**). **Karar (Kemal, 16 Kasım)**: kapalı tribünün altından sahaya açılır.
-- Standın yerleşimi: pist tünelin içinde, saha kenarından tribün altına.
-- Pist: uzun, tek hafif kıvrım; tünel duvarları bant.
-- Engeller: tünelin kendisi (klasik).
-- Zorluk: kolay.
-- Öğretir: yeni şey yok; sahadan içeri geçişin anı.
-- Deneme notu: tünel içi okunur mu (ışık); tavan pisti kapatıyorsa saydam olsun mu: DENEME.
-
-**13 · Soyunma odası**
-- Yer: soyunma odası (**modelde yok, eklenecek**). **Karar (Kemal, 16 Kasım)**: kapalı tribünün altı.
-- Standın yerleşimi: pist odanın zemininde; duvar boyunca dolaplar, ortada banklar.
-- Pist: geniş, dağınık engelli.
-- Engeller: banklar (ortada), dolaplar (kenarda, bant gibi).
-- Zorluk: zor.
-- Öğretir: birden çok engel arasından yol bulmak.
-- Deneme notu: bank ayakları topu takmamalı; delik bankın arkasında görünmez olmamalı.
-
-**14 · Duşlar, su**
-- Yer: soyunma odasının duş bölümü, kapalı tribünün altı (**modelde yok, eklenecek**).
-- Standın yerleşimi: pist duş bölümünün zemininde.
-- Pist: düz; ortasında su birikintisi, bir yanında dar kuru yol.
-- Engeller: su tuzağı (klasik); suya düşen top dışarı kaçmış sayılır (DENEME).
-- Zorluk: zor.
-- Öğretir: sudan kaçmak; dar ve güvenli yolu seçmek.
-- Deneme notu: su açıkça "girme" diyor mu; kuru yolun genişliği: DENEME.
-
-**15 · Soyunma odası kapısı (ilk hareketli)**
-- Yer: soyunma odasının tünele açılan kapısı (**modelde yok, eklenecek**).
-- Standın yerleşimi: pist kapının iki yanında; kapıdan geçer.
-- Pist: düz.
-- Engeller: açılıp kapanan kapı (hareketli; yavaş, tek).
-- Zorluk: orta.
-- Öğretir: zamanlama.
-- Deneme notu: kapının hızı ve açık kalma süresi: DENEME; oyuncu bekleyebildiğini anlıyor mu.
-
-**16 · Kapalı tribün**
-- Yer: kapalı tribünün sıraları, çatının altı (modelde var).
-- Standın yerleşimi: geniş pist sıralar boyunca, çatı direklerinin arasında.
-- Pist: geniş, düz.
-- Engeller: çatıyı taşıyan direkler (yerin eşyası); ortada sağa sola kayan blok (hareketli, klasik).
-- Zorluk: zor.
-- Öğretir: kayan engeli direklerin arasından zamanlamak.
-- Deneme notu: çatı pisti kapatıyor mu (kapatıyorsa saydam: DENEME); bloğun hızı: DENEME.
-
-**17 · Bayrak direği (nefes)**
-- Yer: A ucunda, kapalı tribün tarafındaki kompleks köşesi; duvarın dibindeki bayrak direği (modelde var).
-- Standın yerleşimi: L pist köşeyi döner; bayrak direği dönüşte.
-- Pist: L.
-- Engeller: bayrak direğinin dibinde yavaş dönen kol (hareketli, klasik).
-- Zorluk: orta.
-- Öğretir: dönen engelde boşluğu kollamak; finalden önce nefes.
-- Deneme notu: kolun hızı: DENEME; kol bandın sekmesini bozuyor mu.
-
-**18 · Final: orta yuvarlak**
-- Yer: çim saha, orta yuvarlak; tur başladığı yerde biter (modelde var).
-- Standın yerleşimi: pist orta yuvarlağın üstünde, 1. delikten geniş.
-- Pist: geniş, iki bölümlü.
-- Engeller: ortada dönen kol, deliğin önünde kayan blok (iki hareketli birlikte).
-- Zorluk: en zor.
-- Öğretir: öncekilerin hepsi; iki zamanlamayı sıraya koymak.
-- Deneme notu: iki hareketli birlikte haksız mı geliyor; geri al burada ne kadar kullanılıyor (veri
-  yok, denemede bakılır).
+Eski delik tarifi ve kartlı şema 1 Aralık 2026'da kalktı (Kemal: "4.5 kalksın, geçerli tarif 4.8"); eski hâli git geçmişinde.
+Her deliğin geçerli tarifi 4.8'de.
 
 ### 4.6 Oda oda deneme sırası
 
@@ -718,7 +553,7 @@ Adım 4 ve 5'te eklenen DENEME değerleri (29 Kasım; hepsi `olculer.ts` → `DE
 basamaktan), duvarı (0,25), sahadan gelen kolun açısı (30°) ve boyu (4,0), deliğin tünelin ucuna uzaklığı (0,7), soyunma odasının
 kapısının tüneldeki yeri; 13'te odanın eni (4,0; boyu 6,25 WMF), dolapların derinliği (0,5) ve boyu (1,8), bankların yeri, eni (0,4) ve
 boyu (0,45), aralarındaki geçit (0,7), kapının eni (0,9); 15'te çizilen yerin eni (2,4), kapının açıklığı (0,9), kanadın kalınlığı
-(0,04) ve sabit duruşu (tam açık); 16'da kayan bloğun ölçüsü (0,5 × 0,4 × 0,25) ve yeri, deliğin yeri; 17'de pistin duvarın içinde
+(0,04); sabit duruşu yarı açık (karar, Kemal 1 Aralık); 16'da kayan bloğun ölçüsü (0,5 × 0,4 × 0,25) ve yeri, deliğin yeri; 17'de pistin duvarın içinde
 oluşu, kolun göbeği ve boyu (0,6), eğik kenar (0,6); 18'de pistin eni (2,5), kolun boyu (1,9) ve başlangıca uzaklığı (4,55), bloğun
 ölçüsü (0,6 × 0,25 × 0,25) ve deliğe uzaklığı (0,6). Kapalı tribündeki koltuklar 7. delikteki ölçülerle (DENEME).
 
@@ -937,7 +772,8 @@ modelinin dosyası değişmedi. Hareketli engel yok.
 **Adım 4 (29 Kasım; öneri, Kemal görmedi): 12, 13, 15.** Yer kapalı tribünün altı (karar, Kemal 16 Kasım). Tünel, soyunma odası
 ve kapı **modelde yok, kodla çizildi**; stat modelinin dosyası değişmedi. Tünel stadın içinde çizilir (tribünün basamakları ve orta
 merdiven geçtiği yerde kesilir); soyunma odası ve kapı 14'teki duşlar gibi kendi başına çizilen odalardır. 15'teki kapı hareketli
-engeldir: bugün sabit hâli (tam açık), açılıp kapanan kapı sonra (4.9).
+engeldir: bugün sabit hâli (yarı açık, 45°; Kemal, 1 Aralık), açılıp kapanan kapı sonra (4.9). Adım 4 ve 5'in yerleri, tünelin açık
+üstü, kapalı tribündeki koltuklar ve hareketli engellerin sırası Kemal onayladı, 1 Aralık (7. bölüm).
 
 **12 · Oyuncu tüneli (nefes)** · zemin: çim, toprak, tünelin betonu · zorluk: kolay
 - Yer: kapalı tribünün ortası, orta çizginin hizası; tünel iki yedek kulübesinin (model) arasından sahaya açılır, tribünün altına
@@ -957,17 +793,20 @@ engeldir: bugün sabit hâli (tam açık), açılıp kapanan kapı sonra (4.9).
 - Yer: kapalı tribünün altı (karar); oda kendi başına çizilir. Kapı tünelden (kapalı), uzak uçta duşlara geçit (görüntü).
 - Ölçü: oda 6,25 m (minyatür norm pist boyu, WMF) × 4,0 m (DENEME). İki uzun duvar boyunca dolaplar (derinlik 0,5; DENEME): önleri
   kenar gibi seker, aradaki pist 3,0 m.
-- Eşya: altı kapalı ahşap banklar (DENEME; top altından geçmez): biri ortada odanın boyunca (2,0 m), ikisi deliğin önünde enine,
-  aralarında 0,7 m geçit.
-- Bulmaca: ortadaki bank düz yolu keser; deliğin önündeki banklar dar geçit bırakır. Önerilen yol: dolapların önünden sekip
-  ortadaki bankın ucuna, sonra geçitten deliğe. Tek vuruşluk yol hesapta yok.
+- Eşya: ahşap banklar (yerleri ve ölçüleri DENEME): biri ortada odanın boyunca (2,0 m), ikisi deliğin önünde enine, aralarında 0,7 m
+  geçit. **Altları açık** (Kemal, 1 Aralık: 9. delikteki gibi): top oturağın altından geçer; yalnız uçlardaki ayaklar (0,05 m, ucundan
+  0,1 m içeride, bütün derinlik boyunca; 9. delikteki bankla aynı ölçü, DENEME) engel.
+- Bulmaca: ortadaki bankın ayakları ve deliğin önündeki bankların ayakları yolu keser; geçit ya da bankların altı açık. Önerilen
+  yol: dolapların önünden sekip geçitten deliğe; ayağa çarpmadan bankın altından da geçilir. Altlar açılınca bot tek vuruşta
+  soktu (önce 2; bot kusursuz oynar, 1 Aralık).
 - Öğretir: birden çok engel arasından yol bulmak.
-- Deneme notu: geçit adil mi; bankların altı kapalı mı olsun (soru).
+- Deneme notu: geçit adil mi; açık altla delik fazla kolaylaştı mı.
 
 **15 · Soyunma odasının kapısı (ilk hareketli; bugün sabit)** · zemin: tünelin betonu ve odanın karosu · zorluk: orta
 - Yer: soyunma odasının tünele açılan kapısı (modelde yok). Çizilen yer 6,25 × 2,4 m: 2,0 m tünel (12'deki tünelin eni), 0,2 m
   tünelin duvarı ve kapı, gerisi oda.
-- Ölçü: kapının açıklığı 0,9 m (DENEME). Kanat bugün tam açık durur (sabit); açılıp kapanan kapı sonra (hareketli engel, 4.9).
+- Ölçü: kapının açıklığı 0,9 m (DENEME). Kanat bugün **yarı açık** durur (45°, kapalı hâlden; Kemal, 1 Aralık), sabit; açılıp
+  kapanan kapı sonra (hareketli engel, 4.9).
   Kiremit kenar açık yanlarda (tünel iki yana, oda bir yana devam eder).
 - Bulmaca: delik kanadın arkasındaki köşede, kapıdan görünmez. Önerilen yol: kapıdan geçip kanadın ucunu aşmak, sonra kanadın
   arkasına dönmek (iki vuruş).
@@ -1056,7 +895,7 @@ Delikler yere göre toplandı; turun sırası (1–18) değişmez.
 
 Toplam 4 + 3 + 2 + 3 + 3 = 15 delik; adım 5'ten sonra 18 deliğin hepsi yeni dille (29 Kasım). Her delikte: gerçek ölçü, yerin kendi zemini, kiremit ince kenar, yerin
 şekli ve eşyasıyla kurulan bulmaca; kaynağı olmayan değer DENEME. 4.4'teki zorluk dalgası her adımda o
-deliklere göre yeniden yazılır. 18 delik bitince 4.5 ve eski kartlı şema (4. bölümün eki) yenisiyle değişir.
+deliklere göre yeniden yazılır. Eski 4.5 1 Aralık'ta kalktı (Kemal); geçerli tarif 4.8.
 
 ## 5. Ses ve görsel dil
 
@@ -1086,6 +925,31 @@ deliklere göre yeniden yazılır. 18 delik bitince 4.5 ve eski kartlı şema (4
 **Karar (Kemal, 19 Kasım):** görsel dil **dokulu gerçekçi**: çim, beton, ahşap dokuları; gerçekçi ışık ve gölge;
 gamzeli golf topu; gerçek ağ. Low-poly önerisinin yerine geçer. Doku kaynağı: Poly Haven ve ambientCG (CC0).
 Oynanabilir prototipteki uygulaması: 6.4 "Görünüş". İllüstratör denemesi kararı (yukarıda) geçmiş olarak durur.
+
+### 5.3 Arayüz: marka kiti (1 Aralık 2026; öneri, `ajans/marka-arayuz`)
+
+Karar (Kemal, 1 Aralık): kit (`docs/marka/`) arayüze uygulanır; yalnız görünüm. **Yazı tipi: Poppins (Kemal, 1 Aralık)**;
+yeni yazı tipi yok. Hedef görünüm kitin sayfaları: 07 telefon ana ekranı, 08 skor kartı, 06 arayüz parçaları, 05 ikonlar.
+
+- **Renkler tek yerde:** `src/marka/tema.ts` (palet, tonlar, logo rengi). Açılışta CSS değişkenleri olarak yazılır
+  (`--lacivert`, `--krem`, `--yesil`, `--kiremit` …); stil dosyaları yalnız bunları kullanır. 3B sahnenin arayüz renkleri de
+  buradan (`src/sahne/renkler.ts`). Renk sürümleri gelince yalnız bu dosya değişir. Sahnenin görünüşü değişmedi.
+- **Logo ailesi** bileşen (`src/marka/Logo.tsx`): yazı logosu, DMC monogramı (v3), flama, mühür. Şekiller SVG dosyalarından
+  aynen (`src/marka/logoYollari.ts`, `scripts/logo-yollari.py` üretir); renk dışarıdan (açık zeminde lacivert, koyu zeminde krem).
+- **12 ikon** kodla çizildi (`src/marka/Simge.tsx`; ince çizgi, yuvarlak uç): ana sayfa, ayarlar, oyna, turlar (pusula), pullar,
+  bayrak, top, yıldız, kupa, kilit, duraklat, harita. Kullanıldıkları yer: oyunda ana ekrana dönüş (ana sayfa), oyundaki ayar
+  düğmesi (ayarlar), Oyna ve Başla (oyna), tur kartı (turlar), Pullar kutusu (pullar), Ayın turu kutusu ve "Deliğe bak"
+  (bayrak), vuruş sayacı (top), yıldız rozetleri (yıldız), tur sonu başlığı (kupa), kilitli turlar (kilit), "Delik seç"
+  (harita). **Duraklat** oyunda kullanılmadı: oyunda duraklatma yok (ikon hazır).
+- **Parçalar** (`src/marka/Parcalar.tsx`, `marka.css`): flama sekmeler (alt menü; seçili olan dolu lacivert, kiremit şerit),
+  dolu ve çizgili hap düğmeler, çift çizgili kart çerçevesi (dışta lacivert, içte ince yeşil), yıldız rozetler (kazanılan yıldız
+  yeşil rozet), kurdele başlık (alt ekranlar ve delik sonu).
+- **Ekranlar:** ana ekran kitin telefon sayfasına yakın (krem zemin, çift çerçeve, yazı logosu, 3B stat vitrini, tur kartı,
+  Oyna ve Delik seç hap düğmeleri, Ayın turu ve Pullar kutuları, alt menüde dört flama sekme: Oyna, Turlar, Pullar, Ayarlar).
+  Delik listesi, Turlar, Pullar, Ayarlar: başta kurdele ve DMC monogramı; delik listesi skor kartı gibi (yeşil baş satır).
+  Oyun içi: künye, plan, "Deliğe bak", alt şerit aynı dille. Delik sonu: çift çerçeveli kart, kurdele, yıldız rozetleri. Tur
+  sonu: **skor kartı** (solda flama, ortada yazı logosu, sağda mühür; DELİK, PAR, VURUŞ, YILDIZ tablosu, TOPLAM).
+- Parçaların hepsi tek sayfada: `?marka=1` (oyunun bir ekranı değil, bakmak için).
 
 ## 6. Teknik, kapsam ve ilk sürüm
 
@@ -1479,8 +1343,10 @@ değişti; tur sonunda "Bu turda 18 / 18 delik oynandı." yazar. Hareketli engel
 engel bugün sabit" yazar.
 - **12 · tünel:** sahayı saran çim, toprak şerit, tünelin zemini beton; tünelin duvarları (betondan sekme, 0,4) kenar gibi; kenar yalnız
   sahadaki kolda. Tribünün basamakları ve yedek kulübeleri tünelin dışında çarpışan kutu (oyun alanının dışı).
-- **13 · soyunma odası:** zemin karo; dolapların önü (sekme 0,6, direkle aynı) ve altı kapalı banklar (0,5, eşya gibi) engel; kapı kapalı.
-- **15 · kapı:** tünelin parçası beton, oda karo; tünelin duvarı ve açıklık; kanat (0,5) bugün sabit. Açık yanlarda kiremit kenar.
+- **13 · soyunma odası:** zemin karo; dolapların önü (sekme 0,6, direkle aynı) engel; banklar (1 Aralık) altı açık: oturak 0,40–0,45 m'de
+  (0,5, eşya gibi), uçlardaki ayaklar direk gibi (0,6); kapı kapalı.
+- **15 · kapı:** tünelin parçası beton, oda karo; tünelin duvarı ve açıklık; kanat (0,5) bugün sabit, yarı açık (45°, eğik ince
+  duvar; 1 Aralık). Açık yanlarda kiremit kenar.
 - **16 · kapalı tribün:** üst sıra (y 4,2) beton; arka duvar; alt sıra 0,42 m aşağıda: oraya düşen top dışarı. Kayan blok (kenar gibi,
   0,72) bugün sabit.
 - **17 · bayrak direği:** zemin toprak; taş duvar (0,4) ve kapının taş ayağı; dönüşteki kol ve göbeği (0,6) bugün sabit.
@@ -1491,7 +1357,7 @@ engel bugün sabit" yazar.
 |---|---|---|
 | Par: delik 12 · 13 · 15 · 16 · 17 · 18 | 2 · 4 · 3 · 4 · 3 · 4 | aynı kural (`PUAN.parZorluk`); 18'in "en zor"u "zor" sayıldı; ekranda "deneme" yazar |
 | Sekmeler | yukarıda | hepsi var olan değerlerden (`FIZIK`); yeni değer yok |
-| Hareketli engeller | sabit | kapı tam açık, blok ortada, kollar sabit açıda; hız ve süre sonra |
+| Hareketli engeller | sabit | kapı yarı açık (1 Aralık), blok ortada, kollar sabit açıda; hız ve süre sonra |
 
 **Nasıl denendi:** `scripts/delik-bot.mjs` telefon boyutunda (390 × 844), dokunmatik olarak ana ekranı ("Oynanabilir: 18 / 18"), delik
 listesini (18 delik, hepsi oynanır), tek deliği (5) ve "Oyna" ile 18 deliğin hepsini gerçek parmak hareketiyle oynadı, tur sonu listesine
@@ -1545,29 +1411,22 @@ kamera ve güç PR'ında geliyor.
 
 Kemal'in kararını bekleyenler.
 
-- **Yeni oynanan deliklerin par'ı** (29 Kasım; 6.4 "Ana ekran ve on delik"): şimdi DENEME, aynı kuralla (2 → 3, 4 → 4, 5 → 2,
-  6 → 3, 8 → 4, 9 → 2, 14 → 4; PR #17 ile 10 → 3, 11 → 3; adım 4–5 ile 12 → 2, 13 → 4, 15 → 3, 16 → 4, 17 → 3, 18 → 4). Seçenekler:
-  (a) bu kural kalsın, (b) Kemal oynadıktan sonra delik delik söyler.
-- **Adım 4 ve 5'in soruları** (29 Kasım; 4.8). Her soruda önerilen ilk sırada; oyunda şimdilik (a) kurulu.
-  1. **12. delikte tünelin yeri:** (a) kapalı tribünün tam ortası, orta çizginin hizası, iki yedek kulübesinin arası (orta merdiven
-     orada kesilir); (b) bir yedek kulübesinin yanında, merdiven kalır; (c) tribünün bir ucunda.
-  2. **Tünelin üstü:** (a) açık, içi görünsün (14'teki kesik duvarlar gibi); (b) yarı saydam tavan (10'daki çatı gibi); (c) kapalı
-     tavan, top içindeyken engel şeffaflığı (6.4).
-  3. **13. delikte bankların altı:** (a) kapalı, top altından geçmez; (b) açık, top altından geçer, yalnız ayaklar engel (9'daki gibi).
-  4. **15. delikte kapının bugünkü sabit hâli:** (a) tam açık, delik kanadın arkasında; (b) yarı açık (45°); (c) hareketli kapı
-     gelene kadar kapı hiç çizilmesin.
-  5. **16. delikte çatının direkleri:** modelde arka duvarın üstündeler, topun yolunda değiller (eski tarif "direkler engel"
-     diyordu). (a) böyle kalsın, engel kayan blok; (b) modele sıraların arasına direk eklensin (3B iş).
-  6. **17. deliğin yeri:** bayrak direkleri modelde duvarın dışında; dışarısı arka planda sokak ve evler. (a) pist duvarın içinde,
-     direğin tam önünde (direk duvarın ardından görünür); (b) bayrak direği modelde duvarın içine taşınsın, kol direğin dibine (3B
-     iş); (c) pist duvarın dışında (arka plandaki sokak ve evle çakışır).
-  7. **18. delikte delik:** (a) orta noktanın kendisi; (b) orta noktadan 1–2 m önde (nokta yalnız işaret).
-  8. **Kapalı tribünde tahta yerine koltuk:** 12 ve 16'da bütün kapalı tribüne tek tek koltuk çizildi (Kemal, 18 Kasım: tribünde tahta
-     yerine koltuk). (a) böyle; (b) yalnız pistin yanında, öbür yerde modelin tahtaları.
-  9. **Hareketli engellerin sırası:** (a) Kemal bu PR'ı denedikten sonra tek tek: 15 (kapı), 16 (blok), 17 (kol), 18 (ikisi); (b)
-     dördü tek PR'da.
-  10. **4.5 ve eski kartlı şema:** 4.9'da "18 delik bitince yenisiyle değişir" yazıyor. (a) 4.5 kalksın, geçerli tarif 4.8 (şemanın
-      kartları yenilendi); (b) kayıt olarak kalsın.
+- ~~Yeni oynanan deliklerin par'ı~~ Cevaplandı (Kemal, 1 Aralık; PR #19'un soruları): **(a) kural kalsın**: kolay 2, orta 3, zor 4
+  (2 → 3, 4 → 4, 5 → 2, 6 → 3, 8 → 4, 9 → 2, 10 → 3, 11 → 3, 12 → 2, 13 → 4, 14 → 4, 15 → 3, 16 → 4, 17 → 3, 18 → 4). Seçilmeyen: (b) delik
+  delik. Oyunda par'ın yanındaki "deneme" işareti bu PR'da duruyor (Kems'e iletildi: onaylandığı için kalkabilir, ayrı küçük iş).
+- ~~Adım 4 ve 5'in soruları~~ Cevaplandı (Kemal, 1 Aralık; PR #19). İkisi değişti, öbürleri şimdiki hâliyle onaylandı:
+  1. ~~12. delikte tünelin yeri~~ **Kemal onayladı, 1 Aralık:** (a) kapalı tribünün ortası, orta çizginin hizası, iki yedek kulübesinin arası.
+  2. ~~Tünelin üstü~~ **Kemal onayladı, 1 Aralık:** (a) açık, içi görünür.
+  3. ~~13. delikte bankların altı~~ **Değişti (Kemal, 1 Aralık): (b) açık**; top oturağın altından geçer, yalnız uçlardaki ayaklar
+     engel (9. delikteki gibi). Oyunda uygulandı (4.8, 6.4; öneri, `ajans/marka-arayuz`).
+  4. ~~15. delikte kapının sabit hâli~~ **Değişti (Kemal, 1 Aralık): (b) yarı açık (45°)**, hareketli kapı gelene kadar. Oyunda
+     uygulandı (4.8, 6.4; öneri, `ajans/marka-arayuz`).
+  5. ~~16. delikte çatının direkleri~~ **Kemal onayladı, 1 Aralık:** (a) böyle kalsın; engel kayan blok.
+  6. ~~17. deliğin yeri~~ **Kemal onayladı, 1 Aralık:** (a) pist duvarın içinde, direğin önünde.
+  7. ~~18. delikte delik~~ **Kemal onayladı, 1 Aralık:** (a) orta noktanın kendisi.
+  8. ~~Kapalı tribünde tahta yerine koltuk~~ **Kemal onayladı, 1 Aralık:** (a) bütün kapalı tribünde tek tek koltuk.
+  9. ~~Hareketli engellerin sırası~~ **Kemal onayladı, 1 Aralık:** (a) Kemal denedikten sonra tek tek: 15, 16, 17, 18.
+  10. ~~4.5 ve eski kartlı şema~~ **Kemal onayladı, 1 Aralık:** (a) eski 4.5 kalktı (git geçmişinde); geçerli tarif 4.8.
 - **14. delikte süzgece eğim** (29 Kasım): belgede değeri yok, oyunda zemin düz. Seçenekler: (a) düz kalsın, (b) hafif eğim
   (değeri Kemal denedikten sonra).
 - **8. delik zor mu?** (29 Kasım): hesapta oluk boyunca orta güçte vurulan top çoğu açıda köşeden köprüye dönüp tek vuruşta
@@ -1641,6 +1500,16 @@ Kemal'in kararını bekleyenler.
 - ~~Tur orta yuvarlakta başlayıp bitsin mi?~~ Cevaplandı (Kemal, 16 Kasım): evet (4.3).
 - ~~Oyuncunun karakteri~~ Cevaplandı (Kemal, 16 Kasım): oyuncu görünmez; yalnız top ve pist (1.3).
 - ~~Ayın turu~~ Cevaplandı (Kemal, 16 Kasım): Stadyum, Ocak 2027; ileride Mart'a kayabilir (9. bölüm).
+
+- **Marka kitinin arayüze uygulanması** (1 Aralık; 5.3). Üç soru; her birinde önerilen ilk sırada ve oyunda şimdilik (a) kurulu.
+  Görseller PR'da: kit sayfası ve oyunun yeni hâli yan yana (`docs/marka/sayfalar/07-telefon-ana-ekran.png`,
+  `08-skor-karti.png`; `docs/ekranlar/sonra-1-ana-ekran.png`, `sonra-4-tur-sonu.png`).
+  1. **Ana ekrandaki resim:** (a) 3B Dirlik Stadı vitrini kalsın (turun yeri görünür); (b) kitteki gibi yeşil pist ve bayrak
+     çizimi (yeni çizim, Kemal'e sorulur).
+  2. **Alt menü:** (a) dört flama sekme: Oyna, Turlar, Pullar, Ayarlar (bugünkü menü maddeleri korunur); (b) kitteki gibi üç
+     sekme (Oyna, Turlar, Ayarlar), Pullar yalnız ana ekrandaki kutudan açılır.
+  3. **Tur sonu skor kartı:** (a) telefonda dikey tek tablo, 18 satır (yer adı, rozet ve yıldız sığar); (b) kitteki gibi iki
+     yarım yan yana (1–9 ve 10–18, her birinde TOPLAM; yer adı ve rozetler sığmaz).
 
 ## 8. Ödül: pul koleksiyonu
 

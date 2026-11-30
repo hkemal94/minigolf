@@ -53,6 +53,12 @@ export function KucukPlan({ delik, topRef }: { delik: OyunDeligi; topRef: RefObj
         .map((c2, i) => (
           <polyline key={`a${i}`} points={`${n(c2.a[0], c2.a[1])} ${n(c2.b[0], c2.b[1])}`} fill="none" stroke={renk.lacivert} strokeOpacity="0.45" strokeWidth="1" strokeDasharray="2 2" />
         ))}
+      {/* Eğik eşya (15. delikte yarı açık kapı kanadı) */}
+      {delik.veri.cizgiler
+        .filter((c2) => c2.tur === 'kanat')
+        .map((c2, i) => (
+          <polyline key={`kn${i}`} points={`${n(c2.a[0], c2.a[1])} ${n(c2.b[0], c2.b[1])}`} fill="none" stroke={renk.lacivert} strokeOpacity="0.6" strokeWidth="1.6" />
+        ))}
       {delik.veri.kutular.map((k, i) => (
         <polygon key={`k${i}`} points={`${n(k.x0, k.z0)} ${n(k.x1, k.z0)} ${n(k.x1, k.z1)} ${n(k.x0, k.z1)}`} fill={renk.lacivert} fillOpacity="0.35" />
       ))}

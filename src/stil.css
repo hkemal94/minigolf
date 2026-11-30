@@ -1,13 +1,10 @@
-/* Renkler marka kitinden (KKM docs/02-marka-kiti.md): lacivert, krem, kiremit (az). Yazı Poppins. */
+/* Renkler tek yerden: src/marka/tema.ts (açılışta --lacivert, --krem, --yesil, --kiremit … olarak yazılır).
+   Yazı Poppins (Kemal, 1 Aralık 2026). */
 :root {
-  --lacivert: #0e1c4f;
-  --lacivert-acik: #2c3c72;
-  --krem: #f3efe8;
-  --kiremit: #f26b6f;
   font-family: 'Poppins', system-ui, sans-serif;
   color: var(--krem);
   -webkit-tap-highlight-color: transparent;
 }
 * { box-sizing: border-box; }
-html, body, #kok { margin: 0; height: 100%; background: var(--lacivert); }
+html, body, #kok { margin: 0; height: 100%; background: var(--krem); }
 body { overscroll-behavior: none; user-select: none; -webkit-user-select: none; touch-action: none; }

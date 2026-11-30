@@ -7,6 +7,9 @@ kullanıma açık paketlerden.
 | Ne | Nerede | Kaynak | Lisans |
 |---|---|---|---|
 | Poppins yazı tipi (400 ve 600) | bütün ekranlar | `@fontsource/poppins` paketi (https://fontsource.org/fonts/poppins) | SIL Open Font License 1.1 |
+| Logo ailesi: yazı logosu, DMC monogramı (v3), flama, mühür (`docs/marka/logo/*.svg`; oyunda `src/marka/logoYollari.ts`) | ana ekran, alt ekranların başı, tur sonu skor kartı, `?marka=1` | Kems Ajans hazırladı (Nano Banana tek renk aileden vektöre çevrildi); DMC monogramı v3 Kemal'in dosyası; kaynak `docs/marka/README.md` | Kems Company / Kemal'in; Kemal onayladı (1 Aralık 2026) |
+| Uygulama ikonu (`public/ikon/`: 1024, 512, 192, apple-touch-icon 180, favicon 32, 16 ve ico; `public/manifest.webmanifest`) | tarayıcı sekmesi, telefonda ana ekrana ekleme | Kems Ajans hazırladı (lacivert zemin, golf topu üstünde DMC v3); Kemal onayladı (30 Kasım 2026). Görsel değiştirilmedi, yalnız boyutlandırıldı | Kems Company / Kemal'in |
+| 12 ikon ve arayüz parçaları (flama sekme, hap düğme, çift çizgili çerçeve, yıldız rozet, kurdele) | bütün ekranlar | kodla çizildi (`src/marka/Simge.tsx`, `src/marka/Parcalar.tsx`); kitin sayfa 5 ve 6'sındaki görsel örnek alındı, görsel gömülmedi | Kems Company / Kemal'in |
 | 3B Dirlik Stadı modeli (`public/modeller/dirlik-stadi.glb`) | ekran maketleri ve oyunun kendisi (Stadyum turunun temeli) | Kems Ajans yaptı (Blender), Kemal 16 Kasım'da kullanımını onayladı; kaynak Kems-Ajans `assetler/3b/binalar/dirlik-stadi.glb` (19 Kasım güncellemeleri: saha işaretleri ve çim düzeyi modelde düzeltildi; kulüp binası açık tribün köşesine taşındı, sundurma ve taş duvarda sokak kapısı eklendi, Kems-Ajans PR #182, kaynak commit c95cf4f) | Kemal'in onayı (16 Kasım) |
 
 ## Dokular (oynanabilir prototip, `public/dokular/`)
@@ -29,7 +32,7 @@ hesaplanır (`src/oyun/dokular.ts`).
 
 Ortam (maçsız gün; PR #12, 19 Kasım 2026): kuşlar ve uzaktaki insanlar hazır model değil, kodla çizilen düşük çokgenli
 biçimler (`src/oyun/Ortam.tsx`); insanların yüzü, üstlerinde yazı ya da logo yok. Rüzgâr (ağaç, çim, bayrak) modelin kendi
-malzemesinde hesaplanır. Yıldız ve rozet simgeleri kodla çizilen basit çizgiler (`src/oyun/Oyun.tsx`). Bu adımda yeni dış
+malzemesinde hesaplanır. Yıldız ve rozet simgeleri kodla çizilen basit çizgiler (`src/oyun/Oyun.tsx`; 1 Aralık'tan beri yıldızlar `src/marka/Parcalar.tsx`). Bu adımda yeni dış
 model, doku, simge, ses ya da yazı tipi eklenmedi.
 
 Saha, bordür, top, tribün koltukları, duş odası (karosu dahil), köprü, antrenman hunisi, sulama başlığı, baraj
