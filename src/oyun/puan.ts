@@ -4,8 +4,8 @@ import { ORNEK_DELIKLER } from '../maket/ornekDelikler';
 // Par, yıldız ve rozet hesabı (değerler DENEME: ayarlar.ts → PUAN). Ekrandan ayrı tutulur.
 export type RozetTuru = (typeof PUAN.rozetler)[number];
 
-// Par: 1, 3, 7 Kemal'in kararı (19 Kasım); öbürleri zorluk kelimesinden DENEME (parKarar false).
-export const parKarar = (no: number): boolean => PUAN.par[no] !== undefined;
+// Par: 1, 3, 7 Kemal'in kararı (19 Kasım); öbürleri zorluk kuralından (kolay 2, orta 3, zor 4).
+// Par kuralı Kemal'in onayıyla kesin (1 Aralık); ekranda "deneme" işareti yok.
 export function parDegeri(no: number): number {
   if (PUAN.par[no] !== undefined) return PUAN.par[no];
   const d = ORNEK_DELIKLER.find((o) => o.no === no);

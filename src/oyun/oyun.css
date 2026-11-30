@@ -113,7 +113,6 @@
 .oy-tablo-sik .oy-tablo-yer { font-size: 10px; line-height: 1.2; }
 .oy-tablo-sik .oy-tablo-sayi { font-size: 13px; }
 .oy-tablo-sik .oy-tablo-toplam .oy-tablo-sayi { font-size: 16px; }
-.oy-deneme-isaret { font-size: 7px; font-weight: 600; letter-spacing: 0.06em; color: var(--kiremit); margin-left: 1px; }
 .oy-kart:has(.oy-tablo-sik) { gap: 5px; padding: 12px 14px 10px; }
 /* 18 delikli tur (29 Kasım): yerin adı numaranın yanında, tek satır; kart ekrana sığsın */
 .oy-tablo-cok-sik td { padding: 2px 4px; }

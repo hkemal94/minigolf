@@ -1,5 +1,5 @@
 {
-  "aciklama": "Minigolf çizimlerinin listesi; KKM → Oyunlar → Mini Golf Duzada → Planlar ve çizimler bunu okur. Her yeni çizim aynı PR'la buraya eklenir; değişen çizimin eski hâli docs/galeri/eski/ altına kopyalanır ve \"eski\" bölümüne girer, silinmez. durum: taslak (Kemal onaylamadı) ya da onayli (Kemal açıkça onayladı). pr: çizimin bu hâlinin geldiği PR.",
+  "aciklama": "Minigolf çizimlerinin listesi; KKM → Oyunlar → Düzada Minigolf Club → Planlar ve çizimler bunu okur. Her yeni çizim aynı PR'la buraya eklenir; değişen çizimin eski hâli docs/galeri/eski/ altına kopyalanır ve \"eski\" bölümüne girer, silinmez. durum: taslak (Kemal onaylamadı) ya da onayli (Kemal açıkça onayladı). pr: çizimin bu hâlinin geldiği PR.",
   "bolumler": [
     {
       "id": "marka",
@@ -27,6 +27,33 @@
     }
   ],
   "gorseller": [
+    {
+      "bolum": "maket",
+      "grup": "Par işareti kalktı (1 Aralık)",
+      "baslik": "Tur sonu skor kartı · par \"deneme\" işaretsiz",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/par-isaretsiz-oyna-tur-sonu.png",
+      "not": "Kemal par kuralını onayladı (1 Aralık); 'deneme' yazısı kalktı."
+    },
+    {
+      "bolum": "maket",
+      "grup": "Par işareti kalktı (1 Aralık)",
+      "baslik": "Oyun içi gösterge · par \"deneme\" işaretsiz",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/par-isaretsiz-oyna-tur-delik-1.png",
+      "not": "Kemal par kuralını onayladı (1 Aralık); 'deneme' yazısı kalktı."
+    },
+    {
+      "bolum": "maket",
+      "grup": "Par işareti kalktı (1 Aralık)",
+      "baslik": "Delik listesi · par \"deneme\" işaretsiz",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/par-isaretsiz-menu-2-delik-listesi.png",
+      "not": "Kemal par kuralını onayladı (1 Aralık); 'deneme' yazısı kalktı."
+    },
     {
       "bolum": "marka",
       "grup": "Logo ailesi (tek renk, bayraksız)",

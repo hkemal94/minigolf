@@ -4,8 +4,8 @@
 > kararlardır; "Öneri" yazan her şey seçenektir, Kemal onaylamadı. Karar değişirse önce bu belge,
 > sonra kod değişir. Ad, slogan, kurgu metni yok.
 
-**Proje:** Minigolf (Kems Company). Çalışma adı: depo "minigolf", KKM'de "Mini Golf Duzada"
-(Kemal'in yazdığı hâliyle; oyun içinde ve belgelerde yazım Düzada). **Oyunun adı: Düzada Minigolf Club** (karar: Kemal,
+**Proje:** Minigolf (Kems Company). Çalışma adı: depo "minigolf"; KKM'deki başlık da
+"Düzada Minigolf Club" (künyedeki Ad alanı). **Oyunun adı: Düzada Minigolf Club** (karar: Kemal,
 29 Kasım 2026); depo adı "minigolf" çalışma adı olarak kalır. Logo ailesi ve marka kiti: `docs/marka/` (1 Aralık 2026); arayüzdeki
 uygulaması 5.3.
 **Depo:** `hkemal94/minigolf` · **Yol haritası:** `docs/yol-haritasi.md` · **Delik şeması:**
@@ -1322,7 +1322,7 @@ listesine girdi (`OYNANABILIR`: 1–11, 14); tur, delik listesi ve ana ekrandaki
 
 | Ne | Değer | Not |
 |---|---|---|
-| Par: delik 10 · 11 | 3 · 3 | aynı kural (orta → 3; `PUAN.parZorluk`); ekranda "deneme" yazar |
+| Par: delik 10 · 11 | 3 · 3 | aynı kural (orta → 3; `PUAN.parZorluk`); "deneme" işareti 1 Aralık'ta kalktı |
 | Kumda yavaşlama (11) | 2,5 m/s² | kaynağı yok; toprağın (0,55) birkaç katı, kum belirgin yavaşlatsın diye (`FIZIK.kumYavaslama`) |
 | Binanın duvarından ve kapıdan sekme (10) | 0,72 | kiremit kenarla aynı (`FIZIK.bordurSekme`) |
 | Sundurma direği ve ışık direğinden sekme | 0,6 | kale direğiyle aynı (`FIZIK.direkSekme`; 10 için Kemal'in 22 Kasım notundaki değer) |
@@ -1355,7 +1355,7 @@ engel bugün sabit" yazar.
 
 | Ne | Değer | Not |
 |---|---|---|
-| Par: delik 12 · 13 · 15 · 16 · 17 · 18 | 2 · 4 · 3 · 4 · 3 · 4 | aynı kural (`PUAN.parZorluk`); 18'in "en zor"u "zor" sayıldı; ekranda "deneme" yazar |
+| Par: delik 12 · 13 · 15 · 16 · 17 · 18 | 2 · 4 · 3 · 4 · 3 · 4 | aynı kural (`PUAN.parZorluk`); 18'in "en zor"u "zor" sayıldı; "deneme" işareti 1 Aralık'ta kalktı |
 | Sekmeler | yukarıda | hepsi var olan değerlerden (`FIZIK`); yeni değer yok |
 | Hareketli engeller | sabit | kapı yarı açık (1 Aralık), blok ortada, kollar sabit açıda; hız ve süre sonra |
 
@@ -1501,15 +1501,9 @@ Kemal'in kararını bekleyenler.
 - ~~Oyuncunun karakteri~~ Cevaplandı (Kemal, 16 Kasım): oyuncu görünmez; yalnız top ve pist (1.3).
 - ~~Ayın turu~~ Cevaplandı (Kemal, 16 Kasım): Stadyum, Ocak 2027; ileride Mart'a kayabilir (9. bölüm).
 
-- **Marka kitinin arayüze uygulanması** (1 Aralık; 5.3). Üç soru; her birinde önerilen ilk sırada ve oyunda şimdilik (a) kurulu.
-  Görseller PR'da: kit sayfası ve oyunun yeni hâli yan yana (`docs/marka/sayfalar/07-telefon-ana-ekran.png`,
-  `08-skor-karti.png`; `docs/ekranlar/sonra-1-ana-ekran.png`, `sonra-4-tur-sonu.png`).
-  1. **Ana ekrandaki resim:** (a) 3B Dirlik Stadı vitrini kalsın (turun yeri görünür); (b) kitteki gibi yeşil pist ve bayrak
-     çizimi (yeni çizim, Kemal'e sorulur).
-  2. **Alt menü:** (a) dört flama sekme: Oyna, Turlar, Pullar, Ayarlar (bugünkü menü maddeleri korunur); (b) kitteki gibi üç
-     sekme (Oyna, Turlar, Ayarlar), Pullar yalnız ana ekrandaki kutudan açılır.
-  3. **Tur sonu skor kartı:** (a) telefonda dikey tek tablo, 18 satır (yer adı, rozet ve yıldız sığar); (b) kitteki gibi iki
-     yarım yan yana (1–9 ve 10–18, her birinde TOPLAM; yer adı ve rozetler sığmaz).
+- ~~**Marka kitinin arayüze uygulanması** (1 Aralık; 5.3): ana ekran resmi, alt menü, skor kartı.~~ Cevaplandı (Kemal, 1 Aralık):
+  ana ekranda 3B Dirlik Stadı kalır; alt menü dört flama sekme kalır; tur sonu skor kartı tek tablo kalır. Ayrıca par
+  sayılarının yanındaki "deneme" işareti kalktı (par kuralı onaylı).
 
 ## 8. Ödül: pul koleksiyonu
 

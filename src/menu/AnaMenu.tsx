@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
 import { ORNEK_DELIKLER } from '../maket/ornekDelikler';
 import { OYNANABILIR } from '../oyun/dunya';
-import { parDegeri, parKarar } from '../oyun/puan';
+import { parDegeri } from '../oyun/puan';
 import { AyarSecenekleri } from '../oyun/AyarSecenekleri';
 import { halkaOku, halkaYaz, kolayOku, kolayYaz } from '../oyun/oyuncuAyarlari';
 import type { OyunModu } from '../oyun/Oyun';
@@ -181,7 +181,6 @@ function DelikListesi({ sec, git }: { sec: (no: number) => void; git: (s: Sekme)
                 <span className="mn-liste-zorluk">{m(z)}</span>
                 <span className="mn-liste-par">
                   {parDegeri(no)}
-                  {!parKarar(no) && <sup>{m('oyna.denemeKisa')}</sup>}
                 </span>
                 <span className="mn-liste-git">
                   <Simge ad="ileri" boy={15} kalinlik={1.9} />
