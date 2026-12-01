@@ -1,0 +1,72 @@
+import type { MetinAnahtari } from '../metinler';
+import { PUAN } from './ayarlar';
+
+// TURLAR VE KİLİT KURALI (Kemal, 1 Aralık 2026). 3B koddan bağımsız: ana ekran bunun için 3B yüklemez.
+// Kural (Kemal'in kararı): kilitli tur, önceki tur BİTİNCE ve önceki turda belli bir YILDIZ sayısına ulaşınca açılır;
+// ikisi birlikte. Yıldız sayısı aşağıda (KILIT.yildiz), DENEME (tasarım belgesi 3.1).
+
+export type Tur = {
+  kimlik: string;
+  delik: number; // turun delik sayısı (her tur 18 delik; Kemal, 16 Kasım)
+  ad?: MetinAnahtari; // turun adı; yalnız adı kararlaşmış turda
+  yer?: MetinAnahtari; // turun yeri; yalnız yeri kararlaşmış turda (kilitli kartta bu yazar)
+  hazir: boolean; // delikleri oyunda var mı
+};
+
+// Sıra önemlidir: her tur kendinden öncekine bağlıdır. Sonraki turların yeri ve sırası [Kemal]; kartta "Sonraki tur" yazar.
+export const TURLAR: Tur[] = [
+  { kimlik: 'stadyum', delik: 18, ad: 'maket.tur.ad', yer: 'maket.tur.yer', hazir: true },
+  { kimlik: 'sonraki-1', delik: 18, hazir: false },
+  { kimlik: 'sonraki-2', delik: 18, hazir: false },
+  { kimlik: 'sonraki-3', delik: 18, hazir: false },
+];
+
+export const KILIT = {
+  // DENEME · Önceki turda en az bu kadar yıldız (Kemal onaylamadı; öneri, 1 Aralık 2026). Bir turda en çok 18 × 3 = 54
+  // yıldız; turu bitiren en az 18 alır (her delik en az 1). 36 = delik başına ortalama 2 yıldız (par + 1 vuruş): turu
+  // bitirmek yetmez, biraz özen ister; ama par'ı tutturmak gerekmez, tekrar oynayan herkes ulaşır.
+  yildiz: 36,
+} as const;
+
+// Bir turun en çok yıldızı.
+export const turEnCokYildiz = (t: Tur) => t.delik * PUAN.yildizSayisi;
+
+// --- Telefonda hatırlanan sonuç: tur bitti mi, bitmiş bir turda en çok kaç yıldız.
+export type TurKaydi = { bitti: boolean; enIyiYildiz: number };
+const ANAHTAR = 'minigolf.turlar';
+
+function hepsiniOku(): Record<string, TurKaydi> {
+  try {
+    const v = JSON.parse(window.localStorage.getItem(ANAHTAR) ?? '{}');
+    return v && typeof v === 'object' ? (v as Record<string, TurKaydi>) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function turKaydiOku(kimlik: string): TurKaydi {
+  const k = hepsiniOku()[kimlik];
+  return { bitti: k?.bitti === true, enIyiYildiz: typeof k?.enIyiYildiz === 'number' ? k.enIyiYildiz : 0 };
+}
+
+// Tur sonunda çağrılır. Yalnız bütün delikleri oynanmış tur "bitti" sayılır ve en iyi yıldızı yazılır.
+export function turBittiYaz(kimlik: string, yildiz: number): void {
+  try {
+    const hepsi = hepsiniOku();
+    const eski = turKaydiOku(kimlik);
+    hepsi[kimlik] = { bitti: true, enIyiYildiz: Math.max(eski.enIyiYildiz, yildiz) };
+    window.localStorage.setItem(ANAHTAR, JSON.stringify(hepsi));
+  } catch {
+    // Saklanamazsa sonuç yalnız bu açılışta görünür.
+  }
+}
+
+// Kural: ilk tur hep açık; öbürü önceki tur bitmiş VE önceki turda en az KILIT.yildiz yıldız varsa açık.
+export function kosulTamam(sira: number, oku: (kimlik: string) => TurKaydi = turKaydiOku): boolean {
+  if (sira <= 0) return true;
+  const onceki = oku(TURLAR[sira - 1].kimlik);
+  return onceki.bitti && onceki.enIyiYildiz >= KILIT.yildiz;
+}
+
+// Oynanabilir mi: koşul tamam ve delikleri hazır. Delikleri hazır olmayan tur koşul tamam olsa da kilitli görünür.
+export const turAcik = (sira: number, oku?: (kimlik: string) => TurKaydi) => TURLAR[sira].hazir && kosulTamam(sira, oku);

@@ -6,6 +6,7 @@ import { Sema, KucukHarita } from './Sema';
 import { metre } from './metre';
 import { ORNEK_DELIKLER, ornekDelik } from './ornekDelikler';
 import { renk } from '../sahne/renkler';
+import { KILIT } from '../oyun/turlar';
 import './maket.css';
 
 // MAKET (öneri, oynanış değil): ?maket=<ekran> ile açılan, Kemal'in ekranları önden görmesi için
@@ -188,7 +189,7 @@ function TurSecimi() {
             </span>
             <div>
               <div className="mk-kilitli-ad">{m('maket.turlar.kilitli')}</div>
-              <div className="mk-kilitli-not">{m('maket.turlar.kilitNot')}</div>
+              <div className="mk-kilitli-not">{m('maket.turlar.kilitNot', KILIT.yildiz)}</div>
             </div>
             <span className="mk-etiket koyu soluk">{m('maket.tur.delik')}</span>
           </div>

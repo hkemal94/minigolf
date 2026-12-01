@@ -1,8 +1,11 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Fragment, Suspense, lazy, useEffect, useState } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
 import { ORNEK_DELIKLER } from '../maket/ornekDelikler';
 import { OYNANABILIR } from '../oyun/dunya';
 import { parDegeri } from '../oyun/puan';
+import { PUAN } from '../oyun/ayarlar';
+import { RozetSimgesi } from '../oyun/RozetSimgesi';
+import { KILIT, TURLAR, kosulTamam, turAcik, turEnCokYildiz, turKaydiOku } from '../oyun/turlar';
 import { AyarSecenekleri } from '../oyun/AyarSecenekleri';
 import { halkaOku, halkaYaz, kolayOku, kolayYaz } from '../oyun/oyuncuAyarlari';
 import type { OyunModu } from '../oyun/Oyun';
@@ -196,8 +199,12 @@ function DelikListesi({ sec, git }: { sec: (no: number) => void; git: (s: Sekme)
   );
 }
 
-// c) Turlar: maketteki hâliyle. Stadyum turu oynanır; sonraki turlar kilitli ("Kilitli · yakında"; açılma kuralı Kemal'e soru, 1 Aralık).
+// c) Turlar: maketteki hâliyle. Stadyum Turu oynanır; sonraki turlar kilitli. Kilit kuralı (Kemal, 1 Aralık 2026):
+// önceki tur bitince ve önceki turda KILIT.yildiz yıldızla açılır (turlar.ts; sayı DENEME). Kilitli kartta yer adı
+// yalnız yeri kararlaşmış turda yazar; öbürlerinde "Sonraki tur".
 function Turlar({ oyna, git }: { oyna: () => void; git: (s: Sekme) => void }) {
+  const stadyum = TURLAR[0];
+  const kayit = turKaydiOku(stadyum.kimlik);
   return (
     <div className="mn-ekran" data-deneme="turlar">
       <div className="mn-cerceve cift-cerceve">
@@ -219,7 +226,9 @@ function Turlar({ oyna, git }: { oyna: () => void; git: (s: Sekme) => void }) {
           <TurCubugu acik={false} />
           <div className="mn-tur-satir koyu">
             <span>{m('menu.oynanabilir', OYNANABILIR.length, TUR_DELIK)}</span>
-            <span>{m('menu.delikler', OYNANAN_YAZI)}</span>
+            <span data-deneme="en-iyi-yildiz">
+              {kayit.bitti ? m('menu.enIyiTur', kayit.enIyiYildiz, turEnCokYildiz(stadyum)) : m('menu.enIyiTurYok')}
+            </span>
           </div>
           <button type="button" className="hap" onClick={oyna} data-deneme="tur-basla">
             <Simge ad="oyna" boy={16} kalinlik={1.9} />
@@ -227,18 +236,20 @@ function Turlar({ oyna, git }: { oyna: () => void; git: (s: Sekme) => void }) {
           </button>
         </div>
         <div className="mn-kilitliler">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="mn-kilitli">
-              <span className="mn-kilit">
-                <Simge ad="kilit" boy={18} />
-              </span>
-              <div>
-                <div className="mn-kilitli-ad">{m('maket.turlar.kilitli')}</div>
-                <div className="mn-kilitli-not">{m('maket.turlar.kilitNot')}</div>
+          {TURLAR.map((t, i) =>
+            i === 0 || turAcik(i) ? null : (
+              <div key={t.kimlik} className="mn-kilitli" data-deneme="kilitli-tur" data-kosul={kosulTamam(i) ? '1' : '0'}>
+                <span className="mn-kilit">
+                  <Simge ad="kilit" boy={18} />
+                </span>
+                <div>
+                  <div className="mn-kilitli-ad">{t.yer ? m(t.yer) : m('maket.turlar.kilitli')}</div>
+                  <div className="mn-kilitli-not">{m('maket.turlar.kilitNot', KILIT.yildiz)}</div>
+                </div>
+                <span className="mn-etiket koyu soluk">{m('maket.tur.delik')}</span>
               </div>
-              <span className="mn-etiket koyu soluk">{m('maket.tur.delik')}</span>
-            </div>
-          ))}
+            ),
+          )}
         </div>
         <AltMenu secili="turlar" git={git} />
       </div>
@@ -324,6 +335,16 @@ function Ayarlar({ git }: { git: (s: Sekme) => void }) {
             <span>{m('menu.yildiz1')}</span>
           </div>
           <div className="mn-bilgi-not">{m('menu.rozetNotu')}</div>
+          <div className="mn-puan mn-rozetler" data-deneme="rozet-listesi">
+            {PUAN.rozetler.map((r) => (
+              <Fragment key={r}>
+                <RozetSimgesi tur={r} boy={16} />
+                <span>
+                  <b>{m(`oyna.rozet.${r}` as MetinAnahtari)}</b> · {m(`menu.rozetTanim.${r}` as MetinAnahtari)}
+                </span>
+              </Fragment>
+            ))}
+          </div>
         </div>
         <div className="mn-kart mn-surum-kart">
           <span>{m('menu.surum')}</span>
@@ -370,6 +391,7 @@ export function AnaMenu() {
           delikler={oyunda.delikler}
           mod={oyunda.mod}
           turDelikSayisi={TUR_DELIK}
+          turKimlik={TURLAR[0].kimlik}
           anaEkran={() => {
             setOyunda(null);
             setSekme('ana');
