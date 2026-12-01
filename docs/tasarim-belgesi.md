@@ -38,6 +38,10 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **1 Aralık (Kemal, KKM; kesin): tur ve rozet adları, kilit kuralı.** (1) Stadyum turunun adı **Stadyum Turu** (ekranda "Tur 1"
+  yerine). (2) Kilitli turlar **önceki tur bitince ve belli bir yıldız sayısına ulaşınca** açılır, ikisi birlikte; yıldız sayısı
+  öneri (36, DENEME; 3.1). (3) Kilitli kartta **yer adı** yazar, yalnız yeri kararlaşmış turda; öbürlerinde "Sonraki tur". (4) Rozet
+  adları **Tek Vuruş, Par Altı, Tertemiz** (cezasız rozeti). İngilizceler öneri (7. bölüm). Uygulama: 6.4, öneri `ajans/tur-ve-rozet-adlari`.
 - **1 Aralık (Kemal; kesin): PR #19'un 11 sorusu cevaplandı** (7. bölüm). Değişen: **13'te bankların altı açık** (top altından
   geçer, yalnız ayaklar engel; 9'daki gibi), **15'te kapı yarı açık** (hareketli kapı gelene kadar). Şimdiki hâliyle onaylanan: 12'de
   tünel tribünün ortasında, üstü açık; 16'da direkler böyle, engel kayan blok; 17 duvarın içinde, direğin önünde; 18'de delik orta
@@ -64,7 +68,7 @@ En yeni üstte.
 - **19 Kasım (Kemal, oynanabilir prototip, PR #12 ve #13 cevapları; kesin):**
   1. **Par ve yıldız şimdiki gibi:** par delik 1 → 2, delik 3 → 3, delik 7 → 4; par ya da altı 3 yıldız, par + 1
      vuruş 2 yıldız, daha fazlası 1 yıldız. Artık DENEME değil (3.3, 6.4).
-  2. **Rozetler:** üçü kalır (tek vuruşta delik, par altı, cezasız bitirme). Adları sonra: [Kemal] (8. bölüm, 7. bölüm).
+  2. **Rozetler:** üçü kalır (tek vuruşta delik, par altı, cezasız bitirme). Adları sonra (8. bölüm, 7. bölüm); **adlar 1 Aralık'ta: Tek Vuruş, Par Altı, Tertemiz.**
   3. **Sahada gezen insanlar:** "bir müddet gerek yok". Uzaktaki insanlar kapalı; kod duruyor, ileride dönülür
      (`ORTAM.insanlarAcik`). Kuşlar ve esinti aynen kalır (6.4).
   4. **Engel şeffaflığı:** şeffaflaşan yerin opaklığı 0,25 böyle kalır. Topun halkasının rengi ayar menüsünden
@@ -274,6 +278,16 @@ karakteri, adı, yüzü yok.
   dönülür); rüzgâr ve kuşlar kalır (6.4).
 - **Karar (Kemal, 19 Kasım):** tur yapısı aynı kalır. Liman, iskele, meydan, sahil yolu ve zeytinliği bağlayan tek
   bir "Düzada Turu" kullanılmaz.
+- **Kilit kuralı (Kemal, 1 Aralık):** kilitli tur, önceki tur **bitince** ve önceki turda belli bir **yıldız** sayısına ulaşınca
+  açılır; ikisi birlikte. Kod: `src/oyun/turlar.ts` (`KILIT.yildiz`, `kosulTamam`). Tur, bütün delikleri oynanınca "bitti" sayılır;
+  bitmiş turun en iyi yıldızı telefonda saklanır. Tek delik oyunu ve eksik tur sayılmaz. Delikleri hazır olmayan tur koşul tamam olsa
+  da kilitli görünür. Kilitli kartta yer adı yalnız yeri kararlaşmış turda yazar; öbürlerinde "Sonraki tur".
+  **Yıldız sayısı: 36 (öneri, Oyun Tasarımcısı gözüyle; DENEME, Kemal onaylamadı).** Gerekçe: delik başına en çok 3 yıldız, turda
+  18 delik, yani turda en çok 54. Biten her delik en az 1 yıldız verir, turu bitiren en az 18 alır; bu yüzden eşik 18'in üstünde
+  olmalı, yoksa "bitince" koşulundan farkı kalmaz. 36 delik başına ortalama 2 yıldız, yani ortalama par + 1 vuruş: turu bitirmek
+  yetmez, biraz özen ister; ama par'ı tutturmak gerekmez, oyunun sakin ruhuna (cezasız, kaybetme yok) uyar, tekrar oynayan herkes
+  ulaşır. Yıldız aynı turda kazanılır (birkaç turun toplamı değil); her turun eşiği aynı. Seçilmeyenler: 27 (yarısı; bitirmeye çok
+  yakın), 45 (delik başına 2,5; zor deliklerde par'ı ister, sakin ruha ağır). Kemal telefonda oynadıktan sonra karar verir.
 - Imperial'deki uzun tur sonra; otelin planları (The Imperial Kemskoy deposu ve künye; otel 1954
   yapımı) kullanılır, plan dışı yer uydurulmaz.
 
@@ -1127,7 +1141,7 @@ Kemal'in kararı (19 Kasım; `src/oyun/ayarlar.ts` → `PUAN`, "Karar: Kemal, 19
 |---|---|---|
 | Par: delik 3 · 1 · 7 | 3 · 2 · 4 | zorluk kelimesinden (4.8): kolay 2, orta 3, zor 4 |
 | Yıldız | par ya da altı 3 · par + 1 vuruş 2 · daha fazlası 1 | en çok 3, bitmiş delikte en az 1 |
-| Rozetler | tek vuruş · par altı · cezasız | üçü kalır; adları [Kemal]; "geri almadan bitirme" geri al gelince |
+| Rozetler | Tek Vuruş · Par Altı · Tertemiz | üçü kalır; adlar: Kemal, 1 Aralık; "geri almadan bitirme" geri al gelince |
 | Uzaktaki insanlar | kapalı (`ORTAM.insanlarAcik: false`) | "bir müddet gerek yok"; kod duruyor |
 
 DENEME değerleri (`src/oyun/ayarlar.ts` → `KUTLAMA`, `ORTAM`; Kemal onaylamadı):
@@ -1384,6 +1398,16 @@ numaranın yanında), kart ekrana sığar. **Gerçek telefonda denenmedi; telefo
 |---|---|---|---|---|---|
 | ![16](ekranlar/oyna-delik-16-baslangic.jpg) | ![16 genel](ekranlar/oyna-delik-16-genel.jpg) | ![17](ekranlar/oyna-delik-17-baslangic.jpg) | ![17 genel](ekranlar/oyna-delik-17-genel.jpg) | ![18](ekranlar/oyna-delik-18-baslangic.jpg) | ![18 genel](ekranlar/oyna-delik-18-genel.jpg) |
 
+**Tur ve rozet adları, kilit kuralı (1 Aralık; öneri, `ajans/tur-ve-rozet-adlari`; karar: Kemal, 1 Aralık).**
+- Tur kartlarında (ana ekran, Turlar, maket) "Tur 1" yerine **Stadyum Turu**.
+- **Turlar:** kilitli kartların altında "Önceki tur bitince ve 36 yıldızla açılır" (sayı DENEME, 3.1); başlık "Sonraki tur" (yeri
+  kararlaşmış tur yok). Stadyum kartında "En iyi tur: N / 54 yıldız" (tur hiç bitmediyse "–"). Kural kodda (`src/oyun/turlar.ts`):
+  tur sonu ekranı açılınca, bütün delikleri oynanmış turun yıldızı telefonda saklanır (en iyisi kalır; `minigolf.turlar`).
+- **Rozetler:** Tek Vuruş, Par Altı, Tertemiz; tur sonu listesinin altındaki açıklamada ve Ayarlar'da (yeni küçük liste: simge, ad,
+  ne olduğu). Simge tek yerde (`src/oyun/RozetSimgesi.tsx`), oyun ve menü aynısını kullanır.
+- Oynanış değişmedi. **Gerçek telefonda denenmedi**; tam turun sonunda kaydın yazılması tarayıcıda denenmedi (yalnız Turlar ekranı
+  elle yazılan kayıtla denendi: 36'da koşul tamam, 35'te değil).
+
 ### 6.5 Öneri havuzu (19 Kasım raporundan)
 
 **Öneri** (Kemal onaylamadı; karara bağlananlar ayrıca yazılı). Dışarıdan gelen rapordaki fikirler. ✓ = prototipte (#7, ana dalda) var; "1. PR'da" =
@@ -1485,7 +1509,7 @@ Kemal'in kararını bekleyenler.
 - ~~**Par ve yıldız değerleri:** DENEME; Kemal oynadıktan sonra (3.3).~~ Cevaplandı (Kemal, 19 Kasım): şimdiki gibi;
   par 3 · 2 · 4 (delik 3 · 1 · 7), yıldız eşikleri par, par + 1 (3.3, 6.4).
 - ~~**Rozetler:** hangi rozetler olsun~~ Cevaplandı (Kemal, 19 Kasım): üçü kalır (tek vuruş, par altı, cezasız).
-  **Açık:** rozetlerin adları [Kemal] (8. bölüm).
+  ~~Rozetlerin adları~~ Cevaplandı (Kemal, 1 Aralık): **Tek Vuruş, Par Altı, Tertemiz** (8. bölüm).
 - **Ortam:** kuşların sayısı (6.4; DENEME). ~~Uzaktaki insanların sayısı ve yerleri; CC0 modelle değiştirilsin mi?~~
   Kemal, 19 Kasım: insanlar bir müddet yok (kod duruyor); dönülünce bu soru yeniden açılır.
 - **Delik ölçüsü, tur süresi, hızlar, eğimler:** DENEME, denemeden sonra.
@@ -1495,7 +1519,7 @@ Kemal'in kararını bekleyenler.
   başta bu kadar yandan mı baksın.
 - **Sonraki turların sırası** ve Imperial uzun turunun zamanı; turların zorluk sırası.
 - **Öbür ayların turu:** Stadyum Ocak 2027'nin; öbür aylar [Kemal].
-- ~~Oyunun yayın adı~~ Cevaplandı (Kemal, 29 Kasım): **Düzada Minigolf Club**. Tur adları: [Kemal]. Logo: henüz yok (konuşulacak).
+- ~~Oyunun yayın adı~~ Cevaplandı (Kemal, 29 Kasım): **Düzada Minigolf Club**. Tur adları: [Kemal]; ilk tur **Stadyum Turu** (Kemal, 1 Aralık). Logo: henüz yok (konuşulacak).
 - ~~Stadyum turunun yerleri, engel türleri, zorluk, ortam~~ Cevaplandı (Kemal, 16 Kasım): 3. ve 4. bölüm.
 - ~~Tünel ve soyunma odasının yeri~~ Cevaplandı (Kemal, 16 Kasım): kapalı tribünün altı; tünel oradan sahaya (4.2).
 - ~~Köşe yapısı ne?~~ Cevaplandı (Kemal, 16 Kasım): kulüp binası, ad yok (4.2).
@@ -1510,9 +1534,16 @@ Kemal'in kararını bekleyenler.
   sayılarının yanındaki "deneme" işareti kalktı (par kuralı onaylı).
 
 - **Ekrandaki yer tutucular** (1 Aralık; öneri, `ajans/yer-tutucular`): yer tutucu yazılar düz metne döndü, adlar boş kaldı.
-  Kemal'e sorular (adaylarıyla, Onay bekleyenler'e gelir): (1) Stadyum turunun adı (ekranda şimdilik "Tur 1"); (2) kilitli turların
-  açılma kuralı (öneri: ayın turu takvimiyle; ekranda "Kilitli · yakında"); (3) kilitli kartlarda ne görünsün (ekranda "Sonraki tur");
-  (4) üç rozetin adı (ekranda ne oldukları yazar).
+  Dört soru cevaplandı (Kemal, 1 Aralık):
+  1. ~~Stadyum turunun adı~~ **Stadyum Turu.**
+  2. ~~Kilitli turların açılma kuralı~~ **Önceki tur bitince ve belli bir yıldız sayısıyla, ikisi birlikte** (3.1). Seçilmeyen öneri:
+     ayın turu takvimiyle.
+  3. ~~Kilitli kartlarda ne görünsün~~ **Yer adı, yalnız yeri kararlaşmış turda;** öbürlerinde "Sonraki tur".
+  4. ~~Üç rozetin adı~~ **Tek Vuruş, Par Altı, Tertemiz.**
+- **Kilit kuralının yıldız sayısı** (1 Aralık; 3.1): öneri 36 (turda en çok 54; delik başına ortalama 2), DENEME. Seçenekler: (a) 36,
+  (b) 27, (c) 45; telefonda oynadıktan sonra.
+- **İngilizce adlar** (1 Aralık; öneri, oyunda şimdilik bunlar): tur "Stadium Course"; rozetler "Hole in One", "Under Par",
+  "Clean Round". Kemal onaylar ya da değiştirir.
 
 ## 8. Ödül: pul koleksiyonu
 
@@ -1525,7 +1556,7 @@ simgeler: tek vuruşta delik, geri almadan bitirme ve benzerleri. Rozetler pul k
 yine puldur. Hangi rozetlerin olacağı ve simgeleri DENEME. Prototipte (PR #12) üç rozet var: tek vuruşta delik,
 par altı, cezasız bitirme; yalnız tur sonundaki delik listesinde, küçük simge olarak. **Karar (Kemal, 19 Kasım):** üçü
 kalır; adları sonra. "Geri almadan bitirme" geri al
-gelince eklenir. Rozetlere ad konmadı: ekranda yalnız ne oldukları yazar; adlar [Kemal].
+gelince eklenir. **Adlar (Kemal, 1 Aralık): Tek Vuruş, Par Altı, Tertemiz** (cezasız bitirme). Simgeler DENEME kalır.
 
 **Öneri:** kod yapısı kart oyunundaki `src/pul/` klasörü örnek alınarak kurulur. Pulların tasarımı
 İllüstratör'ün, onayı Kemal'in.
@@ -1570,7 +1601,7 @@ ekranına karışmaz. Görüntüler iPhone 13 boyutunda çekildi.
    18 delik, ilerleme boş), "Oyna", ayın turu ve pullar kutuları, alt menü (Oyna, Turlar, Pullar, Ayarlar).
    **29 Kasım: gerçek ekran oldu** (6.4 "Ana ekran ve on delik"); maket olduğu gibi duruyor.
 2. **Tur seçimi** (`?maket=tur-secimi`): Stadyum turu kartı 3B statın küçük görüntüsüyle; sonraki turlar
-   kilitli, yer tutucu (açılma kuralı [Kemal]).
+   kilitli, yer tutucu (açılma kuralı: 3.1, Kemal 1 Aralık; kartta "Önceki tur bitince ve 36 yıldızla açılır").
 3. **Delik ekranı** (`?maket=delik&no=1`–`18`): **18 Kasım'da yeniden yapıldı.**
    Yeni dille çizilen 18 delik (4.8; 29 Kasım'dan beri hepsi). Üstteki numara şeridi 18 deliği gösterir; zemin yazısı sahnenin sol üst köşesinde. Kamera topun yanında; top ve delik gerçek ölçüde. Delik ekranda değilse kenarda ok ve uzaklığı,
    köşede deliğin tamamını gösteren küçük plan. Zemin yerin kendi zemini, kenar kiremit ince bordür.

@@ -214,7 +214,7 @@ export const PUAN = {
   yildizSayisi: 3,
   yildizEsik: [0, 1],
   // Karar: Kemal, 19 Kasım 2026 · Rozetler üçü kalır (yalnız delik listesinde küçük simge; pulun yerine geçmez).
-  // Adları sonra [Kemal]; ad konmadı.
+  // Adlar: Kemal, 1 Aralık 2026 · Tek Vuruş, Par Altı, Tertemiz (cezasız); metinler src/metinler'de.
   rozetler: ['tekVurus', 'parAlti', 'cezasiz'],
 } as const;
 

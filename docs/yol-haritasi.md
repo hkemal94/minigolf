@@ -5,6 +5,18 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Tur ve rozet adları, kilit kuralı (1 Aralık 2026; öneri, `ajans/tur-ve-rozet-adlari`)
+
+Kemal'in kararları (1 Aralık, KKM). **Tur adı: Stadyum Turu** ("Tur 1" yerine; ana ekran, Turlar, maket). **Rozet adları: Tek Vuruş,
+Par Altı, Tertemiz** (cezasız rozeti); tur sonu listesinin altındaki açıklamada, Ayarlar'da (yeni küçük liste: simge, ad, ne olduğu) ve
+makette. **Kilitli turların açılma kuralı:** önceki tur bitince ve önceki turda belli bir yıldız sayısıyla, ikisi birlikte. Kural kodda
+kuruldu (`src/oyun/turlar.ts`): bütün delikleri oynanan tur "bitti" sayılır, bitmiş turun en iyi yıldızı telefonda saklanır (Turlar
+ekranında "En iyi tur: N / 54 yıldız"). **Yıldız sayısı 36, DENEME** (Kemal onaylamadı; gerekçe tasarım belgesi 3.1). Kilitli kartta
+"Önceki tur bitince ve 36 yıldızla açılır"; yeri kararlaşmış tur yok, kartlarda "Sonraki tur" kalır (yer adı yalnız yeri kararlaşmış turda
+yazar). İngilizceler öneri: Stadium Course; Hole in One, Under Par, Clean Round. Oynanış değişmedi. Bot denemesi: Turlar ekranında
+36 yıldızla 1. kilitli kartın koşulu tamam, 35'le değil. **Gerçek telefonda denenmedi; tam tur oynanıp kaydın yazıldığı denenmedi.**
+Görüntüler: `docs/ekranlar/ad-1-ana-ekran.png`, `ad-2-turlar.png`, `ad-2b-turlar-kayitli.png`, `ad-3-ayarlar-rozetler.png`.
+
 ## Ekranda yer tutucu kalmadı (1 Aralık 2026; öneri, `ajans/yer-tutucular`)
 
 Kemal (1 Aralık): ekrana "[YER TUTUCU: …]" ve "[Kemal]" yazıları çıkıyordu. **Düz metin yazıldı** (Türkçe ve İngilizce): makette

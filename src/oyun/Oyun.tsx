@@ -10,7 +10,9 @@ import { vur, yeniTop } from './fizik';
 import { vurusHizi } from './tahmin';
 import { KucukPlan, planNoktasi } from './KucukPlan';
 import { OyunSahnesi, delikYonu, ekranNoktasi, yeniDurum, yerNoktasi, type Durum, type Olay } from './Sahne';
-import { parDegeri, rozetler, yildizSayisi, type RozetTuru } from './puan';
+import { parDegeri, rozetler, yildizSayisi } from './puan';
+import { RozetSimgesi } from './RozetSimgesi';
+import { turBittiYaz } from './turlar';
 import { Logo } from '../marka/Logo';
 import { Simge } from '../marka/Simge';
 import { Kurdele, YildizRozet } from '../marka/Parcalar';
@@ -45,29 +47,18 @@ function Yildizlar({ adet, kucuk = false }: { adet: number; kucuk?: boolean }) {
   );
 }
 
-// Rozet simgeleri (DENEME; adları ve seçimi Kemal'in): tek vuruşta delik, par altı, cezasız.
-function RozetSimgesi({ tur }: { tur: RozetTuru }) {
-  return (
-    <svg viewBox="0 0 24 24" width="15" height="15" className={`oy-rozet-simge oy-rozet-${tur}`} role="img" aria-label={m(`oyna.rozet.${tur}` as MetinAnahtari)} data-rozet={tur}>
-      <circle cx="12" cy="12" r="10" />
-      {tur === 'tekVurus' && <path d="M9.6 9.4l3-2v9.4" />}
-      {tur === 'parAlti' && <path d="M7 7.6h10M12 10.6v6.6M8.8 14.2l3.2 3.2 3.2-3.2" />}
-      {tur === 'cezasiz' && <path d="M7.4 12.4l3.2 3.2 6-6.6" />}
-    </svg>
-  );
-}
-
 // tur: delikler sırayla, sonunda tur sonu listesi. tek: delik listesinden seçilen tek delik.
 export type OyunModu = 'tur' | 'tek';
 type Ozellik = {
   delikler: number[];
   mod: OyunModu;
   turDelikSayisi: number; // turun bütün delik sayısı (18); oynanamayanlar atlanır, sayısı görünür
+  turKimlik: string; // turlar.ts → TURLAR (kilit kuralının kaydı için)
   anaEkran: () => void;
   delikListesi: () => void;
 };
 
-export default function Oyun({ delikler, mod, turDelikSayisi, anaEkran, delikListesi }: Ozellik) {
+export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkran, delikListesi }: Ozellik) {
   // Deneme için (yalnız ?bot=1 ile): ?tur=3,1,7 turun deliklerini değiştirir, ?delik=N turu o delikten açar.
   const [OYUN_SIRASI] = useState(() => {
     const adres = new URLSearchParams(window.location.search);
@@ -403,6 +394,13 @@ export default function Oyun({ delikler, mod, turDelikSayisi, anaEkran, delikLis
   const toplamPar = OYUN_SIRASI.reduce((a, d) => a + parDegeri(d), 0);
   const toplamYildiz = OYUN_SIRASI.reduce((a, d, i) => a + yildizSayisi(d, vuruslar[i]), 0);
 
+  // Kilit kuralı için (Kemal, 1 Aralık 2026; turlar.ts): turun bütün delikleri oynanınca tur "bitti" sayılır ve
+  // yıldızı telefonda saklanır (en iyisi kalır). Tek delik ve eksik tur sayılmaz.
+  const turTam = mod === 'tur' && new Set(OYUN_SIRASI).size >= turDelikSayisi;
+  useEffect(() => {
+    if (asama === 'turSonu' && turTam) turBittiYaz(turKimlik, toplamYildiz);
+  }, [asama, turTam, turKimlik, toplamYildiz]);
+
   return (
     <div className="oy">
       <div className="oy-alan" ref={alanRef} onPointerDown={basildi} onPointerMove={oynadi} onPointerUp={kalkti} onPointerCancel={kalkti} onWheel={teker}>
@@ -610,7 +608,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, anaEkran, delikLis
                 </tr>
               </tbody>
             </table>
-            {/* Rozetlerin açıklaması: ad değil, ne olduğu (adlar Kemal'in); değerler deneme */}
+            {/* Rozetlerin açıklaması: adlar Kemal'in (1 Aralık); simgeler deneme */}
             <div className="oy-rozet-aciklama" data-deneme="rozet-aciklama">
               <span>{m('oyna.rozet.baslik')}</span>
               {PUAN.rozetler.map((r) => (
