@@ -200,7 +200,7 @@ function DelikListesi({ sec, git }: { sec: (no: number) => void; git: (s: Sekme)
 }
 
 // c) Turlar: maketteki hâliyle. Stadyum Turu oynanır; sonraki turlar kilitli. Kilit kuralı (Kemal, 1 Aralık 2026):
-// önceki tur bitince ve önceki turda KILIT.yildiz yıldızla açılır (turlar.ts; sayı DENEME). Kilitli kartta yer adı
+// önceki tur bitince ve önceki turda KILIT.yildiz yıldızla açılır (turlar.ts; Kemal, 1 Aralık: 30). Kilitli kartta yer adı
 // yalnız yeri kararlaşmış turda yazar; öbürlerinde "Sonraki tur".
 function Turlar({ oyna, git }: { oyna: () => void; git: (s: Sekme) => void }) {
   const stadyum = TURLAR[0];

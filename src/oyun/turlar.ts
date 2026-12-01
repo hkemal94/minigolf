@@ -3,7 +3,7 @@ import { PUAN } from './ayarlar';
 
 // TURLAR VE KİLİT KURALI (Kemal, 1 Aralık 2026). 3B koddan bağımsız: ana ekran bunun için 3B yüklemez.
 // Kural (Kemal'in kararı): kilitli tur, önceki tur BİTİNCE ve önceki turda belli bir YILDIZ sayısına ulaşınca açılır;
-// ikisi birlikte. Yıldız sayısı aşağıda (KILIT.yildiz), DENEME (tasarım belgesi 3.1).
+// ikisi birlikte. Yıldız sayısı aşağıda (KILIT.yildiz; Kemal, 1 Aralık: 30; tasarım belgesi 3.1).
 
 export type Tur = {
   kimlik: string;
@@ -22,10 +22,9 @@ export const TURLAR: Tur[] = [
 ];
 
 export const KILIT = {
-  // DENEME · Önceki turda en az bu kadar yıldız (Kemal onaylamadı; öneri, 1 Aralık 2026). Bir turda en çok 18 × 3 = 54
-  // yıldız; turu bitiren en az 18 alır (her delik en az 1). 36 = delik başına ortalama 2 yıldız (par + 1 vuruş): turu
-  // bitirmek yetmez, biraz özen ister; ama par'ı tutturmak gerekmez, tekrar oynayan herkes ulaşır.
-  yildiz: 36,
+  // Önceki turda en az bu kadar yıldız (Kemal, 1 Aralık 2026: 30). Bir turda en çok 18 × 3 = 54 yıldız; turu bitiren
+  // en az 18 alır (her delik en az 1).
+  yildiz: 30,
 } as const;
 
 // Bir turun en çok yıldızı.

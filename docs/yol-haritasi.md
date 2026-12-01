@@ -5,6 +5,12 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Kilit için 30 yıldız (1 Aralık 2026; öneri, `ajans/kilit-30-yildiz`)
+
+Kemal (1 Aralık): kilitli turu açmak için önceki turda gereken yıldız **30** (öneri 36'ydı; artık DENEME değil). Kodda tek sayı
+değişti (`src/oyun/turlar.ts`, `KILIT.yildiz`); kilitli kartlarda "Önceki tur bitince ve 30 yıldızla açılır" yazar (İngilizcesi
+"...with 30 stars"). Oynanış değişmedi. **Gerçek telefonda denenmedi.**
+
 ## Tur ve rozet adları, kilit kuralı (1 Aralık 2026; öneri, `ajans/tur-ve-rozet-adlari`)
 
 Kemal'in kararları (1 Aralık, KKM). **Tur adı: Stadyum Turu** ("Tur 1" yerine; ana ekran, Turlar, maket). **Rozet adları: Tek Vuruş,
