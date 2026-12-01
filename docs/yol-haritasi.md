@@ -5,6 +5,16 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Ekranda yer tutucu kalmadı (1 Aralık 2026; öneri, `ajans/yer-tutucular`)
+
+Kemal (1 Aralık): ekrana "[YER TUTUCU: …]" ve "[Kemal]" yazıları çıkıyordu. **Düz metin yazıldı** (Türkçe ve İngilizce): makette
+"Bu adla maket yok"; Turlar'da kilitli kartlar "Sonraki tur", altında "Kilitli · yakında"; Pullar'da boş pul kutularında "Yakında",
+büyük kutuda "Büyük pul · yakında", altta "Pul koleksiyonu yakında açılır."; Ayarlar'daki rozet notunun sonundaki "Adları [Kemal]."
+kalktı. **Ad yazılmadı:** tur adı yerine nötr "Tur 1". Tur adı, kilitli turların açılma kuralı, kilitli turların yeri ve üç rozetin
+adı Kemal'e soru (adaylarıyla; 7. bölüm). **Yer tutucu denetimi:** `npm run build` önce `scripts/yer-tutucu-denetimi.mjs`'i çalıştırır;
+yazı dosyalarında "[YER TUTUCU", "[PLACEHOLDER" ya da "[Kemal]" kalırsa açık uyarı yazar, derlemeyi durdurmaz. Oynanış değişmedi.
+**Gerçek telefonda denenmedi.** Görüntüler: `docs/ekranlar/yer-tutucu-ana.png`, `-turlar.png`, `-pullar.png`, `-ayarlar.png`.
+
 ## 10 ve 11 Kemal'in cevaplarıyla (30 Kasım 2026; öneri, `ajans/delik-10-11-kararlar`)
 
 Kemal PR #17'deki adım 3'ün üç sorusunu cevapladı (29 Kasım); **üçü de oyundaki hâliyle kalır**, oynanış değişmedi:

@@ -1509,6 +1509,11 @@ Kemal'in kararını bekleyenler.
   ana ekranda 3B Dirlik Stadı kalır; alt menü dört flama sekme kalır; tur sonu skor kartı tek tablo kalır. Ayrıca par
   sayılarının yanındaki "deneme" işareti kalktı (par kuralı onaylı).
 
+- **Ekrandaki yer tutucular** (1 Aralık; öneri, `ajans/yer-tutucular`): yer tutucu yazılar düz metne döndü, adlar boş kaldı.
+  Kemal'e sorular (adaylarıyla, Onay bekleyenler'e gelir): (1) Stadyum turunun adı (ekranda şimdilik "Tur 1"); (2) kilitli turların
+  açılma kuralı (öneri: ayın turu takvimiyle; ekranda "Kilitli · yakında"); (3) kilitli kartlarda ne görünsün (ekranda "Sonraki tur");
+  (4) üç rozetin adı (ekranda ne oldukları yazar).
+
 ## 8. Ödül: pul koleksiyonu
 
 **Karar (Kemal, 15 Kasım):** minigolfün ödül sistemi bütün oyunların ortak pul koleksiyonudur: her ay

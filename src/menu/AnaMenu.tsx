@@ -196,7 +196,7 @@ function DelikListesi({ sec, git }: { sec: (no: number) => void; git: (s: Sekme)
   );
 }
 
-// c) Turlar: maketteki hâliyle. Stadyum turu oynanır; sonraki turlar kilitli yer tutucu (açılma kuralı [Kemal]).
+// c) Turlar: maketteki hâliyle. Stadyum turu oynanır; sonraki turlar kilitli ("Kilitli · yakında"; açılma kuralı Kemal'e soru, 1 Aralık).
 function Turlar({ oyna, git }: { oyna: () => void; git: (s: Sekme) => void }) {
   return (
     <div className="mn-ekran" data-deneme="turlar">
