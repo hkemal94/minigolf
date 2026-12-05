@@ -3,7 +3,8 @@ import { DILLER, dilSec, m, seciliDil, type Dil, type MetinAnahtari } from '../m
 import { ORNEK_DELIKLER } from '../maket/ornekDelikler';
 import { OYNANABILIR } from '../oyun/dunya';
 import { parDegeri } from '../oyun/puan';
-import { PUAN } from '../oyun/ayarlar';
+import { CILA, KURAL, PUAN } from '../oyun/ayarlar';
+import { yarimTurOku, yarimTurSil, type YarimTur } from '../oyun/kayit';
 import { RozetSimgesi } from '../oyun/RozetSimgesi';
 import { KILIT, TURLAR, kosulTamam, turAcik, turEnCokYildiz, turKaydiOku } from '../oyun/turlar';
 import { AyarSecenekleri } from '../oyun/AyarSecenekleri';
@@ -52,7 +53,7 @@ const OYNANAN_YAZI = araliklar(OYNANABILIR);
 const OYNANMAYAN_YAZI = araliklar(TUR.filter((n) => !oynanir(n)));
 
 type Sekme = 'ana' | 'turlar' | 'pullar' | 'ayarlar' | 'delikler';
-type Oyunda = { mod: OyunModu; delikler: number[] };
+type Oyunda = { mod: OyunModu; delikler: number[]; devam?: YarimTur | null };
 
 function AltMenu({ secili, git }: { secili: Sekme; git: (s: Sekme) => void }) {
   const ogeler = ['oyna', 'turlar', 'pullar', 'ayarlar'] as const;
@@ -95,7 +96,10 @@ function TurCubugu({ acik = true }: { acik?: boolean }) {
 }
 
 // a) Ana ekran (kit sayfa 7): yazı logosu, stat vitrini, tur kartı, hap düğmeler, iki küçük kutu, flama sekmeler.
-function AnaEkran({ oyna, git }: { oyna: () => void; git: (s: Sekme) => void }) {
+// Yarım turun kısa yazısı: kaldığı delik (bütün delikler bittiyse tur sonu).
+const kaldiginYer = (k: YarimTur) => (k.sira < k.delikler.length ? m('menu.kaldiginYer', k.delikler[k.sira]) : m('menu.kaldiginYerSonu'));
+
+function AnaEkran({ oyna, devam, bastan, git }: { oyna: () => void; devam: YarimTur | null; bastan: () => void; git: (s: Sekme) => void }) {
   return (
     <div className="mn-ekran" data-deneme="ana">
       <div className="mn-cerceve cift-cerceve">
@@ -120,20 +124,41 @@ function AnaEkran({ oyna, git }: { oyna: () => void; git: (s: Sekme) => void }) 
           <TurCubugu />
           <div className="mn-tur-satir">
             <span data-deneme="oynanabilir">{m('menu.oynanabilir', OYNANABILIR.length, TUR_DELIK)}</span>
-            <span>{m('menu.delikler', OYNANAN_YAZI)}</span>
+            {/* Kaldığı yerden devam (maketteki "Kaldığın yer"); yarım tur yoksa deliklerin listesi */}
+            <span data-deneme="kaldigin-yer">{devam ? kaldiginYer(devam) : m('menu.delikler', OYNANAN_YAZI)}</span>
           </div>
         </div>
         <button type="button" className="hap mn-oyna" onClick={oyna} data-deneme="oyna">
           <Simge ad="oyna" boy={18} kalinlik={1.9} />
-          <span>
-            {m('maket.ana.oyna')}
-            <small>{m('menu.oynaAlt', OYNANABILIR.length)}</small>
-          </span>
+          {devam ? (
+            <span>
+              {m('menu.devam')}
+              <small>{m('menu.devamAlt', devam.delikler[Math.min(devam.sira, devam.delikler.length - 1)], devam.vuruslar.reduce((a, b) => a + b, 0))}</small>
+            </span>
+          ) : (
+            <span>
+              {m('maket.ana.oyna')}
+              <small>{m('menu.oynaAlt', OYNANABILIR.length)}</small>
+            </span>
+          )}
         </button>
-        <button type="button" className="hap hap-cizgili" onClick={() => git('delikler')} data-deneme="delik-sec">
-          <Simge ad="harita" boy={18} kalinlik={1.7} />
-          {m('menu.delikSec')}
-        </button>
+        {devam ? (
+          <div className="mn-iki-dugme">
+            <button type="button" className="hap hap-cizgili" onClick={bastan} data-deneme="bastan-basla">
+              <Simge ad="geriAl" boy={17} kalinlik={1.8} />
+              {m('menu.bastan')}
+            </button>
+            <button type="button" className="hap hap-cizgili" onClick={() => git('delikler')} data-deneme="delik-sec">
+              <Simge ad="harita" boy={17} kalinlik={1.7} />
+              {m('menu.delikSec')}
+            </button>
+          </div>
+        ) : (
+          <button type="button" className="hap hap-cizgili" onClick={() => git('delikler')} data-deneme="delik-sec">
+            <Simge ad="harita" boy={18} kalinlik={1.7} />
+            {m('menu.delikSec')}
+          </button>
+        )}
         <div className="mn-iki-kutu">
           <div className="mn-kutu">
             <Simge ad="bayrak" boy={22} kalinlik={1.5} />
@@ -208,7 +233,7 @@ function DelikListesi({ sec, git }: { sec: (no: number) => void; git: (s: Sekme)
 // c) Turlar: maketteki hâliyle. Stadyum Turu oynanır; sonraki turlar kilitli. Kilit kuralı (Kemal, 1 Aralık 2026):
 // önceki tur bitince ve önceki turda KILIT.yildiz yıldızla açılır (turlar.ts; Kemal, 1 Aralık: 30). Kilitli kartta yer adı
 // yalnız yeri kararlaşmış turda yazar; öbürlerinde "Sonraki tur".
-function Turlar({ oyna, git }: { oyna: () => void; git: (s: Sekme) => void }) {
+function Turlar({ oyna, devam, git }: { oyna: () => void; devam: YarimTur | null; git: (s: Sekme) => void }) {
   const stadyum = TURLAR[0];
   const kayit = turKaydiOku(stadyum.kimlik);
   return (
@@ -233,12 +258,12 @@ function Turlar({ oyna, git }: { oyna: () => void; git: (s: Sekme) => void }) {
           <div className="mn-tur-satir koyu">
             <span>{m('menu.oynanabilir', OYNANABILIR.length, TUR_DELIK)}</span>
             <span data-deneme="en-iyi-yildiz">
-              {kayit.bitti ? m('menu.enIyiTur', kayit.enIyiYildiz, turEnCokYildiz(stadyum)) : m('menu.enIyiTurYok')}
+              {devam ? kaldiginYer(devam) : kayit.bitti ? m('menu.enIyiTur', kayit.enIyiYildiz, turEnCokYildiz(stadyum)) : m('menu.enIyiTurYok')}
             </span>
           </div>
           <button type="button" className="hap" onClick={oyna} data-deneme="tur-basla">
             <Simge ad="oyna" boy={16} kalinlik={1.9} />
-            {m('maket.turlar.basla')}
+            {devam ? m('menu.devam') : m('maket.turlar.basla')}
           </button>
         </div>
         <div className="mn-kilitliler">
@@ -351,6 +376,10 @@ function Ayarlar({ git }: { git: (s: Sekme) => void }) {
     setDil(d);
   };
   const tarif: MetinAnahtari[] = ['oyna.ipucu', 'oyna.ipucuKamera', 'menu.tarifIkiParmak', 'oyna.iptalIpucu', 'menu.tarifDisari'];
+  if (CILA.geriAl) tarif.push('menu.tarifGeriAl');
+  if (CILA.kaldigiYerdenDevam) tarif.push('menu.tarifDevam');
+  // Tertemiz: geri al da cezalı sayılıyorsa tanımda yazar (ayarlar.ts → KURAL.geriAlTertemiziBozar).
+  const rozetTanimi = (r: string) => (r === 'cezasiz' && CILA.geriAl && KURAL.geriAlTertemiziBozar ? m('menu.rozetTanim.cezasizGeriAl') : m(`menu.rozetTanim.${r}` as MetinAnahtari));
   return (
     <div className="mn-ekran" data-deneme="ayarlar">
       <div className="mn-cerceve cift-cerceve">
@@ -404,7 +433,7 @@ function Ayarlar({ git }: { git: (s: Sekme) => void }) {
               <Fragment key={r}>
                 <RozetSimgesi tur={r} boy={16} />
                 <span>
-                  <b>{m(`oyna.rozet.${r}` as MetinAnahtari)}</b> · {m(`menu.rozetTanim.${r}` as MetinAnahtari)}
+                  <b>{m(`oyna.rozet.${r}` as MetinAnahtari)}</b> · {rozetTanimi(r)}
                 </span>
               </Fragment>
             ))}
@@ -519,7 +548,13 @@ export function AnaMenu() {
     setOyunNo((n) => n + 1);
     setOyunda(o);
   };
-  const turuOyna = () => oyunAc({ mod: 'tur', delikler: OYNANABILIR });
+  // Kaldığı yerden devam (src/oyun/kayit.ts): yarım tur varsa "Oyna" onu sürdürür; "Baştan başla" kaydı siler.
+  const yarim = sekme === 'ana' || sekme === 'turlar' ? yarimTurOku(TURLAR[0].kimlik, OYNANABILIR) : null;
+  const turuOyna = () => oyunAc({ mod: 'tur', delikler: OYNANABILIR, devam: yarimTurOku(TURLAR[0].kimlik, OYNANABILIR) });
+  const bastanOyna = () => {
+    yarimTurSil();
+    oyunAc({ mod: 'tur', delikler: OYNANABILIR });
+  };
   const tekDelik = (no: number) => oyunAc({ mod: 'tek', delikler: [no] });
 
   if (oyunda) {
@@ -531,6 +566,7 @@ export function AnaMenu() {
           mod={oyunda.mod}
           turDelikSayisi={TUR_DELIK}
           turKimlik={TURLAR[0].kimlik}
+          devam={oyunda.devam ?? null}
           anaEkran={() => {
             setOyunda(null);
             setSekme('ana');
@@ -544,8 +580,8 @@ export function AnaMenu() {
     );
   }
   if (sekme === 'delikler') return <DelikListesi sec={tekDelik} git={setSekme} />;
-  if (sekme === 'turlar') return <Turlar oyna={turuOyna} git={setSekme} />;
+  if (sekme === 'turlar') return <Turlar oyna={turuOyna} devam={yarim} git={setSekme} />;
   if (sekme === 'pullar') return <Pullar git={setSekme} />;
   if (sekme === 'ayarlar') return <Ayarlar git={setSekme} />;
-  return <AnaEkran oyna={turuOyna} git={setSekme} />;
+  return <AnaEkran oyna={turuOyna} devam={yarim} bastan={bastanOyna} git={setSekme} />;
 }

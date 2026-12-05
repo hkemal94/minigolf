@@ -346,5 +346,16 @@
   "deneme.yanlis": "Kod yanlış.",
   "deneme.acik": "Deneme modu açık",
   "deneme.kapat": "Kapat",
-  "deneme.hazirDegil": "Deneme modu: delikleri henüz yok"
+  "deneme.hazirDegil": "Deneme modu: delikleri henüz yok",
+  "oyna.geriAl": "Geri al",
+  "oyna.geriAlindi": "Vuruş geri alındı: top son vuruşun yerine döndü, vuruş sayıldı.",
+  "oyna.geriAlindiEk": "Vuruş geri alındı: top son vuruşun yerine döndü, +{0} vuruş.",
+  "menu.devam": "Devam et",
+  "menu.devamAlt": "Kaldığın yerden · delik {0} · {1} vuruş",
+  "menu.kaldiginYer": "Kaldığın yer: delik {0}",
+  "menu.kaldiginYerSonu": "Kaldığın yer: tur sonu",
+  "menu.bastan": "Baştan başla",
+  "menu.tarifGeriAl": "Geri al: top son vuruşun yerine döner, vuruş sayılır",
+  "menu.tarifDevam": "Yarıda kalan tur ana ekrandaki Devam et ile kaldığı yerden sürer",
+  "menu.rozetTanim.cezasizGeriAl": "ceza vuruşu ve geri al yok"
 }

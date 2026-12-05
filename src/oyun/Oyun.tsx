@@ -2,7 +2,8 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type Point
 import { Canvas } from '@react-three/fiber';
 import { m, seciliDil, type MetinAnahtari } from '../metinler';
 import { metre } from '../maket/metre';
-import { ARKA_PLAN, KAMERA, KURAL, KUTLAMA, PUAN, VURUS } from './ayarlar';
+import { ARKA_PLAN, CILA, KAMERA, KURAL, KUTLAMA, PUAN, VURUS } from './ayarlar';
+import { yarimTurSil, yarimTurYaz, type YarimTur } from './kayit';
 import { oyunDeligi } from './dunya';
 import { AyarSecenekleri } from './AyarSecenekleri';
 import { halkaOku, halkaYaz, kolayOku, kolayYaz } from './oyuncuAyarlari';
@@ -62,26 +63,37 @@ type Ozellik = {
   turKimlik: string; // turlar.ts → TURLAR (kilit kuralının kaydı için)
   anaEkran: () => void;
   delikListesi: () => void;
+  // Kaldığı yerden devam (src/oyun/kayit.ts): verilirse tur bu kayıttan açılır.
+  devam?: YarimTur | null;
 };
 
-export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkran, delikListesi }: Ozellik) {
+export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkran, delikListesi, devam = null }: Ozellik) {
   // Deneme için (yalnız ?bot=1 ile): ?tur=3,1,7 turun deliklerini değiştirir, ?delik=N turu o delikten açar.
   const [OYUN_SIRASI] = useState(() => {
     const adres = new URLSearchParams(window.location.search);
     const tur = adres.has('bot') ? adres.get('tur') : null;
     return tur ? tur.split(',').map(Number) : delikler;
   });
+  // Kaldığı yerden devam: kayıt yalnız aynı delik sırasındaki tura uyar.
+  const [acilis] = useState(() => (devam && mod === 'tur' && devam.delikler.join(',') === OYUN_SIRASI.join(',') ? devam : null));
   const [sira, setSira] = useState(() => {
+    if (acilis) return Math.min(acilis.sira, OYUN_SIRASI.length - 1);
     const adres = new URLSearchParams(window.location.search);
     const i = adres.has('bot') ? OYUN_SIRASI.indexOf(Number(adres.get('delik'))) : -1;
     return i < 0 ? 0 : i;
   });
   const [tekrar, setTekrar] = useState(0);
-  const [vuruslar, setVuruslar] = useState<number[]>(() => OYUN_SIRASI.map(() => 0));
+  const [vuruslar, setVuruslar] = useState<number[]>(() => (acilis ? [...acilis.vuruslar] : OYUN_SIRASI.map(() => 0)));
   // Her delikte alınan ceza vuruşu (rozet için: cezasız bitirme).
-  const [cezalar, setCezalar] = useState<number[]>(() => OYUN_SIRASI.map(() => 0));
-  const [asama, setAsama] = useState<Asama>('oyun');
+  const [cezalar, setCezalar] = useState<number[]>(() => (acilis ? [...acilis.cezalar] : OYUN_SIRASI.map(() => 0)));
+  // Kayıttaki bütün delikler bitmişse tur sonu açılır.
+  const [asama, setAsama] = useState<Asama>(() => (acilis && acilis.sira >= OYUN_SIRASI.length ? 'turSonu' : 'oyun'));
   const [disari, setDisari] = useState(false);
+  // Geri al (Kemal, 19 Kasım 2026: +1 vuruş): son vuruştan sonra top durunca bir kez kullanılır.
+  const [geriAlinabilir, setGeriAlinabilir] = useState(false);
+  const [geriAlindi, setGeriAlindi] = useState(false);
+  // Top her durduğunda artar: kaldığı yerden devam için topun yeri yeniden yazılır.
+  const [durusSayaci, setDurusSayaci] = useState(0);
   const [yuklendi, setYuklendi] = useState(false);
   const [kolay, setKolay] = useState(kolayOku);
   const [halkaRengi, setHalkaRengi] = useState(halkaOku);
@@ -90,7 +102,18 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
   const no = OYUN_SIRASI[sira];
   // Her delik (ve her "yeniden") için yeni bir oyun hâli.
   // tekrar: "yeniden" denince aynı delik baştan kurulur.
-  const durum = useMemo<Durum>(() => yeniDurum(oyunDeligi(no)), [no, tekrar]);
+  const durum = useMemo<Durum>(() => {
+    const d = yeniDurum(oyunDeligi(no));
+    // Kaldığı yerden devam: kayıttaki delikte top durduğu yerden başlar (deliği baştan alınca deliğin başından).
+    const kayitliTop = acilis && sira === acilis.sira && tekrar === 0 ? acilis.top : null;
+    if (kayitliTop) {
+      const [x, y, z] = kayitliTop;
+      d.top = yeniTop(x, y, z);
+      d.onceki = [x, y, z];
+      d.hedef.set(x, y, z);
+    }
+    return d;
+  }, [no, tekrar]);
   durum.kolay = kolay;
   durum.halkaRengi = halkaRengi;
   useEffect(() => kolayYaz(kolay), [kolay]);
@@ -123,6 +146,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
         asama,
         vuruslar,
         cezalar,
+        geriAlinabilir,
         kutlama: durum.kutlama,
         bayrakKalkis: durum.bayrakKalkis,
         ortam: durum.ortam,
@@ -160,7 +184,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
     return () => {
       delete w.__minigolf;
     };
-  }, [durum, no, sira, asama, vuruslar, cezalar, yuklendi, mod, OYUN_SIRASI]);
+  }, [durum, no, sira, asama, vuruslar, cezalar, yuklendi, mod, OYUN_SIRASI, geriAlinabilir]);
 
   // --- Sahnedeki olaylar
   const olay = useCallback(
@@ -178,6 +202,12 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
         if (KURAL.disariCeza > 0) setVuruslar((v) => v.map((n, i) => (i === sira ? n + KURAL.disariCeza : n)));
         setCezalar((v) => v.map((n, i) => (i === sira ? n + 1 : n)));
         setDisari(true);
+        setGeriAlinabilir(false); // top zaten son vuruşun yerine döndü
+        setDurusSayaci((n) => n + 1);
+      } else if (o === 'durdu') {
+        // Top pistte durdu: son vuruş geri alınabilir (vuruş yapılmışsa), yeri saklanır.
+        if (CILA.geriAl && durum.vurusYapildi) setGeriAlinabilir(true);
+        setDurusSayaci((n) => n + 1);
       }
     },
     [durum, sira],
@@ -192,6 +222,26 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
     const z = window.setTimeout(() => setDisari(false), 3500);
     return () => window.clearTimeout(z);
   }, [disari]);
+  useEffect(() => {
+    if (!geriAlindi) return;
+    const z = window.setTimeout(() => setGeriAlindi(false), 3000);
+    return () => window.clearTimeout(z);
+  }, [geriAlindi]);
+
+  // --- Kaldığı yerden devam (src/oyun/kayit.ts): turda her değişiklikte telefona yazılır. Top durmuşsa yeri, yoldaysa
+  // vuruştan önceki yeri (vuruş sayıldı); delik bitince sıradaki deliğin başı; tur sonunda kayıt silinir.
+  const kayitAcik = CILA.kaldigiYerdenDevam && mod === 'tur';
+  useEffect(() => {
+    if (!kayitAcik) return;
+    if (asama === 'turSonu') {
+      yarimTurSil();
+      return;
+    }
+    const bitti = asama === 'kutlama' || asama === 'delikSonu';
+    const t = durum.top;
+    const top: [number, number, number] | null = bitti ? null : t.duruyor && !t.disarida ? [t.x, t.y, t.z] : durum.onceki;
+    yarimTurYaz({ surum: 1, turKimlik, delikler: OYUN_SIRASI, sira: bitti ? sira + 1 : sira, vuruslar, cezalar, top });
+  }, [kayitAcik, asama, sira, vuruslar, cezalar, durum, durusSayaci, turKimlik, OYUN_SIRASI]);
 
   // --- Her karede: uzaklık yazısı, deliği gösteren ok, küçük plandaki top
   const kare = useCallback((d: Durum) => {
@@ -338,6 +388,8 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
         durum.onceki = [t.x, t.y, t.z];
         durum.birikim = 0;
         vur(t, n.yonX, n.yonZ, vurusHizi(n.guc));
+        durum.vurusYapildi = true;
+        setGeriAlinabilir(false);
         // Kamera top durana kadar topu izler.
         durum.takip = true;
         durum.hedefAci = null;
@@ -364,11 +416,28 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
     durum.takip = false;
     durum.hedefAci = delikYonu(durum);
   };
+  // Geri al (Kemal, 19 Kasım 2026): top son vuruştan önceki yere döner; geri alınan vuruş sayılır (KURAL.geriAlEk).
+  const geriAl = () => {
+    const t = durum.top;
+    if (!geriAlinabilir || !t.duruyor || durum.kilitli || asama !== 'oyun') return;
+    const [x, y, z] = durum.onceki;
+    durum.top = yeniTop(x, y, z);
+    durum.birikim = 0;
+    durum.tahmin = null;
+    if (KURAL.geriAlEk > 0) setVuruslar((v) => v.map((n, i) => (i === sira ? n + KURAL.geriAlEk : n)));
+    if (KURAL.geriAlTertemiziBozar) setCezalar((v) => v.map((n, i) => (i === sira ? n + 1 : n)));
+    setGeriAlinabilir(false);
+    setDisari(false);
+    setGeriAlindi(true);
+    setDurusSayaci((n) => n + 1);
+  };
   const temizle = () => {
     parmaklar.current.clear();
     hareket.current = { tur: 'yok' };
     sonUzaklik.current = '';
     setDisari(false);
+    setGeriAlindi(false);
+    setGeriAlinabilir(false);
     setAyarAcik(false);
   };
   const delikYeniden = () => {
@@ -479,6 +548,11 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
           {m('oyna.disari', KURAL.disariCeza)}
         </div>
       )}
+      {geriAlindi && !disari && (
+        <div className="oy-bildirim" data-deneme="geri-alindi">
+          {KURAL.geriAlEk > 0 ? m('oyna.geriAlindiEk', KURAL.geriAlEk) : m('oyna.geriAlindi')}
+        </div>
+      )}
 
       {/* Alt: ipucu ya da güç; deliği baştan düğmesi */}
       <div className="oy-alt" style={{ visibility: asama === 'oyun' ? 'visible' : 'hidden' }}>
@@ -497,6 +571,12 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
           </small>
         </div>
         <div className="oy-arac">
+          {CILA.geriAl && (
+            <button type="button" className="oy-dugme-kucuk" onClick={geriAl} disabled={!geriAlinabilir} data-deneme="geri-al">
+              <Simge ad="geriAl" boy={16} kalinlik={1.8} />
+              {m('oyna.geriAl')}
+            </button>
+          )}
           <button type="button" className="oy-dugme-kucuk" onClick={deligeBak} data-deneme="delige-bak">
             <Simge ad="bayrak" boy={16} kalinlik={1.8} />
             {m('oyna.deligeBak')}

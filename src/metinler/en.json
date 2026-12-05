@@ -346,5 +346,16 @@
   "deneme.yanlis": "Wrong code.",
   "deneme.acik": "Test mode on",
   "deneme.kapat": "Turn off",
-  "deneme.hazirDegil": "Test mode: holes not built yet"
+  "deneme.hazirDegil": "Test mode: holes not built yet",
+  "oyna.geriAl": "Undo",
+  "oyna.geriAlindi": "Stroke undone: the ball is back at its last spot; the stroke still counts.",
+  "oyna.geriAlindiEk": "Stroke undone: the ball is back at its last spot, +{0} stroke.",
+  "menu.devam": "Continue",
+  "menu.devamAlt": "Where you left off · hole {0} · {1} strokes",
+  "menu.kaldiginYer": "Where you left off: hole {0}",
+  "menu.kaldiginYerSonu": "Where you left off: round results",
+  "menu.bastan": "Start over",
+  "menu.tarifGeriAl": "Undo: the ball returns to its last spot; the stroke counts",
+  "menu.tarifDevam": "An unfinished round continues from where you left off with Continue on the home screen",
+  "menu.rozetTanim.cezasizGeriAl": "no penalty strokes, no undo"
 }

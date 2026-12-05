@@ -138,6 +138,20 @@ export const KURAL = {
   // Karar (Kemal, 19 Kasım 2026): top dışarı çıkarsa (saha dışı, taç, su) son vuruşun yerine döner;
   // o vuruş sayılır, üstüne 1 ceza vuruşu eklenir (sayaç 2 artar).
   disariCeza: 1,
+  // Karar (Kemal, 19 Kasım 2026): geri al cezalı, "geri alınan vuruş +1 vuruş sayılır". Uygulama (ajansın okuması): top son
+  // vuruşun yerine döner, geri alınan vuruş sayıdan düşmez (o +1 sayaçta kalır). Üstüne ayrıca ceza: 0. Kemal "üstüne bir
+  // daha" derse 1 yapılır (DENEME; tasarım belgesi 7. bölüm).
+  geriAlEk: 0,
+  // DENEME · Geri alınan delikte Tertemiz rozeti (cezasız) gelmez: geri al cezalı sayıldı (belge 2. bölüm). false: gelir.
+  geriAlTertemiziBozar: true as boolean,
+} as const;
+
+// --- Stadyum Turu cilası (5 Aralık 2026; Kemal: "Hepsi; son hâlinde bazı çıkaracağım şeyler olacak"). Her yeni davranış
+// buradan tek satırla kapatılır: false yapınca o davranış oyundan çıkar, oyun bugünkü (cila öncesi) hâline döner.
+export const CILA = {
+  // Karar (Kemal, 15 Kasım 2026: yardımcılar "geri al vuruş" ve "kaldığı yerden devam"). Kapatmak için false.
+  kaldigiYerdenDevam: true as boolean, // src/oyun/kayit.ts; ana ekranda "Devam et"
+  geriAl: true as boolean, // oyunda "Geri al" düğmesi
 } as const;
 
 // --- Görüntü (fizikle ilgisi yok)

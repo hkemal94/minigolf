@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 // İKONLAR (marka kiti sayfa 5, docs/marka/sayfalar/05-ikonlar.png): ince çizgi, yuvarlak uç, tek renk.
 // Kodla çizildi (24 × 24 ızgara); kitteki görsel gömülmedi. Renk dışarıdan (currentColor).
-// 12 kit ikonu + yardımcı iki ok (geri, ileri; aynı çizgi).
+// 12 kit ikonu + yardımcı üç ok (geri, ileri, geri al; aynı çizgi).
 
 export type SimgeAdi =
   | 'anaSayfa'
@@ -18,7 +18,8 @@ export type SimgeAdi =
   | 'duraklat'
   | 'harita'
   | 'geri'
-  | 'ileri';
+  | 'ileri'
+  | 'geriAl';
 
 export const KIT_SIMGELERI: SimgeAdi[] = ['anaSayfa', 'ayarlar', 'oyna', 'turlar', 'pullar', 'bayrak', 'top', 'yildiz', 'kupa', 'kilit', 'duraklat', 'harita'];
 
@@ -146,6 +147,13 @@ const ICI: Record<SimgeAdi, ReactNode> = {
   ),
   geri: <path d="M15 5l-7 7 7 7" />,
   ileri: <path d="M9 5l7 7-7 7" />,
+  // Geri al (5 Aralık 2026): sola dönen kavisli ok.
+  geriAl: (
+    <>
+      <path d="M9.4 5.2L5 9.6l4.4 4.4" />
+      <path d="M5.4 9.6h8.4a5.2 5.2 0 0 1 0 10.4H9" />
+    </>
+  ),
 };
 
 export function Simge({ ad, boy = 20, kalinlik = 1.6, className }: { ad: SimgeAdi; boy?: number; kalinlik?: number; className?: string }) {

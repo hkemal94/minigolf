@@ -26,6 +26,7 @@ export type Durum = {
   delik: OyunDeligi;
   top: Top;
   onceki: [number, number, number]; // son vuruştan önce topun yeri
+  vurusYapildi: boolean; // bu delikte (bu açılışta) en az bir vuruş yapıldı mı (geri al için)
   birikim: number; // hesaplanmayı bekleyen süre
   aci: number; // kameranın baktığı yön (radyan; x'ten z'ye)
   egim: number; // kameranın yerden açısı (radyan)
@@ -61,6 +62,7 @@ export function yeniDurum(delik: OyunDeligi): Durum {
     delik,
     top: yeniTop(x, y, z),
     onceki: [x, y, z],
+    vurusYapildi: false,
     birikim: 0,
     aci: Math.atan2(delik.bakis[1], delik.bakis[0]),
     egim: KAMERA.egim,
