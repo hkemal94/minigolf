@@ -36,7 +36,7 @@ import {
   type N2,
   type OrnekDelik,
 } from '../maket/ornekDelikler';
-import { FIZIK, GORUNTU } from './ayarlar';
+import { FIZIK, GORUNTU, ZORLUK } from './ayarlar';
 import { duvar, kutu, rampa, silindir, type Dunya, type Kutu } from './fizik';
 import { hareketliKur, hareketliMi } from './hareketli';
 
@@ -286,7 +286,12 @@ function kopruDeligi(): OyunDeligi {
   kutular.push(rampa(KOPRU.x0, KOPRU.x1, zTasIc, zDis, kopruY(zTasIc), kopruY(zDis), DENEME.kopruKalinlik, FIZIK.betonZeminSekme, betonSurtunme));
   kutular.push(kutu(KOPRU.x0, KOPRU.x1, zTasDis, zTasIc, -1, KOPRU.y1, FIZIK.betonZeminSekme, betonSurtunme, true));
   for (const k of veri.kutular) if (k.tur === 'koltuk') kutular.push(...koltukKutulari(k, UST));
-  for (const b of veri.bordurler) kutular.push(...bordurKutulari(b.noktalar, b.y));
+  veri.bordurler.forEach((b, i) => {
+    const yeni = bordurKutulari(b.noktalar, b.y);
+    // Zorluk ince ayarı (ayarlar.ts → ZORLUK.delik8 'kose'): köprünün ağzındaki 45° köşe topu yavaşlatır.
+    if (i === 1 && ZORLUK.delik8 === 'kose') yeni[0].sekme = ZORLUK.koseSekme;
+    kutular.push(...yeni);
+  });
   const [cx, cy, cz] = veri.cukur;
   const R = TOP_YARICAP;
   const alan = { x0: veri.bordurler[0].noktalar[0][0] - 0.3, x1: MODEL.yanDuvarX1, z0: zTasDis - 0.3, z1: siraOn(UST) + 0.05 };

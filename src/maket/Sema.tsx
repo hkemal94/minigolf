@@ -1,4 +1,5 @@
 import { m, seciliDil, type MetinAnahtari } from '../metinler';
+import { ZORLUK } from '../oyun/ayarlar';
 import { renk } from '../sahne/renkler';
 import { metre } from './metre';
 import { DENEME, GOLF, IFAB, KARAR, MODEL, WMF } from './olculer';
@@ -322,7 +323,8 @@ export function Sema({ no }: { no: number }) {
       <div className="mk-alt-baslik">
         {m(`maket.zemin.${delik.no}` as MetinAnahtari)} · {m('maket.delik.zorluk', m(delik.zorluk))}
       </div>
-      <div className="mk-sema-bulmaca">{m(`maket.bulmaca.${delik.no}` as MetinAnahtari)}</div>
+      {/* 8: zorluk ince ayarında sahanlığın arka kenarı kalkınca tarifi de değişir (src/oyun/ayarlar.ts → ZORLUK.delik8) */}
+      <div className="mk-sema-bulmaca">{m((delik.no === 8 && ZORLUK.delik8 === 'arkaKenarYok' ? 'maket.bulmaca.8.arkaKenarYok' : `maket.bulmaca.${delik.no}`) as MetinAnahtari)}</div>
       <div className="mk-sema-alan">
         <Cizim delik={delik} gen={362} yuk={520} />
       </div>

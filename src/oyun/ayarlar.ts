@@ -157,6 +157,21 @@ export const CILA = {
   hareketli: { 15: true, 16: true, 17: true, 18: true } as Record<number, boolean>,
 } as const;
 
+// --- Zorluk ince ayarı (Stadyum cilası, 5 Aralık 2026; tasarım belgesi 4.4 ve 7. bölüm). Ölçüm: oyunun fiziğiyle oynayan bot,
+// parmağın kusuru yerine her vuruşta açıda 1,5°, güçte %4 rastgele sapma; delik başına 16 deneme, ortalama vuruş. Bir ölçümdür,
+// oyuncu verisi değildir; sonuçlar belgede (6.4). Değerler DENEME.
+export const ZORLUK = {
+  // 8. delik ("8. delik zor mu?"): hesapta oluk boyunca orta güçte vurulan top köşeden köprüye dönüp çoğu zaman 1–2 vuruşta
+  // giriyordu (zor delik, par 4). 'arkaKenarYok': sahanlığın arka kenarı kalkar; hızlı gelen top duvarın arkasına düşer
+  // (dışarı, +1). 'kose': köprünün ağzındaki köşe topu yavaşlatır (ZORLUK.koseSekme). 'yok': bugünkü gibi.
+  // Ölçüm (5 Aralık): bugünkü 2,4; arka kenar yokken 3,1 vuruş. Alçak kenar (1–2 cm) ve yavaşlatan köşe fark etmedi (2,1–2,3).
+  delik8: 'arkaKenarYok' as 'yok' | 'arkaKenarYok' | 'kose',
+  koseSekme: 0.35, // DENEME · 'kose' seçilirse köşenin sekmesi (öbür kenarlar 0,72)
+  // 1. delik (19 Kasım'daki huni kapısı): kolay ve ilk delik olduğu hâlde ölçümde par'ı en zor tutturulan delikti (ortalama
+  // 3,6; par 2). Kapının iç aralığı 0,30 m'den 0,40 m'ye (ortalama 2,9). Eski hâli için 0.3 yazılır. Maket ve şema da bunu okur.
+  delik1HuniKapisi: 0.4,
+} as const;
+
 // --- Hareketli engellerin hareketi (tasarım belgesi 3.2: yavaş, düzenli, tahmin edilir; oyuncu bekleyip zamanlayabilir).
 // Bütün süreler ve açılar DENEME: kaynağı yok, telefonda denendikten sonra Kemal onaylar ya da değiştirir. Süreler saniye.
 export const HAREKETLI = {

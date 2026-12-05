@@ -357,5 +357,6 @@
   "menu.bastan": "Baştan başla",
   "menu.tarifGeriAl": "Geri al: top son vuruşun yerine döner, vuruş sayılır",
   "menu.tarifDevam": "Yarıda kalan tur ana ekrandaki Devam et ile kaldığı yerden sürer",
-  "menu.rozetTanim.cezasizGeriAl": "ceza vuruşu ve geri al yok"
+  "menu.rozetTanim.cezasizGeriAl": "ceza vuruşu ve geri al yok",
+  "maket.bulmaca.8.arkaKenarYok": "Top en üst sıranın oluğunda koltukların arkasından uzun bir yol gider. Oluğun ucundaki köşe topu arka duvardaki geçitten köprüye çevirir. Köprü kenarsız düz beton, eni 0,6 m (karar: Kemal) ve duvara doğru hafif iner: yandan düşen top dışarı sayılır (DENEME). Delik taş duvarın üstündeki sahanlıkta; arkası kenarsız (DENEME, 5 Aralık): hızlı gelen top duvarın arkasına düşer."
 }
