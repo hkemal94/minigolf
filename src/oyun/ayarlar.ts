@@ -138,11 +138,11 @@ export const KURAL = {
   // Karar (Kemal, 19 Kasım 2026): top dışarı çıkarsa (saha dışı, taç, su) son vuruşun yerine döner;
   // o vuruş sayılır, üstüne 1 ceza vuruşu eklenir (sayaç 2 artar).
   disariCeza: 1,
-  // Karar (Kemal, 19 Kasım 2026): geri al cezalı, "geri alınan vuruş +1 vuruş sayılır". Uygulama (ajansın okuması): top son
-  // vuruşun yerine döner, geri alınan vuruş sayıdan düşmez (o +1 sayaçta kalır). Üstüne ayrıca ceza: 0. Kemal "üstüne bir
-  // daha" derse 1 yapılır (DENEME; tasarım belgesi 7. bölüm).
-  geriAlEk: 0,
-  // DENEME · Geri alınan delikte Tertemiz rozeti (cezasız) gelmez: geri al cezalı sayıldı (belge 2. bölüm). false: gelir.
+  // Karar (Kemal, 19 Kasım 2026): geri al cezalı, "geri alınan vuruş +1 vuruş sayılır": top son vuruşun yerine döner, geri alınan
+  // vuruş sayıdan düşmez. Karar (Kemal, 5 Aralık 2026 gece): üstüne ayrıca +1 ceza (geri al iki vuruşa mal olur). Eski hâli (cezasız)
+  // için 0 yazılır; ekrandaki "+1" ve Nasıl oynanır satırı bu sayıyı okur.
+  geriAlEk: 1,
+  // Karar (Kemal, 5 Aralık 2026 gece): geri alınan delikte Tertemiz rozeti (cezasız) gelmez. false: gelir.
   geriAlTertemiziBozar: true as boolean,
 } as const;
 
@@ -170,6 +170,11 @@ export const ZORLUK = {
   // 1. delik (19 Kasım'daki huni kapısı): kolay ve ilk delik olduğu hâlde ölçümde par'ı en zor tutturulan delikti (ortalama
   // 3,6; par 2). Kapının iç aralığı 0,30 m'den 0,40 m'ye (ortalama 2,9). Eski hâli için 0.3 yazılır. Maket ve şema da bunu okur.
   delik1HuniKapisi: 0.4,
+  // 9. delik (nefes, par 2; Kemal, 5 Aralık 2026 gece: "kolaylaşsın"). Deliğin cepteki yeri: [tribün köşesinden ileri (x), köşenin
+  // hizasından cebin içine (z)], metre. 19 Kasım'dan beri [1.4, 0.8]; 5 Aralık gece [1.7, 1.0]: delik cebin arka ve uç kenarına
+  // yaklaştı, taş duvardan seken top cebin kenarına dayanıp deliğin yanında durur. Eski hâli için [1.4, 0.8] yazılır. Maket ve şema
+  // da bunu okur. Ölçüm belgede (6.4).
+  delik9Delik: [1.7, 1.0] as [number, number],
 } as const;
 
 // --- Hareketli engellerin hareketi (tasarım belgesi 3.2: yavaş, düzenli, tahmin edilir; oyuncu bekleyip zamanlayabilir).

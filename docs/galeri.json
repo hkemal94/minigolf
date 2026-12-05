@@ -29,6 +29,46 @@
   "gorseller": [
     {
       "bolum": "oyun",
+      "grup": "Gece ayarları (5 Aralık gece)",
+      "baslik": "Geri al · düğmede +1",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ayar-geri-al-1-dugme.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Gece ayarları (5 Aralık gece)",
+      "baslik": "Geri al · vuruş sayıldı, üstüne +1 ceza",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ayar-geri-al-2-geri-alindi.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Gece ayarları (5 Aralık gece)",
+      "baslik": "Ayarlar · Nasıl oynanır (geri al +1)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ayar-geri-al-3-nasil-oynanir.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Gece ayarları (5 Aralık gece)",
+      "baslik": "Oyunda 2. delik · mini kale ve top filesi",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ayar-oyun-delik-2.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Gece ayarları (5 Aralık gece)",
+      "baslik": "Oyunda 9. delik · delik cepte kenara yakın",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ayar-oyun-delik-9.png"
+    },
+    {
+      "bolum": "oyun",
       "grup": "Pul: her tur kendi serisi (5 Aralık akşam)",
       "baslik": "Pullar · yeni oyuncu: Stadyum serisi boş, Fener serisi kilitli",
       "tarih": "2026-12-05",
@@ -582,10 +622,11 @@
     {
       "bolum": "plan",
       "baslik": "Stadyum turu · plan önizlemesi",
-      "tarih": "2026-11-29",
+      "tarih": "2026-12-05",
       "durum": "taslak",
       "pr": 19,
-      "yol": "docs/plan/plan-onizleme.png"
+      "yol": "docs/plan/plan-onizleme.png",
+      "not": "5 Aralık gece: 2. delikte \"mini kale ve top filesi\"."
     },
     {
       "bolum": "plan",
@@ -989,31 +1030,31 @@
       "bolum": "delik",
       "delik": 2,
       "tur": "delik",
-      "baslik": "Delik 2 · taç çizgisi · delik ekranı",
-      "tarih": "2026-11-19",
+      "baslik": "Delik 2 · kenar çizgisi · mini kale · delik ekranı",
+      "tarih": "2026-12-05",
       "durum": "taslak",
-      "pr": 6,
-      "yol": "docs/ekranlar/ornek-delik-2-delik.png"
+      "yol": "docs/ekranlar/ornek-delik-2-delik.png",
+      "not": "5 Aralık gece (Kemal): sulama başlıkları yerine mini kale ve top filesi; ölçüler DENEME. Öneri, ajans/minigolf-ayar-05-12."
     },
     {
       "bolum": "delik",
       "delik": 2,
       "tur": "atis",
-      "baslik": "Delik 2 · taç çizgisi · atış ekranı",
-      "tarih": "2026-11-19",
+      "baslik": "Delik 2 · kenar çizgisi · mini kale · atış ekranı",
+      "tarih": "2026-12-05",
       "durum": "taslak",
-      "pr": 6,
-      "yol": "docs/ekranlar/ornek-delik-2-atis.png"
+      "yol": "docs/ekranlar/ornek-delik-2-atis.png",
+      "not": "5 Aralık gece (Kemal): sulama başlıkları yerine mini kale ve top filesi; ölçüler DENEME. Öneri, ajans/minigolf-ayar-05-12."
     },
     {
       "bolum": "delik",
       "delik": 2,
       "tur": "sema",
-      "baslik": "Delik 2 · taç çizgisi · ölçülü şema",
-      "tarih": "2026-11-19",
+      "baslik": "Delik 2 · kenar çizgisi · mini kale · ölçülü şema",
+      "tarih": "2026-12-05",
       "durum": "taslak",
-      "pr": 6,
-      "yol": "docs/plan/ornek-delik-2.png"
+      "yol": "docs/plan/ornek-delik-2.png",
+      "not": "5 Aralık gece (Kemal): sulama başlıkları yerine mini kale ve top filesi; ölçüler DENEME. Öneri, ajans/minigolf-ayar-05-12."
     },
     {
       "bolum": "delik",
@@ -1200,30 +1241,30 @@
       "delik": 9,
       "tur": "delik",
       "baslik": "Delik 9 · duvar içi koridor · delik ekranı",
-      "tarih": "2026-11-19",
+      "tarih": "2026-12-05",
       "durum": "taslak",
-      "pr": 6,
-      "yol": "docs/ekranlar/ornek-delik-9-delik.png"
+      "yol": "docs/ekranlar/ornek-delik-9-delik.png",
+      "not": "5 Aralık gece (Kemal: \"kolaylaşsın\"): delik cepte kenara yaklaştı (DENEME). Öneri, ajans/minigolf-ayar-05-12."
     },
     {
       "bolum": "delik",
       "delik": 9,
       "tur": "atis",
       "baslik": "Delik 9 · duvar içi koridor · atış ekranı",
-      "tarih": "2026-11-19",
+      "tarih": "2026-12-05",
       "durum": "taslak",
-      "pr": 6,
-      "yol": "docs/ekranlar/ornek-delik-9-atis.png"
+      "yol": "docs/ekranlar/ornek-delik-9-atis.png",
+      "not": "5 Aralık gece (Kemal: \"kolaylaşsın\"): delik cepte kenara yaklaştı (DENEME). Öneri, ajans/minigolf-ayar-05-12."
     },
     {
       "bolum": "delik",
       "delik": 9,
       "tur": "sema",
       "baslik": "Delik 9 · duvar içi koridor · ölçülü şema",
-      "tarih": "2026-11-19",
+      "tarih": "2026-12-05",
       "durum": "taslak",
-      "pr": 6,
-      "yol": "docs/plan/ornek-delik-9.png"
+      "yol": "docs/plan/ornek-delik-9.png",
+      "not": "5 Aralık gece (Kemal: \"kolaylaşsın\"): delik cepte kenara yaklaştı (DENEME). Öneri, ajans/minigolf-ayar-05-12."
     },
     {
       "bolum": "delik",
@@ -3609,6 +3650,88 @@
       "durum": "taslak",
       "yol": "docs/galeri/eski/pul-takvimli/pul-5-ana-ekran.png",
       "not": "Pul takvimden ayrılmadan önceki hâli (her ay bir pul)."
+    },
+    {
+      "bolum": "eski",
+      "delik": 2,
+      "tur": "delik",
+      "baslik": "Delik 2 · taç çizgisi · delik ekranı · gece ayarları öncesi",
+      "tarih": "2026-11-19",
+      "durum": "taslak",
+      "pr": 6,
+      "yol": "docs/galeri/eski/minigolf-ayar-05-12-oncesi/ornek-delik-2-delik.png",
+      "grup": "Gece ayarları öncesi · 5 Aralık gece",
+      "not": "Üç sulama başlığı; delik taç çizgisinden 1 m."
+    },
+    {
+      "bolum": "eski",
+      "delik": 2,
+      "tur": "atis",
+      "baslik": "Delik 2 · taç çizgisi · atış ekranı · gece ayarları öncesi",
+      "tarih": "2026-11-19",
+      "durum": "taslak",
+      "pr": 6,
+      "yol": "docs/galeri/eski/minigolf-ayar-05-12-oncesi/ornek-delik-2-atis.png",
+      "grup": "Gece ayarları öncesi · 5 Aralık gece",
+      "not": "Üç sulama başlığı; delik taç çizgisinden 1 m."
+    },
+    {
+      "bolum": "eski",
+      "delik": 2,
+      "tur": "sema",
+      "baslik": "Delik 2 · taç çizgisi · ölçülü şema · gece ayarları öncesi",
+      "tarih": "2026-11-19",
+      "durum": "taslak",
+      "pr": 6,
+      "yol": "docs/galeri/eski/minigolf-ayar-05-12-oncesi/ornek-delik-2-sema.png",
+      "grup": "Gece ayarları öncesi · 5 Aralık gece",
+      "not": "Üç sulama başlığı; delik taç çizgisinden 1 m."
+    },
+    {
+      "bolum": "eski",
+      "delik": 9,
+      "tur": "delik",
+      "baslik": "Delik 9 · duvar içi koridor · delik ekranı · gece ayarları öncesi",
+      "tarih": "2026-11-19",
+      "durum": "taslak",
+      "pr": 6,
+      "yol": "docs/galeri/eski/minigolf-ayar-05-12-oncesi/ornek-delik-9-delik.png",
+      "grup": "Gece ayarları öncesi · 5 Aralık gece",
+      "not": "Delik cepte köşeden 1,4 m ileride, 0,8 m içeride."
+    },
+    {
+      "bolum": "eski",
+      "delik": 9,
+      "tur": "atis",
+      "baslik": "Delik 9 · duvar içi koridor · atış ekranı · gece ayarları öncesi",
+      "tarih": "2026-11-19",
+      "durum": "taslak",
+      "pr": 6,
+      "yol": "docs/galeri/eski/minigolf-ayar-05-12-oncesi/ornek-delik-9-atis.png",
+      "grup": "Gece ayarları öncesi · 5 Aralık gece",
+      "not": "Delik cepte köşeden 1,4 m ileride, 0,8 m içeride."
+    },
+    {
+      "bolum": "eski",
+      "delik": 9,
+      "tur": "sema",
+      "baslik": "Delik 9 · duvar içi koridor · ölçülü şema · gece ayarları öncesi",
+      "tarih": "2026-11-19",
+      "durum": "taslak",
+      "pr": 6,
+      "yol": "docs/galeri/eski/minigolf-ayar-05-12-oncesi/ornek-delik-9-sema.png",
+      "grup": "Gece ayarları öncesi · 5 Aralık gece",
+      "not": "Delik cepte köşeden 1,4 m ileride, 0,8 m içeride."
+    },
+    {
+      "bolum": "eski",
+      "baslik": "Stadyum turu · plan önizlemesi · gece ayarları öncesi",
+      "tarih": "2026-11-29",
+      "durum": "taslak",
+      "pr": 19,
+      "yol": "docs/galeri/eski/minigolf-ayar-05-12-oncesi/plan-onizleme.png",
+      "grup": "Gece ayarları öncesi · 5 Aralık gece",
+      "not": "2. delikte \"iki sulama başlığı\" yazıyordu."
     }
   ]
 }

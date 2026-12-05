@@ -30,7 +30,7 @@ import {
   kapaliSiraOn,
   kapaliSiraY,
   MANKENLER,
-  SULAMA,
+  TOP_FILESI,
   TRIBUN_X0,
   TRIBUN_X1,
   type N2,
@@ -133,8 +133,15 @@ function cimDeligi(no: number): OyunDeligi {
     else if (k.tur === 'kol') kutular.push(...(hareketliMi(no) ? kolKutulari(k, y).slice(1) : kolKutulari(k, y)));
     else if (k.tur === 'blok' && !hareketliMi(no)) kutular.push(kutu(k.x0, k.x1, k.z0, k.z1, y, y + DENEME.blokYukseklik, FIZIK.bordurSekme, FIZIK.duvarSurtunme));
   }
-  // 2 · Sulama başlıkları: yükselen gövde (gerçek ölçü, ESYA); yerle bir kapak engel değil.
-  if (no === 2) for (const n of SULAMA) kutular.push(silindir(n[0], n[1], ESYA.sulamaCap / 2, y, y + ESYA.sulamaBoy + DENEME.sulamaUstPay, FIZIK.esyaSekme, FIZIK.duvarSurtunme));
+  // 2 · Mini kale (Kemal, 5 Aralık 2026 gece): direkler direk gibi seker; yan ve arka file topu yumuşakça tutar (kale filesi
+  // gibi, FIZIK.agSekme). İçi top dolu file yuvarlak engel, yumuşak (DENEME.topFilesiSekme).
+  if (no === 2) {
+    for (const k of veri.kutular) {
+      if (k.tur === 'miniKaleDirek') kutular.push(kutu(k.x0, k.x1, k.z0, k.z1, y, y + DENEME.miniKaleYukseklik, FIZIK.direkSekme, FIZIK.duvarSurtunme));
+      else if (k.tur === 'miniKaleAg') kutular.push(kutu(k.x0, k.x1, k.z0, k.z1, y, y + DENEME.miniKaleYukseklik, FIZIK.agSekme, 0.5));
+    }
+    kutular.push(silindir(TOP_FILESI.n[0], TOP_FILESI.n[1], TOP_FILESI.r, y, y + DENEME.topFilesiBoy, DENEME.topFilesiSekme, FIZIK.duvarSurtunme));
+  }
   // 5 · Baraj mankenleri: topun boyunda yalnız yuvarlak ayak tabanı ve direk engel (silüet yukarıda).
   if (no === 5) {
     for (const n of MANKENLER) {

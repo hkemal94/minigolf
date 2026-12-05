@@ -36,8 +36,8 @@ biçimler (`src/oyun/Ortam.tsx`); insanların yüzü, üstlerinde yazı ya da lo
 malzemesinde hesaplanır. Yıldız ve rozet simgeleri kodla çizilen basit çizgiler (`src/oyun/Oyun.tsx`; 1 Aralık'tan beri yıldızlar `src/marka/Parcalar.tsx`). Bu adımda yeni dış
 model, doku, simge, ses ya da yazı tipi eklenmedi.
 
-Saha, bordür, top, tribün koltukları, duş odası (karosu dahil), köprü, antrenman hunisi, sulama başlığı, baraj
-mankeni, 11. delikteki kum, 10. delikte makette yarı saydam çizilen sundurma ve bina çatısı ve maketlerdeki simgeler kodla çiziliyor (eşyaların üstünde yazı, logo yok; ölçü kaynakları tasarım belgesi 4.8'de);
+Saha, bordür, top, tribün koltukları, duş odası (karosu dahil), köprü, antrenman hunisi, 2. delikteki mini kale ve içi top
+dolu file (5 Aralık 2026 gece; sulama başlığının yerine, file dokusu da kodla), baraj mankeni, 11. delikteki kum, 10. delikte makette yarı saydam çizilen sundurma ve bina çatısı ve maketlerdeki simgeler kodla çiziliyor (eşyaların üstünde yazı, logo yok; ölçü kaynakları tasarım belgesi 4.8'de);
 yeni dış model eklenmedi. Ses yok; hazır görsel yalnız yukarıdaki dokular. 3B stat modeli
 oyunda kullanılabilir (Kemal, 16 Kasım); tünel ve soyunma odası modelde yok, eklenecek.
 

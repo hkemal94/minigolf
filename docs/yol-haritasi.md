@@ -5,6 +5,25 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Gece ayarları (5 Aralık 2026 gece; öneri, `ajans/minigolf-ayar-05-12`)
+
+Kemal'in gece cevapları (5 Aralık, ~01:50) ve 2. delik isteği ("sulamalar çok fevri … başka bir şey düşün"; seçimi mini kale ve top
+filesi). Ayrıntı ve ölçüm: tasarım belgesi 6.4 "Gece ayarları"; sorular 7. bölümde kapandı.
+**Ekranda:**
+- **Geri al +1 ceza:** "Geri al" düğmesinin yanında küçük kiremit **+1**. Geri alınca vuruş sayılı kalır, üstüne +1 (iki vuruşa mal olur);
+  bildirim "… vuruş sayıldı, üstüne +1 ceza." Ayarlar → Nasıl oynanır satırı da öyle. Geri alınan delikte Tertemiz gelmez (karar).
+- **2. delik:** üç sulama başlığı kalktı. Pistin ucunda bir **antrenman mini kalesi** (delik kalenin içinde; top iki direğin arasından
+  girer, arka file tutar), önünde pistin ortasında **içi top dolu bir file**. Ölçüler DENEME. Zorluk eskisiyle aynı düzeyde (par 3).
+- **9. delik kolaylaştı:** delik cepte biraz ileride ve kenara yakın; seken top kenara dayanıp deliğin yanında durur.
+  `src/oyun/ayarlar.ts` → `ZORLUK.delik9Delik` (eski hâli `[1.4, 0.8]`).
+- Seri tamamken turu bitirmek yalnız skor verir; Fener turunun İngilizcesi "Lighthouse and Fener Point" (ikisi de oyunda zaten böyleydi;
+  belgeye karar olarak girdi).
+**Denendi:** `npm run build` temiz; bot ölçümü (6.4): 9'da par'ı tutturma %56 → %66 (kaba sapma), 2 eskisiyle aynı düzey (2,84 → 2,78
+vuruş); tarayıcıda 390 × 844 dokunmatik: geri al düğmesinde "+1", geri alınca sayaç 1 → 2 ve bildirim, Nasıl oynanır satırı; 2 ve 9 oyunda
+açıldı; maket ve şema 2 ve 9. Bot (`scripts/delik-bot.mjs`) 18 deliği tarayıcıda oynadı (sonuç PR'da).
+**Denenmedi:** gerçek telefon.
+Görüntüler: `docs/ekranlar/ayar-*.png`, `ornek-delik-2-*.png`, `ornek-delik-9-*.png`; eski hâller `docs/galeri/eski/minigolf-ayar-05-12-oncesi/`.
+
 ## Pul: her tur kendi serisi (5 Aralık 2026 akşam; öneri, `ajans/pul-tur-serisi`)
 
 Kemal (5 Aralık akşam): "Bu tur işinin takvimle olması canımı sıktı, başka bir yol bulabiliriz" → **"Her tur kendi pullarını versin."**

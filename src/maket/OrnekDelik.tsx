@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
-import { CanvasTexture, Color, Object3D, RepeatWrapping, Shape, SRGBColorSpace, type InstancedMesh } from 'three';
+import { CanvasTexture, Color, DoubleSide, Object3D, RepeatWrapping, Shape, SRGBColorSpace, type InstancedMesh } from 'three';
 
 import { renk } from '../sahne/renkler';
 import { StatSahnesi, EkranKonumu, type Kesim } from './StatSahnesi';
@@ -24,7 +24,8 @@ import {
   DUS_EN,
   DUS_BOLMELER,
   HUNILER,
-  SULAMA,
+  MINI_KALE,
+  TOP_FILESI,
   MANKENLER,
   TUNEL,
   TUNEL_KESIM,
@@ -57,7 +58,7 @@ import {
 // uzak: kameranın hedefe göre durduğu yön; ileri: hedefin toptan oyun yönüne kayması. Hepsi DENEME.
 type Bakis = { uzak: N3; ileri: N3; zoom: number; golge: number };
 // Adım 1 delikleri 3. delikle aynı uzaklıkta; kamera topun tam arkasına yakın durur ki ilerideki eşya
-// (huniler, sulama başlıkları, köşe bayrağı, baraj) aynı ekrana girsin. Oyun yönü: 1, 4, 5 için -x; 2 için -z.
+// (huniler, mini kale, köşe bayrağı, baraj) aynı ekrana girsin. Oyun yönü: 1, 4, 5 için -x; 2 için -z.
 const eksiX = {
   genel: { uzak: [13.3, 17, 1.5], ileri: [-1.2, 0, -0.15], zoom: 200, golge: 6 },
   atis: { uzak: [13.3, 17, 1.5], ileri: [-0.5, 0, -0.05], zoom: 340, golge: 3 },
@@ -68,8 +69,8 @@ const eksiZ = {
 } satisfies { genel: Bakis; atis: Bakis };
 const BAKISLAR: Record<number, { genel: Bakis; atis: Bakis }> = {
   1: eksiX,
-  // 2: üç sulama başlığı ekrana girsin diye kamera biraz daha ileriye bakar.
-  2: { genel: { ...eksiZ.genel, ileri: [0.15, 0, -1.5] }, atis: eksiZ.atis },
+  // 2: top filesi ve mini kale ekrana girsin diye kamera daha ileriye bakar ve biraz uzaklaşır (5 Aralık gece).
+  2: { genel: { ...eksiZ.genel, ileri: [0.15, 0, -3.0], zoom: 115, golge: 8 }, atis: eksiZ.atis },
   4: eksiX,
   // 5: baraj 2,75 m ileride; ekrana girsin diye kamera biraz daha ileriye bakar.
   5: { genel: { ...eksiX.genel, ileri: [-1.75, 0, -0.1] }, atis: eksiX.atis },
@@ -358,44 +359,124 @@ function Huniler() {
   );
 }
 
-// Sulama başlıkları (2. delik). Kemal, 19 Kasım 2026: büyük, saha tipi, üç tane. Futbol sahası tipi yerden çıkan
-// (pop-up) rotor, gerçek ölçüsünde (Rain Bird 11000 serisi; ESYA, kaynak olculer.ts): yerle bir duran lastik kapaklı
-// gövde ağzı (dış çap 13,3 cm), ondan yükselen gövde (çap 6,9 cm; memenin ortasına kadar 9,1 cm) ve memeli başlık.
-// Çimdeki yuva ve memenin üstü DENEME. Renkler gerçek üründeki gibi koyu; yazı, logo yok.
-export function SulamaBasliklari() {
-  const r = ESYA.sulamaCap / 2;
-  const R = ESYA.sulamaGovdeCap / 2;
-  const boy = ESYA.sulamaBoy + DENEME.sulamaUstPay; // görünen boy: meme ortası + üstü
-  const kafa = 0.045; // memeli başlık (gövdenin üst kısmı), DENEME
+// File dokusu: ince lacivert ipler, arası boş (mini kale ve top filesi). Göz aralığı DENEME (karede bir göz).
+function useFileDokusu(tekrarX: number, tekrarY: number) {
+  return useMemo(() => {
+    const tuval = document.createElement('canvas');
+    tuval.width = 32;
+    tuval.height = 32;
+    const c = tuval.getContext('2d')!;
+    c.clearRect(0, 0, 32, 32);
+    c.strokeStyle = renk.lacivert;
+    c.lineWidth = 3;
+    c.strokeRect(0, 0, 32, 32);
+    const doku = new CanvasTexture(tuval);
+    doku.wrapS = RepeatWrapping;
+    doku.wrapT = RepeatWrapping;
+    doku.repeat.set(tekrarX, tekrarY);
+    doku.colorSpace = SRGBColorSpace;
+    doku.anisotropy = 8;
+    return doku;
+  }, [tekrarX, tekrarY]);
+}
+
+// Mini kale ve içi top dolu file (2. delik). Kemal, 5 Aralık 2026 gece: sulama başlıklarının yerine "mini kale ve top filesi".
+// Kodla çizildi (dış model yok). Kale: krem borular (iki direk, üst direk, arkada iki dikme ve üst çerçeve, yerde arka çubuk),
+// yanlarda, arkada ve üstte file. Top filesi: içinde 5 numara futbol topları (çap 22 cm), çevresinde file. Renkler marka
+// paletinden (krem, lacivert, kiremit); yazı, logo yok. Ölçüler DENEME (olculer.ts).
+const FILE_GOZ = 0.06; // DENEME · filenin göz aralığı (m)
+export function MiniKaleVeTopFilesi() {
+  const H = DENEME.miniKaleYukseklik;
+  const r = DENEME.miniKaleDirek / 2;
+  const [d0, d1] = MINI_KALE.direkler;
+  const en = d1 - d0;
+  const derin = MINI_KALE.agiz - MINI_KALE.arka;
+  const y0 = MODEL.cimUstu;
+  const yan = useFileDokusu(derin / FILE_GOZ, H / FILE_GOZ);
+  const arka = useFileDokusu(en / FILE_GOZ, H / FILE_GOZ);
+  const ust = useFileDokusu(en / FILE_GOZ, derin / FILE_GOZ);
+  const tf = TOP_FILESI;
+  const tfBoy = DENEME.topFilesiBoy;
+  const tfDoku = useFileDokusu((2 * Math.PI * tf.r) / FILE_GOZ, tfBoy / FILE_GOZ);
+  const R = ESYA.futbolTopuCap / 2;
+  // Filedeki toplar: altta üç, üstte iki, en üstte bir (yığın; yerleri DENEME).
+  const toplar: [number, number, number, string][] = [
+    [-0.085, R, -0.05, renk.krem],
+    [0.085, R, -0.05, renk.krem],
+    [0, R, 0.1, renk.kiremit],
+    [-0.04, R * 2.6, 0.02, renk.lacivert],
+    [0.06, R * 2.6, 0.0, renk.krem],
+    [0.01, R * 4.0, 0.0, renk.krem],
+  ];
+  const boru = (args: [number, number, number, number]) => <cylinderGeometry args={args} />;
+  const malzeme = <meshStandardMaterial color={renk.krem} roughness={0.55} />;
+  const file = (doku: CanvasTexture) => <meshBasicMaterial map={doku} transparent alphaTest={0.3} side={DoubleSide} depthWrite={false} />;
   return (
     <group>
-      {SULAMA.map((n, i) => (
-        <group key={i} position={[n[0], MODEL.cimUstu, n[1]]}>
-          <mesh position={[0, 0.003, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-            <circleGeometry args={[DENEME.sulamaYuva, 32]} />
-            <meshStandardMaterial color="#8E7F62" roughness={1} />
+      <group position={[0, y0, 0]}>
+        {/* Direkler ve üst direk */}
+        {[d0, d1].map((x, i) => (
+          <mesh key={i} position={[x, H / 2, MINI_KALE.agiz]} castShadow>
+            {boru([r, r, H, 12])}
+            {malzeme}
           </mesh>
-          {/* Gövde ağzı ve lastik kapak: yerle bir */}
-          <mesh position={[0, 0.008, 0]} castShadow receiveShadow>
-            <cylinderGeometry args={[R, R, 0.016, 32]} />
-            <meshStandardMaterial color="#2F3A2C" roughness={0.95} />
+        ))}
+        <mesh position={[MINI_KALE.x, H, MINI_KALE.agiz]} rotation={[0, 0, Math.PI / 2]} castShadow>
+          {boru([r, r, en + 2 * r, 12])}
+          {malzeme}
+        </mesh>
+        {/* Arka dikmeler, üst çerçeve, yerde arka çubuk (ince) */}
+        {[d0, d1].map((x, i) => (
+          <mesh key={`a${i}`} position={[x, H / 2, MINI_KALE.arka]} castShadow>
+            {boru([r * 0.6, r * 0.6, H, 10])}
+            {malzeme}
           </mesh>
-          {/* Yükselen gövde */}
-          <mesh position={[0, (boy - kafa) / 2 + 0.01, 0]} castShadow>
-            <cylinderGeometry args={[r * 0.94, r * 0.94, boy - kafa, 28]} />
-            <meshStandardMaterial color="#4A4D50" roughness={0.6} />
+        ))}
+        {[H, r].map((yy, i) => (
+          <mesh key={`c${i}`} position={[MINI_KALE.x, yy, MINI_KALE.arka]} rotation={[0, 0, Math.PI / 2]} castShadow>
+            {boru([r * 0.6, r * 0.6, en, 10])}
+            {malzeme}
           </mesh>
-          {/* Memeli başlık ve üstündeki lastik kapak */}
-          <mesh position={[0, boy - kafa / 2 + 0.01, 0]} castShadow>
-            <cylinderGeometry args={[r, r, kafa, 28]} />
-            <meshStandardMaterial color="#2B2A28" roughness={0.7} />
+        ))}
+        {[d0, d1].map((x, i) => (
+          <mesh key={`u${i}`} position={[x, H, (MINI_KALE.agiz + MINI_KALE.arka) / 2]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+            {boru([r * 0.6, r * 0.6, derin, 10])}
+            {malzeme}
           </mesh>
-          <mesh position={[0, ESYA.sulamaBoy + 0.01, r - 0.004]} rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.009, 0.009, 0.01, 12]} />
-            <meshStandardMaterial color="#8C9299" roughness={0.5} />
+        ))}
+        {/* File: iki yan, arka, üst */}
+        {[d0, d1].map((x, i) => (
+          <mesh key={`f${i}`} position={[x, H / 2, (MINI_KALE.agiz + MINI_KALE.arka) / 2]} rotation={[0, Math.PI / 2, 0]} renderOrder={2}>
+            <planeGeometry args={[derin, H]} />
+            {file(yan)}
           </mesh>
-        </group>
-      ))}
+        ))}
+        <mesh position={[MINI_KALE.x, H / 2, MINI_KALE.arka]} renderOrder={2}>
+          <planeGeometry args={[en, H]} />
+          {file(arka)}
+        </mesh>
+        <mesh position={[MINI_KALE.x, H, (MINI_KALE.agiz + MINI_KALE.arka) / 2]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
+          <planeGeometry args={[en, derin]} />
+          {file(ust)}
+        </mesh>
+      </group>
+      {/* Top filesi */}
+      <group position={[tf.n[0], y0, tf.n[1]]}>
+        {toplar.map(([x, y, z, c], i) => (
+          <mesh key={i} position={[x, y, z]} castShadow>
+            <icosahedronGeometry args={[R, 2]} />
+            <meshStandardMaterial color={c} roughness={0.6} flatShading />
+          </mesh>
+        ))}
+        <mesh position={[0, tfBoy / 2, 0]} renderOrder={2}>
+          <cylinderGeometry args={[tf.r * 0.85, tf.r, tfBoy, 24, 1, true]} />
+          {file(tfDoku)}
+        </mesh>
+        <mesh position={[0, tfBoy + 0.02, 0]} castShadow>
+          <sphereGeometry args={[0.025, 10, 8]} />
+          <meshStandardMaterial color={renk.lacivert} roughness={0.8} />
+        </mesh>
+      </group>
     </group>
   );
 }
@@ -1014,7 +1095,7 @@ export function OrnekSahne({ no, atis = false, parmakBildir, delikBildir }: Sahn
       arkaPlan={ODALAR.includes(delik.no) ? renk.kremKoyu : renk.krem}
     >
       {delik.no === 1 && <Huniler />}
-      {delik.no === 2 && <SulamaBasliklari />}
+      {delik.no === 2 && <MiniKaleVeTopFilesi />}
       {delik.no === 5 && <BarajMankenleri />}
       {delik.vurguKenar && <VurguKenar a={delik.vurguKenar[0]} b={delik.vurguKenar[1]} y={delik.bordurler[0].y} />}
       {KOLTUK_BOLGELERI[delik.no] && <TribunKoltuklari bolge={KOLTUK_BOLGELERI[delik.no]} bos={delik.no === 7 ? BOS_KOLTUK : undefined} />}

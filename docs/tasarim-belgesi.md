@@ -38,6 +38,18 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **5 Aralık gece (Kemal; kesin): 2. delikte sulama başlıkları kalktı, yerine mini kale ve top filesi.** Kemal: "2. delikteki
+  sulamalar çok fevri, o bölümü beğenmedim. O kadar yakın sulama olmaz, başka bir şey düşün." Seçimi: **mini kale ve top filesi**.
+  Üç sulama başlığı çıktı; deliğin kendisi bir antrenman mini kalesinin içinde (top iki direğin arasından girer; direkler ve üst
+  direk engel, yan ve arka file topu yumuşakça tutar), pistin ortasında içi top dolu bir file yuvarlak engel. Ölçüler ve yerler
+  DENEME; zorluk eski 2. delikle aynı düzeyde (par 3, bot ölçümü 6.4). 19 Kasım'daki "büyük saha tipi sulama başlığı, üç tane"
+  kararı ve Rain Bird ölçüsü bununla kalktı. Uygulama: 4.8 ve 6.4 "Gece ayarları", öneri `ajans/minigolf-ayar-05-12`.
+- **5 Aralık gece (Kemal; kesin): gece sorularının beş cevabı** (7. bölüm; öneri `ajans/minigolf-ayar-05-12`).
+  (1) **Geri al: +1 ceza daha.** Geri alınan vuruş sayılı kalır, üstüne +1 ceza (geri al iki vuruşa mal olur; `KURAL.geriAlEk = 1`).
+  Seçilmeyen: cezasız (yalnız geri alınan vuruş sayılır). (2) **Geri alınan delikte Tertemiz rozeti gelmez** (oyundaki gibi).
+  (3) **9. delik kolaylaşsın**; ekip ayar önerir (uygulama 6.4: delik cepte biraz ileri ve kenara yaklaştı). (4) **Seri tamamlanınca
+  turu yeniden bitirmek yalnız skor verir**; tur sonunda "Bu turun serisi tamam." (oyundaki gibi; başka ödül yok). (5) **Fener turunun
+  İngilizce adı: Lighthouse and Fener Point.**
 - **5 Aralık akşam (Kemal; kesin): pul takvimden ayrıldı, her tur kendi pullarını verir.** Kemal: "Bu tur işinin takvimle olması
   canımı sıktı, başka bir yol bulabiliriz" → "Her tur kendi pullarını versin". Her turun kendi pul serisi var: **3 pul + büyük 4. pul.**
   Turu baştan sona her bitirişte o turun sıradaki pulu gelir; 3. pulla birlikte büyük pul. **Hangi ayda oynandığı fark etmez.** "Ayın
@@ -146,15 +158,17 @@ En yeni üstte.
 - **19 Kasım (Kemal, PR #6'nın soruları; kesin):**
   1. **2. delik, taç:** uç duvarsız kalır, sınır taç çizgisinin kendisi (seçenek A; 7. bölüm).
   2. **8. delik, köprü:** kenarsız ve korkuluksuz düz beton, **en 0,6 m**. En artık Kemal'in değeri, DENEME değil.
-  3. **2. delik, sulama başlığı:** daha büyük, futbol sahası tipi bir başlık; gerçek ölçüsünde ve **üç tane**. Seçilen
-     ürün Rain Bird 11000 serisi rotor (kaynak 4.8 tablosunda). Yerleri DENEME.
+  3. ~~**2. delik, sulama başlığı:** daha büyük, futbol sahası tipi bir başlık; gerçek ölçüsünde ve **üç tane**. Seçilen
+     ürün Rain Bird 11000 serisi rotor (kaynak 4.8 tablosunda). Yerleri DENEME.~~ **Kalktı (Kemal, 5 Aralık gece):** sulama başlıkları
+     yerine mini kale ve top filesi (yukarıda).
   4. **Zorluk:** bazı delikler fazla kolay görünüyor; 1, 2, 4, 5, 6, 8, 9 gözden geçirilsin, kolay görünenler biraz
      zorlaşsın (gerçekçi, yere uygun; hareketli engel yok). Nefes delikleri görece kolay kalabilir. Yeni değerler
      DENEME (4.4, 4.8).
   5. **9. delik:** duvar dibindeki taş sırası yerine **saha kenarı bankları** (gerçek stat bankı gibi; ölçüleri
      DENEME). Köprünün iki ayağı kalır.
 - **19 Kasım (Kemal; kesin):**
-  1. **Huni, sulama başlığı ve baraj mankeni kalsın, gerçeğe yakın modellensin** (1, 2 ve 5. delik). Biçim ve
+  1. **Huni, sulama başlığı ve baraj mankeni kalsın, gerçeğe yakın modellensin** (1, 2 ve 5. delik; sulama başlığı 5 Aralık gece
+     kalktı, yerine mini kale ve top filesi). Biçim ve
      ölçü gerçek eşyadan; ölçüler kaynağıyla, kaynağı olmayan DENEME (4.8). Yerleri hâlâ DENEME.
   2. **Stat modeli düzeltildi:** sahanın çimi çevre çimle aynı düzeyde, orta yuvarlak sürekli çizgi; köşe ve
      penaltı yayları, penaltı ve orta noktaları, köşe bayrakları modelde. Makette bunlar artık kodla çizilmez.
@@ -272,7 +286,8 @@ karakteri, adı, yüzü yok.
   birlikte düşünülür (6.5).~~
 - **Falso (spin): evet, sade.** Tek elle oynanır, kapsamlı olmaz ("inanılmaz kapsamlı olmasın"). Falso seçilince nişan
   oku ona göre kıvrılır ya da değişir; top da ona göre gider. Falsonun miktarı ve nasıl seçildiği DENEME.
-- **Geri al cezalı:** geri alınan vuruş **+1 vuruş** sayılır.
+- **Geri al cezalı:** geri alınan vuruş **+1 vuruş** sayılır. **Karar (Kemal, 5 Aralık gece):** üstüne **+1 ceza** daha (geri al iki
+  vuruşa mal olur); geri alınan delikte Tertemiz rozeti gelmez.
 - **Dışarı çıkan top cezalı:** oyun alanından çıkan top (saha dışı, taç çizgisinin ötesi, su; ör. duşlardaki su
   tuzağı) **+1 ceza vuruşu** alır ve son vuruş yerine döner.
 
@@ -399,7 +414,7 @@ Değerler DENEME, veri yok.
 ### 3.4 İkinci tur: Deniz Feneri ve Fener Burnu (kararlar)
 
 Turun adı [Kemal]; belgede "Fener turu" diye anılır (çalışma adı, ekrana yazılmaz). Ekranda yalnız yer adı yazar: **Deniz Feneri ve Fener
-Burnu** (künyedeki adlar; İngilizcesi öneri "Lighthouse and Fener Point", 7. bölüm). Kod kimliği `fener` (görünmez). Yer bilgisi 3.1'de.
+Burnu** (künyedeki adlar; İngilizcesi **Lighthouse and Fener Point**, karar: Kemal, 5 Aralık gece). Kod kimliği `fener` (görünmez). Yer bilgisi 3.1'de.
 Delik planı Kems Ajans Oyun Tasarımcısı'nın taslağı (`minigolf-fener-turu-plani-05-12.md`, 5 Aralık; öneri): 18 delik, zorluk dalgası, par,
 yeni yüzeyler (taş, kuru ot, kaya, deniz), görsel ve model listesi. Planın delik listesi bu belgeye **henüz alınmadı**; aşağıdaki
 kararlarla yeniden yerleşince alınır.
@@ -508,7 +523,7 @@ Kullanılmayan parça: B ucundaki ceza sahası ve kale (yedek; Kemal isterse bir
   **9 kolay (nefes)** · 10 orta · 11 orta · **12 kolay (nefes)** · 13 zor · 14 zor · 15 orta (ilk
   hareketli) · 16 zor · **17 orta (nefes)** · 18 en zor.
 - **Adım 1 sonrası ilk beş delik (öneri):** 1 kolay (hunilerin dışından, dış kenardan sekme) · 2 kolay (güç
-  ayarı; açık uç, sulama başlıkları) · 3 orta (dar açı ve köşeden sektirme; 4.8) · 4 orta (direğin çevresinden
+  ayarı; açık uç, sulama başlıkları; 5 Aralık gece: mini kale ve top filesi) · 3 orta (dar açı ve köşeden sektirme; 4.8) · 4 orta (direğin çevresinden
   sektirme) · **5 kolay (nefes; baraj, oval kenar)**. İki delik ısınma, iki delik zorlaşma, ardından nefes.
   Kems'in ön elemesinden sonra (18 Kasım) 1, 2 ve 5'e yerin eşyası eklendi; 1 "en kolay" yerine "kolay" oldu.
 - **Adım 2 sonrası 6–9 (öneri):** 6 orta (korkuluğun direkleri arasından dar yana geçiş; iki zemin) · 7 zor
@@ -516,7 +531,7 @@ Kullanılmayan parça: B ucundaki ceza sahası ve kale (yedek; Kemal isterse bir
   (nefes; geniş koridor, taş duvardan tek sekme)**. Tribüne çıkış orta ile başlar, iki zor delik art arda gelir,
   koridorda nefes alınır. Eski dalgada 7 "orta"ydı; 7 ve 8 art arda zor olduğu için 9'un nefes olması önem kazandı.
 - **Zorluk düzeltmesi (19 Kasım; Kemal "bazı delikler fazla kolay görünüyor" dedi; öneri):** 1 kolay (huni kapısı
-  eklendi; ilk delik olduğu için "kolay" kaldı) · **2 orta** (eskisi kolay; üç büyük başlık, tek yol) · 3 orta · **4 zor**
+  eklendi; ilk delik olduğu için "kolay" kaldı) · **2 orta** (eskisi kolay; üç büyük başlık, tek yol; 5 Aralık gece: mini kale ve top filesi, aynı düzey) · 3 orta · **4 zor**
   (eskisi orta; pist 0,90 m'ye daraldı) · **5 kolay (nefes; değişmedi)** · 6 orta (kol direğin üstüne iner, dar yanda
   uzun yol; etiket aynı, iş zorlaştı) · 7 zor · 8 zor (oluktaki yol 4,5 m'ye uzadı) · **9 kolay (nefes; bankla
   değişti, zorluk aynı)**. Bu turda nefes delikleri 5 ve 9 (4.4'teki dalga); ikisi de görece kolay kaldı.
@@ -597,7 +612,8 @@ Hareketli engel yok (en sona).
 | Tribünün arka duvarı: kalınlık · yükseklik (üst sıradan 1,1 m yüksek) | 0,3 · 3,62 | 3B model |
 | Penaltı ve orta noktası çapı · köşe bayrağı direği (en · boy) | 0,22 · 0,04 · 1,5 | 3B model (19 Kasım sürümü) |
 | Antrenman hunisi: boy (en küçük yaygın boy, 12 inç) | 0,305 | İngilizce Vikipedi "Traffic cone" (ABD boyları), 19 Kasım'da okundu |
-| Yerden çıkan sulama başlığı (saha tipi büyük rotor): görünen gövde çapı · gövdenin dış çapı (yerle bir kapak) · çıkma boyu (memenin ortasına) · gövde boyu (yerin altında) | 0,069 · 0,133 · 0,091 · 0,32 | Rain Bird 11000 serisi rotor ürün sayfası (https://www.rainbird.com/products/11000-series, "Dimensions": exposed diameter 2.7", overall diameter 5.25", pop-up height to mid-nozzle 3.6", overall height 12.6"), 19 Kasım'da okundu. Üretici "spor sahaları ve büyük çim alanlar için" diyor; tek üreticinin tek ürünü, örnek ölçü. Eskisi (Rain Bird 5000 serisi, 0,041 · 0,102) kalktı |
+| ~~Yerden çıkan sulama başlığı~~ (**eski**: 2. delikteki sulama başlıkları 5 Aralık gece kalktı) (saha tipi büyük rotor): görünen gövde çapı · gövdenin dış çapı (yerle bir kapak) · çıkma boyu (memenin ortasına) · gövde boyu (yerin altında) | 0,069 · 0,133 · 0,091 · 0,32 | Rain Bird 11000 serisi rotor ürün sayfası (https://www.rainbird.com/products/11000-series, "Dimensions": exposed diameter 2.7", overall diameter 5.25", pop-up height to mid-nozzle 3.6", overall height 12.6"), 19 Kasım'da okundu. Üretici "spor sahaları ve büyük çim alanlar için" diyor; tek üreticinin tek ürünü, örnek ölçü. Eskisi (Rain Bird 5000 serisi, 0,041 · 0,102) kalktı |
+| 5 numara futbol topu (2. delikteki top filesi): çevre · çap | 0,68–0,70 · 0,22 | IFAB Oyun Kuralları, Kural 2 (bu oturumda kaynaktan okunmadı; çap çevreden) |
 | Pist eni (4. delik; minyatür norm pist) | 0,90 | Almanca Vikipedi "Bahnengolf" (yukarıdaki minyatür pist satırı) |
 | Köprünün eni (8. delik) | 0,6 | **Karar: Kemal, 19 Kasım** |
 | Baraj (serbest vuruş) mankeni: boy | 1,8 | Precision Training "Senior Pro Club Mannequin" ürün sayfası, 19 Kasım'da okundu |
@@ -623,11 +639,11 @@ pay, 1. delikte yayın açısı (45°) ve hunilerin yeri, 2. delikte deliğin ta
 çizgisi boyunca yeri ve sulama başlıklarının yeri, 4. delikte iki kolun bölüşümü ve eğik kenar (0,8; yüksekliği
 0,16), köşe bayrağı direğinin kalınlığı ve bayrağın ölçüsü, penaltı noktasının çapı (0,22; IFAB çap vermez),
 5. delikte oval pistin eni (2,5) ve barajın yeri. 19 Kasım'da eşyaların boyları kaynağa bağlandı (tablo); kaynağı
-bulunamayanlar DENEME: huninin tabanı (0,2) ve ucu, sulama başlığının çim yuvası, mankenin eni (0,5), kalınlığı,
+bulunamayanlar DENEME: huninin tabanı (0,2) ve ucu, sulama başlığının çim yuvası (5 Aralık gece kalktı), mankenin eni (0,5), kalınlığı,
 aralığı (0,55) ve ayak tabanı (0,4). Penaltı noktasının çapı ve köşe bayrağı artık modelden. Adım 2'de eklenen
 DENEME değerleri: 6. delikte pistin tribün boyunca yeri ve iki kolun bölüşümü (2,25 + 4); 8. delikte köprünün
 biçimi, eni (0,6), kalınlığı, duvarın üstündeki sahanlığın yüksekliği (2,40; iniş 0,12), ayağı (0,3) ve oluktaki
-yol (3); 9. delikte başlangıcın ayağa uzaklığı (1,5), cebin ölçüsü (2,2 × 1,4), köprünün ikinci ayağı ve duvar
+yol (3); 9. delikte başlangıcın ayağa uzaklığı (1,5), cebin ölçüsü (2,2 × 1,4), deliğin cepteki yeri (5 Aralık gece 1,7 × 1,0), köprünün ikinci ayağı ve duvar
 dibindeki taş sırası (derinlik 0,3, boşluk 0,9). **19 Kasım düzeltmesi:** köprünün eni (0,6) Kemal'in kararı oldu;
 taş sırası kalktı. Zorluk için eklenen DENEME değerleri: 1. delikte huni kapısı (iç aralık 0,30; yolun %60'ında); 2.
 delikte üç başlığın yeri (ikisi ortada, başlangıçtan 2 ve 4 m; üçüncüsü pistin ortasından 0,52 m sağda, yolun
@@ -709,7 +725,8 @@ kesik uçlu, ortası açık kuşaklı (boy 30,5 cm); sulama başlığı yerden �
 4,1 cm, çıkma boyu 10,2 cm; **19 Kasım'da büyük saha tipiyle değişti**, 2. delikte); manken baş, omuz ve gövde silüetli düz kalıp, direk ve yuvarlak ayak tabanıyla
 (boy 1,80 m; insan yüzü yok). Boylar kaynaktan (tablo), öbür ölçüler ve eşyaların yerleri DENEME. Renkler marka
 paletinden (kiremit, krem, lacivert); yazı, logo yok. Sulama başlığı ilk hâlinde topla aynı endeydi (4 cm); 19 Kasım'da
-Kemal daha büyük, saha tipi bir başlık istedi (2. delik).
+Kemal daha büyük, saha tipi bir başlık istedi (2. delik). **5 Aralık gece (Kemal): sulama başlığı kalktı**, 2. delikte yerine
+antrenman mini kalesi ve içi top dolu file (aşağıda, 2).
 
 **1 · Orta yuvarlak** · zemin: sahanın çimi · zorluk: kolay
 - Yer: orta yuvarlağın çizgisi (IFAB: yarıçap 9,15 m; modelde var). Tur burada başlar (Kemal, 16 Kasım).
@@ -726,19 +743,25 @@ Kemal daha büyük, saha tipi bir başlık istedi (2. delik).
 
 **2 · Kenar çizgisi** · zemin: sahanın çimi · zorluk: orta (19 Kasım; eskisi kolay)
 - Yer: açık tribün yanındaki taç çizgisi, A yarısı (modelde var). Pist çizgiye dik: sahanın içinden taç çizgisine iner.
-- Ölçü: 6,25 m (minyatür norm pist boyu). Delik çizgiden 1 m içeride (DENEME). Pistin çizgi boyunca yeri DENEME
-  (A yarısının ortası).
-- Eşya: yerden çıkmış **üç büyük sulama başlığı** (Kemal, 19 Kasım; futbol sahası tipi rotor, Rain Bird 11000 serisi,
-  gerçek ölçüsünde: görünen gövde 6,9 cm, yerle bir kapak 13,3 cm, çıkma boyu 9,1 cm). Üçgen dizilim (sulamada
-  başlıklar kaydırılarak dizilir): ikisi pistin ortasında, başlangıçtan 2 ve 4 m; üçüncüsü yolun yarısında, sağ
-  kenara yakın (pistin ortasından 0,52 m). Yerleri DENEME.
-- Bulmaca: düz giden top başlığa çarpar. Sağdaki başlıkla kenarın arası topun çapından dar: sağdan sektirme yolu
-  kapalı. Tek yol sol kenardan bir kez sekip başlıkların yanından dolanmak. **Karar (Kemal, 19 Kasım):** pistin
-  ucu açık, sınır taç çizgisinin kendisi: çizgiyi geçen top taca çıkar (dışarı sayılır; kural 2. bölümde,
-  DENEME). Delik çizginin hemen önünde: güç ayarı.
-- Öğretir: güç ayarı.
-- Deneme notu: taca çıkmak ikinci delikte kızdırıyor mu (kızdırıyorsa delik çizgiden uzaklaşır ya da uca alçak kenar gelir).
-- Eski tarifte pist çizgiye paraleldi; açık uç için dik çevrildi.
+- Ölçü: 6,25 m (minyatür norm pist boyu). Pistin çizgi boyunca yeri DENEME (A yarısının ortası). Delik çizgiden 0,35 m
+  içeride, mini kalenin içinde (5 Aralık gece; eskisi 1 m; DENEME).
+- Eşya (**5 Aralık gece, Kemal: sulama başlıkları kalktı, "mini kale ve top filesi"**): pistin ucunda bir **antrenman mini
+  kalesi**, ağzı başlangıca dönük, arka filesi taç çizgisinin hemen içinde (0,05 m). İç en 0,60 m, yükseklik 1,0 m, derinlik
+  0,6 m, boru 4 cm; delik ağızdan 0,3 m içeride. Krem borular (iki direk, üst direk, arkada dikmeler ve yerde arka çubuk), lacivert
+  file (yanlar, arka, üst). Ağzın 0,75 m önünde, pistin ortasında **içi top dolu bir file**: yerde 0,40 m çaplı, 0,5 m boyunda
+  yuvarlak engel, içinde altı 5 numara futbol topu (çap 22 cm; IFAB Kural 2'deki 68–70 cm çevreden). Topların renkleri marka
+  paletinden (krem, lacivert, kiremit); yazı, logo yok. Kaynaktan okunan tek ölçü topun çapı; kalenin ve filenin ölçüleri ve yerleri
+  **DENEME** (satılan küçük antrenman kalelerine yakın seçildi, kaynak okunmadı). Kodla çizildi, dış model yok.
+- Bulmaca: düz giden top filedeki toplara çarpar (file yumuşak, top az seker; DENEME 0,3). Yol yan kenardan bir kez sekip
+  filenin yanından kalenin ağzına dönmek; top iki direğin arasından girmeli. Arka file topu yumuşakça tutar (kale filesiyle aynı,
+  0,1). Kalenin iki yanında pistle arasında dar boşluk (0,18 m) kalır: oradan geçen top taç çizgisine gider. **Karar (Kemal,
+  19 Kasım):** pistin ucu açık, sınır taç çizgisinin kendisi: çizgiyi geçen top taca çıkar (dışarı sayılır; kural 2. bölümde,
+  DENEME).
+- Öğretir: güç ayarı ve kenardan sekme.
+- Deneme notu: mini kale ve file telefonda yerin eşyası gibi duruyor mu; ağız dar mı (en `DENEME.miniKaleEn`); kalenin yanından
+  taca giden top kızdırıyor mu.
+- Eski tarifte pist çizgiye paraleldi; açık uç için dik çevrildi. 19 Kasım – 5 Aralık arası tarif (üç sulama başlığı, delik
+  çizgiden 1 m) git geçmişinde; çizimleri `galeri/eski/minigolf-ayar-05-12-oncesi/`.
 
 **4 · Köşe (A ucu)** · zemin: sahanın çimi · zorluk: zor (19 Kasım; eskisi orta)
 - Yer: A ucunda, açık tribün yanındaki saha köşesi (modelde var); köşe bayrağı ve köşe yayı eklendi (IFAB: direk
@@ -818,7 +841,10 @@ eninde bir geçit açıldı (model dosyası değişmedi). Tribünde 7. delikteki
   0,9 m açıklık. Ölçüler gerçeğe yakın ama kaynaksız: **DENEME** (boy 2,0 m, oturak derinliği 0,30, yüksekliği 0,45 m).
   Modelde ve künyede yok.
 - Bulmaca: başlangıç taş duvara yakın; duvar yanındaki ayak 1,5 m ileride düz yolu keser. Delik tribünün
-  köşesinin arkasındaki cepte, başlangıçtan görünmez (ok ve küçük plan gösterir). Top bankın oturağının altından
+  köşesinin arkasındaki cepte, başlangıçtan görünmez (ok ve küçük plan gösterir). **5 Aralık gece (Kemal: "kolaylaşsın"):** delik
+  cepte köşeden 1,4 m yerine 1,7 m ileride, köşenin hizasından 0,8 m yerine 1,0 m içeride: cebin arka ve uç kenarına yaklaştı,
+  taş duvardan seken top cebin kenarına dayanıp deliğin yanında durur (DENEME; `ZORLUK.delik9Delik`, eski hâli `[1.4, 0.8]`;
+  ölçüm 6.4). Bankların arası değişmedi (ölçümde fark etmedi). Top bankın oturağının altından
   geçer, ama uçlardaki ayaklara gelen top duvara ulaşmaz. İki bankın arasından duvara vurulan top temiz seker,
   ayakla duvarın arasından geçer ve köşeyi döner. Koridor geniş: tutmazsa iki ayağın arasından iki rahat vuruşla da biter.
 - Öğretir: yeni şey yok; sektirmenin rahat tekrarı, görünmeyen deliğe ok ve planla oynamak.
@@ -1364,7 +1390,8 @@ toplam 4,32 → 4,46 MB. **Gerçek telefonda denenmedi; telefondaki kare hızı 
   (orta yuvarlak) başlar (Kemal, 16 Kasım: tur orta yuvarlakta başlar). `?oyna=1` turu doğrudan açar.
 - **Ana ekrana dönüş:** oyunun içinde sol üstte ev simgeli düğme; delik sonu ve tur sonu kartlarında "Ana ekran".
 - **Yeni deliklerin fiziği** (`src/oyun/dunya.ts`; yer ve ölçüler maketin verisinden, yeniden yazılmadı):
-  2 · sulama başlıklarının yükselen gövdesi yuvarlak engel (gerçek ölçü, 6,9 cm), taç çizgisini tamamen geçen top dışarı;
+  2 · sulama başlıklarının yükselen gövdesi yuvarlak engel (gerçek ölçü, 6,9 cm; 5 Aralık gece kalktı, yerine mini kalenin direkleri
+  ve filesi, top filesi), taç çizgisini tamamen geçen top dışarı;
   4 · köşe bayrağının direği ve eğik kenar; 5 · mankenlerin topun boyundaki kısmı (yuvarlak ayak tabanı ve direk) engel;
   6 · çim ve toprak, ilk basamağın alnı (0,42 m) kenar, korkuluğun direkleri engel; 8 · üst sıranın oluğu ve koltuklar,
   arka duvardaki geçit, köprü **gerçekten iner** (2,52 → 2,40 m; fiziğe hafif eğimli yüzey eklendi), kenarsız: düşen top
@@ -1372,7 +1399,7 @@ toplam 4,32 → 4,46 MB. **Gerçek telefonda denenmedi; telefondaki kare hızı 
   ayakları engel (top oturağın altından geçer); 14 · oda kodla çizilir (stat ve arka plan çizilmez), üç bölme engel,
   birikintiye giren top dışarı (DENEME). Çözücü aynı; yalnız iki yeni engel biçimi geldi (dik silindir, eğik yüzey).
   1, 3, 7'nin fiziği değişmedi.
-- Görüntü: 2'de sulama başlıkları, 4'te öne çıkarılan eğik kenar, 5'te mankenler, 6 ve 8'de tribün koltukları, 8 ve 9'da
+- Görüntü: 2'de sulama başlıkları (5 Aralık gece: mini kale ve top filesi), 4'te öne çıkarılan eğik kenar, 5'te mankenler, 6 ve 8'de tribün koltukları, 8 ve 9'da
   köprü (arka duvarda geçit açılır), 9'da banklar, 14'te duş odası ve birikinti: maketteki çizimlerin aynısı; top
   arkalarında kalınca şeffaflaşırlar.
 
@@ -1494,7 +1521,7 @@ numaranın yanında), kart ekrana sığar. **Gerçek telefonda denenmedi; telefo
 2. **Geri al** (karar: Kemal, 19 Kasım: "+1 vuruş"). Oyunda "Deliğe bak"ın solunda **Geri al** düğmesi; vuruştan sonra top pistte
    durunca açılır, bir kez kullanılır. Basınca top son vuruşun yerine döner, "Vuruş geri alındı: top son vuruşun yerine döndü, vuruş
    sayıldı." yazar. Ajansın okuması: geri alınan vuruş sayıdan düşmez (o vuruş +1 olarak kalır), üstüne ayrıca ceza yok
-   (`KURAL.geriAlEk = 0`; Kemal "üstüne bir daha" derse 1; 7. bölüm). Geri alınan delikte **Tertemiz** gelmez (`KURAL.geriAlTertemiziBozar`,
+   (`KURAL.geriAlEk = 0`; Kemal "üstüne bir daha" derse 1; 7. bölüm). **5 Aralık gece (Kemal): üstüne +1** (aşağıda, "Gece ayarları"). Geri alınan delikte **Tertemiz** gelmez (`KURAL.geriAlTertemiziBozar`,
    DENEME; Ayarlar'daki tanım "ceza vuruşu ve geri al yok"). Dışarı çıkan top zaten son yerine döndüğü için o vuruşta geri al kapalı.
    Ayarlar → Nasıl oynanır'a iki satır eklendi (geri al, devam). Yeni simge: geri al oku (kodla çizildi, `src/marka/Simge.tsx`).
 3. **Hareketli engeller** (karar: Kemal, 16 Kasım ve 1 Aralık; 3.2; `src/oyun/hareketli.ts`). Engelin yeri ve ölçüsü sabit hâliyle
@@ -1519,7 +1546,8 @@ numaranın yanında), kart ekrana sığar. **Gerçek telefonda denenmedi; telefo
      zamanını tam bildiği için hareket onu belirgin zorlaştırmadı; gerçek parmakla zamanlama telefonda denenir. Dalga korunuyor: 17
      nefes, 18 en çok vuruş isteyenlerden.
    - Öbür 19 Kasım yerleşimleri (2, 4, 6, 9) değişmedi. Göze çarpan: **9 (nefes, par 2)** ölçümde 2,8 vuruş, par'ı tutturma %25; nefes
-     için zor olabilir (7. bölüm, soru). 7'nin yüksek sayısı (5,2) botun o delikteki zayıflığı: tarif koltuk sırasını izler, bot zorlanır.
+     için zor olabilir (7. bölüm, soru). **5 Aralık gece:** Kemal "kolaylaşsın"; ölçümün bir kısmı botun deliğin dibindeki kısa vuruş
+     hatasıydı (aşağıda, "Gece ayarları"). 7'nin yüksek sayısı (5,2) botun o delikteki zayıflığı: tarif koltuk sırasını izler, bot zorlanır.
 - Ekran görüntüleri (390 × 844, telefon boyu): `ekranlar/cila-*.png|jpg`; maket ve şema 1 ve 8 yenilendi, eski hâlleri
   `galeri/eski/stadyum-cila-oncesi/`.
 - **Denendi:** `npm run build` temiz; bot tarayıcıda 390 × 844, dokunmatik: vuruş, Geri al (top yerine döndü, sayı 1 kaldı), ikinci vuruş,
@@ -1530,6 +1558,43 @@ numaranın yanında), kart ekrana sığar. **Gerçek telefonda denenmedi; telefo
 | Kaldığın yerden (ana ekran) | Geri al | 15 · kapı açık | 15 · kapı kapalı | 18 · kol ve blok | 8 · arka kenar yok |
 |---|---|---|---|---|---|
 | ![devam](ekranlar/cila-1-ana-ekran-devam.png) | ![geri al](ekranlar/cila-4-geri-al.jpg) | ![15 açık](ekranlar/cila-6-delik-15-kapi-acik.jpg) | ![15 kapalı](ekranlar/cila-7-delik-15-kapi-kapali.jpg) | ![18](ekranlar/cila-10-delik-18-kol-ve-blok.jpg) | ![8](ekranlar/cila-12-delik-8-sahanlik.jpg) |
+
+**Gece ayarları (5 Aralık 2026 gece; öneri, `ajans/minigolf-ayar-05-12`; karar: Kemal, gece soruları ve 2. delik).**
+1. **Geri al +1 ceza** (`KURAL.geriAlEk = 1`; eski hâli 0). Geri alınan vuruş sayılı kalır, üstüne +1: geri al iki vuruşa mal olur.
+   Geri al düğmesinin yanında küçük kiremit "+1" rozeti; geri alınca "Vuruş geri alındı: top son vuruşun yerine döndü; vuruş sayıldı,
+   üstüne +1 ceza." Ayarlar → Nasıl oynanır: "Geri al: top son vuruşun yerine döner; vuruş sayılır, üstüne +1 ceza". İngilizcesi de.
+   Geri alınan delikte Tertemiz gelmez (karar; `KURAL.geriAlTertemiziBozar`).
+2. **9. delik kolaylaştı** (`ZORLUK.delik9Delik = [1.7, 1.0]`; eski hâli `[1.4, 0.8]`): delik cepte köşeden 0,3 m daha ileride ve
+   0,2 m daha içeride, cebin arka ve uç kenarına yakın (arka kenara 0,4 m, uca 0,5 m). Seken top kenara dayanıp deliğin yanında durur.
+   Maket, şema, küçük plan ve tarif aynı değeri okur.
+3. **2. delik: mini kale ve top filesi** (4.8). Sulama başlıkları ve kodları silindi (git geçmişinde).
+4. **Ölçüm** (bot; oyunun fiziğiyle, her vuruşta en iyi vuruşu arar, sonra parmağın kusuru yerine rastgele sapma ekler; delik başına
+   4 × 32 deneme). Bot oyuncu değildir. Bu ölçümde bot düzeltildi: deliğin dibindeki (0,1 m) topu da uzun aramayla vurup kaçırıyordu
+   (tarayıcıdaki dümdüz kısa vuruş giriyordu); artık yakın topu önce deliğe dümdüz vurur. Önceki "9: ortalama 2,8, par %25" ölçümünün
+   büyük kısmı bu hataydı. İki sapma düzeyi: **ince** (açıda 1,5°, güçte %4; önceki ölçümlerle aynı) ve **kaba** (3°, %8; parmağa daha
+   yakın, farkı daha iyi gösterir).
+
+   | Delik | Sapma | Önce: ortalama · par ya da altı · tek vuruş | Sonra |
+   |---|---|---|---|
+   | 9 (par 2) | ince | 1,99 · %92 · %9 | 1,92 · %96 · %14 |
+   | 9 (par 2) | kaba | 2,51 · %56 · %2 | **2,28 · %66 · %13** |
+   | 2 (par 3) | ince | 2,03 · %91 · %22 | 1,98 · %98 · %19 |
+   | 2 (par 3) | kaba | 2,84 · %75 · %6 | 2,78 · %81 · %6 |
+
+   9'da denenip seçilmeyenler (kaba sapma): bankların arası 0,9 → 1,5 m (fark yok: top bankın altından geçiyor, ayağa nadiren
+   değiyor), delik koridora yakın (köşenin hizasından 0,5 ya da 0,3 m; daha zor: 2,7–3,1 vuruş, çünkü cebin kenarı arkada kalmıyor),
+   cebin derinliği 1,0 (daha zor), başlangıç 0,7 m ileride (2,28 · %70; yerin değişmesine değmedi). 2'de denenen ara hâller: ağız
+   0,8 m ve file başlangıçtan 2,5 m (çok kolay: 2,4 · %94), ağız 0,6 m ve file kaleye yakın ama kalenin arkasında 0,7 m boşluk (top kalenin
+   arkasına geçip sıkışıyordu; arka file taç çizgisine alındı). 2'nin yeni hâli ince sapmada biraz kolay, kaba sapmada eskiyle aynı
+   düzeyde. 9'da par'ı tutturma kaba sapmada %56'dan %66'ya çıktı; ince sapmada zaten %92 idi.
+- Görüntüler (390 × 844, telefon boyu): `ekranlar/ayar-geri-al-1-dugme.png`, `ayar-geri-al-2-geri-alindi.png`,
+  `ayar-geri-al-3-nasil-oynanir.png`, `ayar-oyun-delik-2.png`, `ayar-oyun-delik-9.png`; maket ve şema 2 ve 9 yenilendi
+  (`ekranlar/ornek-delik-2-*.png`, `ornek-delik-9-*.png`, `plan/ornek-delik-2.png`, `plan/ornek-delik-9.png`), eski hâlleri
+  `galeri/eski/minigolf-ayar-05-12-oncesi/`.
+
+| Geri al +1 | Geri alındı | Nasıl oynanır | 2 · mini kale ve top filesi | 9 · delik cepte |
+|---|---|---|---|---|
+| ![geri al](ekranlar/ayar-geri-al-1-dugme.png) | ![geri alındı](ekranlar/ayar-geri-al-2-geri-alindi.png) | ![nasıl](ekranlar/ayar-geri-al-3-nasil-oynanir.png) | ![2](ekranlar/ornek-delik-2-atis.png) | ![9](plan/ornek-delik-9.png) |
 
 ### 6.5 Öneri havuzu (19 Kasım raporundan)
 
@@ -1588,12 +1653,14 @@ Kemal'in kararını bekleyenler.
   alçalır ya da köşe topu yavaşlatır).~~ Kemal, 5 Aralık: cila "hepsi" (zorlaşsın). Uygulandı (öneri, 6.4): **arka kenar kalktı**
   (alçak kenar ve yavaşlatan köşe ölçümde fark etmedi). Telefonda denedikten sonra Kemal: kalsın mı (`ZORLUK.delik8`).
 - **Stadyum cilasından sorular** (5 Aralık; 6.4; öneri `ajans/stadyum-cila`):
-  1. **Geri alınan vuruş nasıl sayılsın?** (a) **Oyunda şimdilik bu:** geri alınan vuruş sayılı kalır, üstüne ceza yok. (b) Üstüne
-     +1 (geri al iki vuruşa mal olur).
-  2. **Geri alınan delikte Tertemiz rozeti gelsin mi?** (a) **Oyunda şimdilik bu:** gelmez. (b) Gelir (yalnız dışarı çıkma bozar).
+  1. ~~**Geri alınan vuruş nasıl sayılsın?**~~ Cevaplandı (Kemal, 5 Aralık gece): **(b) üstüne +1** (geri al iki vuruşa mal olur).
+     Seçilmeyen: (a) cezasız. Uygulama 6.4 "Gece ayarları".
+  2. ~~**Geri alınan delikte Tertemiz rozeti gelsin mi?**~~ Cevaplandı (Kemal, 5 Aralık gece): **(a) gelmez** (oyundaki gibi).
   3. **Hareketli engellerin süreleri** (`HAREKETLI`, DENEME): telefonda denedikten sonra; çok hızlı ya da yavaş olan, kalkacak olan.
-  4. **9. delik (nefes) zor mu?** Ölçümde ortalama 2,8 vuruş (par 2), par'ı tutturma %25. (a) böyle kalsın, (b) kolaylaşsın (ör.
-     bankların arası genişler).
+  4. ~~**9. delik (nefes) zor mu?**~~ Cevaplandı (Kemal, 5 Aralık gece): **(b) kolaylaşsın.** Uygulama 6.4 "Gece ayarları" (delik cepte
+     kenara yaklaştı; DENEME, `ZORLUK.delik9Delik`). Telefonda denedikten sonra Kemal: kalsın mı.
+- **2. delikte mini kale ve top filesi** (5 Aralık gece; 4.8): kalenin ağzı (0,60 m), filenin yeri ve kalenin ölçüleri DENEME; telefonda
+  denedikten sonra Kemal.
 - **Toprak ve karonun hızı** (29 Kasım): çimle ve betonla aynı alındı (DENEME); telefonda denedikten sonra.
 
 - ~~2. delik: taç çizgisi duvarsız sınır mı olacak?~~ Cevaplandı (Kemal, 19 Kasım): **(a)**, uç duvarsız, sınır taç
@@ -1606,7 +1673,8 @@ Kemal'in kararını bekleyenler.
 - ~~9. delik: duvar dibindeki taş sırası~~ Cevaplandı (Kemal, 19 Kasım): taş sırası yerine saha kenarı bankları.
 - **Zorluk düzeltmesindeki yeni yerleşimler** (19 Kasım; 4.4, 4.8): huni kapısı (1), üç başlığın yeri (2), dar pist (4),
   direğin üstüne inen kol (6), uzun oluk (8), bankların ölçüsü ve yeri (9). Hepsi DENEME; uygun mu, Kemal'in kararı. 5 Aralık
-  ince ayarı (6.4): 1'de kapı 0,40 m'ye genişledi, 8'de sahanlığın arka kenarı kalktı; 2, 4, 6, 9 değişmedi (9 için yukarıda soru).
+  ince ayarı (6.4): 1'de kapı 0,40 m'ye genişledi, 8'de sahanlığın arka kenarı kalktı; 2, 4, 6, 9 değişmedi. 5 Aralık gece: 9'da delik cepte kenara yaklaştı, 2'de sulama
+  başlıkları yerine mini kale ve top filesi (6.4 "Gece ayarları").
 - ~~Huni, sulama başlığı, baraj mankeni kalsın mı?~~ Cevaplandı (Kemal, 19 Kasım): kalsın, gerçeğe yakın (4.8).
 - ~~3B model eksikleri (çim basamağı, orta yuvarlak, yaylar, noktalar, köşe bayrakları)~~ Düzeltildi (19 Kasım; model).
 - ~~Adım 3'ün soruları~~ Cevaplandı (Kemal, 29 Kasım; PR #17'nin soruları). Üçü de oyundaki hâliyle kalır:
@@ -1659,9 +1727,9 @@ Kemal'in kararını bekleyenler.
 - **Pul görselleri** (5 Aralık): oyunda dört taslak pul var; 5 Aralık akşamdan beri **Stadyum Turu serisinin** 1., 2., 3. ve büyük pulu
   (eski Ocak, Şubat, Mart 2027 ve 1. çeyrek büyük pulu; yapay zekâ taslağı). Kemal onaylar ya da değiştirir; beğenilmeyen pul
   `src/pul/pullar.ts`'ten tek satır silinerek yer tutucuya döner. Fener serisinin görseli yok.
-- **Seri tamamlanınca** (5 Aralık akşam; öneri `ajans/pul-tur-serisi`): Stadyum'un üç pulu ve büyük pulu alınınca turu yeniden bitirmek
-  pul vermez; tur sonunda "Bu turun serisi tamam." yazar. Başka bir şey versin mi (ör. yalnız en iyi yıldız) [Kemal].
-- **Fener turunun İngilizce yer adı** (5 Aralık akşam; öneri): oyunda şimdilik "Lighthouse and Fener Point". Kemal onaylar ya da değiştirir.
+- ~~**Seri tamamlanınca**~~ Cevaplandı (Kemal, 5 Aralık gece): **yalnız skor.** Stadyum'un üç pulu ve büyük pulu alınınca turu
+  yeniden bitirmek pul vermez, başka ödül de yok; tur sonunda "Bu turun serisi tamam." yazar (oyundaki gibi).
+- ~~**Fener turunun İngilizce yer adı**~~ Cevaplandı (Kemal, 5 Aralık gece): **Lighthouse and Fener Point** (oyundaki gibi).
 - **Fener turu:** merdivenin biçimi (dönen ya da düz); 18 deliğin yeni sırası (tepede biten); burun arazisi modelinin önizlemesi (3.4).
 - ~~Oyunun yayın adı~~ Cevaplandı (Kemal, 29 Kasım): **Düzada Minigolf Club**. Tur adları: [Kemal]; ilk tur **Stadyum Turu** (Kemal, 1 Aralık). Logo: henüz yok (konuşulacak).
 - ~~Stadyum turunun yerleri, engel türleri, zorluk, ortam~~ Cevaplandı (Kemal, 16 Kasım): 3. ve 4. bölüm.
@@ -1732,7 +1800,8 @@ açılış aynı).
 - **Turlar:** büyük kartın köşesinde "Ayın turu: Ocak 2027" yerine turun pul sayısı ("1 / 3 pul"). İkinci kilitli kartta "Sonraki tur"
   yerine yer adı **Deniz Feneri ve Fener Burnu** (1 Aralık kuralı: yeri kararlaşmış turda yer adı).
 - **Tur sonu:** skor kartında "Turun pulu · Stadyum Turu: 2. pul koleksiyona girdi." (seri tamamlandıysa büyük pul da: "Serinin büyük pulu
-  da geldi."). Seri zaten tamamsa "Bu turun serisi tamam." Pulun açılışı Pullar'da bir kez oynar.
+  da geldi."). Seri zaten tamamsa "Bu turun serisi tamam." (**karar: Kemal, 5 Aralık gece:** seri tamamken bitiş yalnız skor verir,
+  başka ödül yok). Pulun açılışı Pullar'da bir kez oynar.
 - **Eski ilerleme korunur:** takvimli düzende kazanılmış her ay pulu bir Stadyum bitişiydi; telefondaki eski kayıttaki ay sayısı kadar
   Stadyum pulu sırayla verilir (3'üyle büyük pul), açılışları yeniden oynamaz. Eski kayıt silinmez; taşıma bir kez olur.
 - **Kayıt yapısı (KKM ile uyum):** pul anahtarları artık ay değil, tur ve sıra: `stadyum-1`, `stadyum-2`, `stadyum-3`, `stadyum-buyuk`

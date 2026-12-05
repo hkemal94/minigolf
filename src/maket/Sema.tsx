@@ -18,6 +18,9 @@ const KUTU_RENGI: Partial<Record<OrnekDelik['kutular'][number]['tur'], string>> 
   tas: '#D6C7A8',
   merdivenTas: '#BFA987',
   ayak: '#B9B09D',
+  miniKaleDirek: renk.krem, // mini kalenin boruları (2. delik)
+  miniKaleAg: '#8C93A8', // mini kalenin filesi
+  topFilesi: renk.kiremit, // içi top dolu file
   bank: '#D9DCE0', // saha kenarı bankının oturağı (alüminyum)
   bankAyak: '#6E7379',
   sundurmaDirek: renk.lacivert, // modeldeki direklerin rengi
