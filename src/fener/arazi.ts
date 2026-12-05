@@ -51,6 +51,10 @@ export const DUZLUKLER: Duzluk[] = [
   { x: -66, z: -26, r: 9, gecis: 10 },
   // Kıyı kayalığının alçak sekisi (7. delik): yarın dibinde, denizin hemen üstünde.
   { x: -192, z: -24, r: 12, gecis: 8, y: 3 },
+  // Oynanabilir taslak deliklerin pist yeri (5 Aralık akşam; src/fener/deliklerTaslak.ts): arazi pistin altında düzlenir.
+  // 6: burnun ucu, yarın kenarına yakın; 8: yamaç patikası (yokuşu pistin kendisi verir).
+  { x: -188.2, z: 14.6, r: 6.5, gecis: 5 },
+  { x: -147.5, z: -38.2, r: 8.5, gecis: 6 },
 ];
 
 const ss = (a: number, b: number, x: number) => {
@@ -109,6 +113,8 @@ function yaslan(h: number, x: number, z: number, merkezX: number, merkezZ: numbe
 }
 
 const setYukseklikleri = DUZLUKLER.map((s) => s.y ?? hamYukseklik(s.x, s.z));
+// Düzlüğün yüksekliği (m): taslak deliklerin pisti bunun üstüne oturur.
+export const duzlukY = (i: number) => setYukseklikleri[i];
 
 // Arazinin bu noktadaki yüksekliği (m).
 export function yukseklik(x: number, z: number): number {

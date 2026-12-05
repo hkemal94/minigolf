@@ -490,6 +490,24 @@ Plandan çıkanlar: 18 (final: fenerin kapısı) ve onun açılıp kapanan kapı
 15'teki dönen kol olur (finalin hareketlisi soru, 7. bölüm). 14–16'nın çizgisi kulenin içinden geçer, önizlemede kesik çizgiyle duvarın
 ardından görünür; merdivenin çizgisi yalnız inişin yeri (biçimi sorulacak).
 
+**Adım 1 · üç oynanabilir taslak delik (5 Aralık 2026 akşam; öneri, `ajans/fener-arazi-onizleme`, PR #34; Kemal onaylamadı).**
+Planın 1. adımındaki üç örnek: yokuş ve kuru ot, deniz, galeri. Turun yeni sırasında bunlar **8, 6 ve 14** (plandaki eski numaralarıyla 4,
+10 ve 14). Yalnız `?fenerOnizleme=1` içinde: altta "Oyna: 6", "Oyna: 8", "Oyna: 14" düğmeleri (ya da adrese `&oyna=8`). Tur listesine, kayda,
+pula bağlı değil. Fizik ve vuruş Stadyum'unki (`src/oyun/fizik.ts`; topa dokun, geri çek, bırak; güç sınırı aynı); kamera topu izler, parmakla
+döndürülür. Dışarı giden top +1 ceza vuruşuyla son yerine döner; delikte vuruş ve yıldız yazar (Stadyum'un kuralıyla). Kod
+`src/fener/deliklerTaslak.ts` (yerleşim ve ölçü), `src/fener/Oyna.tsx` (çizim ve oynanış). Pistler arazinin üstünde her zaman görünür;
+arazi pistin altında düzlenir. Ad yok; "yer" yalnız yeri anlatır.
+
+| Delik | Ne var (öneri) | Ölçü (DENEME) | Par · zorluk (DENEME) | Hesapla denenen |
+|---|---|---|---|---|
+| 6 · burnun ucu | kaya pist; deniz yanı kenarsız (düşen top denize: dışarı); kara yanında kiremit kenar; ortada maki öbeği düz yolu keser; delik deniz yanına yakın | pist 10 × 1,25 m; maki yarıçap 0,34 m, boy 0,55 m; delik deniz kenarından ≈ 0,3 m | 3 · orta | tek vuruşta giren yol var (arka kenardan sekip) |
+| 8 · yamaç patikası | toprak patika: yokuş (güç yetmezse top geri yuvarlanır, başlangıcın arka kenarında durur), üstte sağa kıvrım; kıvrımın dış kenarı kuru ot şeridi (yavaşlatır); düzlükten sonra delik | yokuş 6 m'de 0,6 m (%10); kıvrım 2,5 × 2,5 m, kuru ot şeridi 0,6 m; son düzlük ≈ 4 m | 4 · zor | tek vuruşta yok; kıvrıma çıkan top ikinci vuruşta girer (67 farklı atış) |
+| 14 · galeri | halka pist: içte fener odasının camı, dışta korkuluk; dikmelerin arasından geçen top dışarı; delik halkanın öbür yanında, başlangıçtan görünmez | korkuluk yarıçapı 3,0 m, cam 1,86 m (modelden), 48 dikme (kalınlık 3,2 cm; modelde sayılmadı); döşeme taş kadar hızlı | 4 · zor | ilk vuruş deliğin yanına gidebiliyor (173°), oradan ikinci vuruşta giren 462 atış |
+
+Yüzeyler (DENEME; 3.2 yüzey tablosu): kaya ve galeri döşemesi betonun hızında (yavaşlama 0,4 m/s²), toprak Stadyum'daki gibi (0,55), kuru ot
+1,6 (uzun çim gibi; kumdan az). Pistin kenarı Stadyum'daki ince kiremit bordür (8 cm). Galerideki dikmelerin fizikteki yeri modeldeki
+dikmelerle birebir değil (modelde sayılmadı); delik yapılırken eşlenir.
+
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
 ### 4.1 Yer (künye)

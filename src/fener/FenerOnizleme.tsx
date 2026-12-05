@@ -30,6 +30,8 @@ import { GORUNUS } from '../oyun/ayarlar';
 import { dokuDosyalari, dokulariHazirla, dokuluMalzeme, dunyaYerlesimi, modelDokusu, modelMalzemesi, modelYerlesimi, type DokuAdi, type Dokular } from '../oyun/dokular';
 import { DENEME, DUZLUKLER, PATIKA, SAHIL_YOLU, kiyidanUzaklik, yukseklik, yuzey, type Yuzey } from './arazi';
 import { FENER_DELIKLERI, TOPLAM_PAR, type FenerDeligi } from './delikler';
+import { OynaSahne, TaslakPistler, type OyunBilgisi } from './Oyna';
+import { TASLAK_DELIKLER, taslakDelik } from './deliklerTaslak';
 import './fener.css';
 
 // ?fenerOnizleme=1 · Fener turu için burun arazisinin ilk hâli (öneri; Kemal görecek). Oynanabilir delik yok: 18 deliğin yeri
@@ -171,6 +173,10 @@ function etekGeometrisi(): BufferGeometry {
   const sonuc = dunyaYerlesimi(g, null, GORUNUS.dokuBoyu.toprak);
   sonuc.computeVertexNormals();
   return sonuc;
+}
+
+function Pistler() {
+  return <TaslakPistler dokular={useDokular()} />;
 }
 
 function Arazi() {
@@ -512,13 +518,15 @@ function Isaretler({ uzakGrup }: { uzakGrup: boolean }) {
               : ([-3.2, DENEME.fenerY + 21.6, 2.2] as const)
           : p[Math.floor(p.length / 2)];
         const gizli = uzakGrup && grupNo(d);
+        // Oynanabilir taslağı olan delikte kaba çizgi yerine pistin kendisi çizili (Oyna.tsx); yalnız numara kalır.
+        const taslak = !!taslakDelik(d.no);
         return (
           <group key={d.no} visible={!gizli}>
-            <DelikCizgisi d={d} />
-            <sprite position={bas} scale={[0.011, 0.011, 1]} renderOrder={30}>
+            {!taslak && <DelikCizgisi d={d} />}
+            <sprite visible={!taslak} position={bas} scale={[0.011, 0.011, 1]} renderOrder={30}>
               <spriteMaterial map={dokular.bas} sizeAttenuation={false} depthTest={false} />
             </sprite>
-            <sprite position={son} scale={[0.011, 0.011, 1]} renderOrder={30}>
+            <sprite visible={!taslak} position={son} scale={[0.011, 0.011, 1]} renderOrder={30}>
               <spriteMaterial map={dokular.son} sizeAttenuation={false} depthTest={false} />
             </sprite>
             <sprite position={[orta[0], orta[1] + (d.icMekan ? 0 : 3.2), orta[2]]} scale={[0.028, 0.028, 1]} renderOrder={40}>
@@ -572,7 +580,7 @@ const GORUNUSLER: Record<Gorunus, { konum: [number, number, number]; hedef: [num
   tepe: { konum: [140, 150, -78], hedef: [30, 106, -6] },
 };
 
-function Kontrol({ gorunus, uzaklikBildir }: { gorunus: Gorunus; uzaklikBildir: (uzak: boolean) => void }) {
+function Kontrol({ gorunus, sayac, kontrolRef, uzaklikBildir }: { gorunus: Gorunus; sayac: number; kontrolRef: { current: OrbitControls | null }; uzaklikBildir: (uzak: boolean) => void }) {
   const { camera, gl, size } = useThree();
   const yatay = size.width >= size.height;
   const kontrol = useMemo(() => {
@@ -585,6 +593,10 @@ function Kontrol({ gorunus, uzaklikBildir }: { gorunus: Gorunus; uzaklikBildir: 
     k.screenSpacePanning = true;
     return k;
   }, [camera, gl]);
+  // Oynanış kamerası aynı kontrolü kullanır (yalnız ekrandaki kontrol; geliştirmede iki kez kurulsa da).
+  useLayoutEffect(() => {
+    kontrolRef.current = kontrol;
+  }, [kontrol, kontrolRef]);
   useLayoutEffect(() => {
     const g = GORUNUSLER[gorunus];
     camera.position.set(...g.konum);
@@ -593,7 +605,7 @@ function Kontrol({ gorunus, uzaklikBildir }: { gorunus: Gorunus; uzaklikBildir: 
     kontrol.target.set(...g.hedef);
     camera.lookAt(...g.hedef);
     kontrol.update();
-  }, [gorunus, camera, kontrol, yatay]);
+  }, [gorunus, sayac, camera, kontrol, yatay]);
   useEffect(() => () => kontrol.dispose(), [kontrol]);
   const son = useRef<boolean | null>(null);
   useFrame(() => {
@@ -621,6 +633,18 @@ export default function FenerOnizleme() {
   const [gorunus, setGorunus] = useState<Gorunus>(ilk && ilk in GORUNUSLER ? ilk : 'genel');
   const [liste, setListe] = useState(adres.has('liste'));
   const [uzak, setUzak] = useState(true);
+  // Oynanabilir taslak delik (6, 8, 14): adresle de açılır (&oyna=8).
+  const ilkOyna = Number(adres.get('oyna'));
+  const [oyna, setOyna] = useState<number | null>(taslakDelik(ilkOyna) ? ilkOyna : null);
+  const [yeniden, setYeniden] = useState(0);
+  const [bilgi, setBilgi] = useState<OyunBilgisi | null>(null);
+  const [sayac, setSayac] = useState(0);
+  const kontrolRef = useRef<OrbitControls | null>(null);
+  const oyundanCik = () => {
+    setOyna(null);
+    setBilgi(null);
+    setSayac((n) => n + 1);
+  };
   const temiz = adres.has('temiz'); // ekran görüntüsü için düğmesiz (&temiz); &gorunus=… ile görünüş, &liste ile liste açık
   return (
     <div className="fo-sayfa">
@@ -635,19 +659,47 @@ export default function FenerOnizleme() {
             <BitkiVeKaya />
             <TasSetDuvarlari />
             <FenerModeli />
+            <Pistler />
           </DokuluSahne>
         </Suspense>
         <Deniz />
-        <Isaretler uzakGrup={uzak} />
-        <Kontrol gorunus={gorunus} uzaklikBildir={setUzak} />
+        {oyna === null && <Isaretler uzakGrup={uzak} />}
+        <Kontrol gorunus={gorunus} sayac={sayac} kontrolRef={kontrolRef} uzaklikBildir={setUzak} />
+        {oyna !== null && <OynaSahne key={`${oyna}-${yeniden}`} no={oyna} kontrol={kontrolRef} bildir={setBilgi} yeniden={yeniden} />}
       </Canvas>
       <div className="fo-ust-kutu">
-        <header className="fo-ust">
-          <span className="fo-rozet">{m('fener.onizleme.rozet')}</span>
-          <strong>{m('tur.fener.yer')}</strong>
-          <small>{m('fener.onizleme.alt', TOPLAM_PAR)}</small>
-        </header>
-        {liste && (
+        {oyna === null ? (
+          <header className="fo-ust">
+            <span className="fo-rozet">{m('fener.onizleme.rozet')}</span>
+            <strong>{m('tur.fener.yer')}</strong>
+            <small>{m('fener.onizleme.alt', TOPLAM_PAR)}</small>
+          </header>
+        ) : (
+          <header className="fo-ust">
+            <span className="fo-rozet">{m('fener.oyna.rozet')}</span>
+            <strong>
+              {m('oyna.delik', oyna)} · {m(`fener.yer.${oyna}` as MetinAnahtari)}
+            </strong>
+            {bilgi && (
+              <small>
+                {m('fener.oyna.durum', bilgi.vurus, bilgi.par, m(ZORLUK[bilgi.zorluk]))}
+              </small>
+            )}
+            {bilgi?.guc != null ? (
+              <div className="fo-guc">
+                <i style={{ width: `${Math.round(bilgi.guc * 100)}%` }} />
+                <span>{bilgi.guc > 0 ? m('oyna.guc', Math.round(bilgi.guc * 100)) : m('oyna.iptal')}</span>
+              </div>
+            ) : bilgi?.durum === 'delikte' ? (
+              <em>{m('fener.oyna.delikte', bilgi.vurus, m('oyna.yildiz', bilgi.yildiz, 3))}</em>
+            ) : bilgi?.durum === 'disari' ? (
+              <em>{m('oyna.disari', 1)}</em>
+            ) : (
+              <em>{m('oyna.ipucu')}</em>
+            )}
+          </header>
+        )}
+        {liste && oyna === null && (
           <ol className="fo-liste">
             {FENER_DELIKLERI.map((d) => (
               <li key={d.no}>
@@ -661,15 +713,40 @@ export default function FenerOnizleme() {
           </ol>
         )}
       </div>
-      {!temiz && (
+      {!temiz && oyna === null && (
         <nav className="fo-alt">
           {GORUNUS_SIRASI.map((g) => (
-            <button key={g} className={g === gorunus ? 'secili' : ''} onClick={() => setGorunus(g)}>
+            <button
+              key={g}
+              className={g === gorunus ? 'secili' : ''}
+              onClick={() => {
+                setGorunus(g);
+                setSayac((n) => n + 1);
+              }}
+            >
               {m(`fener.onizleme.gorunus.${g}` as MetinAnahtari)}
             </button>
           ))}
           <button className={liste ? 'secili' : ''} onClick={() => setListe(!liste)}>
             {m('fener.onizleme.liste')}
+          </button>
+          {TASLAK_DELIKLER.map((d) => (
+            <button key={d.no} className="oyna" onClick={() => setOyna(d.no)}>
+              {m('fener.oyna.dugme', d.no)}
+            </button>
+          ))}
+        </nav>
+      )}
+      {!temiz && oyna !== null && (
+        <nav className="fo-alt">
+          <button onClick={() => setYeniden((n) => n + 1)}>{m('oyna.yeniden')}</button>
+          {TASLAK_DELIKLER.filter((d) => d.no !== oyna).map((d) => (
+            <button key={d.no} className="oyna" onClick={() => setOyna(d.no)}>
+              {m('fener.oyna.dugme', d.no)}
+            </button>
+          ))}
+          <button className="secili" onClick={oyundanCik}>
+            {m('fener.oyna.cik')}
           </button>
         </nav>
       )}

@@ -392,5 +392,10 @@
   "fener.yer.15": "Fenerin içi: fener odası",
   "fener.yer.16": "Fenerin içi: merdiven (iniş)",
   "fener.yer.17": "Burnun sırtı",
-  "fener.yer.18": "Burnun tepesi (final)"
+  "fener.yer.18": "Burnun tepesi (final)",
+  "fener.oyna.rozet": "OYNANABİLİR TASLAK · ölçü, par, zorluk DENEME",
+  "fener.oyna.durum": "Vuruş {0} · par {1} · {2}",
+  "fener.oyna.delikte": "Delikte: {0} vuruş · {1}",
+  "fener.oyna.dugme": "Oyna: {0}",
+  "fener.oyna.cik": "Önizlemeye dön"
 }

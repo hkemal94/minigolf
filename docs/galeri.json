@@ -33,6 +33,42 @@
   "gorseller": [
     {
       "bolum": "fener",
+      "grup": "Adım 1: üç oynanabilir taslak delik (5 Aralık akşam; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Delik 6 · burnun ucu: başlangıç (deniz yanı kenarsız, ortada maki öbeği)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-oyna/fener-oyna-1-delik-6-baslangic.jpg",
+      "not": "Oynanabilir taslak; ölçü, eğim, par, zorluk DENEME. Ad yok. Fizik Stadyum'unki."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Adım 1: üç oynanabilir taslak delik (5 Aralık akşam; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Delik 6 · delikte: 1 vuruş, 3 yıldız (bot vuruşu)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-oyna/fener-oyna-2-delik-6-delikte.jpg",
+      "not": "Oynanabilir taslak; ölçü, eğim, par, zorluk DENEME. Ad yok. Fizik Stadyum'unki."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Adım 1: üç oynanabilir taslak delik (5 Aralık akşam; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Delik 8 · yamaç patikası: yokuş, üstte kıvrım ve kuru ot; nişan ve güç",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-oyna/fener-oyna-3-delik-8-nisan.jpg",
+      "not": "Oynanabilir taslak; ölçü, eğim, par, zorluk DENEME. Ad yok. Fizik Stadyum'unki."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Adım 1: üç oynanabilir taslak delik (5 Aralık akşam; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Delik 14 · fenerin galerisi: halka pist, içte cam, dışta korkuluk; nişan",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-oyna/fener-oyna-4-delik-14-nisan.jpg",
+      "not": "Oynanabilir taslak; ölçü, eğim, par, zorluk DENEME. Ad yok. Fizik Stadyum'unki."
+    },
+    {
+      "bolum": "fener",
       "grup": "Burun arazisi, dokulu (5 Aralık akşam; ?fenerOnizleme=1)",
       "baslik": "Genel · denizden fenere ve tepeye (telefon boyu, düğmelerle)",
       "tarih": "2026-12-05",

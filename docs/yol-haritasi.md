@@ -53,6 +53,19 @@ Kemal (5 Aralık): cila listesinde "Hepsi; son hâlinde bazı çıkaracağım ş
 kayıtla tur sonu, baştan başla; 15–18'in hareketi ekran görüntüleriyle. **Gerçek telefonda denenmedi**; hareketli deliklerde tarayıcıda
 baştan sona oynanmadı (yalnız fizik hesabında). Yeni sorular belgenin 7. bölümünde (geri alın sayılışı, Tertemiz, süreler, 9. delik).
 
+## Fener turu · adım 1: üç oynanabilir taslak delik (5 Aralık 2026 akşam; öneri, `ajans/fener-arazi-onizleme`, PR #34)
+
+Kems'in işi: planın ilk üç örnek deliği (yokuş ve kuru ot, deniz, galeri) oynanabilir taslak. Turun yeni sırasında **8, 6, 14** (iş "4, 10, 14"
+diye geldi: planın eski numaraları). **Ekranda:** `?fenerOnizleme=1` sayfasının altında "Oyna: 6", "Oyna: 8", "Oyna: 14". Basınca kamera
+deliğin başına iner; topa dokun, geri çek, bırak (Stadyum'daki gibi, güç çubuğu üstte). Üstte "Delik 6 · Burnun ucu: yarın kenarı", "Vuruş 1 ·
+par 3 · orta"; dışarı gidince "+1 ceza vuruşu", delikte "Delikte: 1 vuruş · 3 / 3 yıldız". "Yeniden", öbür deliğe geç, "Önizlemeye dön".
+Pistler önizlemede arazinin üstünde de görünür (kaba çizgileri kalktı, numaraları duruyor). Tur, kayıt, pul yok; oyunun tur listesine bağlı değil.
+Ayrıntı ve ölçüler (DENEME): belge 3.4 "Adım 1". Görüntüler `docs/galeri/fener-oyna/` (4 resim).
+**Denendi:** `npm run build` temiz; oyunun fiziğiyle hesap: 6'da tek vuruşta giren yol var, 8 ve 14 iki vuruşta girer. Tarayıcıda 390 × 844
+dokunmatik: üç delikte parmakla vuruş (topa dokun, çek, bırak: vuruş sayıldı, top gitti), 6'da denize düşen top +1 ile geri döndü, 6'da
+deliğe giriş ekranı (bot vuruşuyla). **Denenmedi:** gerçek telefon (bilgisayardaki tarayıcı yazılımla çizdiği için saniyede ≈ 4 kare; telefonda
+akıcılığı bilinmiyor); 8 ve 14'ü parmakla baştan sona oynamak; galerideki dikmelerin modeldekilerle eşleşmesi.
+
 ## Fener turu · adım 0: burun arazisi önizlemesi (5 Aralık 2026 akşam; öneri, `ajans/fener-arazi-onizleme`)
 
 **Kemal'in cevapları (5 Aralık akşam, önizlemeyi gördükten sonra):** delik sırası kesin, kıyı delikleri denize iner; burnun biçimi KKM

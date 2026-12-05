@@ -392,5 +392,10 @@
   "fener.yer.15": "Inside the lighthouse: lantern room",
   "fener.yer.16": "Inside the lighthouse: stairs (down)",
   "fener.yer.17": "Ridge of the point",
-  "fener.yer.18": "Top of the point (final)"
+  "fener.yer.18": "Top of the point (final)",
+  "fener.oyna.rozet": "PLAYABLE DRAFT · sizes, par, difficulty are TEST VALUES",
+  "fener.oyna.durum": "Stroke {0} · par {1} · {2}",
+  "fener.oyna.delikte": "In the hole: {0} strokes · {1}",
+  "fener.oyna.dugme": "Play: {0}",
+  "fener.oyna.cik": "Back to preview"
 }
