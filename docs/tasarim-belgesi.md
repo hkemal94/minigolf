@@ -38,6 +38,8 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **5 Aralık (Kemal; kesin): dil seçimi.** "Minigolf'e dil seçimi ekle." Ayarlar'da **Türkçe / English** seçimi; seçim telefonda
+  hatırlanır, ilk açılış Türkçe. Seçince bütün ekranlar o dile geçer. Uygulama: öneri `ajans/dil-secimi` (6.4'teki Ayarlar ekranı).
 - **5 Aralık (Kemal; kesin): pul koleksiyonu.** (1) Pul, ayın turu baştan sona bitince o ayın pulu olarak gelir; geçen ayın
   turu sonradan da bitirilip pulu alınabilir. (2) Şimdilik tek tur Stadyum Turu: **Ocak, Şubat, Mart 2027**'nin üçünde de ayın
   turu o; çeyreğin büyük pulu üç ay tamamlanınca. (3) Ocak 2027'den önce (bugünkü web denemesinde) pul ekranı "Ocak 2027'de

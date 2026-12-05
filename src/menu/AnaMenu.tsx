@@ -1,5 +1,5 @@
 import { Fragment, Suspense, lazy, useEffect, useState } from 'react';
-import { m, seciliDil, type MetinAnahtari } from '../metinler';
+import { DILLER, dilSec, m, seciliDil, type Dil, type MetinAnahtari } from '../metinler';
 import { ORNEK_DELIKLER } from '../maket/ornekDelikler';
 import { OYNANABILIR } from '../oyun/dunya';
 import { parDegeri } from '../oyun/puan';
@@ -339,6 +339,12 @@ function Ayarlar({ git }: { git: (s: Sekme) => void }) {
   const [halkaRengi, setHalkaRengi] = useState(halkaOku);
   useEffect(() => kolayYaz(kolay), [kolay]);
   useEffect(() => halkaYaz(halkaRengi), [halkaRengi]);
+  // Dil değişince bu ekran yeniden çizilir; öbür ekranlar açılırken zaten seçili dili okur.
+  const [dil, setDil] = useState<Dil>(seciliDil);
+  const dilDegistir = (d: Dil) => {
+    dilSec(d);
+    setDil(d);
+  };
   const tarif: MetinAnahtari[] = ['oyna.ipucu', 'oyna.ipucuKamera', 'menu.tarifIkiParmak', 'oyna.iptalIpucu', 'menu.tarifDisari'];
   return (
     <div className="mn-ekran" data-deneme="ayarlar">
@@ -346,6 +352,28 @@ function Ayarlar({ git }: { git: (s: Sekme) => void }) {
         <BaslikSerit baslik={m('maket.menu.ayarlar')} alt={m('menu.ayarlarAlt')} geri={() => git('ana')} />
         <div className="mn-kart oy-ayar-govde">
           <AyarSecenekleri kolay={kolay} setKolay={setKolay} halkaRengi={halkaRengi} setHalkaRengi={setHalkaRengi} />
+          <div className="oy-ayar-satir" data-deneme="dil-secimi">
+            <span>
+              <b>{m('menu.dil')}</b>
+              <small>{m('menu.dilAciklama')}</small>
+            </span>
+            <span className="mn-dil" role="radiogroup" aria-label={m('menu.dil')}>
+              {DILLER.map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  role="radio"
+                  aria-checked={dil === d}
+                  lang={d}
+                  className={`mn-dil-dugme${dil === d ? ' secili' : ''}`}
+                  onClick={() => dilDegistir(d)}
+                  data-dil={d}
+                >
+                  {m(`menu.dil.${d}` as MetinAnahtari)}
+                </button>
+              ))}
+            </span>
+          </div>
         </div>
         <div className="mn-kart">
           <div className="mn-kutu-baslik">{m('menu.nasilOynanir')}</div>

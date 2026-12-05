@@ -106,3 +106,7 @@
 .mn-rozetler .oy-rozet-simge circle { fill: none; stroke: var(--lacivert); stroke-width: 1.6; }
 .mn-rozetler .oy-rozet-simge path { fill: none; stroke: var(--lacivert); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .mn-rozetler .oy-rozet-tekVurus circle { fill: var(--kiremit); stroke: var(--kiremit); }
+/* Ayarlar → dil seçimi (5 Aralık 2026): iki küçük hap, seçili olan dolu lacivert. */
+.mn-dil { flex: none; display: flex; gap: 6px; }
+.mn-dil-dugme { min-height: 30px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--lacivert); background: transparent; color: var(--lacivert); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.mn-dil-dugme.secili { background: var(--lacivert); color: var(--krem); }
