@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
-import { ceyrekAnahtari, ceyrekTamamMi, ayinCeyregi } from './seri';
 
 // Pulun açılışı (Kemal, 1 Aralık 2026): pul kazanılınca, onu ilk gösteren ekranda bir kez soluktan
-// renkliye açılır, hafifçe büyüyüp yerine oturur (Pul.tsx, stil.css: .pul.pul-acilis). Hangi pulların
+// renkliye açılır, hafifçe büyüyüp yerine oturur (Pul.tsx, pul.css: .pul.pul-acilis). Hangi pulların
 // açılışı gösterildi, bu cihazda saklanır; ikinci açılışta oynamaz.
-// İlk kurulum: bu kayıt hiç yokken (güncellemeden önce kazanılmış pullar) o ana kadar kazanılan
-// bütün pullar "gösterildi" sayılır; açılış yalnız bundan sonra kazanılan pulda oynar.
-// Başka oyuna kopyalanırken yalnız kaydın adı değişir.
+// İlk kurulum: bu kayıt hiç yokken o ana kadar kazanılan bütün pullar "gösterildi" sayılır; açılış yalnız
+// bundan sonra kazanılan pulda oynar. Anahtarlar kazanma.ts'tekiyle aynı ("stadyum-1", "stadyum-buyuk").
 
 const ANAHTAR = 'minigolf.pulAcilislari';
 
@@ -27,17 +25,15 @@ function yaz(liste: string[]) {
   }
 }
 
-// Kazanılan aylar → kazanılan bütün pulların anahtarları (aylık ve büyük)
-export function kazanilanPullar(kazanilanAylar: string[]): string[] {
-  const buyuk = kazanilanAylar
-    .filter((a) => ceyrekTamamMi(kazanilanAylar, a))
-    .map((a) => ceyrekAnahtari(Number(a.slice(0, 4)), ayinCeyregi(Number(a.slice(5, 7)))));
-  return [...new Set([...kazanilanAylar, ...buyuk])];
+// Kayıt yoksa kurar (bkz. yukarı). Kayıt varsa hiçbir şey yapmaz.
+export function acilisKurulumu(kazanilanPullar: string[]) {
+  if (oku() === null) yaz(kazanilanPullar);
 }
 
-// Kayıt yoksa kurar (bkz. yukarı). Kayıt varsa hiçbir şey yapmaz.
-export function acilisKurulumu(kazanilanAylar: string[]) {
-  if (oku() === null) yaz(kazanilanPullar(kazanilanAylar));
+// Bu pullar "gösterildi" sayılır (eski kayıttan taşınan pullar; kazanma.ts). Kayıt yoksa kurulumla aynı.
+export function acilisaEkle(pullar: string[]) {
+  if (!pullar.length) return;
+  yaz([...(oku() ?? []), ...pullar]);
 }
 
 const bekliyorMu = (anahtar: string) => {

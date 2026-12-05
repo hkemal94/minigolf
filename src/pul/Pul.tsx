@@ -4,11 +4,12 @@ import { pulGorseli } from './pullar';
 import { usePulAcilisi } from './acilis';
 import './pul.css';
 
-// Kart oyunundaki src/pul/Pul.tsx'in birebir kopyası (Minigolf, 5 Aralık 2026).
+// Kart oyunundaki src/pul/Pul.tsx'in kopyası (Minigolf, 5 Aralık 2026). Fark (5 Aralık akşam): takvim yok, "gelecek ay"
+// yerine "kilitli" (turu henüz açılmamış serinin pulu).
 // Bir posta pulu (Kemal, 15 Kasım akşam): tırtıklı kenar, krem zemin, lacivert ince çizgi. Pul
 // yazısızdır. Görseli kayıtta yoksa (pullar.ts) içi boş yer tutucu çerçeve çizilir.
-// Büyük pul (çeyreğin 4. pulu) aynı çerçevenin daha büyük ve daha süslü hâli: çift çerçeve ve
-// köşelerde küçük süs. Kazanılmamış pul soluk; gelecek ayın pulu çok soluk ve kilitli.
+// Büyük pul (serinin 4. pulu) aynı çerçevenin daha büyük ve daha süslü hâli: çift çerçeve ve
+// köşelerde küçük süs. Kazanılmamış pul soluk; açılmamış turun pulu çok soluk ve kilitli.
 // Renkler CSS'ten (stil.css: .pul): bu dosyada oyuna özgü bir şey yok.
 // Kazanılmış pulun görseli varsa (pullar.ts) görsel pulun tamamıdır: dişli kenarı, kâğıdı ve
 // çerçevesi görselin içinde, dışı saydam. O zaman yer tutucu çerçeve çizilmez (çift kenar olmasın).
@@ -22,15 +23,15 @@ import './pul.css';
 // pul hafifçe büyüyüp yerine oturur (stil.css: .pul.pul-acilis); ses yok.
 
 interface Ozellik {
-  anahtar: string; // "2026-01" ya da "2026-Q1" (pullar.ts)
+  anahtar: string; // "stadyum-1" ya da "stadyum-buyuk" (pullar.ts)
   durum: PulDurumu;
   buyuk?: boolean;
-  etiket: string; // ekran okuyucu için (ör. "Ocak 2026 pulu, kazanıldı")
-  // Takvimin üstündeki ayın pulu (Kemal, 1 Aralık 2026): görseli varsa ay tamamlanmadan da
-  // görselle (soluk) çizilir; koleksiyon sayfasında kazanılmamış pul yine yer tutucu çerçevedir.
+  etiket: string; // ekran okuyucu için (ör. "Stadyum Turu, 1. pul, kazanıldı")
+  // Önizleme: görseli varsa kazanılmadan da görselle (soluk siluet) çizilir; koleksiyon sayfasında
+  // kazanılmamış pul yine yer tutucu çerçevedir.
   onizleme?: boolean;
   // Bu ekran pulun kazanıldığı anı ilk gösterebilir: kazanılmışsa ve açılışı henüz gösterilmediyse
-  // açılış bir kez oynar (acilis.ts). Küçük önizlemelerde (Ben → Ödüller kartı) verilmez.
+  // açılış bir kez oynar (acilis.ts). Tur sonundaki küçük pulda verilmez (açılış Pullar'da oynar).
   acilabilir?: boolean;
 }
 
@@ -161,8 +162,8 @@ export function Pul({ anahtar, durum, buyuk = false, etiket, onizleme = false, a
       ) : (
         renkli
       )}
-      {durum === 'gelecek' && (
-        // Kilit: gelecek ayın pulu henüz açılmadı
+      {durum === 'kilitli' && (
+        // Kilit: turu henüz açılmadı
         <g className="pul-kilit" transform={`translate(${o.en / 2} ${o.boy / 2})`}>
           <path d="M-3.2 -1 V-3.4 A3.2 3.2 0 0 1 3.2 -3.4 V-1" />
           <rect x={-4.6} y={-1} width={9.2} height={7} rx={1.2} />

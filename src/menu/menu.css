@@ -85,11 +85,7 @@
 
 /* Pullar */
 .mn-pul-alan { flex: 1; min-height: 0; overflow: auto; }
-/* Pul koleksiyonu başlamadan (Ocak 2027'den önce) üstte kısa not (Kemal, 5 Aralık 2026) */
-.mn-pul-basliyor { flex: none; text-align: center; font-size: 12px; font-weight: 600; border: 1.5px dashed var(--lacivert); border-radius: 12px; padding: 6px 10px; background: var(--kagit); }
-.mn-pul-deneme { color: var(--kiremit); font-weight: 600; }
 .mn-bilgi-kutu { flex: none; border: 1.5px solid var(--lacivert); border-radius: 14px; padding: 8px 12px; }
-.mn-bilgi-deger { font-size: 15px; font-weight: 600; }
 .mn-bilgi-not { font-size: 11px; opacity: 0.75; line-height: 1.35; }
 
 /* Ayarlar */

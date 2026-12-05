@@ -1,4 +1,4 @@
-import type { MetinAnahtari } from '../metinler';
+import { m, type MetinAnahtari } from '../metinler';
 import { PUAN } from './ayarlar';
 import { denemeAcikMi } from './deneme';
 
@@ -15,12 +15,17 @@ export type Tur = {
 };
 
 // Sıra önemlidir: her tur kendinden öncekine bağlıdır. Sonraki turların yeri ve sırası [Kemal]; kartta "Sonraki tur" yazar.
+// 2. tur Deniz Feneri ve Fener Burnu (Kemal, 5 Aralık 2026): yeri kararlaştı, kilitli kartta yer adı yazar; turun adı [Kemal],
+// delikleri henüz yok (hazir: false). Kimlik "fener" ekranda görünmez; pul serisinin anahtarı da bu (src/pul/pullar.ts).
 export const TURLAR: Tur[] = [
   { kimlik: 'stadyum', delik: 18, ad: 'maket.tur.ad', yer: 'maket.tur.yer', hazir: true },
-  { kimlik: 'sonraki-1', delik: 18, hazir: false },
+  { kimlik: 'fener', delik: 18, yer: 'tur.fener.yer', hazir: false },
   { kimlik: 'sonraki-2', delik: 18, hazir: false },
   { kimlik: 'sonraki-3', delik: 18, hazir: false },
 ];
+
+// Turun ekrandaki adı: adı kararlaşmışsa adı, yoksa yeri, o da yoksa "Sonraki tur" (Kemal, 1 Aralık 2026).
+export const turAdi = (t: Tur) => (t.ad ? m(t.ad) : t.yer ? m(t.yer) : m('maket.turlar.kilitli'));
 
 export const KILIT = {
   // Önceki turda en az bu kadar yıldız (Kemal, 1 Aralık 2026: 30). Bir turda en çok 18 × 3 = 54 yıldız; turu bitiren

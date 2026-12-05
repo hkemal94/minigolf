@@ -29,6 +29,89 @@
   "gorseller": [
     {
       "bolum": "oyun",
+      "grup": "Pul: her tur kendi serisi (5 Aralık akşam)",
+      "baslik": "Pullar · yeni oyuncu: Stadyum serisi boş, Fener serisi kilitli",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/pul-tur-1-yeni-oyuncu.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Pul: her tur kendi serisi (5 Aralık akşam)",
+      "baslik": "Pullar · Stadyum Turu 1 / 3 pul",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/pul-tur-2-stadyum-1-pul.png",
+      "not": "Pul görseli yapay zekâ taslağı, Kemal onaylamadı."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Pul: her tur kendi serisi (5 Aralık akşam)",
+      "baslik": "Pullar · Stadyum serisi tam, büyük pul",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/pul-tur-3-stadyum-seri-tam.png",
+      "not": "Pul görselleri yapay zekâ taslağı, Kemal onaylamadı."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Pul: her tur kendi serisi (5 Aralık akşam)",
+      "baslik": "Ana ekran · Sıradaki pul: Stadyum Turu, Pullar 1 / 3",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/pul-tur-4-ana-ekran.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Pul: her tur kendi serisi (5 Aralık akşam)",
+      "baslik": "Ana ekran · Stadyum serisi bitince sıradaki pul Fener",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/pul-tur-5-ana-ekran-seri-tam.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Pul: her tur kendi serisi (5 Aralık akşam)",
+      "baslik": "Turlar · kartta \"1 / 3 pul\", kilitli kartta Deniz Feneri ve Fener Burnu",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/pul-tur-6-turlar.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Pul: her tur kendi serisi (5 Aralık akşam)",
+      "baslik": "Pullar · eski takvimli kayıttan taşınan 2 pul",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/pul-tur-7-eski-kayit-tasindi.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Pul: her tur kendi serisi (5 Aralık akşam)",
+      "baslik": "Pullar · İngilizce",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/pul-tur-8-english.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Pul: her tur kendi serisi (5 Aralık akşam)",
+      "baslik": "Pullar · küçük telefon (360 × 640)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/pul-tur-9-kucuk-telefon.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Pul: her tur kendi serisi (5 Aralık akşam)",
+      "baslik": "Tur sonu · \"Stadyum Turu: 1. pul koleksiyona girdi.\" (bot, 18 delik)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/pul-tur-10-tur-sonu.png",
+      "not": "Pul görseli yapay zekâ taslağı, Kemal onaylamadı."
+    },
+    {
+      "bolum": "oyun",
       "grup": "Dil seçimi (5 Aralık)",
       "baslik": "Ayarlar · Dil seçimi (Türkçe seçili, ilk açılış)",
       "tarih": "2026-12-05",
@@ -74,57 +157,6 @@
       "tarih": "2026-12-05",
       "durum": "taslak",
       "yol": "docs/ekranlar/mg-dil-6-oyun-english.png"
-    },
-    {
-      "bolum": "oyun",
-      "grup": "Pul koleksiyonu (5 Aralık)",
-      "baslik": "Pullar · Ocak 2027'den önce (soluk, kilitli)",
-      "tarih": "2026-12-05",
-      "durum": "taslak",
-      "yol": "docs/ekranlar/pul-1-baslamadi.png"
-    },
-    {
-      "bolum": "oyun",
-      "grup": "Pul koleksiyonu (5 Aralık)",
-      "baslik": "Pullar · Ocak pulu kazanılmış (deneme tarihi Şubat 2027)",
-      "tarih": "2026-12-05",
-      "durum": "taslak",
-      "yol": "docs/ekranlar/pul-2-ocak-kazanildi.png",
-      "not": "Pul görseli yapay zekâ taslağı, Kemal onaylamadı."
-    },
-    {
-      "bolum": "oyun",
-      "grup": "Pul koleksiyonu (5 Aralık)",
-      "baslik": "Pullar · ilk çeyrek tam, büyük pul (deneme tarihi Nisan 2027)",
-      "tarih": "2026-12-05",
-      "durum": "taslak",
-      "yol": "docs/ekranlar/pul-3-ceyrek-tam.png",
-      "not": "Pul görselleri yapay zekâ taslağı, Kemal onaylamadı."
-    },
-    {
-      "bolum": "oyun",
-      "grup": "Pul koleksiyonu (5 Aralık)",
-      "baslik": "Pullar · küçük telefon (360 × 640)",
-      "tarih": "2026-12-05",
-      "durum": "taslak",
-      "yol": "docs/ekranlar/pul-3b-kucuk-telefon.png"
-    },
-    {
-      "bolum": "oyun",
-      "grup": "Pul koleksiyonu (5 Aralık)",
-      "baslik": "Tur sonu · Ocak 2027 pulu kazanıldı (deneme tarihi, bot)",
-      "tarih": "2026-12-05",
-      "durum": "taslak",
-      "yol": "docs/ekranlar/pul-4-tur-sonu.png",
-      "not": "Pul görseli yapay zekâ taslağı, Kemal onaylamadı."
-    },
-    {
-      "bolum": "oyun",
-      "grup": "Pul koleksiyonu (5 Aralık)",
-      "baslik": "Ana ekran · Pullar kutusu \"1 / 3\"",
-      "tarih": "2026-12-05",
-      "durum": "taslak",
-      "yol": "docs/ekranlar/pul-5-ana-ekran.png"
     },
     {
       "bolum": "maket",
@@ -3523,6 +3555,60 @@
       "durum": "taslak",
       "yol": "docs/ekranlar/cila-12-delik-8-sahanlik.jpg",
       "not": "öneri, ajans/stadyum-cila; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Takvimli pul düzeni · 5 Aralık sabah",
+      "baslik": "Pullar · Ocak 2027'den önce (soluk, kilitli)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/pul-takvimli/pul-1-baslamadi.png",
+      "not": "Pul takvimden ayrılmadan önceki hâli (her ay bir pul)."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Takvimli pul düzeni · 5 Aralık sabah",
+      "baslik": "Pullar · Ocak pulu kazanılmış (deneme tarihi Şubat 2027)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/pul-takvimli/pul-2-ocak-kazanildi.png",
+      "not": "Pul görseli yapay zekâ taslağı, Kemal onaylamadı. Pul takvimden ayrılmadan önceki hâli (her ay bir pul)."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Takvimli pul düzeni · 5 Aralık sabah",
+      "baslik": "Pullar · ilk çeyrek tam, büyük pul (deneme tarihi Nisan 2027)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/pul-takvimli/pul-3-ceyrek-tam.png",
+      "not": "Pul görselleri yapay zekâ taslağı, Kemal onaylamadı. Pul takvimden ayrılmadan önceki hâli (her ay bir pul)."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Takvimli pul düzeni · 5 Aralık sabah",
+      "baslik": "Pullar · küçük telefon (360 × 640)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/pul-takvimli/pul-3b-kucuk-telefon.png",
+      "not": "Pul takvimden ayrılmadan önceki hâli (her ay bir pul)."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Takvimli pul düzeni · 5 Aralık sabah",
+      "baslik": "Tur sonu · Ocak 2027 pulu kazanıldı (deneme tarihi, bot)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/pul-takvimli/pul-4-tur-sonu.png",
+      "not": "Pul görseli yapay zekâ taslağı, Kemal onaylamadı. Pul takvimden ayrılmadan önceki hâli (her ay bir pul)."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Takvimli pul düzeni · 5 Aralık sabah",
+      "baslik": "Ana ekran · Pullar kutusu \"1 / 3\"",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/pul-takvimli/pul-5-ana-ekran.png",
+      "not": "Pul takvimden ayrılmadan önceki hâli (her ay bir pul)."
     }
   ]
 }

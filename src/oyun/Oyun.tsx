@@ -1,6 +1,6 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { m, seciliDil, type MetinAnahtari } from '../metinler';
+import { m, type MetinAnahtari } from '../metinler';
 import { metre } from '../maket/metre';
 import { ARKA_PLAN, CILA, KAMERA, KURAL, KUTLAMA, PUAN, VURUS } from './ayarlar';
 import { yarimTurSil, yarimTurYaz, type YarimTur } from './kayit';
@@ -13,13 +13,15 @@ import { KucukPlan, planNoktasi } from './KucukPlan';
 import { OyunSahnesi, delikYonu, ekranNoktasi, yeniDurum, yerNoktasi, type Durum, type Olay } from './Sahne';
 import { parDegeri, rozetler, yildizSayisi } from './puan';
 import { RozetSimgesi } from './RozetSimgesi';
-import { turBittiYaz } from './turlar';
+import { TURLAR, turAdi, turBittiYaz } from './turlar';
 import { turBittiPul, type TurPulu } from '../pul/kazanma';
 import { Pul } from '../pul/Pul';
 
-// "2027-01" → "Ocak 2027" (seçili dilde)
-const pulAyYazisi = (ay: string) =>
-  new Date(Number(ay.slice(0, 4)), Number(ay.slice(5, 7)) - 1, 1).toLocaleDateString(seciliDil() === 'en' ? 'en-GB' : 'tr-TR', { month: 'long', year: 'numeric' });
+// Pulun geldiği turun ekrandaki adı ("Stadyum Turu")
+const pulTurAdi = (kimlik: string) => {
+  const t = TURLAR.find((x) => x.kimlik === kimlik);
+  return t ? turAdi(t) : '';
+};
 import { Logo } from '../marka/Logo';
 import { Simge } from '../marka/Simge';
 import { Kurdele, YildizRozet } from '../marka/Parcalar';
@@ -478,16 +480,16 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
   // Kilit kuralı için (Kemal, 1 Aralık 2026; turlar.ts): turun bütün delikleri oynanınca tur "bitti" sayılır ve
   // yıldızı telefonda saklanır (en iyisi kalır). Tek delik ve eksik tur sayılmaz.
   const turTam = mod === 'tur' && new Set(OYUN_SIRASI).size >= turDelikSayisi;
-  // Pul (Kemal, 5 Aralık 2026; src/pul/kazanma.ts): ayın turu baştan sona bitince o ayın pulu. Bir bitiş tek pul verir;
-  // aynı tur sonu iki kez işlenmesin diye işaret (yeniden oynayınca sıfırlanır).
-  const [turPulu, setTurPulu] = useState<TurPulu | null>(null);
+  // Pul (Kemal, 5 Aralık 2026 akşam: "Her tur kendi pullarını versin"; src/pul/kazanma.ts): turu baştan sona her bitirişte
+  // o turun sıradaki pulu; seri tamamsa "tamam". Aynı tur sonu iki kez işlenmesin diye işaret (yeniden oynayınca sıfırlanır).
+  const [turPulu, setTurPulu] = useState<TurPulu | 'tamam' | null>(null);
   const pulIslendi = useRef(false);
   useEffect(() => {
     if (asama !== 'turSonu' || !turTam) return;
     turBittiYaz(turKimlik, toplamYildiz);
     if (pulIslendi.current) return;
     pulIslendi.current = true;
-    setTurPulu(turBittiPul(turKimlik));
+    setTurPulu(turBittiPul(turKimlik) ?? 'tamam');
   }, [asama, turTam, turKimlik, toplamYildiz]);
 
   return (
@@ -718,17 +720,27 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
                 </span>
               ))}
             </div>
-            {turPulu && (
-              // Kazanılan pul: küçük pul ve ayı; çeyrek de tamamlandıysa büyük pul da (açılışı Pullar'da bir kez oynar)
-              <div className="oy-pul-kazanildi" data-deneme="tur-sonu-pul" data-ay={turPulu.ay}>
-                <Pul anahtar={turPulu.ay} durum="kazanildi" etiket={m('pul.turSonu', pulAyYazisi(turPulu.ay))} />
-                {turPulu.buyuk && <Pul anahtar={turPulu.buyuk} durum="kazanildi" buyuk etiket={m('pul.turSonuBuyuk')} />}
+            {turPulu === 'tamam' ? (
+              // Serinin üç pulu ve büyük pulu zaten alınmış: bu bitiş pul vermez
+              <div className="oy-pul-kazanildi" data-deneme="tur-sonu-pul" data-pul="tamam">
                 <div>
-                  <b>{m('maket.sonu.pul')}</b>
-                  <span>{m('pul.turSonu', pulAyYazisi(turPulu.ay))}</span>
-                  {turPulu.buyuk && <span>{m('pul.turSonuBuyuk')}</span>}
+                  <b>{m('pul.turSonuBaslik')}</b>
+                  <span>{m('pul.seriBitti')}</span>
                 </div>
               </div>
+            ) : (
+              turPulu && (
+                // Kazanılan pul: turun sıradaki pulu; seri de tamamlandıysa büyük pul da (açılışı Pullar'da bir kez oynar)
+                <div className="oy-pul-kazanildi" data-deneme="tur-sonu-pul" data-pul={turPulu.anahtar}>
+                  <Pul anahtar={turPulu.anahtar} durum="kazanildi" etiket={m('pul.turSonu', pulTurAdi(turPulu.tur), turPulu.sira)} />
+                  {turPulu.buyuk && <Pul anahtar={turPulu.buyuk} durum="kazanildi" buyuk etiket={m('pul.turSonuBuyuk')} />}
+                  <div>
+                    <b>{m('pul.turSonuBaslik')}</b>
+                    <span>{m('pul.turSonu', pulTurAdi(turPulu.tur), turPulu.sira)}</span>
+                    {turPulu.buyuk && <span>{m('pul.turSonuBuyuk')}</span>}
+                  </div>
+                </div>
+              )
             )}
             <div className="oy-skor-dugmeler">
               <button type="button" className="hap" onClick={bastan}>

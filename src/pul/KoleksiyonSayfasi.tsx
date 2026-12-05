@@ -1,58 +1,56 @@
 import { Pul } from './Pul';
-import { ceyreginAylari, pulDurumu, type Ceyrek, type PulDurumu } from './seri';
+import { turSerisi, type PulDurumu, SERI_BOYU } from './seri';
 
-// Pul koleksiyonu sayfası (ortak standart: Kems Ajans docs/pul-koleksiyonu.md; kart oyunundaki
-// src/pul/KoleksiyonSayfasi.tsx'in kopyası, 5 Aralık 2026). Oyundan bağımsız: girdi "kazanılan aylar"
-// ("YYYY-AA"), bugün ve koleksiyonun ilk yılı. Yazılar oyunun metin dosyasından gelir; oyun onları
-// `yazilar` ile verir (bu klasör metin dosyasını kendisi okumaz).
-// Sayfa: her yıl bir bölüm; her çeyrek bir satır: üç aylık pul ve yanında büyük 4. pul, altında
-// çeyreğin ve yılın adı. Pullar yazısız; her aylık pulun altında ayın adı.
-// Minigolf'te kart oyunundaki "süren ayın ilerlemesi" ve Ödüller kartı yok (ayın pulu tek bir tur bitişiyle
-// gelir; pul ekranı alt menüde). Yeni kazanılan pul burada ilk kez görünüyorsa açılışı bir kez oynar (acilis.ts).
+// Pul koleksiyonu sayfası (Minigolf; 5 Aralık 2026 akşam, Kemal: "Her tur kendi pullarını versin"). Takvim yok:
+// her tur bir bölüm; bölümde turun adı, kaç pul toplandığı, üç pul ve büyük 4. pul, küçük pulların altında sırası.
+// Açılmamış turun (delikleri henüz yok ya da kilidi açılmadı) serisi soluk ve kilitli. Pullar yazısız.
+// Yazılar oyunun metin dosyasından gelir; oyun onları `yazilar` ile verir (bu klasör metin dosyasını kendisi okumaz).
+// Yeni kazanılan pul burada ilk kez görünüyorsa açılışı bir kez oynar (acilis.ts).
 
 export interface PulYazilari {
-  yil: (yil: number) => string; // bölüm başlığı
-  ceyrek: (yil: number, ilkAy: number, sonAy: number) => string; // "Ocak–Mart 2027"
-  ayEtiketi: (yil: number, ay: number, durum: PulDurumu) => string; // ekran okuyucu
-  buyukEtiketi: (yil: number, ceyrek: Ceyrek, durum: PulDurumu) => string; // ekran okuyucu
-  ayAdi: (ay: number) => string; // aylık pulun altındaki ad
-  sayac: (ayPulu: number, buyukPul: number) => string;
+  pulEtiketi: (tur: string, sira: number, durum: PulDurumu) => string; // ekran okuyucu
+  buyukEtiketi: (tur: string, durum: PulDurumu) => string; // ekran okuyucu
+  sira: (sira: number) => string; // küçük pulun altındaki yazı ("1. pul")
+  turDurumu: (kazanilan: number, toplam: number, acik: boolean) => string; // "1 / 3" ya da "Tur açılınca"
+  sayac: (kucuk: number, buyuk: number) => string;
+}
+
+export interface SeriTuru {
+  kimlik: string; // src/oyun/turlar.ts'teki kimlik; pul anahtarlarının başı
+  ad: string; // ekrandaki adı (turun adı ya da yeri)
+  acik: boolean; // tur oynanabilir mi
 }
 
 interface Ozellik {
-  kazanilanAylar: string[];
-  bugun: string;
-  ilkYil: number;
+  turlar: SeriTuru[];
+  kazanilan: string[];
   yazilar: PulYazilari;
 }
 
-export function KoleksiyonSayfasi({ kazanilanAylar, bugun, ilkYil, yazilar }: Ozellik) {
-  const k = pulDurumu(kazanilanAylar, bugun, ilkYil);
+export function KoleksiyonSayfasi({ turlar, kazanilan, yazilar }: Ozellik) {
+  const seriler = turlar.map((t) => ({ t, s: turSerisi(t.kimlik, kazanilan, t.acik) }));
+  const kucuk = seriler.reduce((a, { s }) => a + s.kazanilan, 0);
+  const buyuk = seriler.filter(({ s }) => s.buyuk.durum === 'kazanildi').length;
   return (
     <div className="pul-koleksiyonu" data-deneme="pul-koleksiyonu">
-      <p className="pul-sayac" data-deneme="pul-sayac">{yazilar.sayac(k.ayPulu, k.buyukPul)}</p>
-      {[...k.yillar].reverse().map((y) => (
-        <section key={y.yil} className="pul-yil">
-          <h2>{yazilar.yil(y.yil)}</h2>
-          {y.ceyrekler.map((c) => {
-            const [ilk, , son] = ceyreginAylari(c.ceyrek);
-            return (
-              <figure key={c.anahtar} className="pul-ceyrek">
-                <div className="pul-seri">
-                  {c.aylar.map((a) => (
-                    <span key={a.anahtar} className={`pul-hucre ${a.durum}`} data-deneme="pul" data-ay={a.anahtar} data-durum={a.durum}>
-                      <Pul anahtar={a.anahtar} durum={a.durum} acilabilir etiket={yazilar.ayEtiketi(a.yil, a.ay, a.durum)} />
-                      <span className="pul-ay">{yazilar.ayAdi(a.ay)}</span>
-                    </span>
-                  ))}
-                  <span className="pul-hucre buyuk" data-deneme="pul" data-ay={c.anahtar} data-durum={c.buyuk}>
-                    <Pul anahtar={c.anahtar} durum={c.buyuk} buyuk acilabilir etiket={yazilar.buyukEtiketi(c.yil, c.ceyrek, c.buyuk)} />
-                  </span>
-                </div>
-                <figcaption>{yazilar.ceyrek(c.yil, ilk, son)}</figcaption>
-              </figure>
-            );
-          })}
+      <p className="pul-sayac" data-deneme="pul-sayac">{yazilar.sayac(kucuk, buyuk)}</p>
+      {seriler.map(({ t, s }) => (
+        <section key={t.kimlik} className={`pul-tur ${t.acik ? '' : 'kilitli'}`} data-deneme="pul-tur" data-tur={t.kimlik}>
+          <div className="pul-tur-ust">
+            <h2>{t.ad}</h2>
+            <span className="pul-tur-durum">{yazilar.turDurumu(s.kazanilan, SERI_BOYU, t.acik)}</span>
+          </div>
+          <div className="pul-seri">
+            {s.pullar.map((p) => (
+              <span key={p.anahtar} className={`pul-hucre ${p.durum}`} data-deneme="pul" data-pul={p.anahtar} data-durum={p.durum}>
+                <Pul anahtar={p.anahtar} durum={p.durum} acilabilir etiket={yazilar.pulEtiketi(t.ad, p.sira, p.durum)} />
+                <span className="pul-ay">{yazilar.sira(p.sira)}</span>
+              </span>
+            ))}
+            <span className="pul-hucre buyuk" data-deneme="pul" data-pul={s.buyuk.anahtar} data-durum={s.buyuk.durum}>
+              <Pul anahtar={s.buyuk.anahtar} durum={s.buyuk.durum} buyuk acilabilir etiket={yazilar.buyukEtiketi(t.ad, s.buyuk.durum)} />
+            </span>
+          </div>
         </section>
       ))}
     </div>

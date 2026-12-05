@@ -5,6 +5,36 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Pul: her tur kendi serisi (5 Aralık 2026 akşam; öneri, `ajans/pul-tur-serisi`)
+
+Kemal (5 Aralık akşam): "Bu tur işinin takvimle olması canımı sıktı, başka bir yol bulabiliriz" → **"Her tur kendi pullarını versin."**
+Her turun serisi 3 pul + büyük 4. pul; turu baştan sona her bitirişte o turun sıradaki pulu gelir, 3. pulla büyük pul. Hangi ayda oynandığı
+fark etmez. "Ayın turu", ay–tur eşlemesi ve "Ocak 2027'de başlıyor" kalktı (belge 8. bölüm).
+**Ekranda:**
+- **Pullar:** tur tur iki lacivert kutu. **Stadyum Turu**: "1 / 3 pul", üç pul ("1. pul", "2. pul", "3. pul") ve büyük pul; pul görselleri
+  bugünkü taslaklar (eski Ocak, Şubat, Mart 2027 ve 1. çeyrek büyük pulu, aynı sırayla). **Deniz Feneri ve Fener Burnu**: soluk kutu,
+  dört pul kilitli boş çerçeve, "Tur açılınca". Üstte "1 pul · 0 büyük pul", altta "Nasıl kazanılır".
+- **Ana ekran:** "Ayın turu · Ocak 2027" kutusu yerine **Sıradaki pul · Stadyum Turu** (Stadyum serisi bitince "Deniz Feneri ve Fener
+  Burnu"); Pullar kutusu o turun sayısı ("1 / 3"). İki kutu da Pullar'ı açar.
+- **Turlar:** büyük kartın köşesinde "Ayın turu: Ocak 2027" yerine "1 / 3 pul"; ikinci kilitli kartta "Sonraki tur" yerine **Deniz Feneri
+  ve Fener Burnu**.
+- **Tur sonu:** "Turun pulu · Stadyum Turu: 2. pul koleksiyona girdi." (3. pulda "Serinin büyük pulu da geldi."); seri tamamsa "Bu turun
+  serisi tamam."
+- **Eski ilerleme korunur:** telefonda takvimli düzenden kazanılmış pul varsa (yalnız deneme tarihiyle olabilirdi) her ay pulu bir Stadyum
+  pulu sayılır, açılışı yeniden oynamaz.
+- Deneme tarihi (`?pulDeneme`) kalktı.
+**Kayıt yapısı değişti:** pul anahtarları `stadyum-1` … `stadyum-buyuk` (ay değil). Kems Ajans `kkm/pullar.json` → `minigolf` hâlâ ay
+anahtarlı; eşlemesi belge 8. bölümde. KKM'ye bu işte dokunulmadı.
+**Denendi:** `npm run build` temiz; kazanma kuralı ayrı denemeyle (16 durum: sıradaki pul, 3. pulda büyük pul, seri tamamken pul yok,
+eski kayıttan 2 ve 3 ayın taşınması, bozuk eski kayıt; hepsi tamam); tarayıcıda 390 × 844 dokunmatik: Pullar (yeni oyuncu, 1 pul, seri tam,
+eski kayıt taşındı, İngilizce), ana ekran, Turlar; 360 × 640 Pullar.
+Bot (`scripts/delik-bot.mjs`) 18 deliği tarayıcıda baştan sona oynadı; tur sonunda "Turun pulu · Stadyum Turu: 1. pul koleksiyona girdi."
+çıktı. Botun hareketli deliklerde (15, 16, 18) kendi hesabı oyunun sonucunu tutmadı (hareket botun hesabında yok), top yine deliğe girdi.
+**Denenmedi:** gerçek telefon; tur sonunda 3. pulla büyük pulun ve seri tamamken "Bu turun serisi tamam." satırının ekranda
+görünüşü (yalnız hesapta denendi).
+Görüntüler: `docs/ekranlar/pul-tur-1-yeni-oyuncu.png` … `pul-tur-9-kucuk-telefon.png`, `pul-tur-10-tur-sonu.png`. Takvimli düzenin görüntüleri
+`docs/galeri/eski/pul-takvimli/`.
+
 ## Stadyum Turu cilası (5 Aralık 2026; öneri, `ajans/stadyum-cila`)
 
 Kemal (5 Aralık): cila listesinde "Hepsi; son hâlinde bazı çıkaracağım şeyler olacak". Üç kalem, üç ayrı commit; her yeni davranış
@@ -25,10 +55,14 @@ baştan sona oynanmadı (yalnız fizik hesabında). Yeni sorular belgenin 7. bö
 
 ## 2. tur: Deniz Feneri ve Fener Burnu (5 Aralık 2026; karar: Kemal)
 
-Kemal (5 Aralık): **2. tur Deniz Feneri ve Fener Burnu**; **Nisan, Mayıs, Haziran 2027'nin ayın turu yalnız Fener turu** (kilidi açmayan
-oyuncu o ayların pulunu sonradan alır). Belgede 3.1 ve 9. bölüm. Oyunda henüz kod yok. Tur çizilince yapılacaklar: kilitli kartta yer adı
-(`src/oyun/turlar.ts`, ikinci tur), `AYIN_TURU`'na Nisan–Haziran 2027 (`src/pul/kazanma.ts`), delik planı (önce künye ve viki yeniden
-okunur; fenerin içinin biçimi künyede yok, Kemal'e sorulur). Turun adı [Kemal].
+Kemal (5 Aralık): **2. tur Deniz Feneri ve Fener Burnu**. ~~Nisan, Mayıs, Haziran 2027'nin ayın turu yalnız Fener turu~~ (aynı akşam
+kalktı: takvim yok, her tur kendi pul serisini verir; yukarıda). Turun adı [Kemal].
+**Planın cevapları (Kemal, 5 Aralık akşam; belge 3.4):** fenerin içi **merdiven + fener odası + korkuluklu galeri**, 14–16. delikler içeride;
+tur **fenerin kapısında başlar, burnun tepesinde biter**; 3B temel **mevcut fener modeli + yeni burun arazisi modeli** (önce önizleme
+Kemal'e). Plan: Kems Ajans `minigolf-fener-turu-plani-05-12.md` (taslak).
+**Oyunda bugün:** kilitli kartta yer adı ve Pullar'da kilitli Fener serisi (`ajans/pul-tur-serisi`). Delik yok.
+**Sıradaki adımlar (öneri, her biri tek PR):** (0) burun arazisi modelinin önizlemesi ve 18 deliğin yeni yerleşimi (kapıda başlar, tepede
+biter); (1) üç örnek delik; (2–4) kalan delikler; (5) final ve turun açılması. Fener serisinin pul görselleri ayrı iş (İllüstratör).
 
 ## Gizli deneme anahtarı (5 Aralık 2026; öneri, `ajans/deneme-anahtari`)
 
