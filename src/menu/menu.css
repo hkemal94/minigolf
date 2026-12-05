@@ -84,13 +84,10 @@
 .mn-kilitli-not { font-size: 10px; opacity: 0.6; }
 
 /* Pullar */
-.mn-pul-alan { flex: 1; min-height: 0; border: 1.5px solid var(--lacivert); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: var(--kagit); }
-.mn-pul-izgara { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; }
-.mn-pul { border: 2px dashed rgba(14, 28, 79, 0.35); border-radius: 6px; padding: 8px; display: flex; }
-.mn-pul.buyuk { border-color: var(--yesil); }
-.mn-pul-ic { flex: 1; border-radius: 3px; background: rgba(14, 28, 79, 0.05); display: grid; place-items: center; text-align: center; font-size: 10px; opacity: 0.75; padding: 6px; }
-.mn-pul-sayi { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; }
-.mn-pul-sayi b { font-size: 16px; }
+.mn-pul-alan { flex: 1; min-height: 0; overflow: auto; }
+/* Pul koleksiyonu başlamadan (Ocak 2027'den önce) üstte kısa not (Kemal, 5 Aralık 2026) */
+.mn-pul-basliyor { flex: none; text-align: center; font-size: 12px; font-weight: 600; border: 1.5px dashed var(--lacivert); border-radius: 12px; padding: 6px 10px; background: var(--kagit); }
+.mn-pul-deneme { color: var(--kiremit); font-weight: 600; }
 .mn-bilgi-kutu { flex: none; border: 1.5px solid var(--lacivert); border-radius: 14px; padding: 8px 12px; }
 .mn-bilgi-deger { font-size: 15px; font-weight: 600; }
 .mn-bilgi-not { font-size: 11px; opacity: 0.75; line-height: 1.35; }

@@ -38,6 +38,10 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **5 Aralık (Kemal; kesin): pul koleksiyonu.** (1) Pul, ayın turu baştan sona bitince o ayın pulu olarak gelir; geçen ayın
+  turu sonradan da bitirilip pulu alınabilir. (2) Şimdilik tek tur Stadyum Turu: **Ocak, Şubat, Mart 2027**'nin üçünde de ayın
+  turu o; çeyreğin büyük pulu üç ay tamamlanınca. (3) Ocak 2027'den önce (bugünkü web denemesinde) pul ekranı "Ocak 2027'de
+  başlıyor" der, pullar soluk durur. Uygulama: 8. ve 9. bölüm, öneri `ajans/pul-koleksiyonu`.
 - **1 Aralık (Kemal, KKM; kesin): tur ve rozet adları, kilit kuralı.** (1) Stadyum turunun adı **Stadyum Turu** (ekranda "Tur 1"
   yerine). (2) Kilitli turlar **önceki tur bitince ve belli bir yıldız sayısına ulaşınca** açılır, ikisi birlikte; yıldız sayısı
   30 (Kemal, 1 Aralık; 3.1). (3) Kilitli kartta **yer adı** yazar, yalnız yeri kararlaşmış turda; öbürlerinde "Sonraki tur". (4) Rozet
@@ -1518,7 +1522,12 @@ Kemal'in kararını bekleyenler.
   yavaş mı; ~~top dışarı çıkınca ek ceza olsun mu~~ (cevaplandı: +1, Kemal 19 Kasım); tribünde tam güçte top koltukların üstünden aşabilsin mi; kamera
   başta bu kadar yandan mı baksın.
 - **Sonraki turların sırası** ve Imperial uzun turunun zamanı; turların zorluk sırası.
-- **Öbür ayların turu:** Stadyum Ocak 2027'nin; öbür aylar [Kemal].
+- **Öbür ayların turu:** Stadyum Ocak, Şubat, Mart 2027'nin (Kemal, 5 Aralık); Nisan 2027 ve sonrası [Kemal].
+- **Pul: bir tur bitişi hangi ayın pulunu verir?** (5 Aralık; öneri `ajans/pul-koleksiyonu`). Üç ayın turu aynı olduğu için sorulur.
+  (a) **Oyunda şimdilik bu:** her bitiş tek pul; önce bu ayın, o alınmışsa en yakın geçmiş ayın. (b) Bir bitiş, alınmamış bütün
+  geçmiş ayları da tamamlar (Mart'ta bir tur, Ocak–Mart'ın üçünü birden verir). (c) Geçmiş ay ancak Turlar'da o ay seçilerek oynanır.
+- **Pul görselleri** (5 Aralık): oyunda dört taslak pul var (Ocak, Şubat, Mart 2027 ve 1. çeyrek büyük pulu; yapay zekâ taslağı).
+  Kemal onaylar ya da değiştirir; beğenilmeyen pul `src/pul/pullar.ts`'ten tek satır silinerek yer tutucuya döner.
 - ~~Oyunun yayın adı~~ Cevaplandı (Kemal, 29 Kasım): **Düzada Minigolf Club**. Tur adları: [Kemal]; ilk tur **Stadyum Turu** (Kemal, 1 Aralık). Logo: henüz yok (konuşulacak).
 - ~~Stadyum turunun yerleri, engel türleri, zorluk, ortam~~ Cevaplandı (Kemal, 16 Kasım): 3. ve 4. bölüm.
 - ~~Tünel ve soyunma odasının yeri~~ Cevaplandı (Kemal, 16 Kasım): kapalı tribünün altı; tünel oradan sahaya (4.2).
@@ -1560,6 +1569,17 @@ gelince eklenir. **Adlar (Kemal, 1 Aralık): Tek Vuruş, Par Altı, Tertemiz** (
 **Öneri:** kod yapısı kart oyunundaki `src/pul/` klasörü örnek alınarak kurulur. Pulların tasarımı
 İllüstratör'ün, onayı Kemal'in.
 
+**Uygulandı (5 Aralık 2026; öneri, `ajans/pul-koleksiyonu`):** kart oyunundaki `src/pul/` buraya kopyalandı (3+1 hesabı, pul
+çerçevesi, açılış, koleksiyon sayfası; `src/pul/BENIOKU.md`). Alt menü → **Pullar** artık koleksiyon sayfası: 2027 yılı, her çeyrek
+bir satır (üç aylık pul ve büyük pul, altında ayların adı, çeyrek ve yıl), üstte kaç pul toplandığı, altta ayın turu ve kural.
+Ocak 2027'den önce üstte "Pul koleksiyonu Ocak 2027'de başlıyor." yazar, bütün pullar soluk ve kilitli. Ana ekrandaki Pullar kutusu
+başlamadan önce "Ocak 2027", sonra bu çeyrekte kazanılan aylık pul sayısını gösterir ("1 / 3"). Tur sonunda pul kazanılınca skor
+kartında küçük pul ve "Ocak 2027 pulu koleksiyona girdi." satırı çıkar (çeyrek tamamsa büyük pul da); pulun açılışı Pullar'da bir kez
+oynar. Kazanılan pullar telefonda saklanır. **Pul görselleri taslak:** Ocak, Şubat, Mart 2027 ve 1. çeyreğin büyük pulu
+Kems Ajans İllüstratör'ünün yapay zekâ taslağı (Kemal onaylamadı; `docs/lisanslar.md`); öbür aylar kodla çizilen yer tutucu.
+**Deneme (DENEME):** adrese `?pulDeneme=1` (sahte tarih 15 Ocak 2027) ya da `?pulDeneme=2027-02` eklenirse o açılışta tarih
+oymuş gibi davranır; ekranın altında kiremit renkli "Deneme tarihi" yazar.
+
 ## 9. Ayın görevi
 
 **Karar (Kemal, 16 Kasım):** ayın büyük görevi **ayın turunu baştan sona bitirmek**. Ayın pulu tur
@@ -1573,6 +1593,12 @@ bitince gelir. Ay takvim ayına bağlıdır; **geçen ayın turu sonradan bitiri
   alınırsa Mart'a kayabilir.
 - Öbür ayların turu: [Kemal]. Turlar 18 delik olduğu için her ay yeni tur gerekmez; bir tur birden çok
   ay kullanılabilir ([Kemal]).
+- **Karar (Kemal, 5 Aralık 2026):** şimdilik tek tur Stadyum Turu; **Ocak, Şubat, Mart 2027**'nin üçünde de ayın turu o. Çeyreğin
+  büyük pulu üç ay tamamlanınca. Geçen ayın turu sonradan da bitirilip pulu alınabilir. Kodda tablo: `src/pul/kazanma.ts` → `AYIN_TURU`
+  (Nisan 2027'den sonrası boş: o ayların pulu şimdilik kazanılamaz).
+- **Uygulama (öneri, ajansın yorumu; Kemal'e soru, 7. bölüm):** bir tur bitişi tek pul verir: önce bu ayın pulu; o alınmışsa ayın
+  turu aynı olan, henüz alınmamış en yakın geçmiş ayın pulu. Tur 18 deliğin hepsi oynanınca sayılır (kilit kuralıyla aynı).
+  Yarıda bırakılan turun kaldığı yerden sürmesi henüz yok (oyun turu her açılışta baştan başlatır).
 
 ## 10. Sıra (öneri)
 

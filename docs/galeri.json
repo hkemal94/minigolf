@@ -28,6 +28,57 @@
   ],
   "gorseller": [
     {
+      "bolum": "oyun",
+      "grup": "Pul koleksiyonu (5 Aralık)",
+      "baslik": "Pullar · Ocak 2027'den önce (soluk, kilitli)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/pul-1-baslamadi.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Pul koleksiyonu (5 Aralık)",
+      "baslik": "Pullar · Ocak pulu kazanılmış (deneme tarihi Şubat 2027)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/pul-2-ocak-kazanildi.png",
+      "not": "Pul görseli yapay zekâ taslağı, Kemal onaylamadı."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Pul koleksiyonu (5 Aralık)",
+      "baslik": "Pullar · ilk çeyrek tam, büyük pul (deneme tarihi Nisan 2027)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/pul-3-ceyrek-tam.png",
+      "not": "Pul görselleri yapay zekâ taslağı, Kemal onaylamadı."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Pul koleksiyonu (5 Aralık)",
+      "baslik": "Pullar · küçük telefon (360 × 640)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/pul-3b-kucuk-telefon.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Pul koleksiyonu (5 Aralık)",
+      "baslik": "Tur sonu · Ocak 2027 pulu kazanıldı (deneme tarihi, bot)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/pul-4-tur-sonu.png",
+      "not": "Pul görseli yapay zekâ taslağı, Kemal onaylamadı."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Pul koleksiyonu (5 Aralık)",
+      "baslik": "Ana ekran · Pullar kutusu \"1 / 3\"",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/pul-5-ana-ekran.png"
+    },
+    {
       "bolum": "maket",
       "grup": "Par işareti kalktı (1 Aralık)",
       "baslik": "Tur sonu skor kartı · par \"deneme\" işaretsiz",
@@ -2230,11 +2281,11 @@
     },
     {
       "bolum": "oyun",
-      "baslik": "Pullar · yer tutucu (3 + 1 pul yuvası) · marka kiti (kurdele başlık, çift çerçeve)",
-      "tarih": "2026-12-01",
+      "baslik": "Pullar · pul koleksiyonu (Ocak 2027'den önce: soluk, kilitli)",
+      "tarih": "2026-12-05",
       "durum": "taslak",
-      "pr": 22,
-      "yol": "docs/ekranlar/menu-4-pullar.png"
+      "yol": "docs/ekranlar/menu-4-pullar.png",
+      "not": "5 Aralık: yer tutucunun yerine pul koleksiyonu (öneri, ajans/pul-koleksiyonu)."
     },
     {
       "bolum": "oyun",
@@ -3217,6 +3268,24 @@
       "pr": 17,
       "yol": "docs/galeri/eski/delik-10-11-kararlar-oncesi/ornek-delik-11.png",
       "not": "Kemal'in 29 Kasım kararlarından (kum kalır) önceki hâli."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Pul koleksiyonundan önce · 1 Aralık hâli",
+      "baslik": "Pullar · yer tutucu (3 + 1 pul yuvası)",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/pul-oncesi/menu-4-pullar.png",
+      "not": "Pul koleksiyonu gelmeden önceki hâli."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Pul koleksiyonundan önce · 1 Aralık hâli",
+      "baslik": "Pullar · yer tutucu yazılar düz metin",
+      "tarih": "2026-12-01",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/pul-oncesi/yer-tutucu-pullar.png",
+      "not": "Pul koleksiyonu gelmeden önceki hâli."
     }
   ]
 }
