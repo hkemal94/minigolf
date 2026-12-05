@@ -5,6 +5,20 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Dil seçimi (5 Aralık 2026; öneri, `ajans/dil-secimi`)
+
+Kemal (5 Aralık): "Minigolf'e dil seçimi ekle." İngilizce yazılar vardı ama oyuncu seçemiyordu.
+**Ekranda:** Ayarlar → kolay mod ve halka renginin altında yeni satır **Dil**: iki hap, **Türkçe** ve **English** (seçili olan dolu
+lacivert). English'e basınca Ayarlar ekranı anında İngilizce olur; ana ekran, Turlar, Pullar, delik listesi ve oyunun içi de o dilde açılır
+(ay adları da). Seçim telefonda hatırlanır; ilk açılış Türkçe (kart oyunundaki gibi). Yeni yazılar: "Dil / Language", "Bütün ekranlar bu
+dilde / Every screen in this language", "Türkçe", "English". Oynanış değişmedi.
+**Denendi:** `npm run build` temiz; tarayıcıda 390 × 844: ilk açılış Türkçe, English'e basınca Ayarlar İngilizce, seçim kaydedildi,
+yeniden açılınca ana ekran, Turlar, Pullar ve 1. delik İngilizce.
+**Denenmedi:** gerçek telefon; skor kartı ve tur sonu İngilizce (tam tur oynanmadı; yazıları aynı dosyadan geliyor). Oyunun içindeki
+küçük ayar menüsünde dil seçimi yok (yalnız ana ekrandaki Ayarlar'da).
+Görüntüler: `docs/ekranlar/mg-dil-1-ayarlar-turkce.png`, `mg-dil-2-ayarlar-english.png`, `mg-dil-3-ana-menu-english.png`,
+`mg-dil-4-pullar-english.png`, `mg-dil-5-turlar-english.png`, `mg-dil-6-oyun-english.png`.
+
 ## Pul koleksiyonu (5 Aralık 2026; öneri, `ajans/pul-koleksiyonu`)
 
 Kemal'in kararları (5 Aralık): pul, **ayın turu baştan sona bitince o ayın pulu** olarak gelir; geçen ayın turu sonradan da bitirilip
