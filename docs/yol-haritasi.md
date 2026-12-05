@@ -20,7 +20,9 @@ filesi). Ayrıntı ve ölçüm: tasarım belgesi 6.4 "Gece ayarları"; sorular 7
   belgeye karar olarak girdi).
 **Denendi:** `npm run build` temiz; bot ölçümü (6.4): 9'da par'ı tutturma %56 → %66 (kaba sapma), 2 eskisiyle aynı düzey (2,84 → 2,78
 vuruş); tarayıcıda 390 × 844 dokunmatik: geri al düğmesinde "+1", geri alınca sayaç 1 → 2 ve bildirim, Nasıl oynanır satırı; 2 ve 9 oyunda
-açıldı; maket ve şema 2 ve 9. Bot (`scripts/delik-bot.mjs`) 18 deliği tarayıcıda oynadı (sonuç PR'da).
+açıldı; maket ve şema 2 ve 9. Bot (`scripts/delik-bot.mjs`) 18 deliği tarayıcıda baştan sona oynadı, hepsi deliğe girdi (2 ve 9
+tek vuruşta; toplam 23). Hareketli deliklerde (15, 16, 18) botun kendi hesabı yine oyunu tutmadı (hareket botun hesabında yok; önceki
+PR'daki gibi), top yine deliğe girdi.
 **Denenmedi:** gerçek telefon.
 Görüntüler: `docs/ekranlar/ayar-*.png`, `ornek-delik-2-*.png`, `ornek-delik-9-*.png`; eski hâller `docs/galeri/eski/minigolf-ayar-05-12-oncesi/`.
 
