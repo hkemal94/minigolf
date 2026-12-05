@@ -1,0 +1,59 @@
+// FENER TURU · 18 deliğin kaba yeri (öneri; oynanabilir delik değil). Her delikte topun yolu (başlangıçtan deliğe) bir çizgi.
+// Sıra Kemal'in 5 Aralık akşamki kararına göre: fenerin kapısında başlar, burnun tepesinde biter; 14–16 fenerin içinde.
+// Noktalar arazinin eksenlerinde (src/fener/arazi.ts): x doğu, z güney, metre. y verilmezse çizgi araziye (ya da avlunun
+// zeminine) yatırılır. Uzunluklar 5–14 m (gerçek minigolf pistleri 6,25 ve 12 m; belge 4.8). Hepsi DENEME.
+
+import { DENEME } from './arazi';
+
+export type Bolge = 'avlu' | 'yamac' | 'kiyi' | 'ic' | 'tepe';
+export type FenerDeligi = {
+  no: number;
+  bolge: Bolge;
+  zorluk: 'kolay' | 'orta' | 'zor' | 'enZor';
+  par: number; // DENEME (Stadyum'daki kural: kolay 2, orta 3, zor 4)
+  yol: [number, number, number?][];
+  // Fenerin içi: çizgi kulenin içinden geçer, duvarın ardından görünür çizilir.
+  icMekan?: boolean;
+};
+
+// Kulenin tepesindeki galeri ve fener odası (modelden ölçüldü: galeri döşemesi kulenin dibinden ≈ 17,3 m yukarıda,
+// korkuluk yarıçapı ≈ 3,1 m, fener odasının camı ≈ 1,9 m).
+const GALERI_Y = DENEME.fenerY + 17.45;
+const yay = (r: number, y: number, a0: number, a1: number, adim = 12): [number, number, number][] => {
+  const n = Math.max(2, Math.round(Math.abs(a1 - a0) / adim));
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const a = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180;
+    return [r * Math.cos(a), y, r * Math.sin(a)];
+  });
+};
+// Merdiven: kulenin içinde aşağı iniş. Biçimi (dönen ya da düz) henüz sorulmadı; burada yalnız inişin yeri.
+const merdiven = (): [number, number, number][] =>
+  Array.from({ length: 49 }, (_, i) => {
+    const t = i / 48;
+    const a = t * Math.PI * 2 * 2.5;
+    return [1.45 * Math.cos(a), GALERI_Y - 0.6 - t * 16.4, 1.45 * Math.sin(a)];
+  });
+
+export const FENER_DELIKLERI: FenerDeligi[] = [
+  { no: 1, bolge: 'avlu', zorluk: 'kolay', par: 2, yol: [[3.9, 0, 0.3], [6.4, 0, 0.6], [8.8, 0, 1.4]] },
+  { no: 2, bolge: 'avlu', zorluk: 'orta', par: 3, yol: [[9.2, 0, 4.6], [8.6, 0, 8.3], [4, 0, 8.4], [-1.5, 0, 8.4]] },
+  { no: 3, bolge: 'yamac', zorluk: 'orta', par: 3, yol: [[-5, 0, 13], [-8, 0, 17.5], [-13, 0, 22]] },
+  { no: 4, bolge: 'yamac', zorluk: 'zor', par: 4, yol: [[-40, 0, 37], [-45, 0, 41], [-52, 0, 43]] },
+  { no: 5, bolge: 'yamac', zorluk: 'kolay', par: 2, yol: [[-90, 0, 49], [-96, 0, 54]] },
+  { no: 6, bolge: 'kiyi', zorluk: 'orta', par: 3, yol: [[-187, 0, 19], [-189.5, 0, 13], [-191, 0, 8]] },
+  { no: 7, bolge: 'kiyi', zorluk: 'zor', par: 4, yol: [[-189, 0, -17], [-192.5, 0, -22], [-196, 0, -27]] },
+  { no: 8, bolge: 'yamac', zorluk: 'zor', par: 4, yol: [[-151, 0, -41], [-145, 0, -37], [-139, 0, -36]] },
+  { no: 9, bolge: 'yamac', zorluk: 'kolay', par: 2, yol: [[-62, 0, -22], [-69, 0, -29]] },
+  { no: 10, bolge: 'avlu', zorluk: 'orta', par: 3, yol: [[-14, 0, 10], [-16, 0, 4], [-15, 0, -2]] },
+  { no: 11, bolge: 'avlu', zorluk: 'zor', par: 4, yol: yay(4.6, 0, -15, -105, 10) },
+  { no: 12, bolge: 'avlu', zorluk: 'kolay', par: 2, yol: [[-1.4, 0, 4.9], [-8.6, 0, 4.9]] },
+  { no: 13, bolge: 'avlu', zorluk: 'orta', par: 3, yol: [[11.8, 0, 3.4], [12, 0, -1], [11, 0, -5.6]] },
+  { no: 14, bolge: 'ic', zorluk: 'zor', par: 4, icMekan: true, yol: yay(2.55, GALERI_Y, 30, 330, 10) },
+  { no: 15, bolge: 'ic', zorluk: 'orta', par: 3, icMekan: true, yol: yay(1.2, GALERI_Y + 0.15, 200, 470, 15) },
+  { no: 16, bolge: 'ic', zorluk: 'kolay', par: 2, icMekan: true, yol: merdiven() },
+  { no: 17, bolge: 'tepe', zorluk: 'zor', par: 4, yol: [[37, 0, -10.5], [43, 0, -13.5], [48, 0, -16]] },
+  { no: 18, bolge: 'tepe', zorluk: 'enZor', par: 4, yol: [[83, 0, -33.5], [89, 0, -36.5], [94.3, 0, -39.6]] },
+];
+
+// Toplam par (DENEME): 56.
+export const TOPLAM_PAR = FENER_DELIKLERI.reduce((t, d) => t + d.par, 0);

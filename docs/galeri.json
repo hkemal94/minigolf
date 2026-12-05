@@ -22,11 +22,69 @@
       "baslik": "Delikler"
     },
     {
+      "id": "fener",
+      "baslik": "Fener turu (Deniz Feneri ve Fener Burnu)"
+    },
+    {
       "id": "eski",
       "baslik": "Eski sürümler"
     }
   ],
   "gorseller": [
+    {
+      "bolum": "fener",
+      "grup": "Burun arazisi, ilk hâl (5 Aralık akşam; ?fenerOnizleme=1)",
+      "baslik": "Genel · denizden fenere ve tepeye (telefon boyu)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-arazi/fener-arazi-1-genel.jpg",
+      "not": "Önizleme, oynanabilir delik yok; delikler kaba işaret (topun yolu ve numara). Ölçüler DENEME. Fener ajansın modeli; arazi kodla çizildi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Burun arazisi, ilk hâl (5 Aralık akşam; ?fenerOnizleme=1)",
+      "baslik": "Üstten · bütün burun ve 18 deliğin yeri (fenerdeki 1–2 ve 10–16 tek etikette)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-arazi/fener-arazi-2-ustten.jpg",
+      "not": "Önizleme, oynanabilir delik yok; delikler kaba işaret (topun yolu ve numara). Ölçüler DENEME. Fener ajansın modeli; arazi kodla çizildi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Burun arazisi, ilk hâl (5 Aralık akşam; ?fenerOnizleme=1)",
+      "baslik": "Üstten · avlu: 1, 2, 3, 10–13; kulenin üstünde 14–16",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-arazi/fener-arazi-3-avlu-ustten.jpg",
+      "not": "Önizleme, oynanabilir delik yok; delikler kaba işaret (topun yolu ve numara). Ölçüler DENEME. Fener ajansın modeli; arazi kodla çizildi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Burun arazisi, ilk hâl (5 Aralık akşam; ?fenerOnizleme=1)",
+      "baslik": "Kule · 14 galeri, 15 fener odası, 16 merdiven (kesik çizgi duvarın ardından görünür)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-arazi/fener-arazi-4-kule-ici.jpg",
+      "not": "Önizleme, oynanabilir delik yok; delikler kaba işaret (topun yolu ve numara). Ölçüler DENEME. Fener ajansın modeli; arazi kodla çizildi. Merdivenin biçimi (dönen ya da düz) henüz sorulmadı; çizgi yalnız inişin yeri."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Burun arazisi, ilk hâl (5 Aralık akşam; ?fenerOnizleme=1)",
+      "baslik": "Kıyı · 6 burnun ucu (yarın kenarı), 7 kıyı kayalığı",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-arazi/fener-arazi-5-kiyi.jpg",
+      "not": "Önizleme, oynanabilir delik yok; delikler kaba işaret (topun yolu ve numara). Ölçüler DENEME. Fener ajansın modeli; arazi kodla çizildi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Burun arazisi, ilk hâl (5 Aralık akşam; ?fenerOnizleme=1)",
+      "baslik": "Tepe · 17 burnun sırtı, 18 burnun tepesi (final, 118 m)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-arazi/fener-arazi-6-tepe.jpg",
+      "not": "Önizleme, oynanabilir delik yok; delikler kaba işaret (topun yolu ve numara). Ölçüler DENEME. Fener ajansın modeli; arazi kodla çizildi."
+    },
     {
       "bolum": "oyun",
       "grup": "Pul: her tur kendi serisi (5 Aralık akşam)",

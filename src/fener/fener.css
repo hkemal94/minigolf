@@ -1,0 +1,32 @@
+/* ?fenerOnizleme=1 · Fener turu arazi önizlemesi (öneri). Renkler marka jetonlarından (src/marka/tema.ts). */
+.fo-sayfa { position: fixed; inset: 0; background: var(--krem); overflow: hidden; touch-action: none; }
+.fo-sayfa canvas { display: block; }
+.fo-ust-kutu {
+  position: absolute; top: 10px; left: 10px; right: 10px; bottom: 100px; display: flex; flex-direction: column; gap: 8px;
+  align-items: flex-start; pointer-events: none;
+}
+.fo-ust {
+  align-self: stretch; display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 12px; border-radius: 12px; background: var(--lacivert); color: var(--krem); pointer-events: none;
+}
+.fo-ust strong { font-size: 15px; font-weight: 600; }
+.fo-ust small { font-size: 11px; opacity: 0.85; }
+.fo-rozet { align-self: flex-start; font-size: 10px; letter-spacing: 0.08em; color: var(--kiremit); font-weight: 600; }
+.fo-alt {
+  position: absolute; left: 8px; right: 8px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+}
+.fo-alt button {
+  font: 600 12px 'Poppins', system-ui, sans-serif; padding: 7px 11px; border-radius: 999px; border: 1.5px solid var(--lacivert);
+  background: var(--krem); color: var(--lacivert); cursor: pointer;
+}
+.fo-alt button.secili { background: var(--lacivert); color: var(--krem); }
+.fo-liste {
+  pointer-events: auto; width: min(260px, 100%); min-height: 0; flex: 0 1 auto; overflow: auto;
+  margin: 0; padding: 6px 8px; list-style: none; border-radius: 12px; background: rgba(243, 239, 232, 0.94); color: var(--lacivert);
+  border: 1.5px solid var(--lacivert);
+}
+.fo-liste li { display: grid; grid-template-columns: 22px 1fr; column-gap: 6px; padding: 3px 0; border-bottom: 1px solid var(--krem-koyu); }
+.fo-liste li:last-child { border-bottom: 0; }
+.fo-liste b { grid-row: span 2; font-size: 13px; color: var(--kiremit); }
+.fo-liste span { font-size: 12px; line-height: 1.25; }
+.fo-liste small { font-size: 10px; opacity: 0.75; }

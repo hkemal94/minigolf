@@ -1,0 +1,156 @@
+// FENER TURU · BURUN ARAZİSİ (ilk hâl, önizleme; Kemal görmeden oyuna girmez). Yalnız ?fenerOnizleme=1 sayfası kullanır.
+// Arazi kodla çizilir (Three.js), dış model ya da paket yok; fener ajansın kendi modeli (public/modeller/deniz-feneri.glb).
+//
+// Eksenler: x doğu, z güney (Three.js'te kuzey -z), y deniz seviyesinden yükseklik (metre). Fenerin kulesi (0, 0).
+// Kaynaklar:
+// - Künye (KKM docs/03-duzada-kunyesi.md): Fener Burnu 118 m, burun, Liman Mahallesi; yamacında Deniz Feneri; Sahil Yolu'nun
+//   üstünde Deniz Feneri; adanın doğası zeytinlik, maki, çıplak kayalık; liman kuzeybatıda.
+// - Çıkarım (künyede yok; KKM tek haritasının dosyalarından, public/harita/): fenerin rakımı ≈ 108 m (vikide de 108 m), burnun
+//   tepesi fenerin ≈ 95 m doğusunda ve ≈ 40 m kuzeyinde, Sahil Yolu fenerle tepenin arasından kuzey-güney geçer, deniz kıyısı
+//   fenerin ≈ 185 m batısında. Yön ve uzaklık buradan alındı; arazinin biçimi (yar, kıyı kayalığı, taş setler) önerdir.
+// Bütün ölçüler DENEME (Kemal onaylamadı).
+
+export const DENEME = {
+  // Arazinin kapladığı alan (m): batıda denize, doğuda tepenin ardına kadar.
+  xMin: -240,
+  xMax: 132,
+  zMin: -120,
+  zMax: 111,
+  // Izgara aralığı (m). Low-poly: her kare iki üçgen, yüzey düz renkli.
+  aralik: 3,
+  // Fenerin avlusunun düzlüğü (modelin zemini bu yükseklikte durur).
+  fenerY: 108,
+  fenerDuzYaricap: 17,
+  fenerGecis: 12,
+  // Burnun tepesi (künye: 118 m). Yeri çıkarım (harita).
+  tepe: { x: 95, z: -40, y: 118 },
+  // Tepeden uzaklaştıkça iç arazi alçalır (m / m).
+  tepeEgimi: 0.1,
+  icAraziEnAlcak: 80,
+  // Kıyı çizgisi: x = kiyiX0 + kiyiEgim · z (haritadaki kıyıdan); burnun ucu kıyıdan denize doğru çıkıntı.
+  kiyiX0: -183.6,
+  kiyiEgim: 0.211,
+  burunUcuZ: 5,
+  burunUcuCikinti: 24,
+  burunUcuGenislik: 32,
+  // Yar: kıyıdan içeri ilk metrelerde dik kaya duvarı; sonra yamaç.
+  yarGenislik: 7,
+  yarPayi: 0.2, // yarın üstü, iç arazinin yüksekliğinin bu kadarı
+  yamacBaslangic: 9,
+  yamacBitis: 175,
+  // Hafif pürüz (m), low-poly görünüş için.
+  puruz: 1.4,
+} as const;
+
+// Düzlükler: arazi burada verilen yüksekliğe yaslanır (taş setler, kıyı kayalığının alçak sekisi, tepenin kubbesi).
+// r içinde tam düz, r + gecis içinde yumuşak geçiş. Hepsi DENEME (yerleri öneri).
+export type Duzluk = { x: number; z: number; r: number; gecis: number; y?: number };
+export const DUZLUKLER: Duzluk[] = [
+  // Alt taş set (5. delik) ve üst taş set (9. delik): yamaçta kuru taş duvarla tutulmuş düz setler (viki çiziminden; künyede yok).
+  { x: -95, z: 52, r: 9, gecis: 10 },
+  { x: -66, z: -26, r: 9, gecis: 10 },
+  // Kıyı kayalığının alçak sekisi (7. delik): yarın dibinde, denizin hemen üstünde.
+  { x: -192, z: -24, r: 12, gecis: 8, y: 3 },
+];
+
+const ss = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+// Tekrarlanabilir pürüz (rastgele değil; her açılışta aynı arazi).
+function karma(ix: number, iz: number): number {
+  const s = Math.sin(ix * 127.1 + iz * 311.7) * 43758.5453;
+  return s - Math.floor(s);
+}
+function puruz(x: number, z: number, olcek: number): number {
+  const fx = x / olcek;
+  const fz = z / olcek;
+  const ix = Math.floor(fx);
+  const iz = Math.floor(fz);
+  const tx = fx - ix;
+  const tz = fz - iz;
+  const a = karma(ix, iz);
+  const b = karma(ix + 1, iz);
+  const c = karma(ix, iz + 1);
+  const d = karma(ix + 1, iz + 1);
+  const ux = tx * tx * (3 - 2 * tx);
+  const uz = tz * tz * (3 - 2 * tz);
+  return (a + (b - a) * ux + (c - a) * uz + (a - b - c + d) * ux * uz) * 2 - 1;
+}
+
+// Kıyı çizgisinin bu z'deki x'i (burnun ucu dahil).
+export function kiyiX(z: number): number {
+  const D = DENEME;
+  return D.kiyiX0 + D.kiyiEgim * z - D.burunUcuCikinti * Math.exp(-(((z - D.burunUcuZ) / D.burunUcuGenislik) ** 2));
+}
+
+// Kıyıdan içeri uzaklık (m; denizde eksi).
+export const kiyidanUzaklik = (x: number, z: number) => x - kiyiX(z);
+
+// Taş setlerin kendi yüksekliği yoksa, set olmadan oradaki arazinin yüksekliği alınır.
+function hamYukseklik(x: number, z: number): number {
+  const D = DENEME;
+  const d = kiyidanUzaklik(x, z);
+  const tepeUzak = Math.hypot(x - D.tepe.x, z - D.tepe.z);
+  const ic = Math.max(D.icAraziEnAlcak, D.tepe.y - D.tepeEgimi * tepeUzak);
+  if (d < 0) return Math.max(-14, -1 + 0.35 * d); // deniz dibi (deniz yüzeyi y = 0)
+  // Yamaç: düz eğimle yumuşak eğimin ortası (ne tek düze ne de ortası uçurum).
+  const dogru = Math.min(1, Math.max(0, (d - D.yamacBaslangic) / (D.yamacBitis - D.yamacBaslangic)));
+  const g = D.yarPayi * ss(0, D.yarGenislik, d) + (1 - D.yarPayi) * (0.55 * dogru + 0.45 * ss(D.yamacBaslangic, D.yamacBitis, d));
+  const p = D.puruz * puruz(x, z, 17) * ss(2, 20, d) + 0.5 * puruz(x, z, 6);
+  return ic * g + p;
+}
+
+function yaslan(h: number, x: number, z: number, merkezX: number, merkezZ: number, r: number, gecis: number, y: number) {
+  const u = Math.hypot(x - merkezX, z - merkezZ);
+  const t = 1 - ss(r, r + gecis, u);
+  return h + (y - h) * t;
+}
+
+const setYukseklikleri = DUZLUKLER.map((s) => s.y ?? hamYukseklik(s.x, s.z));
+
+// Arazinin bu noktadaki yüksekliği (m).
+export function yukseklik(x: number, z: number): number {
+  const D = DENEME;
+  let h = hamYukseklik(x, z);
+  DUZLUKLER.forEach((s, i) => {
+    h = yaslan(h, x, z, s.x, s.z, s.r, s.gecis, setYukseklikleri[i]);
+  });
+  // Fenerin avlusu düz; modelin zemini (y = 0) bunun üstüne oturur.
+  h = yaslan(h, x, z, 0, 0, D.fenerDuzYaricap, D.fenerGecis, D.fenerY - 0.08);
+  // Tepenin kubbesi: en yüksek nokta tam 118 m.
+  h = yaslan(h, x, z, D.tepe.x, D.tepe.z, 2, 14, D.tepe.y);
+  return h;
+}
+
+// Yüzey türü (renk için): kaya, kuru ot, toprak, maki. Yalnız görünüş; fiziğe girmez (önizleme).
+export type Yuzey = 'kaya' | 'kuruOt' | 'toprak' | 'maki';
+export function yuzey(x: number, z: number, egim: number): Yuzey {
+  const d = kiyidanUzaklik(x, z);
+  if (d < 12 || egim > 0.85) return 'kaya';
+  if (puruz(x - 200, z + 90, 13) > 0.72 && d < 110) return 'kaya'; // yamaçta çıplak kaya lekeleri
+  const tepeUzak = Math.hypot(x - DENEME.tepe.x, z - DENEME.tepe.z);
+  if (tepeUzak < 22 && puruz(x, z, 7) > -0.2) return 'kaya'; // tepeye yakın çıplak kayalık
+  const n = puruz(x + 500, z - 300, 15) * 0.7 + puruz(x - 40, z + 70, 6) * 0.3;
+  if (n > 0.42) return 'maki';
+  if (n < -0.6) return 'toprak';
+  return 'kuruOt';
+}
+
+// Sahil Yolu'nun orta çizgisi (çıkarım: KKM haritasından; fenerin doğusundan kuzey-güney geçer). Arazinin üstüne yatırılır.
+export const SAHIL_YOLU: [number, number][] = [
+  [-2.6, -120],
+  [-1, -86],
+  [27, -7],
+  [56, 73],
+  [73.2, 111],
+];
+// Yoldan tepeye çıkan patika (çıkarım: haritada var; künyede yok).
+export const PATIKA: [number, number][] = [
+  [27, -7],
+  [40, -13],
+  [54, -20],
+  [74, -29],
+  [95, -40],
+];
