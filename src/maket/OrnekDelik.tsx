@@ -738,7 +738,8 @@ export function SoyunmaOdasi() {
 // 15 · Soyunma odasının kapısı (modelde yok). Bir yanda tünelin bir parçası (beton), öbür yanda odanın bir parçası (karo);
 // arada tünelin duvarı ve kapı. Kanat bugün yarı açık durur (sabit; Kemal, 1 Aralık 2026); açılıp kapanan kapı sonra.
 // Ölçüler DENEME.
-export function KapiYeri() {
+// kanat: false ise kanat çizilmez (oyunda hareketli kanat ayrıca çizilir; src/oyun/HareketliEngeller.tsx).
+export function KapiYeri({ kanat = true }: { kanat?: boolean } = {}) {
   const k = DENEME.karo;
   const odaBoy = KAPI_BOY - KAPI_DUVARI.x1;
   const zemin = useKaro('#E9E4DA', '#B9B2A4', odaBoy / k, KAPI_EN / k);
@@ -768,6 +769,7 @@ export function KapiYeri() {
       <OdaDuvari k={{ x0: KAPI_DUVARI.x1, x1: KAPI_BOY + d, z0: -d, z1: 0 }} uzak />
       <OdaDuvari k={{ x0: KAPI_BOY, x1: KAPI_BOY + d, z0: 0, z1: KAPI_EN }} uzak />
       {/* Kapı kanadı: menteşesi kasanın oda yanında, yarı açık (sabit; hareketli kapı sonra). Kesik yükseklikte. */}
+      {kanat && (
       <mesh
         position={[(KAPI_KANAT.a[0] + KAPI_KANAT.b[0]) / 2, (0.01 + h) / 2, (KAPI_KANAT.a[1] + KAPI_KANAT.b[1]) / 2]}
         rotation={[0, -Math.atan2(KAPI_KANAT.b[1] - KAPI_KANAT.a[1], KAPI_KANAT.b[0] - KAPI_KANAT.a[0]), 0]}
@@ -777,11 +779,26 @@ export function KapiYeri() {
         <boxGeometry args={[Math.hypot(KAPI_KANAT.b[0] - KAPI_KANAT.a[0], KAPI_KANAT.b[1] - KAPI_KANAT.a[1]) + DENEME.kapiKanatKalinlik, h - 0.01, DENEME.kapiKanatKalinlik]} />
         <meshStandardMaterial color={KAPI_MAVI} roughness={0.8} />
       </mesh>
+      )}
       <mesh position={[KAPI_KANAT.a[0], h / 2, KAPI_KANAT.a[1]]}>
         <cylinderGeometry args={[0.025, 0.025, h, 10]} />
         <meshStandardMaterial color="#8C9299" roughness={0.5} metalness={0.4} />
       </mesh>
     </group>
+  );
+}
+
+// 15 · Hareketli kapı kanadı (oyunda; 5 Aralık 2026): kendi ekseninde çizilir, menteşe başlangıçta, kanat +x yönünde.
+// Yeri ve dönüşü oyun her karede verir (src/oyun/HareketliEngeller.tsx). Ölçü ve renk sabit kanatla aynı.
+export function KapiKanadi() {
+  const h = DENEME.dusDuvarYukseklik;
+  const t = DENEME.kapiKanatKalinlik;
+  const boy = DENEME.kapiEn - t;
+  return (
+    <mesh position={[boy / 2, (0.01 + h) / 2, 0]} castShadow receiveShadow>
+      <boxGeometry args={[boy + t, h - 0.01, t]} />
+      <meshStandardMaterial color={KAPI_MAVI} roughness={0.8} />
+    </mesh>
   );
 }
 
@@ -864,7 +881,7 @@ export function KapaliKoltuklar({ no }: { no: number }) {
   const kutular = useMemo(() => kapaliKoltukKutulari(KAPALI_HARIC[no] ?? []), [no]);
   return <KutuTopu kutular={kutular} />;
 }
-function KayanBlok({ k, y }: { k: Dikdortgen; y: number }) {
+export function KayanBlok({ k, y }: { k: Dikdortgen; y: number }) {
   const h = DENEME.blokYukseklik;
   return (
     <group>
@@ -897,7 +914,7 @@ export function KapaliSaydamCati() {
 }
 
 // Dönen kol (sabit hâli): yere yakın lacivert kol, ortasında krem göbek. Hareketli kol sonra.
-function SabitKol({ k, gobek }: { k: Dikdortgen; gobek: [number, number] }) {
+export function SabitKol({ k, gobek }: { k: Dikdortgen; gobek: [number, number] }) {
   return (
     <group>
       <Kutu k={k} y0={DENEME.kolAlt} y1={DENEME.kolUst} renkKodu={renk.lacivert} />

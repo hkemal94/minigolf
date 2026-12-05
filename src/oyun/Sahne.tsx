@@ -13,7 +13,9 @@ import { engelArkasinda, seffafDegerler, seffafYap } from './seffaflik';
 import { ArkaPlan } from './ArkaPlan';
 import { Ortam, RUZGAR, agacMalzemesi, cimeRuzgar, yeniOrtamDurumu, type OrtamDurumu } from './Ortam';
 import { DOKU_DOSYALARI, dokuBellegi, dokulariHazirla, dunyaYerlesimi, fileDokusu, fileGeometrisi, gokYansimasi, modelDokusu, modelMalzemesi, modelYerlesimi, topKabartisi, type Dokular } from './dokular';
-import { adimAt, yeniTop, type Top } from './fizik';
+import { adimAt, hareketliItme, yeniTop, zamaniIlerlet, type Top } from './fizik';
+import { HareketliEngeller } from './HareketliEngeller';
+import type { HareketliDelik } from './hareketli';
 import { tahminEt, type Tahmin } from './tahmin';
 import type { OyunDeligi } from './dunya';
 
@@ -21,11 +23,15 @@ import type { OyunDeligi } from './dunya';
 // saha işaretleri modelin kendisinde (19 Kasım 2026), burada kodla çizilmez.
 const STAT_MODELI = `${import.meta.env.BASE_URL}modeller/dirlik-stadi.glb`;
 
+// DENEME · Hareketli engelli delikte kolay moddaki tahminin yenilenme aralığı (sn; engeller yer değiştirdikçe).
+const TAHMIN_YENILEME = 0.25;
+
 // Oyunun her karede değişen hâli. React'in dışında tutulur (her karede ekran yeniden kurulmasın diye).
 export type Durum = {
   delik: OyunDeligi;
   top: Top;
   onceki: [number, number, number]; // son vuruştan önce topun yeri
+  vurusYapildi: boolean; // bu delikte (bu açılışta) en az bir vuruş yapıldı mı (geri al için)
   birikim: number; // hesaplanmayı bekleyen süre
   aci: number; // kameranın baktığı yön (radyan; x'ten z'ye)
   egim: number; // kameranın yerden açısı (radyan)
@@ -37,7 +43,7 @@ export type Durum = {
   kolay: boolean; // kolay mod: çekerken topun duracağı yer görünür
   halkaRengi: HalkaRengi; // engelin arkasındaki topun halkası (ayar menüsünden; Kemal, 19 Kasım)
   // Kolay moddaki tahmin ve hangi nişan için hesaplandığı (nişan değişmedikçe yeniden hesaplanmaz).
-  tahmin: (Tahmin & { yonX: number; yonZ: number; guc: number }) | null;
+  tahmin: (Tahmin & { yonX: number; yonZ: number; guc: number; zaman: number }) | null;
   tahminGorunur: boolean; // işaret şu an ekranda mı (deneme için)
   topEkran: [number, number]; // topun ekrandaki yeri (piksel)
   kamera: OrthographicCamera | null;
@@ -61,6 +67,7 @@ export function yeniDurum(delik: OyunDeligi): Durum {
     delik,
     top: yeniTop(x, y, z),
     onceki: [x, y, z],
+    vurusYapildi: false,
     birikim: 0,
     aci: Math.atan2(delik.bakis[1], delik.bakis[0]),
     egim: KAMERA.egim,
@@ -481,7 +488,26 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
     const d = durum;
     const t = d.top;
     // --- Fizik: sabit adımlarla
-    if (!t.duruyor && !t.disarida) {
+    const dunya = d.delik.dunya;
+    if (dunya.hareketli) {
+      // Hareketli engeller (15–18): zaman top dursa da akar; duran topa çarpan engel onu yola çıkarır (vuruş sayılmaz).
+      d.birikim += Math.min(gecen, 1 / 15);
+      let son: Olay | null = null;
+      while (d.birikim >= FIZIK.adim) {
+        d.birikim -= FIZIK.adim;
+        zamaniIlerlet(dunya);
+        // Deliğe düşen top dibe oturana kadar hesaplanır (durunca 'delik'); delikte duran topa engel dokunmaz.
+        if (d.kilitli || t.disarida) continue;
+        if (t.duruyor) hareketliItme(t, dunya);
+        if (t.duruyor) continue;
+        adimAt(t, dunya);
+        if (t.disarida) son = 'disari';
+        else if (t.duruyor) son = t.delikte ? 'delik' : 'durdu';
+        if (son === 'disari' || son === 'delik') break;
+      }
+      if (d.birikim > FIZIK.adim) d.birikim = 0;
+      if (son) olay(son);
+    } else if (!t.duruyor && !t.disarida) {
       d.birikim += Math.min(gecen, 1 / 15);
       while (d.birikim >= FIZIK.adim && !t.duruyor && !t.disarida) {
         adimAt(t, d.delik.dunya);
@@ -653,8 +679,11 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
     d.tahminGorunur = d.kolay && nis.aktif && nis.guc > 0 && t.duruyor;
     if (d.tahminGorunur) {
       const eski = d.tahmin;
-      if (!eski || eski.guc !== nis.guc || eski.yonX !== nis.yonX || eski.yonZ !== nis.yonZ) {
-        d.tahmin = { ...tahminEt(d.delik.dunya, t, nis.yonX, nis.yonZ, nis.guc), yonX: nis.yonX, yonZ: nis.yonZ, guc: nis.guc };
+      // Hareketli engel varsa engeller yer değiştirdikçe tahmin de değişir: saniyede birkaç kez yeniden (DENEME).
+      const hz = d.delik.dunya.hareketli?.zaman;
+      const eskidi = hz !== undefined && eski !== null && Math.abs(hz - eski.zaman) > TAHMIN_YENILEME;
+      if (!eski || eskidi || eski.guc !== nis.guc || eski.yonX !== nis.yonX || eski.yonZ !== nis.yonZ) {
+        d.tahmin = { ...tahminEt(d.delik.dunya, t, nis.yonX, nis.yonZ, nis.guc), yonX: nis.yonX, yonZ: nis.yonZ, guc: nis.guc, zaman: hz ?? 0 };
       }
       const th = d.tahmin!;
       if (tg) {
@@ -773,10 +802,12 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
           {delik.no === 12 && <Tunel />}
           {(delik.no === 12 || delik.no === 16) && <KapaliKoltuklar no={delik.no} />}
           {delik.no === 13 && <SoyunmaOdasi />}
-          {delik.no === 15 && <KapiYeri />}
-          {delik.no === 16 && <KapaliTribunBlok />}
-          {delik.no === 17 && <BayrakKolu />}
-          {delik.no === 18 && <FinalEngelleri />}
+          {delik.no === 15 && <KapiYeri kanat={!delik.dunya.hareketli} />}
+          {delik.no === 16 && !delik.dunya.hareketli && <KapaliTribunBlok />}
+          {delik.no === 17 && !delik.dunya.hareketli && <BayrakKolu />}
+          {delik.no === 18 && !delik.dunya.hareketli && <FinalEngelleri />}
+          {/* Hareketli engeller (5 Aralık 2026; src/oyun/hareketli.ts): kapı, kayan bloklar, dönen kollar */}
+          {delik.dunya.hareketli && <HareketliEngeller hareketli={delik.dunya.hareketli as HareketliDelik} />}
           {delik.veri.birikinti && <Birikinti n={delik.veri.birikinti.n} r={delik.veri.birikinti.r} />}
         </SeffafGrup>
       </group>

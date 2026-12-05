@@ -38,6 +38,17 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **5 Aralık (Kemal; kesin): 2. tur ve ikinci çeyreğin ayın turu.** (1) **2. turun yeri: Deniz Feneri ve Fener Burnu**
+  (Liman Mahallesi; künyede fener 19. yüzyıl, Fener Burnu 118 m, ziyarete açık, içine çıkılır). Seçilmeyen adaylar: Merkez Meydanı ve
+  çarşı, Liman ve mendirek (sonraki turlar havuzunda kalır). Turun adı [Kemal]. (2) **Nisan, Mayıs, Haziran 2027'nin ayın turu yalnız
+  Fener turu.** Kilidi açmayan oyuncu (Stadyum Turu bitmemiş ya da 30 yıldız yok) o ayların pulunu sonradan alır (geçen ayın turu
+  sonradan bitirilebilir kuralı, 9. bölüm). Seçilmeyenler: Stadyum'un da sayılması, Stadyum'un Haziran'a kadar sürmesi. Kaynak: Kems
+  Ajans planı `minigolf-2-tur-ve-cila-05-12.md` ve Kemal'in cevapları. Oyunda henüz kod yok: Fener turunun delikleri yok, `AYIN_TURU`
+  tablosu (`src/pul/kazanma.ts`) ve kilitli karttaki yer adı (`src/oyun/turlar.ts`) tur çizilince güncellenir (yol haritası).
+- **5 Aralık (Kemal; kesin): Stadyum Turu cilası, "hepsi".** Cila listesinin üç ana kalemi birlikte: kaldığı yerden devam ve geri
+  al, hareketli engeller (15'ten başlayarak), zorluk ince ayarı (8. delik ve 19 Kasım yerleşimleri). Kemal: "son hâlinde bazı
+  çıkaracağım şeyler olacak"; bu yüzden her yeni davranış ayar dosyasından (`src/oyun/ayarlar.ts` → `CILA`, `ZORLUK`) tek satırla
+  kapatılır. Uygulama: 6.4 "Stadyum cilası", öneri `ajans/stadyum-cila`.
 - **5 Aralık (Kemal; kesin): gizli deneme anahtarı** (telefon haftası: "deneme sürecinde bana tüm bölümler açık olsun, ben olduğumu
   anla"; dört oyunda aynı). Ayarlar'daki **Sürüm** satırına 7 kez art arda dokununca (dokunuşlar arası en çok 1,5 sn) küçük **Deneme
   kodu** penceresi açılır; doğru 4 haneli kodla o telefon "deneme" olur (telefonda hatırlanır), Ayarlar'da "Deneme modu açık · Kapat"
@@ -234,7 +245,8 @@ karakteri, adı, yüzü yok.
   da yaklaşır, deliğin yeri işaretle gösterilir (4.8). Oyuncu iki parmakla yakınlaştırıp uzaklaştırabilir
   ve açıyı çevirebilir.
 - Ekran **dikey**, oyun **tek elle** oynanır.
-- Yardımcılar: **nişan çizgisi**, **geri al vuruş**, **kaldığı yerden devam**.
+- Yardımcılar: **nişan çizgisi**, **geri al vuruş**, **kaldığı yerden devam**. Geri al ve kaldığı yerden devam oyunda (5 Aralık;
+  öneri, 6.4 "Stadyum cilası").
 - Delik başına vuruş sınırı: sonra; web denemesinden sonra Kemal karar verir.
 
 **Karar (Kemal, 19 Kasım):**
@@ -312,6 +324,12 @@ karakteri, adı, yüzü yok.
   Merdiveni (uzun tur); Kemsköy Caddesi; Sade Meyhane; Merkez Meydanı; Küçükçetmi Çiftliği; Kuzey Plajı
   ve Taraftar Birahanesi; Ada Tepesi (antik duvarlar Kemal'e sorulmadan kullanılmaz); Sahil Yolu.
   Kullanılmaması önerilen: ibadet ve mezar yerleri. Sırası [Kemal].
+- **Karar (Kemal, 5 Aralık 2026): 2. tur Deniz Feneri ve Fener Burnu** (Liman Mahallesi). Künyeden: fener 19. yüzyıl, Fener Burnu'nun
+  (118 m) yamacında, limanı yukarıdan görür; 1970'lerde otomatiğe geçti, bekçi evi sahil güvenliğin kullanımına geçti; ziyarete açık,
+  içine çıkılır. Turun adı [Kemal]. Planın kaba akışı (öneri, Kems Ajans `minigolf-2-tur-ve-cila-05-12.md`): Sahil Yolu'ndan yamaca,
+  yamaçta eğimli kıvrımlar, fenerin çevresi ve avlusu (bekçi evinin içine girilmez), fenerin içi (biçimi künyede yok; vikiye bakılır ya
+  da Kemal'e sorulur), final [Kemal]. Planda dikkat: künyedeki eşya 18 deliğe az; hareketli engel bulmak zor. Bu yüzden delik planı
+  çizilmeden önce künye ve viki yeniden okunur, eksik yer bilgisi Kemal'e sorulur.
 - Her yerin planından önce künyede ve vikide yeri, rakımı, çevresi yeniden okunur; varsa ortak 3B model temel alınır.
 
 ### 3.2 Engeller
@@ -469,7 +487,8 @@ Kullanılmayan parça: B ucundaki ceza sahası ve kale (yedek; Kemal isterse bir
   ve altı açık banklar (1 Aralık), dar geçit) · 14 zor (değişmedi) · 15 orta (kapıdan geçip kanadın arkasına; kanat bugün sabit, yarı açık) · 16 zor (üst
   sıra; kayan blok bugün sabit, iki yanında dar boşluk) · 17 orta (nefes; duvarın dibinde L, kol bugün sabit) · 18 zor ("en zor";
   final, kol ve blok bugün sabit). Etiketler 4.4'teki dalgayla aynı; 18'in "en zor"u etikette "zor" (par kuralı kolay/orta/zor).
-  Hareketli engeller gelince 15–18 zorlaşır; dalga o zaman yeniden bakılır.
+  Hareketli engeller gelince 15–18 zorlaşır; dalga o zaman yeniden bakılır. **5 Aralık (Stadyum cilası, 6.4):** hareketli engeller
+  geldi; bot ölçümünde dalga korunuyor (17 nefes, 18 en çok vuruş isteyenlerden); gerçek zamanlama telefonda denenir.
 - Yeni engel türlerinin ilk geldiği delik: dar geçit (3), bant sektirme (4), yerin sabit eşyası arasından
   geçiş (6: korkuluk direkleri), basamak (7), köprü ve eğim (8: köprü duvara doğru iner), görünmeyen delik (9),
   kapalı bölüm (10), kum (11), tünel (12), dağınık engel (13), su (14), hareketli: kapı (15),
@@ -658,7 +677,7 @@ Kemal daha büyük, saha tipi bir başlık istedi (2. delik).
 - Ölçü: çizgi boyunca 7,19 m (yuvarlağın 45°'lik yayı; açı ve boy DENEME).
 - Eşya: çizginin üstünde, yayın başında üç antrenman hunisi (DENEME; yayın 7°, 12° ve 17°'sinde). **19 Kasım
   (zorluk):** deliğin önünde, sekmeden sonraki yolun üstünde iki hunilik bir kapı (antrenmanda kurulan huni kapısı;
-  iç aralık 0,30 m, yolun %60'ında; DENEME).
+  iç aralık 0,30 m, yolun %60'ında; DENEME). **5 Aralık (zorluk ince ayarı, 6.4):** iç aralık 0,40 m (DENEME; `ZORLUK.delik1HuniKapisi`).
 - Bulmaca: pist yuvarlağın kavsi. Çizgiyi izleyen top hunilere çarpar; top hunilerin dışından dış kenara
   gider, kenardan bir kez sekip çizgiye geri döner. Dönüşte top huni kapısından geçmeli: sekme açısı tutmazsa
   huniye çarpar. Delik çizginin üstünde, yayın sonunda.
@@ -742,8 +761,9 @@ eninde bir geçit açıldı (model dosyası değişmedi). Tribünde 7. delikteki
   2,40 m, DENEME). Duvarın üstündeki sahanlık 0,5 m (duvarın kalınlığı, model).
 - Bulmaca: top koltukların arkasındaki dar olukta uzun bir yol gider (koltuğa sürten top yavaşlar). Oluğun ucundaki 45° köşe topu arka duvardaki geçitten
   köprüye çevirir. Köprünün yanları açık: yandan düşen top koridora iner, dışarı sayılır (DENEME). Köprü iner,
-  top hızlanır; delik duvarın üstündeki dar sahanlıkta. Sahanlığın üç yanı kenarlı (arkası zeytinlik): fazla
-  hızlı top arka kenardan sekip köprüye geri döner.
+  top hızlanır; delik duvarın üstündeki dar sahanlıkta. ~~Sahanlığın üç yanı kenarlı (arkası zeytinlik): fazla
+  hızlı top arka kenardan sekip köprüye geri döner.~~ **5 Aralık (zorluk ince ayarı, 6.4; DENEME):** sahanlığın yalnız iki yanı kenarlı,
+  arkası açık: fazla hızlı top duvarın arkasına düşer, dışarı sayılır (`ZORLUK.delik8`).
 - Öğretir: düz ve kararlı vuruş; inişte güç.
 - Deneme notu: 0,6 m tek elle vurulabilir mi (en karar; zorluk denemede bakılır); düşmek kızdırıyor mu; köşeden tek vuruşla geçmek mümkün mü
   (değilse iki vuruşluk delik: önce köprünün ağzına, sonra karşıya).
@@ -1420,6 +1440,57 @@ numaranın yanında), kart ekrana sığar. **Gerçek telefonda denenmedi; telefo
 - Oynanış değişmedi. **Gerçek telefonda denenmedi**; tam turun sonunda kaydın yazılması tarayıcıda denenmedi (yalnız Turlar ekranı
   elle yazılan kayıtla denendi: 36'da koşul tamam, 35'te değil; 30'a inince denenmedi).
 
+**Stadyum cilası (5 Aralık 2026; öneri, `ajans/stadyum-cila`; karar: Kemal, 5 Aralık "hepsi").** Üç kalem, üç ayrı commit. Kemal
+"son hâlinde bazı çıkaracağım şeyler olacak" dediği için her yeni davranış `src/oyun/ayarlar.ts`'ten tek satırla kapatılır:
+`CILA.kaldigiYerdenDevam`, `CILA.geriAl`, `CILA.hareketli` (delik delik: 15, 16, 17, 18), `ZORLUK.delik8` (`'yok'` bugünkü hâl),
+`ZORLUK.delik1HuniKapisi` (`0.3` eski hâl).
+
+1. **Kaldığı yerden devam** (karar: Kemal, 15 Kasım; 2. ve 9. bölüm). Tur oynarken her değişiklik telefona yazılır (`src/oyun/kayit.ts`):
+   hangi delik, her deliğin vuruşu ve cezası, top duruyorsa yeri. Ana ekranda yarım tur varsa büyük düğme **Devam et** olur ("Kaldığın
+   yerden · delik 7 · 17 vuruş"), altında **Baştan başla** ve **Delik seç** yan yana; tur kartında "Kaldığın yer: delik 7" (maketteki
+   satır). Turlar'da da düğme **Devam et**. Top yoldayken oyun kapanırsa top o vuruşun başladığı yere döner, vuruş sayılı kalır. Delik
+   bitince kayıt sıradaki deliğin başını gösterir; tur sonu açılınca kayıt silinir (son delikten sonra kapanırsa açılışta doğrudan tur
+   sonu, yıldız ve pul işlenir). Tek delik oyunu saklanmaz. Baştan başla kaydı siler.
+2. **Geri al** (karar: Kemal, 19 Kasım: "+1 vuruş"). Oyunda "Deliğe bak"ın solunda **Geri al** düğmesi; vuruştan sonra top pistte
+   durunca açılır, bir kez kullanılır. Basınca top son vuruşun yerine döner, "Vuruş geri alındı: top son vuruşun yerine döndü, vuruş
+   sayıldı." yazar. Ajansın okuması: geri alınan vuruş sayıdan düşmez (o vuruş +1 olarak kalır), üstüne ayrıca ceza yok
+   (`KURAL.geriAlEk = 0`; Kemal "üstüne bir daha" derse 1; 7. bölüm). Geri alınan delikte **Tertemiz** gelmez (`KURAL.geriAlTertemiziBozar`,
+   DENEME; Ayarlar'daki tanım "ceza vuruşu ve geri al yok"). Dışarı çıkan top zaten son yerine döndüğü için o vuruşta geri al kapalı.
+   Ayarlar → Nasıl oynanır'a iki satır eklendi (geri al, devam). Yeni simge: geri al oku (kodla çizildi, `src/marka/Simge.tsx`).
+3. **Hareketli engeller** (karar: Kemal, 16 Kasım ve 1 Aralık; 3.2; `src/oyun/hareketli.ts`). Engelin yeri ve ölçüsü sabit hâliyle
+   aynı; yalnız hareket eklendi. Hepsi yavaş, düzenli, yumuşak kalkıp durur. Değerler `HAREKETLI` (DENEME):
+   - **15 · kapı:** açık bekler (2,5 sn), kapanır (1,5 sn), kapalı bekler (1,5 sn), açılır; açı kapalıdan tam açığa (0°–90°).
+   - **16 · kayan blok:** pistin enine öne arkaya gidip gelir (bir tur 4 sn); bir yandaki boşluk açılırken öbürü daralır, en dar boşluk
+     top çapının 1,4 katı (top sıkışmaz).
+   - **17 · dönen kol:** çeyrek tur döner (1,2 sn), bekler (1,8 sn); başta bugünkü yerinde.
+   - **18 · final:** iki kanatlı kol durmadan döner (bir tur 8 sn); deliğin önündeki blok sağa sola gider (bir tur 5 sn; kenara top
+     çapının 1,4 katı kalır).
+   Çarpma engelin o anki hızıyla hesaplanır (kapı topu iter, kol topa vurur). Engel duran topa çarparsa top yola çıkar: vuruş sayılmaz;
+   bu yolla dışarı çıkarsa ceza yok, top son vuruşun yerine döner (DENEME). Kolay moddaki tahmin engellerin hareketini hesaba katar ve
+   saniyede dört kez yenilenir (DENEME). Hareket açıkken "Hareketli engel bugün sabit" yazısı görünmez.
+4. **Zorluk ince ayarı** (7. bölümdeki "8. delik zor mu?" ve 19 Kasım yerleşimleri). Ölçüm: oyunun fiziğiyle oynayan bot, her vuruşta
+   en iyi vuruşu arar, parmağın kusuru yerine açıda 1,5°, güçte %4, hareketli engelde zamanlamada 0,3 sn rastgele sapma ekler; delik
+   başına 12–16 deneme. Bot oyuncu değildir; aynı delikte iki ölçüm arasında ortalama 0,4 vuruş kadar oynar. Değişen iki delik:
+   - **8 (zor, par 4): sahanlığın arka kenarı kalktı.** Hızlı gelen top duvarın arkasına düşer (dışarı, +1). Ölçümde ortalama
+     2,1–2,4 → 2,5–3,1 vuruş. Denenip seçilmeyenler: alçak arka kenar (1–2 cm) ve topu yavaşlatan köşe, ikisi de fark etmedi
+     (`ZORLUK.delik8 = 'kose'` ile köşe hâli de seçilebilir). Maket, şema ve tarif de değişti (`maket.bulmaca.8.arkaKenarYok`).
+   - **1 (kolay, ilk delik, par 2): huni kapısı 0,30 → 0,40 m.** Ölçümde en zor tutturulan par'dı (ortalama 3,6 → 2,8–2,9).
+   - **15–18 hareketle:** ortalama 15 → 2,9, 16 → 2,5–2,8, 17 → 2,3–2,7, 18 → 2,9–3,1 (sabit hâlleri 3,3 · 2,7 · 2,5 · 2,9). Bot engellerin
+     zamanını tam bildiği için hareket onu belirgin zorlaştırmadı; gerçek parmakla zamanlama telefonda denenir. Dalga korunuyor: 17
+     nefes, 18 en çok vuruş isteyenlerden.
+   - Öbür 19 Kasım yerleşimleri (2, 4, 6, 9) değişmedi. Göze çarpan: **9 (nefes, par 2)** ölçümde 2,8 vuruş, par'ı tutturma %25; nefes
+     için zor olabilir (7. bölüm, soru). 7'nin yüksek sayısı (5,2) botun o delikteki zayıflığı: tarif koltuk sırasını izler, bot zorlanır.
+- Ekran görüntüleri (390 × 844, telefon boyu): `ekranlar/cila-*.png|jpg`; maket ve şema 1 ve 8 yenilendi, eski hâlleri
+  `galeri/eski/stadyum-cila-oncesi/`.
+- **Denendi:** `npm run build` temiz; bot tarayıcıda 390 × 844, dokunmatik: vuruş, Geri al (top yerine döndü, sayı 1 kaldı), ikinci vuruş,
+  ana ekrana dönüş, sayfa yenilendikten sonra Devam et (aynı delik, aynı vuruş, top aynı yerde), Turlar'da Devam et, bütün delikler
+  bitmiş kayıtla açılışta tur sonu ve kaydın silinmesi, Baştan başla. 15–18'in hareketi ekran görüntüleriyle. **Gerçek telefonda
+  denenmedi**; hareketli engelli deliklerde tarayıcıda baştan sona oynanmadı (yalnız fizik hesabında).
+
+| Kaldığın yerden (ana ekran) | Geri al | 15 · kapı açık | 15 · kapı kapalı | 18 · kol ve blok | 8 · arka kenar yok |
+|---|---|---|---|---|---|
+| ![devam](ekranlar/cila-1-ana-ekran-devam.png) | ![geri al](ekranlar/cila-4-geri-al.jpg) | ![15 açık](ekranlar/cila-6-delik-15-kapi-acik.jpg) | ![15 kapalı](ekranlar/cila-7-delik-15-kapi-kapali.jpg) | ![18](ekranlar/cila-10-delik-18-kol-ve-blok.jpg) | ![8](ekranlar/cila-12-delik-8-sahanlik.jpg) |
+
 ### 6.5 Öneri havuzu (19 Kasım raporundan)
 
 **Öneri** (Kemal onaylamadı; karara bağlananlar ayrıca yazılı). Dışarıdan gelen rapordaki fikirler. ✓ = prototipte (#7, ana dalda) var; "1. PR'da" =
@@ -1472,9 +1543,17 @@ Kemal'in kararını bekleyenler.
   10. ~~4.5 ve eski kartlı şema~~ **Kemal onayladı, 1 Aralık:** (a) eski 4.5 kalktı (git geçmişinde); geçerli tarif 4.8.
 - **14. delikte süzgece eğim** (29 Kasım): belgede değeri yok, oyunda zemin düz. Seçenekler: (a) düz kalsın, (b) hafif eğim
   (değeri Kemal denedikten sonra).
-- **8. delik zor mu?** (29 Kasım): hesapta oluk boyunca orta güçte vurulan top çoğu açıda köşeden köprüye dönüp tek vuruşta
+- ~~**8. delik zor mu?** (29 Kasım): hesapta oluk boyunca orta güçte vurulan top çoğu açıda köşeden köprüye dönüp tek vuruşta
   sahanlıktaki deliğe giriyor (6.4, bot sonucu). Seçenekler: (a) böyle kalsın, (b) zorlaşsın (ör. sahanlığın arka kenarı
-  alçalır ya da köşe topu yavaşlatır).
+  alçalır ya da köşe topu yavaşlatır).~~ Kemal, 5 Aralık: cila "hepsi" (zorlaşsın). Uygulandı (öneri, 6.4): **arka kenar kalktı**
+  (alçak kenar ve yavaşlatan köşe ölçümde fark etmedi). Telefonda denedikten sonra Kemal: kalsın mı (`ZORLUK.delik8`).
+- **Stadyum cilasından sorular** (5 Aralık; 6.4; öneri `ajans/stadyum-cila`):
+  1. **Geri alınan vuruş nasıl sayılsın?** (a) **Oyunda şimdilik bu:** geri alınan vuruş sayılı kalır, üstüne ceza yok. (b) Üstüne
+     +1 (geri al iki vuruşa mal olur).
+  2. **Geri alınan delikte Tertemiz rozeti gelsin mi?** (a) **Oyunda şimdilik bu:** gelmez. (b) Gelir (yalnız dışarı çıkma bozar).
+  3. **Hareketli engellerin süreleri** (`HAREKETLI`, DENEME): telefonda denedikten sonra; çok hızlı ya da yavaş olan, kalkacak olan.
+  4. **9. delik (nefes) zor mu?** Ölçümde ortalama 2,8 vuruş (par 2), par'ı tutturma %25. (a) böyle kalsın, (b) kolaylaşsın (ör.
+     bankların arası genişler).
 - **Toprak ve karonun hızı** (29 Kasım): çimle ve betonla aynı alındı (DENEME); telefonda denedikten sonra.
 
 - ~~2. delik: taç çizgisi duvarsız sınır mı olacak?~~ Cevaplandı (Kemal, 19 Kasım): **(a)**, uç duvarsız, sınır taç
@@ -1486,7 +1565,8 @@ Kemal'in kararını bekleyenler.
   ve koridordaki iki ayağı DENEME.
 - ~~9. delik: duvar dibindeki taş sırası~~ Cevaplandı (Kemal, 19 Kasım): taş sırası yerine saha kenarı bankları.
 - **Zorluk düzeltmesindeki yeni yerleşimler** (19 Kasım; 4.4, 4.8): huni kapısı (1), üç başlığın yeri (2), dar pist (4),
-  direğin üstüne inen kol (6), uzun oluk (8), bankların ölçüsü ve yeri (9). Hepsi DENEME; uygun mu, Kemal'in kararı.
+  direğin üstüne inen kol (6), uzun oluk (8), bankların ölçüsü ve yeri (9). Hepsi DENEME; uygun mu, Kemal'in kararı. 5 Aralık
+  ince ayarı (6.4): 1'de kapı 0,40 m'ye genişledi, 8'de sahanlığın arka kenarı kalktı; 2, 4, 6, 9 değişmedi (9 için yukarıda soru).
 - ~~Huni, sulama başlığı, baraj mankeni kalsın mı?~~ Cevaplandı (Kemal, 19 Kasım): kalsın, gerçeğe yakın (4.8).
 - ~~3B model eksikleri (çim basamağı, orta yuvarlak, yaylar, noktalar, köşe bayrakları)~~ Düzeltildi (19 Kasım; model).
 - ~~Adım 3'ün soruları~~ Cevaplandı (Kemal, 29 Kasım; PR #17'nin soruları). Üçü de oyundaki hâliyle kalır:
@@ -1530,7 +1610,10 @@ Kemal'in kararını bekleyenler.
   yavaş mı; ~~top dışarı çıkınca ek ceza olsun mu~~ (cevaplandı: +1, Kemal 19 Kasım); tribünde tam güçte top koltukların üstünden aşabilsin mi; kamera
   başta bu kadar yandan mı baksın.
 - **Sonraki turların sırası** ve Imperial uzun turunun zamanı; turların zorluk sırası.
-- **Öbür ayların turu:** Stadyum Ocak, Şubat, Mart 2027'nin (Kemal, 5 Aralık); Nisan 2027 ve sonrası [Kemal].
+- ~~**Öbür ayların turu:** Stadyum Ocak, Şubat, Mart 2027'nin (Kemal, 5 Aralık); Nisan 2027 ve sonrası [Kemal].~~ Cevaplandı
+  (Kemal, 5 Aralık): Nisan, Mayıs, Haziran 2027 yalnız Fener turu (9. bölüm). Temmuz 2027 ve sonrası [Kemal].
+- ~~**2. tur hangi mekânda?**~~ Cevaplandı (Kemal, 5 Aralık): **Deniz Feneri ve Fener Burnu** (3.1). Seçilmeyenler: Merkez Meydanı ve
+  çarşı, Liman ve mendirek.
 - **Pul: bir tur bitişi hangi ayın pulunu verir?** (5 Aralık; öneri `ajans/pul-koleksiyonu`). Üç ayın turu aynı olduğu için sorulur.
   (a) **Oyunda şimdilik bu:** her bitiş tek pul; önce bu ayın, o alınmışsa en yakın geçmiş ayın. (b) Bir bitiş, alınmamış bütün
   geçmiş ayları da tamamlar (Mart'ta bir tur, Ocak–Mart'ın üçünü birden verir). (c) Geçmiş ay ancak Turlar'da o ay seçilerek oynanır.
@@ -1604,9 +1687,13 @@ bitince gelir. Ay takvim ayına bağlıdır; **geçen ayın turu sonradan bitiri
 - **Karar (Kemal, 5 Aralık 2026):** şimdilik tek tur Stadyum Turu; **Ocak, Şubat, Mart 2027**'nin üçünde de ayın turu o. Çeyreğin
   büyük pulu üç ay tamamlanınca. Geçen ayın turu sonradan da bitirilip pulu alınabilir. Kodda tablo: `src/pul/kazanma.ts` → `AYIN_TURU`
   (Nisan 2027'den sonrası boş: o ayların pulu şimdilik kazanılamaz).
+- **Karar (Kemal, 5 Aralık 2026): Nisan, Mayıs, Haziran 2027'nin ayın turu yalnız Fener turu** (2. tur, 3.1). Kilidi açmayan oyuncu
+  (Stadyum Turu bitmemiş ya da 30 yıldız yok) o ayların pulunu sonradan alır; Stadyum Turu bu aylarda sayılmaz. Çeyreğin büyük pulu
+  yine üç ay tamamlanınca. Kodda henüz yok: `AYIN_TURU` tablosuna Fener turu, turun delikleri oyuna girince eklenir.
 - **Uygulama (öneri, ajansın yorumu; Kemal'e soru, 7. bölüm):** bir tur bitişi tek pul verir: önce bu ayın pulu; o alınmışsa ayın
   turu aynı olan, henüz alınmamış en yakın geçmiş ayın pulu. Tur 18 deliğin hepsi oynanınca sayılır (kilit kuralıyla aynı).
-  Yarıda bırakılan turun kaldığı yerden sürmesi henüz yok (oyun turu her açılışta baştan başlatır).
+  ~~Yarıda bırakılan turun kaldığı yerden sürmesi henüz yok (oyun turu her açılışta baştan başlatır).~~ 5 Aralık (öneri, 6.4):
+  yarım tur ana ekrandaki **Devam et** ile kaldığı yerden sürer.
 
 ## 10. Sıra (öneri)
 

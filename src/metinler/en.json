@@ -346,5 +346,17 @@
   "deneme.yanlis": "Wrong code.",
   "deneme.acik": "Test mode on",
   "deneme.kapat": "Turn off",
-  "deneme.hazirDegil": "Test mode: holes not built yet"
+  "deneme.hazirDegil": "Test mode: holes not built yet",
+  "oyna.geriAl": "Undo",
+  "oyna.geriAlindi": "Stroke undone: the ball is back at its last spot; the stroke still counts.",
+  "oyna.geriAlindiEk": "Stroke undone: the ball is back at its last spot, +{0} stroke.",
+  "menu.devam": "Continue",
+  "menu.devamAlt": "Where you left off · hole {0} · {1} strokes",
+  "menu.kaldiginYer": "Where you left off: hole {0}",
+  "menu.kaldiginYerSonu": "Where you left off: round results",
+  "menu.bastan": "Start over",
+  "menu.tarifGeriAl": "Undo: the ball returns to its last spot; the stroke counts",
+  "menu.tarifDevam": "An unfinished round continues from where you left off with Continue on the home screen",
+  "menu.rozetTanim.cezasizGeriAl": "no penalty strokes, no undo",
+  "maket.bulmaca.8.arkaKenarYok": "The ball runs a long way in the channel of the top row, behind the seats. The corner at the end of the channel turns it through the gap in the back wall onto the bridge. The bridge is flat concrete without edges, 0.6 m wide (decision: Kemal), and slopes slightly down to the wall: a ball that falls off counts as out (TRIAL). The hole is on the landing on top of the stone wall; its back has no edge (TRIAL, 5 December): a fast ball drops behind the wall."
 }

@@ -138,6 +138,53 @@ export const KURAL = {
   // Karar (Kemal, 19 Kasım 2026): top dışarı çıkarsa (saha dışı, taç, su) son vuruşun yerine döner;
   // o vuruş sayılır, üstüne 1 ceza vuruşu eklenir (sayaç 2 artar).
   disariCeza: 1,
+  // Karar (Kemal, 19 Kasım 2026): geri al cezalı, "geri alınan vuruş +1 vuruş sayılır". Uygulama (ajansın okuması): top son
+  // vuruşun yerine döner, geri alınan vuruş sayıdan düşmez (o +1 sayaçta kalır). Üstüne ayrıca ceza: 0. Kemal "üstüne bir
+  // daha" derse 1 yapılır (DENEME; tasarım belgesi 7. bölüm).
+  geriAlEk: 0,
+  // DENEME · Geri alınan delikte Tertemiz rozeti (cezasız) gelmez: geri al cezalı sayıldı (belge 2. bölüm). false: gelir.
+  geriAlTertemiziBozar: true as boolean,
+} as const;
+
+// --- Stadyum Turu cilası (5 Aralık 2026; Kemal: "Hepsi; son hâlinde bazı çıkaracağım şeyler olacak"). Her yeni davranış
+// buradan tek satırla kapatılır: false yapınca o davranış oyundan çıkar, oyun bugünkü (cila öncesi) hâline döner.
+export const CILA = {
+  // Karar (Kemal, 15 Kasım 2026: yardımcılar "geri al vuruş" ve "kaldığı yerden devam"). Kapatmak için false.
+  kaldigiYerdenDevam: true as boolean, // src/oyun/kayit.ts; ana ekranda "Devam et"
+  geriAl: true as boolean, // oyunda "Geri al" düğmesi
+  // Hareketli engeller (Kemal, 16 Kasım 2026: "hareketli engeller en son deliklerde"; 1 Aralık: tek tek, 15, 16, 17, 18).
+  // Her delik ayrı kapatılır: false olan delikte engel bugünkü gibi sabit durur. src/oyun/hareketli.ts.
+  hareketli: { 15: true, 16: true, 17: true, 18: true } as Record<number, boolean>,
+} as const;
+
+// --- Zorluk ince ayarı (Stadyum cilası, 5 Aralık 2026; tasarım belgesi 4.4 ve 7. bölüm). Ölçüm: oyunun fiziğiyle oynayan bot,
+// parmağın kusuru yerine her vuruşta açıda 1,5°, güçte %4 rastgele sapma; delik başına 16 deneme, ortalama vuruş. Bir ölçümdür,
+// oyuncu verisi değildir; sonuçlar belgede (6.4). Değerler DENEME.
+export const ZORLUK = {
+  // 8. delik ("8. delik zor mu?"): hesapta oluk boyunca orta güçte vurulan top köşeden köprüye dönüp çoğu zaman 1–2 vuruşta
+  // giriyordu (zor delik, par 4). 'arkaKenarYok': sahanlığın arka kenarı kalkar; hızlı gelen top duvarın arkasına düşer
+  // (dışarı, +1). 'kose': köprünün ağzındaki köşe topu yavaşlatır (ZORLUK.koseSekme). 'yok': bugünkü gibi.
+  // Ölçüm (5 Aralık): bugünkü 2,4; arka kenar yokken 3,1 vuruş. Alçak kenar (1–2 cm) ve yavaşlatan köşe fark etmedi (2,1–2,3).
+  delik8: 'arkaKenarYok' as 'yok' | 'arkaKenarYok' | 'kose',
+  koseSekme: 0.35, // DENEME · 'kose' seçilirse köşenin sekmesi (öbür kenarlar 0,72)
+  // 1. delik (19 Kasım'daki huni kapısı): kolay ve ilk delik olduğu hâlde ölçümde par'ı en zor tutturulan delikti (ortalama
+  // 3,6; par 2). Kapının iç aralığı 0,30 m'den 0,40 m'ye (ortalama 2,9). Eski hâli için 0.3 yazılır. Maket ve şema da bunu okur.
+  delik1HuniKapisi: 0.4,
+} as const;
+
+// --- Hareketli engellerin hareketi (tasarım belgesi 3.2: yavaş, düzenli, tahmin edilir; oyuncu bekleyip zamanlayabilir).
+// Bütün süreler ve açılar DENEME: kaynağı yok, telefonda denendikten sonra Kemal onaylar ya da değiştirir. Süreler saniye.
+export const HAREKETLI = {
+  // 15 · Soyunma odasının kapısı: açık bekler, kapanır, kapalı bekler, açılır. Açı kapalı hâlden (0 kapalı, 90 tam açık).
+  kapi: { kapaliAci: 0, acikAci: 90, acikBekleme: 2.5, kapaliBekleme: 1.5, gecis: 1.5 },
+  // 16 · Üst sıradaki blok pistin enine (öne, arkaya) gidip gelir; bir yandaki boşluk açılırken öbürü daralır. Bir gidiş
+  // dönüşün süresi; en dar boşluk top çapının bu katı (top sıkışmasın).
+  blok16: { tur: 4, enDarBosluk: 1.4 },
+  // 17 · Dönen kol: çeyrek tur döner, bekler (bayrak direğinin önünde, nefes deliği; yavaş).
+  kol17: { donus: 1.2, bekleme: 1.8 },
+  // 18 · Final: iki kanatlı kol durmadan, yavaş döner (bir tam tur); deliğin önündeki blok sağa sola gidip gelir.
+  kol18: { tur: 8 },
+  blok18: { tur: 5, enDarBosluk: 1.4 },
 } as const;
 
 // --- Görüntü (fizikle ilgisi yok)

@@ -1,3 +1,5 @@
+import { ZORLUK } from '../oyun/ayarlar';
+
 // Örnek deliklerin ölçüleri (Kemal, 18 Kasım 2026: "pistler gerçek boyutlarda olsun").
 // Birim metre; 3B Dirlik Stadı modeli de metreyle çizilmiş (1 birim = 1 m).
 // Kaynağı olan sayı kaynağıyla yazıldı; kaynağı olmayan her değer DENEME (Kemal onaylamadı).
@@ -253,7 +255,8 @@ export const DENEME = {
   bankTabanYukseklik: 0.05, // ayak tabanının yerden yüksekliği (top 4,27 cm; üstünden geçmez)
   bankAralik: 0.9, // iki bankın arası: topun duvardan sekebildiği açık yer
   // Zorluk (Kemal, 19 Kasım 2026: "bazı delikler fazla kolay görünüyor"). Hepsi DENEME.
-  huniKapiAraligi: 0.3, // 1. delik: deliğin önündeki iki hunilik kapının iç aralığı
+  huniKapiAraligi: ZORLUK.delik1HuniKapisi, // 1. delik: deliğin önündeki iki hunilik kapının iç aralığı (19 Kasım 0,30; 5 Aralık
+  // zorluk ince ayarı: src/oyun/ayarlar.ts → ZORLUK)
   kosePahDar: 0.6, // 4. delik: pist 0,90 m'ye inince eğik kenarın iki yana boyu
   koridorCepBoy: 2.2, // 9. delik: tribünün köşesinden sonraki cebin boyu (x) ve derinliği (z)
   koridorCepDerinlik: 1.4,

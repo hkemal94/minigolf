@@ -1,5 +1,6 @@
 import type { MetinAnahtari } from '../metinler';
 import { IFAB, WMF, MODEL, DENEME, ESYA, KARAR, TOP_YARICAP } from './olculer';
+import { ZORLUK } from '../oyun/ayarlar';
 
 // YENİ DİLLE DELİKLER (öneri; Kemal, 18 Kasım 2026): önce üç örnek (3, 7, 14), sonra adım adım öbürleri
 // (tasarım belgesi 4.9). Adım 1: 1, 2, 4, 5 (saha, çim). Adım 2: 6, 8, 9 (açık tribünün önü, köprü, koridor).
@@ -621,8 +622,14 @@ const kopru: OrnekDelik = {
     { y: KOPRU.y0, noktalar: [[bas8[0] - DENEME.baslangicPayi, zArkaIc], [bas8[0] - DENEME.baslangicPayi, zArkaIc + OLUK]] },
     // Köprünün ağzındaki 45° köşe: oluktan gelen topu köprüye çevirir.
     { y: KOPRU.y0, noktalar: [[kopruOrta - OLUK / 2, zArkaIc + OLUK], [kopruOrta + OLUK / 2, zArkaIc], [KOPRU.x1, zArkaIc]] },
-    // Duvarın üstündeki sahanlık: üç yanı kenarlı (arkası zeytinlik).
-    { y: KOPRU.y1, noktalar: [[KOPRU.x0, zTasIc], [KOPRU.x0, zTasDis], [KOPRU.x1, zTasDis], [KOPRU.x1, zTasIc]] },
+    // Duvarın üstündeki sahanlık: üç yanı kenarlı (arkası zeytinlik). Zorluk ince ayarı (5 Aralık 2026; src/oyun/ayarlar.ts →
+    // ZORLUK.delik8 'arkaKenarYok'): arka kenar yok, yalnız iki yanı kenarlı; sahanlığı aşan top duvarın arkasına düşer.
+    ...(ZORLUK.delik8 === 'arkaKenarYok'
+      ? [
+          { y: KOPRU.y1, noktalar: [[KOPRU.x0, zTasIc], [KOPRU.x0, zTasDis]] as N2[] },
+          { y: KOPRU.y1, noktalar: [[KOPRU.x1, zTasDis], [KOPRU.x1, zTasIc]] as N2[] },
+        ]
+      : [{ y: KOPRU.y1, noktalar: [[KOPRU.x0, zTasIc], [KOPRU.x0, zTasDis], [KOPRU.x1, zTasDis], [KOPRU.x1, zTasIc]] as N2[] }]),
   ],
   acikKenarlar: [
     [[KOPRU.x0, zArkaDis], [KOPRU.x0, zTasIc]],

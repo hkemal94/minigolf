@@ -119,3 +119,7 @@
 .mn-dil { flex: none; display: flex; gap: 6px; }
 .mn-dil-dugme { min-height: 30px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--lacivert); background: transparent; color: var(--lacivert); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
 .mn-dil-dugme.secili { background: var(--lacivert); color: var(--krem); }
+
+/* Kaldığı yerden devam (5 Aralık 2026): "Baştan başla" ve "Delik seç" yan yana */
+.mn-iki-dugme { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: none; }
+.mn-iki-dugme .hap { font-size: 13.5px; gap: 6px; padding-left: 8px; padding-right: 8px; }

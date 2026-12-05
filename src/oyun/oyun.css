@@ -179,3 +179,7 @@
 .oy-pul-kazanildi .pul.buyuk { width: 38px; }
 .oy-pul-kazanildi > div { display: flex; flex-direction: column; font-size: 11px; line-height: 1.3; }
 .oy-pul-kazanildi b { font-size: 12px; }
+
+/* Geri al (5 Aralık 2026): Deliğe bak'ın yanında; kullanılamazken soluk */
+.oy-arac { gap: 8px; }
+.oy-dugme-kucuk:disabled { opacity: 0.45; cursor: default; }

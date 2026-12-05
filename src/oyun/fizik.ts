@@ -28,6 +28,16 @@ export type Kutu = {
   // Eğik üst yüz (köprü): üst yüzün yüksekliği y1 + egim × (kutunun kendi z ekseninde merkeze uzaklık).
   // Yalnız üst yüzle değer; kenarları açıktır (yandan düşen top aşağı iner).
   egim?: number;
+  // Hareketli engel (15–18; src/oyun/hareketli.ts): o anki hızı. Kutu (ox, oz) çevresinde w (radyan/sn) döner ve
+  // (vx, vz) ile kayar; çarpma bu hıza göre hesaplanır (kapı topu iter, kol topa vurur).
+  hiz?: { vx: number; vz: number; w: number; ox: number; oz: number };
+};
+
+// Hareketli engeller: zamana bağlı kutular. kur(zaman) kutuların yerini ve hızını o ana getirir.
+export type Hareketli = {
+  zaman: number; // deliğin açılışından beri geçen süre (sn)
+  kutular: Kutu[]; // dunya.kutular içindeki hareketli kutular
+  kur: (zaman: number) => void;
 };
 
 export type Delik = { x: number; y: number; z: number; yaricap: number; derinlik: number };
@@ -40,6 +50,7 @@ export type Dunya = {
   icerde: (x: number, y: number, z: number) => boolean;
   // Top durduğunda pistte mi (koltuğun üstü gibi bir yerde durduysa dışarı sayılır).
   pistte: (x: number, y: number, z: number) => boolean;
+  hareketli?: Hareketli;
 };
 
 export type Top = {
@@ -56,10 +67,11 @@ export type Top = {
   sure: number; // bu vuruş kaç saniyedir sürüyor
   carpma: number; // bu vuruşta duvara, eşyaya çarpma sayısı
   enHizliCarpma: number; // son adımdaki en sert çarpmanın hızı (ses, titreşim için; şimdilik kullanılmıyor)
+  itildi: boolean; // duran top hareketli bir engelin çarpmasıyla yola çıktı (vuruş değil)
 };
 
 export const yeniTop = (x: number, y: number, z: number): Top => ({
-  x, y, z, vx: 0, vy: 0, vz: 0, duruyor: true, delikte: false, disarida: false, sakin: 0, sure: 0, carpma: 0, enHizliCarpma: 0,
+  x, y, z, vx: 0, vy: 0, vz: 0, duruyor: true, delikte: false, disarida: false, sakin: 0, sure: 0, carpma: 0, enHizliCarpma: 0, itildi: false,
 });
 
 // a → b arasında, verilen ende ve yükseklikte duvar.
@@ -93,10 +105,19 @@ export function rampa(x0: number, x1: number, z0: number, z1: number, yA: number
 }
 
 // Topu değme noktasından dışarı iter, hızını düzeltir. (nx, ny, nz): yüzeyden topa doğru birim yön.
-function degme(t: Top, nx: number, ny: number, nz: number, girme: number, sekme: number, surtunme: number): void {
+// (sx, sz): yüzeyin o noktadaki yatay hızı (hareketli engel; sabit yüzeyde 0). Hesap yüzeye göre yapılır.
+function degme(t: Top, nx: number, ny: number, nz: number, girme: number, sekme: number, surtunme: number, sx = 0, sz = 0): void {
   t.x += nx * girme;
   t.y += ny * girme;
   t.z += nz * girme;
+  if (sx !== 0 || sz !== 0) {
+    t.vx -= sx;
+    t.vz -= sz;
+    degme(t, nx, ny, nz, 0, sekme, surtunme);
+    t.vx += sx;
+    t.vz += sz;
+    return;
+  }
   const vn = t.vx * nx + t.vy * ny + t.vz * nz;
   if (vn >= 0) return;
   const e = -vn > FIZIK.sekmeEsigi ? sekme : 0;
@@ -252,7 +273,15 @@ export function adimAt(t: Top, d: Dunya, dt: number = FIZIK.adim): void {
     const nx = ex * k.cos - ez * k.sin;
     const nz = ex * k.sin + ez * k.cos;
     if (ey > 0.7) yerde = true;
-    degme(t, nx, ey, nz, girme, k.sekme, k.surtunme);
+    if (k.hiz) {
+      // Hareketli kutu: değme noktasının hızı = kayma + dönme (w × r).
+      const h = k.hiz;
+      const px = t.x - nx * R - h.ox;
+      const pz = t.z - nz * R - h.oz;
+      degme(t, nx, ey, nz, girme, k.sekme, k.surtunme, h.vx - h.w * pz, h.vz + h.w * px);
+    } else {
+      degme(t, nx, ey, nz, girme, k.sekme, k.surtunme);
+    }
   }
 
   if (!d.icerde(t.x, t.y, t.z)) {
@@ -286,10 +315,53 @@ export function vur(t: Top, yonX: number, yonZ: number, hiz: number): void {
   t.sakin = 0;
   t.sure = 0;
   t.carpma = 0;
+  t.itildi = false;
+}
+
+// Hareketli engellerin zamanını ilerletir (yoksa bir şey yapmaz).
+export function zamaniIlerlet(d: Dunya, dt: number = FIZIK.adim): void {
+  const h = d.hareketli;
+  if (!h) return;
+  h.zaman += dt;
+  h.kur(h.zaman);
+}
+
+// Duran top bir hareketli engelle çakışıyorsa yola çıkar (engel topu iter). Vuruş sayılmaz.
+export function hareketliItme(t: Top, d: Dunya): void {
+  const h = d.hareketli;
+  if (!h || !t.duruyor || t.delikte || t.disarida) return;
+  const R = d.topYaricap;
+  for (const k of h.kutular) {
+    const dx = t.x - k.cx;
+    const dz = t.z - k.cz;
+    if (t.y - R > k.y1 || t.y + R < k.y0) continue;
+    const lx = dx * k.cos + dz * k.sin;
+    const lz = -dx * k.sin + dz * k.cos;
+    const qx = lx > k.hx ? k.hx : lx < -k.hx ? -k.hx : lx;
+    const qz = lz > k.hz ? k.hz : lz < -k.hz ? -k.hz : lz;
+    // Yalnız gerçekten içine girince (topa dayanıp duran engel her adımda topu yeniden yola çıkarmasın).
+    if ((lx - qx) ** 2 + (lz - qz) ** 2 < (R * 0.98) ** 2) {
+      t.duruyor = false;
+      t.sakin = 0;
+      t.sure = 0;
+      t.itildi = true;
+      return;
+    }
+  }
 }
 
 // Top durana, deliğe düşene ya da dışarı çıkana kadar hesaplar (deneme ve arama için). Süre sınırı saniye.
+// Hareketli engeller hesap boyunca kendi zamanlarıyla döner; bitince bugünkü yerlerine geri konur.
 export function durana(t: Top, d: Dunya, sinir = 30): void {
   const n = Math.ceil(sinir / FIZIK.adim);
-  for (let i = 0; i < n && !t.duruyor && !t.disarida; i++) adimAt(t, d);
+  const h = d.hareketli;
+  const z0 = h ? h.zaman : 0;
+  for (let i = 0; i < n && !t.duruyor && !t.disarida; i++) {
+    if (h) zamaniIlerlet(d);
+    adimAt(t, d);
+  }
+  if (h) {
+    h.zaman = z0;
+    h.kur(z0);
+  }
 }

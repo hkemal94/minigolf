@@ -5,6 +5,31 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Stadyum Turu cilası (5 Aralık 2026; öneri, `ajans/stadyum-cila`)
+
+Kemal (5 Aralık): cila listesinde "Hepsi; son hâlinde bazı çıkaracağım şeyler olacak". Üç kalem, üç ayrı commit; her yeni davranış
+`src/oyun/ayarlar.ts`'ten tek satırla kapatılır (`CILA`, `ZORLUK`). Ayrıntı ve ölçümler: tasarım belgesi 6.4 "Stadyum cilası".
+**Ekranda:**
+- **Kaldığı yerden devam:** yarım kalan tur telefonda saklanır. Ana ekranda büyük düğme **Devam et** ("Kaldığın yerden · delik 7 ·
+  17 vuruş"), altında **Baştan başla** ve **Delik seç**; tur kartında "Kaldığın yer: delik 7". Turlar'da da **Devam et**. Açınca aynı
+  delik, aynı vuruşlar, top durduğu yerde.
+- **Geri al:** oyunda "Deliğe bak"ın yanında; vuruştan sonra top durunca açılır. Top son vuruşun yerine döner, geri alınan vuruş sayılı
+  kalır (Kemal, 19 Kasım: +1). O delikte Tertemiz rozeti gelmez (DENEME).
+- **Hareketli engeller:** 15'te kapı açılıp kapanır; 16'da blok pistin enine gidip gelir; 17'de kol çeyrek tur dönüp bekler; 18'de iki
+  kanatlı kol yavaş döner, deliğin önündeki blok sağa sola gider. Süreler DENEME (`HAREKETLI`). Engel duran topu iterse vuruş sayılmaz.
+- **Zorluk ince ayarı:** 8'de sahanlığın arka kenarı kalktı (hızlı top duvarın arkasına düşer, +1); 1'de huni kapısı 0,30'dan 0,40 m'ye
+  genişledi. Bot ölçümüne göre (belge 6.4); 2, 4, 6, 9 değişmedi.
+**Denendi:** `npm run build` temiz; bot tarayıcıda 390 × 844 dokunmatik: geri al, sayfa yenilendikten sonra devam, Turlar'da devam, bitmiş
+kayıtla tur sonu, baştan başla; 15–18'in hareketi ekran görüntüleriyle. **Gerçek telefonda denenmedi**; hareketli deliklerde tarayıcıda
+baştan sona oynanmadı (yalnız fizik hesabında). Yeni sorular belgenin 7. bölümünde (geri alın sayılışı, Tertemiz, süreler, 9. delik).
+
+## 2. tur: Deniz Feneri ve Fener Burnu (5 Aralık 2026; karar: Kemal)
+
+Kemal (5 Aralık): **2. tur Deniz Feneri ve Fener Burnu**; **Nisan, Mayıs, Haziran 2027'nin ayın turu yalnız Fener turu** (kilidi açmayan
+oyuncu o ayların pulunu sonradan alır). Belgede 3.1 ve 9. bölüm. Oyunda henüz kod yok. Tur çizilince yapılacaklar: kilitli kartta yer adı
+(`src/oyun/turlar.ts`, ikinci tur), `AYIN_TURU`'na Nisan–Haziran 2027 (`src/pul/kazanma.ts`), delik planı (önce künye ve viki yeniden
+okunur; fenerin içinin biçimi künyede yok, Kemal'e sorulur). Turun adı [Kemal].
+
 ## Gizli deneme anahtarı (5 Aralık 2026; öneri, `ajans/deneme-anahtari`)
 
 Kemal (5 Aralık, telefon haftası): "deneme sürecinde bana tüm bölümler açık olsun, ben olduğumu anla"; seçimi gizli deneme anahtarı,
@@ -391,16 +416,20 @@ oynanır"); gerçek telefonda denenmedi.
    29 Kasım: yeni dille çizilen on delik oynanıyor, ana ekran ve delik listesiyle (yukarıda "Ana ekran ve on delik").
    10 ve 11 de oynanır (öneri, PR #17): on iki delik.
    Kemal telefonda dener; DENEME değerleri (güç sınırı, çimin hızı, sekme, kamera, dışarı çıkma kuralı) onun
-   denemesinden sonra ayarlanır. Eksik kalan: geri al, kaldığı yerden devam.
+   denemesinden sonra ayarlanır. ~~Eksik kalan: geri al, kaldığı yerden devam.~~ İkisi de geldi (5 Aralık; öneri, `ajans/stadyum-cila`).
    Par, yıldız eşikleri ve rozetler karara bağlandı (Kemal, 19 Kasım; PR #14); rozetlerin adları [Kemal]. Kutlama ve
    kuşların sayıları DENEME. Uzaktaki insanlar bir müddet kapalı; ileride dönülür.
-5. ~~Sonraki delikler oynanışa~~ 18 deliğin hepsi oynanır (PR #19). Sırada **hareketli engeller**: 15 kapı, 16 kayan blok,
-   17 ve 18 dönen kol (bugün sabit hâlleri duruyor; 15 yarı açık). Sıra: Kemal denedikten sonra tek tek, 15, 16, 17, 18 (karar, 1 Aralık). Ardından bir kez baştan sona oynama (4.6).
+5. ~~Sonraki delikler oynanışa~~ 18 deliğin hepsi oynanır (PR #19). ~~Sırada **hareketli engeller**: 15 kapı, 16 kayan blok,
+   17 ve 18 dönen kol (bugün sabit hâlleri duruyor; 15 yarı açık).~~ Hareketli engeller geldi (5 Aralık; öneri, `ajans/stadyum-cila`;
+   Kemal "hepsi" dedi, tek tek değil hepsi birden; her biri ayrı kapatılır). Ardından bir kez baştan sona oynama (4.6).
+6. **Kemal'in telefon denemesi** (Stadyum cilasından sonra): tam tur, kaldığı yerden devam, geri al, hareketli engellerin süreleri;
+   çıkarılacaklar `src/oyun/ayarlar.ts`'ten kapatılır (`CILA`, `ZORLUK`).
+7. **2. tur (Fener):** delik planı (Oyun Tasarımcısı), sonra oynanır delikler; Nisan 2027'nin ayın turu.
 
 ## Sona kalanlar
 
 - Dokuların sıkıştırılmış biçimi (KTX2): telefonda doku belleğini azaltır; bu adımda araç yoktu, WebP kullanıldı.
-- Hareketli engeller (engeller içinde en son).
+- ~~Hareketli engeller (engeller içinde en son).~~ Geldi (5 Aralık; öneri, `ajans/stadyum-cila`).
 - ~~Görsel dil: İllüstratör 2–3 deneme.~~ Karar (Kemal, 19 Kasım): dokulu gerçekçi; prototipte uygulandı (yukarıda).
 - Ayın turu ve pul (takvim ayı; geçen ayın turu sonradan bitirilebilir). Stadyum turu Ocak 2027'nin
   ayın turu; ileride Ocak'a başka bir şey alınırsa Mart'a kayabilir.
@@ -409,6 +438,8 @@ oynanır"); gerçek telefonda denenmedi.
 - Yayından önce: gizli deneme anahtarı (Sürüm satırına 7 dokunuş, `DENEME_KODU`) mağaza sürümünden önce kalkar.
 
 ## Bitenler
+
+- 2. turun yeri ve Nisan–Haziran 2027'nin ayın turu kararı (Kemal, 5 Aralık): Deniz Feneri ve Fener Burnu.
 
 - Engel şeffaflığı ve uzak kamera (19 Kasım, PR #13 birleşti).
 - Par, yıldız, kutlama, ortam, rozetler (19 Kasım, PR #12 birleşti).
