@@ -1,5 +1,6 @@
 import type { MetinAnahtari } from '../metinler';
 import { PUAN } from './ayarlar';
+import { denemeAcikMi } from './deneme';
 
 // TURLAR VE KİLİT KURALI (Kemal, 1 Aralık 2026). 3B koddan bağımsız: ana ekran bunun için 3B yüklemez.
 // Kural (Kemal'in kararı): kilitli tur, önceki tur BİTİNCE ve önceki turda belli bir YILDIZ sayısına ulaşınca açılır;
@@ -63,6 +64,7 @@ export function turBittiYaz(kimlik: string, yildiz: number): void {
 // Kural: ilk tur hep açık; öbürü önceki tur bitmiş VE önceki turda en az KILIT.yildiz yıldız varsa açık.
 export function kosulTamam(sira: number, oku: (kimlik: string) => TurKaydi = turKaydiOku): boolean {
   if (sira <= 0) return true;
+  if (denemeAcikMi()) return true; // gizli deneme anahtarı (src/oyun/deneme.ts): yıldız kilidi açık
   const onceki = oku(TURLAR[sira - 1].kimlik);
   return onceki.bitti && onceki.enIyiYildiz >= KILIT.yildiz;
 }

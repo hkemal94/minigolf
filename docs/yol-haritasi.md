@@ -5,6 +5,16 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Gizli deneme anahtarı (5 Aralık 2026; öneri, `ajans/deneme-anahtari`)
+
+Kemal (5 Aralık, telefon haftası): "deneme sürecinde bana tüm bölümler açık olsun, ben olduğumu anla"; seçimi gizli deneme anahtarı,
+dört oyunda aynı (belge, Kararların geçmişi). **Ekranda:** Ayarlar'daki "Sürüm · Deneme sürümü" satırına 7 kez art arda dokununca küçük
+"Deneme kodu" penceresi açılır (Vazgeç · Aç; yanlışta "Kod yanlış."). Doğru kodla o telefon deneme olur ve hatırlanır; Ayarlar'da
+"Deneme modu açık · Kapat" satırı görünür. Deneme modunda turların 30 yıldız kilidi açık sayılır; bugün yalnız Stadyum Turu'nun
+delikleri olduğu için öbür üç tur yine oynanmaz, kartlarında "Deneme modu: delikleri henüz yok" yazar. 18 delik zaten açıktı. Yıldız,
+tur sonucu, pul normal işler. Kod tek yerde (`src/oyun/ayarlar.ts` → `DENEME_KODU`, DENEME). **Denendi:** `npm run build` temiz; bot
+tarayıcıda 390 × 844'te 7 dokunuş, yanlış kod, doğru kod, yenilemeden sonra hatırlanma ve Turlar ekranı. Gerçek telefonda denenmedi.
+
 ## Pul koleksiyonu (5 Aralık 2026; öneri, `ajans/pul-koleksiyonu`)
 
 Kemal'in kararları (5 Aralık): pul, **ayın turu baştan sona bitince o ayın pulu** olarak gelir; geçen ayın turu sonradan da bitirilip
@@ -383,6 +393,7 @@ oynanır"); gerçek telefonda denenmedi.
   ayın turu; ileride Ocak'a başka bir şey alınırsa Mart'a kayabilir.
 - Imperial uzun turu.
 - Telefon uygulaması; reklam ve reklamsız paket yalnız orada.
+- Yayından önce: gizli deneme anahtarı (Sürüm satırına 7 dokunuş, `DENEME_KODU`) mağaza sürümünden önce kalkar.
 
 ## Bitenler
 

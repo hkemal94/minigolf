@@ -38,6 +38,12 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **5 Aralık (Kemal; kesin): gizli deneme anahtarı** (telefon haftası: "deneme sürecinde bana tüm bölümler açık olsun, ben olduğumu
+  anla"; dört oyunda aynı). Ayarlar'daki **Sürüm** satırına 7 kez art arda dokununca (dokunuşlar arası en çok 1,5 sn) küçük **Deneme
+  kodu** penceresi açılır; doğru 4 haneli kodla o telefon "deneme" olur (telefonda hatırlanır), Ayarlar'da "Deneme modu açık · Kapat"
+  satırı görünür. Deneme modunda turların yıldız kilidi (3.1) açık sayılır; delikleri henüz olmayan turlar yine oynanmaz, kartlarında
+  "Deneme modu: delikleri henüz yok" yazar. Yıldız, tur sonucu, pul normal işler (kilit açmak ilerlemeyi doldurmaz). Kod tek yerde:
+  `src/oyun/ayarlar.ts` → `DENEME_KODU` (DENEME). Mağaza sürümünden önce kalkar. Öneri `ajans/deneme-anahtari`.
 - **5 Aralık (Kemal; kesin): pul koleksiyonu.** (1) Pul, ayın turu baştan sona bitince o ayın pulu olarak gelir; geçen ayın
   turu sonradan da bitirilip pulu alınabilir. (2) Şimdilik tek tur Stadyum Turu: **Ocak, Şubat, Mart 2027**'nin üçünde de ayın
   turu o; çeyreğin büyük pulu üç ay tamamlanınca. (3) Ocak 2027'den önce (bugünkü web denemesinde) pul ekranı "Ocak 2027'de

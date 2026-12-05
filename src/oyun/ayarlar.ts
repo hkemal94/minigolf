@@ -284,3 +284,7 @@ export const ORTAM = {
   dusukKus: 2,
   dusukInsan: 3,
 } as const;
+
+// --- Gizli deneme anahtarı (Kemal, 5 Aralık 2026): Ayarlar'daki sürüm satırına 7 kez dokununca sorulan kod
+// (src/oyun/deneme.ts). Dört oyunda aynı. DENEME: mağaza sürümünden önce kalkar (yol haritası, "Yayından önce").
+export const DENEME_KODU = '4815'; // DENEME

@@ -7,6 +7,7 @@ import { PUAN } from '../oyun/ayarlar';
 import { RozetSimgesi } from '../oyun/RozetSimgesi';
 import { KILIT, TURLAR, kosulTamam, turAcik, turEnCokYildiz, turKaydiOku } from '../oyun/turlar';
 import { AyarSecenekleri } from '../oyun/AyarSecenekleri';
+import { denemeAcikMi, denemeAyarla, denemeKoduDene, surumDokunusu } from '../oyun/deneme';
 import { halkaOku, halkaYaz, kolayOku, kolayYaz } from '../oyun/oyuncuAyarlari';
 import type { OyunModu } from '../oyun/Oyun';
 import { Logo } from '../marka/Logo';
@@ -249,7 +250,9 @@ function Turlar({ oyna, git }: { oyna: () => void; git: (s: Sekme) => void }) {
                 </span>
                 <div>
                   <div className="mn-kilitli-ad">{t.yer ? m(t.yer) : m('maket.turlar.kilitli')}</div>
-                  <div className="mn-kilitli-not">{m('maket.turlar.kilitNot', KILIT.yildiz)}</div>
+                  <div className="mn-kilitli-not">
+                    {kosulTamam(i) && denemeAcikMi() ? m('deneme.hazirDegil') : m('maket.turlar.kilitNot', KILIT.yildiz)}
+                  </div>
                 </div>
                 <span className="mn-etiket koyu soluk">{m('maket.tur.delik')}</span>
               </div>
@@ -339,6 +342,8 @@ function Ayarlar({ git }: { git: (s: Sekme) => void }) {
   const [halkaRengi, setHalkaRengi] = useState(halkaOku);
   useEffect(() => kolayYaz(kolay), [kolay]);
   useEffect(() => halkaYaz(halkaRengi), [halkaRengi]);
+  const [deneme, setDeneme] = useState(denemeAcikMi);
+  const [kodAcik, setKodAcik] = useState(false);
   const tarif: MetinAnahtari[] = ['oyna.ipucu', 'oyna.ipucuKamera', 'menu.tarifIkiParmak', 'oyna.iptalIpucu', 'menu.tarifDisari'];
   return (
     <div className="mn-ekran" data-deneme="ayarlar">
@@ -377,16 +382,91 @@ function Ayarlar({ git }: { git: (s: Sekme) => void }) {
             ))}
           </div>
         </div>
-        <div className="mn-kart mn-surum-kart">
+        {/* Sürüm satırı; 7 kez art arda dokununca gizli deneme kodu penceresi (Kemal, 5 Aralık 2026; src/oyun/deneme.ts) */}
+        <div
+          className="mn-kart mn-surum-kart"
+          data-deneme="surum-satiri"
+          onClick={() => {
+            if (surumDokunusu() && !deneme) setKodAcik(true);
+          }}
+        >
           <span>{m('menu.surum')}</span>
           <b>{m('ust.surum')}</b>
         </div>
+        {deneme && (
+          <div className="mn-kart mn-surum-kart mn-deneme-satir" data-deneme="deneme-acik">
+            <span>{m('deneme.acik')}</span>
+            <button
+              type="button"
+              className="hap hap-kucuk hap-cizgili"
+              onClick={() => {
+                denemeAyarla(false);
+                setDeneme(false);
+              }}
+            >
+              {m('deneme.kapat')}
+            </button>
+          </div>
+        )}
         <div className="mn-vitrin acik">
           <Suspense fallback={<div className="mn-yukleniyor">{m('maket.yukleniyor')}</div>}>
             <Vitrin zoom={2.0} />
           </Suspense>
         </div>
         <AltMenu secili="ayarlar" git={git} />
+      </div>
+      {kodAcik && (
+        <DenemeKodu
+          kapat={() => setKodAcik(false)}
+          acildi={() => {
+            setKodAcik(false);
+            setDeneme(true);
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+// Gizli deneme anahtarının küçük kod penceresi: 4 haneli kod; doğruysa bu telefon deneme olur.
+function DenemeKodu({ kapat, acildi }: { kapat: () => void; acildi: () => void }) {
+  const [kod, setKod] = useState('');
+  const [yanlis, setYanlis] = useState(false);
+  const dene = () => {
+    if (denemeKoduDene(kod)) acildi();
+    else {
+      setYanlis(true);
+      setKod('');
+    }
+  };
+  return (
+    <div className="mn-deneme-ortu" onClick={kapat}>
+      <div className="mn-kart mn-deneme-kutu" role="dialog" aria-label={m('deneme.kodBaslik')} onClick={(e) => e.stopPropagation()} data-deneme="deneme-kodu">
+        <div className="mn-kutu-baslik">{m('deneme.kodBaslik')}</div>
+        <div className="mn-bilgi-not">{m('deneme.kodNot')}</div>
+        <input
+          className="mn-deneme-giris"
+          type="password"
+          inputMode="numeric"
+          maxLength={4}
+          autoComplete="off"
+          autoFocus
+          aria-label={m('deneme.kodBaslik')}
+          value={kod}
+          onChange={(e) => setKod(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') dene();
+          }}
+        />
+        <div className="mn-deneme-hata">{yanlis ? m('deneme.yanlis') : ''}</div>
+        <div className="mn-deneme-dugmeler">
+          <button type="button" className="hap hap-kucuk hap-cizgili" onClick={kapat}>
+            {m('deneme.vazgec')}
+          </button>
+          <button type="button" className="hap hap-kucuk" onClick={dene}>
+            {m('deneme.ac')}
+          </button>
+        </div>
       </div>
     </div>
   );
