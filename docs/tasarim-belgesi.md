@@ -38,6 +38,12 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **5 Aralık (Kemal; kesin): gizli deneme anahtarı** (telefon haftası: "deneme sürecinde bana tüm bölümler açık olsun, ben olduğumu
+  anla"; dört oyunda aynı). Ayarlar'daki **Sürüm** satırına 7 kez art arda dokununca (dokunuşlar arası en çok 1,5 sn) küçük **Deneme
+  kodu** penceresi açılır; doğru 4 haneli kodla o telefon "deneme" olur (telefonda hatırlanır), Ayarlar'da "Deneme modu açık · Kapat"
+  satırı görünür. Deneme modunda turların yıldız kilidi (3.1) açık sayılır; delikleri henüz olmayan turlar yine oynanmaz, kartlarında
+  "Deneme modu: delikleri henüz yok" yazar. Yıldız, tur sonucu, pul normal işler (kilit açmak ilerlemeyi doldurmaz). Kod tek yerde:
+  `src/oyun/ayarlar.ts` → `DENEME_KODU` (DENEME). Mağaza sürümünden önce kalkar. Öneri `ajans/deneme-anahtari`.
 - **5 Aralık (Kemal; kesin): dil seçimi.** "Minigolf'e dil seçimi ekle." Ayarlar'da **Türkçe / English** seçimi; seçim telefonda
   hatırlanır, ilk açılış Türkçe. Seçince bütün ekranlar o dile geçer. Uygulama: öneri `ajans/dil-secimi` (6.4'teki Ayarlar ekranı).
 - **5 Aralık (Kemal; kesin): pul koleksiyonu.** (1) Pul, ayın turu baştan sona bitince o ayın pulu olarak gelir; geçen ayın
