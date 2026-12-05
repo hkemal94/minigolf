@@ -1,5 +1,5 @@
 import { Fragment, Suspense, lazy, useEffect, useState } from 'react';
-import { m, type MetinAnahtari } from '../metinler';
+import { m, seciliDil, type MetinAnahtari } from '../metinler';
 import { ORNEK_DELIKLER } from '../maket/ornekDelikler';
 import { OYNANABILIR } from '../oyun/dunya';
 import { parDegeri } from '../oyun/puan';
@@ -12,12 +12,17 @@ import type { OyunModu } from '../oyun/Oyun';
 import { Logo } from '../marka/Logo';
 import { Simge } from '../marka/Simge';
 import { FlamaSekme, Kurdele, YildizRozet } from '../marka/Parcalar';
+import { KoleksiyonSayfasi, type PulYazilari } from '../pul/KoleksiyonSayfasi';
+import { acilisKurulumu } from '../pul/acilis';
+import { PUL_BASLANGIC } from '../pul/pullar';
+import { basladiMi, bugun, kazanilanAylar, pulDenemesi } from '../pul/kazanma';
+import { ayinCeyregi, ceyreginAylari, ayAnahtari, type PulDurumu } from '../pul/seri';
 import './menu.css';
 
 // ANA EKRAN VE MENÜ (Kemal, 29 Kasım 2026: "ben sadece 3 delikte oynayabiliyorum ve bir menü yapısı yok").
 // Maketteki ana ekran (?maket=ana-ekran) gerçek ekran oldu: oyunun adı yer tutucu, 3B stat vitrini, tur kartı,
 // "Oyna" (tur baştan, delik sırasıyla) ve "Delik seç" (tek delik), alt menü: Oyna, Turlar, Pullar, Ayarlar.
-// Turlar ve Pullar maketteki hâliyle yer tutucu. 3B kodu (vitrin, oyun) ayrı yüklenir.
+// Turlar maketteki hâliyle; Pullar pul koleksiyonu (5 Aralık 2026, src/pul/). 3B kodu (vitrin, oyun) ayrı yüklenir.
 // MARKA KİTİ (1 Aralık 2026, Kemal: "Bunu oyuna uygulat bakalım"): yalnız görünüm. Ana ekran kitin telefon sayfasına
 // (07) yakın: krem zemin, çift çizgili çerçeve, yazı logosu, hap düğmeler, alt menü flama sekmeler. Öbür ekranlarda
 // başlık kurdele. İkonlar ve parçalar src/marka/; renkler tek yerde (src/marka/tema.ts). Yazı Poppins (Kemal, 1 Aralık).
@@ -140,7 +145,7 @@ function AnaEkran({ oyna, git }: { oyna: () => void; git: (s: Sekme) => void }) 
             <Simge ad="pullar" boy={22} kalinlik={1.5} />
             <div>
               <div className="mn-kutu-baslik">{m('maket.ana.pullar')}</div>
-              <div className="mn-kutu-deger">{m('maket.ana.pullarDeger')}</div>
+              <div className="mn-kutu-deger" data-deneme="pul-kutu">{pulKutuDegeri()}</div>
             </div>
           </button>
         </div>
@@ -257,34 +262,60 @@ function Turlar({ oyna, git }: { oyna: () => void; git: (s: Sekme) => void }) {
   );
 }
 
-// d) Pullar: yer tutucu. Ortak pul koleksiyonu kararı (Kemal, 15 Kasım): her ay bir pul, üçü toplanınca büyük 4. pul.
+// Pul yazıları: ay adları seçili dilde (Türkçe / İngilizce).
+const yerelAd = () => (seciliDil() === 'en' ? 'en-GB' : 'tr-TR');
+const ayAdi = (ay: number) => new Date(2027, ay - 1, 1).toLocaleDateString(yerelAd(), { month: 'long' });
+const durumAdi = (d: PulDurumu) => m(`pul.durum.${d}` as MetinAnahtari);
+const PUL_YAZILARI: PulYazilari = {
+  yil: (yil) => String(yil),
+  ceyrek: (yil, ilk, son) => m('pul.ceyrek', ayAdi(ilk), ayAdi(son), yil),
+  ayEtiketi: (yil, ay, d) => m('pul.ayEtiketi', ayAdi(ay), yil, durumAdi(d)),
+  buyukEtiketi: (yil, c, d) => m('pul.buyukEtiketi', c, yil, durumAdi(d)),
+  ayAdi,
+  sayac: (ayPulu, buyukPul) => m('pul.sayac', ayPulu, buyukPul),
+};
+
+// Ana ekrandaki Pullar kutusu: başlamadıysa başlangıç ayı; başladıysa bu çeyrekte kazanılan aylık pul "N / 3".
+function pulKutuDegeri(): string {
+  const gun = bugun();
+  if (!basladiMi(gun)) return m('pul.kutuBaslamadi');
+  const yil = Number(gun.slice(0, 4));
+  const aylar = ceyreginAylari(ayinCeyregi(Number(gun.slice(5, 7)))).map((a) => ayAnahtari(yil, a));
+  const kazanilan = kazanilanAylar();
+  return m('pul.kutuDeger', aylar.filter((a) => kazanilan.includes(a)).length, 3);
+}
+
+// d) Pullar: pul koleksiyonu (Kemal, 15 Kasım ve 5 Aralık 2026; ortak düzen kart oyunundaki gibi). Her ay bir pul,
+// çeyreğin üç pulu toplanınca büyük 4. pul. Ocak 2027'den önce sayfa "Ocak 2027'de başlıyor" der, pullar soluk ve kilitli.
 function Pullar({ git }: { git: (s: Sekme) => void }) {
+  const gun = bugun();
+  const kazanilan = kazanilanAylar();
+  acilisKurulumu(kazanilan); // açılış yalnız bundan sonra kazanılan pulda (acilis.ts)
+  const deneme = pulDenemesi();
   return (
     <div className="mn-ekran" data-deneme="pullar">
       <div className="mn-cerceve cift-cerceve">
         <BaslikSerit baslik={m('maket.menu.pullar')} alt={m('menu.pullarAlt')} geri={() => git('ana')} />
+        {!basladiMi(gun) && (
+          <div className="mn-pul-basliyor" data-deneme="pul-baslamadi">
+            {m('pul.baslamadi')}
+          </div>
+        )}
         <div className="mn-pul-alan">
-          <div className="mn-pul-izgara">
-            {[0, 1, 2].map((i) => (
-              <div key={i} className="mn-pul">
-                <div className="mn-pul-ic">{m('maket.sonu.pulYer')}</div>
-              </div>
-            ))}
-            <div className="mn-pul buyuk">
-              <div className="mn-pul-ic">{m('menu.buyukPul')}</div>
-            </div>
-          </div>
-          <div className="mn-pul-sayi">
-            <span>{m('maket.sonu.pul')}</span>
-            <b>{m('maket.ana.pullarDeger')}</b>
-          </div>
+          <KoleksiyonSayfasi kazanilanAylar={kazanilan} bugun={gun} ilkYil={Number(PUL_BASLANGIC.slice(0, 4))} yazilar={PUL_YAZILARI} />
         </div>
         <div className="mn-bilgi-kutu">
           <div className="mn-kutu-baslik">{m('maket.ana.ayinTuru')}</div>
-          <div className="mn-bilgi-deger">{m('maket.ana.ayinTuruDeger')}</div>
+          <div className="mn-bilgi-deger">{m('pul.ayinTuruDeger', m('maket.tur.ad'))}</div>
           <div className="mn-bilgi-not">{m('menu.pulNotu')}</div>
+          <div className="mn-bilgi-not">{m('pul.gecmisAy')}</div>
         </div>
-        <div className="mn-not">{m('menu.pulYerTutucu')}</div>
+        {deneme && (
+          // DENEME: sahte tarih açıkken görünür (kazanma.ts)
+          <div className="mn-not mn-pul-deneme" data-deneme="pul-deneme">
+            {m('pul.deneme', deneme)}
+          </div>
+        )}
         <AltMenu secili="pullar" git={git} />
       </div>
     </div>

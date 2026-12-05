@@ -5,6 +5,29 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Pul koleksiyonu (5 Aralık 2026; öneri, `ajans/pul-koleksiyonu`)
+
+Kemal'in kararları (5 Aralık): pul, **ayın turu baştan sona bitince o ayın pulu** olarak gelir; geçen ayın turu sonradan da bitirilip
+pulu alınabilir. Şimdilik tek tur Stadyum Turu: **Ocak, Şubat, Mart 2027**'nin üçünde de ayın turu o; çeyreğin büyük pulu üç ay
+tamamlanınca. Ocak 2027'den önce pul ekranı "Ocak 2027'de başlıyor" der, pullar soluk durur.
+**Ekranda:** alt menü → **Pullar** yer tutucu değil, pul koleksiyonu (kart oyunundaki düzen: 2027 yılı, her çeyrek bir satırda üç aylık
+pul ve büyük pul, altında ayların adı; kazanılmamış pul soluk, gelecek aylar kilitli). Üstte "N aylık pul · N büyük pul"; altta ayın turu
+(Stadyum Turu · Ocak, Şubat, Mart 2027) ve kural. Ana ekrandaki Pullar kutusu "– / 3" yerine başlamadan "Ocak 2027", sonra bu çeyreğin
+sayısı ("1 / 3"). Tur sonunda pul kazanılınca skor kartında küçük pul ve "Ocak 2027 pulu koleksiyona girdi." satırı (çeyrek tamamsa büyük
+pul da); pulun açılışı (soluktan renkliye, hafif büyüme) Pullar'da bir kez oynar. Kod: `src/pul/` (kart oyunundan kopya; `BENIOKU.md`).
+**Pul görselleri TASLAK:** Ocak, Şubat, Mart 2027 ve 1. çeyreğin büyük pulu Kems Ajans İllüstratör'ünün yapay zekâ taslağı (Cloudflare;
+**Kemal onaylamadı**; `docs/lisanslar.md`). Beğenilmeyen pul `src/pul/pullar.ts`'ten tek satır silinince yer tutucuya döner. Öbür
+ayların görseli yok (o ayların turu da yok).
+**DENEME:** `?pulDeneme=1` (sahte tarih 15 Ocak 2027) ya da `?pulDeneme=2027-02` yalnız o açılışta tarihi değiştirir; ekranın altında
+kiremit renkli "Deneme tarihi" yazar. Bir bitişin hangi ayın pulunu verdiği ajansın yorumu (önce bu ay, sonra en yakın geçmiş ay);
+Kemal'e soru (belge 7. bölüm). Oynanış değişmedi.
+**Denendi:** `npm run build` temiz; kazanma kuralı ayrı denemeyle (8 durum, hepsi tamam); bot tarayıcıda Pullar ekranını 390 × 844 ve
+360 × 640'ta açtı (başlamadı, Ocak kazanılmış, çeyrek tam), ana ekranın kutusu "1 / 3". TUR_SONU_NOTU
+**Denenmedi:** gerçek telefon; gerçek takvimle Ocak 2027'de pul kazanma (yalnız sahte tarihle). Küçük telefonda (360 × 640) yıl kutusu
+sığmaz, kendi içinde kayar.
+Görüntüler: `docs/ekranlar/pul-1-baslamadi.png`, `pul-2-ocak-kazanildi.png`, `pul-3-ceyrek-tam.png`, `pul-3b-kucuk-telefon.png`,
+`pul-5-ana-ekran.png`TUR_SONU_GORUNTU; `menu-4-pullar.png` yeni hâliyle. Önceki hâller `docs/galeri/eski/pul-oncesi/`.
+
 ## Kilit için 30 yıldız (1 Aralık 2026; öneri, `ajans/kilit-30-yildiz`)
 
 Kemal (1 Aralık): kilitli turu açmak için önceki turda gereken yıldız **30** (öneri 36'ydı; artık DENEME değil). Kodda tek sayı
