@@ -6,7 +6,7 @@ import { parDegeri } from '../oyun/puan';
 import { CILA, KURAL, PUAN } from '../oyun/ayarlar';
 import { yarimTurOku, yarimTurSil, type YarimTur } from '../oyun/kayit';
 import { RozetSimgesi } from '../oyun/RozetSimgesi';
-import { KILIT, TURLAR, kosulTamam, turAcik, turEnCokYildiz, turKaydiOku } from '../oyun/turlar';
+import { KILIT, TURLAR, kosulTamam, turAcik, turAdi, turEnCokYildiz, turKaydiOku } from '../oyun/turlar';
 import { AyarSecenekleri } from '../oyun/AyarSecenekleri';
 import { denemeAcikMi, denemeAyarla, denemeKoduDene, surumDokunusu } from '../oyun/deneme';
 import { halkaOku, halkaYaz, kolayOku, kolayYaz } from '../oyun/oyuncuAyarlari';
@@ -14,17 +14,17 @@ import type { OyunModu } from '../oyun/Oyun';
 import { Logo } from '../marka/Logo';
 import { Simge } from '../marka/Simge';
 import { FlamaSekme, Kurdele, YildizRozet } from '../marka/Parcalar';
-import { KoleksiyonSayfasi, type PulYazilari } from '../pul/KoleksiyonSayfasi';
+import { KoleksiyonSayfasi, type PulYazilari, type SeriTuru } from '../pul/KoleksiyonSayfasi';
 import { acilisKurulumu } from '../pul/acilis';
-import { PUL_BASLANGIC } from '../pul/pullar';
-import { basladiMi, bugun, kazanilanAylar, pulDenemesi } from '../pul/kazanma';
-import { ayinCeyregi, ceyreginAylari, ayAnahtari, type PulDurumu } from '../pul/seri';
+import { PUL_TURLARI } from '../pul/pullar';
+import { kazanilanPullar } from '../pul/kazanma';
+import { SERI_BOYU, kazanilanSayisi, type PulDurumu } from '../pul/seri';
 import './menu.css';
 
 // ANA EKRAN VE MENÜ (Kemal, 29 Kasım 2026: "ben sadece 3 delikte oynayabiliyorum ve bir menü yapısı yok").
 // Maketteki ana ekran (?maket=ana-ekran) gerçek ekran oldu: oyunun adı yer tutucu, 3B stat vitrini, tur kartı,
 // "Oyna" (tur baştan, delik sırasıyla) ve "Delik seç" (tek delik), alt menü: Oyna, Turlar, Pullar, Ayarlar.
-// Turlar maketteki hâliyle; Pullar pul koleksiyonu (5 Aralık 2026, src/pul/). 3B kodu (vitrin, oyun) ayrı yüklenir.
+// Turlar maketteki hâliyle; Pullar pul koleksiyonu (5 Aralık 2026, src/pul/; akşam: her tur kendi pul serisi, takvim yok). 3B kodu (vitrin, oyun) ayrı yüklenir.
 // MARKA KİTİ (1 Aralık 2026, Kemal: "Bunu oyuna uygulat bakalım"): yalnız görünüm. Ana ekran kitin telefon sayfasına
 // (07) yakın: krem zemin, çift çizgili çerçeve, yazı logosu, hap düğmeler, alt menü flama sekmeler. Öbür ekranlarda
 // başlık kurdele. İkonlar ve parçalar src/marka/; renkler tek yerde (src/marka/tema.ts). Yazı Poppins (Kemal, 1 Aralık).
@@ -160,13 +160,14 @@ function AnaEkran({ oyna, devam, bastan, git }: { oyna: () => void; devam: Yarim
           </button>
         )}
         <div className="mn-iki-kutu">
-          <div className="mn-kutu">
+          {/* Sıradaki pul (5 Aralık 2026 akşam; "Ayın turu" kutusunun yerine): serisi bitmemiş ilk tur */}
+          <button type="button" className="mn-kutu" onClick={() => git('pullar')}>
             <Simge ad="bayrak" boy={22} kalinlik={1.5} />
             <div>
-              <div className="mn-kutu-baslik">{m('maket.ana.ayinTuru')}</div>
-              <div className="mn-kutu-deger">{m('maket.ana.ayinTuruDeger')}</div>
+              <div className="mn-kutu-baslik">{m('pul.siradaki')}</div>
+              <div className="mn-kutu-deger" data-deneme="siradaki-pul">{siradakiSeri()?.ad ?? m('pul.seriTamam')}</div>
             </div>
-          </div>
+          </button>
           <button type="button" className="mn-kutu" onClick={() => git('pullar')}>
             <Simge ad="pullar" boy={22} kalinlik={1.5} />
             <div>
@@ -245,7 +246,10 @@ function Turlar({ oyna, devam, git }: { oyna: () => void; devam: YarimTur | null
             <Suspense fallback={<div className="mn-yukleniyor koyu">{m('maket.yukleniyor')}</div>}>
               <Vitrin zoom={2.45} />
             </Suspense>
-            <span className="mn-etiket mn-etiket-ust">{m('maket.turlar.ayin')}</span>
+            {/* Turun pul serisi (5 Aralık 2026 akşam; "Ayın turu: Ocak 2027" yerine) */}
+            <span className="mn-etiket mn-etiket-ust" data-deneme="tur-pul">
+              {m('pul.turDurumu', kazanilanSayisi(stadyum.kimlik, kazanilanPullar()), SERI_BOYU)}
+            </span>
           </div>
           <div className="mn-tur-bilgi">
             <div>
@@ -290,60 +294,57 @@ function Turlar({ oyna, devam, git }: { oyna: () => void; devam: YarimTur | null
   );
 }
 
-// Pul yazıları: ay adları seçili dilde (Türkçe / İngilizce).
-const yerelAd = () => (seciliDil() === 'en' ? 'en-GB' : 'tr-TR');
-const ayAdi = (ay: number) => new Date(2027, ay - 1, 1).toLocaleDateString(yerelAd(), { month: 'long' });
+// Pul yazıları (seçili dilde). Takvim yok: her tur kendi serisi (5 Aralık 2026 akşam).
 const durumAdi = (d: PulDurumu) => m(`pul.durum.${d}` as MetinAnahtari);
 const PUL_YAZILARI: PulYazilari = {
-  yil: (yil) => String(yil),
-  ceyrek: (yil, ilk, son) => m('pul.ceyrek', ayAdi(ilk), ayAdi(son), yil),
-  ayEtiketi: (yil, ay, d) => m('pul.ayEtiketi', ayAdi(ay), yil, durumAdi(d)),
-  buyukEtiketi: (yil, c, d) => m('pul.buyukEtiketi', c, yil, durumAdi(d)),
-  ayAdi,
-  sayac: (ayPulu, buyukPul) => m('pul.sayac', ayPulu, buyukPul),
+  pulEtiketi: (tur, sira, d) => m('pul.pulEtiketi', tur, sira, durumAdi(d)),
+  buyukEtiketi: (tur, d) => m('pul.buyukEtiketi', tur, durumAdi(d)),
+  sira: (sira) => m('pul.sira', sira),
+  turDurumu: (n, toplam, acik) => (acik || n > 0 ? m('pul.turDurumu', n, toplam) : m('pul.turKilitli')),
+  sayac: (kucuk, buyuk) => m('pul.sayac', kucuk, buyuk),
 };
 
-// Ana ekrandaki Pullar kutusu: başlamadıysa başlangıç ayı; başladıysa bu çeyrekte kazanılan aylık pul "N / 3".
-function pulKutuDegeri(): string {
-  const gun = bugun();
-  if (!basladiMi(gun)) return m('pul.kutuBaslamadi');
-  const yil = Number(gun.slice(0, 4));
-  const aylar = ceyreginAylari(ayinCeyregi(Number(gun.slice(5, 7)))).map((a) => ayAnahtari(yil, a));
-  const kazanilan = kazanilanAylar();
-  return m('pul.kutuDeger', aylar.filter((a) => kazanilan.includes(a)).length, 3);
+// Pul serisi olan turlar (src/pul/pullar.ts → PUL_TURLARI), ekrandaki adı ve açık olup olmadığıyla.
+function seriTurlari(): SeriTuru[] {
+  return PUL_TURLARI.flatMap((kimlik) => {
+    const i = TURLAR.findIndex((t) => t.kimlik === kimlik);
+    return i < 0 ? [] : [{ kimlik, ad: turAdi(TURLAR[i]), acik: turAcik(i) }];
+  });
 }
 
-// d) Pullar: pul koleksiyonu (Kemal, 15 Kasım ve 5 Aralık 2026; ortak düzen kart oyunundaki gibi). Her ay bir pul,
-// çeyreğin üç pulu toplanınca büyük 4. pul. Ocak 2027'den önce sayfa "Ocak 2027'de başlıyor" der, pullar soluk ve kilitli.
+// Serisi bitmemiş ilk tur (sıradaki pul ondan gelir); hepsi bittiyse null.
+function siradakiSeri(): SeriTuru | null {
+  const kazanilan = kazanilanPullar();
+  return seriTurlari().find((t) => kazanilanSayisi(t.kimlik, kazanilan) < SERI_BOYU) ?? null;
+}
+
+// Ana ekrandaki Pullar kutusu: sıradaki pulun geldiği turda kaç pul toplandı ("1 / 3"); seriler bittiyse toplam.
+function pulKutuDegeri(): string {
+  const kazanilan = kazanilanPullar();
+  const t = siradakiSeri();
+  if (t) return m('pul.kutuDeger', kazanilanSayisi(t.kimlik, kazanilan), SERI_BOYU);
+  const turlar = seriTurlari();
+  const toplam = turlar.reduce((a, x) => a + kazanilanSayisi(x.kimlik, kazanilan), 0);
+  return m('pul.kutuDeger', toplam, turlar.length * SERI_BOYU);
+}
+
+// d) Pullar: pul koleksiyonu (Kemal, 15 Kasım ve 5 Aralık 2026). Akşam kararı: takvim yok, her tur kendi serisi; turu her
+// bitirişte o turun sıradaki pulu, üç pul toplanınca büyük 4. pul. Açılmamış turun serisi kilitli.
 function Pullar({ git }: { git: (s: Sekme) => void }) {
-  const gun = bugun();
-  const kazanilan = kazanilanAylar();
+  const kazanilan = kazanilanPullar();
   acilisKurulumu(kazanilan); // açılış yalnız bundan sonra kazanılan pulda (acilis.ts)
-  const deneme = pulDenemesi();
   return (
     <div className="mn-ekran" data-deneme="pullar">
       <div className="mn-cerceve cift-cerceve">
         <BaslikSerit baslik={m('maket.menu.pullar')} alt={m('menu.pullarAlt')} geri={() => git('ana')} />
-        {!basladiMi(gun) && (
-          <div className="mn-pul-basliyor" data-deneme="pul-baslamadi">
-            {m('pul.baslamadi')}
-          </div>
-        )}
         <div className="mn-pul-alan">
-          <KoleksiyonSayfasi kazanilanAylar={kazanilan} bugun={gun} ilkYil={Number(PUL_BASLANGIC.slice(0, 4))} yazilar={PUL_YAZILARI} />
+          <KoleksiyonSayfasi turlar={seriTurlari()} kazanilan={kazanilan} yazilar={PUL_YAZILARI} />
         </div>
         <div className="mn-bilgi-kutu">
-          <div className="mn-kutu-baslik">{m('maket.ana.ayinTuru')}</div>
-          <div className="mn-bilgi-deger">{m('pul.ayinTuruDeger', m('maket.tur.ad'))}</div>
+          <div className="mn-kutu-baslik">{m('pul.kural')}</div>
           <div className="mn-bilgi-not">{m('menu.pulNotu')}</div>
-          <div className="mn-bilgi-not">{m('pul.gecmisAy')}</div>
+          <div className="mn-bilgi-not">{m('pul.takvimsiz')}</div>
         </div>
-        {deneme && (
-          // DENEME: sahte tarih açıkken görünür (kazanma.ts)
-          <div className="mn-not mn-pul-deneme" data-deneme="pul-deneme">
-            {m('pul.deneme', deneme)}
-          </div>
-        )}
         <AltMenu secili="pullar" git={git} />
       </div>
     </div>

@@ -1,18 +1,22 @@
 # src/pul: pul koleksiyonu
 
-Kems'in bütün oyunlarında ortak olan pul koleksiyonunun (Kemal, 15 Kasım 2026) Düzada Minigolf Club'daki
-uygulaması. Ortak standart: Kems Ajans deposunda `docs/pul-koleksiyonu.md`. Kart oyunundaki `src/pul/`
-klasöründen kopyalandı (5 Aralık 2026); tasarım belgesi 8 ve 9.
+Kems'in oyunlarında ortak olan pul koleksiyonunun (Kemal, 15 Kasım 2026) Düzada Minigolf Club'daki uygulaması. Pulun görünüşü
+(tırtıklı kenar, büyük 4. pul, açılış) kart oyunundaki `src/pul/`'den kopya (5 Aralık 2026); tasarım belgesi 8.
 
-- `seri.ts`: 3+1 hesabı (kart oyunundakiyle aynı). Girdi: kazanılan aylar (`"YYYY-AA"`) ve bugün. Saf.
-- `Pul.tsx`: pul çerçevesi ve büyük pul (kart oyunundakiyle aynı). Soluk pulda kenar tam; gelecek ayda kilit.
-- `acilis.ts`: pulun açılışı; gösterilenler bu cihazda (`minigolf.pulAcilislari`). Yalnız kaydın adı farklı.
-- `KoleksiyonSayfasi.tsx`: koleksiyon sayfası (kart oyunundakinin sade hâli: ilerleme çizgisi ve Ödüller kartı yok).
-- `pullar.ts`: görsel kaydı (`public/pullar/`, webp, pulun tamamı) ve koleksiyonun ilk ayı (`PUL_BASLANGIC`, 2027-01).
-  5 Aralık 2026: dört pul **taslak** (yapay zekâ, Kemal onaylamadı); beğenilmeyen pulun satırı silinir.
-- `kazanma.ts`: ayın turu baştan sona bitince o ayın pulu (Kemal, 5 Aralık 2026). Ayların turu `AYIN_TURU`
-  (Ocak, Şubat, Mart 2027: Stadyum Turu). Kazanılan aylar bu cihazda (`minigolf.pul`). Deneme: `?pulDeneme=1`
-  ya da `?pulDeneme=2027-02` (sahte tarih, DENEME).
-- Renkler `src/pul/pul.css`'te (kart oyunundaki `.pul` kuralları; renkler `--lacivert`, `--krem` jetonlarından).
+**5 Aralık 2026 akşam (Kemal: "Her tur kendi pullarını versin"):** minigolfte pul takvime bağlı değil. Her turun kendi serisi var:
+3 pul + büyük 4. pul. Turu baştan sona her bitirişte o turun sıradaki pulu gelir; 3. pulla birlikte büyük pul. Hangi ayda oynandığı
+fark etmez.
 
-Ekranda: alt menü → **Pullar**; ana ekrandaki Pullar kutusu; tur sonu skor kartında kazanılan pul.
+- `seri.ts`: seri hesabı (saf). Anahtarlar `<tur>-1`, `<tur>-2`, `<tur>-3`, `<tur>-buyuk`. Durumlar: kazanıldı, eksik, kilitli
+  (turu henüz açık değil).
+- `kazanma.ts`: tur bitince sıradaki pul. Kazanılan pullar bu cihazda (`minigolf.turPullari`). Eski takvimli kaydı (`minigolf.pul`,
+  kazanılan aylar) bir kez Stadyum pullarına taşır; eski kayıt silinmez.
+- `pullar.ts`: görsel kaydı (`public/pullar/`, webp, pulun tamamı) ve serisi olan turlar (`PUL_TURLARI`: Stadyum, Fener).
+  Stadyum'un dört pulu **taslak** (yapay zekâ, Kemal onaylamadı); beğenilmeyen pulun satırı silinir. Fener'in görseli yok.
+- `Pul.tsx`: pul çerçevesi ve büyük pul. Soluk pulda kenar tam; kilitli turun pulunda kilit.
+- `acilis.ts`: pulun açılışı; gösterilenler bu cihazda (`minigolf.pulAcilislari`).
+- `KoleksiyonSayfasi.tsx`: koleksiyon sayfası; her tur bir kutu (adı, "1 / 3 pul", üç pul ve büyük pul).
+- Renkler `src/pul/pul.css`'te (renkler `--lacivert`, `--krem` jetonlarından).
+
+Ekranda: alt menü → **Pullar**; ana ekrandaki Sıradaki pul ve Pullar kutuları; Turlar'daki büyük kartın köşesi; tur sonu skor kartında
+kazanılan pul.

@@ -38,13 +38,25 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **5 Aralık akşam (Kemal; kesin): pul takvimden ayrıldı, her tur kendi pullarını verir.** Kemal: "Bu tur işinin takvimle olması
+  canımı sıktı, başka bir yol bulabiliriz" → "Her tur kendi pullarını versin". Her turun kendi pul serisi var: **3 pul + büyük 4. pul.**
+  Turu baştan sona her bitirişte o turun sıradaki pulu gelir; 3. pulla birlikte büyük pul. **Hangi ayda oynandığı fark etmez.** "Ayın
+  turu", ay–tur eşlemesi (Ocak–Mart Stadyum, Nisan–Haziran Fener) ve "Ocak 2027'de başlıyor" yazısı kalktı. Bu karar aynı gün sabahki
+  pul kararının (1) ve (2). maddesini ve "Nisan, Mayıs, Haziran 2027'nin ayın turu yalnız Fener turu" kararını kaldırır. Stadyum Turu'nun
+  serisi bugünkü taslak pul görselleri (eski Ocak, Şubat, Mart 2027 ve 1. çeyrek büyük pulu, aynı sırayla). Uygulama: 8. bölüm, öneri
+  `ajans/pul-tur-serisi`.
+- **5 Aralık akşam (Kemal; kesin): Fener turunun planına dört cevap** (Kems Ajans planı `minigolf-fener-turu-plani-05-12.md`).
+  (1) **Fenerin içi: merdiven + fener odası + korkuluklu galeri**; 14–16. delikler içeride. (2) Takvim: yukarıdaki pul kararı. (3) **Tur
+  fenerin kapısında başlar, burnun tepesinde biter.** (4) **3B temel: mevcut fener modeli + yeni burun arazisi modeli**; önce önizlemesi
+  Kemal'e gösterilir. Ayrıntı 3.4. Oyunda Fener turunun deliği henüz yok.
 - **5 Aralık (Kemal; kesin): 2. tur ve ikinci çeyreğin ayın turu.** (1) **2. turun yeri: Deniz Feneri ve Fener Burnu**
   (Liman Mahallesi; künyede fener 19. yüzyıl, Fener Burnu 118 m, ziyarete açık, içine çıkılır). Seçilmeyen adaylar: Merkez Meydanı ve
   çarşı, Liman ve mendirek (sonraki turlar havuzunda kalır). Turun adı [Kemal]. (2) **Nisan, Mayıs, Haziran 2027'nin ayın turu yalnız
   Fener turu.** Kilidi açmayan oyuncu (Stadyum Turu bitmemiş ya da 30 yıldız yok) o ayların pulunu sonradan alır (geçen ayın turu
   sonradan bitirilebilir kuralı, 9. bölüm). Seçilmeyenler: Stadyum'un da sayılması, Stadyum'un Haziran'a kadar sürmesi. Kaynak: Kems
   Ajans planı `minigolf-2-tur-ve-cila-05-12.md` ve Kemal'in cevapları. Oyunda henüz kod yok: Fener turunun delikleri yok, `AYIN_TURU`
-  tablosu (`src/pul/kazanma.ts`) ve kilitli karttaki yer adı (`src/oyun/turlar.ts`) tur çizilince güncellenir (yol haritası).
+  tablosu (`src/pul/kazanma.ts`) ve kilitli karttaki yer adı (`src/oyun/turlar.ts`) tur çizilince güncellenir (yol haritası). **(2) aynı akşam kalktı:**
+  takvim yok, her tur kendi pullarını verir (yukarıda).
 - **5 Aralık (Kemal; kesin): Stadyum Turu cilası, "hepsi".** Cila listesinin üç ana kalemi birlikte: kaldığı yerden devam ve geri
   al, hareketli engeller (15'ten başlayarak), zorluk ince ayarı (8. delik ve 19 Kasım yerleşimleri). Kemal: "son hâlinde bazı
   çıkaracağım şeyler olacak"; bu yüzden her yeni davranış ayar dosyasından (`src/oyun/ayarlar.ts` → `CILA`, `ZORLUK`) tek satırla
@@ -60,7 +72,7 @@ En yeni üstte.
 - **5 Aralık (Kemal; kesin): pul koleksiyonu.** (1) Pul, ayın turu baştan sona bitince o ayın pulu olarak gelir; geçen ayın
   turu sonradan da bitirilip pulu alınabilir. (2) Şimdilik tek tur Stadyum Turu: **Ocak, Şubat, Mart 2027**'nin üçünde de ayın
   turu o; çeyreğin büyük pulu üç ay tamamlanınca. (3) Ocak 2027'den önce (bugünkü web denemesinde) pul ekranı "Ocak 2027'de
-  başlıyor" der, pullar soluk durur. Uygulama: 8. ve 9. bölüm, öneri `ajans/pul-koleksiyonu`.
+  başlıyor" der, pullar soluk durur. Uygulama: 8. ve 9. bölüm, öneri `ajans/pul-koleksiyonu`. **(1)–(3) aynı akşam kalktı:** her tur kendi pullarını verir (yukarıda).
 - **1 Aralık (Kemal, KKM; kesin): tur ve rozet adları, kilit kuralı.** (1) Stadyum turunun adı **Stadyum Turu** (ekranda "Tur 1"
   yerine). (2) Kilitli turlar **önceki tur bitince ve belli bir yıldız sayısına ulaşınca** açılır, ikisi birlikte; yıldız sayısı
   30 (Kemal, 1 Aralık; 3.1). (3) Kilitli kartta **yer adı** yazar, yalnız yeri kararlaşmış turda; öbürlerinde "Sonraki tur". (4) Rozet
@@ -329,7 +341,8 @@ karakteri, adı, yüzü yok.
   içine çıkılır. Turun adı [Kemal]. Planın kaba akışı (öneri, Kems Ajans `minigolf-2-tur-ve-cila-05-12.md`): Sahil Yolu'ndan yamaca,
   yamaçta eğimli kıvrımlar, fenerin çevresi ve avlusu (bekçi evinin içine girilmez), fenerin içi (biçimi künyede yok; vikiye bakılır ya
   da Kemal'e sorulur), final [Kemal]. Planda dikkat: künyedeki eşya 18 deliğe az; hareketli engel bulmak zor. Bu yüzden delik planı
-  çizilmeden önce künye ve viki yeniden okunur, eksik yer bilgisi Kemal'e sorulur.
+  çizilmeden önce künye ve viki yeniden okunur, eksik yer bilgisi Kemal'e sorulur. **5 Aralık akşam (Kemal):** planın kararları 3.4'te
+  (içi merdiven, fener odası, galeri; kapıda başlar, burnun tepesinde biter; mevcut fener modeli + yeni burun arazisi modeli).
 - Her yerin planından önce künyede ve vikide yeri, rakımı, çevresi yeniden okunur; varsa ortak 3B model temel alınır.
 
 ### 3.2 Engeller
@@ -382,6 +395,33 @@ Değerler DENEME, veri yok.
   zor 4 (delik 1 → 2, delik 3 → 3, delik 7 → 4); par ya da altı 3 yıldız, par + 1 iki yıldız, daha fazlası 1 yıldız
   (6.4 "Par, yıldız, kutlama, ortam"). Kalan 15 deliğin par'ı o delikler çizilince Kemal'e sorulur.
 - Stadyum turunun dalgası 4.4'te.
+
+### 3.4 İkinci tur: Deniz Feneri ve Fener Burnu (kararlar)
+
+Turun adı [Kemal]; belgede "Fener turu" diye anılır (çalışma adı, ekrana yazılmaz). Ekranda yalnız yer adı yazar: **Deniz Feneri ve Fener
+Burnu** (künyedeki adlar; İngilizcesi öneri "Lighthouse and Fener Point", 7. bölüm). Kod kimliği `fener` (görünmez). Yer bilgisi 3.1'de.
+Delik planı Kems Ajans Oyun Tasarımcısı'nın taslağı (`minigolf-fener-turu-plani-05-12.md`, 5 Aralık; öneri): 18 delik, zorluk dalgası, par,
+yeni yüzeyler (taş, kuru ot, kaya, deniz), görsel ve model listesi. Planın delik listesi bu belgeye **henüz alınmadı**; aşağıdaki
+kararlarla yeniden yerleşince alınır.
+
+**Kararlar (Kemal, 5 Aralık 2026 akşam):**
+1. **Fenerin içi:** kulenin içinde **merdiven**, tepede **fener odası** ve **korkuluklu galeri** (ajansın 3B fener modelindeki gibi).
+   **14, 15 ve 16. delikler fenerin içinde** oynanır (planda: 14 galeri, 15 fener odası, 16 merdiven). Bu eşya künyede tarif edilmez;
+   her fenerde olan genel eşya olarak kullanılır, ad yok (Stadyum'daki 16 Kasım kuralının eşi). Merdivenin biçimi (dönen ya da düz)
+   sonra sorulur.
+2. **Takvim yok:** tur, pul için bir aya bağlı değildir; kendi pul serisini verir (8. bölüm). Kilit kuralı aynı (3.1): Stadyum Turu
+   bitince ve Stadyum'da 30 yıldızla açılır.
+3. **Tur fenerin kapısında başlar, burnun tepesinde biter.** (Önerilen "kapıda başlar, kapıda biter"di; seçilmedi.) Planın sırası kapıda
+   bitecek biçimde kurulmuştu (9'da tepe nefes deliği, 17–18 avlu ve kapı); bu yüzden 18 deliğin sırası yeniden yerleşir: final burnun
+   tepesinde (en yüksek yer, 118 m; manzara ödülü). Yeni sıra öneri olarak Kemal'e gelir (yapım adımı 0).
+4. **3B temel:** ajansın **mevcut fener modeli** (kule, galeri, fener odası, bekçi evi, avlu; Kems Ajans `assetler/3b/deniz/deniz-feneri.glb`)
+   ve **yeni bir burun arazisi modeli** (yamaç, sırt, tepe, kayalık yar, kıyı kayalığı, yola iniş; KKM haritasının yükseltisinden).
+   **Önce arazi modelinin önizlemesi Kemal'e gösterilir**, delikler onun üstüne kurulur. Fenerin içi (merdiven, oda, galeri) modelde
+   açılır ya da kodla çizilir (yapım sırasında önerilir).
+
+**Yapım sırası (öneri; her adım tek PR, bir sonraki Kemal öncekini görünce):** (0) burun arazisi modelinin önizlemesi ve 18 deliğin yeni
+kuşbakışı yerleşimi (kapıda başlayan, tepede biten sıra); (1) üç örnek delik (yokuş ve kuru ot, deniz, galeri); (2–4) kalan delikler yere
+göre; (5) final ve turun açılması (`TURLAR`'da `hazir: true`). Fener serisinin pul görselleri ayrı iş (İllüstratör taslağı, onay Kemal'in).
 
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
@@ -1614,11 +1654,15 @@ Kemal'in kararını bekleyenler.
   (Kemal, 5 Aralık): Nisan, Mayıs, Haziran 2027 yalnız Fener turu (9. bölüm). Temmuz 2027 ve sonrası [Kemal].
 - ~~**2. tur hangi mekânda?**~~ Cevaplandı (Kemal, 5 Aralık): **Deniz Feneri ve Fener Burnu** (3.1). Seçilmeyenler: Merkez Meydanı ve
   çarşı, Liman ve mendirek.
-- **Pul: bir tur bitişi hangi ayın pulunu verir?** (5 Aralık; öneri `ajans/pul-koleksiyonu`). Üç ayın turu aynı olduğu için sorulur.
-  (a) **Oyunda şimdilik bu:** her bitiş tek pul; önce bu ayın, o alınmışsa en yakın geçmiş ayın. (b) Bir bitiş, alınmamış bütün
-  geçmiş ayları da tamamlar (Mart'ta bir tur, Ocak–Mart'ın üçünü birden verir). (c) Geçmiş ay ancak Turlar'da o ay seçilerek oynanır.
-- **Pul görselleri** (5 Aralık): oyunda dört taslak pul var (Ocak, Şubat, Mart 2027 ve 1. çeyrek büyük pulu; yapay zekâ taslağı).
-  Kemal onaylar ya da değiştirir; beğenilmeyen pul `src/pul/pullar.ts`'ten tek satır silinerek yer tutucuya döner.
+- ~~**Pul: bir tur bitişi hangi ayın pulunu verir?**~~ Kalktı (Kemal, 5 Aralık akşam): pul takvimden ayrıldı; her bitiş o turun serisinde
+  sıradaki pulu verir (8. bölüm).
+- **Pul görselleri** (5 Aralık): oyunda dört taslak pul var; 5 Aralık akşamdan beri **Stadyum Turu serisinin** 1., 2., 3. ve büyük pulu
+  (eski Ocak, Şubat, Mart 2027 ve 1. çeyrek büyük pulu; yapay zekâ taslağı). Kemal onaylar ya da değiştirir; beğenilmeyen pul
+  `src/pul/pullar.ts`'ten tek satır silinerek yer tutucuya döner. Fener serisinin görseli yok.
+- **Seri tamamlanınca** (5 Aralık akşam; öneri `ajans/pul-tur-serisi`): Stadyum'un üç pulu ve büyük pulu alınınca turu yeniden bitirmek
+  pul vermez; tur sonunda "Bu turun serisi tamam." yazar. Başka bir şey versin mi (ör. yalnız en iyi yıldız) [Kemal].
+- **Fener turunun İngilizce yer adı** (5 Aralık akşam; öneri): oyunda şimdilik "Lighthouse and Fener Point". Kemal onaylar ya da değiştirir.
+- **Fener turu:** merdivenin biçimi (dönen ya da düz); 18 deliğin yeni sırası (tepede biten); burun arazisi modelinin önizlemesi (3.4).
 - ~~Oyunun yayın adı~~ Cevaplandı (Kemal, 29 Kasım): **Düzada Minigolf Club**. Tur adları: [Kemal]; ilk tur **Stadyum Turu** (Kemal, 1 Aralık). Logo: henüz yok (konuşulacak).
 - ~~Stadyum turunun yerleri, engel türleri, zorluk, ortam~~ Cevaplandı (Kemal, 16 Kasım): 3. ve 4. bölüm.
 - ~~Tünel ve soyunma odasının yeri~~ Cevaplandı (Kemal, 16 Kasım): kapalı tribünün altı; tünel oradan sahaya (4.2).
@@ -1668,10 +1712,41 @@ başlamadan önce "Ocak 2027", sonra bu çeyrekte kazanılan aylık pul sayısı
 kartında küçük pul ve "Ocak 2027 pulu koleksiyona girdi." satırı çıkar (çeyrek tamamsa büyük pul da); pulun açılışı Pullar'da bir kez
 oynar. Kazanılan pullar telefonda saklanır. **Pul görselleri taslak:** Ocak, Şubat, Mart 2027 ve 1. çeyreğin büyük pulu
 Kems Ajans İllüstratör'ünün yapay zekâ taslağı (Kemal onaylamadı; `docs/lisanslar.md`); öbür aylar kodla çizilen yer tutucu.
-**Deneme (DENEME):** adrese `?pulDeneme=1` (sahte tarih 15 Ocak 2027) ya da `?pulDeneme=2027-02` eklenirse o açılışta tarih
-oymuş gibi davranır; ekranın altında kiremit renkli "Deneme tarihi" yazar.
+~~**Deneme (DENEME):** adrese `?pulDeneme=1` (sahte tarih 15 Ocak 2027) ya da `?pulDeneme=2027-02` eklenirse o açılışta tarih
+oymuş gibi davranır; ekranın altında kiremit renkli "Deneme tarihi" yazar.~~ Kalktı (5 Aralık akşam): takvim olmadığı için sahte tarihe
+gerek yok.
+
+**Karar (Kemal, 5 Aralık 2026 akşam): her tur kendi pullarını verir.** "Bu tur işinin takvimle olması canımı sıktı" → "Her tur kendi
+pullarını versin". Her turun bir **pul serisi** var: **3 pul + büyük 4. pul**. Turu baştan sona (18 deliğin hepsi) her bitirişte o turun
+**sıradaki** pulu gelir; 3. pulla birlikte serinin büyük pulu. Hangi ayda oynandığı fark etmez. Yukarıdaki "her ay bir pul, çeyrekte üç
+pul" düzeni minigolfte kalktı (Kems Ajans `docs/pul-koleksiyonu.md`'deki ortak standart öbür oyunlar için sürer; pulun görünüşü, 3+1 ve
+açılış aynı).
+
+**Uygulandı (5 Aralık 2026 akşam; öneri, `ajans/pul-tur-serisi`):**
+- **Pullar** ekranı tur tur: her tur bir lacivert kutu; başta turun adı (adı yoksa yeri) ve "1 / 3 pul", altında üç pul ("1. pul", "2. pul",
+  "3. pul") ve büyük pul. Bugün iki kutu: **Stadyum Turu** ve **Deniz Feneri ve Fener Burnu** (kilitli: delikleri yok; kutu soluk, pullar
+  kilitli çerçeve, "Tur açılınca"). Üstte toplam ("1 pul · 0 büyük pul"), altta "Nasıl kazanılır" kutusu. "Ocak 2027'de başlıyor" ve ayın
+  turu yazısı kalktı.
+- **Ana ekran:** "Ayın turu · Ocak 2027" kutusu yerine **Sıradaki pul**: serisi bitmemiş ilk turun adı (Stadyum bitince "Deniz Feneri ve
+  Fener Burnu"). Pullar kutusu o turda kaç pul toplandığını gösterir ("1 / 3"). İki kutu da Pullar'ı açar.
+- **Turlar:** büyük kartın köşesinde "Ayın turu: Ocak 2027" yerine turun pul sayısı ("1 / 3 pul"). İkinci kilitli kartta "Sonraki tur"
+  yerine yer adı **Deniz Feneri ve Fener Burnu** (1 Aralık kuralı: yeri kararlaşmış turda yer adı).
+- **Tur sonu:** skor kartında "Turun pulu · Stadyum Turu: 2. pul koleksiyona girdi." (seri tamamlandıysa büyük pul da: "Serinin büyük pulu
+  da geldi."). Seri zaten tamamsa "Bu turun serisi tamam." Pulun açılışı Pullar'da bir kez oynar.
+- **Eski ilerleme korunur:** takvimli düzende kazanılmış her ay pulu bir Stadyum bitişiydi; telefondaki eski kayıttaki ay sayısı kadar
+  Stadyum pulu sırayla verilir (3'üyle büyük pul), açılışları yeniden oynamaz. Eski kayıt silinmez; taşıma bir kez olur.
+- **Kayıt yapısı (KKM ile uyum):** pul anahtarları artık ay değil, tur ve sıra: `stadyum-1`, `stadyum-2`, `stadyum-3`, `stadyum-buyuk`
+  (Fener: `fener-1` … `fener-buyuk`). Görseller `public/pullar/stadyum-*.webp`. Kems Ajans `kkm/pullar.json` → `minigolf` hâlâ ay
+  anahtarlı (`2027-01` … ); eşleme: `2027-01` → `stadyum-1`, `2027-02` → `stadyum-2`, `2027-03` → `stadyum-3`, `2027-Q1` → `stadyum-buyuk`.
+  Oradaki öbür ayların (Nisan 2027 ve sonrası) taslakları oyuna girmedi. KKM'deki kaydın yeni yapıya geçişi ajansın ayrı işi (bu depoya
+  yazılmaz).
+- Kod: `src/pul/seri.ts` (seri hesabı), `kazanma.ts` (tur bitişi, taşıma), `pullar.ts` (görseller, `PUL_TURLARI`: serisi olan turlar),
+  `KoleksiyonSayfasi.tsx`; `src/pul/BENIOKU.md`.
 
 ## 9. Ayın görevi
+
+> **Kalktı (Kemal, 5 Aralık 2026 akşam):** pul takvimden ayrıldı; "ayın turu" ve ay–tur eşlemesi yok. Her tur kendi pul serisini verir
+> (8. bölüm). Aşağıdaki kararlar geçmiş olarak duruyor.
 
 **Karar (Kemal, 16 Kasım):** ayın büyük görevi **ayın turunu baştan sona bitirmek**. Ayın pulu tur
 bitince gelir. Ay takvim ayına bağlıdır; **geçen ayın turu sonradan bitirilebilir**. Turun içeriği
@@ -1704,7 +1779,7 @@ Her adım bir öncekinin onayıyla başlar; tarih yazılmaz.
 3. **İlk delik denemesi** (Oyun Geliştiricisi): 1. delik, fizik, vuruş, nişan çizgisi, delik sonu. Ölçüler DENEME.
 4. **Görsel dil denemeleri** (İllüstratör, ayrı iş): 2–3 deneme; Kemal seçer.
 5. Delikler sırayla (4.6), her biri Kemal denedikten sonra; hareketliler en son.
-6. Ayın turu ve pul; sonra ikinci tur; telefon uygulaması.
+6. ~~Ayın turu ve pul~~ Pul (her tur kendi serisi, 5 Aralık akşam); sonra ikinci tur (3.4); telefon uygulaması.
 
 ## 11. Ekran maketleri (öneri)
 
