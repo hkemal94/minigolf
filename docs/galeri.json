@@ -64,6 +64,15 @@
     {
       "bolum": "oyun",
       "grup": "Pul koleksiyonu (5 Aralık)",
+      "baslik": "Tur sonu · Ocak 2027 pulu kazanıldı (deneme tarihi, bot)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/pul-4-tur-sonu.png",
+      "not": "Pul görseli yapay zekâ taslağı, Kemal onaylamadı."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Pul koleksiyonu (5 Aralık)",
       "baslik": "Ana ekran · Pullar kutusu \"1 / 3\"",
       "tarih": "2026-12-05",
       "durum": "taslak",

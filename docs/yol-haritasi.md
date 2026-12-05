@@ -22,11 +22,13 @@ ayların görseli yok (o ayların turu da yok).
 kiremit renkli "Deneme tarihi" yazar. Bir bitişin hangi ayın pulunu verdiği ajansın yorumu (önce bu ay, sonra en yakın geçmiş ay);
 Kemal'e soru (belge 7. bölüm). Oynanış değişmedi.
 **Denendi:** `npm run build` temiz; kazanma kuralı ayrı denemeyle (8 durum, hepsi tamam); bot tarayıcıda Pullar ekranını 390 × 844 ve
-360 × 640'ta açtı (başlamadı, Ocak kazanılmış, çeyrek tam), ana ekranın kutusu "1 / 3". TUR_SONU_NOTU
+360 × 640'ta açtı (başlamadı, Ocak kazanılmış, çeyrek tam), ana ekranın kutusu "1 / 3".
+Bot (`scripts/delik-bot.mjs`'in açılış adresine `&pulDeneme=1` eklenmiş geçici kopyası, depoya girmedi; 18 deliğin hepsi deliğe girdi, vuruşlar öncekiyle aynı, toplam 21) tur sonunda skor kartında
+"Ocak 2027 pulu koleksiyona girdi." satırını gördü.
 **Denenmedi:** gerçek telefon; gerçek takvimle Ocak 2027'de pul kazanma (yalnız sahte tarihle). Küçük telefonda (360 × 640) yıl kutusu
 sığmaz, kendi içinde kayar.
 Görüntüler: `docs/ekranlar/pul-1-baslamadi.png`, `pul-2-ocak-kazanildi.png`, `pul-3-ceyrek-tam.png`, `pul-3b-kucuk-telefon.png`,
-`pul-5-ana-ekran.png`TUR_SONU_GORUNTU; `menu-4-pullar.png` yeni hâliyle. Önceki hâller `docs/galeri/eski/pul-oncesi/`.
+`pul-5-ana-ekran.png`, `pul-4-tur-sonu.png`; `menu-4-pullar.png` yeni hâliyle. Önceki hâller `docs/galeri/eski/pul-oncesi/`.
 
 ## Kilit için 30 yıldız (1 Aralık 2026; öneri, `ajans/kilit-30-yildiz`)
 
