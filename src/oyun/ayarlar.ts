@@ -152,6 +152,24 @@ export const CILA = {
   // Karar (Kemal, 15 Kasım 2026: yardımcılar "geri al vuruş" ve "kaldığı yerden devam"). Kapatmak için false.
   kaldigiYerdenDevam: true as boolean, // src/oyun/kayit.ts; ana ekranda "Devam et"
   geriAl: true as boolean, // oyunda "Geri al" düğmesi
+  // Hareketli engeller (Kemal, 16 Kasım 2026: "hareketli engeller en son deliklerde"; 1 Aralık: tek tek, 15, 16, 17, 18).
+  // Her delik ayrı kapatılır: false olan delikte engel bugünkü gibi sabit durur. src/oyun/hareketli.ts.
+  hareketli: { 15: true, 16: true, 17: true, 18: true } as Record<number, boolean>,
+} as const;
+
+// --- Hareketli engellerin hareketi (tasarım belgesi 3.2: yavaş, düzenli, tahmin edilir; oyuncu bekleyip zamanlayabilir).
+// Bütün süreler ve açılar DENEME: kaynağı yok, telefonda denendikten sonra Kemal onaylar ya da değiştirir. Süreler saniye.
+export const HAREKETLI = {
+  // 15 · Soyunma odasının kapısı: açık bekler, kapanır, kapalı bekler, açılır. Açı kapalı hâlden (0 kapalı, 90 tam açık).
+  kapi: { kapaliAci: 0, acikAci: 90, acikBekleme: 2.5, kapaliBekleme: 1.5, gecis: 1.5 },
+  // 16 · Üst sıradaki blok pistin enine (öne, arkaya) gidip gelir; bir yandaki boşluk açılırken öbürü daralır. Bir gidiş
+  // dönüşün süresi; en dar boşluk top çapının bu katı (top sıkışmasın).
+  blok16: { tur: 4, enDarBosluk: 1.4 },
+  // 17 · Dönen kol: çeyrek tur döner, bekler (bayrak direğinin önünde, nefes deliği; yavaş).
+  kol17: { donus: 1.2, bekleme: 1.8 },
+  // 18 · Final: iki kanatlı kol durmadan, yavaş döner (bir tam tur); deliğin önündeki blok sağa sola gidip gelir.
+  kol18: { tur: 8 },
+  blok18: { tur: 5, enDarBosluk: 1.4 },
 } as const;
 
 // --- Görüntü (fizikle ilgisi yok)

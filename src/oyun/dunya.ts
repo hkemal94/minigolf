@@ -38,6 +38,7 @@ import {
 } from '../maket/ornekDelikler';
 import { FIZIK, GORUNTU } from './ayarlar';
 import { duvar, kutu, rampa, silindir, type Dunya, type Kutu } from './fizik';
+import { hareketliKur, hareketliMi } from './hareketli';
 
 // OYNANABİLİR PROTOTİP · deliklerin fizik dünyası. Deliklerin yeri ve ölçüsü yeniden yazılmaz:
 // maketin verisinden (src/maket/ornekDelikler.ts) okunur; burada yalnız o veriden çarpılacak
@@ -127,9 +128,10 @@ function cimDeligi(no: number): OyunDeligi {
   for (const k of veri.kutular) {
     if (k.tur === 'direk') kutular.push(kutu(k.x0, k.x1, k.z0, k.z1, y, y + GORUNTU.direkBoy, FIZIK.direkSekme, FIZIK.duvarSurtunme));
     else if (k.tur === 'huni') kutular.push(kutu(k.x0, k.x1, k.z0, k.z1, y, y + GORUNTU.huniBoy, FIZIK.esyaSekme, FIZIK.duvarSurtunme));
-    // 18 · Dönen kol ve kayan blok: bugün sabit (hareketli hâlleri sonra). Kol direk gibi, blok kenar gibi seker (DENEME).
-    else if (k.tur === 'kol') kutular.push(...kolKutulari(k, y));
-    else if (k.tur === 'blok') kutular.push(kutu(k.x0, k.x1, k.z0, k.z1, y, y + DENEME.blokYukseklik, FIZIK.bordurSekme, FIZIK.duvarSurtunme));
+    // 18 · Dönen kol ve kayan blok: hareketliyse (src/oyun/hareketli.ts) yalnız kolun göbeği burada; kol ve blok sonra
+    // eklenir. Kapalıysa sabit hâlleri. Kol direk gibi, blok kenar gibi seker (DENEME).
+    else if (k.tur === 'kol') kutular.push(...(hareketliMi(no) ? kolKutulari(k, y).slice(1) : kolKutulari(k, y)));
+    else if (k.tur === 'blok' && !hareketliMi(no)) kutular.push(kutu(k.x0, k.x1, k.z0, k.z1, y, y + DENEME.blokYukseklik, FIZIK.bordurSekme, FIZIK.duvarSurtunme));
   }
   // 2 · Sulama başlıkları: yükselen gövde (gerçek ölçü, ESYA); yerle bir kapak engel değil.
   if (no === 2) for (const n of SULAMA) kutular.push(silindir(n[0], n[1], ESYA.sulamaCap / 2, y, y + ESYA.sulamaBoy + DENEME.sulamaUstPay, FIZIK.esyaSekme, FIZIK.duvarSurtunme));
@@ -150,6 +152,7 @@ function cimDeligi(no: number): OyunDeligi {
     topYaricap: TOP_YARICAP,
     icerde,
     pistte: icerde,
+    hareketli: hareketliKur(no, kutular),
   };
   return {
     no,
@@ -460,7 +463,7 @@ function duzDelik(no: number, kutular: Kutu[], y = 0, alt = 0.5): OyunDeligi {
   return {
     no,
     veri,
-    dunya: { kutular, delik: { x: cx, y, z: cz, yaricap: GOLF.delikCap / 2, derinlik: FIZIK.delikDerinlik }, topYaricap: TOP_YARICAP, icerde, pistte: icerde },
+    dunya: { kutular, delik: { x: cx, y, z: cz, yaricap: GOLF.delikCap / 2, derinlik: FIZIK.delikDerinlik }, topYaricap: TOP_YARICAP, icerde, pistte: icerde, hareketli: hareketliKur(no, kutular) },
     baslangic: [veri.baslangic[0], y + TOP_YARICAP, veri.baslangic[2]],
     bordurler: veri.bordurler,
     zeminY: y,
@@ -530,8 +533,9 @@ function kapiDeligi(): OyunDeligi {
     kutu(KAPI_DUVARI.x0, KAPI_DUVARI.x1, KAPI_ACIKLIK[1], E + 0.5, 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
     kutu(KAPI_DUVARI.x1, B + 0.3, -0.3, 0, 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
     kutu(B, B + 0.3, -0.3, E + 0.5, 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
-    duvar(KAPI_KANAT.a, KAPI_KANAT.b, 0, 2, DENEME.kapiKanatKalinlik, FIZIK.esyaSekme, FIZIK.duvarSurtunme),
   ];
+  // Kanat: hareketliyse açılıp kapanır (src/oyun/hareketli.ts), değilse bugünkü gibi yarı açık durur.
+  if (!hareketliMi(15)) kutular.push(duvar(KAPI_KANAT.a, KAPI_KANAT.b, 0, 2, DENEME.kapiKanatKalinlik, FIZIK.esyaSekme, FIZIK.duvarSurtunme));
   return duzDelik(15, kutular);
 }
 
@@ -544,8 +548,9 @@ function kapaliTribunDeligi(): OyunDeligi {
     kutu(P.x0 - 1, P.x1 + 1, kapaliSiraOn(S), P.z1, -1, P.y, FIZIK.betonZeminSekme, betonSurtunme, true),
     kutu(P.x0 - 1, P.x1 + 1, kapaliSiraOn(S - 1), kapaliSiraOn(S), -1, kapaliSiraY(S - 1), FIZIK.betonZeminSekme, betonSurtunme),
     kutu(P.x0 - 1, P.x1 + 1, P.z1, MODEL.kapaliArkaDuvarDisZ, 0, MODEL.kapaliArkaDuvarYukseklik, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
-    kutu(BLOK16.x0, BLOK16.x1, BLOK16.z0, BLOK16.z1, P.y, P.y + DENEME.blokYukseklik, FIZIK.bordurSekme, FIZIK.duvarSurtunme),
   ];
+  // Blok: hareketliyse pistin enine gidip gelir (src/oyun/hareketli.ts), değilse bugünkü gibi ortada durur.
+  if (!hareketliMi(16)) kutular.push(kutu(BLOK16.x0, BLOK16.x1, BLOK16.z0, BLOK16.z1, P.y, P.y + DENEME.blokYukseklik, FIZIK.bordurSekme, FIZIK.duvarSurtunme));
   return duzDelik(16, kutular, P.y, 0.2);
 }
 
@@ -561,14 +566,16 @@ function bayrakDeligi(): OyunDeligi {
     kutu(c.x0 - 1, c.x1 + 1, MODEL.tasDuvarKapaliIcZ, MODEL.tasDuvarKapaliDisZ, 0, 2.2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
     kutu(MODEL.kapiAyagiDoguX0, MODEL.kapiAyagiDoguX1, 17.2, MODEL.kapiAyagiZ1, 0, 3.6, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
     kutu(BAYRAK_DIREGI[0] - bd, BAYRAK_DIREGI[0] + bd, BAYRAK_DIREGI[1] - 0.06, BAYRAK_DIREGI[1] + 0.06, 0, MODEL.bayrakDirekBoy, FIZIK.direkSekme, FIZIK.duvarSurtunme),
-    ...kolKutulari({ tur: 'kol', ...KOL17 }, 0, KOL17_GOBEK),
+    // Kol: hareketliyse yalnız göbeği burada, kol döner (src/oyun/hareketli.ts); değilse bugünkü gibi sabit.
+    ...(hareketliMi(17) ? kolKutulari({ tur: 'kol', ...KOL17 }, 0, KOL17_GOBEK).slice(1) : kolKutulari({ tur: 'kol', ...KOL17 }, 0, KOL17_GOBEK)),
   ];
   return duzDelik(17, kutular);
 }
 
 // Oynanabilir delikler (Kemal, 29 Kasım 2026: "ben sadece 3 delikte oynayabiliyorum"): yeni dille çizimi biten
 // bütün delikler, turun delik sırasıyla. 10 ve 11 adım 3'te; 12, 13, 15 adım 4'te, 16, 17, 18 adım 5'te çizildi
-// (29 Kasım 2026): 18 deliğin hepsi oynanır. Hareketli engeller bugün sabit (hareketli hâlleri sonra).
+// (29 Kasım 2026): 18 deliğin hepsi oynanır. Hareketli engeller 5 Aralık 2026'dan beri hareketli (src/oyun/hareketli.ts;
+// ayarlar.ts → CILA.hareketli'den delik delik kapatılır).
 export const OYNANABILIR = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
 // Turun sırası (Stadyum turu, 18 delik): oynanabilir delikler delik numarasıyla.
 export const OYUN_SIRASI = OYNANABILIR;

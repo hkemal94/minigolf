@@ -196,12 +196,16 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
         setAsama('kutlama');
       } else if (o === 'disari') {
         // Top dışarı çıktı (Kemal, 19 Kasım): son vuruşun yerine döner; vuruş sayıldı, üstüne KURAL.disariCeza ceza vuruşu.
+        // Duran topu hareketli bir engel dışarı attıysa (vuruş değil) ceza yok; top yine son vuruşun yerine döner (DENEME).
+        const itildi = durum.top.itildi;
         const [x, y, z] = durum.onceki;
         durum.top = yeniTop(x, y, z);
         durum.birikim = 0;
-        if (KURAL.disariCeza > 0) setVuruslar((v) => v.map((n, i) => (i === sira ? n + KURAL.disariCeza : n)));
-        setCezalar((v) => v.map((n, i) => (i === sira ? n + 1 : n)));
-        setDisari(true);
+        if (!itildi) {
+          if (KURAL.disariCeza > 0) setVuruslar((v) => v.map((n, i) => (i === sira ? n + KURAL.disariCeza : n)));
+          setCezalar((v) => v.map((n, i) => (i === sira ? n + 1 : n)));
+          setDisari(true);
+        }
         setGeriAlinabilir(false); // top zaten son vuruşun yerine döndü
         setDurusSayaci((n) => n + 1);
       } else if (o === 'durdu') {
@@ -518,8 +522,8 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
           </div>
           <div className="oy-yer">
             {yerAdi(no)}
-            {/* Hareketli engel bugün sabit (tasarım belgesi 4.9: hareketliler en sona) */}
-            {durum.delik.veri.sabitHareketli && <span data-deneme="sabit-hareketli"> · {m('oyna.sabitHareketli')}</span>}
+            {/* Hareketli engel kapalıysa (ayarlar.ts → CILA.hareketli) "bugün sabit" yazar */}
+            {durum.delik.veri.sabitHareketli && !durum.delik.dunya.hareketli && <span data-deneme="sabit-hareketli"> · {m('oyna.sabitHareketli')}</span>}
           </div>
           <div className="oy-sayilar">
             <span className="oy-vurus">
