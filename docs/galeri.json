@@ -928,30 +928,30 @@
       "delik": 1,
       "tur": "delik",
       "baslik": "Delik 1 · orta yuvarlak · delik ekranı",
-      "tarih": "2026-11-19",
+      "tarih": "2026-12-05",
       "durum": "taslak",
-      "pr": 6,
-      "yol": "docs/ekranlar/ornek-delik-1-delik.png"
+      "yol": "docs/ekranlar/ornek-delik-1-delik.png",
+      "not": "Zorluk ince ayarı (5 Aralık): huni kapısı 0,40 m; öneri, ajans/stadyum-cila."
     },
     {
       "bolum": "delik",
       "delik": 1,
       "tur": "atis",
       "baslik": "Delik 1 · orta yuvarlak · atış ekranı",
-      "tarih": "2026-11-19",
+      "tarih": "2026-12-05",
       "durum": "taslak",
-      "pr": 6,
-      "yol": "docs/ekranlar/ornek-delik-1-atis.png"
+      "yol": "docs/ekranlar/ornek-delik-1-atis.png",
+      "not": "Zorluk ince ayarı (5 Aralık): huni kapısı 0,40 m; öneri, ajans/stadyum-cila."
     },
     {
       "bolum": "delik",
       "delik": 1,
       "tur": "sema",
       "baslik": "Delik 1 · orta yuvarlak · ölçülü şema",
-      "tarih": "2026-11-19",
+      "tarih": "2026-12-05",
       "durum": "taslak",
-      "pr": 6,
-      "yol": "docs/plan/ornek-delik-1.png"
+      "yol": "docs/plan/ornek-delik-1.png",
+      "not": "Zorluk ince ayarı (5 Aralık): huni kapısı 0,40 m; öneri, ajans/stadyum-cila."
     },
     {
       "bolum": "delik",
@@ -1138,30 +1138,30 @@
       "delik": 8,
       "tur": "delik",
       "baslik": "Delik 8 · koridor köprüsü · delik ekranı",
-      "tarih": "2026-11-19",
+      "tarih": "2026-12-05",
       "durum": "taslak",
-      "pr": 6,
-      "yol": "docs/ekranlar/ornek-delik-8-delik.png"
+      "yol": "docs/ekranlar/ornek-delik-8-delik.png",
+      "not": "Zorluk ince ayarı (5 Aralık): sahanlığın arka kenarı yok; öneri, ajans/stadyum-cila."
     },
     {
       "bolum": "delik",
       "delik": 8,
       "tur": "atis",
       "baslik": "Delik 8 · koridor köprüsü · atış ekranı",
-      "tarih": "2026-11-19",
+      "tarih": "2026-12-05",
       "durum": "taslak",
-      "pr": 6,
-      "yol": "docs/ekranlar/ornek-delik-8-atis.png"
+      "yol": "docs/ekranlar/ornek-delik-8-atis.png",
+      "not": "Zorluk ince ayarı (5 Aralık): sahanlığın arka kenarı yok; öneri, ajans/stadyum-cila."
     },
     {
       "bolum": "delik",
       "delik": 8,
       "tur": "sema",
       "baslik": "Delik 8 · koridor köprüsü · ölçülü şema",
-      "tarih": "2026-11-19",
+      "tarih": "2026-12-05",
       "durum": "taslak",
-      "pr": 6,
-      "yol": "docs/plan/ornek-delik-8.png"
+      "yol": "docs/plan/ornek-delik-8.png",
+      "not": "Zorluk ince ayarı (5 Aralık): sahanlığın arka kenarı yok; öneri, ajans/stadyum-cila."
     },
     {
       "bolum": "delik",
@@ -3334,6 +3334,195 @@
       "durum": "taslak",
       "yol": "docs/galeri/eski/pul-oncesi/yer-tutucu-pullar.png",
       "not": "Pul koleksiyonu gelmeden önceki hâli."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum cilası öncesi · 19 Kasım yerleşimi",
+      "delik": 1,
+      "tur": "delik",
+      "baslik": "Delik 1 · orta yuvarlak · delik ekranı · zorluk ince ayarı öncesi",
+      "tarih": "2026-11-19",
+      "durum": "taslak",
+      "pr": 6,
+      "yol": "docs/galeri/eski/stadyum-cila-oncesi/ornek-delik-1-delik.png",
+      "not": "Huni kapısı 0,30 m idi."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum cilası öncesi · 19 Kasım yerleşimi",
+      "delik": 1,
+      "tur": "atis",
+      "baslik": "Delik 1 · orta yuvarlak · atış ekranı · zorluk ince ayarı öncesi",
+      "tarih": "2026-11-19",
+      "durum": "taslak",
+      "pr": 6,
+      "yol": "docs/galeri/eski/stadyum-cila-oncesi/ornek-delik-1-atis.png",
+      "not": "Huni kapısı 0,30 m idi."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum cilası öncesi · 19 Kasım yerleşimi",
+      "delik": 1,
+      "tur": "sema",
+      "baslik": "Delik 1 · orta yuvarlak · ölçülü şema · zorluk ince ayarı öncesi",
+      "tarih": "2026-11-19",
+      "durum": "taslak",
+      "pr": 6,
+      "yol": "docs/galeri/eski/stadyum-cila-oncesi/ornek-delik-1-sema.png",
+      "not": "Huni kapısı 0,30 m idi."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum cilası öncesi · 19 Kasım yerleşimi",
+      "delik": 8,
+      "tur": "delik",
+      "baslik": "Delik 8 · koridor köprüsü · delik ekranı · zorluk ince ayarı öncesi",
+      "tarih": "2026-11-19",
+      "durum": "taslak",
+      "pr": 6,
+      "yol": "docs/galeri/eski/stadyum-cila-oncesi/ornek-delik-8-delik.png",
+      "not": "Sahanlığın arka kenarı vardı."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum cilası öncesi · 19 Kasım yerleşimi",
+      "delik": 8,
+      "tur": "atis",
+      "baslik": "Delik 8 · koridor köprüsü · atış ekranı · zorluk ince ayarı öncesi",
+      "tarih": "2026-11-19",
+      "durum": "taslak",
+      "pr": 6,
+      "yol": "docs/galeri/eski/stadyum-cila-oncesi/ornek-delik-8-atis.png",
+      "not": "Sahanlığın arka kenarı vardı."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum cilası öncesi · 19 Kasım yerleşimi",
+      "delik": 8,
+      "tur": "sema",
+      "baslik": "Delik 8 · koridor köprüsü · ölçülü şema · zorluk ince ayarı öncesi",
+      "tarih": "2026-11-19",
+      "durum": "taslak",
+      "pr": 6,
+      "yol": "docs/galeri/eski/stadyum-cila-oncesi/ornek-delik-8-sema.png",
+      "not": "Sahanlığın arka kenarı vardı."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Stadyum cilası (5 Aralık)",
+      "baslik": "Ana ekran · yarım tur: Devam et, Baştan başla, Delik seç",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cila-1-ana-ekran-devam.png",
+      "not": "öneri, ajans/stadyum-cila; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Stadyum cilası (5 Aralık)",
+      "baslik": "Turlar · yarım tur: Kaldığın yer ve Devam et",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cila-2-turlar-devam.png",
+      "not": "öneri, ajans/stadyum-cila; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Stadyum cilası (5 Aralık)",
+      "baslik": "Ayarlar · nasıl oynanır: geri al ve devam satırları, Tertemiz'in tanımı",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cila-3-ayarlar-tarif.png",
+      "not": "öneri, ajans/stadyum-cila; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Stadyum cilası (5 Aralık)",
+      "baslik": "Oyun içi · Geri al düğmesi (top durunca açılır)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cila-4-geri-al.jpg",
+      "not": "öneri, ajans/stadyum-cila; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Stadyum cilası (5 Aralık)",
+      "baslik": "Oyun içi · vuruş geri alındı bildirimi",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cila-5-geri-alindi.jpg",
+      "not": "öneri, ajans/stadyum-cila; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Stadyum cilası (5 Aralık)",
+      "baslik": "Delik 15 · hareketli kapı, açık",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cila-6-delik-15-kapi-acik.jpg",
+      "not": "öneri, ajans/stadyum-cila; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Stadyum cilası (5 Aralık)",
+      "baslik": "Delik 15 · hareketli kapı, kapalı",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cila-7-delik-15-kapi-kapali.jpg",
+      "not": "öneri, ajans/stadyum-cila; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Stadyum cilası (5 Aralık)",
+      "baslik": "Delik 16 · kayan blok (pistin enine gidip gelir)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cila-8-delik-16-kayan-blok.jpg",
+      "not": "öneri, ajans/stadyum-cila; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Stadyum cilası (5 Aralık)",
+      "baslik": "Delik 17 · dönen kol (çeyrek tur döner, bekler)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cila-9-delik-17-donen-kol.jpg",
+      "not": "öneri, ajans/stadyum-cila; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Stadyum cilası (5 Aralık)",
+      "baslik": "Delik 18 · dönen iki kanatlı kol ve sağa sola giden blok",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cila-10-delik-18-kol-ve-blok.jpg",
+      "not": "öneri, ajans/stadyum-cila; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Stadyum cilası (5 Aralık)",
+      "baslik": "Hareketli engeller · 15, 16, 17, 18 (satır başına bir delik, dört an)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cila-hareketli-kolaj.jpg",
+      "not": "öneri, ajans/stadyum-cila; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Stadyum cilası (5 Aralık)",
+      "baslik": "Delik 1 · huni kapısı 0,40 m (zorluk ince ayarı)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cila-11-delik-1-huni-kapisi.jpg",
+      "not": "öneri, ajans/stadyum-cila; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Stadyum cilası (5 Aralık)",
+      "baslik": "Delik 8 · sahanlığın arka kenarı yok (zorluk ince ayarı)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cila-12-delik-8-sahanlik.jpg",
+      "not": "öneri, ajans/stadyum-cila; gerçek telefonda denenmedi."
     }
   ]
 }
