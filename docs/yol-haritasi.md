@@ -55,12 +55,19 @@ baştan sona oynanmadı (yalnız fizik hesabında). Yeni sorular belgenin 7. bö
 
 ## Fener turu · adım 0: burun arazisi önizlemesi (5 Aralık 2026 akşam; öneri, `ajans/fener-arazi-onizleme`)
 
+**Kemal'in cevapları (5 Aralık akşam, önizlemeyi gördükten sonra):** delik sırası kesin, kıyı delikleri denize iner; burnun biçimi KKM
+haritasındaki gibi; görünüş **Stadyum'daki gibi dokulu**. **Ekranda (ikinci commit):** arazi, yol, patika, taş setler ve kayalar dokulu
+(toprak, kuru ot, kaya; yol betonun dokusuyla, taş set taşın); fenerin taş, badana ve ahşabı Stadyum'daki gibi dokulu. Biçim ve delik
+yerleri aynı. Yeni görünüş düğmesi **Yamaç** (4. delik yakından, dokular seçilir). Uzaktan bakınca doku seçilmez, yakında görünür.
+Yeni dosyalar: kuru ot ve kaya dokuları (4 dosya, 0,26 MB; Stadyum yüklemez). Görüntüler yenilendi (7 resim); düz renkliler
+`docs/galeri/eski/fener-arazi-duz-renk/`. **Denendi:** `npm run build` temiz; tarayıcıda 390 × 844 ve 900 × 620. Gerçek telefonda denenmedi.
+
 Kemal (5 Aralık akşam): "mevcut fener modeli + yeni burun arazisi modeli, önce önizleme bana"; "fenerin kapısında başlar, burnun tepesinde
 biter"; 14–16 fenerin içinde. **Ekranda:** oyunun içinde gizli sayfa `?fenerOnizleme=1` (oyunun kendi ekranları değişmedi). Ajansın fener
 modeli, çevresinde kodla çizilmiş low-poly burun: batıda deniz ve kayalık yar, kıyı kayalığının alçak sekisi, yamaçta kuru ot, maki, zeytin
 ve iki taş set, fenerin doğusundan geçen Sahil Yolu, yoldan tepeye patika, tepede kayalık (118 m). 18 deliğin yeri kiremit çizgi (topun yolu),
 başlangıç krem nokta, delik lacivert nokta, numara lacivert yuvarlak; fenerin içindeki 14–16 kesik çizgi. Uzaktan bakınca fenerdeki
-delikler tek etikette ("1–2 · 10–16"). Altta görünüş düğmeleri (Genel, Üstten, Avlu, Kule, Kıyı, Tepe) ve Liste. Oynanabilir delik yok.
+delikler tek etikette ("1–2 · 10–16"). Altta görünüş düğmeleri (Genel, Üstten, Avlu, Kule, Kıyı, Tepe; sonra Yamaç) ve Liste. Oynanabilir delik yok.
 Yeni sıra, ölçüler (DENEME) ve sorular: belge 3.4 "Adım 0" ve 7. bölüm. Görüntüler `docs/galeri/fener-arazi/` (6 resim).
 **Denendi:** `npm run build` temiz; tarayıcıda 390 × 844 dokunmatik ve 900 × 620, altı görünüş. **Gerçek telefonda denenmedi**; telefonda
 akıcılığı bilinmiyor (arazi ≈ 19 bin üçgen, fener modeli 1,6 MB).

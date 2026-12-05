@@ -204,7 +204,8 @@ export const GORUNTU = {
 // docs/lisanslar.md'de. Buradaki her değer DENEME; fizikle ilgisi yok.
 export const GORUNUS = {
   // Dokunun yerde kapladığı kenar (m): kaynağın kendi ölçüsü (ambientCG ve Poly Haven sayfalarındaki boyut).
-  dokuBoyu: { cim: 1.4, toprak: 2.07, beton: 2.0, tas: 2.0, ahsap: 1.5 },
+  // kuruot ve kaya yalnız Fener turu önizlemesinde (?fenerOnizleme=1; 5 Aralık 2026); Stadyum yüklemez.
+  dokuBoyu: { cim: 1.4, toprak: 2.07, beton: 2.0, tas: 2.0, ahsap: 1.5, kuruot: 2.2, kaya: 3.0 },
   // Renk dokularının ortalama rengi (doğrusal; dosyalardan ölçüldü: scripts/dokulari-hazirla.py). Modelin kendi rengi korunsun diye
   // doku bu ortalamaya bölünür: yüzey uzaktan modelin renginde, yakından dokulu görünür.
   dokuOrtalama: {
@@ -213,9 +214,11 @@ export const GORUNUS = {
     beton: [0.1878, 0.1573, 0.1047],
     tas: [0.4333, 0.3127, 0.189],
     ahsap: [0.191, 0.0992, 0.0413],
+    kuruot: [0.4159, 0.2947, 0.1942],
+    kaya: [0.1591, 0.1182, 0.0833],
   },
   // DENEME · Kabartının (normal dokusu) gücü.
-  kabarti: { cim: 0.7, toprak: 0.8, beton: 0.7, tas: 1.2, ahsap: 0.8, bordur: 0.5 },
+  kabarti: { cim: 0.7, toprak: 0.8, beton: 0.7, tas: 1.2, ahsap: 0.8, bordur: 0.5, kuruot: 0.8, kaya: 1.0 },
   // DENEME · Eğik bakışta dokunun netliği (telefonun izin verdiği kadar; en çok bu).
   netlik: 4,
   // DENEME · Güneş: yönü (hedefe göre; x, y, z), rengi, gücü. Sakin gün ışığı (maçsız gün).

@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -8,6 +8,8 @@ import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 import {
   BufferGeometry,
   CanvasTexture,
+  DoubleSide,
+  TextureLoader,
   Color,
   CylinderGeometry,
   DirectionalLight,
@@ -24,6 +26,8 @@ import {
 } from 'three';
 import { m, type MetinAnahtari } from '../metinler';
 import { renk } from '../sahne/renkler';
+import { GORUNUS } from '../oyun/ayarlar';
+import { dokuDosyalari, dokulariHazirla, dokuluMalzeme, dunyaYerlesimi, modelDokusu, modelMalzemesi, modelYerlesimi, type DokuAdi, type Dokular } from '../oyun/dokular';
 import { DENEME, DUZLUKLER, PATIKA, SAHIL_YOLU, kiyidanUzaklik, yukseklik, yuzey, type Yuzey } from './arazi';
 import { FENER_DELIKLERI, TOPLAM_PAR, type FenerDeligi } from './delikler';
 import './fener.css';
@@ -55,8 +59,27 @@ const zeminY = (x: number, z: number) => {
   return yukseklik(x, z);
 };
 
+// ---------- Dokular (Stadyum'la aynı kaynak ve yükleme yolu: src/oyun/dokular.ts; docs/lisanslar.md) ----------
+// Stadyum'un dokularından burada gerekenler ve burnun kuru otu ile kayası (Poly Haven, CC0).
+const FENER_DOKULARI: DokuAdi[] = ['toprak', 'beton', 'tas', 'ahsap', 'kuruot', 'kaya'];
+const DokuBaglami = createContext<Dokular | null>(null);
+const useDokular = () => useContext(DokuBaglami)!;
+function DokuluSahne({ children }: { children: ReactNode }) {
+  const gl = useThree((s) => s.gl);
+  const yuklenen = useLoader(TextureLoader, dokuDosyalari(FENER_DOKULARI));
+  const dokular = useMemo(() => dokulariHazirla(yuklenen, gl, FENER_DOKULARI), [yuklenen, gl]);
+  return <DokuBaglami.Provider value={dokular}>{children}</DokuBaglami.Provider>;
+}
+// Yüzey → doku ve pürüz. Maki: kuru otun dokusu, yeşil tonla.
+const ARAZI_DOKUSU: Record<Yuzey, { doku: DokuAdi; puruz: number }> = {
+  kuruOt: { doku: 'kuruot', puruz: 1 },
+  maki: { doku: 'kuruot', puruz: 1 },
+  toprak: { doku: 'toprak', puruz: 1 },
+  kaya: { doku: 'kaya', puruz: 0.95 },
+};
+
 // ---------- Arazi ----------
-function araziGeometrisi(): BufferGeometry {
+function araziGeometrileri(): Record<Yuzey, BufferGeometry> {
   const D = DENEME;
   const nx = Math.round((D.xMax - D.xMin) / D.aralik);
   const nz = Math.round((D.zMax - D.zMin) / D.aralik);
@@ -65,9 +88,8 @@ function araziGeometrisi(): BufferGeometry {
     h[i] = [];
     for (let j = 0; j <= nz; j++) h[i][j] = yukseklik(D.xMin + i * D.aralik, D.zMin + j * D.aralik);
   }
-  const konum: number[] = [];
-  const renkler: number[] = [];
-  const c = new Color();
+  const konum = { kuruOt: [], toprak: [], maki: [], kaya: [] } as Record<Yuzey, number[]>;
+  const renkler = { kuruOt: [], toprak: [], maki: [], kaya: [] } as Record<Yuzey, number[]>;
   const a = new Vector3();
   const b = new Vector3();
   const n = new Vector3();
@@ -80,13 +102,13 @@ function araziGeometrisi(): BufferGeometry {
     const ox = (p[0][0] + p[1][0] + p[2][0]) / 3;
     const oz = (p[0][2] + p[1][2] + p[2][2]) / 3;
     const oy = (p[0][1] + p[1][1] + p[2][1]) / 3;
-    c.set(oy < 0.6 && kiyidanUzaklik(ox, oz) < 1.5 ? ARAZI_RENGI.kaya : ARAZI_RENGI[yuzey(ox, oz, egim)]);
-    // Her üçgende ufak ışık farkı (low-poly görünüş).
+    const tur: Yuzey = oy < 0.6 && kiyidanUzaklik(ox, oz) < 1.5 ? 'kaya' : yuzey(ox, oz, egim);
+    // Her üçgende ufak ışık farkı (dokunun üstünde; aynı doku düz tekrar görünmesin).
     const s = Math.sin(tohum * 12.9898) * 43758.5453;
-    c.offsetHSL(0, 0, ((s - Math.floor(s)) - 0.5) * 0.05);
+    const k = 1 + ((s - Math.floor(s)) - 0.5) * 0.08;
     for (const q of p) {
-      konum.push(q[0], q[1], q[2]);
-      renkler.push(c.r, c.g, c.b);
+      konum[tur].push(q[0], q[1], q[2]);
+      renkler[tur].push(k, k, k);
     }
   };
   for (let i = 0; i < nx; i++) {
@@ -109,11 +131,16 @@ function araziGeometrisi(): BufferGeometry {
       }
     }
   }
-  const g = new BufferGeometry();
-  g.setAttribute('position', new Float32BufferAttribute(konum, 3));
-  g.setAttribute('color', new Float32BufferAttribute(renkler, 3));
-  g.computeVertexNormals();
-  return g;
+  const sonuc = {} as Record<Yuzey, BufferGeometry>;
+  for (const tur of Object.keys(konum) as Yuzey[]) {
+    const g = new BufferGeometry();
+    g.setAttribute('position', new Float32BufferAttribute(konum[tur], 3));
+    g.setAttribute('color', new Float32BufferAttribute(renkler[tur], 3));
+    // Doku yerleşimi dünyadaki yerinden (Stadyum'daki gibi; dokular.ts).
+    sonuc[tur] = dunyaYerlesimi(g, null, GORUNUS.dokuBoyu[ARAZI_DOKUSU[tur].doku]);
+    sonuc[tur].computeVertexNormals();
+  }
+  return sonuc;
 }
 
 
@@ -141,20 +168,36 @@ function etekGeometrisi(): BufferGeometry {
   kenar(zs.map((z) => [D.xMax, z]));
   const g = new BufferGeometry();
   g.setAttribute('position', new Float32BufferAttribute(konum, 3));
-  return g;
+  const sonuc = dunyaYerlesimi(g, null, GORUNUS.dokuBoyu.toprak);
+  sonuc.computeVertexNormals();
+  return sonuc;
 }
 
 function Arazi() {
-  const geo = useMemo(araziGeometrisi, []);
+  const dokular = useDokular();
+  const geo = useMemo(araziGeometrileri, []);
   const etek = useMemo(etekGeometrisi, []);
+  const malzemeler = useMemo(() => {
+    const m = {} as Record<Yuzey, MeshStandardMaterial>;
+    for (const tur of Object.keys(ARAZI_DOKUSU) as Yuzey[]) {
+      const t = ARAZI_DOKUSU[tur];
+      m[tur] = dokuluMalzeme(dokular, t.doku, new Color(ARAZI_RENGI[tur]), t.puruz);
+      m[tur].vertexColors = true;
+      m[tur].flatShading = true;
+    }
+    return m;
+  }, [dokular]);
+  const etekM = useMemo(() => {
+    const m = dokuluMalzeme(dokular, 'toprak', new Color(ETEK_RENGI), 1);
+    m.side = DoubleSide;
+    return m;
+  }, [dokular]);
   return (
     <group>
-      <mesh geometry={geo} receiveShadow castShadow>
-        <meshStandardMaterial vertexColors flatShading roughness={0.95} metalness={0} />
-      </mesh>
-      <mesh geometry={etek}>
-        <meshBasicMaterial color={ETEK_RENGI} side={2} />
-      </mesh>
+      {(Object.keys(geo) as Yuzey[]).map((tur) => (
+        <mesh key={tur} geometry={geo[tur]} material={malzemeler[tur]} receiveShadow castShadow />
+      ))}
+      <mesh geometry={etek} material={etekM} />
     </group>
   );
 }
@@ -173,7 +216,8 @@ function Deniz() {
 }
 
 // Arazinin üstüne yatırılmış şerit (Sahil Yolu, patika).
-function Serit({ yol, genislik, renkDegeri, yukari = 0.25 }: { yol: [number, number][]; genislik: number; renkDegeri: string; yukari?: number }) {
+function Serit({ yol, genislik, renkDegeri, doku, yukari = 0.25 }: { yol: [number, number][]; genislik: number; renkDegeri: string; doku: DokuAdi; yukari?: number }) {
+  const dokular = useDokular();
   const geo = useMemo(() => {
     const noktalar: [number, number][] = [];
     for (let i = 0; i < yol.length - 1; i++) {
@@ -200,14 +244,19 @@ function Serit({ yol, genislik, renkDegeri, yukari = 0.25 }: { yol: [number, num
     }
     const g = new BufferGeometry();
     g.setAttribute('position', new Float32BufferAttribute(konum, 3));
-    g.computeVertexNormals();
-    return g;
-  }, [yol, genislik, yukari]);
-  return (
-    <mesh geometry={geo} receiveShadow>
-      <meshStandardMaterial color={renkDegeri} roughness={1} side={2} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-4} />
-    </mesh>
-  );
+    const sonuc = dunyaYerlesimi(g, null, GORUNUS.dokuBoyu[doku]);
+    sonuc.computeVertexNormals();
+    return sonuc;
+  }, [yol, genislik, yukari, doku]);
+  const malzeme = useMemo(() => {
+    const m = dokuluMalzeme(dokular, doku, new Color(renkDegeri), 1);
+    m.side = DoubleSide;
+    m.polygonOffset = true;
+    m.polygonOffsetFactor = -2;
+    m.polygonOffsetUnits = -4;
+    return m;
+  }, [dokular, doku, renkDegeri]);
+  return <mesh geometry={geo} material={malzeme} receiveShadow />;
 }
 
 // ---------- Bitki ve kaya (tekrarlanabilir dağılım) ----------
@@ -269,6 +318,8 @@ function Ornekler({ ornekler, geo, malzeme, yukari = 0, yassi = 1, golge = true 
 
 // Taş setlerin kuru taş duvarı: setin yamaç aşağı (denize bakan) kenarında alçak duvar (viki çiziminden; künyede yok).
 function TasSetDuvarlari() {
+  const dokular = useDokular();
+  const malzeme = useMemo(() => dokuluMalzeme(dokular, 'tas', new Color('#A4977F'), 0.95), [dokular]);
   const ornekler = useMemo(() => {
     const sonuc: { x: number; y: number; z: number; aci: number }[] = [];
     for (const s of DUZLUKLER.slice(0, 2)) {
@@ -296,14 +347,14 @@ function TasSetDuvarlari() {
     im.computeBoundingSphere();
   }, [ornekler]);
   return (
-    <instancedMesh ref={ref} args={[undefined, undefined, ornekler.length]} castShadow receiveShadow>
+    <instancedMesh ref={ref} args={[undefined, malzeme, ornekler.length]} castShadow receiveShadow>
       <boxGeometry args={[0.7, 1.4, 1.1]} />
-      <meshStandardMaterial color="#A4977F" flatShading roughness={1} />
     </instancedMesh>
   );
 }
 
 function BitkiVeKaya() {
+  const dokular = useDokular();
   const veri = useMemo(() => {
     // Maki: yamaçta, kıyıdan içeride, dik olmayan yerde.
     const maki = dagit(260, 11, (x, z, y) => y > 8 && kiyidanUzaklik(x, z) > 14 && egimi(x, z) < 0.55 && bosMu(x, z, 7) && karma(Math.round(x * 3 + z), 5) > 0.15, [0.7, 1.5]);
@@ -330,9 +381,9 @@ function BitkiVeKaya() {
       makiM: new MeshStandardMaterial({ color: '#56643A', flatShading: true, roughness: 1 }),
       govdeM: new MeshStandardMaterial({ color: '#5A4632', flatShading: true, roughness: 1 }),
       tacM: new MeshStandardMaterial({ color: '#7D8758', flatShading: true, roughness: 1 }),
-      kayaM: new MeshStandardMaterial({ color: '#8A8174', flatShading: true, roughness: 1 }),
+      kayaM: Object.assign(dokuluMalzeme(dokular, 'kaya', new Color('#8A8174'), 0.95), { flatShading: true }),
     }),
-    [],
+    [dokular],
   );
   return (
     <group>
@@ -347,16 +398,24 @@ function BitkiVeKaya() {
 // ---------- Fener modeli (ajansın modeli, değiştirilmeden) ----------
 function FenerModeli() {
   const gltf = useLoader(GLTFLoader, FENER_MODELI);
+  const dokular = useDokular();
   const sahne = useMemo(() => {
     const kopya = gltf.scene.clone(true);
     kopya.traverse((o) => {
       if (o instanceof Mesh) {
         o.castShadow = true;
         o.receiveShadow = true;
+        // Stadyum'daki gibi: modelin taş, badana, ahşap, zemin malzemeleri dokulu olur, rengi korunur (dokular.ts).
+        const dokulu = modelMalzemesi(dokular, o.material as Material);
+        const doku = modelDokusu((o.material as Material).name);
+        if (dokulu && doku) {
+          o.geometry = modelYerlesimi(o, GORUNUS.dokuBoyu[doku]);
+          o.material = dokulu;
+        }
       }
     });
     return kopya;
-  }, [gltf]);
+  }, [gltf, dokular]);
   return <primitive object={sahne} position={[0, DENEME.fenerY, 0]} />;
 }
 
@@ -502,12 +561,13 @@ function Isik() {
 }
 
 // ---------- Kamera ve görünüşler ----------
-export type Gorunus = 'genel' | 'ustten' | 'fener' | 'kule' | 'kiyi' | 'tepe';
+export type Gorunus = 'genel' | 'ustten' | 'fener' | 'kule' | 'yamac' | 'kiyi' | 'tepe';
 const GORUNUSLER: Record<Gorunus, { konum: [number, number, number]; hedef: [number, number, number] }> = {
   genel: { konum: [-470, 240, -40], hedef: [-50, 45, -5] },
   ustten: { konum: [-54, 640, 0.01], hedef: [-54, 40, 0] },
   fener: { konum: [-1, 205, 22], hedef: [-1, 108, 1.5] },
   kule: { konum: [38, 121, 46], hedef: [0, 118.5, 0] },
+  yamac: { konum: [-14, 108, 78], hedef: [-50, 84, 42] },
   kiyi: { konum: [-305, 72, 46], hedef: [-190, 10, -4] },
   tepe: { konum: [140, 150, -78], hedef: [30, 106, -6] },
 };
@@ -547,7 +607,7 @@ function Kontrol({ gorunus, uzaklikBildir }: { gorunus: Gorunus; uzaklikBildir: 
   return null;
 }
 
-const GORUNUS_SIRASI: Gorunus[] = ['genel', 'ustten', 'fener', 'kule', 'kiyi', 'tepe'];
+const GORUNUS_SIRASI: Gorunus[] = ['genel', 'ustten', 'fener', 'kule', 'yamac', 'kiyi', 'tepe'];
 const ZORLUK: Record<FenerDeligi['zorluk'], MetinAnahtari> = {
   kolay: 'maket.zorluk.kolay',
   orta: 'maket.zorluk.orta',
@@ -567,15 +627,17 @@ export default function FenerOnizleme() {
       <Canvas shadows dpr={[1, 2]} camera={{ fov: 40, near: 0.5, far: 4000, position: GORUNUSLER.genel.konum }} gl={{ preserveDrawingBuffer: true, antialias: true }}>
         <color attach="background" args={[renk.krem]} />
         <Isik />
-        <Arazi />
-        <Deniz />
-        <Serit yol={SAHIL_YOLU} genislik={6} renkDegeri={YOL_RENGI} />
-        <Serit yol={PATIKA} genislik={1.5} renkDegeri={PATIKA_RENGI} yukari={0.3} />
-        <BitkiVeKaya />
-        <TasSetDuvarlari />
         <Suspense fallback={null}>
-          <FenerModeli />
+          <DokuluSahne>
+            <Arazi />
+            <Serit yol={SAHIL_YOLU} genislik={6} renkDegeri={YOL_RENGI} doku="beton" />
+            <Serit yol={PATIKA} genislik={1.5} renkDegeri={PATIKA_RENGI} doku="toprak" yukari={0.3} />
+            <BitkiVeKaya />
+            <TasSetDuvarlari />
+            <FenerModeli />
+          </DokuluSahne>
         </Suspense>
+        <Deniz />
         <Isaretler uzakGrup={uzak} />
         <Kontrol gorunus={gorunus} uzaklikBildir={setUzak} />
       </Canvas>
