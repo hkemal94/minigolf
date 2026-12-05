@@ -29,6 +29,54 @@
   "gorseller": [
     {
       "bolum": "oyun",
+      "grup": "Dil seçimi (5 Aralık)",
+      "baslik": "Ayarlar · Dil seçimi (Türkçe seçili, ilk açılış)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/mg-dil-1-ayarlar-turkce.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Dil seçimi (5 Aralık)",
+      "baslik": "Ayarlar · English seçilince (ekran anında İngilizce)",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/mg-dil-2-ayarlar-english.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Dil seçimi (5 Aralık)",
+      "baslik": "Ana ekran · İngilizce",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/mg-dil-3-ana-menu-english.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Dil seçimi (5 Aralık)",
+      "baslik": "Pullar · İngilizce",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/mg-dil-4-pullar-english.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Dil seçimi (5 Aralık)",
+      "baslik": "Turlar · İngilizce",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/mg-dil-5-turlar-english.png"
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Dil seçimi (5 Aralık)",
+      "baslik": "Oyun içi (1. delik) · İngilizce",
+      "tarih": "2026-12-05",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/mg-dil-6-oyun-english.png"
+    },
+    {
+      "bolum": "oyun",
       "grup": "Pul koleksiyonu (5 Aralık)",
       "baslik": "Pullar · Ocak 2027'den önce (soluk, kilitli)",
       "tarih": "2026-12-05",

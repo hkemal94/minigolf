@@ -14,6 +14,19 @@ dört oyunda aynı (belge, Kararların geçmişi). **Ekranda:** Ayarlar'daki "S�
 delikleri olduğu için öbür üç tur yine oynanmaz, kartlarında "Deneme modu: delikleri henüz yok" yazar. 18 delik zaten açıktı. Yıldız,
 tur sonucu, pul normal işler. Kod tek yerde (`src/oyun/ayarlar.ts` → `DENEME_KODU`, DENEME). **Denendi:** `npm run build` temiz; bot
 tarayıcıda 390 × 844'te 7 dokunuş, yanlış kod, doğru kod, yenilemeden sonra hatırlanma ve Turlar ekranı. Gerçek telefonda denenmedi.
+## Dil seçimi (5 Aralık 2026; öneri, `ajans/dil-secimi`)
+
+Kemal (5 Aralık): "Minigolf'e dil seçimi ekle." İngilizce yazılar vardı ama oyuncu seçemiyordu.
+**Ekranda:** Ayarlar → kolay mod ve halka renginin altında yeni satır **Dil**: iki hap, **Türkçe** ve **English** (seçili olan dolu
+lacivert). English'e basınca Ayarlar ekranı anında İngilizce olur; ana ekran, Turlar, Pullar, delik listesi ve oyunun içi de o dilde açılır
+(ay adları da). Seçim telefonda hatırlanır; ilk açılış Türkçe (kart oyunundaki gibi). Yeni yazılar: "Dil / Language", "Bütün ekranlar bu
+dilde / Every screen in this language", "Türkçe", "English". Oynanış değişmedi.
+**Denendi:** `npm run build` temiz; tarayıcıda 390 × 844: ilk açılış Türkçe, English'e basınca Ayarlar İngilizce, seçim kaydedildi,
+yeniden açılınca ana ekran, Turlar, Pullar ve 1. delik İngilizce.
+**Denenmedi:** gerçek telefon; skor kartı ve tur sonu İngilizce (tam tur oynanmadı; yazıları aynı dosyadan geliyor). Oyunun içindeki
+küçük ayar menüsünde dil seçimi yok (yalnız ana ekrandaki Ayarlar'da).
+Görüntüler: `docs/ekranlar/mg-dil-1-ayarlar-turkce.png`, `mg-dil-2-ayarlar-english.png`, `mg-dil-3-ana-menu-english.png`,
+`mg-dil-4-pullar-english.png`, `mg-dil-5-turlar-english.png`, `mg-dil-6-oyun-english.png`.
 
 ## Pul koleksiyonu (5 Aralık 2026; öneri, `ajans/pul-koleksiyonu`)
 

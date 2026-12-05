@@ -115,3 +115,7 @@
 .mn-deneme-giris { width: 130px; font: inherit; font-size: 20px; letter-spacing: 8px; text-align: center; padding: 6px; border: 1.5px solid var(--lacivert); border-radius: 10px; background: var(--krem); color: var(--lacivert); }
 .mn-deneme-hata { min-height: 16px; font-size: 12px; color: var(--kiremit); }
 .mn-deneme-dugmeler { display: flex; gap: 8px; }
+/* Ayarlar → dil seçimi (5 Aralık 2026): iki küçük hap, seçili olan dolu lacivert. */
+.mn-dil { flex: none; display: flex; gap: 6px; }
+.mn-dil-dugme { min-height: 30px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--lacivert); background: transparent; color: var(--lacivert); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.mn-dil-dugme.secili { background: var(--lacivert); color: var(--krem); }
