@@ -1,5 +1,5 @@
 import type { MetinAnahtari } from '../metinler';
-import { IFAB, WMF, MODEL, DENEME, ESYA, KARAR, TOP_YARICAP } from './olculer';
+import { IFAB, WMF, MODEL, DENEME, KARAR, TOP_YARICAP } from './olculer';
 import { ZORLUK } from '../oyun/ayarlar';
 
 // YENİ DİLLE DELİKLER (öneri; Kemal, 18 Kasım 2026): önce üç örnek (3, 7, 14), sonra adım adım öbürleri
@@ -34,7 +34,7 @@ export type OrnekDelik = {
   // Adım 4–5: tunelDuvar (12, 15), dolap ve soyunmaBank (13), kanat (15; kapı kanadı, sabit), catiDirek (16; üstte, engel
   // değil), blok (16, 18; kayan blok, sabit), kol (17, 18; dönen kol, sabit), bayrakDirek (17), kapiAyak (17).
   kutular: (Dikdortgen & {
-    tur: 'direk' | 'koltuk' | 'koltukAcik' | 'bolme' | 'duvar' | 'tas' | 'merdivenTas' | 'ayak' | 'huni' | 'sulama' | 'manken' | 'bank' | 'bankAyak' | 'sundurmaDirek' | 'isikDirek' | 'bina' | 'kapi'
+    tur: 'direk' | 'koltuk' | 'koltukAcik' | 'bolme' | 'duvar' | 'tas' | 'merdivenTas' | 'ayak' | 'huni' | 'miniKaleDirek' | 'miniKaleAg' | 'topFilesi' | 'manken' | 'bank' | 'bankAyak' | 'sundurmaDirek' | 'isikDirek' | 'bina' | 'kapi'
       | 'tunelDuvar' | 'dolap' | 'soyunmaBank' | 'kanat' | 'catiDirek' | 'blok' | 'kol' | 'bayrakDirek' | 'kapiAyak' | 'kulube';
   })[];
   // Hareketli engelin bugünkü sabit hâli (tasarım belgesi 4.9: hareketliler en sona). Şemada "sabit; hareketli sonra" yazar.
@@ -312,18 +312,38 @@ const ortaYuvarlak: OrnekDelik = {
 const X2 = MODEL.sahaBoy / 4; // A yarısının ortası (22,5); yeri DENEME
 const zTac = MODEL.tacCizgisiZ;
 const tacBas = zTac + WMF.minyaturBoy; // başlangıç taç çizgisinden 6,25 m içeride (minyatür norm pist boyu)
-const tacCukurZ = zTac + DENEME.tacPayi;
 
-// Sulama başlıkları (modelde ve künyede yok; Kemal, 19 Kasım 2026: kalsın, büyük saha tipi, üç tane). Yerleri DENEME.
-// Üçgen dizilim (sulamada başlıklar kaydırılarak dizilir): ikisi pistin ortasında düz yolu keser, üçüncüsü sağ
-// kenara yakın, sağdan sektirme yolunu kapatır (kenarla arası topun çapından dar). Tek yol: sol kenardan sekme.
-export const SULAMA: N2[] = [
-  [X2, tacBas - 2.0],
-  [X2 + 0.52, (tacBas + tacCukurZ) / 2],
-  [X2, tacBas - 4.0],
-]; // DENEME
-const sy = ESYA.sulamaCap / 2;
-const tacSekme: N2 = [X2 - h + TOP_YARICAP, (tacBas + tacCukurZ) / 2];
+// Mini kale ve içi top dolu file (Kemal, 5 Aralık 2026 gece: "2. delikteki sulamalar çok fevri … başka bir şey düşün"; seçimi
+// "mini kale ve top filesi"). Modelde ve künyede yok; ölçüler ve yerler DENEME (olculer.ts). Delik kalenin içinde: top iki direğin
+// arasından girer, arka file topu yumuşakça tutar. Kalenin iki yanında pistle arasında dar boşluk kalır; oradan geçen top taç
+// çizgisine gider (dışarı). Top filesi pistin ortasında düz yolu keser: tek yol yan kenardan sekip kalenin ağzına dönmek.
+const kaleArka = zTac + DENEME.miniKaleArkaPay; // arka file: taç çizgisinin hemen içinde
+const kaleAgiz = kaleArka + DENEME.miniKaleDerinlik; // ağzın (direklerin) hizası
+const tacCukurZ = kaleAgiz - DENEME.miniKaleOnu; // delik kalenin içinde
+const kd = DENEME.miniKaleDirek;
+const kaleIc = DENEME.miniKaleEn / 2;
+export const MINI_KALE = {
+  x: X2,
+  agiz: kaleAgiz,
+  arka: kaleArka,
+  direkler: [X2 - kaleIc - kd / 2, X2 + kaleIc + kd / 2],
+  // Fizikte ve şemada fileler: iki yan, arka (ince kutu). Çatı filesi topun yetişmediği yükseklikte.
+  agKalinlik: 0.02,
+};
+export const TOP_FILESI: { n: N2; r: number } = { n: [X2, kaleAgiz + DENEME.topFilesiOnde], r: DENEME.topFilesiYaricap };
+const kaleKutulari = ((): OrnekDelik['kutular'] => {
+  const a = MINI_KALE.agKalinlik;
+  const [d0, d1] = MINI_KALE.direkler;
+  return [
+    ...MINI_KALE.direkler.map((x) => ({ tur: 'miniKaleDirek' as const, x0: x - kd / 2, x1: x + kd / 2, z0: kaleAgiz - kd / 2, z1: kaleAgiz + kd / 2 })),
+    { tur: 'miniKaleAg' as const, x0: d0 - kd / 2, x1: d0 - kd / 2 + a, z0: kaleArka, z1: kaleAgiz - kd / 2 },
+    { tur: 'miniKaleAg' as const, x0: d1 + kd / 2 - a, x1: d1 + kd / 2, z0: kaleArka, z1: kaleAgiz - kd / 2 },
+    { tur: 'miniKaleAg' as const, x0: d0 - kd / 2, x1: d1 + kd / 2, z0: kaleArka - a, z1: kaleArka },
+  ];
+})();
+const tf = TOP_FILESI.r;
+// Önerilen yol: top filesinin hizasında sol kenardan sekip kalenin ağzına.
+const tacSekme: N2 = [X2 - h + TOP_YARICAP, TOP_FILESI.n[1]];
 
 const kenarCizgisi: OrnekDelik = {
   no: 2,
@@ -345,25 +365,25 @@ const kenarCizgisi: OrnekDelik = {
   cukur: [X2, yCim, tacCukurZ],
   cerceve: { x0: X2 - 3.2, x1: X2 + 3.2, z0: zTac - 1.6, z1: tacBas + 1.5 },
   cizgiler: [{ a: [X2 - 3.2, zTac + MODEL.cizgiEn / 2], b: [X2 + 3.2, zTac + MODEL.cizgiEn / 2], tur: 'saha' }],
-  kutular: SULAMA.map((n) => ({ tur: 'sulama' as const, x0: n[0] - sy, x1: n[0] + sy, z0: n[1] - sy, z1: n[1] + sy })),
+  kutular: [...kaleKutulari, { tur: 'topFilesi' as const, x0: TOP_FILESI.n[0] - tf, x1: TOP_FILESI.n[0] + tf, z0: TOP_FILESI.n[1] - tf, z1: TOP_FILESI.n[1] + tf }],
   yollar: [[[X2, tacBas], tacSekme, [X2, tacCukurZ]]],
   olculer: [
     { a: [X2 + h, tacBas], b: [X2 + h, zTac], kaydir: 0.45, deger: WMF.minyaturBoy, kaynak: 'wmf' },
     { a: [X2 - h, tacBas + DENEME.baslangicPayi], b: [X2 + h, tacBas + DENEME.baslangicPayi], kaydir: 0.4, deger: WMF.betonEn, kaynak: 'wmf' },
-    { a: [X2 - h, tacCukurZ], b: [X2 - h, zTac], kaydir: -0.45, deger: DENEME.tacPayi, kaynak: 'deneme' },
+    { a: [X2 - h, tacCukurZ], b: [X2 - h, zTac], kaydir: -0.45, deger: tacCukurZ - zTac, kaynak: 'deneme' },
+    { a: [X2 - kaleIc, kaleAgiz], b: [X2 + kaleIc, kaleAgiz], kaydir: 0.3, deger: DENEME.miniKaleEn, kaynak: 'deneme' },
   ],
   etiketler: [
     { n: [X2 + 0.85, zTac - 0.2], metin: 'maket.sema.tacCizgisi', hiza: 'sol' },
     { n: [X2, zTac - 0.75], metin: 'maket.sema.acikUc', hiza: 'orta' },
-    { n: [X2 - 0.8, SULAMA[0][1] + 0.05], metin: 'maket.sema.sulama', hiza: 'sag' },
-    { n: [X2 - 0.8, SULAMA[2][1] + 0.05], metin: 'maket.sema.sulama', hiza: 'sag' },
-    { n: [X2 + 1.2, SULAMA[1][1] + 0.55], metin: 'maket.sema.sulamaKenar', hiza: 'sol' },
+    { n: [X2 + 0.8, TOP_FILESI.n[1] + 0.05], metin: 'maket.sema.topFilesi', hiza: 'sol' },
+    { n: [X2 + 0.8, (kaleAgiz + kaleArka) / 2 + 0.05], metin: 'maket.sema.miniKale', hiza: 'sol' },
     { n: [X2 - 0.8, tacSekme[1] + 0.05], metin: 'maket.sema.sektirmeYan', hiza: 'sag' },
     { n: [X2 + 1.7, tacBas + 1.0], metin: 'maket.sema.sahaIci', hiza: 'orta' },
     { n: [X2 - 1.6, zTac - 1.2], metin: 'maket.sema.sahaDisi', hiza: 'orta' },
   ],
-  // Atış anı: ikinci vuruş, top deliğe 0,86 m; kısa ve az güçle (çizgi hemen arkada)
-  atis: { top: [X2 + 0.12, yCim, tacCukurZ + 0.85], yon: [-0.1398, -0.9902], boy: 0.7 },
+  // Atış anı: ikinci vuruş, top sol kenarda top filesinin hizasında; nişan kalenin ağzından deliğe
+  atis: { top: [X2 - 0.45, yCim, TOP_FILESI.n[1]], yon: [0.3939, -0.9191], boy: 0.9 },
 };
 
 // ---------- 4 · Köşe (A ucu): L pist taç çizgisinden kale çizgisine döner; dönüşün ortasında köşe bayrağı ----------
@@ -687,7 +707,8 @@ const kose9: N2 = [MODEL.yanDuvarX1, zArkaDis]; // tribünün B ucundaki arka k�
 const bas9: N2 = [KOPRU_AYAK[0] - DENEME.koridorBaslangic, KOPRU_AYAK[1]];
 const cepX1 = kose9[0] + DENEME.koridorCepBoy;
 const cepZ1 = kose9[1] + DENEME.koridorCepDerinlik;
-const cukur9: N2 = [kose9[0] + 1.4, cepZ1 - 0.6];
+// Delik: tribün köşesinden ZORLUK.delik9Delik kadar ileride ve cebin içinde (19 Kasım [1,4; 0,8]; 5 Aralık gece [1,7; 1,0]).
+const cukur9: N2 = [kose9[0] + ZORLUK.delik9Delik[0], kose9[1] + ZORLUK.delik9Delik[1]];
 // Önerilen yol: taş duvardan tek sekme. Deliğin duvara göre aynası başlangıçla birleştirilince duvarı kestiği yer.
 const zSek = zTasIc + TOP_YARICAP;
 const sek9: N2 = [bas9[0] + ((cukur9[0] - bas9[0]) * (bas9[1] - zSek)) / (bas9[1] - zSek + (cukur9[1] - zSek)), zSek];

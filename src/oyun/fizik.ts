@@ -23,7 +23,7 @@ export type Kutu = {
   surtunme: number; // değme yüzeyinde sürtünme katsayısı
   delikli?: boolean; // üst yüzünde delik var
   kap: number; // kaba eleme için yarıçap
-  // Dik silindir (sulama başlığı, mankenin ayak tabanı): yarıçap hx; hz kullanılmaz.
+  // Dik silindir (top filesi, mankenin ayak tabanı): yarıçap hx; hz kullanılmaz.
   silindir?: boolean;
   // Eğik üst yüz (köprü): üst yüzün yüksekliği y1 + egim × (kutunun kendi z ekseninde merkeze uzaklık).
   // Yalnız üst yüzle değer; kenarları açıktır (yandan düşen top aşağı iner).
