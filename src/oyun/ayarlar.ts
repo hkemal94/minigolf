@@ -18,7 +18,8 @@ export const FIZIK = {
   betonYavaslama: 0.4,
   // DENEME · Toprakta (6. delikte tribünün önü, 9. delikte koridor) ve duşun karosunda (14) yavaşlama (m/s²).
   // Kaynağı yok: toprak çimle, karo betonla aynı alındı (29 Kasım 2026); hız farkı denemede.
-  toprakYavaslama: 0.55,
+  // 6 Aralık 2026 (Kemal: "çimle aynı olsun"): çimle birlikte 0,55 → 0,65.
+  toprakYavaslama: 0.65,
   karoYavaslama: 0.4,
   // DENEME · 11. delikte ışık direğinin dibindeki kumda yavaşlama (m/s²); kaynağı yok (29 Kasım 2026). Kum topu
   // belirgin yavaşlatsın, kumdan çıkmak daha çok güç istesin diye toprağın birkaç katı alındı; değer denemede.

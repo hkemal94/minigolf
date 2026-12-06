@@ -7,7 +7,7 @@
 
 ## Telefon haftası: çim biraz yavaş, Fener kararları (6 Aralık 2026; öneri, `ajans/cim-fener-kararlar`)
 
-Kemal telefonda denedi (6 Aralık): **güç, çekme ve sekme tamam**; "çimde top çok gidiyor", biraz yavaşlasın. Mini kale (2. delik) henüz
+Kemal telefonda denedi (6 Aralık): **güç, çekme ve sekme tamam**; "çimde top çok gidiyor", biraz yavaşlasın; toprak da çimle aynı (0,65). Fener finali: fenerin ışığına bağlı geçit, tur akşam. Mini kale (2. delik) henüz
 denenmedi. Ayrıntı ve ölçüm: tasarım belgesi 6.4 "Çim yavaşladı"; Fener kararları 3.4 (5 ve 6).
 **Ekranda:**
 - **Çimde top daha erken durur:** aynı vuruşla ≈ %15 daha kısa yuvarlanır (çimde yavaşlama 0,55 → 0,65; DENEME,
