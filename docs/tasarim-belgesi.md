@@ -48,7 +48,7 @@ En yeni üstte.
   bordürden sekme 0,72 değişmez (değerler yine DENEME işaretli). **Mini kale (2. delik) telefonda henüz denenmedi.** Uygulama ve bot
   ölçümü: 6.4 "Çim yavaşladı"; öneri `ajans/cim-fener-kararlar`.
 - **6 Aralık (Kemal; kesin): Fener turunda finalin hareketli engeli ve dönen merdiven** (3.4). (1) **18. delik (final, burnun tepesi)
-  hareketli engelli olur**; biçimi sonra (adaylar 3.4'te ve 7. bölümde; karar Kemal'in). (2) **Fenerin içindeki merdiven deliği (16) dönen
+  hareketli engelli olur**; biçimi **fenerin ışığına bağlı geçit**, tur **akşam** geçer (Kemal 6 Aralık: "Fırıldağın ışığı"). (2) **Fenerin içindeki merdiven deliği (16) dönen
   (helezon) merdiven.** Seçilmeyen: düz merdiven. Koda henüz bir şey eklenmedi; delikler yapılırken uygulanır.
 - **5 Aralık gece (Kemal; kesin): 2. delikte sulama başlıkları kalktı, yerine mini kale ve top filesi.** Kemal: "2. delikteki
   sulamalar çok fevri, o bölümü beğenmedim. O kadar yakın sulama olmaz, başka bir şey düşün." Seçimi: **mini kale ve top filesi**.
@@ -449,8 +449,8 @@ aşağıdaki kararlarla yeniden yerleşti: "Adım 0" (5 Aralık akşam; öneri).
 **Kararlar (Kemal, 6 Aralık 2026):**
 5. **Merdiven deliği (16) dönen (helezon) merdivende.** Top kulenin içindeki helezon merdivenden iner (galeriden kapının hizasına). Basamak
    sayısı, dönüş sayısı, eğim ve par DENEME; delik yapılırken önerilir. Seçilmeyen: düz merdiven.
-6. **Final (18, burnun tepesi) hareketli engelli olur.** Turun ikinci hareketli deliği (ilki 15'teki fener odası). Biçimi sonra; adaylar
-   (öneri, karar Kemal'in; ad yok, ölçü ve süre DENEME):
+6. **Final (18, burnun tepesi) hareketli engelli olur.** Turun ikinci hareketli deliği (ilki 15'teki fener odası). **Seçilen: (a), Kemal
+   6 Aralık ("Fırıldağın ışığı"); ışık yanması için tur akşam geçer.** Adaylar (ad yok, ölçü ve süre DENEME):
    - (a) **Fenerin ışığına bağlı geçit:** tepeden görünen fenerin ışığı döner; ışık tepeyi süpürdüğü kısa anda kayalıkların arasındaki
      geçit açılır, ışık geçince kapanır. Oyuncu vuruşu ışığın dönüşüne göre zamanlar. Not: ışık gündüz yanmaz; turun saati (gündüz ya da
      akşam) ayrıca sorulur.
@@ -1550,7 +1550,7 @@ DENEME değerleri (Kemal onaylamadı):
 | Ne | Değer | Not |
 |---|---|---|
 | Par: delik 2 · 4 · 5 · 6 · 8 · 9 · 14 | 3 · 4 · 2 · 3 · 4 · 2 · 4 | aynı kural, zorluk kelimesinden (kolay 2, orta 3, zor 4; 3.3); belge: "kalan deliklerin par'ı Kemal'e sorulur". Ekranda "deneme" yazar (`PUAN.parZorluk`) |
-| Toprakta yavaşlama (6, 9) | 0,55 m/s² | çimin eski değeriyle aynı (çim 6 Aralık'tan beri 0,65; toprak değişmedi); kaynağı yok (`FIZIK.toprakYavaslama`) |
+| Toprakta yavaşlama (6, 9) | 0,65 m/s² | çimle aynı (Kemal 6 Aralık: "çimle aynı olsun"; önce 0,55); kaynağı yok (`FIZIK.toprakYavaslama`) |
 | Karoda yavaşlama (14) | 0,4 m/s² | betonla aynı; kaynağı yok (`FIZIK.karoYavaslama`) |
 | Tribün basamağı, duvarlar, taş duvar, köprü ayağı, duş bölmesinden sekme | 0,4 | 7. delikteki basamakla aynı (`FIZIK.betonZeminSekme`) |
 | Korkuluk direği ve bank ayağından sekme | 0,6 | kale direğiyle aynı (`FIZIK.direkSekme`) |
@@ -1743,7 +1743,7 @@ Kemal telefonda denedi: "çimde top çok gidiyor", biraz yavaşlasın. Güç (8,
 değişmedi. Mini kale (2. delik) telefonda henüz denenmedi.
 1. **Çimde yavaşlama 0,55 → 0,65 m/s²** (`FIZIK.cimYavaslama`; DENEME). Hedef: top aynı vuruşla ≈ %15 daha erken dursun. Yuvarlanma yolu
    yavaşlamayla ters orantılı; tam %15 için 0,647 gerekir, yuvarlak 0,65 alındı. Ölçüm (oyunun fiziğiyle düz çimde, 1–8,5 m/s'lik
-   vuruşlar): yeni yol eskisinin %84,6'sı (ör. 2 m/s'de 3,64 → 3,08 m). Yalnız çim; toprak (0,55), beton ve karo (0,4), kum (2,5) aynı.
+   vuruşlar): yeni yol eskisinin %84,6'sı (ör. 2 m/s'de 3,64 → 3,08 m). Çim ve toprak (toprak da 0,65, çimle aynı; Kemal 6 Aralık); beton ve karo (0,4), kum (2,5) aynı.
    Fener'in taslak delikleri çim kullanmıyor, değişmedi.
 2. **Ölçüm** (bot; "Gece ayarları"ndaki yöntem, yakın topu önce deliğe dümdüz vurma düzeltmesiyle; kaba sapma: açıda 3°, güçte %8;
    delik başına 4 × 32 deneme; hareketli deliklerde bot engelin zamanını tam bilir). Sayılar: ortalama vuruş · par ya da altı · tek vuruş.
