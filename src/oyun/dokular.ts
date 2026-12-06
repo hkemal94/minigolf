@@ -32,17 +32,19 @@ import { GORUNTU, GORUNUS } from './ayarlar';
 // malzemeleri yüklenirken burada değiştirilir. Top ve file dokusu fotoğraf değil, kodla hesaplanır.
 
 export type DokuAdi = keyof typeof GORUNUS.dokuBoyu;
+// Stadyum'un yüklediği dokular. kuruot ve kaya yalnız Fener turu önizlemesinde (dokuDosyalari ile ayrıca).
 export const DOKU_ADLARI: DokuAdi[] = ['cim', 'toprak', 'beton', 'tas', 'ahsap'];
 const TABAN = `${import.meta.env.BASE_URL}dokular/`;
 // Yüklenecek dosyalar: her doku için renk ve kabartı (normal).
-export const DOKU_DOSYALARI = DOKU_ADLARI.flatMap((a) => [`${TABAN}${a}-renk.webp`, `${TABAN}${a}-normal.webp`]);
+export const dokuDosyalari = (adlar: DokuAdi[]) => adlar.flatMap((a) => [`${TABAN}${a}-renk.webp`, `${TABAN}${a}-normal.webp`]);
+export const DOKU_DOSYALARI = dokuDosyalari(DOKU_ADLARI);
 
 export type Dokular = Record<DokuAdi, { renk: Texture; normal: Texture }>;
 
-export function dokulariHazirla(yuklenen: Texture[], gl: WebGLRenderer): Dokular {
+export function dokulariHazirla(yuklenen: Texture[], gl: WebGLRenderer, adlar: DokuAdi[] = DOKU_ADLARI): Dokular {
   const netlik = Math.min(GORUNUS.netlik, gl.capabilities.getMaxAnisotropy());
   const d = {} as Dokular;
-  DOKU_ADLARI.forEach((ad, i) => {
+  adlar.forEach((ad, i) => {
     const r = yuklenen[i * 2];
     const n = yuklenen[i * 2 + 1];
     for (const t of [r, n]) {

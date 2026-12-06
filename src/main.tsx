@@ -17,11 +17,18 @@ const Maket = lazy(() => import('./maket/Maket'));
 // ?marka=1 marka parçalarının tek sayfasını açar (bakmak için; oyunun bir ekranı değil).
 const marka = adres.has('marka');
 const MarkaSayfasi = lazy(() => import('./marka/MarkaSayfasi'));
+// ?fenerOnizleme=1 Fener turu için burun arazisinin önizlemesini açar (öneri, 5 Aralık 2026; oynanış değil, ayrı yüklenir).
+const fenerOnizleme = adres.has('fenerOnizleme');
+const FenerOnizleme = lazy(() => import('./fener/FenerOnizleme'));
 
 // Adressiz açılış: ana ekran (29 Kasım 2026). ?oyna=1 doğrudan turu açar; oyundan ana ekrana dönülür.
 createRoot(document.getElementById('kok')!).render(
   <StrictMode>
-    {marka ? (
+    {fenerOnizleme ? (
+      <Suspense fallback={null}>
+        <FenerOnizleme />
+      </Suspense>
+    ) : marka ? (
       <Suspense fallback={null}>
         <MarkaSayfasi />
       </Suspense>

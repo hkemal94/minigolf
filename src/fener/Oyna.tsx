@@ -1,0 +1,342 @@
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { BoxGeometry, Color, DoubleSide, Euler, IcosahedronGeometry, Mesh, MeshStandardMaterial, Plane, Raycaster, Vector2, Vector3, type Group, type Material } from 'three';
+import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { DENEME as OLCU, TOP_YARICAP } from '../maket/olculer';
+import { FIZIK, GORUNUS, PUAN, VURUS } from '../oyun/ayarlar';
+import { adimAt, vur, yeniTop, type Top } from '../oyun/fizik';
+import { vurusHizi } from '../oyun/tahmin';
+import { dokuluMalzeme, dunyaYerlesimi, type DokuAdi, type Dokular } from '../oyun/dokular';
+import { renk } from '../sahne/renkler';
+import { TASLAK_DELIKLER, dunyaya, taslakDelik, type Gorunus, type Parca, type TaslakDelik } from './deliklerTaslak';
+
+// FENER TURU · üç taslak deliğin çizimi ve oynanışı (yalnız ?fenerOnizleme=1). Fizik Stadyum'unki (src/oyun/fizik.ts);
+// vuruş Stadyum'daki gibi: topa dokun, geri çek, bırak (güç çekme boyundan; VURUS). Tur, kayıt, pul yok.
+
+// Pistin görünüşü: dokusu ve rengi.
+const GORUNUS_DOKUSU: Partial<Record<Gorunus, { doku: DokuAdi; renk: string }>> = {
+  toprak: { doku: 'toprak', renk: '#9C7E58' },
+  kaya: { doku: 'kaya', renk: '#9A9184' },
+  kuruOt: { doku: 'kuruot', renk: '#C2A867' },
+  tas: { doku: 'tas', renk: '#B3A58C' },
+};
+
+// Bir fizik kutusunu çizer (eğik üst yüzlü kutu yokuşta eğilir).
+function kutuMesh(p: Parca, malzeme: Material, dokuBoyu?: number): Mesh {
+  const k = p.kutu;
+  const yukseklik = k.y1 - k.y0;
+  const egik = k.egim !== undefined;
+  const geo = k.silindir ? null : new BoxGeometry(k.hx * 2, egik ? 0.3 : yukseklik, egik ? Math.hypot(k.hz * 2, k.hz * 2 * k.egim!) : k.hz * 2);
+  const m: Mesh = new Mesh(geo ?? new BoxGeometry(1, 1, 1), malzeme);
+  m.position.set(k.cx, egik ? k.y1 - 0.15 : (k.y0 + k.y1) / 2, k.cz);
+  m.rotation.copy(new Euler(egik ? -Math.atan(k.egim!) : 0, -Math.atan2(k.sin, k.cos), 0, 'YXZ'));
+  m.castShadow = true;
+  m.receiveShadow = true;
+  if (dokuBoyu && geo) {
+    m.updateMatrix();
+    m.geometry = dunyaYerlesimi(geo, m.matrix, dokuBoyu);
+  }
+  return m;
+}
+
+// Taslak deliklerin pistleri, bayrakları (her zaman görünür; oynanmasa da yerleri belli olsun).
+export function TaslakPistler({ dokular }: { dokular: Dokular }) {
+  const gruplar = useMemo(() => {
+    const kiremit = new MeshStandardMaterial({ color: renk.kiremit, roughness: 0.6 });
+    const maki = new MeshStandardMaterial({ color: '#56643A', flatShading: true, roughness: 1 });
+    const malzemeler = new Map<Gorunus, Material>();
+    for (const [g, t] of Object.entries(GORUNUS_DOKUSU)) malzemeler.set(g as Gorunus, dokuluMalzeme(dokular, t.doku, new Color(t.renk), 0.95));
+    return TASLAK_DELIKLER.map((d) => {
+      const parcalar: Mesh[] = [];
+      for (const p of d.parcalar) {
+        if (p.gorunus === 'gizli') continue;
+        if (p.gorunus === 'bordur') parcalar.push(kutuMesh(p, kiremit));
+        else if (p.gorunus === 'maki') {
+          // Maki öbeği: fizikteki silindirin üstüne yuvarlak, köşeli (low-poly) bir çalı.
+          const m: Mesh = new Mesh(new IcosahedronGeometry(1, 1), maki);
+          m.scale.set(p.kutu.hx * 1.15, (p.kutu.y1 - p.kutu.y0) * 0.75, p.kutu.hx * 1.15);
+          m.position.set(p.kutu.cx, p.kutu.y0 + (p.kutu.y1 - p.kutu.y0) * 0.5, p.kutu.cz);
+          m.castShadow = true;
+          parcalar.push(m);
+        } else {
+          const t = GORUNUS_DOKUSU[p.gorunus]!;
+          parcalar.push(kutuMesh(p, malzemeler.get(p.gorunus)!, GORUNUS.dokuBoyu[t.doku]));
+        }
+      }
+      return { d, parcalar };
+    });
+  }, [dokular]);
+  return (
+    <group>
+      {gruplar.map(({ d, parcalar }) => (
+        <group key={d.no} position={d.konum} rotation-y={d.aci}>
+          {parcalar.map((m, i) => (
+            <primitive key={i} object={m} />
+          ))}
+          <DelikBayragi d={d} />
+        </group>
+      ))}
+    </group>
+  );
+}
+
+function DelikBayragi({ d }: { d: TaslakDelik }) {
+  const c = d.dunya.delik;
+  return (
+    <group position={[c.x, c.y, c.z]}>
+      <mesh rotation-x={-Math.PI / 2} position={[0, 0.004, 0]}>
+        <circleGeometry args={[c.yaricap, 24]} />
+        <meshBasicMaterial color="#141414" />
+      </mesh>
+      <mesh position={[0, OLCU.bayrakBoy / 2, 0]}>
+        <cylinderGeometry args={[0.006, 0.006, OLCU.bayrakBoy, 6]} />
+        <meshStandardMaterial color={renk.krem} />
+      </mesh>
+      <mesh position={[0.11, OLCU.bayrakBoy - 0.07, 0]}>
+        <planeGeometry args={[0.22, 0.14]} />
+        <meshStandardMaterial color={renk.kiremit} side={DoubleSide} />
+      </mesh>
+    </group>
+  );
+}
+
+// ---------- Oynanış ----------
+export type OyunBilgisi = {
+  no: number;
+  vurus: number;
+  par: number;
+  zorluk: 'orta' | 'zor';
+  guc: number | null; // nişan alınırken 0–1, değilse null
+  durum: 'oyun' | 'disari' | 'delikte';
+  yildiz: number;
+};
+
+type Durum = {
+  d: TaslakDelik;
+  top: Top;
+  onceki: [number, number, number];
+  vurus: number;
+  birikim: number;
+  bekle: number; // dışarıdan sonra topun geri gelmesine kalan süre
+  nisan: { aktif: boolean; yonX: number; yonZ: number; guc: number; basX: number; basY: number; kimlik: number };
+  bitti: boolean;
+};
+
+const yildizHesap = (par: number, vurus: number) => {
+  const fazla = vurus - par;
+  let y: number = PUAN.yildizSayisi;
+  for (const esik of PUAN.yildizEsik) if (fazla > esik) y -= 1;
+  return Math.max(1, y);
+};
+
+export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontrol: { current: OrbitControls | null }; bildir: (b: OyunBilgisi) => void; yeniden: number }) {
+  const { camera, gl, size } = useThree();
+  const d = taslakDelik(no)!;
+  const durum = useMemo<Durum>(
+    () => ({
+      d,
+      top: yeniTop(...d.baslangic),
+      onceki: [...d.baslangic],
+      vurus: 0,
+      birikim: 0,
+      bekle: 0,
+      nisan: { aktif: false, yonX: 0, yonZ: -1, guc: 0, basX: 0, basY: 0, kimlik: -1 },
+      bitti: false,
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [no, yeniden],
+  );
+  const topRef = useRef<Mesh>(null);
+  const okRef = useRef<Mesh>(null);
+  const grupRef = useRef<Group>(null);
+  const halkaRef = useRef<Mesh>(null);
+  const bilgi = (degisen: Partial<OyunBilgisi> = {}) =>
+    bildir({ no, vurus: durum.vurus, par: d.par, zorluk: d.zorluk, guc: durum.nisan.aktif ? durum.nisan.guc : null, durum: durum.bitti ? 'delikte' : 'oyun', yildiz: durum.bitti ? yildizHesap(d.par, durum.vurus) : 0, ...degisen });
+
+  // Kamera deliğin başına (topun arkası); kontrol yakına izin verir.
+  useLayoutEffect(() => {
+    const k = kontrol.current;
+    camera.position.set(...dunyaya(d, ...d.kamera));
+    const hedef = dunyaya(d, ...d.bakis);
+    if (k) {
+      k.minDistance = 0.6;
+      k.target.set(...hedef);
+      k.update();
+    }
+    camera.lookAt(...hedef);
+    bilgi();
+    return () => {
+      if (k) k.minDistance = 6;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [durum]);
+
+  // Topun dünyadaki yeri ve ekrandaki yeri.
+  const topDunya = () => new Vector3(...dunyaya(d, durum.top.x, durum.top.y, durum.top.z));
+  const ekran = (v: Vector3) => {
+    const p = v.clone().project(camera);
+    return [((p.x + 1) / 2) * size.width, ((1 - p.y) / 2) * size.height];
+  };
+  const isin = useMemo(() => new Raycaster(), []);
+  const yerNoktasi = (x: number, y: number, yuk: number) => {
+    isin.setFromCamera(new Vector2((x / size.width) * 2 - 1, -(y / size.height) * 2 + 1), camera);
+    const v = new Vector3();
+    return isin.ray.intersectPlane(new Plane(new Vector3(0, 1, 0), -yuk), v) ? v : null;
+  };
+
+  // Deneme botu için okuma kancası (?bot=1; Stadyum'daki gibi): topun ekrandaki yeri ve durumu. Oyuna müdahale etmez.
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has('bot')) return;
+    // Deneme: yerel açı (derece) ve güçle vuruş (parmak yolu ayrıca denenir; burada yalnız deliğe girişin ekranı denenir).
+    (window as unknown as Record<string, unknown>).__fenerVur = (aci: number, guc: number) => {
+      const t = durum.top;
+      if (!t.duruyor || durum.bitti) return;
+      durum.onceki = [t.x, t.y, t.z];
+      vur(t, Math.cos((aci * Math.PI) / 180), Math.sin((aci * Math.PI) / 180), vurusHizi(guc));
+      durum.vurus += 1;
+    };
+    (window as unknown as Record<string, unknown>).__fenerOyun = () => ({ ekran: ekran(topDunya()), duruyor: durum.top.duruyor, delikte: durum.top.delikte, vurus: durum.vurus, yer: [durum.top.x, durum.top.y, durum.top.z], kamera: camera.position.toArray(), yon: camera.getWorldDirection(new Vector3()).toArray(), fov: (camera as unknown as { fov: number }).fov, hedef: kontrol.current?.target.toArray() });
+  });
+
+  // Dokunuş: topun yanına değen parmak nişan alır (kamera dönmez); başka yere değen parmak kamerayı çevirir.
+  useEffect(() => {
+    const alan = gl.domElement.parentElement!;
+    const yer = (e: PointerEvent) => {
+      const r = gl.domElement.getBoundingClientRect();
+      return [e.clientX - r.left, e.clientY - r.top];
+    };
+    const basildi = (e: PointerEvent) => {
+      const t = durum.top;
+      if (durum.bitti || !t.duruyor || durum.bekle > 0 || durum.nisan.aktif) return;
+      const [x, y] = yer(e);
+      const [tx, ty] = ekran(topDunya());
+      if (Math.hypot(x - tx, y - ty) > VURUS.dokunmaPayi) return;
+      e.stopPropagation();
+      e.preventDefault();
+      durum.nisan = { aktif: true, yonX: 0, yonZ: -1, guc: 0, basX: x, basY: y, kimlik: e.pointerId };
+      if (kontrol.current) kontrol.current.enabled = false;
+      bilgi({ guc: 0 });
+    };
+    const oynadi = (e: PointerEvent) => {
+      const n = durum.nisan;
+      if (!n.aktif || e.pointerId !== n.kimlik) return;
+      const [x, y] = yer(e);
+      const cekme = Math.hypot(x - n.basX, y - n.basY);
+      const yuk = topDunya().y;
+      const a = yerNoktasi(n.basX, n.basY, yuk);
+      const b = yerNoktasi(x, y, yuk);
+      if (!a || !b || cekme < VURUS.enAzCekme) {
+        n.guc = 0;
+        bilgi({ guc: 0 });
+        return;
+      }
+      // Dünyadaki yön (geri çekmenin tersi) yerel eksene çevrilir.
+      const wx = a.x - b.x;
+      const wz = a.z - b.z;
+      const c = Math.cos(d.aci);
+      const s = Math.sin(d.aci);
+      const lx = wx * c - wz * s;
+      const lz = wx * s + wz * c;
+      const boy = Math.hypot(lx, lz) || 1;
+      n.yonX = lx / boy;
+      n.yonZ = lz / boy;
+      n.guc = Math.min(1, cekme / VURUS.enCokCekme);
+      bilgi({ guc: n.guc });
+    };
+    const kalkti = (e: PointerEvent) => {
+      const n = durum.nisan;
+      if (!n.aktif || e.pointerId !== n.kimlik) return;
+      n.aktif = false;
+      if (kontrol.current) kontrol.current.enabled = true;
+      if (e.type === 'pointerup' && n.guc > 0) {
+        const t = durum.top;
+        durum.onceki = [t.x, t.y, t.z];
+        vur(t, n.yonX, n.yonZ, vurusHizi(n.guc));
+        durum.vurus += 1;
+      }
+      bilgi({ guc: null });
+    };
+    alan.addEventListener('pointerdown', basildi, true);
+    window.addEventListener('pointermove', oynadi);
+    window.addEventListener('pointerup', kalkti);
+    window.addEventListener('pointercancel', kalkti);
+    return () => {
+      alan.removeEventListener('pointerdown', basildi, true);
+      window.removeEventListener('pointermove', oynadi);
+      window.removeEventListener('pointerup', kalkti);
+      window.removeEventListener('pointercancel', kalkti);
+      if (kontrol.current) kontrol.current.enabled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [durum, size, camera, gl]);
+
+  useFrame((_, dt) => {
+    const t = durum.top;
+    const onceDunya = topDunya();
+    if (durum.bekle > 0) {
+      durum.bekle -= dt;
+      if (durum.bekle <= 0) {
+        // Dışarı: +1 ceza vuruşu, top son vuruşun yerine döner (belge 2. bölüm).
+        Object.assign(t, yeniTop(...durum.onceki));
+        durum.vurus += 1;
+        bilgi();
+      }
+    } else if (!t.duruyor) {
+      durum.birikim += Math.min(dt, 0.05);
+      while (durum.birikim >= FIZIK.adim && !t.duruyor && !t.disarida) {
+        adimAt(t, d.dunya);
+        durum.birikim -= FIZIK.adim;
+      }
+      if (t.disarida) {
+        durum.bekle = 1.2;
+        bilgi({ durum: 'disari' });
+      } else if (t.duruyor) {
+        if (t.delikte) durum.bitti = true;
+        bilgi();
+      }
+      // Kamera topu izler: hedef ve kamera topla birlikte kayar.
+      const k = kontrol.current;
+      if (k && !t.disarida) {
+        const simdi = topDunya();
+        const fark = simdi.clone().sub(onceDunya);
+        k.target.add(fark);
+        camera.position.add(fark);
+      }
+    }
+    if (topRef.current) topRef.current.position.set(t.x, t.y, t.z);
+    // Duran topun çevresinde halka (top küçük; Stadyum'daki gibi yeri belli olsun).
+    const halka = halkaRef.current;
+    if (halka) {
+      halka.visible = t.duruyor && !t.delikte && durum.bekle <= 0;
+      halka.position.set(t.x, t.y - TOP_YARICAP + 0.004, t.z);
+    }
+    const ok = okRef.current;
+    if (ok) {
+      const n = durum.nisan;
+      ok.visible = n.aktif && n.guc > 0;
+      if (ok.visible) {
+        const boy = VURUS.okEnAz + (VURUS.okEnCok - VURUS.okEnAz) * n.guc;
+        ok.scale.set(1, 1, boy);
+        ok.position.set(t.x + (n.yonX * boy) / 2, t.y, t.z + (n.yonZ * boy) / 2);
+        ok.rotation.y = Math.atan2(n.yonX, n.yonZ);
+      }
+    }
+  });
+
+  return (
+    <group ref={grupRef} position={d.konum} rotation-y={d.aci}>
+      <mesh ref={topRef} castShadow renderOrder={d.icMekan ? 5 : 0}>
+        <sphereGeometry args={[TOP_YARICAP, 20, 14]} />
+        <meshStandardMaterial color="#FFFFFF" roughness={0.35} />
+      </mesh>
+      <mesh ref={okRef} visible={false}>
+        <boxGeometry args={[0.03, 0.006, 1]} />
+        <meshBasicMaterial color={renk.kiremit} />
+      </mesh>
+      <mesh ref={halkaRef} position={[d.baslangic[0], 0.003, d.baslangic[2]]} rotation-x={-Math.PI / 2}>
+        <ringGeometry args={[0.06, 0.08, 28]} />
+        <meshBasicMaterial color={renk.krem} />
+      </mesh>
+    </group>
+  );
+}

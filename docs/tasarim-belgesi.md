@@ -401,8 +401,8 @@ Değerler DENEME, veri yok.
 Turun adı [Kemal]; belgede "Fener turu" diye anılır (çalışma adı, ekrana yazılmaz). Ekranda yalnız yer adı yazar: **Deniz Feneri ve Fener
 Burnu** (künyedeki adlar; İngilizcesi öneri "Lighthouse and Fener Point", 7. bölüm). Kod kimliği `fener` (görünmez). Yer bilgisi 3.1'de.
 Delik planı Kems Ajans Oyun Tasarımcısı'nın taslağı (`minigolf-fener-turu-plani-05-12.md`, 5 Aralık; öneri): 18 delik, zorluk dalgası, par,
-yeni yüzeyler (taş, kuru ot, kaya, deniz), görsel ve model listesi. Planın delik listesi bu belgeye **henüz alınmadı**; aşağıdaki
-kararlarla yeniden yerleşince alınır.
+yeni yüzeyler (taş, kuru ot, kaya, deniz), görsel ve model listesi. ~~Planın delik listesi bu belgeye henüz alınmadı~~ Delik listesi
+aşağıdaki kararlarla yeniden yerleşti: "Adım 0" (5 Aralık akşam; öneri).
 
 **Kararlar (Kemal, 5 Aralık 2026 akşam):**
 1. **Fenerin içi:** kulenin içinde **merdiven**, tepede **fener odası** ve **korkuluklu galeri** (ajansın 3B fener modelindeki gibi).
@@ -422,6 +422,91 @@ kararlarla yeniden yerleşince alınır.
 **Yapım sırası (öneri; her adım tek PR, bir sonraki Kemal öncekini görünce):** (0) burun arazisi modelinin önizlemesi ve 18 deliğin yeni
 kuşbakışı yerleşimi (kapıda başlayan, tepede biten sıra); (1) üç örnek delik (yokuş ve kuru ot, deniz, galeri); (2–4) kalan delikler yere
 göre; (5) final ve turun açılması (`TURLAR`'da `hazir: true`). Fener serisinin pul görselleri ayrı iş (İllüstratör taslağı, onay Kemal'in).
+
+**Adım 0 · burun arazisi önizlemesi ve yeni delik sırası (5 Aralık 2026 akşam; `ajans/fener-arazi-onizleme`).** **Kararlar (Kemal, 5 Aralık
+akşam, önizlemeyi gördükten sonra):** (1) aşağıdaki delik sırası, kıyı delikleri denize iner; (2) burnun biçimi KKM haritasındaki gibi kalır;
+(3) görünüş **Stadyum'daki gibi dokulu** (arazinin biçimi aynı). Ölçüler, zorluk ve par'lar yine DENEME.
+Oyunun içinde gizli sayfa: adrese `?fenerOnizleme=1` (bilgisayarda `npm run dev`, sonra `http://localhost:5173/?fenerOnizleme=1`; ana dala
+birleşince yayındaki adrese de eklenir). Oynanabilir delik yok. Fenerin modeli ajansınki, değiştirilmedi (`public/modeller/deniz-feneri.glb`);
+arazi kodla çizildi (`src/fener/arazi.ts`). ~~Low-poly, düz renkli~~ **Dokulu** (karar 3): Stadyum'un dokuları ve yükleme yolu
+(`src/oyun/dokular.ts`; kuru ot ve kaya Fener için eklendi, Poly Haven, CC0, `docs/lisanslar.md`); fenerin modelinin taş, badana, ahşap ve
+zemin malzemeleri de Stadyum'daki gibi dokulu yüklenir (model dosyası aynı). Maki ve zeytinin yaprakları düz renk. Görünüşler: Genel,
+Üstten, Avlu, Kule, Yamaç, Kıyı, Tepe; "Liste" 18
+deliği yeriyle, zorluğuyla, par'ıyla gösterir. Parmakla döndürülür, iki parmakla yakınlaşır. Ekran görüntüleri `docs/galeri/fener-arazi/`
+(galeride "Fener turu"); düz renkli ilk hâli `docs/galeri/eski/fener-arazi-duz-renk/`.
+
+*Modelde görülenler (ölçü modelden):* avlunun duvarı üç yanda; **avlunun yola bakan yanı açık** (duvarda ayrı bir açıklık yok). Kulenin kapısı
+yola bakar. Bekçi evi kulenin öbür yanında, kapısı avluya bakar. Kule tepedeki süsüyle ≈ 24 m; galeri döşemesi kulenin dibinden ≈ 17,3 m
+yukarıda, korkuluk yarıçapı ≈ 3,1 m, fener odasının camı ≈ 1,9 m. Modelin zemini ≈ 24 × 20 m. Bu yüzden plandaki 2. delik ("avlu duvarının
+açıklığı") duvarın ucundan dışarı dolanan delik oldu, avlunun kayaları (plan 17) modelde avlunun dışında.
+
+*Yön ve yükseklik (çıkarım; künyede yalnız "Fener Burnu 118 m, yamacında Deniz Feneri" ve "Sahil Yolu'nun üstünde Deniz Feneri" var):* KKM tek
+haritasının dosyalarından (`public/harita/`) alındı: fenerin rakımı ≈ 108 m (vikide de 108 m); burnun tepesi fenerin ≈ 95 m doğusunda,
+≈ 40 m kuzeyinde; Sahil Yolu fenerle tepenin arasından kuzey-güney geçer; kıyı fenerin ≈ 184 m batısında, deniz batıda. Haritada fenerden
+tepeye bir patika da var (çizildi, adı yazılmadı). Yarın, kıyı kayalığının, taş setlerin ve burnun ucunun biçimi öneridir.
+
+*Arazinin ölçüleri (hepsi DENEME):*
+
+| Ne | Ölçü (DENEME) |
+|---|---|
+| Arazinin kapladığı alan | 372 × 231 m (batıda 55 m deniz dahil); kenarlar maket gibi kesik |
+| Izgara | 3 m (her kare iki üçgen) |
+| Fenerin avlusu | 108 m'de düz; yarıçap 17 m, çevreye 12 m'de yumuşak geçiş |
+| Burnun tepesi | 118 m (künye); tepeden uzaklaştıkça iç arazi metrede 0,1 m alçalır |
+| Yar | kıyıdan ilk 7 m'de ≈ 20 m dik kaya |
+| Yamaç | kıyıdan 9 ile 175 m arası; ortalama eğim ≈ %50 |
+| Burnun ucu | kıyı çizgisinden denize ≈ 24 m çıkıntı (öneri) |
+| Kıyı kayalığının sekisi | denizden 3 m yukarıda, yarıçap 12 m |
+| Taş setler | iki set, yarıçap 9 m; denize bakan kenarında alçak kuru taş duvar (≈ 1,4 m) |
+| Sahil Yolu | 6 m genişlik (yalnız görünüş) |
+| Pistler (kaba çizgi) | 5–14 m (gerçek pistler 6,25 ve 12 m, 4.8); yamaçtaki pistlerin yeri arazinin eğiminden dik (4: ≈ 9 m iniş, 8: ≈ 7 m çıkış); delik yapılırken pist yerinde düzlenir |
+
+*Delik sırası (karar: Kemal, 5 Aralık akşam):* kapıda başlar, yamaçtan denize iner, kıyıdan yamaca döner, avludan fenerin içine girer, merdivenden iner,
+yolu geçip sırttan tepeye çıkar. Zorluk dalgası ve par'lar planınki gibi (kolay 2, orta 3, zor 4; DENEME); nefes delikleri 5, 9, 12, 16;
+tur iki zor delikle biter. Toplam par 56 (DENEME). Delik adları [Kemal]; aşağıdaki "yer" yalnız yeri anlatır.
+
+| No | Yer | Yükseklik (DENEME) | Zorluk · par (DENEME) | Plandaki karşılığı |
+|---|---|---|---|---|
+| 1 | Avlu: kulenin kapısı (tur burada başlar) | 108 m | kolay · 2 | 1 |
+| 2 | Avlu duvarının dışı (duvarın ucundan dolanır) | 108 m | orta · 3 | 2 (açıklık yerine duvarın ucu) |
+| 3 | Avludan yamaca iniş | 108 → 106 m | orta · 3 | 3 (yola değil yamaca) |
+| 4 | Yamaç: zeytin ağaçları | 92 → 82 m | zor · 4 | 6 |
+| 5 | Yamaç: alt taş set (nefes) | 50 m | kolay · 2 | 5 |
+| 6 | Burnun ucu: yarın kenarı (deniz ilk kez) | 18 → 19 m | orta · 3 | 10 |
+| 7 | Kıyı kayalığı (deniz ve kaya) | 3 m | zor · 4 | 11 |
+| 8 | Yamaç: patika, yokuş yukarı (kuru ot) | 31 → 38 m | zor · 4 | 4 |
+| 9 | Yamaç: üst taş set (nefes) | 84 m | kolay · 2 | yeni (5'in ikinci seti) |
+| 10 | Avlunun dışındaki kayalar | 108 m | orta · 3 | 17 |
+| 11 | Kulenin çevresi | 108 m | zor · 4 | 13 (orta idi) |
+| 12 | Bekçi evinin önü (nefes) | 108 m | kolay · 2 | 12 |
+| 13 | Avlunun yola bakan yanı | 108 m | orta · 3 | yeni (3'teki Sahil Yolu kenarı) |
+| 14 | Fenerin içi: korkuluklu galeri | ≈ 125 m | zor · 4 | 14 |
+| 15 | Fenerin içi: fener odası (ilk hareketli; önce sabit) | ≈ 125 m | orta · 3 | 15 |
+| 16 | Fenerin içi: merdiven, iniş (nefes) | 125 → 108 m | kolay · 2 | 16 |
+| 17 | Burnun sırtı (yolu geçip sırta) | 112 m | zor · 4 | 7 |
+| 18 | Burnun tepesi: kayalık ve kubbe (final, en zor) | 116 → 118 m | zor · 4 | 9 ve 8 |
+
+Plandan çıkanlar: 18 (final: fenerin kapısı) ve onun açılıp kapanan kapısı; tur kapıda bitmediği için. Bu sırayla turun tek hareketli engeli
+15'teki dönen kol olur (finalin hareketlisi soru, 7. bölüm). 14–16'nın çizgisi kulenin içinden geçer, önizlemede kesik çizgiyle duvarın
+ardından görünür; merdivenin çizgisi yalnız inişin yeri (biçimi sorulacak).
+
+**Adım 1 · üç oynanabilir taslak delik (5 Aralık 2026 akşam; öneri, `ajans/fener-arazi-onizleme`, PR #34; Kemal onaylamadı).**
+Planın 1. adımındaki üç örnek: yokuş ve kuru ot, deniz, galeri. Turun yeni sırasında bunlar **8, 6 ve 14** (plandaki eski numaralarıyla 4,
+10 ve 14). Yalnız `?fenerOnizleme=1` içinde: altta "Oyna: 6", "Oyna: 8", "Oyna: 14" düğmeleri (ya da adrese `&oyna=8`). Tur listesine, kayda,
+pula bağlı değil. Fizik ve vuruş Stadyum'unki (`src/oyun/fizik.ts`; topa dokun, geri çek, bırak; güç sınırı aynı); kamera topu izler, parmakla
+döndürülür. Dışarı giden top +1 ceza vuruşuyla son yerine döner; delikte vuruş ve yıldız yazar (Stadyum'un kuralıyla). Kod
+`src/fener/deliklerTaslak.ts` (yerleşim ve ölçü), `src/fener/Oyna.tsx` (çizim ve oynanış). Pistler arazinin üstünde her zaman görünür;
+arazi pistin altında düzlenir. Ad yok; "yer" yalnız yeri anlatır.
+
+| Delik | Ne var (öneri) | Ölçü (DENEME) | Par · zorluk (DENEME) | Hesapla denenen |
+|---|---|---|---|---|
+| 6 · burnun ucu | kaya pist; deniz yanı kenarsız (düşen top denize: dışarı); kara yanında kiremit kenar; ortada maki öbeği düz yolu keser; delik deniz yanına yakın | pist 10 × 1,25 m; maki yarıçap 0,34 m, boy 0,55 m; delik deniz kenarından ≈ 0,3 m | 3 · orta | tek vuruşta giren yol var (arka kenardan sekip) |
+| 8 · yamaç patikası | toprak patika: yokuş (güç yetmezse top geri yuvarlanır, başlangıcın arka kenarında durur), üstte sağa kıvrım; kıvrımın dış kenarı kuru ot şeridi (yavaşlatır); düzlükten sonra delik | yokuş 6 m'de 0,6 m (%10); kıvrım 2,5 × 2,5 m, kuru ot şeridi 0,6 m; son düzlük ≈ 4 m | 4 · zor | tek vuruşta yok; kıvrıma çıkan top ikinci vuruşta girer (67 farklı atış) |
+| 14 · galeri | halka pist: içte fener odasının camı, dışta korkuluk; dikmelerin arasından geçen top dışarı; delik halkanın öbür yanında, başlangıçtan görünmez | korkuluk yarıçapı 3,0 m, cam 1,86 m (modelden), 48 dikme (kalınlık 3,2 cm; modelde sayılmadı); döşeme taş kadar hızlı | 4 · zor | ilk vuruş deliğin yanına gidebiliyor (173°), oradan ikinci vuruşta giren 462 atış |
+
+Yüzeyler (DENEME; 3.2 yüzey tablosu): kaya ve galeri döşemesi betonun hızında (yavaşlama 0,4 m/s²), toprak Stadyum'daki gibi (0,55), kuru ot
+1,6 (uzun çim gibi; kumdan az). Pistin kenarı Stadyum'daki ince kiremit bordür (8 cm). Galerideki dikmelerin fizikteki yeri modeldeki
+dikmelerle birebir değil (modelde sayılmadı); delik yapılırken eşlenir.
 
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
@@ -1687,6 +1772,16 @@ Kemal'in kararını bekleyenler.
 - ~~Kilit kuralının yıldız sayısı~~ (1 Aralık; 3.1): **cevaplandı, Kemal 1 Aralık: 30** (öneri 36'ydı; seçenekler 36, 27, 45).
 - **İngilizce adlar** (1 Aralık; öneri, oyunda şimdilik bunlar): tur "Stadium Course"; rozetler "Hole in One", "Under Par",
   "Clean Round". Kemal onaylar ya da değiştirir.
+
+- ~~**Fener turu, adım 0**~~ Cevaplandı (Kemal, 5 Aralık akşam; 3.4): **1 (a)** sıra kesin, denize inilir; **2 (a)** haritadaki gibi;
+  **3 (a)** Stadyum'daki gibi dokulu. Sorular:
+  1. Delik sırası: (a) 3.4'teki sıra (kapı → yamaç → deniz kıyısı → yamaç → avlu → fenerin içi → sırt → tepe); (b) aynı sıra, ama kıyı
+     delikleri (6, 7) yarın üstünde kalır, denize inilmez; (c) deniz kıyısı turdan çıkar, 6 ve 7 yamaçta olur (deniz yalnız manzara).
+  2. Burnun biçimi: (a) KKM haritasındaki gibi: deniz yalnız batıda, burnun ucu hafif çıkıntı; (b) daha belirgin burun: deniz iki yanda
+     (haritadan ayrılır; KKM haritasının da değişmesi gerekir); (c) haritadaki gibi, ama yar daha yüksek ve dik.
+  3. Arazinin görünüşü: (a) Stadyum'daki gibi dokulu (taş, toprak, kuru ot, kaya dokuları; 5.2, Kemal 19 Kasım); arazinin biçimi aynı
+     kalır; (b) bu önizlemedeki gibi low-poly düz renk (fener modeliyle aynı dil); (c) yakında dokulu, uzakta düz renk.
+- **Fener turu, sonra sorulacak:** finalin (18) hareketli engeli olsun mu (planda hareketli kapı kapıdaki finaldeydi); merdivenin biçimi (dönen ya da düz).
 
 ## 8. Ödül: pul koleksiyonu
 

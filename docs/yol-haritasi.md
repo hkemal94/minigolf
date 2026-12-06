@@ -53,6 +53,38 @@ Kemal (5 Aralık): cila listesinde "Hepsi; son hâlinde bazı çıkaracağım ş
 kayıtla tur sonu, baştan başla; 15–18'in hareketi ekran görüntüleriyle. **Gerçek telefonda denenmedi**; hareketli deliklerde tarayıcıda
 baştan sona oynanmadı (yalnız fizik hesabında). Yeni sorular belgenin 7. bölümünde (geri alın sayılışı, Tertemiz, süreler, 9. delik).
 
+## Fener turu · adım 1: üç oynanabilir taslak delik (5 Aralık 2026 akşam; öneri, `ajans/fener-arazi-onizleme`, PR #34)
+
+Kems'in işi: planın ilk üç örnek deliği (yokuş ve kuru ot, deniz, galeri) oynanabilir taslak. Turun yeni sırasında **8, 6, 14** (iş "4, 10, 14"
+diye geldi: planın eski numaraları). **Ekranda:** `?fenerOnizleme=1` sayfasının altında "Oyna: 6", "Oyna: 8", "Oyna: 14". Basınca kamera
+deliğin başına iner; topa dokun, geri çek, bırak (Stadyum'daki gibi, güç çubuğu üstte). Üstte "Delik 6 · Burnun ucu: yarın kenarı", "Vuruş 1 ·
+par 3 · orta"; dışarı gidince "+1 ceza vuruşu", delikte "Delikte: 1 vuruş · 3 / 3 yıldız". "Yeniden", öbür deliğe geç, "Önizlemeye dön".
+Pistler önizlemede arazinin üstünde de görünür (kaba çizgileri kalktı, numaraları duruyor). Tur, kayıt, pul yok; oyunun tur listesine bağlı değil.
+Ayrıntı ve ölçüler (DENEME): belge 3.4 "Adım 1". Görüntüler `docs/galeri/fener-oyna/` (4 resim).
+**Denendi:** `npm run build` temiz; oyunun fiziğiyle hesap: 6'da tek vuruşta giren yol var, 8 ve 14 iki vuruşta girer. Tarayıcıda 390 × 844
+dokunmatik: üç delikte parmakla vuruş (topa dokun, çek, bırak: vuruş sayıldı, top gitti), 6'da denize düşen top +1 ile geri döndü, 6'da
+deliğe giriş ekranı (bot vuruşuyla). **Denenmedi:** gerçek telefon (bilgisayardaki tarayıcı yazılımla çizdiği için saniyede ≈ 4 kare; telefonda
+akıcılığı bilinmiyor); 8 ve 14'ü parmakla baştan sona oynamak; galerideki dikmelerin modeldekilerle eşleşmesi.
+
+## Fener turu · adım 0: burun arazisi önizlemesi (5 Aralık 2026 akşam; öneri, `ajans/fener-arazi-onizleme`)
+
+**Kemal'in cevapları (5 Aralık akşam, önizlemeyi gördükten sonra):** delik sırası kesin, kıyı delikleri denize iner; burnun biçimi KKM
+haritasındaki gibi; görünüş **Stadyum'daki gibi dokulu**. **Ekranda (ikinci commit):** arazi, yol, patika, taş setler ve kayalar dokulu
+(toprak, kuru ot, kaya; yol betonun dokusuyla, taş set taşın); fenerin taş, badana ve ahşabı Stadyum'daki gibi dokulu. Biçim ve delik
+yerleri aynı. Yeni görünüş düğmesi **Yamaç** (4. delik yakından, dokular seçilir). Uzaktan bakınca doku seçilmez, yakında görünür.
+Yeni dosyalar: kuru ot ve kaya dokuları (4 dosya, 0,26 MB; Stadyum yüklemez). Görüntüler yenilendi (7 resim); düz renkliler
+`docs/galeri/eski/fener-arazi-duz-renk/`. **Denendi:** `npm run build` temiz; tarayıcıda 390 × 844 ve 900 × 620. Gerçek telefonda denenmedi.
+
+Kemal (5 Aralık akşam): "mevcut fener modeli + yeni burun arazisi modeli, önce önizleme bana"; "fenerin kapısında başlar, burnun tepesinde
+biter"; 14–16 fenerin içinde. **Ekranda:** oyunun içinde gizli sayfa `?fenerOnizleme=1` (oyunun kendi ekranları değişmedi). Ajansın fener
+modeli, çevresinde kodla çizilmiş low-poly burun: batıda deniz ve kayalık yar, kıyı kayalığının alçak sekisi, yamaçta kuru ot, maki, zeytin
+ve iki taş set, fenerin doğusundan geçen Sahil Yolu, yoldan tepeye patika, tepede kayalık (118 m). 18 deliğin yeri kiremit çizgi (topun yolu),
+başlangıç krem nokta, delik lacivert nokta, numara lacivert yuvarlak; fenerin içindeki 14–16 kesik çizgi. Uzaktan bakınca fenerdeki
+delikler tek etikette ("1–2 · 10–16"). Altta görünüş düğmeleri (Genel, Üstten, Avlu, Kule, Kıyı, Tepe; sonra Yamaç) ve Liste. Oynanabilir delik yok.
+Yeni sıra, ölçüler (DENEME) ve sorular: belge 3.4 "Adım 0" ve 7. bölüm. Görüntüler `docs/galeri/fener-arazi/` (6 resim).
+**Denendi:** `npm run build` temiz; tarayıcıda 390 × 844 dokunmatik ve 900 × 620, altı görünüş. **Gerçek telefonda denenmedi**; telefonda
+akıcılığı bilinmiyor (arazi ≈ 19 bin üçgen, fener modeli 1,6 MB).
+
 ## 2. tur: Deniz Feneri ve Fener Burnu (5 Aralık 2026; karar: Kemal)
 
 Kemal (5 Aralık): **2. tur Deniz Feneri ve Fener Burnu**. ~~Nisan, Mayıs, Haziran 2027'nin ayın turu yalnız Fener turu~~ (aynı akşam
@@ -60,7 +92,8 @@ kalktı: takvim yok, her tur kendi pul serisini verir; yukarıda). Turun adı [K
 **Planın cevapları (Kemal, 5 Aralık akşam; belge 3.4):** fenerin içi **merdiven + fener odası + korkuluklu galeri**, 14–16. delikler içeride;
 tur **fenerin kapısında başlar, burnun tepesinde biter**; 3B temel **mevcut fener modeli + yeni burun arazisi modeli** (önce önizleme
 Kemal'e). Plan: Kems Ajans `minigolf-fener-turu-plani-05-12.md` (taslak).
-**Oyunda bugün:** kilitli kartta yer adı ve Pullar'da kilitli Fener serisi (`ajans/pul-tur-serisi`). Delik yok.
+**Oyunda bugün:** kilitli kartta yer adı ve Pullar'da kilitli Fener serisi (`ajans/pul-tur-serisi`). Delik yok. Adım 0'ın önizlemesi
+`?fenerOnizleme=1` (`ajans/fener-arazi-onizleme`, yukarıda).
 **Sıradaki adımlar (öneri, her biri tek PR):** (0) burun arazisi modelinin önizlemesi ve 18 deliğin yeni yerleşimi (kapıda başlar, tepede
 biter); (1) üç örnek delik; (2–4) kalan delikler; (5) final ve turun açılması. Fener serisinin pul görselleri ayrı iş (İllüstratör).
 

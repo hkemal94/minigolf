@@ -1,6 +1,7 @@
 # Dokuları oyuna hazırlar: indirilen 1K JPG dosyalarını küçültür (WebP), gerekirse renk dokusunun
 # kontrastını azaltır ve ortalama rengini (doğrusal) ölçer. Kaynaklar ve lisans: docs/lisanslar.md.
-# Kullanım (Pillow gerekir): python3 scripts/dokulari-hazirla.py <indirilenler> public/dokular
+# Kullanım (Pillow gerekir): python3 scripts/dokulari-hazirla.py <indirilenler> public/dokular [ad,ad…]
+# Üçüncü değer verilirse yalnız o dokular hazırlanır (ör. kuruot,kaya: Fener turu, 5 Aralık 2026).
 # İndirilenler klasöründe beklenen adlar aşağıdaki listede. Ortalama renkler src/oyun/ayarlar.ts'e yazılır
 # (GORUNUS.dokuOrtalama). Kontrast ve boy seçimleri DENEME.
 import json
@@ -17,7 +18,13 @@ ISLER = [
     ('beton', 'concrete_floor_02_diff_1k.jpg', 'concrete_floor_02_nor_gl_1k.jpg', 1024, 512, 0.45),
     ('tas', 'yellow_stone_wall_diff_1k.jpg', 'yellow_stone_wall_nor_gl_1k.jpg', 512, 512, 1.0),
     ('ahsap', 'wood_planks_diff_1k.jpg', 'wood_planks_nor_gl_1k.jpg', 512, 512, 1.0),
+    # Fener turu (5 Aralık 2026; Kemal: "Stadyum'daki gibi dokulu"): burnun kuru otu ve kayası.
+    ('kuruot', 'withered_grass_diff_1k.jpg', 'withered_grass_nor_gl_1k.jpg', 512, 512, 0.8),
+    ('kaya', 'rock_surface_diff_1k.jpg', 'rock_surface_nor_gl_1k.jpg', 512, 512, 1.0),
 ]
+if len(sys.argv) > 3:
+    secilen = sys.argv[3].split(',')
+    ISLER = [i for i in ISLER if i[0] in secilen]
 
 
 def dogrusal(c):
