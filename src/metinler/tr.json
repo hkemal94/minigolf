@@ -399,5 +399,6 @@
   "fener.oyna.durum": "Vuruş {0} · par {1} · {2}",
   "fener.oyna.delikte": "Delikte: {0} vuruş · {1}",
   "fener.oyna.dugme": "Oyna: {0}",
-  "fener.oyna.cik": "Önizlemeye dön"
+  "fener.oyna.cik": "Önizlemeye dön",
+  "fener.oyna.isikIpucu": "Işık tepeye gelince geçit açılır; topa dokun, geri çek, bırak"
 }

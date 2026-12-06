@@ -399,5 +399,6 @@
   "fener.oyna.durum": "Stroke {0} · par {1} · {2}",
   "fener.oyna.delikte": "In the hole: {0} strokes · {1}",
   "fener.oyna.dugme": "Play: {0}",
-  "fener.oyna.cik": "Back to preview"
+  "fener.oyna.cik": "Back to preview",
+  "fener.oyna.isikIpucu": "The passage opens when the light reaches the hilltop; touch the ball, pull back, release"
 }

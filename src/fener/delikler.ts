@@ -26,7 +26,7 @@ const yay = (r: number, y: number, a0: number, a1: number, adim = 12): [number, 
     return [r * Math.cos(a), y, r * Math.sin(a)];
   });
 };
-// Merdiven: kulenin içinde aşağı iniş. Biçimi (dönen ya da düz) henüz sorulmadı; burada yalnız inişin yeri.
+// Merdiven: kulenin içinde aşağı iniş (dönen merdiven, Kemal 6 Aralık; oynanabilir taslağı deliklerTaslak.ts'te). Burada yalnız inişin yeri.
 const merdiven = (): [number, number, number][] =>
   Array.from({ length: 49 }, (_, i) => {
     const t = i / 48;
@@ -35,7 +35,8 @@ const merdiven = (): [number, number, number][] =>
   });
 
 export const FENER_DELIKLERI: FenerDeligi[] = [
-  { no: 1, bolge: 'avlu', zorluk: 'kolay', par: 2, yol: [[3.9, 0, 0.3], [6.4, 0, 0.6], [8.8, 0, 1.4]] },
+  // 1, 16 ve 18'in oynanabilir taslağı var (6 Aralık; deliklerTaslak.ts): çizgi taslağın başlangıcından deliğine.
+  { no: 1, bolge: 'avlu', zorluk: 'kolay', par: 2, yol: [[3.7, 0, 0.12], [7.47, 0, 0.9]] },
   { no: 2, bolge: 'avlu', zorluk: 'orta', par: 3, yol: [[9.2, 0, 4.6], [8.6, 0, 8.3], [4, 0, 8.4], [-1.5, 0, 8.4]] },
   { no: 3, bolge: 'yamac', zorluk: 'orta', par: 3, yol: [[-5, 0, 13], [-8, 0, 17.5], [-13, 0, 22]] },
   { no: 4, bolge: 'yamac', zorluk: 'zor', par: 4, yol: [[-40, 0, 37], [-45, 0, 41], [-52, 0, 43]] },
@@ -52,7 +53,7 @@ export const FENER_DELIKLERI: FenerDeligi[] = [
   { no: 15, bolge: 'ic', zorluk: 'orta', par: 3, icMekan: true, yol: yay(1.2, GALERI_Y + 0.15, 200, 470, 15) },
   { no: 16, bolge: 'ic', zorluk: 'kolay', par: 2, icMekan: true, yol: merdiven() },
   { no: 17, bolge: 'tepe', zorluk: 'zor', par: 4, yol: [[37, 0, -10.5], [43, 0, -13.5], [48, 0, -16]] },
-  { no: 18, bolge: 'tepe', zorluk: 'enZor', par: 4, yol: [[83, 0, -33.5], [89, 0, -36.5], [94.3, 0, -39.6]] },
+  { no: 18, bolge: 'tepe', zorluk: 'enZor', par: 4, yol: [[87.77, 0, -35.7], [91.4, 0, -37.9], [95, 0, -40]] },
 ];
 
 // Toplam par (DENEME): 56.

@@ -6,7 +6,11 @@ import { Line2 } from 'three/examples/jsm/lines/Line2.js';
 import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 import {
+  AdditiveBlending,
+  BackSide,
   BufferGeometry,
+  ConeGeometry,
+  SphereGeometry,
   CanvasTexture,
   DoubleSide,
   TextureLoader,
@@ -21,6 +25,7 @@ import {
   Mesh,
   MeshStandardMaterial,
   Object3D,
+  Plane,
   Vector3,
   type Material,
 } from 'three';
@@ -31,7 +36,7 @@ import { dokuDosyalari, dokulariHazirla, dokuluMalzeme, dunyaYerlesimi, modelDok
 import { DENEME, DUZLUKLER, PATIKA, SAHIL_YOLU, kiyidanUzaklik, yukseklik, yuzey, type Yuzey } from './arazi';
 import { FENER_DELIKLERI, TOPLAM_PAR, type FenerDeligi } from './delikler';
 import { OynaSahne, TaslakPistler, type OyunBilgisi } from './Oyna';
-import { TASLAK_DELIKLER, taslakDelik } from './deliklerTaslak';
+import { TASLAK_DELIKLER, taslakDelik, yerele } from './deliklerTaslak';
 import './fener.css';
 
 // ?fenerOnizleme=1 · Fener turu için burun arazisinin ilk hâli (öneri; Kemal görecek). Oynanabilir delik yok: 18 deliğin yeri
@@ -272,9 +277,18 @@ function karma(i: number, t: number): number {
 }
 const delikNoktalari = FENER_DELIKLERI.filter((d) => !d.icMekan).flatMap((d) => d.yol.map((p) => [p[0], p[2] ?? 0] as [number, number]));
 const yolNoktalari = [...SAHIL_YOLU, ...PATIKA];
+// Oynanabilir taslak pistlerin kapladığı yer (yerel eksende; fizikteki kutulardan): kaya ve maki pistin üstüne düşmesin.
+const pistAlanlari = TASLAK_DELIKLER.filter((d) => !d.icMekan).map((d) => {
+  const k = d.dunya.kutular;
+  return { d, x0: Math.min(...k.map((b) => b.cx - b.kap)), x1: Math.max(...k.map((b) => b.cx + b.kap)), z0: Math.min(...k.map((b) => b.cz - b.kap)), z1: Math.max(...k.map((b) => b.cz + b.kap)) };
+});
 function bosMu(x: number, z: number, pay: number): boolean {
   if (Math.hypot(x, z) < 20) return false; // fenerin avlusu ve çevresi
   for (const [px, pz] of delikNoktalari) if (Math.hypot(x - px, z - pz) < pay) return false;
+  for (const a of pistAlanlari) {
+    const [lx, lz] = yerele(a.d, x, z);
+    if (lx > a.x0 - 2 && lx < a.x1 + 2 && lz > a.z0 - 2 && lz < a.z1 + 2) return false;
+  }
   for (let i = 0; i < yolNoktalari.length - 1; i++) {
     const [ax, az] = yolNoktalari[i];
     const [bx, bz] = yolNoktalari[i + 1];
@@ -402,27 +416,158 @@ function BitkiVeKaya() {
 }
 
 // ---------- Fener modeli (ajansın modeli, değiştirilmeden) ----------
-function FenerModeli() {
+// Kulenin parçaları (modeldeki malzeme adlarıyla): 16 (merdiven) oynanırken kulenin kameraya bakan yarısı kesilir (mimari kesit
+// gibi), içerideki dönen merdiven görünür. Kesit yalnız kulenin çevresinde (eksenden 3,6 m'lik kutu); avlunun duvarı yerinde kalır.
+const KULE_PARCALARI = new Set(['tas4', 'badana2', 'beyaz', 'harc', 'cam', 'demir', 'kirmizi', 'isik', 'kursun', 'bakir', 'tas_koyu', 'ahsap_koyu']);
+const KESIT_YARICAP = 3.6;
+// Tur akşam geçer (Kemal, 6 Aralık): fener odasının lambası yanar.
+const LAMBA_RENGI = '#FFD58A';
+function FenerModeli({ kesit }: { kesit: boolean }) {
   const gltf = useLoader(GLTFLoader, FENER_MODELI);
   const dokular = useDokular();
-  const sahne = useMemo(() => {
+  const { gl, camera } = useThree();
+  const duzlemler = useMemo(() => [new Plane(), new Plane(), new Plane(), new Plane()], []);
+  const { sahne, kule } = useMemo(() => {
     const kopya = gltf.scene.clone(true);
+    const kule: { mesh: Mesh; asil: Material; kesik: Material }[] = [];
     kopya.traverse((o) => {
       if (o instanceof Mesh) {
         o.castShadow = true;
         o.receiveShadow = true;
         // Stadyum'daki gibi: modelin taş, badana, ahşap, zemin malzemeleri dokulu olur, rengi korunur (dokular.ts).
+        const ad = (o.material as Material).name;
         const dokulu = modelMalzemesi(dokular, o.material as Material);
-        const doku = modelDokusu((o.material as Material).name);
+        const doku = modelDokusu(ad);
         if (dokulu && doku) {
           o.geometry = modelYerlesimi(o, GORUNUS.dokuBoyu[doku]);
           o.material = dokulu;
         }
+        if (ad === 'isik') {
+          const lamba = (o.material as MeshStandardMaterial).clone();
+          lamba.emissive = new Color(LAMBA_RENGI);
+          lamba.emissiveIntensity = 1.8;
+          o.material = lamba;
+        }
+        if (KULE_PARCALARI.has(ad)) {
+          const asil = o.material as Material;
+          const kesik = asil.clone();
+          kesik.clippingPlanes = duzlemler;
+          kesik.clipIntersection = true;
+          kesik.side = DoubleSide;
+          kule.push({ mesh: o, asil, kesik });
+        }
       }
     });
-    return kopya;
-  }, [gltf, dokular]);
+    return { sahne: kopya, kule };
+  }, [gltf, dokular, duzlemler]);
+  useLayoutEffect(() => {
+    gl.localClippingEnabled = kesit;
+    for (const k of kule) {
+      k.mesh.material = kesit ? k.kesik : k.asil;
+      // Kesitte iç yüzler de çizilir; kendi gölgesini almasın (çizgili gölge lekesi olmasın).
+      k.mesh.receiveShadow = !kesit;
+      k.mesh.castShadow = !kesit;
+      (k.mesh.material as Material).needsUpdate = true;
+    }
+  }, [kule, kesit, gl]);
+  // Kesit düzlemleri her karede kameraya göre: kulenin eksenine göre kameraya bakan yarı (0–3,6 m) ve yanlarda ±3,6 m.
+  // Dört düzlemin hepsinin "dışında" kalan nokta kesilir (clipIntersection).
+  useFrame(() => {
+    if (!kesit) return;
+    const nx = camera.position.x;
+    const nz = camera.position.z;
+    const u = Math.hypot(nx, nz) || 1;
+    const n = new Vector3(nx / u, 0, nz / u);
+    const t = new Vector3(-n.z, 0, n.x);
+    duzlemler[0].set(n.clone().negate(), 0);
+    duzlemler[1].set(n, -KESIT_YARICAP);
+    duzlemler[2].set(t, -KESIT_YARICAP);
+    duzlemler[3].set(t.clone().negate(), -KESIT_YARICAP);
+  });
   return <primitive object={sahne} position={[0, DENEME.fenerY, 0]} />;
+}
+
+// ---------- Fenerin ışığı (akşam; 18'deki geçit buna bağlı) ----------
+// Işık 18'deki geçidin saatine bağlı döner (deliklerTaslak.ts → FENER_ISIK): ışık tepeyi süpürürken geçit açıktır. 18 oynanmazken
+// saat burada ilerler (önizlemede de ışık döner, kanat açılıp kapanır); 18 oynanırken saati oyun ilerletir.
+const LAMBA_Y = DENEME.fenerY + 19.2;
+const HUZME_BOY = 170; // DENEME (yalnız görünüş)
+const HUZME_EGIM = -0.075; // ışık tepeye doğru hafif aşağı (radyan; lamba ≈ 127 m, tepe 118 m, ≈ 103 m ötede)
+// Ekran görüntüsü için saati sabitler (&isikSaati=6.2: ışık tepede, geçit açık). Oyunda yok.
+const SABIT_SAAT = Number(new URLSearchParams(window.location.search).get('isikSaati') ?? NaN);
+function FenerIsigi({ oynanan }: { oynanan: number | null }) {
+  const ref = useRef<Object3D>(null);
+  const final = taslakDelik(18)!;
+  const huzme = useMemo(() => {
+    // Koni: tepesi lambada, ışık uzaklaştıkça söner (renk siyaha iner; toplanarak çizildiği için siyah görünmez).
+    const g = new ConeGeometry(7.5, HUZME_BOY, 28, 12, true);
+    g.translate(0, -HUZME_BOY / 2, 0);
+    g.rotateZ(Math.PI / 2);
+    const p = g.getAttribute('position');
+    const renkler: number[] = [];
+    const c = new Color(LAMBA_RENGI);
+    for (let i = 0; i < p.count; i++) {
+      const t = Math.min(1, Math.max(0, p.getX(i) / HUZME_BOY));
+      const k = Math.pow(1 - t, 0.9) * 0.3;
+      renkler.push(c.r * k, c.g * k, c.b * k);
+    }
+    g.setAttribute('color', new Float32BufferAttribute(renkler, 3));
+    return g;
+  }, []);
+  const hedef = useMemo(() => new Object3D(), []);
+  useFrame((_, dt) => {
+    const h = final.dunya.hareketli!;
+    if (!Number.isNaN(SABIT_SAAT) && oynanan !== 18) {
+      h.zaman = SABIT_SAAT;
+      h.kur(h.zaman);
+    } else if (oynanan !== 18) {
+      h.zaman += Math.min(dt, 0.1);
+      h.kur(h.zaman);
+    }
+    const a = final.kapak!.isikAcisi;
+    if (ref.current) ref.current.rotation.set(0, -a, HUZME_EGIM);
+    // Işığın yere düştüğü yer: tepeyi süpürürken pist aydınlanır (oyuncunun işareti).
+    const u = 110;
+    hedef.position.set(u * Math.cos(a), LAMBA_Y + u * Math.tan(HUZME_EGIM), u * Math.sin(a));
+    hedef.updateMatrixWorld();
+  });
+  return (
+    <group>
+      <group position={[0, LAMBA_Y, 0]}>
+        <group ref={ref}>
+          <mesh geometry={huzme} renderOrder={8}>
+            <meshBasicMaterial vertexColors transparent blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
+          </mesh>
+        </group>
+        <pointLight color={LAMBA_RENGI} intensity={6} distance={14} decay={1.5} />
+      </group>
+      <primitive object={hedef} />
+      <spotLight position={[0, LAMBA_Y, 0]} target={hedef} color={LAMBA_RENGI} intensity={14} angle={0.12} penumbra={0.7} distance={0} decay={0} />
+    </group>
+  );
+}
+
+// Gök: akşam (Kemal, 6 Aralık: tur akşam geçer). Ufukta kiremidin açık tonu, yukarıda lacivert; ayrı bir kubbe.
+function Gok() {
+  const geo = useMemo(() => {
+    const g = new SphereGeometry(2600, 32, 16);
+    const p = g.getAttribute('position');
+    const ufuk = new Color(renk.kiremit).lerp(new Color(renk.krem), 0.45);
+    const tepe = new Color(renk.lacivert).lerp(new Color(renk.lacivertAcik), 0.55);
+    const renkler: number[] = [];
+    for (let i = 0; i < p.count; i++) {
+      const t = Math.min(1, Math.max(0, p.getY(i) / 2600));
+      const c = ufuk.clone().lerp(tepe, Math.pow(t, 0.55));
+      renkler.push(c.r, c.g, c.b);
+    }
+    g.setAttribute('color', new Float32BufferAttribute(renkler, 3));
+    return g;
+  }, []);
+  return (
+    <mesh geometry={geo} renderOrder={-1}>
+      <meshBasicMaterial vertexColors side={BackSide} depthWrite={false} fog={false} />
+    </mesh>
+  );
 }
 
 // ---------- Delik işaretleri ----------
@@ -543,11 +688,12 @@ function Isaretler({ uzakGrup }: { uzakGrup: boolean }) {
 }
 
 // ---------- Işık ----------
+// Akşam (Kemal, 6 Aralık: tur akşam geçer): güneş batıda, denizin üstünde alçakta; ışığı sıcak. Değerler DENEME (yalnız görünüş).
 function Isik() {
   const { scene } = useThree();
   useLayoutEffect(() => {
-    const isik = new DirectionalLight('#fff6e6', 2.3);
-    isik.position.set(-60 - 150, 260, -10 + 130);
+    const isik = new DirectionalLight('#FFC49A', 2.1);
+    isik.position.set(-60 - 300, 120, -10 + 90);
     isik.target.position.set(-60, 60, -10);
     isik.castShadow = true;
     isik.shadow.mapSize.set(4096, 4096);
@@ -565,7 +711,7 @@ function Isik() {
       scene.remove(isik, isik.target);
     };
   }, [scene]);
-  return <hemisphereLight args={[renk.krem, '#6b5a43', 1.15]} />;
+  return <hemisphereLight args={['#B9BCD8', '#5E4E3A', 1.05]} />;
 }
 
 // ---------- Kamera ve görünüşler ----------
@@ -633,7 +779,7 @@ export default function FenerOnizleme() {
   const [gorunus, setGorunus] = useState<Gorunus>(ilk && ilk in GORUNUSLER ? ilk : 'genel');
   const [liste, setListe] = useState(adres.has('liste'));
   const [uzak, setUzak] = useState(true);
-  // Oynanabilir taslak delik (6, 8, 14): adresle de açılır (&oyna=8).
+  // Oynanabilir taslak delik (1, 6, 8, 14, 16, 18): adresle de açılır (&oyna=8).
   const ilkOyna = Number(adres.get('oyna'));
   const [oyna, setOyna] = useState<number | null>(taslakDelik(ilkOyna) ? ilkOyna : null);
   const [yeniden, setYeniden] = useState(0);
@@ -649,8 +795,10 @@ export default function FenerOnizleme() {
   return (
     <div className="fo-sayfa">
       <Canvas shadows dpr={[1, 2]} camera={{ fov: 40, near: 0.5, far: 4000, position: GORUNUSLER.genel.konum }} gl={{ preserveDrawingBuffer: true, antialias: true }}>
-        <color attach="background" args={[renk.krem]} />
+        <color attach="background" args={[renk.lacivert]} />
+        <Gok />
         <Isik />
+        <FenerIsigi oynanan={oyna} />
         <Suspense fallback={null}>
           <DokuluSahne>
             <Arazi />
@@ -658,7 +806,7 @@ export default function FenerOnizleme() {
             <Serit yol={PATIKA} genislik={1.5} renkDegeri={PATIKA_RENGI} doku="toprak" yukari={0.3} />
             <BitkiVeKaya />
             <TasSetDuvarlari />
-            <FenerModeli />
+            <FenerModeli kesit={oyna === 16} />
             <Pistler />
           </DokuluSahne>
         </Suspense>
@@ -695,7 +843,7 @@ export default function FenerOnizleme() {
             ) : bilgi?.durum === 'disari' ? (
               <em>{m('oyna.disari', 1)}</em>
             ) : (
-              <em>{m('oyna.ipucu')}</em>
+              <em>{m(oyna === 18 ? 'fener.oyna.isikIpucu' : 'oyna.ipucu')}</em>
             )}
           </header>
         )}

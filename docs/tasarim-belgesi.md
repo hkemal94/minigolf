@@ -38,6 +38,10 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **6 Aralık (Kemal; kesin): Fener finalinin biçimi ve turun saati; sonraki delikler** (3.4 kararlar 7 ve 8). (1) **Final (18) aday (a):**
+  fenerin dönen ışığına bağlı geçit; ışık tepeyi süpürünce kayaların arasındaki geçit açılır, ışık geçince kapanır. Seçilmeyenler: kubbenin
+  çevresinde dönen kol, kayan taş blok. (2) **Tur akşam geçer:** fenerin ışığı yanar, gök akşam. İş: "Fener turu: sonraki delikler"; 1, 16 ve 18
+  oynanabilir taslak oldu (3.4 "Adım 2"; öneri `ajans/fener-delikler-2`).
 - **6 Aralık (Kemal; telefon haftası): çim biraz yavaşladı; güç, çekme ve sekme tamam.** Kemal telefonda denedi: "çimde top çok
   gidiyor", biraz yavaşlasın. Çimdeki yavaşlama **0,55 → 0,65 m/s²** (DENEME): aynı vuruşla top çimde yaklaşık %15 daha kısa yuvarlanır
   (ölçüm %84,6). Yalnız çim; toprak, beton, karo, kum aynı. **Tamam (Kemal):** en güçlü vuruş 8,5 m/s, gücün dolduğu çekme 150 piksel,
@@ -458,7 +462,8 @@ aşağıdaki kararlarla yeniden yerleşti: "Adım 0" (5 Aralık akşam; öneri).
 
 **Yapım sırası (öneri; her adım tek PR, bir sonraki Kemal öncekini görünce):** (0) burun arazisi modelinin önizlemesi ve 18 deliğin yeni
 kuşbakışı yerleşimi (kapıda başlayan, tepede biten sıra); (1) üç örnek delik (yokuş ve kuru ot, deniz, galeri); (2–4) kalan delikler yere
-göre; (5) final ve turun açılması (`TURLAR`'da `hazir: true`). Fener serisinin pul görselleri ayrı iş (İllüstratör taslağı, onay Kemal'in).
+göre; (5) final ve turun açılması (`TURLAR`'da `hazir: true`). **6 Aralık:** adım 2'de Kems'in işiyle 1, 16 ve final (18) taslak olarak
+öne alındı ("Adım 2"); turun açılması yine sonda. Fener serisinin pul görselleri ayrı iş (İllüstratör taslağı, onay Kemal'in).
 
 **Adım 0 · burun arazisi önizlemesi ve yeni delik sırası (5 Aralık 2026 akşam; `ajans/fener-arazi-onizleme`).** **Kararlar (Kemal, 5 Aralık
 akşam, önizlemeyi gördükten sonra):** (1) aşağıdaki delik sırası, kıyı delikleri denize iner; (2) burnun biçimi KKM haritasındaki gibi kalır;
@@ -545,6 +550,35 @@ arazi pistin altında düzlenir. Ad yok; "yer" yalnız yeri anlatır.
 Yüzeyler (DENEME; 3.2 yüzey tablosu): kaya ve galeri döşemesi betonun hızında (yavaşlama 0,4 m/s²), toprak Stadyum'daki gibi (0,55), kuru ot
 1,6 (uzun çim gibi; kumdan az). Pistin kenarı Stadyum'daki ince kiremit bordür (8 cm). Galerideki dikmelerin fizikteki yeri modeldeki
 dikmelerle birebir değil (modelde sayılmadı); delik yapılırken eşlenir.
+
+**Adım 2 · 1, 16 ve 18 oynanabilir taslak; tur akşam (6 Aralık 2026; öneri, `ajans/fener-delikler-2`; Kemal onaylamadı).** İş (Kems, Kemal'in
+6 Aralık isteği "Fener turu: sonraki delikler"): turun açılışı (1), fenerin içindeki dönen merdiven (16) ve final (18). Yapı Adım 1'deki gibi:
+yalnız `?fenerOnizleme=1` içinde, altta "Oyna: 1 … Oyna: 18" (ya da adrese `&oyna=16`); tur listesine, kayda, pula bağlı değil. Kod
+`src/fener/deliklerTaslak.ts` (yerleşim, ölçü, 18'in saati), `src/fener/Oyna.tsx` (çizim, oynanış, 18'in kanadı),
+`src/fener/FenerOnizleme.tsx` (akşam, fenerin ışığı, 16'da kulenin kesiti). Fizik ve vuruş Stadyum'unki; yüzeyler oyunun değerleriyle
+(`FIZIK`: toprak 0,55, taş ve kaya betonun 0,4'ü; çim 0,65 bu deliklerde yok). Ad yok; "yer" yalnız yeri anlatır.
+
+| Delik | Ne var (öneri) | Ölçü (DENEME) | Par · zorluk (DENEME) | Hesapla denenen (oyunun fiziğiyle) |
+|---|---|---|---|---|
+| 1 · kulenin kapısı | avlunun toprağında düz, kısa pist; kapının basamağının dibinden avlunun yola bakan açık yanına; engel yok, delik sonda ortadan biraz sağda; çalıların arasından geçer (modelden ölçüldü). Kamera başta deliğin ötesinden kapıya bakar (topun arkası kulenin duvarı) | pist 5 × 0,9 m | 2 · kolay | tek vuruşta giren 33 atış (2 880 denemede; kenardan sekip); kalan toptan ikinci vuruşta giren 1 861 |
+| 16 · dönen merdiven | top galerinin hemen altındaki üst sahanlıktan basamaklara itilir; basamakların üstü inişe doğru hafif eğik, top durmadan basamak basamak dönerek iner; ortada taş direk, dışta kulenin duvarı; alt sahanlık kapının eşiği hizasında, delik kapının önünde; sahanlığın sonunda kiremit kenar. Oynarken kulenin kameraya bakan yarısı kesilir (mimari kesit gibi), kamera kulenin dışında topla döner ve iner | 60 basamak (≈ 0,25 m), basamak 12° (tur başına 30, 2 tur); iç yarıçap 2,05 m, direk 0,3 m; üst sahanlık kulenin dibinden 16,4 m, alt 1,5 m (kapının eşiği, modelden); basamak eğimi %12 | 2 · kolay (nefes) | 432 ilk vuruşun 210'u alt sahanlığa iner (öbürleri zayıf ya da geriye: üstte kalır); iniş 7,3–14,6 sn (ortanca 10,5); tek vuruşta giren yok; alt sahanlıkta duran beş ayrı yerin beşinden de ikinci vuruşta giren yol var (29–48 atış) |
+| 18 · burnun tepesi (final) | kaya pist tepeye çıkar; ortada iki kaya, aralarında dar geçit; geçidin önünde menteşeli ahşap kanat (sağdaki kayaya bağlı). Fenerin ışığı döner; ışık tepeye yaklaşınca kanat açılır (kayanın yüzüne yatar), ışık geçince kapanır. Geçitten sonra kısa yokuş (kubbe), delik tam tepede (118 m). Işık tepeyi süpürürken pist aydınlanır | pist 10,2 × 1,3 m; geçit 0,42 m; kanat 0,44 m; kubbe 1,2 m'de 0,12 m; ışığın bir turu 8 sn: kapalı 4,4 sn, açılış 0,6, açık 2,4, kapanış 0,6 | 4 · en zor | geçit zamanlamayı ister: düz vuruşta top yalnız belli anlarda geçer (16 an × 11 güç tablosunda 41 / 176); tek vuruşta giren 12 atış (23 040 denemede, 8 ayrı anda); ikinci vuruşta giren 5 839 (geçidi geçip deliğin 0,14 m yakınında duran toptan) |
+
+*Yerleşim ve belgeyle farklar:* 1 belgedeki yerde (kulenin kapısı, 108 m). 16 belgede "125 → 108 m"; modelde kapının eşiği kulenin dibinden
+≈ 1,5 m yukarıda (dışarıdan basamakla çıkılır), bu yüzden iniş ≈ 124,4 → 109,5 m. 18 belgede "116 → 118 m"; pist tepenin düzlenmiş üstünde
+(118 m, yarıçap 9,5 m; arazi pistin altında düzlenir, Adım 1'deki gibi), çıkış yalnız kubbenin kısa yokuşu (0,12 m). Haritadaki patika 18'in
+pistinin başında biter (pist patikanın son parçasında durur). Kaya ve maki taslak pistlerin üstüne düşmez (önizlemede yerleri biraz değişti).
+
+*18'in kanadı neden döner:* geçidi yana kayan bir kapak kapatsaydı geçitte duran topu kayaya sıkıştırırdı (hesapla denendi: top kayanın
+içine itiliyordu). Menteşeli kanat Stadyum 15'teki kapı gibi topu önünden iter; geçitte duran top kapanışta başlangıç yanına itilir.
+
+*Akşam (karar 8; yalnız görünüş, DENEME):* gök ayrı bir kubbe (ufukta kiremidin açık tonu, yukarıda lacivert), güneş batıda denizin üstünde
+alçakta, sıcak ışık; fener odasının lambası yanar. Fenerin ışığı lambadan çıkan, uzaklaştıkça sönen bir huzme; tepeye doğru hafif aşağı
+eğik (lamba ≈ 127 m, tepe 118 m); yere düştüğü yeri aydınlatır. Işığın açısı 18'in saatine bağlı (`FENER_ISIK`); önizlemede de döner, kanat
+açılıp kapanır. Önceki görüntüler (Adım 0 ve 1) gündüz; değiştirilmedi.
+
+*Denenmedi:* gerçek telefon; 16 ve 18'i parmakla baştan sona oynamak (bilgisayardaki tarayıcı yazılımla çizdiği için çok yavaş; görüntüler
+zamanı ileri saran deneme kancasıyla alındı, `?bot=1`); telefonda akıcılık (16'nın merdiveni ≈ 300 parça, tek çizime birleştirildi).
 
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
@@ -1905,9 +1939,13 @@ Kemal'in kararını bekleyenler.
      kalır; (b) bu önizlemedeki gibi low-poly düz renk (fener modeliyle aynı dil); (c) yakında dokulu, uzakta düz renk.
 - ~~**Fener turu, sonra sorulacak:** finalin (18) hareketli engeli olsun mu (planda hareketli kapı kapıdaki finaldeydi); merdivenin biçimi (dönen ya da düz).~~
   Cevaplandı (Kemal, 6 Aralık; 3.4 kararlar 5 ve 6): **final hareketli engelli olur; merdiven dönen (helezon).**
-- **Fener turu, finalin (18) hareketli engelinin biçimi** (3.4 karar 6; öneri, sıra önerilen): (a) fenerin dönen ışığına bağlı açılıp kapanan
+- ~~**Fener turu, finalin (18) hareketli engelinin biçimi** (3.4 karar 6; öneri, sıra önerilen): (a) fenerin dönen ışığına bağlı açılıp kapanan
   geçit (ışık tepeyi süpürünce açılır); (b) kubbenin çevresinde dönen kol; (c) kayalıkların arasında sağa sola kayan taş blok. (a) seçilirse:
-  turun saati gündüz mü akşam mı (ışık gündüz yanmaz).
+  turun saati gündüz mü akşam mı (ışık gündüz yanmaz).~~ Cevaplandı (Kemal, 6 Aralık; 3.4 kararlar 7 ve 8): **(a) ışığa bağlı geçit; tur akşam.**
+- **Fener turu, Adım 2'den** (3.4 "Adım 2"; öneri, önerilen ilk sırada): (1) 16'da top merdivenden ≈ 10 sn'de iner: (a) böyle kalsın (nefes
+  deliği, izlenir); (b) kısalsın (bir buçuk tur, ≈ 8 sn); (c) uzasın (üç tur). (2) 18'de ışığın bir turu 8 sn, geçit 2,4 sn açık: (a) böyle;
+  (b) daha yavaş (12 sn, geçit daha uzun açık); (c) daha hızlı. (3) 1'de kamera başta deliğin ötesinden kapıya bakar (topun arkası kulenin
+  duvarı): (a) böyle; (b) yandan bakar.
 
 ## 8. Ödül: pul koleksiyonu
 
