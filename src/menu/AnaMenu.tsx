@@ -377,7 +377,7 @@ function Ayarlar({ git }: { git: (s: Sekme) => void }) {
     setDil(d);
   };
   const tarif: MetinAnahtari[] = ['oyna.ipucu', 'oyna.ipucuKamera', 'menu.tarifIkiParmak', 'oyna.iptalIpucu', 'menu.tarifDisari'];
-  if (CILA.geriAl) tarif.push('menu.tarifGeriAl');
+  if (CILA.geriAl) tarif.push(KURAL.geriAlEk > 0 ? 'menu.tarifGeriAlEk' : 'menu.tarifGeriAl');
   if (CILA.kaldigiYerdenDevam) tarif.push('menu.tarifDevam');
   // Tertemiz: geri al da cezalı sayılıyorsa tanımda yazar (ayarlar.ts → KURAL.geriAlTertemiziBozar).
   const rozetTanimi = (r: string) => (r === 'cezasiz' && CILA.geriAl && KURAL.geriAlTertemiziBozar ? m('menu.rozetTanim.cezasizGeriAl') : m(`menu.rozetTanim.${r}` as MetinAnahtari));
@@ -414,7 +414,7 @@ function Ayarlar({ git }: { git: (s: Sekme) => void }) {
           <div className="mn-kutu-baslik">{m('menu.nasilOynanir')}</div>
           <ul className="mn-tarif">
             {tarif.map((a) => (
-              <li key={a}>{m(a)}</li>
+              <li key={a}>{m(a, KURAL.geriAlEk)}</li>
             ))}
           </ul>
         </div>

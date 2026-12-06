@@ -183,3 +183,6 @@
 /* Geri al (5 Aralık 2026): Deliğe bak'ın yanında; kullanılamazken soluk */
 .oy-arac { gap: 8px; }
 .oy-dugme-kucuk:disabled { opacity: 0.45; cursor: default; }
+
+/* Geri al düğmesindeki ceza (Kemal, 5 Aralık gece: geri al +1) */
+.oy-geri-al-ceza { margin-left: 2px; padding: 1px 6px; border-radius: 999px; background: var(--kiremit, #F26B6F); color: var(--krem); font-size: 10px; font-weight: 700; line-height: 1.4; }

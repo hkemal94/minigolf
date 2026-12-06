@@ -422,7 +422,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
     durum.takip = false;
     durum.hedefAci = delikYonu(durum);
   };
-  // Geri al (Kemal, 19 Kasım 2026): top son vuruştan önceki yere döner; geri alınan vuruş sayılır (KURAL.geriAlEk).
+  // Geri al (Kemal, 19 Kasım 2026): top son vuruştan önceki yere döner; geri alınan vuruş sayılır, üstüne KURAL.geriAlEk ceza (5 Aralık).
   const geriAl = () => {
     const t = durum.top;
     if (!geriAlinabilir || !t.duruyor || durum.kilitli || asama !== 'oyun') return;
@@ -581,6 +581,12 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
             <button type="button" className="oy-dugme-kucuk" onClick={geriAl} disabled={!geriAlinabilir} data-deneme="geri-al">
               <Simge ad="geriAl" boy={16} kalinlik={1.8} />
               {m('oyna.geriAl')}
+              {/* Kemal, 5 Aralık gece: geri al +1 ceza; düğmede görünür. */}
+              {KURAL.geriAlEk > 0 && (
+                <span className="oy-geri-al-ceza" data-deneme="geri-al-ceza">
+                  {m('oyna.geriAlCeza', KURAL.geriAlEk)}
+                </span>
+              )}
             </button>
           )}
           <button type="button" className="oy-dugme-kucuk" onClick={deligeBak} data-deneme="delige-bak">

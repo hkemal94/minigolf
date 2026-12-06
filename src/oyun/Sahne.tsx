@@ -6,7 +6,7 @@ import { BoxGeometry, BufferGeometry, Color, DirectionalLight, DoubleSide, Float
 import { renk } from '../sahne/renkler';
 import { DENEME, GOLF, MODEL, TOP_YARICAP, WMF } from '../maket/olculer';
 import { BOS_KOLTUK, MERDIVEN_X0, koltukX, koltukZ, siraOn, siraY } from '../maket/ornekDelikler';
-import { BarajMankenleri, BayrakKolu, Birikinti, DusOdasi, FinalEngelleri, KAPALI_TRIBUN_KESIMI, KapaliKoltuklar, KOLTUK_BOLGELERI, KOPRU_KESIMI, KapaliSaydamCati, KapaliTribunBlok, KapiYeri, Kopru, Kum, ODALAR, SUNDURMA_KESIMI, SahaKenariBanklari, SaydamCatilar, SoyunmaOdasi, SulamaBasliklari, TUNEL_KESIMI, Tunel, VurguKenar } from '../maket/OrnekDelik';
+import { BarajMankenleri, BayrakKolu, Birikinti, DusOdasi, FinalEngelleri, KAPALI_TRIBUN_KESIMI, KapaliKoltuklar, KOLTUK_BOLGELERI, KOPRU_KESIMI, KapaliSaydamCati, KapaliTribunBlok, KapiYeri, Kopru, Kum, ODALAR, SUNDURMA_KESIMI, SahaKenariBanklari, SaydamCatilar, SoyunmaOdasi, MiniKaleVeTopFilesi, TUNEL_KESIMI, Tunel, VurguKenar } from '../maket/OrnekDelik';
 import type { Kesim } from '../maket/StatSahnesi';
 import { FIZIK, GORUNTU, GORUNUS, KAMERA, KUTLAMA, ORTAM, OYUNCU, SEFFAFLIK, VURUS, type HalkaRengi } from './ayarlar';
 import { engelArkasinda, seffafDegerler, seffafYap } from './seffaflik';
@@ -270,7 +270,7 @@ function koltukKutulari(no: number): KutuCizimi[] {
   return liste;
 }
 
-// Maketten gelen eşya çizimleri (sulama, manken, köprü, bank, duş odası): engel sayılır, top arkalarında kalınca
+// Maketten gelen eşya çizimleri (mini kale, manken, köprü, bank, duş odası): engel sayılır, top arkalarında kalınca
 // şeffaflaşır. Yer gibi yatan yüzeyler (duşun zemini, birikinti) zemin sayılır, şeffaflaşmaz.
 function SeffafGrup({ children }: { children: ReactNode }) {
   const ref = useRef<Group>(null);
@@ -793,7 +793,7 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
         {bordurler.length > 0 && <Bordurler kutular={bordurler} dokular={dokular} />}
         <Huniler delik={delik} />
         <SeffafGrup>
-          {delik.no === 2 && <SulamaBasliklari />}
+          {delik.no === 2 && <MiniKaleVeTopFilesi />}
           {delik.no === 5 && <BarajMankenleri />}
           {delik.veri.vurguKenar && <VurguKenar a={delik.veri.vurguKenar[0]} b={delik.veri.vurguKenar[1]} y={delik.bordurler[0].y} />}
           {(delik.no === 8 || delik.no === 9) && <Kopru />}

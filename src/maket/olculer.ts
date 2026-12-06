@@ -223,14 +223,25 @@ export const DENEME = {
   baslangicPayi: 0.45, // başlangıç işaretinin arkasında kalan pist
   delikPayi: 0.3, // deliğin arkasında kalan pist
   ortaYuvarlakYayAcisi: 45, // 1. delik: pistin orta yuvarlak çizgisinde kapladığı yay (derece); boyu 7,19 m
-  tacPayi: 1, // 2. delik: deliğin taç çizgisine uzaklığı
   // Yerin eşyası olarak eklenenler: modelde ve künyede yok; DENEME, Kemal onaylamadı. Yazı, logo yok.
   // Kemal, 19 Kasım 2026: üçü de kalsın, gerçeğe yakın modellensin. Kaynağı olan ölçüler ESYA'da (aşağıda);
   // buradakilerin kaynağı bulunamadı.
   huniTaban: 0.2, // antrenman hunisinin kare tabanı (1. delik)
   huniUc: 0.03, // huninin kesik ucunun çapı
-  sulamaYuva: 0.1, // sulama başlığının çevresindeki çimsiz yuvanın yarıçapı (2. delik)
-  sulamaUstPay: 0.02, // başlığın memeden yukarısı (kapağın üstü)
+  // 2. delik: antrenman mini kalesi ve içi top dolu file (Kemal, 5 Aralık 2026 gece: sulama başlıkları kalktı, "mini kale ve top
+  // filesi"). Satılan küçük antrenman kalelerinin ölçüsüne yakın seçildi; kaynaktan okunmadı, hepsi DENEME.
+  miniKaleEn: 0.6, // iki direğin iç arası (kalenin ağzı)
+  miniKaleYukseklik: 1.0, // üst direğin yerden yüksekliği (bayrak 0,9 m; çatı filesinin altında kalır)
+  miniKaleDerinlik: 0.6, // ağızdan arka fileye
+  miniKaleDirek: 0.04, // direklerin kalınlığı (kare kesit gibi hesaplanır, yuvarlak çizilir)
+  miniKaleOnu: 0.3, // deliğin kalenin ağzından içeride kalan uzaklığı (delik kalenin içinde)
+  // Arka file taç çizgisinin hemen içinde: kalenin arkasında top kalmaz (yanından geçen top çizgiyi geçer, dışarı). Delik böylece
+  // taç çizgisinden 0,05 + 0,6 − 0,3 = 0,35 m içeride (19 Kasım'dan beri 1 m'ydi, DENEME).
+  miniKaleArkaPay: 0.05,
+  topFilesiYaricap: 0.2, // içi top dolu filenin yerde kapladığı yarıçap (yuvarlak engel)
+  topFilesiBoy: 0.5, // filenin yüksekliği
+  topFilesiOnde: 0.75, // filenin ortasının kalenin ağzından önde kalan uzaklığı (pistin ortasında; düz yolu ve ağzı keser)
+  topFilesiSekme: 0.3, // file yumuşak: çarpan topun kalan hızı (bordür 0,72)
   mankenEn: 0.5, // baraj mankeninin omuz eni (5. delik)
   mankenKalinlik: 0.05,
   mankenAralik: 0.55, // iki mankenin ortası arası
@@ -314,15 +325,9 @@ export const ESYA = {
   // Huni: en küçük yaygın boy 12 inç = 305 mm (İngilizce Vikipedi "Traffic cone", ABD boyları;
   // 19 Kasım 2026'da okundu). Taban ölçüsü kaynakta yok (DENEME.huniTaban).
   huniBoy: 0.305,
-  // Yerden çıkan (pop-up) sulama başlığı: futbol sahası tipi büyük rotor (Kemal, 19 Kasım 2026: "daha büyük,
-  // saha tipi"). Rain Bird 11000 serisi rotor (11004), üreticinin "spor sahaları ve büyük çim alanlar için" dediği
-  // ürün; ürün sayfası "Dimensions": exposed diameter 2.7" (6,9 cm), overall diameter 5.25" (13,3 cm), overall
-  // height 12.6" (32,0 cm; gövde yerin altında), pop-up height to mid-nozzle 3.6" (9,1 cm)
-  // (https://www.rainbird.com/products/11000-series, 19 Kasım 2026'da okundu). Tek üreticinin tek ürünü; örnek ölçü.
-  // Eskisi (adım 1): Rain Bird 5000 serisi, 4,1 cm · 10,2 cm.
-  sulamaCap: 0.069, // görünen (yükselen) gövdenin çapı
-  sulamaGovdeCap: 0.133, // gövdenin dış çapı: yerle bir duran kapak halkası
-  sulamaBoy: 0.091, // çıkma boyu, memenin ortasına kadar
+  // 2. delikteki filenin topları: 5 numara futbol topu, çevresi 68–70 cm (IFAB Oyun Kuralları, Kural 2 "The Ball"; bu oturumda
+  // kaynaktan okunmadı). Çap 70 / π ≈ 22 cm. (19 Kasım'daki sulama başlığı ölçüleri 5 Aralık gece kalktı; git geçmişinde.)
+  futbolTopuCap: 0.22,
   // Baraj (serbest vuruş) mankeni: boy 180 cm (Precision Training "Senior Pro Club Mannequin" ürün sayfası,
   // https://www.precisiontraining.uk.com, 19 Kasım 2026'da okundu). En ve taban kaynakta yok (DENEME).
   mankenBoy: 1.8,
