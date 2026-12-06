@@ -11,7 +11,9 @@ export const FIZIK = {
   // DENEME · Çimde yuvarlanan topun yavaşlaması (m/s²). Orta hızda bir golf yeşili: Stimpmeter topu
   // 1,83 m/s ile bırakır, top 10 fit (3,05 m) giderse yavaşlama 1,83² / (2 × 3,05) = 0,55
   // (İngilizce Vikipedi "Stimpmeter", 19 Kasım 2026'da okundu; "10 fit" seçimi DENEME).
-  cimYavaslama: 0.55,
+  // 6 Aralık 2026 (Kemal, telefon denemesi: "çimde top çok gidiyor", biraz yavaşlasın): 0,55 → 0,65; aynı
+  // vuruşta top çimde yaklaşık %15 daha kısa yuvarlanır (ölçüm %84,6; yuvarlanma yolu yavaşlamayla ters orantılı). DENEME.
+  cimYavaslama: 0.65,
   // DENEME · Beton basamakta yavaşlama (m/s²); kaynağı yok.
   betonYavaslama: 0.4,
   // DENEME · Toprakta (6. delikte tribünün önü, 9. delikte koridor) ve duşun karosunda (14) yavaşlama (m/s²).

@@ -38,6 +38,14 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **6 Aralık (Kemal; telefon haftası): çim biraz yavaşladı; güç, çekme ve sekme tamam.** Kemal telefonda denedi: "çimde top çok
+  gidiyor", biraz yavaşlasın. Çimdeki yavaşlama **0,55 → 0,65 m/s²** (DENEME): aynı vuruşla top çimde yaklaşık %15 daha kısa yuvarlanır
+  (ölçüm %84,6). Yalnız çim; toprak, beton, karo, kum aynı. **Tamam (Kemal):** en güçlü vuruş 8,5 m/s, gücün dolduğu çekme 150 piksel,
+  bordürden sekme 0,72 değişmez (değerler yine DENEME işaretli). **Mini kale (2. delik) telefonda henüz denenmedi.** Uygulama ve bot
+  ölçümü: 6.4 "Çim yavaşladı"; öneri `ajans/cim-fener-kararlar`.
+- **6 Aralık (Kemal; kesin): Fener turunda finalin hareketli engeli ve dönen merdiven** (3.4). (1) **18. delik (final, burnun tepesi)
+  hareketli engelli olur**; biçimi sonra (adaylar 3.4'te ve 7. bölümde; karar Kemal'in). (2) **Fenerin içindeki merdiven deliği (16) dönen
+  (helezon) merdiven.** Seçilmeyen: düz merdiven. Koda henüz bir şey eklenmedi; delikler yapılırken uygulanır.
 - **5 Aralık gece (Kemal; kesin): 2. delikte sulama başlıkları kalktı, yerine mini kale ve top filesi.** Kemal: "2. delikteki
   sulamalar çok fevri, o bölümü beğenmedim. O kadar yakın sulama olmaz, başka bir şey düşün." Seçimi: **mini kale ve top filesi**.
   Üç sulama başlığı çıktı; deliğin kendisi bir antrenman mini kalesinin içinde (top iki direğin arasından girer; direkler ve üst
@@ -422,8 +430,8 @@ aşağıdaki kararlarla yeniden yerleşti: "Adım 0" (5 Aralık akşam; öneri).
 **Kararlar (Kemal, 5 Aralık 2026 akşam):**
 1. **Fenerin içi:** kulenin içinde **merdiven**, tepede **fener odası** ve **korkuluklu galeri** (ajansın 3B fener modelindeki gibi).
    **14, 15 ve 16. delikler fenerin içinde** oynanır (planda: 14 galeri, 15 fener odası, 16 merdiven). Bu eşya künyede tarif edilmez;
-   her fenerde olan genel eşya olarak kullanılır, ad yok (Stadyum'daki 16 Kasım kuralının eşi). Merdivenin biçimi (dönen ya da düz)
-   sonra sorulur.
+   her fenerde olan genel eşya olarak kullanılır, ad yok (Stadyum'daki 16 Kasım kuralının eşi). ~~Merdivenin biçimi (dönen ya da düz)
+   sonra sorulur.~~ **Merdiven dönen (helezon) merdiven** (Kemal, 6 Aralık; aşağıda karar 5).
 2. **Takvim yok:** tur, pul için bir aya bağlı değildir; kendi pul serisini verir (8. bölüm). Kilit kuralı aynı (3.1): Stadyum Turu
    bitince ve Stadyum'da 30 yıldızla açılır.
 3. **Tur fenerin kapısında başlar, burnun tepesinde biter.** (Önerilen "kapıda başlar, kapıda biter"di; seçilmedi.) Planın sırası kapıda
@@ -433,6 +441,20 @@ aşağıdaki kararlarla yeniden yerleşti: "Adım 0" (5 Aralık akşam; öneri).
    ve **yeni bir burun arazisi modeli** (yamaç, sırt, tepe, kayalık yar, kıyı kayalığı, yola iniş; KKM haritasının yükseltisinden).
    **Önce arazi modelinin önizlemesi Kemal'e gösterilir**, delikler onun üstüne kurulur. Fenerin içi (merdiven, oda, galeri) modelde
    açılır ya da kodla çizilir (yapım sırasında önerilir).
+
+**Kararlar (Kemal, 6 Aralık 2026):**
+5. **Merdiven deliği (16) dönen (helezon) merdivende.** Top kulenin içindeki helezon merdivenden iner (galeriden kapının hizasına). Basamak
+   sayısı, dönüş sayısı, eğim ve par DENEME; delik yapılırken önerilir. Seçilmeyen: düz merdiven.
+6. **Final (18, burnun tepesi) hareketli engelli olur.** Turun ikinci hareketli deliği (ilki 15'teki fener odası). Biçimi sonra; adaylar
+   (öneri, karar Kemal'in; ad yok, ölçü ve süre DENEME):
+   - (a) **Fenerin ışığına bağlı geçit:** tepeden görünen fenerin ışığı döner; ışık tepeyi süpürdüğü kısa anda kayalıkların arasındaki
+     geçit açılır, ışık geçince kapanır. Oyuncu vuruşu ışığın dönüşüne göre zamanlar. Not: ışık gündüz yanmaz; turun saati (gündüz ya da
+     akşam) ayrıca sorulur.
+   - (b) **Kubbenin çevresinde dönen kol:** tepedeki kubbenin (plandaki "kayalık ve kubbe") çevresinde tek kol yavaşça döner, deliğe giden
+     yolu belli aralıkla keser (Stadyum 17 ve 18'deki dönen kolun eşi, yeni yerde).
+   - (c) **Kayalıklarda kayan taş blok:** deliğin önünde iki kayanın arasında bir taş blok sağa sola gider; bir yandaki boşluk açılırken
+     öbürü daralır (Stadyum 16'nın eşi; top sıkışmaz).
+   Koda Fener için henüz bir şey eklenmedi.
 
 **Yapım sırası (öneri; her adım tek PR, bir sonraki Kemal öncekini görünce):** (0) burun arazisi modelinin önizlemesi ve 18 deliğin yeni
 kuşbakışı yerleşimi (kapıda başlayan, tepede biten sıra); (1) üç örnek delik (yokuş ve kuru ot, deniz, galeri); (2–4) kalan delikler yere
@@ -501,9 +523,10 @@ tur iki zor delikle biter. Toplam par 56 (DENEME). Delik adları [Kemal]; aşağ
 | 17 | Burnun sırtı (yolu geçip sırta) | 112 m | zor · 4 | 7 |
 | 18 | Burnun tepesi: kayalık ve kubbe (final, en zor) | 116 → 118 m | zor · 4 | 9 ve 8 |
 
-Plandan çıkanlar: 18 (final: fenerin kapısı) ve onun açılıp kapanan kapısı; tur kapıda bitmediği için. Bu sırayla turun tek hareketli engeli
-15'teki dönen kol olur (finalin hareketlisi soru, 7. bölüm). 14–16'nın çizgisi kulenin içinden geçer, önizlemede kesik çizgiyle duvarın
-ardından görünür; merdivenin çizgisi yalnız inişin yeri (biçimi sorulacak).
+Plandan çıkanlar: 18 (final: fenerin kapısı) ve onun açılıp kapanan kapısı; tur kapıda bitmediği için. ~~Bu sırayla turun tek hareketli engeli
+15'teki dönen kol olur (finalin hareketlisi soru, 7. bölüm).~~ **6 Aralık (Kemal):** final (18) de hareketli engelli (karar 6); turda iki
+hareketli delik olur (15 ve 18). 14–16'nın çizgisi kulenin içinden geçer, önizlemede kesik çizgiyle duvarın
+ardından görünür; merdivenin çizgisi yalnız inişin yeri (biçimi: dönen merdiven, karar 5).
 
 **Adım 1 · üç oynanabilir taslak delik (5 Aralık 2026 akşam; öneri, `ajans/fener-arazi-onizleme`, PR #34; Kemal onaylamadı).**
 Planın 1. adımındaki üç örnek: yokuş ve kuru ot, deniz, galeri. Turun yeni sırasında bunlar **8, 6 ve 14** (plandaki eski numaralarıyla 4,
@@ -1218,7 +1241,7 @@ Sıra: 3 (kale), 1 (orta yuvarlak), 7 (tribün sıraları).
 | Gücün dolduğu çekme boyu · en kısa çekme (altı iptal) | 150 · 14 piksel | |
 | Güç eğrisi (üs) | 1,5 | kısa vuruş daha ince ayarlanır |
 | Topa dokunma payı | 44 piksel | |
-| Çimde yavaşlama | 0,55 m/s² (değişmedi) | orta hızda golf yeşili: Stimpmeter topu 1,83 m/s ile bırakır, 10 fit (3,05 m) giderse 0,55 (İngilizce Vikipedi "Stimpmeter", 19 Kasım'da okundu); "10 fit" seçimi DENEME |
+| Çimde yavaşlama | ~~0,55~~ **0,65 m/s²** (6 Aralık; Kemal: "çimde top çok gidiyor") | 6 Aralık: top aynı vuruşla ≈ %15 daha kısa yuvarlanır (6.4 "Çim yavaşladı"). Önceki değerin kaynağı: orta hızda golf yeşili: Stimpmeter topu 1,83 m/s ile bırakır, 10 fit (3,05 m) giderse 0,55 (İngilizce Vikipedi "Stimpmeter", 19 Kasım'da okundu); "10 fit" seçimi DENEME |
 | Betonda yavaşlama | 0,4 m/s² | kaynağı yok |
 | Sekme: bordür · direk · huni ve koltuk · ağ | 0,72 · 0,6 · 0,5 · 0,1 | çarpmadan sonra kalan hız oranı; kaynağı yok |
 | Düşen topun zeminden sekmesi: çim · beton | 0,25 · 0,4 | kaynağı yok |
@@ -1493,7 +1516,7 @@ DENEME değerleri (Kemal onaylamadı):
 | Ne | Değer | Not |
 |---|---|---|
 | Par: delik 2 · 4 · 5 · 6 · 8 · 9 · 14 | 3 · 4 · 2 · 3 · 4 · 2 · 4 | aynı kural, zorluk kelimesinden (kolay 2, orta 3, zor 4; 3.3); belge: "kalan deliklerin par'ı Kemal'e sorulur". Ekranda "deneme" yazar (`PUAN.parZorluk`) |
-| Toprakta yavaşlama (6, 9) | 0,55 m/s² | çimle aynı; kaynağı yok (`FIZIK.toprakYavaslama`) |
+| Toprakta yavaşlama (6, 9) | 0,55 m/s² | çimin eski değeriyle aynı (çim 6 Aralık'tan beri 0,65; toprak değişmedi); kaynağı yok (`FIZIK.toprakYavaslama`) |
 | Karoda yavaşlama (14) | 0,4 m/s² | betonla aynı; kaynağı yok (`FIZIK.karoYavaslama`) |
 | Tribün basamağı, duvarlar, taş duvar, köprü ayağı, duş bölmesinden sekme | 0,4 | 7. delikteki basamakla aynı (`FIZIK.betonZeminSekme`) |
 | Korkuluk direği ve bank ayağından sekme | 0,6 | kale direğiyle aynı (`FIZIK.direkSekme`) |
@@ -1681,6 +1704,36 @@ numaranın yanında), kart ekrana sığar. **Gerçek telefonda denenmedi; telefo
 |---|---|---|---|---|
 | ![geri al](ekranlar/ayar-geri-al-1-dugme.png) | ![geri alındı](ekranlar/ayar-geri-al-2-geri-alindi.png) | ![nasıl](ekranlar/ayar-geri-al-3-nasil-oynanir.png) | ![2](ekranlar/ornek-delik-2-atis.png) | ![9](plan/ornek-delik-9.png) |
 
+**Çim yavaşladı (6 Aralık 2026, telefon haftası; öneri, `ajans/cim-fener-kararlar`; karar: Kemal).**
+Kemal telefonda denedi: "çimde top çok gidiyor", biraz yavaşlasın. Güç (8,5 m/s), çekme (150 piksel) ve bordür sekmesi (0,72) **tamam**,
+değişmedi. Mini kale (2. delik) telefonda henüz denenmedi.
+1. **Çimde yavaşlama 0,55 → 0,65 m/s²** (`FIZIK.cimYavaslama`; DENEME). Hedef: top aynı vuruşla ≈ %15 daha erken dursun. Yuvarlanma yolu
+   yavaşlamayla ters orantılı; tam %15 için 0,647 gerekir, yuvarlak 0,65 alındı. Ölçüm (oyunun fiziğiyle düz çimde, 1–8,5 m/s'lik
+   vuruşlar): yeni yol eskisinin %84,6'sı (ör. 2 m/s'de 3,64 → 3,08 m). Yalnız çim; toprak (0,55), beton ve karo (0,4), kum (2,5) aynı.
+   Fener'in taslak delikleri çim kullanmıyor, değişmedi.
+2. **Ölçüm** (bot; "Gece ayarları"ndaki yöntem, yakın topu önce deliğe dümdüz vurma düzeltmesiyle; kaba sapma: açıda 3°, güçte %8;
+   delik başına 4 × 32 deneme; hareketli deliklerde bot engelin zamanını tam bilir). Sayılar: ortalama vuruş · par ya da altı · tek vuruş.
+   Bot oyuncu değildir; aynı delikte iki ölçüm arasında birkaç onda bir vuruş oynar.
+
+   | Delik (par) | 0,55 | 0,65 | | Delik (par) | 0,55 | 0,65 |
+   |---|---|---|---|---|---|---|
+   | 1 (2) | 2,60 · %50 · %3 | 2,55 · %50 · %8 | | 10 (3) | 2,82 · %82 · %5 | 2,53 · %93 · %7 |
+   | 2 (3) | 2,91 · %79 · %6 | 2,88 · %77 · %5 | | 11 (3) | 2,48 · %90 · %7 | 2,55 · %88 · %5 |
+   | 3 (3) | 2,23 · %100 · %2 | 2,17 · %100 · %2 | | 12 (2) | 2,27 · %66 · %12 | 2,27 · %68 · %11 |
+   | 4 (4) | 2,45 · %98 · %11 | **2,75** · %98 · **%2** | | 13 (4) | 2,30 · %100 · %7 | 2,23 · %100 · %7 |
+   | 5 (2) | 2,69 · %45 · %9 | 2,71 · %41 · %11 | | 14 (4) | 3,82 · %74 · %2 | 3,76 · %74 · %2 |
+   | 6 (3) | 2,33 · %92 · %9 | 2,39 · %93 · %5 | | 15 (3) | 2,67 · %86 · %5 | 2,77 · %84 · %5 |
+   | 7 (4) | 4,16 · %69 · %0 | 4,22 · %67 · %0 | | 16 (4) | 2,66 · %94 · %12 | 2,69 · %94 · %12 |
+   | 8 (4) | 4,23 · %62 · %3 | 4,12 · %63 · %5 | | 17 (3) | 2,29 · %95 · %9 | 2,24 · %95 · %12 |
+   | 9 (2) | 2,31 · %66 · %7 | 2,36 · %64 · %5 | | 18 (4) | 2,91 · %95 · %4 | 2,76 · %99 · %4 |
+
+   **Par'ı bozulan delik yok:** her delikte top deliğe ulaşıyor (en güçlü vuruş düz çimde ≈ 66 m yerine ≈ 56 m gider; en uzun pist
+   bunun çok altında), par'ı tutturma oranları birkaç puan içinde. Göze çarpan iki delik: **4** biraz zorlaştı (tek vuruşta giriş %11 → %2;
+   ortalama 2,45 → 2,75), **10** biraz kolaylaştı (2,82 → 2,53). İkisi de par'ın altında ya da par'da; delik değiştirilmedi.
+   Kolay deliklerde (1, 5, 9, 12; par 2) par'ı tutturma bugünkü gibi %41–68 (bu ayardan önce de böyleydi).
+- **Denenmedi:** gerçek telefon; botla tarayıcıda baştan sona oynanmadı (yalnız fizik hesabında). Ekranda görünen bir şey değişmedi,
+  ekran görüntüsü yok.
+
 ### 6.5 Öneri havuzu (19 Kasım raporundan)
 
 **Öneri** (Kemal onaylamadı; karara bağlananlar ayrıca yazılı). Dışarıdan gelen rapordaki fikirler. ✓ = prototipte (#7, ana dalda) var; "1. PR'da" =
@@ -1799,8 +1852,8 @@ Kemal'in kararını bekleyenler.
   Kemal, 19 Kasım: insanlar bir müddet yok (kod duruyor); dönülünce bu soru yeniden açılır.
 - **Delik ölçüsü, tur süresi, hızlar, eğimler:** DENEME, denemeden sonra.
 - ~~**Görsel dil:** İllüstratör'ün 2–3 denemesinden hangisi.~~ Cevaplandı (Kemal, 19 Kasım): dokulu gerçekçi (5.2).
-- **Oynanabilir prototipten (6.4), telefonda denedikten sonra:** güç sınırı ve çekme boyu elde nasıl; çim hızlı mı
-  yavaş mı; ~~top dışarı çıkınca ek ceza olsun mu~~ (cevaplandı: +1, Kemal 19 Kasım); tribünde tam güçte top koltukların üstünden aşabilsin mi; kamera
+- **Oynanabilir prototipten (6.4), telefonda denedikten sonra:** ~~güç sınırı ve çekme boyu elde nasıl; çim hızlı mı
+  yavaş mı;~~ (cevaplandı, Kemal 6 Aralık: güç, çekme ve sekme tamam; çim biraz yavaşladı, 0,55 → 0,65, DENEME; yeni hâli telefonda denenir); ~~top dışarı çıkınca ek ceza olsun mu~~ (cevaplandı: +1, Kemal 19 Kasım); tribünde tam güçte top koltukların üstünden aşabilsin mi; kamera
   başta bu kadar yandan mı baksın.
 - **Sonraki turların sırası** ve Imperial uzun turunun zamanı; turların zorluk sırası.
 - ~~**Öbür ayların turu:** Stadyum Ocak, Şubat, Mart 2027'nin (Kemal, 5 Aralık); Nisan 2027 ve sonrası [Kemal].~~ Cevaplandı
@@ -1815,7 +1868,8 @@ Kemal'in kararını bekleyenler.
 - ~~**Seri tamamlanınca**~~ Cevaplandı (Kemal, 5 Aralık gece): **yalnız skor.** Stadyum'un üç pulu ve büyük pulu alınınca turu
   yeniden bitirmek pul vermez, başka ödül de yok; tur sonunda "Bu turun serisi tamam." yazar (oyundaki gibi).
 - ~~**Fener turunun İngilizce yer adı**~~ Cevaplandı (Kemal, 5 Aralık gece): **Lighthouse and Fener Point** (oyundaki gibi).
-- **Fener turu:** merdivenin biçimi (dönen ya da düz); 18 deliğin yeni sırası (tepede biten); burun arazisi modelinin önizlemesi (3.4).
+- ~~**Fener turu:** merdivenin biçimi (dönen ya da düz); 18 deliğin yeni sırası (tepede biten); burun arazisi modelinin önizlemesi (3.4).~~
+  Cevaplandı: sıra ve önizleme 5 Aralık akşam; merdiven **dönen (helezon)** (Kemal, 6 Aralık).
 - ~~Oyunun yayın adı~~ Cevaplandı (Kemal, 29 Kasım): **Düzada Minigolf Club**. Tur adları: [Kemal]; ilk tur **Stadyum Turu** (Kemal, 1 Aralık). Logo: henüz yok (konuşulacak).
 - ~~Stadyum turunun yerleri, engel türleri, zorluk, ortam~~ Cevaplandı (Kemal, 16 Kasım): 3. ve 4. bölüm.
 - ~~Tünel ve soyunma odasının yeri~~ Cevaplandı (Kemal, 16 Kasım): kapalı tribünün altı; tünel oradan sahaya (4.2).
@@ -1849,7 +1903,11 @@ Kemal'in kararını bekleyenler.
      (haritadan ayrılır; KKM haritasının da değişmesi gerekir); (c) haritadaki gibi, ama yar daha yüksek ve dik.
   3. Arazinin görünüşü: (a) Stadyum'daki gibi dokulu (taş, toprak, kuru ot, kaya dokuları; 5.2, Kemal 19 Kasım); arazinin biçimi aynı
      kalır; (b) bu önizlemedeki gibi low-poly düz renk (fener modeliyle aynı dil); (c) yakında dokulu, uzakta düz renk.
-- **Fener turu, sonra sorulacak:** finalin (18) hareketli engeli olsun mu (planda hareketli kapı kapıdaki finaldeydi); merdivenin biçimi (dönen ya da düz).
+- ~~**Fener turu, sonra sorulacak:** finalin (18) hareketli engeli olsun mu (planda hareketli kapı kapıdaki finaldeydi); merdivenin biçimi (dönen ya da düz).~~
+  Cevaplandı (Kemal, 6 Aralık; 3.4 kararlar 5 ve 6): **final hareketli engelli olur; merdiven dönen (helezon).**
+- **Fener turu, finalin (18) hareketli engelinin biçimi** (3.4 karar 6; öneri, sıra önerilen): (a) fenerin dönen ışığına bağlı açılıp kapanan
+  geçit (ışık tepeyi süpürünce açılır); (b) kubbenin çevresinde dönen kol; (c) kayalıkların arasında sağa sola kayan taş blok. (a) seçilirse:
+  turun saati gündüz mü akşam mı (ışık gündüz yanmaz).
 
 ## 8. Ödül: pul koleksiyonu
 

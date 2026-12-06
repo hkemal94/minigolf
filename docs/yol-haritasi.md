@@ -5,6 +5,21 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Telefon haftası: çim biraz yavaş, Fener kararları (6 Aralık 2026; öneri, `ajans/cim-fener-kararlar`)
+
+Kemal telefonda denedi (6 Aralık): **güç, çekme ve sekme tamam**; "çimde top çok gidiyor", biraz yavaşlasın. Mini kale (2. delik) henüz
+denenmedi. Ayrıntı ve ölçüm: tasarım belgesi 6.4 "Çim yavaşladı"; Fener kararları 3.4 (5 ve 6).
+**Ekranda:**
+- **Çimde top daha erken durur:** aynı vuruşla ≈ %15 daha kısa yuvarlanır (çimde yavaşlama 0,55 → 0,65; DENEME,
+  `src/oyun/ayarlar.ts` → `FIZIK.cimYavaslama`). Toprak, beton, karo, kum aynı. Güç sınırı, çekme boyu, sekme değişmedi.
+- **Fener turu (belgede; koda bir şey eklenmedi):** final (18, burnun tepesi) hareketli engelli olur, biçimi sonra (adaylar: fenerin
+  ışığına bağlı açılıp kapanan geçit, kubbenin çevresinde dönen kol, kayalıklarda kayan taş blok; 7. bölüm). Fenerin içindeki merdiven
+  deliği (16) dönen (helezon) merdiven.
+**Denendi:** `npm run build` temiz; bot ölçümü (fizik hesabında, 18 delik, eski ve yeni değer, delik başına 128 deneme): par'ı bozulan
+delik yok; 4 biraz zorlaştı (ortalama 2,45 → 2,75), 10 biraz kolaylaştı (2,82 → 2,53), öbürleri birkaç onda bir içinde.
+**Denenmedi:** gerçek telefon; tarayıcıda baştan sona bot turu.
+**Sıradaki:** Kemal telefonda yeni çimi ve mini kaleyi dener; Fener finalinin engel biçimi Kemal'in seçimi.
+
 ## Gece ayarları (5 Aralık 2026 gece; öneri, `ajans/minigolf-ayar-05-12`)
 
 Kemal'in gece cevapları (5 Aralık, ~01:50) ve 2. delik isteği ("sulamalar çok fevri … başka bir şey düşün"; seçimi mini kale ve top
