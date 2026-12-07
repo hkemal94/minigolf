@@ -5,9 +5,29 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Fener turu · adım 2: 1, 16 ve 18 oynanabilir taslak; tur akşam (6 Aralık 2026; öneri, `ajans/fener-delikler-2`)
+
+Kemal (6 Aralık): "Fener turu: sonraki delikler"; final (18) **fenerin ışığına bağlı geçit**, tur **akşam**; 16 **dönen merdiven** (önceki
+karar). **Ekranda:** `?fenerOnizleme=1` sayfası akşam oldu (gök, batıda alçak güneş, fenerin lambası yanar, ışığı döner). Altta "Oyna: 1",
+"Oyna: 6", "Oyna: 8", "Oyna: 14", "Oyna: 16", "Oyna: 18".
+- **1 · kulenin kapısı (par 2, kolay):** kapının basamağının dibinden avlunun açık yanına kısa, düz toprak pist; kamera deliğin ötesinden kapıya bakar.
+- **16 · dönen merdiven (par 2, kolay, nefes):** top üst sahanlıktan basamaklara itilir, basamak basamak dönerek ≈ 10 sn'de kapının hizasına
+  iner; delik kapının önünde. Oynarken kulenin kameraya bakan yarısı kesilir, kamera kulenin dışında topla döner.
+- **18 · final (par 4):** iki kayanın arasında dar geçit, önünde ahşap kanat. Fenerin ışığı tepeye gelirken kanat açılır, ışık geçince kapanır
+  (ışığın bir turu 8 sn); ışık tepeyi süpürürken pist aydınlanır. Üstte "Işık tepeye gelince geçit açılır" yazar. Delik tam tepede.
+Tur, kayıt, pul yok; oyunun tur listesine bağlı değil. Ölçü, süre, par, zorluk DENEME; ad yok. Ayrıntı: belge 3.4 "Adım 2" (kararlar 7 ve 8).
+Görüntüler `docs/galeri/fener-oyna/` (9 yeni resim).
+**Denendi:** `npm run build` temiz; oyunun fiziğiyle hesap: 1'de tek vuruşta giren yol var; 16'da ilk vuruş merdivenden iner, alt sahanlıktan
+ikinci vuruşla girer; 18'de geçit zamanlama ister, tek vuruşta da (12 atış) iki vuruşta da girer; geçitte duran top kanatla sıkışmıyor.
+Tarayıcıda 390 × 844: üç delik açılıyor, bot vuruşuyla 1'de delikte ekranı, 16'da iniş, 18'de geçit kapalı ve açık.
+**Denenmedi:** gerçek telefon (akıcılık bilinmiyor); 16 ve 18'i parmakla baştan sona oynamak (bilgisayardaki tarayıcı çok yavaş çizdiği için
+görüntüler zamanı ileri saran deneme kancasıyla alındı). Adım 0 ve 1'in galerideki görüntüleri gündüz kaldı.
+**Sıradaki:** Kemal önizlemede 1, 16, 18'i ve akşamı görür; sorular belgenin 7. bölümünde (16'nın iniş süresi, ışığın hızı, 1'in kamerası).
+Sonra kalan delikler (2–5, 7, 9–13, 15, 17).
+
 ## Telefon haftası: çim biraz yavaş, Fener kararları (6 Aralık 2026; öneri, `ajans/cim-fener-kararlar`)
 
-Kemal telefonda denedi (6 Aralık): **güç, çekme ve sekme tamam**; "çimde top çok gidiyor", biraz yavaşlasın. Mini kale (2. delik) henüz
+Kemal telefonda denedi (6 Aralık): **güç, çekme ve sekme tamam**; "çimde top çok gidiyor", biraz yavaşlasın; toprak da çimle aynı (0,65). Fener finali: fenerin ışığına bağlı geçit, tur akşam. Mini kale (2. delik) henüz
 denenmedi. Ayrıntı ve ölçüm: tasarım belgesi 6.4 "Çim yavaşladı"; Fener kararları 3.4 (5 ve 6).
 **Ekranda:**
 - **Çimde top daha erken durur:** aynı vuruşla ≈ %15 daha kısa yuvarlanır (çimde yavaşlama 0,55 → 0,65; DENEME,

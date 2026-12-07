@@ -55,6 +55,8 @@ export const DUZLUKLER: Duzluk[] = [
   // 6: burnun ucu, yarın kenarına yakın; 8: yamaç patikası (yokuşu pistin kendisi verir).
   { x: -188.2, z: 14.6, r: 6.5, gecis: 5 },
   { x: -147.5, z: -38.2, r: 8.5, gecis: 6 },
+  // 18 (6 Aralık): burnun tepesi, delik tam tepede; kubbenin üstü pist boyunca 118 m'de düzlenir.
+  { x: 95, z: -40, r: 9.5, gecis: 9, y: 118 },
 ];
 
 const ss = (a: number, b: number, x: number) => {
@@ -152,11 +154,12 @@ export const SAHIL_YOLU: [number, number][] = [
   [56, 73],
   [73.2, 111],
 ];
-// Yoldan tepeye çıkan patika (çıkarım: haritada var; künyede yok).
+// Yoldan tepeye çıkan patika (çıkarım: haritada var; künyede yok). 6 Aralık: 18'in pisti patikanın son parçasında durduğu için
+// patika pistin başlangıcında biter (eskiden tepeye, 95 / -40'a kadar çiziliyordu).
 export const PATIKA: [number, number][] = [
   [27, -7],
   [40, -13],
   [54, -20],
   [74, -29],
-  [95, -40],
+  [86.3, -34.9],
 ];
