@@ -53,28 +53,28 @@
       "bolum": "fener",
       "grup": "Adım 2: 1, 16 ve 18 oynanabilir taslak; tur akşam (6 Aralık; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
       "baslik": "Delik 16 · dönen merdiven: üst sahanlık (kulenin kameraya bakan yarısı kesik)",
-      "tarih": "2026-12-06",
+      "tarih": "2026-12-07",
       "durum": "taslak",
       "yol": "docs/galeri/fener-oyna/fener-oyna-7-delik-16-ust-sahanlik.jpg",
-      "not": "Oynanabilir taslak; ölçü, eğim, süre, par, zorluk DENEME. Ad yok. Fizik Stadyum'unki. Tur akşam (Kemal, 6 Aralık); ışık ve gök yalnız görünüş, DENEME."
+      "not": "Oynanabilir taslak; ölçü, eğim, süre, par, zorluk DENEME. Ad yok. Fizik Stadyum'unki. Merdiven bir buçuk tur, 45 basamak (Kemal, 7 Aralık: iniş ≈ 8 sn). Tur akşam (Kemal, 6 Aralık); ışık ve gök yalnız görünüş, DENEME."
     },
     {
       "bolum": "fener",
       "grup": "Adım 2: 1, 16 ve 18 oynanabilir taslak; tur akşam (6 Aralık; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
-      "baslik": "Delik 16 · top basamak basamak iniyor (kamera kulenin çevresinde topla döner)",
-      "tarih": "2026-12-06",
+      "baslik": "Delik 16 · top basamak basamak iniyor (bir buçuk tur; kamera kulenin çevresinde topla döner)",
+      "tarih": "2026-12-07",
       "durum": "taslak",
       "yol": "docs/galeri/fener-oyna/fener-oyna-8-delik-16-inis.jpg",
-      "not": "Oynanabilir taslak; ölçü, eğim, süre, par, zorluk DENEME. Ad yok. Fizik Stadyum'unki. Tur akşam (Kemal, 6 Aralık); ışık ve gök yalnız görünüş, DENEME."
+      "not": "Oynanabilir taslak; ölçü, eğim, süre, par, zorluk DENEME. Ad yok. Fizik Stadyum'unki. Merdiven bir buçuk tur, 45 basamak (Kemal, 7 Aralık: iniş ≈ 8 sn). Tur akşam (Kemal, 6 Aralık); ışık ve gök yalnız görünüş, DENEME."
     },
     {
       "bolum": "fener",
       "grup": "Adım 2: 1, 16 ve 18 oynanabilir taslak; tur akşam (6 Aralık; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
-      "baslik": "Delik 16 · alt turda, kapının hizasına yaklaşırken; delik alt sahanlıkta",
-      "tarih": "2026-12-06",
+      "baslik": "Delik 16 · alt sahanlıkta durdu (ilk vuruştan ≈ 13 sn sonra); delik kapının önünde",
+      "tarih": "2026-12-07",
       "durum": "taslak",
-      "yol": "docs/galeri/fener-oyna/fener-oyna-9-delik-16-inis-alt.jpg",
-      "not": "Oynanabilir taslak; ölçü, eğim, süre, par, zorluk DENEME. Ad yok. Fizik Stadyum'unki. Tur akşam (Kemal, 6 Aralık); ışık ve gök yalnız görünüş, DENEME."
+      "yol": "docs/galeri/fener-oyna/fener-oyna-9-delik-16-alt-sahanlik.jpg",
+      "not": "Oynanabilir taslak; ölçü, eğim, süre, par, zorluk DENEME. Ad yok. Fizik Stadyum'unki. Merdiven bir buçuk tur, 45 basamak (Kemal, 7 Aralık: iniş ≈ 8 sn). Tur akşam (Kemal, 6 Aralık); ışık ve gök yalnız görünüş, DENEME."
     },
     {
       "bolum": "fener",
@@ -3970,6 +3970,33 @@
       "yol": "docs/galeri/eski/minigolf-ayar-05-12-oncesi/plan-onizleme.png",
       "grup": "Gece ayarları öncesi · 5 Aralık gece",
       "not": "2. delikte \"iki sulama başlığı\" yazıyordu."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Fener turu · 16, iki turluk merdiven (6 Aralık; Kemal 7 Aralık'ta bir buçuk tur istedi)",
+      "baslik": "Delik 16 · dönen merdiven: üst sahanlık (kulenin kameraya bakan yarısı kesik)",
+      "tarih": "2026-12-06",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/fener-16-iki-tur/fener-oyna-7-delik-16-ust-sahanlik.jpg",
+      "not": "Oynanabilir taslak; ölçü, eğim, süre, par, zorluk DENEME. Ad yok. Merdiven 2 tur, 60 basamak (iniş ≈ 10 sn). Fizik Stadyum'unki. Tur akşam (Kemal, 6 Aralık); ışık ve gök yalnız görünüş, DENEME."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Fener turu · 16, iki turluk merdiven (6 Aralık; Kemal 7 Aralık'ta bir buçuk tur istedi)",
+      "baslik": "Delik 16 · top basamak basamak iniyor (kamera kulenin çevresinde topla döner)",
+      "tarih": "2026-12-06",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/fener-16-iki-tur/fener-oyna-8-delik-16-inis.jpg",
+      "not": "Oynanabilir taslak; ölçü, eğim, süre, par, zorluk DENEME. Ad yok. Merdiven 2 tur, 60 basamak (iniş ≈ 10 sn). Fizik Stadyum'unki. Tur akşam (Kemal, 6 Aralık); ışık ve gök yalnız görünüş, DENEME."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Fener turu · 16, iki turluk merdiven (6 Aralık; Kemal 7 Aralık'ta bir buçuk tur istedi)",
+      "baslik": "Delik 16 · alt turda, kapının hizasına yaklaşırken; delik alt sahanlıkta",
+      "tarih": "2026-12-06",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/fener-16-iki-tur/fener-oyna-9-delik-16-inis-alt.jpg",
+      "not": "Oynanabilir taslak; ölçü, eğim, süre, par, zorluk DENEME. Ad yok. Merdiven 2 tur, 60 basamak (iniş ≈ 10 sn). Fizik Stadyum'unki. Tur akşam (Kemal, 6 Aralık); ışık ve gök yalnız görünüş, DENEME."
     }
   ]
 }

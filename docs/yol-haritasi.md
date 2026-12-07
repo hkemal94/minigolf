@@ -5,6 +5,17 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Fener turu · 16 kısaldı: top merdivenden ≈ 8 sn'de iner (7 Aralık 2026; öneri, `ajans/fener-16-sekiz-sn`)
+
+Kemal (7 Aralık), Adım 2'nin üç sorusuna: **16'da iniş ≈ 8 sn olsun** (önce ≈ 10 sn); **18'de ışığın hızı ve geçidin süresi böyle kalsın**;
+**1'in kamerası böyle kalsın**. **Ekranda:** `?fenerOnizleme=1` → "Oyna: 16": dönen merdiven 2 tur yerine **bir buçuk tur** (45 basamak,
+basamaklar biraz daha yüksek; DENEME). Top basamak basamak dönerek daha çabuk iner; delik yine kapının önünde, alt sahanlıkta. 1 ve 18 değişmedi.
+**Denendi:** `npm run build` temiz; oyunun fiziğiyle hesap (432 ilk vuruş): alt sahanlığa inen top sayısı aynı (210), ortanca iniş **8,3 sn**
+(önce 10,5); tek vuruşta giren yok, alt sahanlıktan ikinci vuruşla giren yol var (beş yerin beşinde). Tarayıcıda 390 × 844: üst sahanlık, iniş,
+alt sahanlık görüntüleri `docs/galeri/fener-oyna/` 7–9 (eskileri "Eski sürümler"de). **Denenmedi:** gerçek telefon; parmakla baştan sona oynamak.
+Belge 3.4 "Adım 2" ve 7. bölüm (üç soru kapandı).
+**Sıradaki:** kalan Fener delikleri (2–5, 7, 9–13, 15, 17).
+
 ## Fener turu · adım 2: 1, 16 ve 18 oynanabilir taslak; tur akşam (6 Aralık 2026; öneri, `ajans/fener-delikler-2`)
 
 Kemal (6 Aralık): "Fener turu: sonraki delikler"; final (18) **fenerin ışığına bağlı geçit**, tur **akşam**; 16 **dönen merdiven** (önceki
@@ -22,8 +33,8 @@ ikinci vuruşla girer; 18'de geçit zamanlama ister, tek vuruşta da (12 atış)
 Tarayıcıda 390 × 844: üç delik açılıyor, bot vuruşuyla 1'de delikte ekranı, 16'da iniş, 18'de geçit kapalı ve açık.
 **Denenmedi:** gerçek telefon (akıcılık bilinmiyor); 16 ve 18'i parmakla baştan sona oynamak (bilgisayardaki tarayıcı çok yavaş çizdiği için
 görüntüler zamanı ileri saran deneme kancasıyla alındı). Adım 0 ve 1'in galerideki görüntüleri gündüz kaldı.
-**Sıradaki:** Kemal önizlemede 1, 16, 18'i ve akşamı görür; sorular belgenin 7. bölümünde (16'nın iniş süresi, ışığın hızı, 1'in kamerası).
-Sonra kalan delikler (2–5, 7, 9–13, 15, 17).
+**Sıradaki:** ~~Kemal önizlemede 1, 16, 18'i ve akşamı görür; sorular belgenin 7. bölümünde (16'nın iniş süresi, ışığın hızı, 1'in kamerası).~~
+Cevaplandı (Kemal, 7 Aralık; yukarıda). Sonra kalan delikler (2–5, 7, 9–13, 15, 17).
 
 ## Telefon haftası: çim biraz yavaş, Fener kararları (6 Aralık 2026; öneri, `ajans/cim-fener-kararlar`)
 
