@@ -40,8 +40,8 @@ export const MERDIVEN = {
   direkYaricap: 0.3, // ortadaki taş direk
   ustY: 16.4, // üst sahanlık (galerinin hemen altı; kulenin dibinden)
   altY: 1.5, // alt sahanlık: kapının eşiği hizası
-  basamak: 60, // basamak sayısı: yükseklik farkı / 60 ≈ 0,25 m
-  dereceBasina: 12, // bir basamağın açısı: tur başına 30 basamak, 2 tur
+  basamak: 45, // basamak sayısı: yükseklik farkı / 45 ≈ 0,33 m (Kemal, 7 Aralık: iniş ≈ 8 sn; önce 60, 2 tur)
+  dereceBasina: 12, // bir basamağın açısı: tur başına 30 basamak, bir buçuk tur
   // Açılar derece, x ekseninden z'ye (kapı 0°'de, yola bakar). Alt sahanlık kapının iki yanında; üst sahanlık ilk basamağın önünde.
   altSahanlik: [-60, 40] as [number, number],
   ustSahanlikAcisi: 80,
@@ -321,7 +321,7 @@ function delik16(): TaslakDelik {
   const M = MERDIVEN;
   const ri = M.direkYaricap;
   const ro = M.disYaricap;
-  const yukseklik = (M.ustY - M.altY) / M.basamak; // ≈ 0,25 m
+  const yukseklik = (M.ustY - M.altY) / M.basamak; // ≈ 0,33 m
   const ilk = M.altSahanlik[0] - M.basamak * M.dereceBasina; // ilk basamağın açısı
   const ustSahanlik = [ilk - M.ustSahanlikAcisi, ilk];
   const tas = surt(FENER_FIZIK.tasYavaslama);

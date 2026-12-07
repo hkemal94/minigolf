@@ -38,6 +38,11 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **7 Aralık (Kemal; kesin): Fener Adım 2'nin üç sorusu** (3.4 "Adım 2"). (1) **16'da iniş kısalır:** top merdivenden ≈ 8 sn'de insin
+  (seçenek (b); önce ≈ 10 sn). Merdiven 2 turdan **bir buçuk tura** indi: 60 basamak yerine 45, basamağın açısı aynı (12°), yüksekliği
+  ≈ 0,25 → ≈ 0,33 m (DENEME). Oyunun fiziğiyle ortanca iniş 10,5 → 8,3 sn; delik hâlâ iki vuruşta girer. (2) **18'de ışığın hızı ve geçidin
+  açık kaldığı süre böyle kalır** (ışığın bir turu 8 sn, geçit 2,4 sn açık). (3) **1'in kamerası böyle kalır** (başta deliğin ötesinden
+  kapıya bakar). Öneri `ajans/fener-16-sekiz-sn`.
 - **6 Aralık (Kemal; kesin): Fener finalinin biçimi ve turun saati; sonraki delikler** (3.4 kararlar 7 ve 8). (1) **Final (18) aday (a):**
   fenerin dönen ışığına bağlı geçit; ışık tepeyi süpürünce kayaların arasındaki geçit açılır, ışık geçince kapanır. Seçilmeyenler: kubbenin
   çevresinde dönen kol, kayan taş blok. (2) **Tur akşam geçer:** fenerin ışığı yanar, gök akşam. İş: "Fener turu: sonraki delikler"; 1, 16 ve 18
@@ -561,7 +566,7 @@ yalnız `?fenerOnizleme=1` içinde, altta "Oyna: 1 … Oyna: 18" (ya da adrese `
 | Delik | Ne var (öneri) | Ölçü (DENEME) | Par · zorluk (DENEME) | Hesapla denenen (oyunun fiziğiyle) |
 |---|---|---|---|---|
 | 1 · kulenin kapısı | avlunun toprağında düz, kısa pist; kapının basamağının dibinden avlunun yola bakan açık yanına; engel yok, delik sonda ortadan biraz sağda; çalıların arasından geçer (modelden ölçüldü). Kamera başta deliğin ötesinden kapıya bakar (topun arkası kulenin duvarı) | pist 5 × 0,9 m | 2 · kolay | tek vuruşta giren 33 atış (2 880 denemede; kenardan sekip); kalan toptan ikinci vuruşta giren 1 861 |
-| 16 · dönen merdiven | top galerinin hemen altındaki üst sahanlıktan basamaklara itilir; basamakların üstü inişe doğru hafif eğik, top durmadan basamak basamak dönerek iner; ortada taş direk, dışta kulenin duvarı; alt sahanlık kapının eşiği hizasında, delik kapının önünde; sahanlığın sonunda kiremit kenar. Oynarken kulenin kameraya bakan yarısı kesilir (mimari kesit gibi), kamera kulenin dışında topla döner ve iner | 60 basamak (≈ 0,25 m), basamak 12° (tur başına 30, 2 tur); iç yarıçap 2,05 m, direk 0,3 m; üst sahanlık kulenin dibinden 16,4 m, alt 1,5 m (kapının eşiği, modelden); basamak eğimi %12 | 2 · kolay (nefes) | 432 ilk vuruşun 210'u alt sahanlığa iner (öbürleri zayıf ya da geriye: üstte kalır); iniş 7,3–14,6 sn (ortanca 10,5); tek vuruşta giren yok; alt sahanlıkta duran beş ayrı yerin beşinden de ikinci vuruşta giren yol var (29–48 atış) |
+| 16 · dönen merdiven | top galerinin hemen altındaki üst sahanlıktan basamaklara itilir; basamakların üstü inişe doğru hafif eğik, top durmadan basamak basamak dönerek iner; ortada taş direk, dışta kulenin duvarı; alt sahanlık kapının eşiği hizasında, delik kapının önünde; sahanlığın sonunda kiremit kenar. Oynarken kulenin kameraya bakan yarısı kesilir (mimari kesit gibi), kamera kulenin dışında topla döner ve iner | ~~60 basamak (≈ 0,25 m), 2 tur~~ **45 basamak (≈ 0,33 m), bir buçuk tur** (Kemal, 7 Aralık: iniş ≈ 8 sn); basamak 12° (tur başına 30); iç yarıçap 2,05 m, direk 0,3 m; üst sahanlık kulenin dibinden 16,4 m, alt 1,5 m (kapının eşiği, modelden); basamak eğimi %12 | 2 · kolay (nefes) | 432 ilk vuruşun 210'u alt sahanlığa iner (öbürleri zayıf ya da geriye: üstte kalır); ~~iniş 7,3–14,6 sn (ortanca 10,5)~~ **bir buçuk turla (7 Aralık) aynı 210 top iner; iniş 5,3–12,9 sn (ortanca 8,3)**; tek vuruşta giren yok; alt sahanlıkta duran beş ayrı yerin beşinden de ikinci vuruşta giren yol var (bir buçuk turla 32–49 atış; önce 29–48) |
 | 18 · burnun tepesi (final) | kaya pist tepeye çıkar; ortada iki kaya, aralarında dar geçit; geçidin önünde menteşeli ahşap kanat (sağdaki kayaya bağlı). Fenerin ışığı döner; ışık tepeye yaklaşınca kanat açılır (kayanın yüzüne yatar), ışık geçince kapanır. Geçitten sonra kısa yokuş (kubbe), delik tam tepede (118 m). Işık tepeyi süpürürken pist aydınlanır | pist 10,2 × 1,3 m; geçit 0,42 m; kanat 0,44 m; kubbe 1,2 m'de 0,12 m; ışığın bir turu 8 sn: kapalı 4,4 sn, açılış 0,6, açık 2,4, kapanış 0,6 | 4 · en zor | geçit zamanlamayı ister: düz vuruşta top yalnız belli anlarda geçer (16 an × 11 güç tablosunda 41 / 176); tek vuruşta giren 12 atış (23 040 denemede, 8 ayrı anda); ikinci vuruşta giren 5 839 (geçidi geçip deliğin 0,14 m yakınında duran toptan) |
 
 *Yerleşim ve belgeyle farklar:* 1 belgedeki yerde (kulenin kapısı, 108 m). 16 belgede "125 → 108 m"; modelde kapının eşiği kulenin dibinden
@@ -578,7 +583,15 @@ eğik (lamba ≈ 127 m, tepe 118 m); yere düştüğü yeri aydınlatır. Işı�
 açılıp kapanır. Önceki görüntüler (Adım 0 ve 1) gündüz; değiştirilmedi.
 
 *Denenmedi:* gerçek telefon; 16 ve 18'i parmakla baştan sona oynamak (bilgisayardaki tarayıcı yazılımla çizdiği için çok yavaş; görüntüler
-zamanı ileri saran deneme kancasıyla alındı, `?bot=1`); telefonda akıcılık (16'nın merdiveni ≈ 300 parça, tek çizime birleştirildi).
+zamanı ileri saran deneme kancasıyla alındı, `?bot=1`); telefonda akıcılık (16'nın merdiveni ≈ 300 parça, tek çizime birleştirildi;
+7 Aralık'tan beri 45 basamakla ≈ 250).
+
+*Kemal'in cevapları (7 Aralık; 7. bölümdeki üç soru):* (1) **16 kısalır, ≈ 8 sn** (seçenek (b)): merdiven bir buçuk tur, 45 basamak
+(`MERDIVEN.basamak`; basamağın açısı 12° ve eğimi %12 aynı, yüksekliği ≈ 0,33 m; hepsi DENEME). Aynı ölçüm (432 ilk vuruş, 36 yön ×
+12 güç): alt sahanlığa inen 210 (önce de 210), ortanca iniş 8,3 sn (önce 10,5); tek vuruşta giren yok, alt sahanlıkta duran beş yerin beşinden
+ikinci vuruşta giren yol var. Aynı süreyi 60 basamağı 9°'ye sıkıştırmak da veriyordu (ortanca 8,3); basamağın biçimi değişmesin ve parça
+azalsın diye basamak sayısı azaltıldı. Görüntüler yenilendi (`docs/galeri/fener-oyna/` 7–9; eskiler `docs/galeri/eski/fener-16-iki-tur/`).
+(2) **18'de ışığın hızı ve geçidin süresi böyle kalır** (bir tur 8 sn, geçit 2,4 sn açık). (3) **1'in kamerası böyle kalır.**
 
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
@@ -1942,10 +1955,11 @@ Kemal'in kararını bekleyenler.
 - ~~**Fener turu, finalin (18) hareketli engelinin biçimi** (3.4 karar 6; öneri, sıra önerilen): (a) fenerin dönen ışığına bağlı açılıp kapanan
   geçit (ışık tepeyi süpürünce açılır); (b) kubbenin çevresinde dönen kol; (c) kayalıkların arasında sağa sola kayan taş blok. (a) seçilirse:
   turun saati gündüz mü akşam mı (ışık gündüz yanmaz).~~ Cevaplandı (Kemal, 6 Aralık; 3.4 kararlar 7 ve 8): **(a) ışığa bağlı geçit; tur akşam.**
-- **Fener turu, Adım 2'den** (3.4 "Adım 2"; öneri, önerilen ilk sırada): (1) 16'da top merdivenden ≈ 10 sn'de iner: (a) böyle kalsın (nefes
+- ~~**Fener turu, Adım 2'den** (3.4 "Adım 2"; öneri, önerilen ilk sırada): (1) 16'da top merdivenden ≈ 10 sn'de iner: (a) böyle kalsın (nefes
   deliği, izlenir); (b) kısalsın (bir buçuk tur, ≈ 8 sn); (c) uzasın (üç tur). (2) 18'de ışığın bir turu 8 sn, geçit 2,4 sn açık: (a) böyle;
   (b) daha yavaş (12 sn, geçit daha uzun açık); (c) daha hızlı. (3) 1'de kamera başta deliğin ötesinden kapıya bakar (topun arkası kulenin
-  duvarı): (a) böyle; (b) yandan bakar.
+  duvarı): (a) böyle; (b) yandan bakar.~~ Cevaplandı (Kemal 7 Aralık; 3.4 "Adım 2"): **(1) (b) kısalsın, ≈ 8 sn** (merdiven bir buçuk tur);
+  **(2) (a) böyle; (3) (a) böyle.**
 
 ## 8. Ödül: pul koleksiyonu
 
