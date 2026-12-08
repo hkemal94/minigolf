@@ -5,6 +5,10 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Çıkışa hazırlık denetimi (8 Aralık 2026; öneri, `ajans/cikis-tablosu`)
+
+Çıkışa hazırlık denetimi: `docs/cikis-hazirlik.json` (7 var / 5 yarım / 19 yok); KKM'de Çıkışa hazırlık sekmesinde görünür. Oyun kodu değişmedi.
+
 ## Fener turu · 16 kısaldı: top merdivenden ≈ 8 sn'de iner (7 Aralık 2026; öneri, `ajans/fener-16-sekiz-sn`)
 
 Kemal (7 Aralık), Adım 2'nin üç sorusuna: **16'da iniş ≈ 8 sn olsun** (önce ≈ 10 sn); **18'de ışığın hızı ve geçidin süresi böyle kalsın**;
