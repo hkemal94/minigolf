@@ -1352,7 +1352,7 @@ yakınlaştırması kapalı kaldı (oyunda iki parmak kamerayı yakınlaştırı
 ### 5.5 Hakkında (8 Aralık 2026; öneri, `ajans/cikis-hazirligi`)
 
 Ayarlar → Hakkında (`src/menu/Hakkinda.tsx`; adresle `?ekran=hakkinda`): yazı logosu (oyunun adı), Kems Company, **Sürüm** satırı,
-**Destek e-postası** (`[Kemal: destek e-postası]`), sonra açılır kapanır dört satır: Gizlilik politikası, Kullanım koşulları, KVKK
+**Destek e-postası** (Kemal'in kişisel adresi, 8 Aralık 2026 soru turu; dokununca e-posta açılır), sonra açılır kapanır dört satır: Gizlilik politikası, Kullanım koşulları, KVKK
 aydınlatma metni, Lisanslar ve emeği geçenler. İkinci alt seviye yok. **Gizli deneme anahtarı** (5 Aralık kararı) Ayarlar'ın altından
 buradaki Sürüm satırına taşındı; davranışı aynı (7 dokunuş, 4 haneli kod, "Deneme modu açık · Kapat").
 
@@ -1361,13 +1361,13 @@ buradaki Sürüm satırına taşındı; davranışı aynı (7 dokunuş, 4 haneli
 Üç metin, hepsi **TASLAK · hukuki kontrol bekliyor**. İçerik yalnız oyunun gerçekten yaptığından (`docs/cikis-hazirlik.json` →
 `veriler`): hesap yok, kişisel veri istenmez; ayarlar ve ilerleme yalnız tarayıcının yerel kaydında; internete veri gönderilmez
 (analitik, reklam, satın alma yok; yazı tipi, model, doku oyunla gelir); okunan tek cihaz ayarı "hareketi azalt", titreşim kullanılır;
-GitHub Pages'in sunucu günlüğü notu. Veri sorumlusu `[Kemal: veri sorumlusu]`, destek `[Kemal: destek e-postası]` (şirket kurulmadı).
+GitHub Pages'in sunucu günlüğü notu. Veri sorumlusu `[Kemal: veri sorumlusu]` (şirket kurulmadı); destek e-postası Kemal'in kişisel adresi (8 Aralık 2026).
 - **Tek kaynak:** yazılar `src/metinler/tr.json` ve `en.json`'da (`hukuk.*`, `lisans.*`; bölüm n: `hukuk.<sayfa>.<n>.b` / `.m`).
   Oyundaki Hakkında ve herkese açık sayfalar aynı yazıyı gösterir.
 - **Herkese açık sayfalar:** `public/gizlilik.html`, `kosullar.html`, `kvkk.html` (tek sayfa düz HTML, Türkçe ve İngilizce alt alta,
   marka renkleri; dış yazı tipi ya da istek yok). `npm run hukuk` üretir (`scripts/hukuki-sayfalar.mjs`); `npm run build` sayfalar
-  yazılarla aynı değilse, Türkçe ile İngilizcenin bölüm sayısı farklıysa, veri sorumlusu / destek yer tutucusu kalkıp yerine e-posta
-  yazılmışsa durur. Birleşince adres: https://hkemal94.github.io/minigolf/gizlilik.html (kosullar, kvkk aynı biçimde).
+  yazılarla aynı değilse, Türkçe ile İngilizcenin bölüm sayısı farklıysa, veri sorumlusu yer tutucusu kalkmışsa ya da destek
+  e-postasından başka bir e-posta yazılmışsa durur. Birleşince adres: https://hkemal94.github.io/minigolf/gizlilik.html (kosullar, kvkk aynı biçimde).
 - **Lisanslar ve emeği geçenler:** `docs/lisanslar.md`'den kısa liste (yapım, Poppins, kütüphaneler, dokular, modeller, kodla
   çizilenler, logo ve pullar "yapay zekâ ile üretildi"). Emeği geçenlerin adları `[Kemal: emeği geçenler]`. Yeni kaynak eklenince
   buraya da satır girer (`lisans.<n>`).
@@ -2103,7 +2103,7 @@ Kemal'in kararını bekleyenler.
   4. ~~Üç rozetin adı~~ **Tek Vuruş, Par Altı, Tertemiz.**
 - ~~Kilit kuralının yıldız sayısı~~ (1 Aralık; 3.1): **cevaplandı, Kemal 1 Aralık: 30** (öneri 36'ydı; seçenekler 36, 27, 45).
 - **Çıkışa hazırlık (8 Aralık; 5.4–5.6), Kemal'in kararını bekleyenler** (oyunda şimdilik yer tutucu ya da eski hâli):
-  1. Veri sorumlusu (ad, adres, iletişim) ve destek e-postası: `[Kemal: …]`.
+  1. Veri sorumlusu (ad, adres, iletişim): `[Kemal: …]`. (Destek e-postası 8 Aralık'ta cevaplandı: Kemal'in kişisel adresi.)
   2. Emeği geçenlerin adları (Lisanslar ve emeği geçenler → Yapım).
   3. Hukuki metinlerin hukuki kontrolü (kim bakar).
   4. Seslerin kaynağı (efekt, müzik; lisanslar.md'ye girer). ~~Ortam sesi ayrı kanal mı~~ (8 Aralık: ortam sesi oyuna girdi, ayrı

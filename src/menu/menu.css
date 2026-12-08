@@ -145,6 +145,7 @@
 .mn-kunye { align-items: center; gap: 2px; padding: 12px; }
 .mn-bilgi-satir { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; min-height: 26px; user-select: none; -webkit-user-select: none; }
 .mn-bilgi-satir b { font-weight: 600; text-align: right; }
+.mn-destek-adres { font-weight: 600; text-align: right; color: inherit; overflow-wrap: anywhere; }
 .mn-yer-tutucu { font-size: 11px; opacity: 0.7; }
 .mn-hukuk { margin: 6px 0 2px; display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; line-height: 1.45; user-select: text; -webkit-user-select: text; }
 .mn-hukuk p { margin: 0; }

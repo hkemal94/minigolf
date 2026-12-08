@@ -5,7 +5,7 @@ import type { MetinAnahtari } from '../metinler';
 // metni; lisanslar ve emeği geçenler. Tek kaynak src/metinler/tr.json ve en.json: bölüm n'in başlığı
 // hukuk.<sayfa>.<n>.b, yazısı hukuk.<sayfa>.<n>.m; lisans satırları lisans.<n>.b / lisans.<n>.m. Bölüm eklemek için
 // yalnız iki dosyaya yeni anahtar girer. İçerik oyunun gerçekten yaptığından (docs/cikis-hazirlik.json → veriler);
-// veri sorumlusu ve destek e-postası Kemal'in, yer tutucu. Hepsi "TASLAK · hukuki kontrol bekliyor".
+// veri sorumlusu Kemal'in, yer tutucu; destek e-postası Kemal'in kişisel adresi (8 Aralık 2026). Hepsi "TASLAK · hukuki kontrol bekliyor".
 // Oyun içinde Hakkında sayfası (src/menu/Hakkinda.tsx), web'de public/gizlilik.html, kosullar.html, kvkk.html aynı
 // yazıları gösterir (scripts/hukuki-sayfalar.mjs üretir; npm run build eskiyse durur).
 
