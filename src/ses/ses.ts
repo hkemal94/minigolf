@@ -2,7 +2,7 @@
 // seviyesi, titreşim. Kanal kapalıysa ya da seviye 0'sa hiçbir şey çalmaz. Oyunda henüz ses dosyası yok: aşağıdaki
 // listeler boş, bu yüzden oyun sessizdir. Gerçek sesler gelince yalnız SES_DOSYALARI ve MUZIK_DOSYALARI doldurulur
 // (kaynağı Kemal'e sorulur, docs/lisanslar.md'ye girer). Titreşim telefonda navigator.vibrate varsa çalışır (web'de
-// iPhone Safari desteklemez). Ayarlar telefonda hatırlanır (minigolf.ses). Ekrandan ve 3B koddan ayrı.
+// iPhone Safari desteklemez; desenler aşağıda TITRESIM, Kemal 8 Aralık). Ayarlar telefonda hatırlanır (minigolf.ses). Ekrandan ve 3B koddan ayrı.
 
 export type SesOlayi = 'vurus' | 'carpma' | 'delik';
 
@@ -103,6 +103,41 @@ function muzikGuncelle(): void {
   } catch {
     // Müzik çalınamazsa oyun sessiz sürer
   }
+}
+
+// TİTREŞİM DESENLERİ (Kemal, 8 Aralık 2026; onaylı, DENEME değil). Değerler yalnız burada; milisaniye.
+// - Çarpma (duvar, engel, kenar): şiddete göre hafif ya da orta, çok kısa. Art arda hızlı çarpmalarda araya bekleme girer,
+//   titreşimler üst üste binmez. Çok yumuşak değmeler (duvar boyunca sürtünme) titretmez.
+// - Deliğe giriş: ayrı, belirgin ama abartısız desen (titreşim, ara, titreşim).
+// - Vuruş anında titreşim yok (Kemal saymadı).
+// Hepsi Ayarlar → Titreşim'e bağlı (varsayılan açık); "Animasyonları azalt" açıkken de çalışır.
+// Web'de iPhone Safari desteklemez; Android'de ve ileride telefon uygulamasında çalışır.
+export const TITRESIM = {
+  carpmaHafif: 8, // ms
+  carpmaOrta: 18, // ms
+  ortaHiz: 2.5, // m/sn: bu hızdan sert çarpma "orta"
+  enAzHiz: 0.6, // m/sn: bundan yumuşak değme titretmez
+  carpmaBekleme: 90, // ms: iki çarpma titreşimi arasında en az bu kadar
+  delik: [25, 50, 45] as number[], // ms: titreşim, ara, titreşim
+} as const;
+
+// Çarpmanın titreşimi: hıza göre süre; çok yumuşaksa null
+export const carpmaDeseni = (hiz: number): number | null => (hiz < TITRESIM.enAzHiz ? null : hiz >= TITRESIM.ortaHiz ? TITRESIM.carpmaOrta : TITRESIM.carpmaHafif);
+
+let sonCarpma = -Infinity;
+// Top duvara, engele, kenara çarptı (Sahne her karede en sert çarpmanın hızını verir): efekt sesi ve kısa titreşim.
+export function carpma(hiz: number, simdi: number = performance.now()): void {
+  const desen = carpmaDeseni(hiz);
+  if (desen === null || simdi - sonCarpma < TITRESIM.carpmaBekleme) return;
+  sonCarpma = simdi;
+  efekt('carpma');
+  titret(desen);
+}
+
+// Top deliğe girdi: efekt sesi ve deliğe giriş titreşimi.
+export function deligeGirdi(): void {
+  efekt('delik');
+  titret(TITRESIM.delik);
 }
 
 // Ses dosyası var mı (Ayarlar'daki "Sesler yakında" notu bunu okur)

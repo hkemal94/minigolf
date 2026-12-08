@@ -66,7 +66,7 @@ export type Top = {
   sakin: number; // kaç saniyedir çok yavaş
   sure: number; // bu vuruş kaç saniyedir sürüyor
   carpma: number; // bu vuruşta duvara, eşyaya çarpma sayısı
-  enHizliCarpma: number; // son adımdaki en sert çarpmanın hızı (ses, titreşim için; şimdilik kullanılmıyor)
+  enHizliCarpma: number; // son adımdaki en sert çarpmanın hızı (çarpma titreşimi ve sesi okur: Sahne → src/ses/ses.ts)
   itildi: boolean; // duran top hareketli bir engelin çarpmasıyla yola çıktı (vuruş değil)
 };
 

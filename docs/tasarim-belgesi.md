@@ -1189,6 +1189,15 @@ deliklere göre yeniden yazılır. Eski 4.5 1 Aralık'ta kalktı (Kemal); geçer
   dosyası listeleri boş (DENEME), bu yüzden oyun hâlâ sessiz. Gerçek sesler gelince yalnız `SES_DOSYALARI` / `MUZIK_DOSYALARI` dolar;
   kaynak Kemal'e sorulur, `docs/lisanslar.md`'ye girer. Ayarlar 5.4'te. "Ortam" ayrı kanal olmadı: şimdilik müzik kanalında sayılır
   (7. bölümde soru).
+- **Karar (Kemal, 8 Aralık 2026): titreşim desenleri** (onaylı, DENEME değil; değerler tek yerde: `src/ses/ses.ts` → `TITRESIM`):
+  - **Çarpma** (top duvara, engele, kenara çarpınca): şiddete göre hafif **8 ms** ya da orta **18 ms** (çarpma hızı 2,5 m/sn ve
+    üstü orta). Çok yumuşak değme (0,6 m/sn altı; duvar boyunca sürtünme) titretmez. Art arda hızlı çarpmalarda iki titreşim
+    arasında en az **90 ms** bekleme; üst üste binmez.
+  - **Deliğe giriş:** ayrı, belirgin ama abartısız: **25 ms titreşim, 50 ms ara, 45 ms titreşim**.
+  - **Vuruş anında titreşim yok** (Kemal saymadı).
+  - Hepsi Ayarlar → Titreşim aç-kapa'ya bağlı, varsayılan açık; "Animasyonları azalt" açıkken de çalışır.
+  - Web'de iPhone (Safari) titreşimi desteklemez; Android'de ve ileride telefon uygulamasında çalışır.
+  (Milisaniye ve hız eşikleri Kems Ajans'ın seçtiği değerler; Kemal telefonda deneyip değiştirebilir.)
 - Sesler yalnız ücretsiz ve ticari kullanıma açık kaynaklardan; her biri `docs/lisanslar.md`'ye, kaynağı Kemal'e sorularak.
 
 ### 5.2 Görsel dil

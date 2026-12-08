@@ -13,7 +13,10 @@ aç-kapa; Görünüm'de Yazı boyu (Normal / Büyük) ve Animasyonları azalt (S
 açılır kapanır. Yeni **Hakkında** sayfası: logo, Kems Company, sürüm (gizli deneme anahtarı buraya taşındı), destek, Gizlilik /
 Kullanım koşulları / KVKK (TASLAK · hukuki kontrol bekliyor) ve Lisanslar ve emeği geçenler, aynı sayfada açılır kapanır. Herkese
 açık `gizlilik.html`, `kosullar.html`, `kvkk.html` (TR + EN; oyundaki yazıyla tek kaynak, derleme denetler). Ses ve titreşim tek
-modülde (`src/ses/ses.ts`). Belge 5.1, 5.4–5.6, 7. bölüm. Tablo (`docs/cikis-hazirlik.json`): önce 7 var / 5 yarım / 19 yok, sonra 13 var / 11 yarım / 7 yok.
+modülde (`src/ses/ses.ts`). Belge 5.1, 5.4–5.6, 7. bölüm. Tablo (`docs/cikis-hazirlik.json`): önce 7 var / 5 yarım / 19 yok, sonra 16 var / 11 yarım / 4 yok.
+**Titreşim (Kemal, 8 Aralık; onaylı):** top duvara, engele, kenara çarpınca kısa titreşim (hafif 8 ms, orta 18 ms; art arda
+çarpmada 90 ms bekleme); deliğe girişte 25 ms + 50 ms ara + 45 ms; vuruşta yok. Ayarlar → Titreşim'e bağlı; Android'de çalışır, web'de
+iPhone desteklemez. Belge 5.1.
 Görüntüler `docs/ekranlar/cikis-*.png` (galeri: "Çıkışa hazırlık (8 Aralık)").
 **Denendi:** `npm run build` temiz; tarayıcıda 390 × 844 ve 360 × 640: ayarlar telefonda hatırlanıyor, Büyük yazı, Hakkında, gizli
 anahtarın kod penceresi açılıyor. **Denenmedi:** gerçek telefon; ses (dosya yok).

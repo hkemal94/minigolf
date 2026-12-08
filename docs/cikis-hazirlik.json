@@ -81,26 +81,26 @@
     {
      "id": "dokunma",
      "ad": "Dokunma titreşimi",
-     "durum": "yok",
-     "not": "navigator.vibrate yok; karar: titreşim evet ama seslerle birlikte sonra (tasarim-belgesi.md 5.1, 19 Kasım)"
+     "durum": "var",
+     "not": "Kemal 8 Aralık: vuruşta titreşim yok; dokunma yerine topun çarpması titretir (duvar, engel, kenar): hafif 8 ms / orta 18 ms, 90 ms bekleme (src/ses/ses.ts TITRESIM; Sahne her karede en sert çarpmayı verir). Android'de çalışır; iPhone Safari desteklemez. Gerçek telefonda denenmedi"
     },
     {
      "id": "eslesme",
      "ad": "Eşleşme titreşimi",
-     "durum": "yok",
-     "not": "navigator.vibrate yok; karar: titreşim evet ama seslerle birlikte sonra (tasarim-belgesi.md 5.1, 19 Kasım)"
+     "durum": "var",
+     "not": "Minigolf'te eşleşme yok; karşılığı çarpma titreşimi (Kemal 8 Aralık, onaylı): şiddete göre 8 / 18 ms, art arda çarpmada 90 ms bekleme. Gerçek telefonda denenmedi"
     },
     {
      "id": "kazanma",
      "ad": "Kazanma titreşimi",
-     "durum": "yok",
-     "not": "navigator.vibrate yok; karar: titreşim evet ama seslerle birlikte sonra (tasarim-belgesi.md 5.1, 19 Kasım)"
+     "durum": "var",
+     "not": "Deliğe giriş: 25 ms, 50 ms ara, 45 ms (Kemal 8 Aralık, onaylı; kutlamanın akışı değişmedi). Gerçek telefonda denenmedi"
     },
     {
      "id": "ayardanKapatma",
      "ad": "Ayardan kapatma",
      "durum": "var",
-     "not": "Ayarlar → Titreşim anahtarı (varsayılan açık); kapalıyken titreşim çağrılmaz (src/ses/ses.ts titret). Web'de iPhone Safari desteklemez (Ayarlar'da küçük not)"
+     "not": "Ayarlar → Titreşim anahtarı (varsayılan açık); kapalıyken titreşim çağrılmaz (src/ses/ses.ts titret). Animasyonları azalt açıkken de çalışır. Web'de iPhone Safari desteklemez (Ayarlar'da küçük not)"
     }
    ]
   },

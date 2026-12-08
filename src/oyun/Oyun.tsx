@@ -8,7 +8,7 @@ import { oyunDeligi } from './dunya';
 import { AyarSecenekleri } from './AyarSecenekleri';
 import { halkaOku, halkaYaz, kolayOku, kolayYaz } from './oyuncuAyarlari';
 import { vur, yeniTop } from './fizik';
-import { efekt } from '../ses/ses';
+import { deligeGirdi, efekt } from '../ses/ses';
 import { vurusHizi } from './tahmin';
 import { KucukPlan, planNoktasi } from './KucukPlan';
 import { OyunSahnesi, delikYonu, ekranNoktasi, yeniDurum, yerNoktasi, type Durum, type Olay } from './Sahne';
@@ -196,7 +196,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
         // Kısa kutlama (bayrak kalkar, dalgalanır); delik sonu kartı ondan sonra açılır.
         durum.kilitli = true;
         durum.kutlama = 0;
-        efekt('delik'); // ses dosyası yoksa sessiz (src/ses/ses.ts); kutlamanın akışı aynı
+        deligeGirdi(); // ses (dosya yoksa sessiz) ve deliğe giriş titreşimi (Kemal, 8 Aralık; src/ses/ses.ts); kutlamanın akışı aynı
         setAsama('kutlama');
       } else if (o === 'disari') {
         // Top dışarı çıktı (Kemal, 19 Kasım): son vuruşun yerine döner; vuruş sayıldı, üstüne KURAL.disariCeza ceza vuruşu.
@@ -396,7 +396,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
         durum.onceki = [t.x, t.y, t.z];
         durum.birikim = 0;
         vur(t, n.yonX, n.yonZ, vurusHizi(n.guc));
-        efekt('vurus'); // ses dosyası yoksa sessiz (src/ses/ses.ts)
+        efekt('vurus'); // ses dosyası yoksa sessiz (src/ses/ses.ts); vuruşta titreşim yok (Kemal, 8 Aralık)
         durum.vurusYapildi = true;
         setGeriAlinabilir(false);
         // Kamera top durana kadar topu izler.
