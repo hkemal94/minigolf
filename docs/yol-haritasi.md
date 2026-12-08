@@ -5,6 +5,31 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Modeller küçüldü, görünüş aynı (8 Aralık 2026; öneri, `ajans/model-kucultme`)
+
+Kemal (8 Aralık; onayladı): 3B modeller meshoptimizer ile küçülsün, açılış hızlansın, telefonun yükü azalsın; görünüş değişmesin.
+**Ekranda:** değişen bir şey yok; ana ekranın stat vitrini, Turlar kartı, Stadyum delikleri ve Fener delikleri biraz daha çabuk
+gelir. Stat modeli 563 KB → 126 KB, fener modeli 1545 KB → 430 KB (arka plan zaten sıkıştırılmıştı). Fenerin kulesinin
+parçaları hiç yuvarlanmadı, yalnız sıkıştırıldı: 16'daki kesitte iç yüzler üst üste biniyor, en küçük yuvarlama şeritlerin
+yerini değiştiriyordu. Betik `scripts/modelleri-kucult.mjs` (asıl modelden yeniden üretilir), lisanslar `docs/lisanslar.md`.
+
+| Dosya | Önce (dosya / indirilen) | Sonra (dosya / indirilen) |
+|---|---|---|
+| `dirlik-stadi.glb` | 563 KB / 93 KB | 126 KB / 28 KB |
+| `deniz-feneri.glb` | 1545 KB / 407 KB | 430 KB / 240 KB |
+| `arka-plan.glb` (değişmedi) | 181 KB / 115 KB | 181 KB / 115 KB |
+| **Toplam** | **2289 KB / 615 KB** | **736 KB / 383 KB** |
+
+"İndirilen": yayındaki sitenin sıkıştırarak gönderdiği boyut (GitHub Pages modeli zaten gzip'le gönderiyor). Açılışta inen model:
+ana ekran 93 → 28 KB, Stadyum deliği 208 → 143 KB, Fener deliği 407 → 240 KB. Modelin bitme anı (Fast 4G, önbelleksiz, 3 deneme
+ortalaması): ana ekran 1,44 → 1,37 sn, Stadyum 12 4,07 → 4,03 sn (sonda inen arka plan değişmediği için aynı sayılır), Fener 1
+3,08 → 2,86 sn, Fener 16 3,03 → 2,84 sn. Modelleri açan çözücü (7 KB) artık ana ekranda da iner; Stadyum deliği onu zaten indiriyordu.
+**Denendi:** `npm run build` temiz; tarayıcı botu (390 × 844, saat dondurulmuş) önce ve sonra aynı açıdan 8 görüntü aldı (ana ekran,
+Turlar, Stadyum 7, 12, 16, Fener önizleme, Fener 1, 16), piksel farkı ölçüldü: Fener 16 birebir aynı; öbürlerinde %0,005–1,1
+pikselde küçük ton farkı (doku milimetre kayıyor), gözle görünmüyor; konsolda hata yok. Görüntüler `docs/ekranlar/model-kucultme-*.png`.
+**Denenmedi:** gerçek telefon; delik botuyla bütün turu baştan sona oynatma (fizik modele bağlı değil). **Kemal'den:** telefonda bir
+bakış, elle yapılacak bir şey yok.
+
 ## Ortam sesi (8 Aralık 2026; öneri, `ajans/ortam-sesi`)
 
 Kemal (8 Aralık; Ajan Kolu iletti): ortam sesi oyuna girer; Stadyum'da döngü kısa, kuşlar hep aynı çalıyordu. **Ekranda (kulakta):**
