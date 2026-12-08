@@ -17,6 +17,7 @@ import { RozetSimgesi } from './RozetSimgesi';
 import { TURLAR, turAdi, turBittiYaz } from './turlar';
 import { turBittiPul, type TurPulu } from '../pul/kazanma';
 import { Pul } from '../pul/Pul';
+import { useGeriTusu } from '../menu/geriTusu';
 
 // Pulun geldiği turun ekrandaki adı ("Stadyum Turu")
 const pulTurAdi = (kimlik: string) => {
@@ -29,7 +30,7 @@ import { Kurdele, YildizRozet } from '../marka/Parcalar';
 import './oyun.css';
 
 // OYNANABİLİR PROTOTİP (Kemal, 19 Kasım 2026: telefonda denenecek ilk oynanış). Ana ekrandan açılır
-// (29 Kasım 2026: "Oyna" turu baştan, delik listesi tek delik); ?oyna=1 doğrudan turu açar.
+// (29 Kasım 2026: "Oyna" turu baştan, delik listesi tek delik); ?oyna=1&bot=1 (yalnız deneme botu) doğrudan turu açar.
 // Delikler: yeni dille çizimi biten delikler (dunya.ts → OYNANABILIR). Değerler DENEME (ayarlar.ts).
 // Ekrandaki her yazı src/metinler'den; ses yok.
 // Marka kiti (1 Aralık 2026): göstergeler, delik sonu ve tur sonu (skor kartı) kitin diliyle; oynanış değişmedi.
@@ -101,6 +102,10 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
   const [kolay, setKolay] = useState(kolayOku);
   const [halkaRengi, setHalkaRengi] = useState(halkaOku);
   const [ayarAcik, setAyarAcik] = useState(false);
+  // Telefonun geri tuşu (Kemal, 8 Aralık 2026): delikte ana ekrana döner (tur kaydı kendiliğinden yazılı, ceza yok);
+  // küçük ayar menüsü açıksa önce o kapanır. Oynanışa dokunmaz.
+  useGeriTusu(anaEkran);
+  useGeriTusu(() => setAyarAcik(false), ayarAcik);
 
   const no = OYUN_SIRASI[sira];
   // Her delik (ve her "yeniden") için yeni bir oyun hâli.

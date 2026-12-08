@@ -24,7 +24,7 @@ const MarkaSayfasi = lazy(() => import('./marka/MarkaSayfasi'));
 const fenerOnizleme = adres.has('fenerOnizleme');
 const FenerOnizleme = lazy(() => import('./fener/FenerOnizleme'));
 
-// Adressiz açılış: ana ekran (29 Kasım 2026). ?oyna=1 doğrudan turu açar; oyundan ana ekrana dönülür.
+// Her açılış ana ekran (29 Kasım 2026; 8 Aralık: ?oyna=1 de, yalnız deneme botu ?oyna=1&bot=1 turu doğrudan açar).
 createRoot(document.getElementById('kok')!).render(
   <StrictMode>
     {fenerOnizleme ? (

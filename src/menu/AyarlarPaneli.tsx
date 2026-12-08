@@ -7,6 +7,7 @@ import { halkaOku, halkaYaz, kolayOku, kolayYaz } from '../oyun/oyuncuAyarlari';
 import { sesAyarla, sesAyari, sesDosyasiVar, type SesAyari } from '../ses/ses';
 import { ANIMASYONLAR, YAZI_BOYLARI, animasyonOku, animasyonYaz, yaziBoyuOku, yaziBoyuYaz, type Animasyon, type YaziBoyu } from '../oyun/gorunum';
 import { Simge } from '../marka/Simge';
+import { useGeriTusu } from './geriTusu';
 import { YildizRozet } from '../marka/Parcalar';
 import './menu.css';
 
@@ -78,6 +79,8 @@ export function AyarlarPaneli({ hakkindaAc }: { hakkindaAc: () => void }) {
   const [yazi, setYazi] = useState<YaziBoyu>(yaziBoyuOku);
   const [animasyon, setAnimasyon] = useState<Animasyon>(animasyonOku);
   const [yardim, setYardim] = useState<'tarif' | 'puan' | null>(null);
+  // Geri tuşu: açık yardım metni önce kapanır (Kemal, 8 Aralık 2026).
+  useGeriTusu(() => setYardim(null), yardim !== null);
   // Dil değişince bu ekran yeniden çizilir; öbür ekranlar açılırken zaten seçili dili okur.
   const [dil, setDil] = useState<Dil>(seciliDil);
   const dilDegistir = (d: Dil) => {

@@ -766,19 +766,47 @@ function Kontrol({ gorunus, sayac, kontrolRef, uzaklikBildir }: { gorunus: Gorun
 }
 
 const GORUNUS_SIRASI: Gorunus[] = ['genel', 'ustten', 'fener', 'kule', 'yamac', 'kiyi', 'tepe'];
-const ZORLUK: Record<FenerDeligi['zorluk'], MetinAnahtari> = {
+export const ZORLUK: Record<FenerDeligi['zorluk'], MetinAnahtari> = {
   kolay: 'maket.zorluk.kolay',
   orta: 'maket.zorluk.orta',
   zor: 'maket.zorluk.zor',
   enZor: 'fener.onizleme.enZor',
 };
 
+// Burnun 3B sahnesi: önizleme ve Fener turu (ana ekrandan, src/fener/FenerTuru.tsx) aynı sahneyi kullanır.
+// oyna: oynanan taslak delik (null: önizleme, işaretler görünür).
+export function FenerSahnesi({ gorunus, sayac, oyna, yeniden, bildir, kontrolRef }: { gorunus: Gorunus; sayac: number; oyna: number | null; yeniden: number; bildir: (b: OyunBilgisi) => void; kontrolRef: { current: OrbitControls | null } }) {
+  const [uzak, setUzak] = useState(true);
+  return (
+    <Canvas shadows dpr={[1, 2]} camera={{ fov: 40, near: 0.5, far: 4000, position: GORUNUSLER.genel.konum }} gl={{ preserveDrawingBuffer: true, antialias: true }}>
+      <color attach="background" args={[renk.lacivert]} />
+      <Gok />
+      <Isik />
+      <FenerIsigi oynanan={oyna} />
+      <Suspense fallback={null}>
+        <DokuluSahne>
+          <Arazi />
+          <Serit yol={SAHIL_YOLU} genislik={6} renkDegeri={YOL_RENGI} doku="beton" />
+          <Serit yol={PATIKA} genislik={1.5} renkDegeri={PATIKA_RENGI} doku="toprak" yukari={0.3} />
+          <BitkiVeKaya />
+          <TasSetDuvarlari />
+          <FenerModeli kesit={oyna === 16} />
+          <Pistler />
+        </DokuluSahne>
+      </Suspense>
+      <Deniz />
+      {oyna === null && <Isaretler uzakGrup={uzak} />}
+      <Kontrol gorunus={gorunus} sayac={sayac} kontrolRef={kontrolRef} uzaklikBildir={setUzak} />
+      {oyna !== null && <OynaSahne key={`${oyna}-${yeniden}`} no={oyna} kontrol={kontrolRef} bildir={bildir} yeniden={yeniden} />}
+    </Canvas>
+  );
+}
+
 export default function FenerOnizleme() {
   const adres = new URLSearchParams(window.location.search);
   const ilk = adres.get('gorunus') as Gorunus | null;
   const [gorunus, setGorunus] = useState<Gorunus>(ilk && ilk in GORUNUSLER ? ilk : 'genel');
   const [liste, setListe] = useState(adres.has('liste'));
-  const [uzak, setUzak] = useState(true);
   // Oynanabilir taslak delik (1, 5, 6, 8, 9, 12, 14, 16, 18): adresle de açılır (&oyna=8).
   const ilkOyna = Number(adres.get('oyna'));
   const [oyna, setOyna] = useState<number | null>(taslakDelik(ilkOyna) ? ilkOyna : null);
@@ -794,27 +822,7 @@ export default function FenerOnizleme() {
   const temiz = adres.has('temiz'); // ekran görüntüsü için düğmesiz (&temiz); &gorunus=… ile görünüş, &liste ile liste açık
   return (
     <div className="fo-sayfa">
-      <Canvas shadows dpr={[1, 2]} camera={{ fov: 40, near: 0.5, far: 4000, position: GORUNUSLER.genel.konum }} gl={{ preserveDrawingBuffer: true, antialias: true }}>
-        <color attach="background" args={[renk.lacivert]} />
-        <Gok />
-        <Isik />
-        <FenerIsigi oynanan={oyna} />
-        <Suspense fallback={null}>
-          <DokuluSahne>
-            <Arazi />
-            <Serit yol={SAHIL_YOLU} genislik={6} renkDegeri={YOL_RENGI} doku="beton" />
-            <Serit yol={PATIKA} genislik={1.5} renkDegeri={PATIKA_RENGI} doku="toprak" yukari={0.3} />
-            <BitkiVeKaya />
-            <TasSetDuvarlari />
-            <FenerModeli kesit={oyna === 16} />
-            <Pistler />
-          </DokuluSahne>
-        </Suspense>
-        <Deniz />
-        {oyna === null && <Isaretler uzakGrup={uzak} />}
-        <Kontrol gorunus={gorunus} sayac={sayac} kontrolRef={kontrolRef} uzaklikBildir={setUzak} />
-        {oyna !== null && <OynaSahne key={`${oyna}-${yeniden}`} no={oyna} kontrol={kontrolRef} bildir={setBilgi} yeniden={yeniden} />}
-      </Canvas>
+      <FenerSahnesi gorunus={gorunus} sayac={sayac} oyna={oyna} yeniden={yeniden} bildir={setBilgi} kontrolRef={kontrolRef} />
       <div className="fo-ust-kutu">
         {oyna === null ? (
           <header className="fo-ust">

@@ -4,6 +4,7 @@ import { denemeAcikMi, denemeAyarla, denemeKoduDene, surumDokunusu } from '../oy
 import { HUKUKI_SAYFALAR, LISANSLAR, bolumler, sayfaBasligi, webAdresi, type HukukiSayfa } from '../hukuk/metinler';
 import { Logo } from '../marka/Logo';
 import { Simge } from '../marka/Simge';
+import { useGeriTusu } from './geriTusu';
 
 // HAKKINDA (çıkışa hazırlık, 8 Aralık 2026; Kemal: menüler ferah ve kompakt, en fazla bir alt seviye). Ayarlar'dan açılan
 // tek alt sayfa: oyunun adı, Kems Company, sürüm, destek e-postası; gizlilik politikası, kullanım koşulları, KVKK
@@ -18,6 +19,8 @@ export function HakkindaIcerik() {
   const [deneme, setDeneme] = useState(denemeAcikMi);
   const [kodAcik, setKodAcik] = useState(false);
   const ac = (a: Exclude<Acik, null>) => setAcik((o) => (o === a ? null : a));
+  // Geri tuşu: açık metin önce kapanır (Kemal, 8 Aralık 2026); kod penceresi kendi geri işini ekler.
+  useGeriTusu(() => setAcik(null), acik !== null);
 
   const satir = (a: Exclude<Acik, null>, baslik: MetinAnahtari) => (
     <button type="button" className="mn-ac-satir" aria-expanded={acik === a} onClick={() => ac(a)} data-deneme={`hakkinda-${a}`}>
@@ -121,6 +124,7 @@ export function HakkindaIcerik() {
 function DenemeKodu({ kapat, acildi }: { kapat: () => void; acildi: () => void }) {
   const [kod, setKod] = useState('');
   const [yanlis, setYanlis] = useState(false);
+  useGeriTusu(kapat);
   const dene = () => {
     if (denemeKoduDene(kod)) acildi();
     else {

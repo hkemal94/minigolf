@@ -492,5 +492,16 @@
   "lisans.9.b": "App icon",
   "lisans.9.m": "Kems Company",
   "lisans.10.b": "Stamp artwork",
-  "lisans.10.m": "Kems Company · made with AI (draft)"
+  "lisans.10.m": "Kems Company · made with AI (draft)",
+  "menu.turSec": "Choose course",
+  "menu.cikisSoru": "Do you want to leave?",
+  "menu.evet": "Yes",
+  "menu.hayir": "No",
+  "fener.tur.etiket": "Draft course · par TEST VALUE",
+  "fener.tur.yakinda": "Coming soon: {0}",
+  "fener.tur.rozet": "DRAFT COURSE · sizes, par, difficulty are TEST VALUES",
+  "fener.tur.sira": "{0} of {1}",
+  "fener.tur.par": "Par {0} (TEST VALUE)",
+  "fener.tur.sonNotu": "{0} of {1} holes are ready on this course; the rest are coming soon. Draft course: no stamps or stars are saved.",
+  "fener.tur.yukleniyor": "Loading Fener Point"
 }
