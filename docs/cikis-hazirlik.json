@@ -1,0 +1,247 @@
+{
+ "oyun": "Düzada Minigolf Club",
+ "denetim": "2026-12-08",
+ "gruplar": [
+  {
+   "id": "menuler",
+   "ad": "Menüler",
+   "maddeler": [
+    {
+     "id": "anaEkran",
+     "ad": "Ana ekran",
+     "durum": "var",
+     "not": "src/menu/AnaMenu.tsx: Ana ekran (tur kartı, Oyna, Devam, Delik seç), alt flama sekmeler: Ana, Turlar, Pullar, Ayarlar, Delikler"
+    },
+    {
+     "id": "ayarlar",
+     "ad": "Ayarlar",
+     "durum": "var",
+     "not": "AnaMenu.tsx Ayarlar sekmesi: dil, kolay mod, halka rengi; oyun içinde de küçük ayar menüsü (Oyun.tsx oy-ayar, AyarSecenekleri.tsx)"
+    },
+    {
+     "id": "duraklat",
+     "ad": "Duraklat",
+     "durum": "yarim",
+     "not": "Ayrı duraklat ekranı yok; oyun içi küçük ayar menüsü ve \"Deliği yeniden\" var; vuruş sırası tabanlı olduğu için zorunlu değil. Yarım tur cihazda saklanıyor (minigolf.yarimTur). Duraklatma gereksinimi tasarım belgesinde ele alınmamış (arama sonuçsuz)"
+    },
+    {
+     "id": "nasilOynanir",
+     "ad": "Nasıl oynanır",
+     "durum": "var",
+     "not": "Ayarlar sekmesinde Nasıl oynanır kartı (menu.nasilOynanir, tarif listesi), yıldız ve rozet açıklamaları; oyun içinde ipucu satırı (oyna.ipucu, oyna.ipucuKamera)"
+    },
+    {
+     "id": "hakkinda",
+     "ad": "Hakkında / künye",
+     "durum": "yok",
+     "not": "Hakkında/künye ekranı yok; yalnız ana ekranda \"Deneme sürümü\" (ust.surum) ve Ayarlar'da Sürüm satırı; ?marka=1 ile marka sayfası var (geliştirici amaçlı)"
+    }
+   ]
+  },
+  {
+   "id": "sesler",
+   "ad": "Sesler",
+   "maddeler": [
+    {
+     "id": "muzik",
+     "ad": "Müzik",
+     "durum": "yok",
+     "not": "Kodda AudioContext/Audio yok, ses dosyası yok; karar: sesler sonra, \"efekt, ortam ve müzik ayrı kısılır\" ilkesi yazılı (tasarim-belgesi.md 5. bölüm) ama uygulanmadı"
+    },
+    {
+     "id": "dokunmaSesi",
+     "ad": "Dokunma / kart sesi",
+     "durum": "yok",
+     "not": "Kodda AudioContext/Audio yok, ses dosyası yok; karar: sesler sonra, \"efekt, ortam ve müzik ayrı kısılır\" ilkesi yazılı (tasarim-belgesi.md 5. bölüm) ama uygulanmadı"
+    },
+    {
+     "id": "kazanmaSesi",
+     "ad": "Kazanma / ödül sesi",
+     "durum": "yok",
+     "not": "Kodda AudioContext/Audio yok, ses dosyası yok; karar: sesler sonra, \"efekt, ortam ve müzik ayrı kısılır\" ilkesi yazılı (tasarim-belgesi.md 5. bölüm) ama uygulanmadı"
+    },
+    {
+     "id": "ayarMuzikEfektAyri",
+     "ad": "Müzik ve efekt ayrı aç-kapa",
+     "durum": "yok",
+     "not": "Kodda AudioContext/Audio yok, ses dosyası yok; karar: sesler sonra, \"efekt, ortam ve müzik ayrı kısılır\" ilkesi yazılı (tasarim-belgesi.md 5. bölüm) ama uygulanmadı"
+    },
+    {
+     "id": "sesSeviyesi",
+     "ad": "Ses seviyesi",
+     "durum": "yok",
+     "not": "Kodda AudioContext/Audio yok, ses dosyası yok; karar: sesler sonra, \"efekt, ortam ve müzik ayrı kısılır\" ilkesi yazılı (tasarim-belgesi.md 5. bölüm) ama uygulanmadı"
+    }
+   ]
+  },
+  {
+   "id": "titresim",
+   "ad": "Titreşim",
+   "maddeler": [
+    {
+     "id": "dokunma",
+     "ad": "Dokunma titreşimi",
+     "durum": "yok",
+     "not": "navigator.vibrate yok; karar: titreşim evet ama seslerle birlikte sonra (tasarim-belgesi.md 5.1, 19 Kasım)"
+    },
+    {
+     "id": "eslesme",
+     "ad": "Eşleşme titreşimi",
+     "durum": "yok",
+     "not": "navigator.vibrate yok; karar: titreşim evet ama seslerle birlikte sonra (tasarim-belgesi.md 5.1, 19 Kasım)"
+    },
+    {
+     "id": "kazanma",
+     "ad": "Kazanma titreşimi",
+     "durum": "yok",
+     "not": "navigator.vibrate yok; karar: titreşim evet ama seslerle birlikte sonra (tasarim-belgesi.md 5.1, 19 Kasım)"
+    },
+    {
+     "id": "ayardanKapatma",
+     "ad": "Ayardan kapatma",
+     "durum": "yok",
+     "not": "navigator.vibrate yok; karar: titreşim evet ama seslerle birlikte sonra (tasarim-belgesi.md 5.1, 19 Kasım)"
+    }
+   ]
+  },
+  {
+   "id": "erisilebilirlik",
+   "ad": "Erişilebilirlik",
+   "maddeler": [
+    {
+     "id": "yaziBoyu",
+     "ad": "Yazı boyu",
+     "durum": "yok",
+     "not": "Yazı boyu seçeneği yok"
+    },
+    {
+     "id": "renkKorlugu",
+     "ad": "Renk körlüğüne uygun",
+     "durum": "yarim",
+     "not": "Halka rengi seçimi var (Krem/Lacivert/Kiremit; engelin arkasındaki topu gösteren halka) ve yıldız/rozetler simgeli; renk körü için genel mod yok, 3B sahnede renk dışı ikinci işaret doğrulanmadı"
+    },
+    {
+     "id": "animasyonAzalt",
+     "ad": "Animasyonları azalt",
+     "durum": "yarim",
+     "not": "Yalnız pul animasyonu için prefers-reduced-motion (src/pul/pul.css:26); 3B sahne, bayrak, hareketli engeller etkilenmiyor; uygulama içi anahtar yok"
+    }
+   ]
+  },
+  {
+   "id": "kayit",
+   "ad": "Kayıt",
+   "maddeler": [
+    {
+     "id": "yerel",
+     "ad": "Yerel kayıt",
+     "durum": "var",
+     "not": "localStorage minigolf.* (turlar, yarimTur, kolayMod, halkaRengi, dil, pul, turPullari, pulAcilislari, denemeModu)"
+    },
+    {
+     "id": "bulut",
+     "ad": "Bulut kayıt",
+     "durum": "yok",
+     "not": "Hesap/bulut yok"
+    }
+   ]
+  },
+  {
+   "id": "dil",
+   "ad": "Dil",
+   "maddeler": [
+    {
+     "id": "tr",
+     "ad": "Türkçe",
+     "durum": "var",
+     "not": "src/metinler/tr.json"
+    },
+    {
+     "id": "en",
+     "ad": "İngilizce",
+     "durum": "var",
+     "not": "src/metinler/en.json; metinler/index.ts hem eksik hem fazla anahtarda derleme hatası verir (iki yönlü denetim); Ayarlar'dan dil seçilir"
+    }
+   ]
+  },
+  {
+   "id": "hukuki",
+   "ad": "Hukuki",
+   "maddeler": [
+    {
+     "id": "gizlilikPolitikasi",
+     "ad": "Gizlilik politikası",
+     "durum": "yok",
+     "not": "Gizlilik metni yok (arama sonuçsuz)"
+    },
+    {
+     "id": "kvkk",
+     "ad": "KVKK aydınlatma metni",
+     "durum": "yok",
+     "not": "Yok"
+    },
+    {
+     "id": "kullanimKosullari",
+     "ad": "Kullanım koşulları",
+     "durum": "yok",
+     "not": "Yok"
+    },
+    {
+     "id": "lisanslarEmegiGecenler",
+     "ad": "Lisanslar ve emeği geçenler",
+     "durum": "yarim",
+     "not": "docs/lisanslar.md güncel (Poppins OFL, Poly Haven/ambientCG CC0 dokular, Kems Ajans Blender modelleri, yapay zekâ logo ve taslak pullar, ikon) ama oyunun içinde lisans/emeği geçenler ekranı yok"
+    }
+   ]
+  },
+  {
+   "id": "magaza",
+   "ad": "Mağaza hazırlığı",
+   "maddeler": [
+    {
+     "id": "veriGuvenligiFormu",
+     "ad": "Veri güvenliği formu / gizlilik etiketleri",
+     "durum": "yok",
+     "not": "Yok"
+    },
+    {
+     "id": "yasDerecelendirme",
+     "ad": "Yaş derecelendirmesi",
+     "durum": "yok",
+     "not": "Yok"
+    },
+    {
+     "id": "magazaGorselleri",
+     "ad": "Mağaza görselleri",
+     "durum": "yarim",
+     "not": "docs/ekranlar ve docs/galeri.json altında çok sayıda ekran görüntüsü ve çizim var; mağaza öne çıkan görseli ve mağaza boyutlu set yok"
+    },
+    {
+     "id": "aciklama",
+     "ad": "Mağaza açıklaması",
+     "durum": "yok",
+     "not": "Yok"
+    },
+    {
+     "id": "ikon",
+     "ad": "İkon",
+     "durum": "var",
+     "not": "public/ikon/ (1024, 512, 192, apple-touch 180, 32, 16, favicon.ico); Kems Ajans, lisanslar.md'de kayıtlı"
+    },
+    {
+     "id": "destekEposta",
+     "ad": "Destek e-postası",
+     "durum": "yok",
+     "not": "Yok"
+    }
+   ]
+  }
+ ],
+ "veriler": [
+  "localStorage (cihazda): minigolf.turlar (tur sonuçları, yıldızlar), minigolf.yarimTur (yarım kalan tur), minigolf.kolayMod, minigolf.halkaRengi, minigolf.dil, minigolf.pul (eski), minigolf.turPullari, minigolf.pulAcilislari, minigolf.denemeModu (gizli deneme). Kanıt: src/oyun/kayit.ts, oyuncuAyarlari.ts, deneme.ts, metinler/index.ts, pul/*.ts",
+  "Ağ isteği yok: kodda fetch/XHR yok; kaynak kodundaki https adresleri yalnız ölçü kaynağı yorumları (maket/olculer.ts); yazı tipi @fontsource/poppins paketten; modeller ve dokular public/ altında yerel",
+  "Analitik, reklam SDK'sı, Firebase, hesap, satın alma: yok. Bağımlılıklar: three, @react-three/fiber, react, @fontsource/poppins",
+  "Cihaz: yalnız dokunma/fare ve localStorage; kamera, mikrofon, konum, titreşim, ses yok",
+  "Dolaylı: GitHub Pages barındırması IP/tarayıcı bilgisini sunucu günlüğüne düşürür"
+ ]
+}
