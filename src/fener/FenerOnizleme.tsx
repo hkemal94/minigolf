@@ -1,6 +1,7 @@
 import { Suspense, createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { meshoptBagla } from '../sahne/meshopt';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { Line2 } from 'three/examples/jsm/lines/Line2.js';
 import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
@@ -423,7 +424,7 @@ const KESIT_YARICAP = 3.6;
 // Tur akşam geçer (Kemal, 6 Aralık): fener odasının lambası yanar.
 const LAMBA_RENGI = '#FFD58A';
 function FenerModeli({ kesit }: { kesit: boolean }) {
-  const gltf = useLoader(GLTFLoader, FENER_MODELI);
+  const gltf = useLoader(GLTFLoader, FENER_MODELI, meshoptBagla);
   const dokular = useDokular();
   const { gl, camera } = useThree();
   const duzlemler = useMemo(() => [new Plane(), new Plane(), new Plane(), new Plane()], []);

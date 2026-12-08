@@ -80,3 +80,17 @@ zemin dosyalarının uçları çapraz geçişle bağlandı. Her ses iki biçimde
 
 31 ses × 2 biçim = 62 dosya, toplam 1,73 MB (OGG 0,84 MB, MP3 0,89 MB); en büyüğü 99 KB. Traktör sesi (Wikimedia Commons, CC BY 4.0,
 atıf ister) inmedi; gelirse buraya atıfla yazılır.
+
+## Model sıkıştırma (8 Aralık 2026, Kemal onayladı)
+
+Stat ve fener modelleri (`public/modeller/dirlik-stadi.glb`, `deniz-feneri.glb`) meshoptimizer ile küçültüldü
+(`scripts/modelleri-kucult.mjs`); arka plan (`arka-plan.glb`) zaten öyleydi. Görünüş aynı; yeni model, doku ya da görsel eklenmedi.
+Asıl (sıkıştırılmamış) modeller Kems-Ajans'ta ve bu deponun git geçmişinde durur.
+
+| Ne | Nerede | Kaynak | Lisans |
+|---|---|---|---|
+| meshoptimizer çözücüsü (`meshopt_decoder.module.js`) | oyunun içinde: sıkıştırılmış modelleri açar (`src/sahne/meshopt.ts`) | Three.js paketinin içinde geliyor (`three/examples/jsm/libs/`; meshoptimizer 1.1, Arseny Kapoulkine); ek bağımlılık yok | MIT (dosyanın başında yazıyor) |
+| meshoptimizer 1.3 (npm `meshoptimizer`) | yalnız modelleri hazırlarken; oyuna girmez, depoya bağımlılık olarak eklenmedi | https://github.com/zeux/meshoptimizer | MIT (paketin LICENSE.md'si, © 2016-2026 Arseny Kapoulkine) |
+| glTF Transform 4.5 (npm `@gltf-transform/core`, `extensions`, `functions`) | yalnız modelleri hazırlarken; oyuna girmez, depoya bağımlılık olarak eklenmedi | https://github.com/donmccurdy/glTF-Transform | MIT (paketin LICENSE'ı, © Don McCurdy) |
+
+gltfpack 1.3 (meshoptimizer'ın aracı, MIT) da denendi; fenerin kulesini yuvarlamadan bırakamadığı için kullanılmadı.

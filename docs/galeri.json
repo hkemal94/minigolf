@@ -32,6 +32,33 @@
   ],
   "gorseller": [
     {
+      "bolum": "oyun",
+      "grup": "Modeller küçüldü, görünüş aynı (8 Aralık; solda önce, sağda sonra)",
+      "baslik": "Ana ekran · stat vitrini (önce | sonra)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/model-kucultme-ana-once-sonra.png",
+      "not": "Stat modeli 563 KB → 126 KB. Piksel farkı: %0,13 pikselde küçük ton farkı (gözle görünmüyor)."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Modeller küçüldü, görünüş aynı (8 Aralık; solda önce, sağda sonra)",
+      "baslik": "Stadyum 16 · kapalı tribün (önce | sonra)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/model-kucultme-stadyum16-once-sonra.png",
+      "not": "Dokuların milimetrelik kayması; %1,1 pikselde küçük ton farkı, gözle görünmüyor."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Modeller küçüldü, görünüş aynı (8 Aralık; solda önce, sağda sonra)",
+      "baslik": "Fener 16 · kulenin içi, kesit (önce | sonra)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/model-kucultme-fener16-once-sonra.png",
+      "not": "Fener modeli 1545 KB → 430 KB; kule parçaları yuvarlanmadı, bu görüntü birebir aynı."
+    },
+    {
       "bolum": "fener",
       "grup": "Adım 4: 2, 3 ve 4 oynanabilir taslak; turun başı (8 Aralık gece; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
       "baslik": "Delik 2 · avlu duvarının dışı: başlangıç (L pist; duvarın ucu köşede pistin içine taşar)",

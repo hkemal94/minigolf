@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { meshoptBagla } from '../sahne/meshopt';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { BoxGeometry, BufferGeometry, Color, DirectionalLight, DoubleSide, Float32BufferAttribute, Mesh, MeshStandardMaterial, Object3D, Plane, Quaternion, TextureLoader, Vector3, type Group, type InstancedMesh, type Material, type OrthographicCamera } from 'three';
 import { renk } from '../sahne/renkler';
@@ -146,7 +147,7 @@ function kesimler(no: number): Kesim[] {
 const ZEMIN_MALZEMELERI = new Set(['zemin', 'cim', 'cim2', 'cizgi', 'file']);
 
 function StatModeli({ no, dokular }: { no: number; dokular: Dokular }) {
-  const gltf = useLoader(GLTFLoader, STAT_MODELI);
+  const gltf = useLoader(GLTFLoader, STAT_MODELI, meshoptBagla);
   const sahne = useMemo(() => {
     const kopya = gltf.scene.clone(true);
     // Malzemeye göre kesilecek bölge (bir malzemede en çok bir bölge).

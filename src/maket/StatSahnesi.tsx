@@ -1,6 +1,7 @@
 import { Suspense, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { meshoptBagla } from '../sahne/meshopt';
 import { Mesh, Plane, Vector3, type Material, type Object3D } from 'three';
 import { renk } from '../sahne/renkler';
 
@@ -19,7 +20,7 @@ export const ORTA_YUVARLAK: [number, number, number] = [45, 0, -29];
 export type Kesim = { x0: number; x1: number; z0: number; z1: number; y0?: number; y1?: number; malzemeler?: string[] };
 
 function StatModeli({ kesimler }: { kesimler?: Kesim[] }) {
-  const gltf = useLoader(GLTFLoader, STAT_MODELI);
+  const gltf = useLoader(GLTFLoader, STAT_MODELI, meshoptBagla);
   const sahne = useMemo(() => {
     const kopya = gltf.scene.clone(true);
     const duzlemler = new Map<string, Plane[]>();
