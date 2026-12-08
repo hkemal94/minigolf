@@ -12,6 +12,7 @@ import { FIZIK, GORUNTU, GORUNUS, KAMERA, KUTLAMA, ORTAM, OYUNCU, SEFFAFLIK, VUR
 import { engelArkasinda, seffafDegerler, seffafYap } from './seffaflik';
 import { ArkaPlan } from './ArkaPlan';
 import { Ortam, RUZGAR, agacMalzemesi, cimeRuzgar, yeniOrtamDurumu, type OrtamDurumu } from './Ortam';
+import { carpma } from '../ses/ses';
 import { DOKU_DOSYALARI, dokuBellegi, dokulariHazirla, dunyaYerlesimi, fileDokusu, fileGeometrisi, gokYansimasi, modelDokusu, modelMalzemesi, modelYerlesimi, topKabartisi, type Dokular } from './dokular';
 import { adimAt, hareketliItme, yeniTop, zamaniIlerlet, type Top } from './fizik';
 import { HareketliEngeller } from './HareketliEngeller';
@@ -493,6 +494,7 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
       // Hareketli engeller (15–18): zaman top dursa da akar; duran topa çarpan engel onu yola çıkarır (vuruş sayılmaz).
       d.birikim += Math.min(gecen, 1 / 15);
       let son: Olay | null = null;
+      let sert = 0; // bu karedeki en sert çarpmanın hızı (titreşim ve ses; src/ses/ses.ts)
       while (d.birikim >= FIZIK.adim) {
         d.birikim -= FIZIK.adim;
         zamaniIlerlet(dunya);
@@ -501,18 +503,23 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
         if (t.duruyor) hareketliItme(t, dunya);
         if (t.duruyor) continue;
         adimAt(t, dunya);
+        if (t.enHizliCarpma > sert) sert = t.enHizliCarpma;
         if (t.disarida) son = 'disari';
         else if (t.duruyor) son = t.delikte ? 'delik' : 'durdu';
         if (son === 'disari' || son === 'delik') break;
       }
       if (d.birikim > FIZIK.adim) d.birikim = 0;
+      if (sert > 0) carpma(sert);
       if (son) olay(son);
     } else if (!t.duruyor && !t.disarida) {
       d.birikim += Math.min(gecen, 1 / 15);
+      let sert = 0; // bu karedeki en sert çarpmanın hızı (titreşim ve ses; src/ses/ses.ts)
       while (d.birikim >= FIZIK.adim && !t.duruyor && !t.disarida) {
         adimAt(t, d.delik.dunya);
+        if (t.enHizliCarpma > sert) sert = t.enHizliCarpma;
         d.birikim -= FIZIK.adim;
       }
+      if (sert > 0) carpma(sert);
       if (t.disarida) olay('disari');
       else if (t.duruyor) olay(t.delikte ? 'delik' : 'durdu');
     }

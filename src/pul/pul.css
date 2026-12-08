@@ -18,15 +18,15 @@
 .pul.kilitli .pul-cizgi { stroke: rgba(14, 28, 79, 0.3); }
 .pul.kilitli .pul-sus { fill: rgba(14, 28, 79, 0.3); }
 .pul-kilit { fill: none; stroke: rgba(243, 239, 232, 0.55); stroke-width: 0.9; }
-/* Açılış (acilis.ts): ilk gösteren ekranda bir kez, ~1 sn. Ses yok. "Hareketi azalt" açıksa yalnız yumuşak geçiş. */
+/* Açılış (acilis.ts): ilk gösteren ekranda bir kez, ~1 sn. Ses yok. "Hareketi azalt" açıksa yalnız yumuşak geçiş.
+   8 Aralık 2026: "hareketi azalt" Ayarlar → Görünüm → Animasyonları azalt'tan gelir (Sistem: telefonun ayarı, eskisi gibi;
+   src/oyun/gorunum.ts sayfanın köküne data-hareket="az" yazar). Açılışın kendisi değişmedi. */
 .pul.pul-acilis { transform-origin: 50% 50%; animation: pul-acilis-boy 1s cubic-bezier(0.3, 0.7, 0.3, 1) 0.25s both; }
 .pul.pul-acilis .pul-renk { animation: pul-acilis-renk 1s ease-out 0.25s both; }
 @keyframes pul-acilis-boy { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
 @keyframes pul-acilis-renk { 0%, 10% { opacity: 0; } 75%, 100% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .pul.pul-acilis { animation: none; }
-  .pul.pul-acilis .pul-renk { animation: pul-acilis-renk 0.9s ease-out 0.25s both; }
-}
+html[data-hareket='az'] .pul.pul-acilis { animation: none; }
+html[data-hareket='az'] .pul.pul-acilis .pul-renk { animation: pul-acilis-renk 0.9s ease-out 0.25s both; }
 
 /* Koleksiyon sayfası (5 Aralık 2026 akşam: her tur kendi serisi): her tur bir lacivert kutu; başta turun adı ve kaç pul
    toplandığı, altında üç pul ve büyük 4. pul, her küçük pulun altında sırası. Açılmamış turun kutusu soluk.

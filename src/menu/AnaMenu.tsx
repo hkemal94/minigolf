@@ -1,24 +1,22 @@
-import { Fragment, Suspense, lazy, useEffect, useState } from 'react';
-import { DILLER, dilSec, m, seciliDil, type Dil, type MetinAnahtari } from '../metinler';
+import { Suspense, lazy, useState } from 'react';
+import { m, type MetinAnahtari } from '../metinler';
 import { ORNEK_DELIKLER } from '../maket/ornekDelikler';
 import { OYNANABILIR } from '../oyun/dunya';
 import { parDegeri } from '../oyun/puan';
-import { CILA, KURAL, PUAN } from '../oyun/ayarlar';
 import { yarimTurOku, yarimTurSil, type YarimTur } from '../oyun/kayit';
-import { RozetSimgesi } from '../oyun/RozetSimgesi';
 import { KILIT, TURLAR, kosulTamam, turAcik, turAdi, turEnCokYildiz, turKaydiOku } from '../oyun/turlar';
-import { AyarSecenekleri } from '../oyun/AyarSecenekleri';
-import { denemeAcikMi, denemeAyarla, denemeKoduDene, surumDokunusu } from '../oyun/deneme';
-import { halkaOku, halkaYaz, kolayOku, kolayYaz } from '../oyun/oyuncuAyarlari';
+import { denemeAcikMi } from '../oyun/deneme';
 import type { OyunModu } from '../oyun/Oyun';
 import { Logo } from '../marka/Logo';
 import { Simge } from '../marka/Simge';
-import { FlamaSekme, Kurdele, YildizRozet } from '../marka/Parcalar';
+import { FlamaSekme, Kurdele } from '../marka/Parcalar';
 import { KoleksiyonSayfasi, type PulYazilari, type SeriTuru } from '../pul/KoleksiyonSayfasi';
 import { acilisKurulumu } from '../pul/acilis';
 import { PUL_TURLARI } from '../pul/pullar';
 import { kazanilanPullar } from '../pul/kazanma';
 import { SERI_BOYU, kazanilanSayisi, type PulDurumu } from '../pul/seri';
+import { HakkindaIcerik } from './Hakkinda';
+import { AyarlarPaneli } from './AyarlarPaneli';
 import './menu.css';
 
 // ANA EKRAN VE MENÜ (Kemal, 29 Kasım 2026: "ben sadece 3 delikte oynayabiliyorum ve bir menü yapısı yok").
@@ -52,13 +50,13 @@ function araliklar(nolar: number[]): string {
 const OYNANAN_YAZI = araliklar(OYNANABILIR);
 const OYNANMAYAN_YAZI = araliklar(TUR.filter((n) => !oynanir(n)));
 
-type Sekme = 'ana' | 'turlar' | 'pullar' | 'ayarlar' | 'delikler';
+type Sekme = 'ana' | 'turlar' | 'pullar' | 'ayarlar' | 'delikler' | 'hakkinda';
 type Oyunda = { mod: OyunModu; delikler: number[]; devam?: YarimTur | null };
 
 function AltMenu({ secili, git }: { secili: Sekme; git: (s: Sekme) => void }) {
   const ogeler = ['oyna', 'turlar', 'pullar', 'ayarlar'] as const;
   const sekmesi = (o: (typeof ogeler)[number]): Sekme => (o === 'oyna' ? 'ana' : o);
-  const etkin = secili === 'delikler' ? 'ana' : secili;
+  const etkin = secili === 'delikler' ? 'ana' : secili === 'hakkinda' ? 'ayarlar' : secili;
   return (
     <nav className="mn-altmenu" data-deneme="alt-menu">
       {ogeler.map((o) => (
@@ -351,191 +349,38 @@ function Pullar({ git }: { git: (s: Sekme) => void }) {
   );
 }
 
-// Küçük yıldız dizisi (oyundaki gibi; en çok 3): kazanılan yeşil rozet, öbürü soluk.
-function Yildizlar({ adet }: { adet: number }) {
-  return (
-    <span className="mn-yildizlar" role="img" aria-label={m('oyna.yildiz', adet, 3)}>
-      {[0, 1, 2].map((i) => (
-        <YildizRozet key={i} renk={i < adet ? 'yesil' : 'bos'} boy={16} />
-      ))}
-    </span>
-  );
-}
-
-// e) Ayarlar: oyundaki küçük menünün seçenekleri (kolay mod, halka rengi) ve oynanışın kısa tarifi.
+// e) Ayarlar ekranı: başlık, ayar paneli (src/menu/AyarlarPaneli.tsx; gruplu, 8 Aralık 2026), alt menü.
 function Ayarlar({ git }: { git: (s: Sekme) => void }) {
-  const [kolay, setKolay] = useState(kolayOku);
-  const [halkaRengi, setHalkaRengi] = useState(halkaOku);
-  useEffect(() => kolayYaz(kolay), [kolay]);
-  useEffect(() => halkaYaz(halkaRengi), [halkaRengi]);
-  const [deneme, setDeneme] = useState(denemeAcikMi);
-  const [kodAcik, setKodAcik] = useState(false);
-  // Dil değişince bu ekran yeniden çizilir; öbür ekranlar açılırken zaten seçili dili okur.
-  const [dil, setDil] = useState<Dil>(seciliDil);
-  const dilDegistir = (d: Dil) => {
-    dilSec(d);
-    setDil(d);
-  };
-  const tarif: MetinAnahtari[] = ['oyna.ipucu', 'oyna.ipucuKamera', 'menu.tarifIkiParmak', 'oyna.iptalIpucu', 'menu.tarifDisari'];
-  if (CILA.geriAl) tarif.push(KURAL.geriAlEk > 0 ? 'menu.tarifGeriAlEk' : 'menu.tarifGeriAl');
-  if (CILA.kaldigiYerdenDevam) tarif.push('menu.tarifDevam');
-  // Tertemiz: geri al da cezalı sayılıyorsa tanımda yazar (ayarlar.ts → KURAL.geriAlTertemiziBozar).
-  const rozetTanimi = (r: string) => (r === 'cezasiz' && CILA.geriAl && KURAL.geriAlTertemiziBozar ? m('menu.rozetTanim.cezasizGeriAl') : m(`menu.rozetTanim.${r}` as MetinAnahtari));
   return (
     <div className="mn-ekran" data-deneme="ayarlar">
       <div className="mn-cerceve cift-cerceve">
         <BaslikSerit baslik={m('maket.menu.ayarlar')} alt={m('menu.ayarlarAlt')} geri={() => git('ana')} />
-        <div className="mn-kart oy-ayar-govde">
-          <AyarSecenekleri kolay={kolay} setKolay={setKolay} halkaRengi={halkaRengi} setHalkaRengi={setHalkaRengi} />
-          <div className="oy-ayar-satir" data-deneme="dil-secimi">
-            <span>
-              <b>{m('menu.dil')}</b>
-              <small>{m('menu.dilAciklama')}</small>
-            </span>
-            <span className="mn-dil" role="radiogroup" aria-label={m('menu.dil')}>
-              {DILLER.map((d) => (
-                <button
-                  key={d}
-                  type="button"
-                  role="radio"
-                  aria-checked={dil === d}
-                  lang={d}
-                  className={`mn-dil-dugme${dil === d ? ' secili' : ''}`}
-                  onClick={() => dilDegistir(d)}
-                  data-dil={d}
-                >
-                  {m(`menu.dil.${d}` as MetinAnahtari)}
-                </button>
-              ))}
-            </span>
-          </div>
-        </div>
-        <div className="mn-kart">
-          <div className="mn-kutu-baslik">{m('menu.nasilOynanir')}</div>
-          <ul className="mn-tarif">
-            {tarif.map((a) => (
-              <li key={a}>{m(a, KURAL.geriAlEk)}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="mn-kart">
-          <div className="mn-kutu-baslik">{m('menu.puanBaslik')}</div>
-          <div className="mn-puan">
-            <Yildizlar adet={3} />
-            <span>{m('menu.yildiz3')}</span>
-            <Yildizlar adet={2} />
-            <span>{m('menu.yildiz2')}</span>
-            <Yildizlar adet={1} />
-            <span>{m('menu.yildiz1')}</span>
-          </div>
-          <div className="mn-bilgi-not">{m('menu.rozetNotu')}</div>
-          <div className="mn-puan mn-rozetler" data-deneme="rozet-listesi">
-            {PUAN.rozetler.map((r) => (
-              <Fragment key={r}>
-                <RozetSimgesi tur={r} boy={16} />
-                <span>
-                  <b>{m(`oyna.rozet.${r}` as MetinAnahtari)}</b> · {rozetTanimi(r)}
-                </span>
-              </Fragment>
-            ))}
-          </div>
-        </div>
-        {/* Sürüm satırı; 7 kez art arda dokununca gizli deneme kodu penceresi (Kemal, 5 Aralık 2026; src/oyun/deneme.ts) */}
-        <div
-          className="mn-kart mn-surum-kart"
-          data-deneme="surum-satiri"
-          onClick={() => {
-            if (surumDokunusu() && !deneme) setKodAcik(true);
-          }}
-        >
-          <span>{m('menu.surum')}</span>
-          <b>{m('ust.surum')}</b>
-        </div>
-        {deneme && (
-          <div className="mn-kart mn-surum-kart mn-deneme-satir" data-deneme="deneme-acik">
-            <span>{m('deneme.acik')}</span>
-            <button
-              type="button"
-              className="hap hap-kucuk hap-cizgili"
-              onClick={() => {
-                denemeAyarla(false);
-                setDeneme(false);
-              }}
-            >
-              {m('deneme.kapat')}
-            </button>
-          </div>
-        )}
-        <div className="mn-vitrin acik">
-          <Suspense fallback={<div className="mn-yukleniyor">{m('maket.yukleniyor')}</div>}>
-            <Vitrin zoom={2.0} />
-          </Suspense>
-        </div>
+        <AyarlarPaneli hakkindaAc={() => git('hakkinda')} />
         <AltMenu secili="ayarlar" git={git} />
       </div>
-      {kodAcik && (
-        <DenemeKodu
-          kapat={() => setKodAcik(false)}
-          acildi={() => {
-            setKodAcik(false);
-            setDeneme(true);
-          }}
-        />
-      )}
     </div>
   );
 }
 
-// Gizli deneme anahtarının küçük kod penceresi: 4 haneli kod; doğruysa bu telefon deneme olur.
-function DenemeKodu({ kapat, acildi }: { kapat: () => void; acildi: () => void }) {
-  const [kod, setKod] = useState('');
-  const [yanlis, setYanlis] = useState(false);
-  const dene = () => {
-    if (denemeKoduDene(kod)) acildi();
-    else {
-      setYanlis(true);
-      setKod('');
-    }
-  };
+// f) Hakkında: Ayarlar'ın tek alt sayfası (src/menu/Hakkinda.tsx). Geri, Ayarlar'a döner.
+function Hakkinda({ git }: { git: (s: Sekme) => void }) {
   return (
-    <div className="mn-deneme-ortu" onClick={kapat}>
-      <div className="mn-kart mn-deneme-kutu" role="dialog" aria-label={m('deneme.kodBaslik')} onClick={(e) => e.stopPropagation()} data-deneme="deneme-kodu">
-        <div className="mn-kutu-baslik">{m('deneme.kodBaslik')}</div>
-        <div className="mn-bilgi-not">{m('deneme.kodNot')}</div>
-        <input
-          className="mn-deneme-giris"
-          type="password"
-          inputMode="numeric"
-          maxLength={4}
-          autoComplete="off"
-          autoFocus
-          aria-label={m('deneme.kodBaslik')}
-          value={kod}
-          onChange={(e) => setKod(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') dene();
-          }}
-        />
-        <div className="mn-deneme-hata">{yanlis ? m('deneme.yanlis') : ''}</div>
-        <div className="mn-deneme-dugmeler">
-          <button type="button" className="hap hap-kucuk hap-cizgili" onClick={kapat}>
-            {m('deneme.vazgec')}
-          </button>
-          <button type="button" className="hap hap-kucuk" onClick={dene}>
-            {m('deneme.ac')}
-          </button>
-        </div>
+    <div className="mn-ekran" data-deneme="hakkinda-ekrani">
+      <div className="mn-cerceve cift-cerceve">
+        <BaslikSerit baslik={m('ayar.hakkinda')} alt={m('hakkinda.alt')} geri={() => git('ayarlar')} />
+        <HakkindaIcerik />
+        <AltMenu secili="hakkinda" git={git} />
       </div>
     </div>
   );
 }
 
-// Adres: ?oyna=1 doğrudan turu açar (eski bağlantı); ?ekran=delikler|turlar|pullar|ayarlar o ekranı açar.
+// Adres: ?oyna=1 doğrudan turu açar (eski bağlantı); ?ekran=delikler|turlar|pullar|ayarlar|hakkinda o ekranı açar.
 function ilkHal(): { sekme: Sekme; oyunda: Oyunda | null } {
   const adres = new URLSearchParams(window.location.search);
   if (adres.has('oyna')) return { sekme: 'ana', oyunda: { mod: 'tur', delikler: OYNANABILIR } };
   const e = adres.get('ekran');
-  const sekme: Sekme = e === 'delikler' || e === 'turlar' || e === 'pullar' || e === 'ayarlar' ? e : 'ana';
+  const sekme: Sekme = e === 'delikler' || e === 'turlar' || e === 'pullar' || e === 'ayarlar' || e === 'hakkinda' ? e : 'ana';
   return { sekme, oyunda: null };
 }
 
@@ -584,5 +429,6 @@ export function AnaMenu() {
   if (sekme === 'turlar') return <Turlar oyna={turuOyna} devam={yarim} git={setSekme} />;
   if (sekme === 'pullar') return <Pullar git={setSekme} />;
   if (sekme === 'ayarlar') return <Ayarlar git={setSekme} />;
+  if (sekme === 'hakkinda') return <Hakkinda git={setSekme} />;
   return <AnaEkran oyna={turuOyna} devam={yarim} bastan={bastanOyna} git={setSekme} />;
 }

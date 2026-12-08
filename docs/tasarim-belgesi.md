@@ -96,6 +96,7 @@ En yeni üstte.
   satırı görünür. Deneme modunda turların yıldız kilidi (3.1) açık sayılır; delikleri henüz olmayan turlar yine oynanmaz, kartlarında
   "Deneme modu: delikleri henüz yok" yazar. Yıldız, tur sonucu, pul normal işler (kilit açmak ilerlemeyi doldurmaz). Kod tek yerde:
   `src/oyun/ayarlar.ts` → `DENEME_KODU` (DENEME). Mağaza sürümünden önce kalkar. Öneri `ajans/deneme-anahtari`.
+  8 Aralık: Sürüm satırı ve anahtar Ayarlar → Hakkında'ya taşındı (5.5); davranış aynı.
 - **5 Aralık (Kemal; kesin): dil seçimi.** "Minigolf'e dil seçimi ekle." Ayarlar'da **Türkçe / English** seçimi; seçim telefonda
   hatırlanır, ilk açılış Türkçe. Seçince bütün ekranlar o dile geçer. Uygulama: öneri `ajans/dil-secimi` (6.4'teki Ayarlar ekranı).
 - **5 Aralık (Kemal; kesin): pul koleksiyonu.** (1) Pul, ayın turu baştan sona bitince o ayın pulu olarak gelir; geçen ayın
@@ -1183,6 +1184,20 @@ deliklere göre yeniden yazılır. Eski 4.5 1 Aralık'ta kalktı (Kemal); geçer
 - **Müzik:** seyrek; ortam sesi önde (The Imperial Kemskoy'daki karara yakın).
 - Efektler, ortam ve müzik ayrı kısılır.
 - **Karar (Kemal, 19 Kasım):** sesler sonra. Dokunmatik titreşim de olur; seslerle birlikte, sonra gelir.
+- **Altyapı (çıkışa hazırlık, 8 Aralık 2026; öneri, `ajans/cikis-hazirligi`):** tek modül `src/ses/ses.ts`: müzik ve efekt iki ayrı kanal,
+  ortak ses seviyesi, titreşim. Kanal kapalıysa ya da seviye 0'sa hiçbir şey çalmaz. Olaylar bağlı (vuruş, çarpma, deliğe giriş); ses
+  dosyası listeleri boş (DENEME), bu yüzden oyun hâlâ sessiz. Gerçek sesler gelince yalnız `SES_DOSYALARI` / `MUZIK_DOSYALARI` dolar;
+  kaynak Kemal'e sorulur, `docs/lisanslar.md`'ye girer. Ayarlar 5.4'te. "Ortam" ayrı kanal olmadı: şimdilik müzik kanalında sayılır
+  (7. bölümde soru).
+- **Karar (Kemal, 8 Aralık 2026): titreşim desenleri** (onaylı, DENEME değil; değerler tek yerde: `src/ses/ses.ts` → `TITRESIM`):
+  - **Çarpma** (top duvara, engele, kenara çarpınca): şiddete göre hafif **8 ms** ya da orta **18 ms** (çarpma hızı 2,5 m/sn ve
+    üstü orta). Çok yumuşak değme (0,6 m/sn altı; duvar boyunca sürtünme) titretmez. Art arda hızlı çarpmalarda iki titreşim
+    arasında en az **90 ms** bekleme; üst üste binmez.
+  - **Deliğe giriş:** ayrı, belirgin ama abartısız: **25 ms titreşim, 50 ms ara, 45 ms titreşim**.
+  - **Vuruş anında titreşim yok** (Kemal saymadı).
+  - Hepsi Ayarlar → Titreşim aç-kapa'ya bağlı, varsayılan açık; "Animasyonları azalt" açıkken de çalışır.
+  - Web'de iPhone (Safari) titreşimi desteklemez; Android'de ve ileride telefon uygulamasında çalışır.
+  (Milisaniye ve hız eşikleri Kems Ajans'ın seçtiği değerler; Kemal telefonda deneyip değiştirebilir.)
 - Sesler yalnız ücretsiz ve ticari kullanıma açık kaynaklardan; her biri `docs/lisanslar.md`'ye, kaynağı Kemal'e sorularak.
 
 ### 5.2 Görsel dil
@@ -1224,6 +1239,50 @@ yeni yazı tipi yok. Hedef görünüm kitin sayfaları: 07 telefon ana ekranı, 
   Oyun içi: künye, plan, "Deliğe bak", alt şerit aynı dille. Delik sonu: çift çerçeveli kart, kurdele, yıldız rozetleri. Tur
   sonu: **skor kartı** (solda flama, ortada yazı logosu, sağda mühür; DELİK, PAR, VURUŞ, YILDIZ tablosu, TOPLAM).
 - Parçaların hepsi tek sayfada: `?marka=1` (oyunun bir ekranı değil, bakmak için).
+
+### 5.4 Ayarlar (çıkışa hazırlık, 8 Aralık 2026; öneri, `ajans/cikis-hazirligi`)
+
+Kemal (8 Aralık): menüler **ferah ve kompakt**: az satır, bol boşluk, gruplu başlıklar, tek elle; en fazla bir alt seviye; marka dili
+korunur. Ana ekrandaki Ayarlar sekmesi gruplu oldu (her grup küçük yeşil başlık + çift çizgisiz kart):
+- **Oynanış:** kolay mod, halka rengi (eskisi gibi; oyunun içindeki küçük ayar menüsü değişmedi).
+- **Ses:** Müzik (aç-kapa), Efektler (aç-kapa), Ses seviyesi (0–100, iki kanala ortak; varsayılan en yüksek). Ses dosyası yokken
+  küçük "Sesler yakında" notu.
+- **Titreşim:** aç-kapa (varsayılan açık); küçük not: web'de iPhone Safari titreşimi desteklemez.
+- **Görünüm:** Yazı boyu (Normal / Büyük: menü ve bilgi yazıları büyür, 3B saha aynı kalır); Animasyonları azalt (Sistem / Açık /
+  Kapalı; Sistem telefonun "hareketi azalt" ayarını izler). Azaltınca pul açılışı yalnız yumuşak geçiş (eskiden yalnız telefon
+  ayarıyla), menüdeki küçük geçişler durur, 3B'de ağaç ve çim salınımı durur; oynanış, hareketli engeller, bayrak ve kuşlar aynı.
+  Tema seçimi yok (oyunda tek tema).
+- **Dil:** Türkçe / English (eskisi gibi).
+- **Yardım:** Nasıl oynanır, Yıldız ve rozet: aynı sayfada açılır kapanır (eskiden açık kartlardı).
+- **Hakkında:** tek alt sayfa (5.5).
+Hepsi telefonda hatırlanır (`minigolf.ses`, `minigolf.yaziBoyu`, `minigolf.animasyon`). Panel kendi başına duran bir parça (`src/menu/AyarlarPaneli.tsx`):
+ana menünün Ayarlar ekranı onu başlık ve alt menüyle sarar; başka bir ekran da aynı paneli açabilir (yalnız "Hakkında"ya basınca ne
+olacağını açan ekran verir). Sığmazsa yalnız ayar alanı kayar, alt menü
+yerinde kalır. Ayarlar'ın altındaki 3B stat vitrini kalktı (yer açmak için; ana ekran ve Turlar'daki vitrin duruyor). Tarayıcı
+yakınlaştırması kapalı kaldı (oyunda iki parmak kamerayı yakınlaştırıyor; 7. bölümde soru).
+
+### 5.5 Hakkında (8 Aralık 2026; öneri, `ajans/cikis-hazirligi`)
+
+Ayarlar → Hakkında (`src/menu/Hakkinda.tsx`; adresle `?ekran=hakkinda`): yazı logosu (oyunun adı), Kems Company, **Sürüm** satırı,
+**Destek e-postası** (`[Kemal: destek e-postası]`), sonra açılır kapanır dört satır: Gizlilik politikası, Kullanım koşulları, KVKK
+aydınlatma metni, Lisanslar ve emeği geçenler. İkinci alt seviye yok. **Gizli deneme anahtarı** (5 Aralık kararı) Ayarlar'ın altından
+buradaki Sürüm satırına taşındı; davranışı aynı (7 dokunuş, 4 haneli kod, "Deneme modu açık · Kapat").
+
+### 5.6 Hukuki taslak metinler (8 Aralık 2026; öneri, `ajans/cikis-hazirligi`)
+
+Üç metin, hepsi **TASLAK · hukuki kontrol bekliyor**. İçerik yalnız oyunun gerçekten yaptığından (`docs/cikis-hazirlik.json` →
+`veriler`): hesap yok, kişisel veri istenmez; ayarlar ve ilerleme yalnız tarayıcının yerel kaydında; internete veri gönderilmez
+(analitik, reklam, satın alma yok; yazı tipi, model, doku oyunla gelir); okunan tek cihaz ayarı "hareketi azalt", titreşim kullanılır;
+GitHub Pages'in sunucu günlüğü notu. Veri sorumlusu `[Kemal: veri sorumlusu]`, destek `[Kemal: destek e-postası]` (şirket kurulmadı).
+- **Tek kaynak:** yazılar `src/metinler/tr.json` ve `en.json`'da (`hukuk.*`, `lisans.*`; bölüm n: `hukuk.<sayfa>.<n>.b` / `.m`).
+  Oyundaki Hakkında ve herkese açık sayfalar aynı yazıyı gösterir.
+- **Herkese açık sayfalar:** `public/gizlilik.html`, `kosullar.html`, `kvkk.html` (tek sayfa düz HTML, Türkçe ve İngilizce alt alta,
+  marka renkleri; dış yazı tipi ya da istek yok). `npm run hukuk` üretir (`scripts/hukuki-sayfalar.mjs`); `npm run build` sayfalar
+  yazılarla aynı değilse, Türkçe ile İngilizcenin bölüm sayısı farklıysa, veri sorumlusu / destek yer tutucusu kalkıp yerine e-posta
+  yazılmışsa durur. Birleşince adres: https://hkemal94.github.io/minigolf/gizlilik.html (kosullar, kvkk aynı biçimde).
+- **Lisanslar ve emeği geçenler:** `docs/lisanslar.md`'den kısa liste (yapım, Poppins, kütüphaneler, dokular, modeller, kodla
+  çizilenler, logo ve pullar "yapay zekâ ile üretildi"). Emeği geçenlerin adları `[Kemal: emeği geçenler]`. Yeni kaynak eklenince
+  buraya da satır girer (`lisans.<n>`).
 
 ## 6. Teknik, kapsam ve ilk sürüm
 
@@ -1939,6 +1998,16 @@ Kemal'in kararını bekleyenler.
   3. ~~Kilitli kartlarda ne görünsün~~ **Yer adı, yalnız yeri kararlaşmış turda;** öbürlerinde "Sonraki tur".
   4. ~~Üç rozetin adı~~ **Tek Vuruş, Par Altı, Tertemiz.**
 - ~~Kilit kuralının yıldız sayısı~~ (1 Aralık; 3.1): **cevaplandı, Kemal 1 Aralık: 30** (öneri 36'ydı; seçenekler 36, 27, 45).
+- **Çıkışa hazırlık (8 Aralık; 5.4–5.6), Kemal'in kararını bekleyenler** (oyunda şimdilik yer tutucu ya da eski hâli):
+  1. Veri sorumlusu (ad, adres, iletişim) ve destek e-postası: `[Kemal: …]`.
+  2. Emeği geçenlerin adları (Lisanslar ve emeği geçenler → Yapım).
+  3. Hukuki metinlerin hukuki kontrolü (kim bakar).
+  4. Seslerin kaynağı (efekt, müzik; lisanslar.md'ye girer). Ortam sesi ayrı kanal mı olsun (5.1'deki "ayrı kısılır" önerisi):
+     (a) şimdiki gibi müzikle bir; (b) Ayarlar'a ayrı "Ortam" anahtarı.
+  5. Ses seviyesinin varsayılanı: (a) en yüksek (şimdiki); (b) orta.
+  6. Duraklat ekranı (ayrı ekran yok; oyun içi küçük ayar menüsü var).
+  7. Renk körlüğü için biçim (halka rengi seçimi var; genel mod yok).
+  8. Tarayıcı yakınlaştırması: (a) kapalı kalsın (iki parmak kamerayı yakınlaştırıyor; Yazı boyu "Büyük" var); (b) menülerde açılsın.
 - **İngilizce adlar** (1 Aralık; öneri, oyunda şimdilik bunlar): tur "Stadium Course"; rozetler "Hole in One", "Under Par",
   "Clean Round". Kemal onaylar ya da değiştirir.
 

@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "node scripts/yer-tutucu-denetimi.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/yer-tutucu-denetimi.mjs && node scripts/hukuki-sayfalar.mjs --denetle && tsc --noEmit && vite build",
     "preview": "vite preview --host",
-    "denetim:yer-tutucu": "node scripts/yer-tutucu-denetimi.mjs"
+    "denetim:yer-tutucu": "node scripts/yer-tutucu-denetimi.mjs",
+    "hukuk": "node scripts/hukuki-sayfalar.mjs"
   },
   "dependencies": {
     "@fontsource/poppins": "^5.3.0",

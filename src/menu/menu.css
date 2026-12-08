@@ -119,3 +119,73 @@
 /* Kaldığı yerden devam (5 Aralık 2026): "Baştan başla" ve "Delik seç" yan yana */
 .mn-iki-dugme { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: none; }
 .mn-iki-dugme .hap { font-size: 13.5px; gap: 6px; padding-left: 8px; padding-right: 8px; }
+
+/* Ayarlar ve Hakkında (çıkışa hazırlık, 8 Aralık 2026; Kemal: ferah ve kompakt, az satır, bol boşluk, gruplu başlıklar,
+   tek elle; en fazla bir alt seviye). Gruplar alt alta; sığmazsa yalnız bu alan kayar, alt menü yerinde kalır. */
+.mn-ayar-alan { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 2px 1px 4px; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+.mn-grup { display: flex; flex-direction: column; gap: 4px; flex: none; }
+.mn-grup-baslik { margin: 0 0 0 4px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--yesil); }
+.mn-grup-kart { gap: 10px; padding: 10px 12px; }
+.mn-satir-alt { flex-wrap: wrap; row-gap: 6px; }
+.mn-kucuk-not { font-size: 10.5px; opacity: 0.6; margin-top: -4px; }
+.mn-seviye { cursor: default; }
+.mn-seviye input[type='range'] { position: static; opacity: 1; pointer-events: auto; flex: 0 1 170px; min-width: 110px; accent-color: var(--lacivert); height: 22px; }
+.mn-seviye input[type='range']:disabled { opacity: 0.35; }
+.mn-ekran .mn-ac-satir { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 30px; font-size: 13px; font-weight: 600; }
+.mn-ac-ok { flex: none; transition: transform 0.15s; }
+.mn-ac-ok.acik { transform: rotate(90deg); }
+.mn-ac-oge + .mn-ac-oge { border-top: 1px solid rgba(14, 28, 79, 0.15); padding-top: 8px; }
+.mn-ac-oge > .mn-tarif, .mn-ac-ic { margin-top: 6px; }
+.mn-ac-ic { display: flex; flex-direction: column; gap: 8px; }
+.mn-ekran .mn-hakkinda-satir { display: flex; align-items: center; justify-content: space-between; flex-direction: row; gap: 10px; width: 100%; }
+.mn-hakkinda-satir b { display: block; font-size: 13px; font-weight: 600; }
+.mn-hakkinda-satir small { display: block; font-size: 11px; opacity: 0.7; }
+
+/* Hakkında */
+.mn-kunye { align-items: center; gap: 2px; padding: 12px; }
+.mn-bilgi-satir { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; min-height: 26px; user-select: none; -webkit-user-select: none; }
+.mn-bilgi-satir b { font-weight: 600; text-align: right; }
+.mn-yer-tutucu { font-size: 11px; opacity: 0.7; }
+.mn-hukuk { margin: 6px 0 2px; display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; line-height: 1.45; user-select: text; -webkit-user-select: text; }
+.mn-hukuk p { margin: 0; }
+.mn-hukuk p b { display: block; font-size: 12px; font-weight: 600; }
+.mn-taslak { align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: var(--kiremit); color: var(--krem); font-size: 10.5px; font-weight: 600; }
+.mn-hukuk-alt { font-size: 10.5px; opacity: 0.75; }
+.mn-hukuk-alt a { color: var(--lacivert); }
+.mn-lisanslar div { display: flex; flex-direction: column; }
+.mn-lisanslar dt { font-weight: 600; font-size: 12px; }
+.mn-lisanslar dd { margin: 0; opacity: 0.8; }
+
+/* Yazı boyu "Büyük" (Ayarlar → Görünüm, 8 Aralık 2026): menü ve bilgi yazıları büyür; 3B saha ve oyun alanı aynı kalır. */
+html[data-yazi='buyuk'] .mn-alt-baslik,
+html[data-yazi='buyuk'] .mn-tur-satir,
+html[data-yazi='buyuk'] .mn-tur-ad,
+html[data-yazi='buyuk'] .mn-not,
+html[data-yazi='buyuk'] .mn-surum,
+html[data-yazi='buyuk'] .mn-kilitli-not,
+html[data-yazi='buyuk'] .mn-kucuk-not,
+html[data-yazi='buyuk'] .mn-hukuk-alt,
+html[data-yazi='buyuk'] .mn-yer-tutucu { font-size: 12.5px; }
+html[data-yazi='buyuk'] .mn-kutu-baslik,
+html[data-yazi='buyuk'] .mn-grup-baslik { font-size: 11.5px; }
+html[data-yazi='buyuk'] .mn-bilgi-not,
+html[data-yazi='buyuk'] .mn-tarif,
+html[data-yazi='buyuk'] .mn-puan,
+html[data-yazi='buyuk'] .mn-hukuk,
+html[data-yazi='buyuk'] .mn-liste-satir,
+html[data-yazi='buyuk'] .mn-kilitli-ad,
+html[data-yazi='buyuk'] .oy-ayar-satir small,
+html[data-yazi='buyuk'] .mn-hakkinda-satir small { font-size: 13.5px; }
+html[data-yazi='buyuk'] .oy-ayar-satir b,
+html[data-yazi='buyuk'] .mn-ac-satir,
+html[data-yazi='buyuk'] .mn-hakkinda-satir b,
+html[data-yazi='buyuk'] .mn-bilgi-satir,
+html[data-yazi='buyuk'] .mn-hukuk p b,
+html[data-yazi='buyuk'] .mn-lisanslar dt { font-size: 15px; }
+html[data-yazi='buyuk'] .mn-dil-dugme { font-size: 14px; }
+html[data-yazi='buyuk'] .oy-ipucu { font-size: 12px; }
+
+/* Animasyonları azalt: menüdeki küçük geçişler de durur. */
+html[data-hareket='az'] .mn-ac-ok,
+html[data-hareket='az'] .oy-anahtar,
+html[data-hareket='az'] .oy-anahtar::after { transition: none; }
