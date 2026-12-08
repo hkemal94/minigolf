@@ -10,7 +10,13 @@
      "id": "anaEkran",
      "ad": "Ana ekran",
      "durum": "var",
-     "not": "src/menu/AnaMenu.tsx: Ana ekran (tur kartı, Oyna, Devam, Delik seç), alt flama sekmeler: Ana, Turlar, Pullar, Ayarlar, Delikler"
+     "not": "src/menu/AnaMenu.tsx: her açılış ana ekranla başlar (8 Aralık: ?oyna=1 artık yalnız deneme botunda; KKM bağlantısı ?oyna=1 idi). Ana ekran: tur kartı (dokununca Turlar: Stadyum Turu ve Fener turu taslağı), Oyna, Devam, Delik seç; alt flama sekmeler: Oyna, Turlar, Pullar, Ayarlar"
+    },
+    {
+     "id": "geriTusu",
+     "ad": "Geri tuşu",
+     "durum": "var",
+     "not": "src/menu/geriTusu.ts (8 Aralık, Kemal'in kuralı): geri oyunu kapatmaz. Açık pencere/metin kapanır; delik → ana ekran (ilerleme korunur, ceza yok); Ayarlar, Turlar, Pullar, Delik seç → ana ekran; Hakkında → Ayarlar; ana ekranda \"Çıkmak istiyor musun?\" (Evet tarayıcıya bırakır). Tarayıcıda denendi (art arda hızlı geri dahil); gerçek telefonda denenmedi"
     },
     {
      "id": "ayarlar",

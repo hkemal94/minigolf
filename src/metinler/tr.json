@@ -492,5 +492,16 @@
   "lisans.9.b": "Uygulama ikonu",
   "lisans.9.m": "Kems Company",
   "lisans.10.b": "Pul görselleri",
-  "lisans.10.m": "Kems Company · yapay zekâ ile üretildi (taslak)"
+  "lisans.10.m": "Kems Company · yapay zekâ ile üretildi (taslak)",
+  "menu.turSec": "Tur seç",
+  "menu.cikisSoru": "Çıkmak istiyor musun?",
+  "menu.evet": "Evet",
+  "menu.hayir": "Hayır",
+  "fener.tur.etiket": "Taslak tur · par DENEME",
+  "fener.tur.yakinda": "Yakında: {0}",
+  "fener.tur.rozet": "TASLAK TUR · ölçü, par, zorluk DENEME",
+  "fener.tur.sira": "{0} / {1}",
+  "fener.tur.par": "Par {0} (DENEME)",
+  "fener.tur.sonNotu": "Bu turda {0} / {1} delik hazır; öbürleri yakında. Taslak tur: pul ve yıldız kaydı yok.",
+  "fener.tur.yukleniyor": "Fener burnu yükleniyor"
 }

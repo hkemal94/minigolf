@@ -189,3 +189,14 @@ html[data-yazi='buyuk'] .oy-ipucu { font-size: 12px; }
 html[data-hareket='az'] .mn-ac-ok,
 html[data-hareket='az'] .oy-anahtar,
 html[data-hareket='az'] .oy-anahtar::after { transition: none; }
+
+/* Tur seçimi (8 Aralık 2026): ana ekrandaki tur kartı Turlar'a götürür; Turlar'da Fener turu (taslak) kartı. */
+.mn-ekran button.mn-tur-kart { width: 100%; text-align: left; }
+.mn-tur-sec { display: inline-flex; align-items: center; gap: 3px; }
+.mn-fener-kart { flex: none; border: 1.5px solid var(--lacivert); border-radius: 16px; padding: 8px; display: flex; flex-direction: column; gap: 7px; background: var(--kagit); }
+.mn-fener-delikler { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; padding: 0 4px; }
+.mn-fener-delikler span {
+  height: 20px; display: grid; place-items: center; border-radius: 6px; font-size: 10.5px; font-weight: 600;
+  border: 1.2px dashed rgba(14, 28, 79, 0.35); color: rgba(14, 28, 79, 0.45);
+}
+.mn-fener-delikler span.hazir { border: 0; background: var(--yesil); color: var(--krem); }

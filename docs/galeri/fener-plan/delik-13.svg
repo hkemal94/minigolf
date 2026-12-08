@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" font-family="Poppins, sans-serif">
+  <!-- Fener Turu planı · Delik 13 (taslak). Kuşbakışı kroki; ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Tasarımcısı, 08-12-2026. -->
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E1C4F"/></marker>
+  </defs>
+  <rect width="600" height="900" fill="#FAF8F5"/>
+  <text x="30" y="58" font-size="34" font-weight="600" fill="#0E1C4F">Delik 13</text>
+  <text x="570" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
+
+  <!-- avlu ve yola bakan açık yanı -->
+  <rect x="140" y="110" width="220" height="700" fill="#E8DFCF"/>
+  <rect x="360" y="110" width="80" height="700" fill="#CFCAC2"/>
+  <text x="400" y="460" text-anchor="middle" font-size="14" fill="#0E1C4F" opacity="0.7">yol</text>
+
+  <!-- yeşil: hafif sola kıvrım; sağ yanı (yola bakan) kenarsız -->
+  <path d="M260,790 L332,790 L332,511 L259,244 L190,263 L261,529 Z" fill="#9CBF86"/>
+  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <polyline points="332,790 260,790 261,529 190,263 259,244"/>
+  </g>
+  <text x="342" y="700" font-size="13" fill="#0E1C4F">açık</text>
+
+  <!-- avlu duvarının ucu (sol yanda) -->
+  <rect x="238" y="600" width="16" height="200" rx="4" fill="#0E1C4F"/>
+  <text x="228" y="700" text-anchor="end" font-size="14" fill="#0E1C4F">duvar</text>
+
+  <!-- iki çalı: topu açık yana doğru sıkıştırır -->
+  <circle cx="280" cy="640" r="16" fill="#0E1C4F"/>
+  <circle cx="240" cy="390" r="16" fill="#0E1C4F"/>
+  <text x="180" y="395" text-anchor="end" font-size="14" fill="#0E1C4F">çalı</text>
+
+  <path d="M296,755 L316,640 L290,420 L250,300" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+
+  <circle cx="296" cy="755" r="15" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/>
+  <text x="296" y="760" text-anchor="middle" font-size="15" font-weight="600" fill="#0E1C4F">B</text>
+
+  <circle cx="250" cy="300" r="9" fill="#0E1C4F"/>
+  <line x1="250" y1="300" x2="250" y2="254" stroke="#0E1C4F" stroke-width="2.5"/>
+  <path d="M250,254 L276,262 L250,270 Z" fill="#F26B6F"/>
+
+  <text x="40" y="836" font-size="13" fill="#0E1C4F" opacity="0.7">zemin: toprak · açık yandan çıkan top dışarı (+1)</text>
+  <line x1="40" y1="855" x2="100" y2="855" stroke="#0E1C4F" stroke-width="4"/>
+  <text x="40" y="878" font-size="14" fill="#0E1C4F">1 m</text>
+  <circle cx="540" cy="830" r="36" fill="none" stroke="#0E1C4F" stroke-opacity="0.25"/>
+  <line x1="541.2" y1="856" x2="538.8" y2="804" stroke="#0E1C4F" stroke-width="2" marker-end="url(#ok)"/>
+  <text x="538" y="792" text-anchor="middle" font-size="13" font-weight="600" fill="#0E1C4F">K</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" font-family="Poppins, sans-serif">
+  <!-- Fener Turu planı · Delik 3 (taslak). Kuşbakışı kroki; ölçü, eğim, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Tasarımcısı, 08-12-2026. -->
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E1C4F"/></marker>
+  </defs>
+  <rect width="600" height="900" fill="#FAF8F5"/>
+  <text x="30" y="58" font-size="34" font-weight="600" fill="#0E1C4F">Delik 3</text>
+  <text x="570" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
+
+  <!-- yeşil: düz başlangıç, yokuş aşağı, üstte hafif sağa kıvrım -->
+  <path d="M250,770 L316,770 L316,428 L386,145 L320,129 L250,420 Z" fill="#9CBF86" stroke="#F26B6F" stroke-width="4" stroke-linejoin="round"/>
+  <!-- iniş bölümü (hafif koyu) -->
+  <rect x="252" y="430" width="62" height="220" fill="#0E1C4F" opacity="0.07"/>
+  <line x1="306" y1="610" x2="306" y2="480" stroke="#0E1C4F" stroke-width="1.6" marker-end="url(#ok)"/>
+  <text x="326" y="550" font-size="14" fill="#0E1C4F">eğim</text>
+
+  <!-- maki öbeği -->
+  <circle cx="322" cy="290" r="18" fill="#0E1C4F"/>
+  <text x="356" y="296" font-size="14" fill="#0E1C4F">maki</text>
+
+  <path d="M283,735 L285,420 L296,300 L350,200" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+
+  <circle cx="283" cy="735" r="15" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/>
+  <text x="283" y="740" text-anchor="middle" font-size="15" font-weight="600" fill="#0E1C4F">B</text>
+
+  <circle cx="350" cy="200" r="9" fill="#0E1C4F"/>
+  <line x1="350" y1="200" x2="350" y2="154" stroke="#0E1C4F" stroke-width="2.5"/>
+  <path d="M350,154 L376,162 L350,170 Z" fill="#F26B6F"/>
+
+  <text x="40" y="822" font-size="13" fill="#0E1C4F" opacity="0.7">zemin: toprak · ok yokuş aşağıyı gösterir</text>
+  <line x1="40" y1="850" x2="100" y2="850" stroke="#0E1C4F" stroke-width="4"/>
+  <text x="40" y="875" font-size="14" fill="#0E1C4F">1 m</text>
+  <circle cx="540" cy="830" r="36" fill="none" stroke="#0E1C4F" stroke-opacity="0.25"/>
+  <line x1="525.6" y1="808.4" x2="554.4" y2="851.6" stroke="#0E1C4F" stroke-width="2" marker-end="url(#ok)"/>
+  <text x="565" y="870" text-anchor="middle" font-size="13" font-weight="600" fill="#0E1C4F">K</text>
+</svg>

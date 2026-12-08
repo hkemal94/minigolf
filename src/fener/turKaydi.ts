@@ -1,0 +1,40 @@
+// FENER TURU · TASLAK: hazır delikler ve kaldığı yer (8 Aralık 2026). 3B koddan bağımsız: ana ekran bunun için 3B yüklemez.
+
+// Oynanabilir taslağı olan delikler, tur sırasıyla. src/fener/deliklerTaslak.ts → TASLAK_DELIKLER ile aynı olmalı
+// (yeni taslak delik eklenince buraya da yazılır; geliştirmede FenerTuru.tsx uyuşmazlığı uyarır). Öbürleri "yakında".
+export const FENER_HAZIR: readonly number[] = [1, 5, 6, 8, 9, 12, 14, 16, 18];
+export const FENER_DELIK_SAYISI = 18;
+
+// Kaldığı yer: sıradaki deliğin sırası ve biten deliklerin vuruşu, yıldızı. Yarım delik saklanmaz (o delik baştan açılır).
+export type FenerKaydi = { sira: number; vuruslar: number[]; yildizlar: number[] };
+const ANAHTAR = 'minigolf.fenerTaslakTur';
+
+const dizi = (v: unknown): v is number[] => Array.isArray(v) && v.length === FENER_HAZIR.length && v.every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0);
+
+export function fenerKaydiOku(): FenerKaydi | null {
+  try {
+    const v = JSON.parse(window.localStorage.getItem(ANAHTAR) ?? 'null') as (Partial<FenerKaydi> & { delikler?: unknown }) | null;
+    if (!v || !Array.isArray(v.delikler) || v.delikler.join(',') !== FENER_HAZIR.join(',')) return null;
+    if (typeof v.sira !== 'number' || v.sira <= 0 || v.sira >= FENER_HAZIR.length) return null;
+    if (!dizi(v.vuruslar) || !dizi(v.yildizlar)) return null;
+    return { sira: v.sira, vuruslar: v.vuruslar, yildizlar: v.yildizlar };
+  } catch {
+    return null;
+  }
+}
+
+export function fenerKaydiYaz(k: FenerKaydi): void {
+  try {
+    window.localStorage.setItem(ANAHTAR, JSON.stringify({ ...k, delikler: FENER_HAZIR }));
+  } catch {
+    // Saklanamazsa yalnız bu açılışta sürer.
+  }
+}
+
+export function fenerKaydiSil(): void {
+  try {
+    window.localStorage.removeItem(ANAHTAR);
+  } catch {
+    // yok
+  }
+}
