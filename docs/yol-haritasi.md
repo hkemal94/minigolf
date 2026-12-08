@@ -12,6 +12,18 @@ kişisel adresi; dokununca telefonun e-posta uygulaması açılır. Gizlilik, ku
 sayfalarda, Türkçe ve İngilizce) aynı adres. Veri sorumlusu yine `[Kemal: …]`; derleme denetimi destek adresinden başka e-postaya izin vermez.
 Görüntü `docs/ekranlar/destek-eposta-hakkinda-390x844.png`. **Denendi:** `npm run build` temiz; tarayıcıda 390 × 844. **Denenmedi:** gerçek telefon.
 
+## Fener turu · adım 5: 7 ve 10 oynanabilir taslak (8 Aralık 2026 gece; öneri, `ajans/fener-7-10`)
+
+Kems'in işi: Fener'in kalan deliklerinden sıradaki ikisi. **Ekranda:** `?fenerOnizleme=1` altında yeni düğmeler "Oyna: 7", "Oyna: 10";
+Turlar → Fener taslak turu artık 14 delik (1–10, 12, 14, 16, 18), "Yakında: 11 · 13 · 15 · 17". 7: kıyı kayalığının sekisinde kaya pist;
+kıyı boyunca kol, kolun ucunda sekiye dönen bant (uzun yol) ya da girintinin ağzındaki dar kaya dili (kısa yol); su yanları kenarsız, düşen top
+dışarı. 10: avlunun batı duvarının dışında geniş toprak pist; iki kaya arasında dar kapı, yanda kuru ota çıkan yan geçit, üstte sağa kıvrım.
+Her yeşilde tek bayrak, deliğin içinde. Ölçü, par DENEME; ad yok (belge 3.4 "Adım 5"). 7'nin biçimi açık soru; taslak planın önerdiği (a).
+**Denendi:** `npm run build` temiz; oyunun fiziğiyle 9000'er ilk vuruş (7'de tek vuruşta giren yok, 10'da 26); tarayıcıda 390 × 844 bot
+ikisini fareyle baştan sona oynadı (7 iki vuruş, 10 bir vuruş); Turlar'daki kart 14 dolu kutu gösterdi. Görüntüler `docs/galeri/fener-oyna/` 28–31.
+**Denenmedi:** gerçek telefon; 7'nin kısa yolu tarayıcıda (yalnız hesapla). **Kemal'den:** 7'nin biçimi (7. bölümdeki soru); iki deliğin par'ı.
+**Sıradaki:** 13, sonra 11, 15, 17.
+
 ## Fener turu · adım 4: 2, 3, 4 oynanabilir taslak (8 Aralık 2026 gece; öneri, `ajans/fener-2-3-4`)
 
 Kemal (8 Aralık soru turu): "Minigolf: 3. tur planıyla paralel"; Fener'in kalan delikleri ilerler (3. turun yeri ayrı iş, Kemal Onay
@@ -22,7 +34,7 @@ DENEME; ad yok. 2'nin ikinci kolu modeldeki kayalar yüzünden krokideki 6 m yer
 **Denendi:** `npm run build` temiz; oyunun fiziğiyle 9000'er ilk vuruş (2'de tek vuruşta giren yok, 3'te 34, 4'te 29); tarayıcıda 390 × 844 bot
 üçünü fareyle baştan sona oynadı (2 iki vuruş, 3 ve 4 bir vuruş); ana ekrandan Fener turu 1'den sonra 2'yi açtı. Görüntüler `docs/galeri/fener-oyna/`
 22–27. **Denenmedi:** gerçek telefon. **Kemal'den:** üç deliğin biçimi ve par'ı; 2'nin kısalan ikinci kolu.
-**Sıradaki:** planın sırasıyla 10 ve 13, sonra 7, 11, 15, 17.
+**Sıradaki:** planın sırasıyla 10 ve 13, sonra 7, 11, 15, 17. ~~7 ve 10~~ 8 Aralık gecesi yapıldı (yukarıda).
 ## Modeller küçüldü, görünüş aynı (8 Aralık 2026; öneri, `ajans/model-kucultme`)
 
 Kemal (8 Aralık; onayladı): 3B modeller meshoptimizer ile küçülsün, açılış hızlansın, telefonun yükü azalsın; görünüş değişmesin.

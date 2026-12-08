@@ -76,6 +76,8 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
     // 4 · Zeytin: gövde ve taç (önizlemedeki zeytinlerin renkleri; taç yalnız görünüş).
     const govde = new MeshStandardMaterial({ color: '#5A4632', flatShading: true, roughness: 1 });
     const tac = new MeshStandardMaterial({ color: '#7D8758', flatShading: true, roughness: 1 });
+    // 7 · Girintideki su: önizlemedeki denizin rengi (lacivertin açık tonu, kremle biraz açılmış); yalnız görünüş.
+    const su = new MeshStandardMaterial({ color: new Color(renk.lacivertAcik).lerp(new Color(renk.krem), 0.1), roughness: 0.55, metalness: 0.05, transparent: true, opacity: 0.94 });
     const malzemeler = new Map<Gorunus, Material>();
     for (const [g, t] of Object.entries(GORUNUS_DOKUSU)) malzemeler.set(g as Gorunus, dokuluMalzeme(dokular, t.doku, new Color(t.renk), 0.95));
     return TASLAK_DELIKLER.map((d) => {
@@ -83,6 +85,11 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
       for (const p of d.parcalar) {
         if (p.gorunus === 'gizli') continue;
         if (p.gorunus === 'bordur') parcalar.push(kutuMesh(p, kiremit));
+        else if (p.gorunus === 'su') {
+          const m = kutuMesh(p, su);
+          m.castShadow = false;
+          parcalar.push(m);
+        }
         else if (p.gorunus === 'maki') {
           // Maki öbeği: fizikteki silindirin üstüne yuvarlak, köşeli (low-poly) bir çalı.
           const m: Mesh = new Mesh(new IcosahedronGeometry(1, 1), maki);

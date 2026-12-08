@@ -32,6 +32,51 @@
   ],
   "gorseller": [
     {
+      "bolum": "fener",
+      "grup": "Adım 5: 7 ve 10 oynanabilir taslak (8 Aralık gece; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Delik 7 · kıyı kayalığı: başlangıç (kara yanında kol; girintinin ağzında dar kaya dili, sekide delik; su yanları kenarsız)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-oyna/fener-oyna-28-delik-7-baslangic.jpg",
+      "not": "Oynanabilir taslak; ölçü, par, zorluk DENEME. Ad yok. Fizik Stadyum'unki. Tek bayrak, deliğin içinde. Bot fareyle oynadı (topa dokun, geri çek, bırak); zaman deneme kancasıyla ileri sarıldı. Tarayıcıda 390 × 844; gerçek telefonda denenmedi. 7'nin biçimi planın açık sorusu; burada planın önerdiği (a): kısa yol ve uzun yol. Girintideki su yalnız görünüş."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Adım 5: 7 ve 10 oynanabilir taslak (8 Aralık gece; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Delik 7 · delikte: 2 vuruş, 3 yıldız (bot; uzun yol: kolun ucundan banda, oradan deliğe)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-oyna/fener-oyna-29-delik-7-delikte.jpg",
+      "not": "Oynanabilir taslak; ölçü, par, zorluk DENEME. Ad yok. Fizik Stadyum'unki. Tek bayrak, deliğin içinde. Bot fareyle oynadı (topa dokun, geri çek, bırak); zaman deneme kancasıyla ileri sarıldı. Tarayıcıda 390 × 844; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Adım 5: 7 ve 10 oynanabilir taslak (8 Aralık gece; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Delik 10 · avlunun dışındaki kayalar: başlangıç (geniş pist; iki kaya arasında dar kapı, sağda yan geçit ve kuru ot cebi)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-oyna/fener-oyna-30-delik-10-baslangic.jpg",
+      "not": "Oynanabilir taslak; ölçü, par, zorluk DENEME. Ad yok. Fizik Stadyum'unki. Tek bayrak, deliğin içinde. Bot fareyle oynadı (topa dokun, geri çek, bırak); zaman deneme kancasıyla ileri sarıldı. Tarayıcıda 390 × 844; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Adım 5: 7 ve 10 oynanabilir taslak (8 Aralık gece; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Delik 10 · delikte: 1 vuruş, 3 yıldız (bot; kapıdan geçip kıvrımın kenarından)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-oyna/fener-oyna-31-delik-10-delikte.jpg",
+      "not": "Oynanabilir taslak; ölçü, par, zorluk DENEME. Ad yok. Fizik Stadyum'unki. Tek bayrak, deliğin içinde. Bot fareyle oynadı (topa dokun, geri çek, bırak); zaman deneme kancasıyla ileri sarıldı. Tarayıcıda 390 × 844; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Adım 5: 7 ve 10 oynanabilir taslak (8 Aralık gece; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Turlar · Fener kartı: 14 / 18 hazır (1–10, 12, 14, 16, 18), \"Yakında: 11 · 13 · 15 · 17\"",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ana-ekran-fener-turlar-7-10-390x844.png",
+      "not": "Taslak tur; par DENEME. Bot: ana ekran → Turlar → Fener. Tarayıcıda 390 × 844; gerçek telefonda denenmedi."
+    },
+    {
       "bolum": "oyun",
       "grup": "Modeller küçüldü, görünüş aynı (8 Aralık; solda önce, sağda sonra)",
       "baslik": "Ana ekran · stat vitrini (önce | sonra)",
