@@ -1,0 +1,209 @@
+import { useEffect, useRef, useState } from 'react';
+import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { m, type MetinAnahtari } from '../metinler';
+import { PUAN } from '../oyun/ayarlar';
+import { Simge } from '../marka/Simge';
+import { Kurdele, YildizRozet } from '../marka/Parcalar';
+import { useGeriTusu } from '../menu/geriTusu';
+import { FenerSahnesi, ZORLUK } from './FenerOnizleme';
+import { TASLAK_DELIKLER, taslakDelik } from './deliklerTaslak';
+import { FENER_HAZIR, fenerKaydiSil, fenerKaydiYaz, type FenerKaydi } from './turKaydi';
+import type { OyunBilgisi } from './Oyna';
+import '../oyun/oyun.css';
+import './fener.css';
+
+// FENER TURU · TASLAK (Kemal, 8 Aralık 2026: "Stadyum Turu ve Fener Turu aynı ekrandan seçilsin"). Ana ekran → Turlar →
+// Deniz Feneri ve Fener Burnu → Başla. Oynanabilir taslağı olan delikler (bugün 1, 6, 8, 14, 16, 18) sırayla oynanır; öbürleri
+// yapılmadı, turda atlanır (Stadyum'daki gibi), Turlar'da "yakında" yazar. Sahne ve oynanış ?fenerOnizleme=1'inki (Oyna.tsx);
+// fizik ve vuruş Stadyum'unki. Par, ölçü, zorluk DENEME (src/fener/deliklerTaslak.ts). Tur taslak olduğu için pul, yıldız
+// kaydı ve kilit ilerlemesi yok; yalnız kaldığı delik telefonda hatırlanır (turKaydi.ts). Geri tuşu ve ana ekran düğmesi
+// ana ekrana döner; ceza yok.
+
+// Hazır delik listesi (turKaydi.ts) taslaklarla aynı mı: geliştirmede uyarır.
+if (import.meta.env.DEV && TASLAK_DELIKLER.map((d) => d.no).join(',') !== FENER_HAZIR.join(',')) {
+  console.error('FENER_HAZIR (src/fener/turKaydi.ts) TASLAK_DELIKLER ile aynı değil');
+}
+
+const yildizlar = (adet: number, boy: number) =>
+  Array.from({ length: PUAN.yildizSayisi }, (_, i) => <YildizRozet key={i} renk={i < adet ? 'yesil' : 'bos'} boy={boy} />);
+
+export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; devam: FenerKaydi | null }) {
+  const [sira, setSira] = useState(() => (devam ? Math.min(devam.sira, FENER_HAZIR.length) : 0));
+  const [vuruslar, setVuruslar] = useState<number[]>(() => (devam ? [...devam.vuruslar] : FENER_HAZIR.map(() => 0)));
+  const [yildiz, setYildiz] = useState<number[]>(() => (devam ? [...devam.yildizlar] : FENER_HAZIR.map(() => 0)));
+  const [yeniden, setYeniden] = useState(0);
+  const [bilgi, setBilgi] = useState<OyunBilgisi | null>(null);
+  const [delikSonu, setDelikSonu] = useState(false);
+  const kontrolRef = useRef<OrbitControls | null>(null);
+  const turSonu = sira >= FENER_HAZIR.length;
+  const no = turSonu ? null : FENER_HAZIR[sira];
+  const d = no === null ? null : taslakDelik(no)!;
+
+  // Geri tuşu: delik ya da tur sonu → ana ekran (kaldığı delik kayıtlı).
+  useGeriTusu(anaEkran);
+
+  // Top deliğe girince kısa bir an sonra delik sonu kartı (top delikte görünsün).
+  useEffect(() => {
+    if (bilgi?.durum !== 'delikte' || delikSonu || turSonu || bilgi.no !== no) return;
+    const z = window.setTimeout(() => {
+      const v = vuruslar.map((x, i) => (i === sira ? bilgi.vurus : x));
+      const y = yildiz.map((x, i) => (i === sira ? bilgi.yildiz : x));
+      setVuruslar(v);
+      setYildiz(y);
+      setDelikSonu(true);
+      fenerKaydiYaz({ sira: sira + 1, vuruslar: v, yildizlar: y });
+    }, 900);
+    return () => window.clearTimeout(z);
+  }, [bilgi, delikSonu, turSonu, no, sira, vuruslar, yildiz]);
+
+  const sonraki = () => {
+    setDelikSonu(false);
+    setBilgi(null);
+    setSira((s) => s + 1);
+  };
+  const delikYeniden = () => {
+    setDelikSonu(false);
+    setBilgi(null);
+    setYeniden((n) => n + 1);
+  };
+  const bastan = () => {
+    fenerKaydiSil();
+    setVuruslar(FENER_HAZIR.map(() => 0));
+    setYildiz(FENER_HAZIR.map(() => 0));
+    setDelikSonu(false);
+    setBilgi(null);
+    setSira(0);
+    setYeniden((n) => n + 1);
+  };
+  // Tur bitti: kayıt silinir (bir sonraki "Başla" baştan açar).
+  useEffect(() => {
+    if (turSonu) fenerKaydiSil();
+  }, [turSonu]);
+
+  const toplam = vuruslar.reduce((a, b) => a + b, 0);
+  const toplamPar = FENER_HAZIR.reduce((a, n) => a + taslakDelik(n)!.par, 0);
+  const toplamYildiz = yildiz.reduce((a, b) => a + b, 0);
+
+  return (
+    <div className="fo-sayfa" data-deneme="fener-turu">
+      <FenerSahnesi gorunus="fener" sayac={0} oyna={no} yeniden={yeniden} bildir={setBilgi} kontrolRef={kontrolRef} />
+      {d && no !== null && (
+        <div className="fo-ust-kutu">
+          <header className="fo-ust">
+            <span className="fo-rozet">{m('fener.tur.rozet')}</span>
+            <strong data-deneme="fener-delik" data-no={no}>
+              {m('oyna.delik', no)} · {m(`fener.yer.${no}` as MetinAnahtari)}
+            </strong>
+            <small>
+              {m('fener.tur.sira', sira + 1, FENER_HAZIR.length)} · {m('fener.oyna.durum', bilgi?.no === no ? bilgi.vurus : 0, d.par, m(ZORLUK[d.zorluk]))}
+            </small>
+            {bilgi?.no === no && bilgi.guc != null ? (
+              <div className="fo-guc">
+                <i style={{ width: `${Math.round(bilgi.guc * 100)}%` }} />
+                <span>{bilgi.guc > 0 ? m('oyna.guc', Math.round(bilgi.guc * 100)) : m('oyna.iptal')}</span>
+              </div>
+            ) : bilgi?.no === no && bilgi.durum === 'disari' ? (
+              <em>{m('oyna.disari', 1)}</em>
+            ) : (
+              <em>{m(no === 18 ? 'fener.oyna.isikIpucu' : 'oyna.ipucu')}</em>
+            )}
+          </header>
+        </div>
+      )}
+      {!delikSonu && !turSonu && (
+        <nav className="fo-alt">
+          <button onClick={anaEkran} data-deneme="ana-ekran">
+            {m('oyna.anaEkran')}
+          </button>
+          <button onClick={delikYeniden} data-deneme="yeniden">
+            {m('oyna.yeniden')}
+          </button>
+        </nav>
+      )}
+
+      {delikSonu && no !== null && d && (
+        <div className="oy-perde">
+          <div className="oy-kart cift-cerceve" data-deneme="delik-sonu">
+            <Kurdele className="oy-kurdele">{m('oyna.delikBitti', no)}</Kurdele>
+            <div className="oy-kart-sayi">{vuruslar[sira]}</div>
+            <div className="oy-kart-alt">
+              {m('oyna.vurus')} · {m('fener.tur.par', d.par)}
+            </div>
+            <div className="oy-yildizlar" data-deneme="yildiz" data-adet={yildiz[sira]}>
+              {yildizlar(yildiz[sira], 34)}
+            </div>
+            <button type="button" className="hap" onClick={sonraki} data-deneme="sonraki">
+              {sira + 1 < FENER_HAZIR.length ? m('oyna.sonrakiNo', FENER_HAZIR[sira + 1]) : m('oyna.sonuclar')}
+            </button>
+            <div className="oy-kart-satir">
+              <button type="button" className="hap hap-cizgili hap-kucuk" onClick={delikYeniden}>
+                {m('oyna.yeniden')}
+              </button>
+              <button type="button" className="hap hap-cizgili hap-kucuk" onClick={anaEkran}>
+                <Simge ad="anaSayfa" boy={14} kalinlik={1.8} />
+                {m('oyna.anaEkran')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {turSonu && (
+        <div className="oy-perde">
+          <div className="oy-kart oy-skor cift-cerceve" data-deneme="tur-sonu">
+            <Kurdele className="oy-kurdele">{m('tur.fener.yer')}</Kurdele>
+            <div className="oy-kart-alt">{m('fener.tur.sonNotu', FENER_HAZIR.length, 18)}</div>
+            <table className="oy-tablo oy-tablo-sik">
+              <thead>
+                <tr>
+                  <th>{m('oyna.liste.delik')}</th>
+                  <th className="oy-tablo-orta">{m('oyna.liste.par')}</th>
+                  <th className="oy-tablo-orta">{m('oyna.vurus')}</th>
+                  <th className="oy-tablo-sag">{m('oyna.liste.yildiz')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {FENER_HAZIR.map((n, i) => (
+                  <tr key={n} data-deneme="liste-satir">
+                    <td>
+                      <div className="oy-tablo-delik">
+                        <b>{m('oyna.delik', n)}</b>
+                      </div>
+                      <div className="oy-tablo-yer">{m(`fener.yer.${n}` as MetinAnahtari)}</div>
+                    </td>
+                    <td className="oy-tablo-orta">{taslakDelik(n)!.par}</td>
+                    <td className="oy-tablo-orta oy-tablo-sayi">{vuruslar[i]}</td>
+                    <td className="oy-tablo-sag">
+                      <div className="oy-yildizlar oy-yildizlar-kucuk">{yildizlar(yildiz[i], 12)}</div>
+                    </td>
+                  </tr>
+                ))}
+                <tr className="oy-tablo-toplam">
+                  <td>{m('oyna.toplam')}</td>
+                  <td className="oy-tablo-orta">{toplamPar}</td>
+                  <td className="oy-tablo-orta oy-tablo-sayi" data-deneme="toplam">
+                    {toplam}
+                  </td>
+                  <td className="oy-tablo-sag">
+                    <YildizRozet renk="yesil" boy={13} className="oy-yildiz-toplam" />
+                    {m('oyna.yildizToplam', toplamYildiz, FENER_HAZIR.length * PUAN.yildizSayisi)}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div className="oy-skor-dugmeler">
+              <button type="button" className="hap" onClick={bastan}>
+                <Simge ad="oyna" boy={15} kalinlik={1.9} />
+                {m('oyna.bastan')}
+              </button>
+              <button type="button" className="hap hap-cizgili" onClick={anaEkran} data-deneme="tur-sonu-ana">
+                <Simge ad="anaSayfa" boy={15} kalinlik={1.8} />
+                {m('oyna.anaEkran')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

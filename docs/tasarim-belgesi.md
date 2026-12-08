@@ -38,6 +38,8 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **8 Aralık (Kemal; istek, Ajan Kolu iletti): oyun ana ekranla açılır, Stadyum ve Fener aynı ekrandan seçilir, geri tuşu oyunu
+  kapatmaz.** Uygulama 5.7 (öneri, `ajans/ana-ekran-turlar`). Fener turunun taslak oynanışı 3.4 "Adım 2'den sonra".
 - **7 Aralık (Kemal; kesin): Fener Adım 2'nin üç sorusu** (3.4 "Adım 2"). (1) **16'da iniş kısalır:** top merdivenden ≈ 8 sn'de insin
   (seçenek (b); önce ≈ 10 sn). Merdiven 2 turdan **bir buçuk tura** indi: 60 basamak yerine 45, basamağın açısı aynı (12°), yüksekliği
   ≈ 0,25 → ≈ 0,33 m (DENEME). Oyunun fiziğiyle ortanca iniş 10,5 → 8,3 sn; delik hâlâ iki vuruşta girer. (2) **18'de ışığın hızı ve geçidin
@@ -593,6 +595,15 @@ zamanı ileri saran deneme kancasıyla alındı, `?bot=1`); telefonda akıcılı
 ikinci vuruşta giren yol var. Aynı süreyi 60 basamağı 9°'ye sıkıştırmak da veriyordu (ortanca 8,3); basamağın biçimi değişmesin ve parça
 azalsın diye basamak sayısı azaltıldı. Görüntüler yenilendi (`docs/galeri/fener-oyna/` 7–9; eskiler `docs/galeri/eski/fener-16-iki-tur/`).
 (2) **18'de ışığın hızı ve geçidin süresi böyle kalır** (bir tur 8 sn, geçit 2,4 sn açık). (3) **1'in kamerası böyle kalır.**
+
+**Taslak tur (8 Aralık 2026; öneri, `ajans/ana-ekran-turlar`; Kemal'in isteği).** Ana ekran → Turlar'da Stadyum'un altında **Deniz Feneri ve
+Fener Burnu** kartı ("Taslak tur · par DENEME"): 18 kutu, hazır delikler (1, 6, 8, 14, 16, 18) dolu, öbürleri kesik çizgili ve "Yakında:
+2–5 · 7 · 9–13 · 15 · 17". "Başla" hazır delikleri sırayla oynatır; yapılmayanlar turda atlanır (Stadyum'un çizilmemiş deliklerindeki gibi).
+Sahne ve oynanış `?fenerOnizleme=1`'inki (`src/fener/FenerTuru.tsx` aynı sahneyi kullanır); önizleme sayfası değişmedi. Par ve zorluk
+taslak deliklerinki (2, 3, 4, 4, 2, 4; toplam 19; hepsi DENEME). Delik sonunda kart (vuruş, par, yıldız, "Sonraki delik"), sonda skor
+listesi. Taslak olduğu için **pul, tur kaydı ve kilit ilerlemesi yok**; yalnız kaldığı delik telefonda hatırlanır (`minigolf.fenerTaslakTur`;
+Turlar'da "Kaldığın yer", düğme "Devam et"). Turun asıl açılışı (adım 5, `TURLAR`'da `hazir: true`, 30 yıldız kilidi) değişmedi;
+taslak kart kilidin dışında (7. bölümde soru).
 
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
@@ -1284,6 +1295,18 @@ GitHub Pages'in sunucu günlüğü notu. Veri sorumlusu `[Kemal: veri sorumlusu]
   çizilenler, logo ve pullar "yapay zekâ ile üretildi"). Emeği geçenlerin adları `[Kemal: emeği geçenler]`. Yeni kaynak eklenince
   buraya da satır girer (`lisans.<n>`).
 
+### 5.7 Ana ekran, tur seçimi, geri tuşu (8 Aralık 2026; öneri, `ajans/ana-ekran-turlar`)
+
+Kemal (8 Aralık): "oyun açılınca doğrudan bir delikten başlıyor". **Neden:** KKM'deki oyun bağlantısı `…/minigolf/?oyna=1` idi
+(KKM `src/lib/depoBelgesi.ts`); `?oyna=1` ana ekranı atlayıp Stadyum turunu açıyordu. Adressiz açılış zaten ana ekrandı. **Şimdi**
+`?oyna=1` yalnız deneme botunda (`&bot=1`) turu açar; her açılış ana ekranla başlar. Ana ekrandaki tur kartı dokununca **Turlar**'a götürür
+("Tur seç"); Turlar'da Stadyum Turu ve Fener turu (taslak, 3.4) alt alta.
+**Geri tuşu** (Kemal'in kuralı; `src/menu/geriTusu.ts`): geri oyunu hiçbir zaman kapatmaz. Açık pencere ya da açık metin → kapanır;
+delik → ana ekran (tur kaydı yazılı, ceza yok); Delik seç, Turlar, Pullar, Ayarlar → ana ekran; Hakkında → Ayarlar; ana ekran → küçük
+"Çıkmak istiyor musun?" (Hayır / Evet). Hayır ya da yine geri pencereyi kapatır; Evet geri tuşunu tarayıcıya bırakır (önceki sayfa ya
+da telefonun uygulamayı kapatması). Oyun açıkken tarayıcının geçmişinde tek bir ara kayıt durur; geri onu alınca hemen yeniden konur,
+art arda hızlı geri de oyundan çıkmaz.
+
 ## 6. Teknik, kapsam ve ilk sürüm
 
 ### 6.1 Teknik
@@ -1874,6 +1897,10 @@ kamera ve güç PR'ında geliyor.
 
 Kemal'in kararını bekleyenler.
 
+- **Fener taslak turu ve kilit** (3.4 "Taslak tur", öneri, önerilen ilk sırada): (a) taslak kart Stadyum'un 30 yıldız kilidinin dışında
+  kalsın, turun asıl açılışında (adım 5) kilit gelsin; (b) taslak kart da kilitli olsun, yalnız gizli deneme anahtarıyla açılsın.
+- **KKM'deki oyun bağlantısı** (5.7): KKM `src/lib/depoBelgesi.ts`'te `…/minigolf/?oyna=1`. Oyun artık bu adresi de ana ekranla açıyor;
+  KKM'de adresin `…/minigolf/` yapılması ayrı küçük iş (KKM'ye Kod Geliştiricisi yazar). (a) düzeltilsin; (b) kalsın.
 - ~~Yeni oynanan deliklerin par'ı~~ Cevaplandı (Kemal, 1 Aralık; PR #19'un soruları): **(a) kural kalsın**: kolay 2, orta 3, zor 4
   (2 → 3, 4 → 4, 5 → 2, 6 → 3, 8 → 4, 9 → 2, 10 → 3, 11 → 3, 12 → 2, 13 → 4, 14 → 4, 15 → 3, 16 → 4, 17 → 3, 18 → 4). Seçilmeyen: (b) delik
   delik. Oyunda par'ın yanındaki "deneme" işareti bu PR'da duruyor (Kems'e iletildi: onaylandığı için kalkabilir, ayrı küçük iş).

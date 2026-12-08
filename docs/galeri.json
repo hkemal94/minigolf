@@ -4087,6 +4087,60 @@
       "durum": "taslak",
       "yol": "docs/ekranlar/cikis-gizlilik-html-390x844.png",
       "not": "öneri, ajans/cikis-hazirligi; tarayıcıda telefon boyunda alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Ana ekran ve turlar (8 Aralık)",
+      "baslik": "Ana ekran · her açılış buradan (KKM'deki ?oyna=1 bağlantısı dahil); tur kartında \"Tur seç\"",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ana-ekran-390x844.png",
+      "not": "öneri, ajans/ana-ekran-turlar; tarayıcıda telefon boyunda (390 × 844) derlenmiş oyundan alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Ana ekran ve turlar (8 Aralık)",
+      "baslik": "Turlar · Stadyum Turu ve Deniz Feneri ve Fener Burnu (taslak tur): hazır delikler dolu, öbürleri \"yakında\"",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ana-ekran-turlar-390x844.png",
+      "not": "öneri, ajans/ana-ekran-turlar; tarayıcıda telefon boyunda (390 × 844) derlenmiş oyundan alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Ana ekran ve turlar (8 Aralık)",
+      "baslik": "Ana ekranda geri tuşu · \"Çıkmak istiyor musun?\"",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ana-ekran-cikis-sorusu-390x844.png",
+      "not": "öneri, ajans/ana-ekran-turlar; tarayıcıda telefon boyunda (390 × 844) derlenmiş oyundan alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Ana ekran ve turlar (8 Aralık)",
+      "baslik": "Fener turu (taslak) · Delik 1, turun ilk deliği (1 / 6)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ana-ekran-fener-delik-1-390x844.jpg",
+      "not": "öneri, ajans/ana-ekran-turlar; tarayıcıda telefon boyunda (390 × 844) derlenmiş oyundan alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Ana ekran ve turlar (8 Aralık)",
+      "baslik": "Fener turu (taslak) · Delik 1 tamam: \"Sonraki delik: 6\" (bot vuruşu)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ana-ekran-fener-delik-sonu-390x844.jpg",
+      "not": "öneri, ajans/ana-ekran-turlar; tarayıcıda telefon boyunda (390 × 844) derlenmiş oyundan alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Ana ekran ve turlar (8 Aralık)",
+      "baslik": "Fener turu (taslak) · sıradaki hazır delik: 6 (2 / 6)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ana-ekran-fener-delik-6-390x844.jpg",
+      "not": "öneri, ajans/ana-ekran-turlar; tarayıcıda telefon boyunda (390 × 844) derlenmiş oyundan alındı, gerçek telefonda denenmedi."
     }
   ]
 }
