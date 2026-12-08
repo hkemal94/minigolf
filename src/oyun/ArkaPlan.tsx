@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { meshoptBagla } from '../sahne/meshopt';
 import { CanvasTexture, Mesh, MeshLambertMaterial, SRGBColorSpace, type Object3D } from 'three';
 import { ARKA_PLAN } from './ayarlar';
 
@@ -27,9 +27,7 @@ function gokDokusu(): CanvasTexture {
 }
 
 export function ArkaPlan({ dusuk }: { dusuk: () => boolean }) {
-  const gltf = useLoader(GLTFLoader, ARKA_MODELI, (y) => {
-    (y as GLTFLoader).setMeshoptDecoder(MeshoptDecoder);
-  });
+  const gltf = useLoader(GLTFLoader, ARKA_MODELI, meshoptBagla);
   const { scene } = useThree();
   const gok = useMemo(gokDokusu, []);
   useEffect(() => {
