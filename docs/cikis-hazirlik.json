@@ -52,7 +52,7 @@
      "id": "muzik",
      "ad": "Müzik",
      "durum": "yarim",
-     "not": "Altyapı var (src/ses/ses.ts müzik kanalı, döngü, seviye; Ayarlar → Ses → Müzik) ama müzik dosyası yok (MUZIK_DOSYALARI boş, DENEME); oyun sessiz. Kaynak Kemal'in kararı"
+     "not": "Altyapı var (src/ses/ses.ts müzik kanalı, döngü, seviye; Ayarlar → Ses → Müzik) ama müzik dosyası yok (MUZIK_DOSYALARI boş, DENEME). Ortam sesi var (müzik değil; 8 Aralık, src/ses/ortam.ts: Stadyum ve Fener karışımları, ayrı anahtar ve seviye). Müzik kaynağı Kemal'in kararı"
     },
     {
      "id": "dokunmaSesi",
@@ -70,13 +70,13 @@
      "id": "ayarMuzikEfektAyri",
      "ad": "Müzik ve efekt ayrı aç-kapa",
      "durum": "var",
-     "not": "Ayarlar → Ses: Müzik ve Efektler ayrı anahtar, modüle bağlı; kapalı kanal hiçbir şey çalmaz. Telefonda hatırlanır (minigolf.ses). Ses dosyası yokken \"Sesler yakında\" notu görünür"
+     "not": "Ayarlar → Ses: Müzik, Efektler ve Ortam sesi ayrı anahtar, modüle bağlı; kapalı kanal hiçbir şey çalmaz. Ortam sesinin kendi seviyesi var (varsayılan %35). Telefonda hatırlanır (minigolf.ses). Efekt ve müzik dosyası yokken \"Efekt sesleri ve müzik yakında; şimdilik yalnız ortam sesi var\" notu görünür"
     },
     {
      "id": "sesSeviyesi",
      "ad": "Ses seviyesi",
      "durum": "var",
-     "not": "Ayarlar → Ses → Ses seviyesi (0-100, iki kanala ortak; varsayılan en yüksek); 0'da ya da iki kanal kapalıyken hiçbir şey çalmaz. Ses dosyası yokken duyulur etkisi yok"
+     "not": "Ayarlar → Ses → Ses seviyesi (0-100, bütün kanallara ortak; varsayılan en yüksek); 0'da ya da bütün kanallar kapalıyken hiçbir şey çalmaz. Ortam sesinde duyulur (ortak seviye × ortam seviyesi)"
     }
    ]
   },

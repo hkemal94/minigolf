@@ -5,6 +5,20 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Ortam sesi (8 Aralık 2026; öneri, `ajans/ortam-sesi`)
+
+Kemal (8 Aralık; Ajan Kolu iletti): ortam sesi oyuna girer; Stadyum'da döngü kısa, kuşlar hep aynı çalıyordu. **Ekranda (kulakta):**
+delik yüklenince turun ortamı yumuşakça girer. Stadyum: hafif rüzgâr, çok kısık uzak kalabalık; arada kuş, yaprak, çocuk, köpek,
+kedi. Fener (bütün hazır delikler, 5, 9, 12 dahil): kıyı dalgası, açık alanda rüzgâr, cırcır; arada martı, kedi, köpek. Kuşlar artık
+sabit döngüde değil: 6 ayrı kesit, rastgele aralıkla, art arda aynısı gelmez. Ana ekran ve menüler sessiz. Ayarlar → Ses'e
+"Ortam sesi" anahtarı ve "Ortam seviyesi" geldi (varsayılan açık, %35); "Sesler yakında" notu "Efekt sesleri ve müzik yakında;
+şimdilik yalnız ortam sesi var" oldu. Hakkında → Lisanslar'a ortam sesleri satırı. Ayrıntı belge 5.1.1.
+**Denendi:** `npm run build` temiz; tarayıcı botu (390 × 844) ana ekran → Turlar → Stadyum ve Fener'de 3'er dakikalık dinlemeyi
+hızlandırarak çalıştırdı: aralıklar, art arda aynı kesit olmaması, aynı anda en çok 2 seyrek ses, ±3 dB / ±0,6 / ±%4 günlükten
+doğrulandı; geri tuşu ortamı susturdu; Ayarlar'da kapat-aç ve kapalıyken turda ses başlamaması; sekme arka plana gidince durması.
+**Denenmedi:** kulakla dinleme (bot ses duyamaz), gerçek telefon (iPhone ilk dokunuş, sessiz anahtar). **Kemal'den:** telefonda
+dinleyip seviye ve aralıklar; müzik kararı ayrı.
+
 ## Fener turu · plan ve adım 3: 5, 9, 12 oynanabilir taslak (8 Aralık 2026; öneri, `ajans/fener-plan-5-9-12`)
 
 Kemal (8 Aralık): Fener Turu planı ve ilk taslak delikler. **Plan:** kalan 12 deliğin kuşbakışı krokileri ve genel harita

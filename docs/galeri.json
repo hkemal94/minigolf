@@ -4189,6 +4189,15 @@
     },
     {
       "bolum": "oyun",
+      "grup": "Ortam sesi (8 Aralık)",
+      "baslik": "Ayarlar · Ses: Ortam sesi anahtarı ve Ortam seviyesi (varsayılan açık, %35)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ortam-sesi-ayarlar-390x844.png",
+      "not": "öneri, ajans/ortam-sesi; tarayıcıda telefon boyunda alındı, gerçek telefonda denenmedi. Ses kulakla dinlenmedi."
+    },
+    {
+      "bolum": "oyun",
       "grup": "Çıkışa hazırlık (8 Aralık)",
       "baslik": "Ayarlar · gruplu: Oynanış, Ses, Titreşim, Görünüm (üst)",
       "tarih": "2026-12-08",

@@ -52,5 +52,31 @@ Yazılım kütüphaneleri (React, Three.js, React Three Fiber, Vite, TypeScript)
 lisanslıdır. 8 Aralık 2026'dan beri oyunun içinde de görünürler: Ayarlar → Hakkında → Lisanslar ve emeği geçenler (bu dosyadan
 kısa liste; yazılar `src/metinler/tr.json` ve `en.json` → `lisans.<n>`). Bu dosyaya yeni kaynak girince oradaki listeye de satır eklenir.
 
-Ses (8 Aralık 2026): ses ve titreşim altyapısı geldi (`src/ses/ses.ts`) ama **ses dosyası yok**; oyun sessiz. Ses eklenince kaynağı
-Kemal'e sorulur ve buraya yazılır. Hukuki sayfalar (`public/gizlilik.html`, `kosullar.html`, `kvkk.html`) dış kaynak kullanmaz.
+Ses (8 Aralık 2026): ses ve titreşim altyapısı geldi (`src/ses/ses.ts`); **efekt ve müzik dosyası yok**. Ses eklenince kaynağı
+Kemal'e sorulur ve buraya yazılır. Ortam sesi aşağıda. Hukuki sayfalar (`public/gizlilik.html`, `kosullar.html`, `kvkk.html`) dış kaynak kullanmaz.
+
+## Ortam sesleri (`public/sesler/ortam/`; 8 Aralık 2026, öneri `ajans/ortam-sesi`)
+
+Kemal 8 Aralık'ta adayları dinledi ve onayladı ("çok beğendi"; Ajan Kolu iletti). Hepsi **OpenGameArt**'tan, **CC0 1.0** (kamu malı;
+ticari kullanım serbest, ad yazma zorunluluğu yok; yazarlar yine de Hakkında → Lisanslar ve emeği geçenler'de). Lisans sayfaları
+8 Aralık 2026'da okundu. Oyundaki hâli: kısaltıldı, tek kanala indirildi (32 kHz), seviyesi ayarlandı; "uzak" seslere tiz kısma;
+zemin dosyalarının uçları çapraz geçişle bağlandı. Her ses iki biçimde: `.ogg` (Vorbis) ve `.mp3`; tarayıcı birini indirir.
+İşleme betiği Kems-Ajans geçici klasöründe (`ortam_isle.py`); indirilen asıl dosyalar depoya girmedi.
+
+| Dosya (oyunda, `.ogg` / `.mp3`) | Ne | Kaynak | Yazar | Lisans |
+|---|---|---|---|---|
+| `ruzgar-hafif-a`, `ruzgar-hafif-b` | hafif rüzgâr (Stadyum zemini) | [Mild Wind Background Noise](https://opengameart.org/content/mild-wind-background-noise) | Bashar3A | CC0 1.0 |
+| `kalabalik-uzak-a`, `kalabalik-uzak-b` | uzaktan boğuk kalabalık (Stadyum, çok kısık) | [Crowd Shouting/Speaking Ambience](https://opengameart.org/content/crowd-shoutingspeaking-ambience) | StarNinjas | CC0 1.0 |
+| `dalga-kiyi-a`, `dalga-kiyi-b` | kıyıya vuran küçük dalgalar (Fener zemini) | [Sea and river wave sounds](https://opengameart.org/content/sea-and-river-wave-sounds) | RandomMind | CC0 1.0 |
+| `ruzgar-acik-alan-a`, `ruzgar-acik-alan-b` | açık alanda rüzgâr (Fener zemini) | [Park ambiences](https://opengameart.org/content/park-ambiences) | Thimras | CC0 1.0 |
+| `circir-aksam-a`, `circir-aksam-b` | akşam cırcır böcekleri (Fener zemini) | [Crickets Ambient Noise](https://opengameart.org/content/crickets-ambient-noise-loopable) | Wolfgang_ | CC0 1.0 |
+| `kus-1` … `kus-6` | kısa kuş cıvıltıları (Stadyum, seyrek) | [Ambient Bird Sounds](https://opengameart.org/content/ambient-bird-sounds) | isaiah658 | CC0 1.0 |
+| `yaprak-1` … `yaprak-3` | yaprak hışırtısı (Stadyum, seyrek) | [20 Rustles of dry leaves](https://opengameart.org/content/20-rustles-dry-leaves) | qubodup | CC0 1.0 |
+| `cocuk-1` … `cocuk-3` | uzaktan çocuk sesleri (Stadyum, seyrek) | [Children voices](https://opengameart.org/content/children-voices) | Yaroslav_Novikov | CC0 1.0 |
+| `kopek-1`, `kopek-2` | uzaktan köpek havlaması (iki tur, seyrek) | [Dog barking mono](https://opengameart.org/content/dog-barking-mono) | HaelDB | CC0 1.0 (sayfada OGA-BY 3.0 ile çift lisans; CC0 seçildi) |
+| `kedi-1`, `kedi-3` | kedi miyavlaması (iki tur, seyrek) | [Cat Purr & Meow](https://opengameart.org/content/cat-purr-meow) | Kerzoven | CC0 1.0 |
+| `kedi-2` | kısa miyav (iki tur, seyrek) | [Meow](https://opengameart.org/content/meow) | IgnasD | CC0 1.0 |
+| `marti-1` … `marti-4` | martı çığlıkları (Fener, seyrek) | [Solo Seagull Sound Effects](https://opengameart.org/content/solo-seagull-sound-effects) | Rango Mango | CC0 1.0 |
+
+31 ses × 2 biçim = 62 dosya, toplam 1,73 MB (OGG 0,84 MB, MP3 0,89 MB); en büyüğü 99 KB. Traktör sesi (Wikimedia Commons, CC BY 4.0,
+atıf ister) inmedi; gelirse buraya atıfla yazılır.

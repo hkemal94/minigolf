@@ -9,6 +9,7 @@ import { AyarSecenekleri } from './AyarSecenekleri';
 import { halkaOku, halkaYaz, kolayOku, kolayYaz } from './oyuncuAyarlari';
 import { vur, yeniTop } from './fizik';
 import { deligeGirdi, efekt } from '../ses/ses';
+import { useOrtamSesi } from '../ses/ortam';
 import { vurusHizi } from './tahmin';
 import { KucukPlan, planNoktasi } from './KucukPlan';
 import { OyunSahnesi, delikYonu, ekranNoktasi, yeniDurum, yerNoktasi, type Durum, type Olay } from './Sahne';
@@ -32,7 +33,7 @@ import './oyun.css';
 // OYNANABİLİR PROTOTİP (Kemal, 19 Kasım 2026: telefonda denenecek ilk oynanış). Ana ekrandan açılır
 // (29 Kasım 2026: "Oyna" turu baştan, delik listesi tek delik); ?oyna=1&bot=1 (yalnız deneme botu) doğrudan turu açar.
 // Delikler: yeni dille çizimi biten delikler (dunya.ts → OYNANABILIR). Değerler DENEME (ayarlar.ts).
-// Ekrandaki her yazı src/metinler'den; ses yok.
+// Ekrandaki her yazı src/metinler'den; ses: ortam sesi (src/ses/ortam.ts), efekt dosyası henüz yok.
 // Marka kiti (1 Aralık 2026): göstergeler, delik sonu ve tur sonu (skor kartı) kitin diliyle; oynanış değişmedi.
 
 type Asama = 'oyun' | 'kutlama' | 'delikSonu' | 'turSonu';
@@ -106,6 +107,8 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
   // küçük ayar menüsü açıksa önce o kapanır. Oynanışa dokunmaz.
   useGeriTusu(anaEkran);
   useGeriTusu(() => setAyarAcik(false), ayarAcik);
+  // Ortam sesi (8 Aralık 2026; src/ses/ortam.ts): delik yüklenince yumuşakça girer, tur boyunca sürer, ana ekrana dönünce susar.
+  useOrtamSesi(yuklendi && turKimlik === 'stadyum' ? 'stadyum' : null);
 
   const no = OYUN_SIRASI[sira];
   // Her delik (ve her "yeniden") için yeni bir oyun hâli.
