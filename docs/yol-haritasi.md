@@ -5,6 +5,13 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Destek e-postası (8 Aralık 2026; öneri, `ajans/destek-eposta`)
+
+Kemal (8 Aralık soru turu): "Şimdilik benim şahsi mailimi kullan". **Ekranda:** Ayarlar → Hakkında → Destek e-postası satırında Kemal'in
+kişisel adresi; dokununca telefonun e-posta uygulaması açılır. Gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda ve herkese açık
+sayfalarda, Türkçe ve İngilizce) aynı adres. Veri sorumlusu yine `[Kemal: …]`; derleme denetimi destek adresinden başka e-postaya izin vermez.
+Görüntü `docs/ekranlar/destek-eposta-hakkinda-390x844.png`. **Denendi:** `npm run build` temiz; tarayıcıda 390 × 844. **Denenmedi:** gerçek telefon.
+
 ## Fener turu · adım 4: 2, 3, 4 oynanabilir taslak (8 Aralık 2026 gece; öneri, `ajans/fener-2-3-4`)
 
 Kemal (8 Aralık soru turu): "Minigolf: 3. tur planıyla paralel"; Fener'in kalan delikleri ilerler (3. turun yeri ayrı iş, Kemal Onay

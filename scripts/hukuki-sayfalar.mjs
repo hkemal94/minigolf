@@ -86,10 +86,14 @@ for (const s of SAYFALAR) {
     console.log(`yazıldı: public/${s}.html`);
   }
 }
-// Veri sorumlusu ve destek e-postası uydurulmasın: Kemal yer tutucusu kalmalı, metinlerde e-posta adresi olmamalı.
+// Veri sorumlusu uydurulmasın: Kemal yer tutucusu kalmalı. Destek e-postası Kemal'in verdiği adres (8 Aralık 2026);
+// metinlerde ondan başka e-posta adresi olmamalı, Türkçe ile İngilizcede aynı olmalı.
+if (TR['hakkinda.destekAdres'] !== EN['hakkinda.destekAdres']) farkli.push('destek e-postası Türkçe ile İngilizcede farklı');
 for (const d of [TR, EN]) {
-  if (!/^\[Kemal: /.test(d['hukuk.kvkk.1.m']) || !/^\[Kemal: /.test(d['hakkinda.destekAdres'])) farkli.push('veri sorumlusu / destek e-postası Kemal yer tutucusu değil');
-  if (/[a-z0-9._-]+@[a-z0-9-]+\.[a-z]/i.test(JSON.stringify(d))) farkli.push('metinlerde e-posta adresi var (Kemal onaylamadan yazılmaz)');
+  if (!/^\[Kemal: /.test(d['hukuk.kvkk.1.m'])) farkli.push('veri sorumlusu Kemal yer tutucusu değil');
+  const adresler = new Set(JSON.stringify(d).match(/[a-z0-9._-]+@[a-z0-9-]+\.[a-z]+/gi) ?? []);
+  adresler.delete(d['hakkinda.destekAdres']);
+  if (adresler.size) farkli.push('metinlerde destek e-postasından başka e-posta adresi var (Kemal onaylamadan yazılmaz)');
 }
 if (farkli.length) {
   console.error('Hukuki sayfa denetimi geçmedi ("npm run hukuk" sayfaları yeniden yazar):');

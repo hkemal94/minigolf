@@ -4352,6 +4352,15 @@
     {
       "bolum": "oyun",
       "grup": "Çıkışa hazırlık (8 Aralık)",
+      "baslik": "Hakkında · destek e-postası yazıldı",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/destek-eposta-hakkinda-390x844.png",
+      "not": "öneri, ajans/destek-eposta; tarayıcıda telefon boyunda alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Çıkışa hazırlık (8 Aralık)",
       "baslik": "Hakkında · Gizlilik politikası açık (TASLAK · hukuki kontrol bekliyor)",
       "tarih": "2026-12-08",
       "durum": "taslak",
