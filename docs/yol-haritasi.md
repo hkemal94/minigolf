@@ -5,6 +5,16 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Fener turu · plan ve adım 3: 5, 9, 12 oynanabilir taslak (8 Aralık 2026; öneri, `ajans/fener-plan-5-9-12`)
+
+Kemal (8 Aralık): Fener Turu planı ve ilk taslak delikler. **Plan:** kalan 12 deliğin kuşbakışı krokileri ve genel harita
+(`docs/galeri/fener-plan/`, galeride "Fener turu planı"), yazısı `docs/plan/fener-turu-plani.md` (Oyun Tasarımcısı taslağı; Kemal onayında).
+**Ekranda:** `?fenerOnizleme=1` altında yeni düğmeler "Oyna: 5", "Oyna: 9", "Oyna: 12": iki taş set (5 düz, kuru taş duvarlı; 9 ucu yarım daire,
+kavisli duvarlı) ve bekçi evinin önü (12). Her yeşilde tek bayrak, deliğin içinde. Ölçü ve par DENEME. Fener'in hazır delikleri: 1, 5, 6, 8, 9, 12, 14, 16, 18; Turlar'daki taslak Fener kartı da bunları gösterir ("Yakında: 2–4 · 7 · 10–11 · 13 · 15 · 17"), "Başla" 5, 9 ve 12'yi de sırasıyla oynatır.
+**Denendi:** `npm run build` temiz; tarayıcıda 390 × 844 bot üçünü fareyle baştan sona oynadı (5 ve 9 bir, 12 iki vuruş); görüntüler
+`docs/galeri/fener-oyna/` 16–21. Ana ekran → Turlar → Fener → Başla: 1 delikte, "Sonraki delik" 5'i açtı (`docs/ekranlar/ana-ekran-fener-*`). **Denenmedi:** gerçek telefon. **Kemal'den:** planın üç sorusu (belge 7. bölüm: 15'in kolu, 7'nin biçimi, sıradaki delikler).
+**Sıradaki:** planın sırasıyla 2 ve 3, sonra 10 ve 13.
+
 ## Ana ekranla açılış, Stadyum ve Fener aynı ekrandan, geri tuşu (8 Aralık 2026; öneri, `ajans/ana-ekran-turlar`)
 
 Kemal (8 Aralık): "oyun doğrudan bir delikten başlıyor"; Stadyum ve Fener aynı ekrandan seçilsin; geri tuşu oyunu kapatmasın.
@@ -55,7 +65,7 @@ basamaklar biraz daha yüksek; DENEME). Top basamak basamak dönerek daha çabuk
 (önce 10,5); tek vuruşta giren yok, alt sahanlıktan ikinci vuruşla giren yol var (beş yerin beşinde). Tarayıcıda 390 × 844: üst sahanlık, iniş,
 alt sahanlık görüntüleri `docs/galeri/fener-oyna/` 7–9 (eskileri "Eski sürümler"de). **Denenmedi:** gerçek telefon; parmakla baştan sona oynamak.
 Belge 3.4 "Adım 2" ve 7. bölüm (üç soru kapandı).
-**Sıradaki:** kalan Fener delikleri (2–5, 7, 9–13, 15, 17).
+**Sıradaki:** kalan Fener delikleri (2–5, 7, 9–13, 15, 17). ~~5, 9, 12~~ 8 Aralık'ta yapıldı (yukarıda).
 
 ## Fener turu · adım 2: 1, 16 ve 18 oynanabilir taslak; tur akşam (6 Aralık 2026; öneri, `ajans/fener-delikler-2`)
 

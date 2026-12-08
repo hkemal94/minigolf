@@ -2,7 +2,7 @@
 
 // Oynanabilir taslağı olan delikler, tur sırasıyla. src/fener/deliklerTaslak.ts → TASLAK_DELIKLER ile aynı olmalı
 // (yeni taslak delik eklenince buraya da yazılır; geliştirmede FenerTuru.tsx uyuşmazlığı uyarır). Öbürleri "yakında".
-export const FENER_HAZIR: readonly number[] = [1, 6, 8, 14, 16, 18];
+export const FENER_HAZIR: readonly number[] = [1, 5, 6, 8, 9, 12, 14, 16, 18];
 export const FENER_DELIK_SAYISI = 18;
 
 // Kaldığı yer: sıradaki deliğin sırası ve biten deliklerin vuruşu, yıldızı. Yarım delik saklanmaz (o delik baştan açılır).

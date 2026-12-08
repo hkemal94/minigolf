@@ -2,6 +2,7 @@
 // Adım 1 (5 Aralık akşam): planın yapım adımı 1'deki üç örnek (yokuş ve kuru ot, deniz, galeri); turun yeni sırasında 8, 6 ve 14.
 // Adım 2 (6 Aralık): 1 (kulenin kapısı, turun açılışı), 16 (kulenin içindeki dönen merdiven) ve 18 (final, burnun tepesi: fenerin
 // dönen ışığına bağlı açılıp kapanan geçit; tur akşam geçer).
+// Adım 3 (8 Aralık): üç nefes deliği 5 (alt taş set), 9 (üst taş set) ve 12 (bekçi evinin önü); plan docs/plan/fener-turu-plani.md.
 // Fizik Stadyum'unkiyle aynı (src/oyun/fizik.ts): kutular, delik, aynı top ve vuruş. Her delik kendi yerel ekseninde kurulur
 // (başlangıç (0, 0, 0) yakını, pist -z yönünde), sonra arazinin üstüne taşınıp çevrilir. Ad yok.
 // BÜTÜN ölçüler, eğimler, yavaşlamalar, par ve zorluk DENEME (Kemal onaylamadı).
@@ -30,6 +31,10 @@ export const FENER_FIZIK = {
   // düşer (eğim yavaşlamadan büyük olmalı: 0,12 × 9,81 = 1,18 > 0,4). Eğim DENEME.
   basamakSekme: 0.3,
   basamakEgim: 0.12,
+  // 5 ve 9 · Taş setin kuru taş duvarı (pistin arka kenarı): yüksekliği, kalınlığı ve sekmesi (Adım 3, 8 Aralık; kaynak yok).
+  setDuvarYukseklik: 0.3,
+  setDuvarKalinlik: 0.12,
+  setDuvarSekme: 0.5,
 } as const;
 
 // DENEME · 16 · Dönen (helezon) merdiven (Kemal, 6 Aralık: merdiven dönen). Ölçüler kulenin modelinden: kulenin dış yarıçapı
@@ -485,6 +490,126 @@ function delik18(): TaslakDelik {
   return { no: 18, par: 4, zorluk: 'enZor', dunya, parcalar, baslangic: [0.15, R, 0], ...yer, kamera: [1.0, 3.6, 4.6], bakis: [0, 0, -3.4], kapak: durum };
 }
 
-// Düğmelerin sırası deliğin numarasıyla.
-export const TASLAK_DELIKLER: TaslakDelik[] = [delik1(), delik6(), delik8(), delik14(), delik16(), delik18()];
+// ---------- Adım 3 (8 Aralık): üç nefes deliği 5, 9, 12 (Oyun Tasarımcısı'nın planı, docs/plan/fener-turu-plani.md) ----------
+// Üçü de kısa, düz, toprak pist; yeni engel öğretmez. Bayrak kuralı (Kemal): her yeşilde tek delik, tek bayrak, bayrak deliğin içinde.
+// Ölçü, par, zorluk, duvarın yüksekliği ve sekmesi DENEME.
+
+// Setin kuru taş duvarı (görünüşü taş): a'dan b'ye, zemin üstü y.
+const setDuvari = (a: [number, number], b: [number, number], y: number): Parca => ({
+  kutu: duvar(a, b, y, y + FENER_FIZIK.setDuvarYukseklik, FENER_FIZIK.setDuvarKalinlik, FENER_FIZIK.setDuvarSekme, FIZIK.duvarSurtunme),
+  gorunus: 'tas',
+});
+
+// ---------- 5 · Yamaç: alt taş set (kolay, par 2; nefes) ----------
+// Kısa, düz toprak pist setin düzlüğünde; arka kenarı setin kuru taş duvarı (pistten biraz geniş). Engel yok. Pist denize doğru
+// (batı-güneybatı) uzanır, duvar setin denize bakan yanında. Yer: DUZLUKLER[0].
+function delik5(): TaslakDelik {
+  const en = 1.2; // DENEME
+  const boy = 4.5; // DENEME
+  const x0 = -en / 2;
+  const x1 = en / 2;
+  const z1 = 0.5;
+  const z0 = z1 - boy;
+  const t = FENER_FIZIK.setDuvarKalinlik;
+  const delik = { x: 0, y: 0, z: z0 + 0.8, yaricap: 0.054, derinlik: FIZIK.delikDerinlik }; // DENEME: duvardan 0,8 m
+  const toprak = surt(FENER_FIZIK.toprakYavaslama);
+  const parcalar: Parca[] = [
+    { kutu: kutu(x0, x1, z0, z1, -0.3, 0, FENER_FIZIK.toprakZeminSekme, toprak, true), gorunus: 'toprak' },
+    kenar([x0, z1], [x1, z1], 0),
+    kenar([x0, z1], [x0, z0], 0),
+    kenar([x1, z1], [x1, z0], 0),
+    // Arka kenar: setin duvarı; iç yüzü pistin ucunda, iki yandan 0,4 m taşar (DENEME).
+    setDuvari([x0 - 0.4, z0 - t / 2], [x1 + 0.4, z0 - t / 2], -0.05),
+  ];
+  const dunya: Dunya = {
+    kutular: parcalar.map((p) => p.kutu),
+    delik,
+    topYaricap: R,
+    icerde: (x, y, z) => y > -0.3 && x > x0 - 0.6 && x < x1 + 0.6 && z > z0 - 0.6 && z < z1 + 0.6,
+    pistte: (x, y, z) => y > -0.05 && x >= x0 && x <= x1 && z >= z0 && z <= z1,
+  };
+  const aci = yoneAci(-6, 5); // haritadaki kaba çizginin doğrultusu: denize doğru
+  const yer = yerlestir(0, 0, (z0 + z1) / 2, aci, 0.05);
+  return { no: 5, par: 2, zorluk: 'kolay', dunya, parcalar, baslangic: [0, R, 0], ...yer, kamera: [0.9, 3.0, 3.8], bakis: [0, 0, -2.2] };
+}
+
+// ---------- 9 · Yamaç: üst taş set (kolay, par 2; nefes) ----------
+// Kısa toprak pist; ucu yarım daire, arkası setin kavisli kuru taş duvarı. Fazla güçle giden top yay boyunca sekip ortaya döner.
+// 5'ten farkı arka kenarın biçimi. Kavisli duvar 16'daki kulenin duvarı gibi kısa duvar parçalarından. Yer: DUZLUKLER[1].
+function delik9(): TaslakDelik {
+  const en = 1.3; // DENEME
+  const r = en / 2;
+  const x0 = -r;
+  const x1 = r;
+  const z1 = 0.5;
+  const zA = -4.5; // yarım dairenin merkezi (düz bölümün sonu); pistin boyu z1 − zA + r ≈ 5,65 m (DENEME)
+  const t = FENER_FIZIK.setDuvarKalinlik;
+  const delik = { x: 0, y: 0, z: zA + 0.2, yaricap: 0.054, derinlik: FIZIK.delikDerinlik }; // DENEME: yayın merkezinden 0,2 m önde
+  const toprak = surt(FENER_FIZIK.toprakYavaslama);
+  const ts = FENER_FIZIK.toprakZeminSekme;
+  const parcalar: Parca[] = [
+    // Fizikte tek kare döşeme (görünmez; yayın köşeleri duvarın dışında kalır), çizimde düz bölüm ve yarım daire.
+    { kutu: kutu(x0, x1, zA - r - 0.1, z1, -0.3, 0, ts, toprak, true), gorunus: 'gizli' },
+    { kutu: kutu(x0, x1, zA, z1, -0.3, 0, ts, toprak), gorunus: 'toprak', yalnizCizim: true },
+    { kutu: silindir(0, zA, r, -0.3, -0.002, ts, toprak), gorunus: 'toprak', yalnizCizim: true },
+    kenar([x0, z1], [x1, z1], 0),
+    kenar([x0, z1], [x0, zA], 0),
+    kenar([x1, z1], [x1, zA], 0),
+  ];
+  // Kavisli duvar: iç yüzü kenarların iç yüzüyle aynı hizada (top ek yerinde takılmasın).
+  const parca = 12;
+  const ic = r - BE / 2;
+  const rd = (ic + t / 2) / Math.cos(Math.PI / (2 * parca));
+  for (let i = 0; i < parca; i++) {
+    const a = Math.PI + (Math.PI * i) / parca;
+    const b = Math.PI + (Math.PI * (i + 1)) / parca;
+    parcalar.push(setDuvari([rd * Math.cos(a), zA + rd * Math.sin(a)], [rd * Math.cos(b), zA + rd * Math.sin(b)], -0.05));
+  }
+  const dunya: Dunya = {
+    kutular: parcalar.filter((p) => !p.yalnizCizim).map((p) => p.kutu),
+    delik,
+    topYaricap: R,
+    icerde: (x, y, z) => y > -0.3 && x > x0 - 0.6 && x < x1 + 0.6 && z > zA - r - 0.6 && z < z1 + 0.6,
+    pistte: (x, y, z) => y > -0.05 && x >= x0 && x <= x1 && z >= zA - r && z <= z1,
+  };
+  const aci = yoneAci(-7, -7); // haritadaki kaba çizginin doğrultusu: denize doğru (kuzeybatı)
+  const yer = yerlestir(1, 0, (zA - r + z1) / 2, aci, 0.05);
+  return { no: 9, par: 2, zorluk: 'kolay', dunya, parcalar, baslangic: [0, R, 0], ...yer, kamera: [0.9, 3.0, 3.8], bakis: [0, 0, -2.6] };
+}
+
+// ---------- 12 · Avlu: bekçi evinin önü (kolay, par 2; nefes) ----------
+// 1'in eşi: kısa, düz toprak pist, dört yanı kiremit kenar, engel yok. Pist evin önünden (evle avlunun güney duvarı arasından)
+// batıya, evin kapısına doğru uzanır; ev yalnız görünüş, içine girilmez. Yer modelden ölçüldü: evin önü (saçak dahil) kulenin
+// ekseninden ≈ 2,5 m güneyde, avlunun güney duvarı ≈ 6,5 m'de; pistin ortası 4,6 m'de, iki yana ≈ 1,4 m boşluk kalır.
+function delik12(): TaslakDelik {
+  const en = 1.0; // DENEME
+  const boy = 5.0; // DENEME
+  const x0 = -en / 2;
+  const x1 = en / 2;
+  const z1 = 0.5;
+  const z0 = z1 - boy;
+  const delik = { x: 0, y: 0, z: z0 + 0.7, yaricap: 0.054, derinlik: FIZIK.delikDerinlik }; // DENEME: uçtan 0,7 m
+  const toprak = surt(FENER_FIZIK.toprakYavaslama);
+  const parcalar: Parca[] = [
+    { kutu: kutu(x0, x1, z0, z1, -0.3, 0, FENER_FIZIK.toprakZeminSekme, toprak, true), gorunus: 'toprak' },
+    kenar([x0, z1], [x1, z1], 0),
+    kenar([x0, z0], [x1, z0], 0),
+    kenar([x0, z1], [x0, z0], 0),
+    kenar([x1, z1], [x1, z0], 0),
+  ];
+  const dunya: Dunya = {
+    kutular: parcalar.map((p) => p.kutu),
+    delik,
+    topYaricap: R,
+    icerde: (x, y, z) => y > -0.3 && x > x0 - 0.6 && x < x1 + 0.6 && z > z0 - 0.6 && z < z1 + 0.6,
+    pistte: (x, y, z) => y > -0.05 && x >= x0 && x <= x1 && z >= z0 && z <= z1,
+  };
+  // Başlangıç kulenin güneybatısında (2,5 m batı, 4,6 m güney), pist batıya. Kamera başta topun arkasında, biraz eve doğru
+  // bakar (evin köşesi sağda görünür; dikey ekranda ev ve pist birlikte sığmıyor, parmakla çevrilir).
+  const aci = yoneAci(-1, 0);
+  return { no: 12, par: 2, zorluk: 'kolay', dunya, parcalar, baslangic: [0, R, 0], konum: [-2.5, ARAZI.fenerY + 0.04, 4.6], aci, kamera: [0.2, 3.4, 4.0], bakis: [0.45, 0, -2.6] };
+}
+
+// Fener deliklerinin tek listesi (oynanabilir taslaklar); düğmelerin sırası deliğin numarasıyla. 8 Aralık: 5, 9, 12 eklendi.
+export const TASLAK_DELIKLER: TaslakDelik[] = [delik1(), delik5(), delik6(), delik8(), delik9(), delik12(), delik14(), delik16(), delik18()];
 export const taslakDelik = (no: number) => TASLAK_DELIKLER.find((d) => d.no === no);
