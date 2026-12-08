@@ -5,9 +5,12 @@ import '@fontsource/poppins/600.css';
 import './stil.css';
 import { AnaMenu } from './menu/AnaMenu';
 import { temayiUygula } from './marka/tema';
+import { gorunumuBaslat } from './oyun/gorunum';
 
 // Renk jetonları tek yerden (src/marka/tema.ts): CSS değişkenleri ilk çizimden önce yazılır.
 temayiUygula();
+// Yazı boyu ve animasyonları azalt (Ayarlar → Görünüm; 8 Aralık 2026): sayfanın köküne işaret olarak yazılır.
+gorunumuBaslat();
 
 // ?maket=<ekran> ile ekran maketleri açılır (öneri, oynanış değil). Maket kodu ayrı yüklenir,
 // oyunun kendi ekranına karışmaz.

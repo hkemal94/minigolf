@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
+import { hareketAzMi } from './gorunum';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { BoxGeometry, BufferGeometry, CircleGeometry, Color, CylinderGeometry, DoubleSide, Float32BufferAttribute, IcosahedronGeometry, Matrix4, Object3D, type InstancedMesh, type Material } from 'three';
 import { GORUNUS, ORTAM } from './ayarlar';
@@ -286,8 +287,10 @@ export function Ortam({ delik, hal, dusuk }: { delik: OyunDeligi; hal: OrtamDuru
     hal.dusuk = dusuk();
     RUZGAR.zaman.value = t;
     RUZGAR.esinti.value = esinti(t);
-    RUZGAR.agac.value = hal.dusuk ? 0 : ORTAM.agacSalinim;
-    RUZGAR.cim.value = hal.dusuk ? 0 : ORTAM.cimEsinti;
+    // Animasyonları azalt (Ayarlar → Görünüm, 8 Aralık 2026): ağaç ve çim salınımı durur; oynanış ve bayrak aynı kalır.
+    const sakin = hal.dusuk || hareketAzMi();
+    RUZGAR.agac.value = sakin ? 0 : ORTAM.agacSalinim;
+    RUZGAR.cim.value = sakin ? 0 : ORTAM.cimEsinti;
   }, -1);
   return (
     <>

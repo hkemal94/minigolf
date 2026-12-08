@@ -49,4 +49,8 @@ Arka plan (`public/modeller/arka-plan.glb`, 19 Kasım): Kemal'in kendi KKM harit
 üretildi; dış kaynak yok.
 
 Yazılım kütüphaneleri (React, Three.js, React Three Fiber, Vite, TypeScript) MIT ve Apache 2.0
-lisanslıdır; oyunun içinde görünmezler.
+lisanslıdır. 8 Aralık 2026'dan beri oyunun içinde de görünürler: Ayarlar → Hakkında → Lisanslar ve emeği geçenler (bu dosyadan
+kısa liste; yazılar `src/metinler/tr.json` ve `en.json` → `lisans.<n>`). Bu dosyaya yeni kaynak girince oradaki listeye de satır eklenir.
+
+Ses (8 Aralık 2026): ses ve titreşim altyapısı geldi (`src/ses/ses.ts`) ama **ses dosyası yok**; oyun sessiz. Ses eklenince kaynağı
+Kemal'e sorulur ve buraya yazılır. Hukuki sayfalar (`public/gizlilik.html`, `kosullar.html`, `kvkk.html`) dış kaynak kullanmaz.

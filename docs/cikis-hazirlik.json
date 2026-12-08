@@ -16,25 +16,25 @@
      "id": "ayarlar",
      "ad": "Ayarlar",
      "durum": "var",
-     "not": "AnaMenu.tsx Ayarlar sekmesi: dil, kolay mod, halka rengi; oyun içinde de küçük ayar menüsü (Oyun.tsx oy-ayar, AyarSecenekleri.tsx)"
+     "not": "AnaMenu.tsx Ayarlar gruplu (8 Aralık): Oynanış (kolay mod, halka rengi) · Ses (Müzik, Efektler, Ses seviyesi) · Titreşim · Görünüm (Yazı boyu, Animasyonları azalt) · Dil · Yardım (Nasıl oynanır, Yıldız ve rozet; aynı sayfada açılır kapanır) · Hakkında (tek alt sayfa). Sığmazsa yalnız ayar alanı kayar, alt menü yerinde. Oyun içi küçük ayar menüsü (kolay mod, halka rengi) değişmedi"
     },
     {
      "id": "duraklat",
      "ad": "Duraklat",
      "durum": "yarim",
-     "not": "Ayrı duraklat ekranı yok; oyun içi küçük ayar menüsü ve \"Deliği yeniden\" var; vuruş sırası tabanlı olduğu için zorunlu değil. Yarım tur cihazda saklanıyor (minigolf.yarimTur). Duraklatma gereksinimi tasarım belgesinde ele alınmamış (arama sonuçsuz)"
+     "not": "Değişmedi (Kemal kararı bekliyor, bu işte bilerek eklenmedi): ayrı duraklat ekranı yok; oyun içi küçük ayar menüsü ve \"Deliği yeniden\" var; yarım tur cihazda saklanıyor (minigolf.yarimTur)"
     },
     {
      "id": "nasilOynanir",
      "ad": "Nasıl oynanır",
      "durum": "var",
-     "not": "Ayarlar sekmesinde Nasıl oynanır kartı (menu.nasilOynanir, tarif listesi), yıldız ve rozet açıklamaları; oyun içinde ipucu satırı (oyna.ipucu, oyna.ipucuKamera)"
+     "not": "Ayarlar → Yardım → Nasıl oynanır (açılır kapanır; tarif listesi) ve Yıldız ve rozet; oyun içinde ipucu satırı (oyna.ipucu, oyna.ipucuKamera)"
     },
     {
      "id": "hakkinda",
      "ad": "Hakkında / künye",
-     "durum": "yok",
-     "not": "Hakkında/künye ekranı yok; yalnız ana ekranda \"Deneme sürümü\" (ust.surum) ve Ayarlar'da Sürüm satırı; ?marka=1 ile marka sayfası var (geliştirici amaçlı)"
+     "durum": "var",
+     "not": "src/menu/Hakkinda.tsx: Ayarlar'dan açılan tek alt sayfa: logo (oyunun adı), Kems Company, Sürüm (gizli deneme anahtarı buraya taşındı), Destek e-postası ([Kemal] yer tutucu), Gizlilik / Kullanım koşulları / KVKK / Lisanslar ve emeği geçenler aynı sayfada açılır kapanır. Adres: ?ekran=hakkinda"
     }
    ]
   },
@@ -45,32 +45,32 @@
     {
      "id": "muzik",
      "ad": "Müzik",
-     "durum": "yok",
-     "not": "Kodda AudioContext/Audio yok, ses dosyası yok; karar: sesler sonra, \"efekt, ortam ve müzik ayrı kısılır\" ilkesi yazılı (tasarim-belgesi.md 5. bölüm) ama uygulanmadı"
+     "durum": "yarim",
+     "not": "Altyapı var (src/ses/ses.ts müzik kanalı, döngü, seviye; Ayarlar → Ses → Müzik) ama müzik dosyası yok (MUZIK_DOSYALARI boş, DENEME); oyun sessiz. Kaynak Kemal'in kararı"
     },
     {
      "id": "dokunmaSesi",
      "ad": "Dokunma / kart sesi",
-     "durum": "yok",
-     "not": "Kodda AudioContext/Audio yok, ses dosyası yok; karar: sesler sonra, \"efekt, ortam ve müzik ayrı kısılır\" ilkesi yazılı (tasarim-belgesi.md 5. bölüm) ama uygulanmadı"
+     "durum": "yarim",
+     "not": "Olaylar bağlı (src/ses/ses.ts efekt: vuruş, çarpma); ses dosyası yok (SES_DOSYALARI boş, DENEME); oyun sessiz"
     },
     {
      "id": "kazanmaSesi",
      "ad": "Kazanma / ödül sesi",
-     "durum": "yok",
-     "not": "Kodda AudioContext/Audio yok, ses dosyası yok; karar: sesler sonra, \"efekt, ortam ve müzik ayrı kısılır\" ilkesi yazılı (tasarim-belgesi.md 5. bölüm) ama uygulanmadı"
+     "durum": "yarim",
+     "not": "Olay bağlı (top deliğe girince 'delik'; kutlamanın akışı aynı); ses dosyası yok (DENEME); oyun sessiz"
     },
     {
      "id": "ayarMuzikEfektAyri",
      "ad": "Müzik ve efekt ayrı aç-kapa",
-     "durum": "yok",
-     "not": "Kodda AudioContext/Audio yok, ses dosyası yok; karar: sesler sonra, \"efekt, ortam ve müzik ayrı kısılır\" ilkesi yazılı (tasarim-belgesi.md 5. bölüm) ama uygulanmadı"
+     "durum": "var",
+     "not": "Ayarlar → Ses: Müzik ve Efektler ayrı anahtar, modüle bağlı; kapalı kanal hiçbir şey çalmaz. Telefonda hatırlanır (minigolf.ses). Ses dosyası yokken \"Sesler yakında\" notu görünür"
     },
     {
      "id": "sesSeviyesi",
      "ad": "Ses seviyesi",
-     "durum": "yok",
-     "not": "Kodda AudioContext/Audio yok, ses dosyası yok; karar: sesler sonra, \"efekt, ortam ve müzik ayrı kısılır\" ilkesi yazılı (tasarim-belgesi.md 5. bölüm) ama uygulanmadı"
+     "durum": "var",
+     "not": "Ayarlar → Ses → Ses seviyesi (0-100, iki kanala ortak; varsayılan en yüksek); 0'da ya da iki kanal kapalıyken hiçbir şey çalmaz. Ses dosyası yokken duyulur etkisi yok"
     }
    ]
   },
@@ -99,8 +99,8 @@
     {
      "id": "ayardanKapatma",
      "ad": "Ayardan kapatma",
-     "durum": "yok",
-     "not": "navigator.vibrate yok; karar: titreşim evet ama seslerle birlikte sonra (tasarim-belgesi.md 5.1, 19 Kasım)"
+     "durum": "var",
+     "not": "Ayarlar → Titreşim anahtarı (varsayılan açık); kapalıyken titreşim çağrılmaz (src/ses/ses.ts titret). Web'de iPhone Safari desteklemez (Ayarlar'da küçük not)"
     }
    ]
   },
@@ -111,20 +111,20 @@
     {
      "id": "yaziBoyu",
      "ad": "Yazı boyu",
-     "durum": "yok",
-     "not": "Yazı boyu seçeneği yok"
+     "durum": "var",
+     "not": "Ayarlar → Görünüm → Yazı boyu: Normal / Büyük (Büyük'te menü ve bilgi yazıları büyür; 3B saha değişmez; html data-yazi, menu.css). Tarayıcı yakınlaştırması index.html'de kapalı kaldı: oyunda iki parmak kamerayı yakınlaştırıyor (yakınlaştırma Kemal'in kararı)"
     },
     {
      "id": "renkKorlugu",
      "ad": "Renk körlüğüne uygun",
      "durum": "yarim",
-     "not": "Halka rengi seçimi var (Krem/Lacivert/Kiremit; engelin arkasındaki topu gösteren halka) ve yıldız/rozetler simgeli; renk körü için genel mod yok, 3B sahnede renk dışı ikinci işaret doğrulanmadı"
+     "not": "Değişmedi (biçimi Kemal'in kararı): halka rengi seçimi (Krem/Lacivert/Kiremit), yıldız/rozetler simgeli; renk körü için genel mod yok"
     },
     {
      "id": "animasyonAzalt",
      "ad": "Animasyonları azalt",
-     "durum": "yarim",
-     "not": "Yalnız pul animasyonu için prefers-reduced-motion (src/pul/pul.css:26); 3B sahne, bayrak, hareketli engeller etkilenmiyor; uygulama içi anahtar yok"
+     "durum": "var",
+     "not": "Ayarlar → Görünüm → Animasyonları azalt: Sistem (telefonu izler, varsayılan) / Açık / Kapalı (src/oyun/gorunum.ts, html data-hareket). Azaltınca: pul açılışı yalnız yumuşak geçiş (eskisi gibi), menü geçişleri durur, 3B'de ağaç ve çim salınımı durur. Oynanış, hareketli engeller, bayrak ve kuşlar aynı"
     }
    ]
   },
@@ -171,26 +171,26 @@
     {
      "id": "gizlilikPolitikasi",
      "ad": "Gizlilik politikası",
-     "durum": "yok",
-     "not": "Gizlilik metni yok (arama sonuçsuz)"
+     "durum": "yarim",
+     "not": "Taslak hazır: Ayarlar → Hakkında → Gizlilik politikası ve herkese açık public/gizlilik.html (TR+EN; birleşince https://hkemal94.github.io/minigolf/gizlilik.html). İçerik veriler listesinden; veri sorumlusu ve destek e-postası [Kemal] yer tutucu; TASLAK · hukuki kontrol bekliyor"
     },
     {
      "id": "kvkk",
      "ad": "KVKK aydınlatma metni",
-     "durum": "yok",
-     "not": "Yok"
+     "durum": "yarim",
+     "not": "Taslak: Hakkında → KVKK aydınlatma metni ve public/kvkk.html (TR+EN). Veri sorumlusu yer tutucu; hukuki kontrol bekliyor"
     },
     {
      "id": "kullanimKosullari",
      "ad": "Kullanım koşulları",
-     "durum": "yok",
-     "not": "Yok"
+     "durum": "yarim",
+     "not": "Taslak: Hakkında → Kullanım koşulları ve public/kosullar.html (TR+EN). Hukuki kontrol bekliyor"
     },
     {
      "id": "lisanslarEmegiGecenler",
      "ad": "Lisanslar ve emeği geçenler",
      "durum": "yarim",
-     "not": "docs/lisanslar.md güncel (Poppins OFL, Poly Haven/ambientCG CC0 dokular, Kems Ajans Blender modelleri, yapay zekâ logo ve taslak pullar, ikon) ama oyunun içinde lisans/emeği geçenler ekranı yok"
+     "not": "Oyun içinde Hakkında → Lisanslar ve emeği geçenler (docs/lisanslar.md'den: Poppins OFL, React/Three.js/R3F MIT, Vite MIT, TypeScript Apache 2.0, Poly Haven/ambientCG CC0, Kems Company modelleri, logo ve pullar 'yapay zekâ ile üretildi'). Emeği geçenlerin adları [Kemal] yer tutucu"
     }
    ]
   },
@@ -231,17 +231,17 @@
     {
      "id": "destekEposta",
      "ad": "Destek e-postası",
-     "durum": "yok",
-     "not": "Yok"
+     "durum": "yarim",
+     "not": "Hakkında'da ve hukuki metinlerde yeri var; adres yok: [Kemal: destek e-postası]"
     }
    ]
   }
  ],
  "veriler": [
-  "localStorage (cihazda): minigolf.turlar (tur sonuçları, yıldızlar), minigolf.yarimTur (yarım kalan tur), minigolf.kolayMod, minigolf.halkaRengi, minigolf.dil, minigolf.pul (eski), minigolf.turPullari, minigolf.pulAcilislari, minigolf.denemeModu (gizli deneme). Kanıt: src/oyun/kayit.ts, oyuncuAyarlari.ts, deneme.ts, metinler/index.ts, pul/*.ts",
+  "localStorage (cihazda): minigolf.turlar (tur sonuçları, yıldızlar), minigolf.yarimTur (yarım kalan tur), minigolf.kolayMod, minigolf.halkaRengi, minigolf.dil, minigolf.pul (eski), minigolf.turPullari, minigolf.pulAcilislari, minigolf.denemeModu (gizli deneme), minigolf.ses (müzik, efekt, seviye, titreşim), minigolf.yaziBoyu, minigolf.animasyon (8 Aralık). Kanıt: src/oyun/kayit.ts, src/ses/ses.ts, src/oyun/gorunum.ts, oyuncuAyarlari.ts, deneme.ts, metinler/index.ts, pul/*.ts",
   "Ağ isteği yok: kodda fetch/XHR yok; kaynak kodundaki https adresleri yalnız ölçü kaynağı yorumları (maket/olculer.ts); yazı tipi @fontsource/poppins paketten; modeller ve dokular public/ altında yerel",
   "Analitik, reklam SDK'sı, Firebase, hesap, satın alma: yok. Bağımlılıklar: three, @react-three/fiber, react, @fontsource/poppins",
-  "Cihaz: yalnız dokunma/fare ve localStorage; kamera, mikrofon, konum, titreşim, ses yok",
+  "Cihaz: dokunma/fare, localStorage, \"hareketi azalt\" ayarı (matchMedia, saklanmaz) ve titreşim (navigator.vibrate, ayardan kapanır); kamera, mikrofon, konum yok; ses dosyası yok",
   "Dolaylı: GitHub Pages barındırması IP/tarayıcı bilgisini sunucu günlüğüne düşürür"
  ]
 }

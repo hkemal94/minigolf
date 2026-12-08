@@ -5,6 +5,20 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Çıkışa hazırlık: gruplu Ayarlar, Hakkında, hukuki taslaklar, ses altyapısı (8 Aralık 2026; öneri, `ajans/cikis-hazirligi`)
+
+Kemal (8 Aralık): çıkışa hazırlık; menüler ferah ve kompakt, en fazla bir alt seviye. **Ekranda:** Ayarlar gruplu oldu (Oynanış ·
+Ses · Titreşim · Görünüm · Dil · Yardım · Hakkında); Ses'te Müzik, Efektler, Ses seviyesi (dosya yok, "Sesler yakında"); Titreşim
+aç-kapa; Görünüm'de Yazı boyu (Normal / Büyük) ve Animasyonları azalt (Sistem / Açık / Kapalı); Nasıl oynanır ile Yıldız ve rozet
+açılır kapanır. Yeni **Hakkında** sayfası: logo, Kems Company, sürüm (gizli deneme anahtarı buraya taşındı), destek, Gizlilik /
+Kullanım koşulları / KVKK (TASLAK · hukuki kontrol bekliyor) ve Lisanslar ve emeği geçenler, aynı sayfada açılır kapanır. Herkese
+açık `gizlilik.html`, `kosullar.html`, `kvkk.html` (TR + EN; oyundaki yazıyla tek kaynak, derleme denetler). Ses ve titreşim tek
+modülde (`src/ses/ses.ts`). Belge 5.1, 5.4–5.6, 7. bölüm. Tablo (`docs/cikis-hazirlik.json`): önce 7 var / 5 yarım / 19 yok, sonra 13 var / 11 yarım / 7 yok.
+Görüntüler `docs/ekranlar/cikis-*.png` (galeri: "Çıkışa hazırlık (8 Aralık)").
+**Denendi:** `npm run build` temiz; tarayıcıda 390 × 844 ve 360 × 640: ayarlar telefonda hatırlanıyor, Büyük yazı, Hakkında, gizli
+anahtarın kod penceresi açılıyor. **Denenmedi:** gerçek telefon; ses (dosya yok).
+**Kemal'den:** veri sorumlusu, destek e-postası, emeği geçenler, hukuki kontrol, ses kaynağı (belge 7. bölüm).
+
 ## Çıkışa hazırlık denetimi (8 Aralık 2026; öneri, `ajans/cikis-tablosu`)
 
 Çıkışa hazırlık denetimi: `docs/cikis-hazirlik.json` (7 var / 5 yarım / 19 yok); KKM'de Çıkışa hazırlık sekmesinde görünür. Oyun kodu değişmedi.

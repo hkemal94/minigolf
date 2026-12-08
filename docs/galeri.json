@@ -3997,6 +3997,96 @@
       "durum": "taslak",
       "yol": "docs/galeri/eski/fener-16-iki-tur/fener-oyna-9-delik-16-inis-alt.jpg",
       "not": "Oynanabilir taslak; ölçü, eğim, süre, par, zorluk DENEME. Ad yok. Merdiven 2 tur, 60 basamak (iniş ≈ 10 sn). Fizik Stadyum'unki. Tur akşam (Kemal, 6 Aralık); ışık ve gök yalnız görünüş, DENEME."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Çıkışa hazırlık (8 Aralık)",
+      "baslik": "Ayarlar · gruplu: Oynanış, Ses, Titreşim, Görünüm (üst)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cikis-ayarlar-390x844.png",
+      "not": "öneri, ajans/cikis-hazirligi; tarayıcıda telefon boyunda alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Çıkışa hazırlık (8 Aralık)",
+      "baslik": "Ayarlar · alt: Dil, Yardım (Yıldız ve rozet açık), Hakkında satırı",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cikis-ayarlar-alt-390x844.png",
+      "not": "öneri, ajans/cikis-hazirligi; tarayıcıda telefon boyunda alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Çıkışa hazırlık (8 Aralık)",
+      "baslik": "Ayarlar · Yazı boyu: Büyük",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cikis-ayarlar-buyuk-390x844.png",
+      "not": "öneri, ajans/cikis-hazirligi; tarayıcıda telefon boyunda alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Çıkışa hazırlık (8 Aralık)",
+      "baslik": "Settings · English",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cikis-ayarlar-en-390x844.png",
+      "not": "öneri, ajans/cikis-hazirligi; tarayıcıda telefon boyunda alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Çıkışa hazırlık (8 Aralık)",
+      "baslik": "Ayarlar · küçük telefon (360 × 640): alan kayar, alt menü yerinde",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cikis-ayarlar-360x640.png",
+      "not": "öneri, ajans/cikis-hazirligi; tarayıcıda telefon boyunda alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Çıkışa hazırlık (8 Aralık)",
+      "baslik": "Hakkında · ad, Kems Company, sürüm, destek, hukuki metinler",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cikis-hakkinda-390x844.png",
+      "not": "öneri, ajans/cikis-hazirligi; tarayıcıda telefon boyunda alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Çıkışa hazırlık (8 Aralık)",
+      "baslik": "Hakkında · Gizlilik politikası açık (TASLAK · hukuki kontrol bekliyor)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cikis-hakkinda-gizlilik-390x844.png",
+      "not": "öneri, ajans/cikis-hazirligi; tarayıcıda telefon boyunda alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Çıkışa hazırlık (8 Aralık)",
+      "baslik": "Hakkında · Lisanslar ve emeği geçenler",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cikis-hakkinda-lisanslar-390x844.png",
+      "not": "öneri, ajans/cikis-hazirligi; tarayıcıda telefon boyunda alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Çıkışa hazırlık (8 Aralık)",
+      "baslik": "About · KVKK notice (English)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cikis-hakkinda-en-390x844.png",
+      "not": "öneri, ajans/cikis-hazirligi; tarayıcıda telefon boyunda alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Çıkışa hazırlık (8 Aralık)",
+      "baslik": "Herkese açık gizlilik sayfası (public/gizlilik.html, TR + EN)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/cikis-gizlilik-html-390x844.png",
+      "not": "öneri, ajans/cikis-hazirligi; tarayıcıda telefon boyunda alındı, gerçek telefonda denenmedi."
     }
   ]
 }
