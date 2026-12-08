@@ -35,11 +35,11 @@ const merdiven = (): [number, number, number][] =>
   });
 
 export const FENER_DELIKLERI: FenerDeligi[] = [
-  // 1, 16 ve 18'in (6 Aralık) ve 5, 9, 12'nin (8 Aralık) oynanabilir taslağı var (deliklerTaslak.ts): çizgi taslağın başlangıcından deliğine.
+  // 1, 16 ve 18'in (6 Aralık), 5, 9, 12'nin (8 Aralık) ve 2, 3, 4'ün (8 Aralık gece) oynanabilir taslağı var (deliklerTaslak.ts): çizgi taslağın başlangıcından deliğine.
   { no: 1, bolge: 'avlu', zorluk: 'kolay', par: 2, yol: [[3.7, 0, 0.12], [7.47, 0, 0.9]] },
-  { no: 2, bolge: 'avlu', zorluk: 'orta', par: 3, yol: [[9.2, 0, 4.6], [8.6, 0, 8.3], [4, 0, 8.4], [-1.5, 0, 8.4]] },
-  { no: 3, bolge: 'yamac', zorluk: 'orta', par: 3, yol: [[-5, 0, 13], [-8, 0, 17.5], [-13, 0, 22]] },
-  { no: 4, bolge: 'yamac', zorluk: 'zor', par: 4, yol: [[-40, 0, 37], [-45, 0, 41], [-52, 0, 43]] },
+  { no: 2, bolge: 'avlu', zorluk: 'orta', par: 3, yol: [[7.18, 0, 3.03], [7.18, 0, 7.58], [4.83, 0, 7.33]] },
+  { no: 3, bolge: 'yamac', zorluk: 'orta', par: 3, yol: [[-6.2, 0, 14.3], [-9.65, 0, 18.19], [-12.96, 0, 20.22]] },
+  { no: 4, bolge: 'yamac', zorluk: 'zor', par: 4, yol: [[-40.61, 0, 36.97], [-45.53, 0, 40.91], [-50.89, 0, 42.37]] },
   { no: 5, bolge: 'yamac', zorluk: 'kolay', par: 2, yol: [[-93.66, 0, 50.88], [-96.11, 0, 52.93]] },
   { no: 6, bolge: 'kiyi', zorluk: 'orta', par: 3, yol: [[-187, 0, 19], [-189.5, 0, 13], [-191, 0, 8]] },
   { no: 7, bolge: 'kiyi', zorluk: 'zor', par: 4, yol: [[-189, 0, -17], [-192.5, 0, -22], [-196, 0, -27]] },

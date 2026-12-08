@@ -44,7 +44,8 @@ export const DENEME = {
 
 // Düzlükler: arazi burada verilen yüksekliğe yaslanır (taş setler, kıyı kayalığının alçak sekisi, tepenin kubbesi).
 // r içinde tam düz, r + gecis içinde yumuşak geçiş. Hepsi DENEME (yerleri öneri).
-export type Duzluk = { x: number; z: number; r: number; gecis: number; y?: number };
+// sonra: avlunun düzlüğünden sonra uygulanır (avlunun yanındaki düzlük; 3. delik, 8 Aralık gece).
+export type Duzluk = { x: number; z: number; r: number; gecis: number; y?: number; sonra?: boolean };
 export const DUZLUKLER: Duzluk[] = [
   // Alt taş set (5. delik) ve üst taş set (9. delik): yamaçta kuru taş duvarla tutulmuş düz setler (viki çiziminden; künyede yok).
   { x: -95, z: 52, r: 9, gecis: 10 },
@@ -57,6 +58,10 @@ export const DUZLUKLER: Duzluk[] = [
   { x: -147.5, z: -38.2, r: 8.5, gecis: 6 },
   // 18 (6 Aralık): burnun tepesi, delik tam tepede; kubbenin üstü pist boyunca 118 m'de düzlenir.
   { x: 95, z: -40, r: 9.5, gecis: 9, y: 118 },
+  // 3 ve 4 (8 Aralık gece). 3: avludan yamaca inişin altı ve kıvrımın yeşili; avlunun düzlüğüne yakın olduğu için ondan sonra
+  // uygulanır, yüksekliği pistin yeşilinin hemen altı (avlunun 0,37 m altı). 4: yamacın ortası, zeytinlerin arası.
+  { x: -11.6, z: 19.5, r: 2.8, gecis: 5, y: DENEME.fenerY - 0.08 - 0.37, sonra: true },
+  { x: -46, z: 40, r: 8, gecis: 8 },
 ];
 
 const ss = (a: number, b: number, x: number) => {
@@ -123,10 +128,13 @@ export function yukseklik(x: number, z: number): number {
   const D = DENEME;
   let h = hamYukseklik(x, z);
   DUZLUKLER.forEach((s, i) => {
-    h = yaslan(h, x, z, s.x, s.z, s.r, s.gecis, setYukseklikleri[i]);
+    if (!s.sonra) h = yaslan(h, x, z, s.x, s.z, s.r, s.gecis, setYukseklikleri[i]);
   });
   // Fenerin avlusu düz; modelin zemini (y = 0) bunun üstüne oturur.
   h = yaslan(h, x, z, 0, 0, D.fenerDuzYaricap, D.fenerGecis, D.fenerY - 0.08);
+  DUZLUKLER.forEach((s, i) => {
+    if (s.sonra) h = yaslan(h, x, z, s.x, s.z, s.r, s.gecis, setYukseklikleri[i]);
+  });
   // Tepenin kubbesi: en yüksek nokta tam 118 m.
   h = yaslan(h, x, z, D.tepe.x, D.tepe.z, 2, 14, D.tepe.y);
   return h;

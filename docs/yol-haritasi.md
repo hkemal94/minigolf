@@ -5,6 +5,17 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Fener turu · adım 4: 2, 3, 4 oynanabilir taslak (8 Aralık 2026 gece; öneri, `ajans/fener-2-3-4`)
+
+Kemal (8 Aralık soru turu): "Minigolf: 3. tur planıyla paralel"; Fener'in kalan delikleri ilerler (3. turun yeri ayrı iş, Kemal Onay
+bekleyenler'de seçecek). **Ekranda:** `?fenerOnizleme=1` altında yeni düğmeler "Oyna: 2", "Oyna: 3", "Oyna: 4"; Turlar → Fener taslak turu
+artık 12 delik (1–6, 8, 9, 12, 14, 16, 18). 2: avlunun duvarının ucundan dolanan L pist (duvarın ucu köşede pistin içine taşar). 3: avludan
+yamaca iniş, kıvrımda maki. 4: yamaçta iki iniş, iki zeytin gövdesi, kuru ot şeridi. Her yeşilde tek bayrak, deliğin içinde. Ölçü, eğim, par
+DENEME; ad yok. 2'nin ikinci kolu modeldeki kayalar yüzünden krokideki 6 m yerine 3,5 m (belge 3.4 "Adım 4").
+**Denendi:** `npm run build` temiz; oyunun fiziğiyle 9000'er ilk vuruş (2'de tek vuruşta giren yok, 3'te 34, 4'te 29); tarayıcıda 390 × 844 bot
+üçünü fareyle baştan sona oynadı (2 iki vuruş, 3 ve 4 bir vuruş); ana ekrandan Fener turu 1'den sonra 2'yi açtı. Görüntüler `docs/galeri/fener-oyna/`
+22–27. **Denenmedi:** gerçek telefon. **Kemal'den:** üç deliğin biçimi ve par'ı; 2'nin kısalan ikinci kolu.
+**Sıradaki:** planın sırasıyla 10 ve 13, sonra 7, 11, 15, 17.
 ## Modeller küçüldü, görünüş aynı (8 Aralık 2026; öneri, `ajans/model-kucultme`)
 
 Kemal (8 Aralık; onayladı): 3B modeller meshoptimizer ile küçülsün, açılış hızlansın, telefonun yükü azalsın; görünüş değişmesin.
@@ -52,7 +63,7 @@ Kemal (8 Aralık): Fener Turu planı ve ilk taslak delikler. **Plan:** kalan 12 
 kavisli duvarlı) ve bekçi evinin önü (12). Her yeşilde tek bayrak, deliğin içinde. Ölçü ve par DENEME. Fener'in hazır delikleri: 1, 5, 6, 8, 9, 12, 14, 16, 18; Turlar'daki taslak Fener kartı da bunları gösterir ("Yakında: 2–4 · 7 · 10–11 · 13 · 15 · 17"), "Başla" 5, 9 ve 12'yi de sırasıyla oynatır.
 **Denendi:** `npm run build` temiz; tarayıcıda 390 × 844 bot üçünü fareyle baştan sona oynadı (5 ve 9 bir, 12 iki vuruş); görüntüler
 `docs/galeri/fener-oyna/` 16–21. Ana ekran → Turlar → Fener → Başla: 1 delikte, "Sonraki delik" 5'i açtı (`docs/ekranlar/ana-ekran-fener-*`). **Denenmedi:** gerçek telefon. **Kemal'den:** planın üç sorusu (belge 7. bölüm: 15'in kolu, 7'nin biçimi, sıradaki delikler).
-**Sıradaki:** planın sırasıyla 2 ve 3, sonra 10 ve 13.
+**Sıradaki:** planın sırasıyla 2 ve 3, sonra 10 ve 13. ~~2, 3 (ve 4)~~ 8 Aralık gecesi yapıldı (yukarıda).
 
 ## Ana ekranla açılış, Stadyum ve Fener aynı ekrandan, geri tuşu (8 Aralık 2026; öneri, `ajans/ana-ekran-turlar`)
 

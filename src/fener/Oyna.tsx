@@ -73,6 +73,9 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
     const kiremit = new MeshStandardMaterial({ color: renk.kiremit, roughness: 0.6 });
     const maki = new MeshStandardMaterial({ color: '#56643A', flatShading: true, roughness: 1 });
     const kayaEngel = Object.assign(dokuluMalzeme(dokular, 'kaya', new Color('#8A8174'), 0.95), { flatShading: true });
+    // 4 · Zeytin: gövde ve taç (önizlemedeki zeytinlerin renkleri; taç yalnız görünüş).
+    const govde = new MeshStandardMaterial({ color: '#5A4632', flatShading: true, roughness: 1 });
+    const tac = new MeshStandardMaterial({ color: '#7D8758', flatShading: true, roughness: 1 });
     const malzemeler = new Map<Gorunus, Material>();
     for (const [g, t] of Object.entries(GORUNUS_DOKUSU)) malzemeler.set(g as Gorunus, dokuluMalzeme(dokular, t.doku, new Color(t.renk), 0.95));
     return TASLAK_DELIKLER.map((d) => {
@@ -87,6 +90,19 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
           m.position.set(p.kutu.cx, p.kutu.y0 + (p.kutu.y1 - p.kutu.y0) * 0.5, p.kutu.cz);
           m.castShadow = true;
           parcalar.push(m);
+        } else if (p.gorunus === 'zeytin') {
+          // Zeytin: fizikteki silindir gövde (köşeli, low-poly); üstünde yassı, köşeli taç (fiziğe girmez).
+          const k = p.kutu;
+          const g: Mesh = new Mesh(new CylinderGeometry(k.hx * 0.8, k.hx, k.y1 - k.y0, 6), govde);
+          g.position.set(k.cx, (k.y0 + k.y1) / 2, k.cz);
+          g.castShadow = true;
+          g.updateMatrix();
+          const t: Mesh = new Mesh(new IcosahedronGeometry(1, 0), tac);
+          t.scale.set(0.72, 0.48, 0.72);
+          t.position.set(k.cx, k.y1 + 0.25, k.cz);
+          t.rotation.y = k.cx * 3;
+          t.castShadow = true;
+          parcalar.push(g, t);
         } else if (p.gorunus === 'kayaEngel') {
           // Geçidin kayası: fizikteki kutunun üstüne köşeli (low-poly) bir kaya; kutudan biraz taşar, geçide bakan yüzü düz kalır.
           const k = p.kutu;

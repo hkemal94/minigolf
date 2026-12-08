@@ -628,6 +628,28 @@ Dikey ekranda ev ve pist birlikte sığmadığı için kamera topun arkasından 
 *Tarayıcıda (390 × 844):* bot üç deliği fareyle oynadı (topa dokun, geri çek, bırak): 5 ve 9 bir vuruşta, 12 iki vuruşta deliğe girdi; zaman
 deneme kancasıyla (`?bot=1`) ileri sarıldı. Görüntüler `galeri/fener-oyna/` 16–21. *Denenmedi:* gerçek telefon.
 
+**Adım 4 · 2, 3 ve 4 oynanabilir taslak (8 Aralık 2026 gece; öneri, `ajans/fener-2-3-4`; Kemal onaylamadı).** Kemal (8 Aralık soru turu):
+"Minigolf: 3. tur planıyla paralel"; Fener'in kalan delikleri ilerler. Planın sırasıyla turun başı: 2, 3, 4. Krokiler plandaki gibi
+(`galeri/fener-plan/delik-02/03/04.svg`), ölçüler kroki ölçeğinden okundu. `?fenerOnizleme=1` → "Oyna: 2", "Oyna: 3", "Oyna: 4" (ya da `&oyna=3`).
+Kod `src/fener/deliklerTaslak.ts` (`delik2`, `delik3`, `delik4`; ölçüler `BAS_DELIKLER`). Fizik ayarlarına dokunulmadı. Turlar'daki taslak Fener
+kartı: dolu kutular 1–6, 8, 9, 12, 14, 16, 18; "Yakında: 7 · 10–11 · 13 · 15 · 17"; taslak turun par toplamı 35 (DENEME).
+
+| Delik | Ne var (öneri) | Ölçü (DENEME) | Par · zorluk (DENEME) | Hesapla denenen (oyunun fiziğiyle) |
+|---|---|---|---|---|
+| 2 · avlu duvarının dışı | L pist: avlunun açık yanından güneye, duvarın ucunda sağa (batıya); ikinci kolun iç kenarı avlunun duvarı; duvarın ucu köşede pistin içine 0,4 m taşar, yanında 0,7 m aralık | ilk kol 5,6 m, ikinci kol 3,5 m (kroki 6 m), en 1,1 m; delik kolun ucundan 0,6 m, duvardan 0,3 m; pist avlunun zemininden 0,4 m yüksek toprak yatak | 3 · orta | 9000 ilk vuruşta hiçbiri girmez (düz çizgi kapalı); bot iki vuruşta girdi; dışarı yok |
+| 3 · avludan yamaca iniş | düz başlangıç, yokuş aşağı iniş (%10, 8'in oranı), sonra 14° sağa kıvrım; kıvrımda maki öbeği; delik kıvrımdan sonra | ≈ 10,5 m (düz 2 m, iniş 3,66 m, kıvrım 4,9 m), en 1,1 m; iniş 0,37 m; maki yarıçapı 0,3 m | 3 · orta | 9000 ilk vuruşta 34'ü girer; 5'i dışarı (çok hızlı top deliğin ağzından sekip uçtaki kenarı aşıyor) |
+| 4 · yamaç, zeytin ağaçları | iki iniş (%8; top yokuşta durmaz), arada düz kıvrım (23° sağa); ilk inişte iki zeytin gövdesi sırayla solda ve sağda; ikinci inişin dış kenarı kuru ot şeridi; delik en alttaki düz yeşilde | ≈ 13,2 m, en 1,24 m; inişler 0,43 ve 0,31 m; gövde yarıçapı 0,26 m; kuru ot 0,3 m | 4 · zor | 9000 ilk vuruşta 29'u girer; 3'ü dışarı (3'teki gibi) |
+
+*Yer:* 2'nin yeri modelden ölçüldü: avlunun güney duvarının dış yüzü kulenin ekseninden 7,03 m güneyde, doğu ucu 7,03 m doğuda, duvar 1,1 m.
+Duvarın dışında modelin kayaları zeminden 0,32 m'ye kadar çıkıyor; pist bu yüzden 0,4 m yüksek bir toprak yatak (kayalar yatağın içinde kalır).
+Kayalar batıya doğru yükseldiği için (0,4–0,85 m) ikinci kol krokideki 6 m yerine 3,5 m kaldı. 3 avlunun güneybatısındaki düzlükte başlar; iniş ve
+yeşil yamaçta. Avlunun düzlüğü 29 m'ye kadar yumuşak geçtiği için 3'ün altına avlunun düzlüğünden sonra uygulanan bir düzlük eklendi
+(`src/fener/arazi.ts` → `DUZLUKLER`, `sonra`; yeşilin hemen altı). 4 yamacın ortasında, zeytinlerin arasında; altında 8'deki gibi bir düzlük.
+Pistin üstü her yerde arazinin üstünde (en az 5 cm); yokuşların altı toprak dolguyla kapalı (yandan bakınca pist havada durmuyor).
+*Tarayıcıda (390 × 844):* bot üç deliği fareyle oynadı (topa dokun, geri çek, bırak): 2 iki vuruşta, 3 ve 4 bir vuruşta deliğe girdi (bot nişanı
+kusursuz; insan için 3 ve 4'te tek vuruş nadir). Zaman deneme kancasıyla ileri sarıldı. Görüntüler `galeri/fener-oyna/` 22–27; ana ekran → Turlar →
+Fener → Başla ile 1'den sonra 2 açıldı (`ekranlar/ana-ekran-fener-delik-2-390x844.jpg`). *Denenmedi:* gerçek telefon.
+
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
 ### 4.1 Yer (künye)
