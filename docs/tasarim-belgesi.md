@@ -1255,7 +1255,9 @@ korunur. Ana ekrandaki Ayarlar sekmesi gruplu oldu (her grup küçük yeşil ba�
 - **Dil:** Türkçe / English (eskisi gibi).
 - **Yardım:** Nasıl oynanır, Yıldız ve rozet: aynı sayfada açılır kapanır (eskiden açık kartlardı).
 - **Hakkında:** tek alt sayfa (5.5).
-Hepsi telefonda hatırlanır (`minigolf.ses`, `minigolf.yaziBoyu`, `minigolf.animasyon`). Sığmazsa yalnız ayar alanı kayar, alt menü
+Hepsi telefonda hatırlanır (`minigolf.ses`, `minigolf.yaziBoyu`, `minigolf.animasyon`). Panel kendi başına duran bir parça (`src/menu/AyarlarPaneli.tsx`):
+ana menünün Ayarlar ekranı onu başlık ve alt menüyle sarar; başka bir ekran da aynı paneli açabilir (yalnız "Hakkında"ya basınca ne
+olacağını açan ekran verir). Sığmazsa yalnız ayar alanı kayar, alt menü
 yerinde kalır. Ayarlar'ın altındaki 3B stat vitrini kalktı (yer açmak için; ana ekran ve Turlar'daki vitrin duruyor). Tarayıcı
 yakınlaştırması kapalı kaldı (oyunda iki parmak kamerayı yakınlaştırıyor; 7. bölümde soru).
 
