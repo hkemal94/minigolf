@@ -27,7 +27,7 @@ function Yildizlar({ adet }: { adet: number }) {
 }
 
 // e) Ayarlar (çıkışa hazırlık, 8 Aralık 2026; Kemal: ferah ve kompakt, gruplu başlıklar, en fazla bir alt seviye):
-// Oynanış (kolay mod, halka rengi), Ses (müzik, efektler, ses seviyesi), Titreşim, Görünüm (yazı boyu, animasyonları
+// Oynanış (kolay mod, halka rengi), Ses (müzik, efektler, ses seviyesi, ortam sesi ve seviyesi; 8 Aralık), Titreşim, Görünüm (yazı boyu, animasyonları
 // azalt), Dil, Yardım (nasıl oynanır, yıldız ve rozet: aynı sayfada açılır kapanır) ve Hakkında (tek alt sayfa).
 // Sürüm satırı ve gizli deneme anahtarı Hakkında'ya taşındı. Hepsi telefonda hatırlanır.
 function Grup({ baslik, children }: { baslik: MetinAnahtari; children: ReactNode }) {
@@ -116,12 +116,30 @@ export function AyarlarPaneli({ hakkindaAc }: { hakkindaAc: () => void }) {
             max={100}
             step={5}
             value={ses.seviye}
-            disabled={!ses.muzik && !ses.efekt}
+            disabled={!ses.muzik && !ses.efekt && !ses.ortam}
             onChange={(e) => sesDegis({ seviye: Number(e.target.value) })}
             aria-label={m('ayar.sesSeviyesi')}
             data-deneme="ses-seviyesi"
           />
         </label>
+        <Anahtar baslik="ayar.ortam" not={m('ayar.ortamNot')} acik={ses.ortam} degis={(v) => sesDegis({ ortam: v })} deneme="ortam" />
+        {ses.ortam && (
+          <label className="oy-ayar-satir mn-seviye">
+            <span>
+              <b>{m('ayar.ortamSeviyesi')}</b>
+            </span>
+            <input
+              type="range"
+              min={5}
+              max={100}
+              step={5}
+              value={ses.ortamSeviye}
+              onChange={(e) => sesDegis({ ortamSeviye: Number(e.target.value) })}
+              aria-label={m('ayar.ortamSeviyesi')}
+              data-deneme="ortam-seviyesi"
+            />
+          </label>
+        )}
         {!sesDosyasiVar() && <small className="mn-kucuk-not">{m('ayar.sesYakinda')}</small>}
       </Grup>
       <Grup baslik="ayar.grup.titresim">

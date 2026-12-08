@@ -5,6 +5,7 @@ import { PUAN } from '../oyun/ayarlar';
 import { Simge } from '../marka/Simge';
 import { Kurdele, YildizRozet } from '../marka/Parcalar';
 import { useGeriTusu } from '../menu/geriTusu';
+import { useOrtamSesi } from '../ses/ortam';
 import { FenerSahnesi, ZORLUK } from './FenerOnizleme';
 import { TASLAK_DELIKLER, taslakDelik } from './deliklerTaslak';
 import { FENER_HAZIR, fenerKaydiSil, fenerKaydiYaz, type FenerKaydi } from './turKaydi';
@@ -41,6 +42,8 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
 
   // Geri tuşu: delik ya da tur sonu → ana ekran (kaldığı delik kayıtlı).
   useGeriTusu(anaEkran);
+  // Ortam sesi (8 Aralık 2026; src/ses/ortam.ts): Fener karışımı bütün tur boyunca (her delikte) çalar, ana ekranda susar.
+  useOrtamSesi('fener');
 
   // Top deliğe girince kısa bir an sonra delik sonu kartı (top delikte görünsün).
   useEffect(() => {

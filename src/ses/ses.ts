@@ -1,8 +1,11 @@
-// SES VE TİTREŞİM (çıkışa hazırlık, 8 Aralık 2026; tasarım belgesi 5.1). Tek yer: iki kanal (müzik ve efekt), ortak ses
-// seviyesi, titreşim. Kanal kapalıysa ya da seviye 0'sa hiçbir şey çalmaz. Oyunda henüz ses dosyası yok: aşağıdaki
-// listeler boş, bu yüzden oyun sessizdir. Gerçek sesler gelince yalnız SES_DOSYALARI ve MUZIK_DOSYALARI doldurulur
+// SES VE TİTREŞİM (çıkışa hazırlık, 8 Aralık 2026; tasarım belgesi 5.1). Tek yer: üç kanal (müzik, efekt ve ortam; ortam
+// sesi src/ses/ortam.ts, kendi seviyesiyle), ortak ses
+// seviyesi, titreşim. Kanal kapalıysa ya da seviye 0'sa hiçbir şey çalmaz. Efekt ve müzik dosyası henüz yok: aşağıdaki
+// listeler boş (oyunda yalnız ortam sesi çalar). Gerçek sesler gelince yalnız SES_DOSYALARI ve MUZIK_DOSYALARI doldurulur
 // (kaynağı Kemal'e sorulur, docs/lisanslar.md'ye girer). Titreşim telefonda navigator.vibrate varsa çalışır (web'de
 // iPhone Safari desteklemez; desenler aşağıda TITRESIM, Kemal 8 Aralık). Ayarlar telefonda hatırlanır (minigolf.ses). Ekrandan ve 3B koddan ayrı.
+
+import { ortamDuzeyiAyarla, ortamKis } from './ortam';
 
 export type SesOlayi = 'vurus' | 'carpma' | 'delik';
 
@@ -12,26 +15,29 @@ export const SES_DOSYALARI: Record<SesOlayi, string[]> = {
   carpma: [],
   delik: [],
 };
-// DENEME: müzik (ortam) dosyası yok
+// DENEME: müzik dosyası yok (Kemal'in müzik kararı bekleniyor). Ortam sesi müzik değil, ayrı kanal: src/ses/ortam.ts
 export const MUZIK_DOSYALARI: string[] = [];
 
 export interface SesAyari {
   muzik: boolean;
   efekt: boolean;
-  seviye: number; // 0-100, iki kanala ortak
+  seviye: number; // 0-100, bütün kanallara ortak
   titresim: boolean;
+  ortam: boolean; // ortam sesi (rüzgâr, dalga, kuşlar; 8 Aralık 2026)
+  ortamSeviye: number; // 0-100, ortam kanalının kendi seviyesi
 }
 
-export const VARSAYILAN_SES: SesAyari = { muzik: true, efekt: true, seviye: 100, titresim: true };
+// Ortam sesi varsayılan açık ve düşük (%35): vuruş ve çarpma sesini bastırmasın.
+export const VARSAYILAN_SES: SesAyari = { muzik: true, efekt: true, seviye: 100, titresim: true, ortam: true, ortamSeviye: 35 };
 const ANAHTAR = 'minigolf.ses';
 
 export function sesAyariOku(): SesAyari {
   try {
     const v = JSON.parse(window.localStorage.getItem(ANAHTAR) ?? 'null') as Partial<SesAyari> | null;
     if (!v || typeof v !== 'object') return { ...VARSAYILAN_SES };
-    const evet = (k: 'muzik' | 'efekt' | 'titresim') => (typeof v[k] === 'boolean' ? (v[k] as boolean) : VARSAYILAN_SES[k]);
-    const seviye = typeof v.seviye === 'number' && v.seviye >= 0 && v.seviye <= 100 ? Math.round(v.seviye) : VARSAYILAN_SES.seviye;
-    return { muzik: evet('muzik'), efekt: evet('efekt'), seviye, titresim: evet('titresim') };
+    const evet = (k: 'muzik' | 'efekt' | 'titresim' | 'ortam') => (typeof v[k] === 'boolean' ? (v[k] as boolean) : VARSAYILAN_SES[k]);
+    const yuzde = (k: 'seviye' | 'ortamSeviye') => (typeof v[k] === 'number' && (v[k] as number) >= 0 && (v[k] as number) <= 100 ? Math.round(v[k] as number) : VARSAYILAN_SES[k]);
+    return { muzik: evet('muzik'), efekt: evet('efekt'), seviye: yuzde('seviye'), titresim: evet('titresim'), ortam: evet('ortam'), ortamSeviye: yuzde('ortamSeviye') };
   } catch {
     return { ...VARSAYILAN_SES };
   }
@@ -50,15 +56,18 @@ export function sesAyarla(yeni: SesAyari): void {
     // Saklanamazsa ayar yalnız bu açılışta geçerli.
   }
   muzikGuncelle();
+  ortamDuzeyiAyarla(kanalDuzeyi(ayar, 'ortam'));
 }
 
 export const sesAyari = (): SesAyari => ayar;
 
-// Kanalın gerçek ses düzeyi (0-1); kapalıysa 0
-export function kanalDuzeyi(a: SesAyari, kanal: 'muzik' | 'efekt'): number {
+// Kanalın gerçek ses düzeyi (0-1); kapalıysa 0. Ortam: ortak seviye × ortamın kendi seviyesi.
+export function kanalDuzeyi(a: SesAyari, kanal: 'muzik' | 'efekt' | 'ortam'): number {
   if (!a[kanal]) return 0;
-  return Math.max(0, Math.min(100, a.seviye)) / 100;
+  const ortak = Math.max(0, Math.min(100, a.seviye)) / 100;
+  return kanal === 'ortam' ? (ortak * Math.max(0, Math.min(100, a.ortamSeviye))) / 100 : ortak;
 }
+ortamDuzeyiAyarla(kanalDuzeyi(ayar, 'ortam'));
 
 export const titresimVarMi = () => typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
 
@@ -80,6 +89,7 @@ export function efekt(o: SesOlayi): void {
   try {
     const a = new Audio(liste[sira[o]++ % liste.length]);
     a.volume = duzey;
+    ortamKis(); // ortam sesi kısa süre hafifçe kısılır
     void a.play().catch(() => {});
   } catch {
     // Ses çalınamazsa oyun sessiz sürer
@@ -140,5 +150,5 @@ export function deligeGirdi(): void {
   titret(TITRESIM.delik);
 }
 
-// Ses dosyası var mı (Ayarlar'daki "Sesler yakında" notu bunu okur)
+// Efekt ya da müzik dosyası var mı (Ayarlar'daki "efekt sesleri ve müzik yakında" notu bunu okur; ortam sesi sayılmaz)
 export const sesDosyasiVar = () => MUZIK_DOSYALARI.length > 0 || Object.values(SES_DOSYALARI).some((l) => l.length > 0);
