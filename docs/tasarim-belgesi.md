@@ -1221,8 +1221,7 @@ deliklere göre yeniden yazılır. Eski 4.5 1 Aralık'ta kalktı (Kemal); geçer
 - **Altyapı (çıkışa hazırlık, 8 Aralık 2026; öneri, `ajans/cikis-hazirligi`):** tek modül `src/ses/ses.ts`: müzik ve efekt iki ayrı kanal,
   ortak ses seviyesi, titreşim. Kanal kapalıysa ya da seviye 0'sa hiçbir şey çalmaz. Olaylar bağlı (vuruş, çarpma, deliğe giriş); ses
   dosyası listeleri boş (DENEME), bu yüzden oyun hâlâ sessiz. Gerçek sesler gelince yalnız `SES_DOSYALARI` / `MUZIK_DOSYALARI` dolar;
-  kaynak Kemal'e sorulur, `docs/lisanslar.md`'ye girer. Ayarlar 5.4'te. "Ortam" ayrı kanal olmadı: şimdilik müzik kanalında sayılır
-  (7. bölümde soru).
+  kaynak Kemal'e sorulur, `docs/lisanslar.md`'ye girer. Ayarlar 5.4'te. Ortam sesi 8 Aralık'tan beri ayrı kanal (5.1.1).
 - **Karar (Kemal, 8 Aralık 2026): titreşim desenleri** (onaylı, DENEME değil; değerler tek yerde: `src/ses/ses.ts` → `TITRESIM`):
   - **Çarpma** (top duvara, engele, kenara çarpınca): şiddete göre hafif **8 ms** ya da orta **18 ms** (çarpma hızı 2,5 m/sn ve
     üstü orta). Çok yumuşak değme (0,6 m/sn altı; duvar boyunca sürtünme) titretmez. Art arda hızlı çarpmalarda iki titreşim
@@ -1233,6 +1232,39 @@ deliklere göre yeniden yazılır. Eski 4.5 1 Aralık'ta kalktı (Kemal); geçer
   - Web'de iPhone (Safari) titreşimi desteklemez; Android'de ve ileride telefon uygulamasında çalışır.
   (Milisaniye ve hız eşikleri Kems Ajans'ın seçtiği değerler; Kemal telefonda deneyip değiştirebilir.)
 - Sesler yalnız ücretsiz ve ticari kullanıma açık kaynaklardan; her biri `docs/lisanslar.md`'ye, kaynağı Kemal'e sorularak.
+
+#### 5.1.1 Ortam sesi (8 Aralık 2026; öneri, `ajans/ortam-sesi`)
+
+**Karar (Kemal, 8 Aralık; Ajan Kolu iletti):** ortam sesi oyuna girer. Kemal 16 adayı dinledi, "çok beğendi"; tek düzeltmesi
+Stadyum'da: döngü kısa, kuşlar hep aynı çalıyor, "baş ağrıtır". Müzik değil; müzik kararı ayrı (7. bölüm).
+
+- **Kod:** `src/ses/ortam.ts` (Web Audio). Ayrı "ortam" kanalı: Ayarlar → Ses → **Ortam sesi** aç-kapa ve **Ortam seviyesi**;
+  varsayılan **açık, %35** (vuruş ve çarpmayı bastırmasın). Gerçek düzey = ortak Ses seviyesi × Ortam seviyesi. Kapalıyken dosya
+  da inmez. Efekt çalınca ortam 0,25 sn hafifçe kısılır (×0,6; efekt dosyası gelince işler).
+- **Zemin (sürekli):** her zemin sesi iki ayrı dosyadan (aynı kaydın farklı yerinden, farklı uzunlukta) iki katman. Her katman
+  dosyanın rastgele bir yerinden 7–16 sn'lik parçalar çalar; parçalar 1,8 sn eşit güçlü çapraz geçişle bağlanır. Aynı yer aynı
+  sırayla dönmez; dosyanın kendi dikişi de yumuşak.
+- **Seyrek:** kuşlar sabit döngüden çıktı; 6 ayrı kısa kuş kesiti. Her tür kendi rastgele aralığıyla çalar; art arda aynı kesit
+  gelmez (türün son kesiti ve en son çalan kesit seçilmez); seviye ±3 dB, sağ-sol konumu −0,6…+0,6, hız (perde) ±%4 oynar;
+  aynı anda en çok 2 seyrek ses (doluysa 2–5 sn sonra yeniden dener).
+- **Karışımlar** (pay: 1 = dosyanın kendi seviyesi; hepsi Ortam seviyesiyle çarpılır):
+
+  | Tur | Zemin | Seyrek (aralık: iki ses arası en az–en çok) |
+  |---|---|---|
+  | Stadyum (gündüz) | hafif rüzgâr 0,8 + 0,6 · uzak kalabalık 0,22 + 0,16 (çok kısık) | kuş 15–60 sn (0,7) · yaprak 25–80 sn (0,5) · çocuk 40–120 sn (0,45) · köpek 45–150 sn (0,4) · kedi 45–150 sn (0,45) |
+  | Fener (akşam; bütün hazır deliklerde) | kıyı dalgası 0,85 + 0,6 · açık alanda rüzgâr 0,5 + 0,38 · cırcır 0,35 + 0,25 | martı 20–70 sn (0,6) · kedi 45–150 sn (0,4) · köpek 60–180 sn (0,3) |
+
+  Fener'de köpek önerilen 45–150 yerine 60–180 sn: burun ıssız, köpek uzaktan ve az duyulsun. Açık alan rüzgârına tiz
+  kısma (3,5 kHz) verildi ve kesitler kuş cıvıltısı en az olan yerlerden seçildi (kuşlar tekrar etmesin).
+- **Ana ekran ve menüler: ortam sesi yok.** En sadesi: menü sessiz, ses yalnız delikte. Delik yüklenince 1,5 sn'de yumuşakça girer,
+  tur boyunca (delikler arası kartta da) sürer, ana ekrana dönünce 1,5 sn'de susar.
+- **Telefon:** iPhone'da ilk dokunuştan önce ses başlamaz, ilk dokunuşta açılır. Sekme arka plana gidince durur, dönünce sürer.
+  iPhone'da ortam sesi sessiz anahtarına uyar ve kullanıcının çaldığı müziği kesmez (destekleyen Safari'de). OGG çalabilen tarayıcı
+  OGG, öbürü aynı sesin MP3'ünü alır.
+- **Dosyalar:** `public/sesler/ortam/`, 31 ses × 2 biçim (tek kanal, 32 kHz; zemin 40 kbps, seyrek 48 kbps), en büyüğü 99 KB,
+  toplam 1,73 MB (bir tarayıcı yalnız birini indirir: OGG 0,84 MB ya da MP3 0,89 MB). Hepsi CC0, OpenGameArt; liste `docs/lisanslar.md`.
+- **Traktör sesi** (aday listesinde vardı): dosya inmedi (Wikimedia, CC BY 4.0, atıf ister). Gelirse aynı yolla yeni bir
+  seyrek tür olarak eklenir; kodda şimdilik yeri yok.
 
 ### 5.2 Görsel dil
 
@@ -2052,8 +2084,8 @@ Kemal'in kararını bekleyenler.
   1. Veri sorumlusu (ad, adres, iletişim) ve destek e-postası: `[Kemal: …]`.
   2. Emeği geçenlerin adları (Lisanslar ve emeği geçenler → Yapım).
   3. Hukuki metinlerin hukuki kontrolü (kim bakar).
-  4. Seslerin kaynağı (efekt, müzik; lisanslar.md'ye girer). Ortam sesi ayrı kanal mı olsun (5.1'deki "ayrı kısılır" önerisi):
-     (a) şimdiki gibi müzikle bir; (b) Ayarlar'a ayrı "Ortam" anahtarı.
+  4. Seslerin kaynağı (efekt, müzik; lisanslar.md'ye girer). ~~Ortam sesi ayrı kanal mı~~ (8 Aralık: ortam sesi oyuna girdi, ayrı
+     kanal ve ayrı anahtar; 5.1.1). Ortam seviyesinin varsayılanı %35 (öneri): Kemal telefonda dinleyip değiştirebilir.
   5. Ses seviyesinin varsayılanı: (a) en yüksek (şimdiki); (b) orta.
   6. Duraklat ekranı (ayrı ekran yok; oyun içi küçük ayar menüsü var).
   7. Renk körlüğü için biçim (halka rengi seçimi var; genel mod yok).
