@@ -540,6 +540,10 @@ oynanır"); gerçek telefonda denenmedi.
 
 ## Neredeyiz
 
+- **Durum (8 Aralık):** Stadyum Turu'nun 18 deliğinin hepsi oynanır (PR #19) ve cilası tamam (kaldığı yerden devam, geri al, hareketli
+  engeller; PR #32). Fener Turu'nda 9 oynanabilir taslak delik var: 1, 5, 6, 8, 9, 12, 14, 16, 18 (PR #34, #37, #38, #42); kalanlar
+  "yakında". Pullar her turun kendi serisi (PR #33).
+
 - **Par "deneme" işareti kalktı (1 Aralık, Kemal):** par kuralı onaylı (kolay 2, orta 3, zor 4; 1, 3, 7 Kemal'in sayıları). Par sayılarının yanındaki "deneme" yazısı delik listesinden, oyun içi göstergeden ve skor kartından kalktı; delik listesindeki "DENEME yazan par henüz onaylanmadı" notu da kalktı. Ana ekranda 3B stat, alt menüde dört flama sekme, skor kartında tek tablo kaldı (Kemal'in cevapları).
 
 - 16 Kasım 2026 (PR #1, birleşti): iskelet. Dikey tek ekran: üstte ince şerit (oyunun adı
