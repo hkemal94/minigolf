@@ -21,6 +21,19 @@ Kemal'in 9 Aralık kararları (aday listesinden sonra). Belge 5.1.2.
 **Denendi:** `npm run build` temiz; ses dosyalarının süre ve seviyesi ölçüldü. **Denenmedi:** hiçbir ses kulakla dinlenmedi; telefonda
 denenmedi; yuvarlanma sesinin hıza ve zemine göre değişimi ve kodla üretilen menü tıkı yalnız kodda. **Kemal'den:** telefonda dinleyip beğenmediğini söylemek.
 
+## Zemin geçiş denemesi (9 Aralık 2026; öneri, `ajans/zemin-gecis-denemesi`; 16 Aralık görünüm kararı için)
+
+Kemal Merkez Meydanı'nın resimli harita denemesinde zemini beğendi ("taş, toprak ve çimen kesik geometrik çizgilerle ayrılmıyor, geçişli").
+**Yalnız adresle:** `?gorunum=yeni&zemin=gecis` (`zemin=gecis` tek başına da açılır). Stadyum'da çim ile toprak, çimin açık ve koyu şeritleri
+gürültüyle titreyen yumuşak geçişle birleşir; üstünde çok saydam toprak ve yeşil lekeler, küçük ton farkı, toprakta serpiştirilmiş noktalar,
+ince kâğıt dokusu. Stadın çevresindeki tepeler ve setler köşesiz, yuvarlak (arka plan). Adres yoksa oyun aynı. **Yalnız görüntü:** topun
+yuvarlandığı yüzey değişmedi (fizik dosyalarına dokunulmadı); tribün basamakları ve deliklerin kenarı bu yüzden aynı kaldı. Belge 3.4 sonu;
+görüntüler `docs/galeri/zemin-gecis/` (6. delik, aynı kameradan önce ve sonra). **Denendi:** `npm run build` temiz; telefon boyunda (390 × 844)
+bilgisayarda görüntüler. **Denenmedi:** gerçek telefonda akıcılık (zemin boyası biraz daha ağır); Fener ve Merkez önizlemeleri (bu deneme
+yalnız Stadyum'da); oyun botları koşturulmadı. **Kemal'den (16 Aralık):** geçişli zemin olsun mu; tepelerin yumuşaklığı yeterli mi.
+**Sona kalan:** 11. delikteki kum halkası kodla çiziliyor, kenarı hâlâ keskin; basamakları ve set kenarlarını topun yuvarlandığı yerde de
+yumuşatmak fiziği değiştirir (ayrı karar).
+
 ## Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık 2026; öneri, `ajans/ayarlar-ve-erisilebilirlik`)
 
 Kemal'in 9 Aralık kararları (Onay bekleyenler, 29 soru; "hepsi şimdi"). Belge 5.8, 2. bölüm, 7. bölüm.
