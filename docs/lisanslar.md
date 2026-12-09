@@ -85,8 +85,9 @@ atıf ister) inmedi; gelirse buraya atıfla yazılır.
 
 ## Efektler ve yuvarlanma (`public/sesler/efekt/`; 9 Aralık 2026, öneri `ajans/oyun-sesleri`)
 
-Kemal 9 Aralık'ta aday listesinden sonra karar verdi: önerilen adaylar, yuvarlanma tek kayıttan zemine göre, müzik yok. Hepsi
-**OpenGameArt**'tan, **CC0** (kamu malı; ticari kullanım serbest, ad yazma zorunluluğu yok; yazarlar yine de Hakkında → Lisanslar ve
+Kemal 9 Aralık'ta aday listesinden sonra karar verdi: önerilen adaylar, yuvarlanma tek kayıttan zemine göre, müzik yok. Vuruş ve
+deliğe düşme **Freesound**'un herkese açık **önizleme kayıtlarından** (Kemal, 9 Aralık, PR #62'den sonra; asıl dosyanın indirilmesi
+giriş istiyor, önizleme istemiyor; `cdn.freesound.org`, 128 kbps mp3). Öbürleri **OpenGameArt**'tan. Hepsi **CC0** (kamu malı; ticari kullanım serbest, ad yazma zorunluluğu yok; yazarlar yine de Hakkında → Lisanslar ve
 emeği geçenler'de). Lisans sayfaları 9 Aralık 2026'da okundu ("License(s): CC0"). Oyundaki hâli: kısaltıldı, baştaki ve sondaki
 sessizlik kesildi, sonuna kısa sönme, tek kanal (32 kHz), seviyesi ayarlandı. Her ses iki biçimde: `.ogg` (Vorbis) ve `.mp3`. İşleme
 betiği Kems Ajans geçici klasöründe (`isle.py`); indirilen asıl dosyalar depoya girmedi.
@@ -97,6 +98,8 @@ betiği Kems Ajans geçici klasöründe (`isle.py`); indirilen asıl dosyalar de
 | `carpma-1` … `carpma-3` | kenara, engele çarpma (`wood_hit_01`, `04`, `06`) | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) | rubberduck | CC0 |
 | `su-1`, `su-2` | suya düşme (`splash_10`, `splash_14`) | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) | rubberduck | CC0 |
 | `basari` | par altı başarı ezgisi (`WinNylon`, naylon telli gitar) | [Win Jingle](https://opengameart.org/content/win-jingle) | Fupi | CC0 |
+| `vurus` | sopa topa vuruyor | [Golf Ball Putt.wav](https://freesound.org/people/lmbubec/sounds/119451/) (Freesound önizleme kaydı) | lmbubec | Creative Commons 0 |
+| `delik-1`, `delik-2` | top deliğe düşüyor (kayıttaki iki ayrı düşüş) | [Golf ball in hole.wav](https://freesound.org/people/Scottrex05/sounds/593482/) (Freesound önizleme kaydı) | Scottrex05 | Creative Commons 0 |
 | `tur-sonu` | tur sonu ezgisi (`Cozy Puzzle Clear (Jingle)`) | [Cozy Puzzle Jingle & Result](https://opengameart.org/content/cozy-puzzle-jingle-result) | MintoDog | CC0 |
 
 Yuvarlanma: kaydın düzgün kısmı (2,5–8 sn) alındı, golf topu boyuna 1,5 kat tizleştirildi, seviyesi düzlendi, uçları çapraz geçişle döngü
@@ -104,10 +107,10 @@ yapıldı (3,15 sn). Tahta: bu hâli. Taş: pes kısıldı, tiz açıldı (daha 
 kısılmış kayıt + üstüne kodla üretilen tiz gürültü (hışırtı). Kemal'in seçtiği kayıt (Freesound 707545, LiezelDippenaar, CC0) indirilemedi:
 Freesound indirmesi giriş istiyor.
 
-İndirilemeyenler (dosyası yok, oyunda sessiz): **vuruş**, **deliğe düşme** (adaylar yalnız Freesound'da; indirme giriş istiyor),
-**menü tık** (Kenney sitesi bu ortamdan erişime kapalı, 403; Freesound giriş istiyor).
+**Menü tık** dosya değil: **kodla üretildi** (`src/ses/ses.ts` → `menuTiki`; kısa ton + çok kısa gürültü, "tahta blok"; Kemal, 9 Aralık).
+Dış kaynak yok, lisans gerekmez. (Adaylar indirilemedi: Kenney sitesi bu ortamdan erişime kapalı, 403.)
 
-22 dosya, toplam 0,40 MB; en büyüğü 46 KB.
+28 dosya, toplam 0,46 MB; en büyüğü 46 KB.
 
 ## Model sıkıştırma (8 Aralık 2026, Kemal onayladı)
 

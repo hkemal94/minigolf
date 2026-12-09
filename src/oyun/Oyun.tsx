@@ -450,7 +450,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
         durum.onceki = [t.x, t.y, t.z];
         durum.birikim = 0;
         vur(t, n.yonX, n.yonZ, vurusHizi(n.guc));
-        efekt('vurus'); // ses dosyası yoksa sessiz (src/ses/ses.ts); vuruşta titreşim yok (Kemal, 8 Aralık)
+        efekt('vurus'); // vuruş sesi (src/ses/ses.ts); vuruşta titreşim yok (Kemal, 8 Aralık)
         durum.vurusYapildi = true;
         setGeriAlinabilir(false);
         // Kamera top durana kadar topu izler.

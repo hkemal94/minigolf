@@ -11,16 +11,15 @@ import { calanBaglam, ortamDuzeyiAyarla, ortamKis, sesBaglami, sesDosyasiYukle }
 export type SesOlayi = 'vurus' | 'carpma' | 'delik' | 'su' | 'basari' | 'turSonu' | 'menu';
 
 // Efekt dosyaları (public/sesler/efekt/<ad>.ogg|mp3; 9 Aralık 2026). Birden çoksa sırayla değişir. Kemal dinleyip değiştirebilir.
-// Boş olanlar: aday Freesound'daydı, indirme giriş istedi; Kenney sitesi erişime kapalıydı (docs/lisanslar.md). Dosya gelince
-// yalnız buraya adı yazılır.
+// Vuruş ve deliğe düşme Freesound'un herkese açık önizleme kayıtlarından (Kemal, 9 Aralık; docs/lisanslar.md).
 export const SES_DOSYALARI: Record<SesOlayi, string[]> = {
-  vurus: [], // indirilemedi (Freesound giriş istiyor)
+  vurus: ['vurus'], // sopa topa vuruyor (Freesound önizleme kaydı)
   carpma: ['carpma-1', 'carpma-2', 'carpma-3'], // kenara, engele çarpma (tahta vuruşu)
-  delik: [], // indirilemedi (Freesound giriş istiyor)
+  delik: ['delik-1', 'delik-2'], // top deliğe düşüyor (Freesound önizleme kaydı; iki kesit)
   su: ['su-1', 'su-2'], // suya düşme (14'teki birikinti; Fener'de deniz)
   basari: ['basari'], // delik par altında bitti (deliğe giriş sesinden hemen sonra)
   turSonu: ['tur-sonu'], // turun son deliği bitip tur sonu açılınca
-  menu: [], // menü tık: indirilemedi (Kenney sitesi erişime kapalı, Freesound giriş istiyor)
+  menu: [], // menü tık dosya değil, kodla üretilir (menuTiki, aşağıda; Kemal 9 Aralık)
 };
 const EFEKT_KLASORU = `${import.meta.env.BASE_URL}sesler/efekt/`;
 // Karar (Kemal, 9 Aralık 2026): delikte müzik yok; yalnız ortam sesi ve efektler. Müzik dosyası eklenmez.
@@ -207,3 +206,82 @@ export const suyaDustu = (): void => efekt('su');
 
 // Efekt ya da müzik dosyası var mı (Ayarlar'daki "efekt sesleri ve müzik yakında" notu bunu okur; ortam sesi sayılmaz)
 export const sesDosyasiVar = () => MUZIK_DOSYALARI.length > 0 || Object.values(SES_DOSYALARI).some((l) => l.length > 0);
+
+// MENÜ TIKI (Kemal, 9 Aralık 2026): dosya yok, kodla üretilir. Kısa, yumuşak "tahta blok" tıkı: tahta tınısında kısa bir ton
+// ve çok kısa bir gürültü vuruşu, birkaç milisaniyede söner. Efekt sesi ayarına uyar. Değerler DENEME (kulakla denenmedi).
+export const MENU_TIKI = {
+  seviye: 0.12, // efekt düzeyinin bu katı (düşük)
+  ton: 1250, // Hz: tahta bloğun tınısı
+  sure: 0.045, // sn: sönme
+  vurus: 0.006, // sn: baştaki gürültü vuruşu
+} as const;
+let gurultu: AudioBuffer | null = null;
+export function menuTiki(): void {
+  const duzey = kanalDuzeyi(ayar, 'efekt') * MENU_TIKI.seviye;
+  if (duzey <= 0) return;
+  const b = calanBaglam();
+  if (!b) return;
+  try {
+    const s = b.currentTime;
+    const cikis = b.createGain();
+    cikis.gain.value = duzey;
+    cikis.connect(b.destination);
+    // Tını: hızla sönen kısa ton (perdesi biraz iner)
+    const o = b.createOscillator();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(MENU_TIKI.ton, s);
+    o.frequency.exponentialRampToValueAtTime(MENU_TIKI.ton * 0.85, s + MENU_TIKI.sure);
+    const og = b.createGain();
+    og.gain.setValueAtTime(0.0001, s);
+    og.gain.exponentialRampToValueAtTime(1, s + 0.001);
+    og.gain.exponentialRampToValueAtTime(0.0001, s + MENU_TIKI.sure);
+    o.connect(og);
+    og.connect(cikis);
+    // Vuruş: süzgeçten geçmiş çok kısa gürültü (tahtaya değme)
+    if (!gurultu) {
+      gurultu = b.createBuffer(1, Math.ceil(b.sampleRate * MENU_TIKI.vurus), b.sampleRate);
+      const v = gurultu.getChannelData(0);
+      for (let i = 0; i < v.length; i++) v[i] = (Math.random() * 2 - 1) * (1 - i / v.length);
+    }
+    const n = b.createBufferSource();
+    n.buffer = gurultu;
+    const bp = b.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = MENU_TIKI.ton * 2;
+    bp.Q.value = 2;
+    const ng = b.createGain();
+    ng.gain.value = 0.5;
+    n.connect(bp);
+    bp.connect(ng);
+    ng.connect(cikis);
+    o.start(s);
+    o.stop(s + MENU_TIKI.sure + 0.01);
+    n.start(s);
+    o.onended = () => {
+      o.disconnect();
+      og.disconnect();
+      n.disconnect();
+      bp.disconnect();
+      ng.disconnect();
+      cikis.disconnect();
+    };
+  } catch {
+    // Ses çalınamazsa sessiz
+  }
+}
+
+// Menü düğmelerine tık sesi: sayfadaki her düğme (oyun alanının kendisi hariç; vuruş orada). Bir kez bağlanır (src/main.tsx).
+let tikBagli = false;
+export function menuTikiniBagla(): void {
+  if (tikBagli || typeof document === 'undefined') return;
+  tikBagli = true;
+  document.addEventListener(
+    'click',
+    (e) => {
+      const hedef = e.target instanceof Element ? e.target.closest('button, [role="button"], [role="switch"]') : null;
+      if (!hedef || (hedef as HTMLButtonElement).disabled || hedef.closest('.oy-alan')) return;
+      menuTiki();
+    },
+    true,
+  );
+}

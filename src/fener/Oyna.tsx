@@ -7,7 +7,7 @@ import { DENEME as OLCU, TOP_YARICAP } from '../maket/olculer';
 import { FIZIK, GORUNUS, PUAN, VURUS } from '../oyun/ayarlar';
 import { adimAt, hareketliItme, vur, yeniTop, zamaniIlerlet, type Top } from '../oyun/fizik';
 import { vurusHizi } from '../oyun/tahmin';
-import { carpma, deligeGirdi, efektleriOndenYukle, suyaDustu } from '../ses/ses';
+import { carpma, deligeGirdi, efekt, efektleriOndenYukle, suyaDustu } from '../ses/ses';
 import { yuvarlanma, yuvarlanmaDur, zeminSesi } from '../ses/yuvarlanma';
 import { dokuluMalzeme, dunyaYerlesimi, type DokuAdi, type Dokular } from '../oyun/dokular';
 import { renk } from '../sahne/renkler';
@@ -416,6 +416,7 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
         const t = durum.top;
         durum.onceki = [t.x, t.y, t.z];
         vur(t, n.yonX, n.yonZ, vurusHizi(n.guc));
+        efekt('vurus'); // vuruş sesi (9 Aralık 2026)
         durum.vurus += 1;
       }
       bilgi({ guc: null });

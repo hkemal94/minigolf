@@ -12,12 +12,14 @@ Kemal'in 9 Aralık kararları (aday listesinden sonra). Belge 5.1.2.
 - **Yuvarlanma sesi:** top yuvarlanırken zemine göre ses (taş sert ve parlak, çim boğuk ve kısık, kum hışırtılı; tahta hâli hazır, oyunda
   tahta zemin yok). Hızlı top daha yüksek ve tiz, yavaşlayınca söner. Kemal'in seçtiği Freesound kaydı indirilemedi (giriş istiyor);
   yerine OpenGameArt'tan CC0 bir yuvarlanma kaydı (qubodup) kullanıldı.
-- **Efektler:** kenara çarpma (hıza göre), suya düşme (14'teki birikinti, Fener'de deniz), par altı başarı ezgisi, tur sonu ezgisi.
-  Hepsi OpenGameArt, CC0 (`docs/lisanslar.md`; Hakkında → Lisanslar ve emeği geçenler).
-- **Yok:** vuruş, deliğe düşme, menü tık sesi (adaylar Freesound'da, indirme giriş istiyor; Kenney sitesi erişime kapalı). Kod hazır.
+- **Efektler:** vuruş, deliğe düşme, kenara çarpma (hıza göre), suya düşme (14'teki birikinti, Fener'de deniz), par altı başarı ezgisi, tur sonu ezgisi.
+  OpenGameArt ve Freesound (önizleme kaydı), hepsi CC0 (`docs/lisanslar.md`; Hakkında → Lisanslar ve emeği geçenler).
+- **Vuruş ve deliğe düşme** (Kemal'in PR'a cevabı): Freesound'un herkese açık önizleme kayıtlarından (CC0; lmbubec, Scottrex05).
+- **Menü tık:** kodla üretilen yumuşak "tahta blok" tıkı (dosya yok; DENEME), menü düğmelerinde; efekt ayarına uyar.
+- Ayarlar'daki Müzik anahtarı ve Fener taslak turundaki sesler kalır (Kemal).
 - **Vuruş sınırı 10** Kemal onayladı (DENEME işareti kalktı).
 **Denendi:** `npm run build` temiz; ses dosyalarının süre ve seviyesi ölçüldü. **Denenmedi:** hiçbir ses kulakla dinlenmedi; telefonda
-denenmedi; yuvarlanma sesinin hıza ve zemine göre değişimi yalnız kodda. **Kemal'den:** telefonda dinleyip beğenmediğini söylemek.
+denenmedi; yuvarlanma sesinin hıza ve zemine göre değişimi ve kodla üretilen menü tıkı yalnız kodda. **Kemal'den:** telefonda dinleyip beğenmediğini söylemek.
 
 ## Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık 2026; öneri, `ajans/ayarlar-ve-erisilebilirlik`)
 

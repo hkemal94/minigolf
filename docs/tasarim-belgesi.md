@@ -1515,8 +1515,11 @@ deliklere göre yeniden yazılır. Eski 4.5 1 Aralık'ta kalktı (Kemal); geçer
   - Suya düşme: kısa sıçrama (14'teki birikinti; Fener'de deniz).
   - Başarı ezgisi: delik par altında bitince, deliğe giriş sesinden hemen sonra.
   - Tur sonu ezgisi: turun son deliğinden sonra tur sonu açılınca.
-  - **Yok (indirilemedi):** vuruş, deliğe düşme (adaylar yalnız Freesound'da; indirme giriş istiyor), menü tık (Kenney sitesi erişime
-    kapalı, Freesound giriş istiyor). Kod hazır; dosya gelince yalnız `SES_DOSYALARI`'na adı yazılır.
+  - **Vuruş ve deliğe düşme (Kemal, 9 Aralık, PR #62'ye cevap):** aday listesindeki önerilenlerin Freesound'daki herkese açık önizleme
+    kayıtlarından (asıl dosya giriş istiyor). Deliğe düşmede kayıttaki iki ayrı düşüş sırayla çalar.
+  - **Menü tık (Kemal, 9 Aralık):** dosya değil, **kodla üretilen** kısa, yumuşak "tahta blok" tıkı (birkaç ms, düşük ses; DENEME);
+    menü düğmelerinde çalar (oyun alanı hariç), efekt sesi ayarına uyar.
+  - **Ayarlar'daki Müzik anahtarı kalır** (Kemal, 9 Aralık: ileride müzik gelebilir). **Fener taslak turundaki sesler kalır.**
 - Efektler ortam sesiyle aynı yoldan (Web Audio) çalar: iPhone'da da seviyeye uyar; ilk dokunuştan önce çalmaz.
 
 #### 5.1.1 Ortam sesi (8 Aralık 2026; öneri, `ajans/ortam-sesi`)
