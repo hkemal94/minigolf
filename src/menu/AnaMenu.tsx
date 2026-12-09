@@ -332,7 +332,7 @@ function Turlar({ oyna, devam, fenerOyna, git }: { oyna: () => void; devam: Yari
           </div>
           <div className="mn-tur-satir koyu">
             <span>{m('menu.oynanabilir', FENER_HAZIR.length, FENER_DELIK_SAYISI)}</span>
-            <span data-deneme="fener-yakinda">{fenerDevam ? m('menu.kaldiginYer', FENER_HAZIR[fenerDevam.sira]) : m('fener.tur.yakinda', FENER_YAKINDA)}</span>
+            <span data-deneme="fener-yakinda">{fenerDevam ? m('menu.kaldiginYer', FENER_HAZIR[fenerDevam.sira]) : FENER_YAKINDA ? m('fener.tur.yakinda', FENER_YAKINDA) : m('fener.tur.tam', FENER_DELIK_SAYISI)}</span>
           </div>
           <button type="button" className="hap hap-cizgili" onClick={fenerOyna} data-deneme="fener-basla">
             <Simge ad="oyna" boy={16} kalinlik={1.9} />

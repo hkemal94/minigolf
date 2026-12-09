@@ -155,7 +155,7 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
         <div className="oy-perde">
           <div className="oy-kart oy-skor cift-cerceve" data-deneme="tur-sonu">
             <Kurdele className="oy-kurdele">{m('tur.fener.yer')}</Kurdele>
-            <div className="oy-kart-alt">{m('fener.tur.sonNotu', FENER_HAZIR.length, 18)}</div>
+            <div className="oy-kart-alt">{FENER_HAZIR.length < 18 ? m('fener.tur.sonNotu', FENER_HAZIR.length, 18) : m('fener.tur.sonNotuTam', 18)}</div>
             <table className="oy-tablo oy-tablo-sik">
               <thead>
                 <tr>

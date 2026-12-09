@@ -62,6 +62,9 @@ export const DUZLUKLER: Duzluk[] = [
   // uygulanır, yüksekliği pistin yeşilinin hemen altı (avlunun 0,37 m altı). 4: yamacın ortası, zeytinlerin arası.
   { x: -11.6, z: 19.5, r: 2.8, gecis: 5, y: DENEME.fenerY - 0.08 - 0.37, sonra: true },
   { x: -46, z: 40, r: 8, gecis: 8 },
+  // 17 (9 Aralık): burnun sırtı, Sahil Yolu'nun doğusunda patikanın üstünde; yokuşu pistin kendisi verir (8'deki gibi). Yola değmez
+  // (r + gecis = 10 m; yolun orta çizgisi ≈ 16 m uzakta).
+  { x: 41.4, z: -12.7, r: 6.5, gecis: 3.5 },
 ];
 
 const ss = (a: number, b: number, x: number) => {
