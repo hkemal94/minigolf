@@ -838,6 +838,28 @@ kökleri, rampa, payandalar, posta kutusu (yazısız), gerekirse sundurma direkl
 (1) nefes delikleri 5, 9, 13, 16; (2) meydanın içi 1–4 ve 18'in sabit hâli; (3) pazar binası ve çarşı 6–8, 10; (4) 11, 12, 14, 15, 17; (5)
 hareketliler ve turun açılması. Pul serisi ayrı iş (İllüstratör). Açık sorular 7. bölümde ("Merkez turu planından").
 
+**Adım 0 · meydanın 3B önizlemesi (9 Aralık 2026; öneri, `ajans/merkez-onizleme`; Kemal onaylamadı).** Oyunun içinde gizli sayfa: adrese
+`?merkezOnizleme=1` (bilgisayarda `npm run dev`, sonra `http://localhost:5173/?merkezOnizleme=1`; ana dala birleşince yayındaki adrese de eklenir).
+**Delik yok, top yok;** ana ekranda Merkez kartı yok (turlar ekranı değişmedi). Görünüşler: Genel, Üstten, Meydan (göz hizası), Çeşme; "Etiketler"
+çeşme ve çınarın "öneri" etiketini açıp kapar. Parmakla döndürülür, iki parmakla yakınlaşır.
+- *Yer (KKM tek haritasından, yalnız okundu; `scripts/merkez-veri.py` → `src/merkez/merkezVerisi.json`):* meydanın ortasından 300 m'lik kare zemin (KKM'nin
+  10 m'lik rakım ızgarası), 62 yol parçası (asfalt, taş, toprak; haritadaki genişlikle), meydanın karesi (taş döşeme, kenarında bordür), 240 m
+  içindeki 250 yapı (yeri, yönü, tabanı, kotu KKM'deki gibi; eğimde taş kaide) ve 107 ağaç (KKM'nin ağaç dosyasından; zeytin, incir, limon).
+- *Modeller:* KKM'nin modelleri, değiştirilmeden kopyalandı (`public/modeller/merkez/`, 26 dosya, ≈ 3,7 MB; meshopt ile sıkıştırılmış hâlleri).
+  Fener'deki gibi taş, badana, ahşap ve zemin malzemeleri dokulu yüklenir (`src/oyun/dokular.ts`). **Telefon için (DENEME):** aynı modelin bütün
+  kopyaları tek çizimde; KKM modeli meydana 130 m'ye kadar, daha uzaktaki evler basit gövde ve çatı (pusun içinde); okul, postane ve cami her
+  uzaklıkta kendi modeliyle; gölgeyi yalnız 70 m içindeki evler düşürür. KKM'nin `merkez-meydani.glb`'si (içinde zeytin, tente, saksı var) kullanılmadı:
+  meydan haritadaki kareden çizildi.
+- *Çeşme ve çınar (öneri):* çeşme meydanın ortasında, çınar ≈ 22 m kuzeydoğusunda (planın krokisindeki yer). **Not:** KKM'nin ağaç dosyasında
+  meydandaki tek çınar meydanın tam ortasında (plan bunu okumamıştı); çeşme haritada yok. Kodda tek satır (`CINAR_YERI`, DENEME): 'harita'
+  seçilirse çınar KKM'deki yerine geçer, çeşme güneybatısına kayar. Soru 7. bölümde.
+- *Saat ve gün (karar 2, 3):* ilkbahar sabahı, güneş doğu-güneydoğuda alçakta; uzakta hafif pus (yakın net). Pazar tezgâhı yok; pazar binası
+  KKM'deki modeliyle (kepenklerin inik mi açık mı olduğu modelde; ayrıca kapatılmadı). İnsan yok.
+- *Uzak manzara (karar 4; Kemal'in cevabı gelmedi):* planın önerisi (a) gibi **karakol ve cami görünür**, Dondurmacı Kızlar ve Çiftlik'in
+  hayvanları yok. Kodda tek yerde, `DENEME` işaretli (`UZAK_MANZARA` in `src/merkez/MerkezOnizleme.tsx`); (c) gelirse tek satır (`cami: false`).
+  (b) gelirse uzak silüetler için ayrı iş gerekir. Meydan görünüşünde caminin minaresi arkada görünür; karakol (bayraklı) Genel görünüşte meydanın güneybatı köşesinde.
+- Ekran görüntüleri `galeri/merkez-onizleme/` (galeride "Merkez turu"). Ölçüler, renkler, ışık DENEME.
+
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
 ### 4.1 Yer (künye)
@@ -2375,6 +2397,9 @@ Kemal'in kararını bekleyenler.
      ve çeşmenin haznesinden sekme; (c) çeşmenin çevresinde dönen kol (Stadyum 17–18'in eşi).
   3. **8: pazar binasının yanı pazarsız günde nasıl olsun?** (a) sundurmanın altında direk sırası (modelde sundurma yoksa direkler kodla
      çizilir); (b) binanın köşesiyle kenar arasında dar geçit, direk yok; (c) pazar binası turdan çıkar, 8 çarşının arka sokağına taşınır.
+- **Merkez Adım 0: çeşme ve çınarın yeri** (9 Aralık; 3.5 "Adım 0"; önerilen ilk sırada): (a) planın krokisindeki gibi: çeşme meydanın
+  ortasında, çınar kuzeydoğusunda (final 18 çeşmenin çevresinde döner); (b) KKM haritasındaki gibi: çınar meydanın tam ortasında, çeşme
+  yanında (final çınarın çevresine kayar); (c) başka bir yer [Kemal].
 
 ## 8. Ödül: pul koleksiyonu
 
