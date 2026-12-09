@@ -22,6 +22,7 @@ import { adimAt, hareketliItme, yeniTop, zamaniIlerlet, type Top } from './fizik
 import { HareketliEngeller } from './HareketliEngeller';
 import type { HareketliDelik } from './hareketli';
 import { tahminEt, type Tahmin } from './tahmin';
+import { GOSTERGE, VurusGostergesi } from './VurusGostergesi';
 import type { OyunDeligi } from './dunya';
 
 // OYNANABİLİR PROTOTİP · 3B sahne. Stat modeli maketle aynı dosya (public/modeller/dirlik-stadi.glb);
@@ -53,6 +54,7 @@ export type Durum = {
   // Kolay moddaki tahmin ve hangi nişan için hesaplandığı (nişan değişmedikçe yeniden hesaplanmaz).
   tahmin: (Tahmin & { yonX: number; yonZ: number; guc: number; zaman: number }) | null;
   tahminGorunur: boolean; // işaret şu an ekranda mı (deneme için)
+  gostergeMesafe: number; // vuruş göstergesi denemesi (?gosterge=1|2|3): topun duracağı yere uzaklık (m); gösterge yokken -1
   topEkran: [number, number]; // topun ekrandaki yeri (piksel)
   kamera: OrthographicCamera | null;
   en: number;
@@ -91,6 +93,7 @@ export function yeniDurum(delik: OyunDeligi): Durum {
     sekmeYolu: 0,
     tahmin: null,
     tahminGorunur: false,
+    gostergeMesafe: -1,
     topEkran: [-1, -1],
     kamera: null,
     en: 1,
@@ -704,7 +707,8 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
     const ok = okRef.current;
     if (ok) {
       const n = d.nisan;
-      ok.visible = n.aktif && n.guc > 0;
+      // Vuruş göstergesi denemesi açıksa (?gosterge=1|2|3) ince ok yerine onun göstergesi çizilir.
+      ok.visible = GOSTERGE === 0 && n.aktif && n.guc > 0;
       if (ok.visible) {
         ok.position.set(t.x, ty - TOP_YARICAP + 0.006, t.z);
         ok.rotation.y = Math.atan2(-n.yonZ, n.yonX);
@@ -985,6 +989,8 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
         <meshBasicMaterial color={renk.krem} depthTest={false} depthWrite={false} transparent opacity={0} />
       </mesh>
 
+      {/* Vuruş göstergesi denemesi (yalnız ?gosterge=1|2|3; src/oyun/VurusGostergesi.tsx) */}
+      <VurusGostergesi durum={durum} />
       {/* Nişan oku (kiremit) ve geri çekme çizgisi (lacivert) */}
       <group ref={okRef} visible={false}>
         <mesh ref={govdeRef}>

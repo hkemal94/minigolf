@@ -17,6 +17,16 @@ telefonda; parmağın kusuruyla ortalama vuruş; dokunmatik botlar. **Kemal'den:
 denmişti); Fener'in %10'luk toprak yokuşlarında top dengede (3, 8, 17); iki toprak mı tek toprak mı (belge 7. bölüm).
 **Sona kalan:** Fener 16'da merdivenden iniş biraz uzadı (ortanca 8,9 → 10,3 sn); 8 ve 17'de gücü yetmeyen top yokuşta kalıyor (soru).
 
+## Vuruş göstergesi: üç seçenek (9 Aralık 2026; deneme, `ajans/vurus-gostergesi`; karar Kemal'in)
+
+Kemal (9 Aralık): ince kırmızı çizgi beğenilmedi, topun ne kadar gideceği anlaşılmıyor. **Yalnız adresle**, oyun adres eki olmadan eskisi gibi:
+`?gosterge=1` kalın ok, güç arttıkça dolup yeşil → sarı → kiremit; `?gosterge=2` zeminde topun duracağı yer (halka) ve kısa kesik yön izi;
+`?gosterge=3` topun yanında dikey güç çubuğu ve kalın kısa yön oku. Üçünde de topun altında "yaklaşık 2,7 m" (topun duracağı yere uzaklık;
+oyunun fiziğiyle, kolay moddaki gibi hesaplanır). Değerler ve yeşil, sarı tonları DENEME (`src/oyun/VurusGostergesi.tsx`). Belge 2. bölüm sonu.
+Görüntüler `docs/ekranlar/vurus-gostergesi/` (karşılaştırma: `karsilastirma.jpg`). **Denendi:** `npm run build` temiz; bilgisayarda telefon
+boyunda Stadyum 1'de aynı nişanla dört görüntü. **Denenmedi:** gerçek telefonda; Fener turunda (orada gösterge yok, ince ok kalıyor); renk körlüğü
+modunda (göstergenin renkleri o modda değişmiyor). **Kemal'den:** hangi seçenek (ya da karışımı) varsayılan olsun.
+
 ## Oyun sesleri: efektler ve yuvarlanma (9 Aralık 2026; öneri, `ajans/oyun-sesleri`)
 
 Kemal'in 9 Aralık kararları (aday listesinden sonra). Belge 5.1.2.

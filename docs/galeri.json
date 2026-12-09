@@ -37,6 +37,51 @@
   "gorseller": [
     {
       "bolum": "oyun",
+      "grup": "Vuruş göstergesi: üç seçenek (9 Aralık; deneme, karar Kemal'in)",
+      "baslik": "Karşılaştırma: bugünkü ok ve üç seçenek",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/vurus-gostergesi/karsilastirma.jpg",
+      "not": "Stadyum 1. delik, aynı nişan: güç %45, aynı yön (telefon boyu). Soldan: bugünkü ince ok, 1 kalın dolan ok, 2 duruş halkası ve kesik iz, 3 güç çubuğu ve kısa ok."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Vuruş göstergesi: üç seçenek (9 Aralık; deneme, karar Kemal'in)",
+      "baslik": "Bugünkü ince ok",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/vurus-gostergesi/gosterge-0.jpg",
+      "not": "Stadyum 1. delik, aynı nişan: güç %45, aynı yön (telefon boyu). Adres eki yok (bugünkü hâl)."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Vuruş göstergesi: üç seçenek (9 Aralık; deneme, karar Kemal'in)",
+      "baslik": "Seçenek 1 · kalın, dolan ok (?gosterge=1)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/vurus-gostergesi/gosterge-1.jpg",
+      "not": "Stadyum 1. delik, aynı nişan: güç %45, aynı yön (telefon boyu). Güç arttıkça ok uzar ve dolar; renk yeşilden sarıya, sonra kiremide döner. Arkasında en çok güçteki boy soluk."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Vuruş göstergesi: üç seçenek (9 Aralık; deneme, karar Kemal'in)",
+      "baslik": "Seçenek 2 · duruş halkası ve kesik iz (?gosterge=2)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/vurus-gostergesi/gosterge-2.jpg",
+      "not": "Stadyum 1. delik, aynı nişan: güç %45, aynı yön (telefon boyu). Zeminde topun duracağı yer (oyunun fiziğiyle; sekmeler dahil) ve topun önünde kısa kesik yön izi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Vuruş göstergesi: üç seçenek (9 Aralık; deneme, karar Kemal'in)",
+      "baslik": "Seçenek 3 · güç çubuğu ve kısa ok (?gosterge=3)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/vurus-gostergesi/gosterge-3.jpg",
+      "not": "Stadyum 1. delik, aynı nişan: güç %45, aynı yön (telefon boyu). Topun sağında dikey güç çubuğu (alttan dolar, aynı renk geçişi) ve kalın kısa yön oku."
+    },
+    {
+      "bolum": "oyun",
       "grup": "Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık; öneri)",
       "baslik": "Duraklat ekranı (telefon boyu)",
       "tarih": "2026-12-09",
