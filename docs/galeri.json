@@ -36,6 +36,78 @@
   ],
   "gorseller": [
     {
+      "bolum": "oyun",
+      "grup": "Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık; öneri)",
+      "baslik": "Duraklat ekranı (telefon boyu)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ayar-duraklat.png",
+      "not": "Deliğin sol üstündeki düğme ya da telefonun geri tuşu açar: Devam, Deliği baştan, Ayarlar, Turdan çık. Arkada oyun soluk; top ve hareketli engeller durur."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık; öneri)",
+      "baslik": "Duraklat → Ayarlar (renk körlüğü anahtarı kapalı) (telefon boyu)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ayar-duraklat-ayarlar.png",
+      "not": "Ana menüdeki Ayarlar panelinin aynısı; Görünüm grubunda yeni Renk körlüğü modu (kapalı başlar). Hakkında satırı burada yok."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık; öneri)",
+      "baslik": "Duraklat → Turdan çık sorusu (telefon boyu)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ayar-duraklat-cik.png",
+      "not": "Hayır ya da geri tuşu duraklata döner; Evet ana ekrana (kaldığı yer kayıtlı)."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık; öneri)",
+      "baslik": "Renk körlüğü kapalı · kolay modda nişan (Stadyum 3) (telefon boyu)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ayar-renk-korlugu-kapali.jpg",
+      "not": "Bugünkü renkler: kiremit bordür ve ok. Kolay modda topun yolu noktalarla, ilk sekme büyük nokta (Kemal 9 Aralık: sekme yalnız kolay modda)."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık; öneri)",
+      "baslik": "Renk körlüğü açık · aynı nişan (Stadyum 3) (telefon boyu)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ayar-renk-korlugu-acik.jpg",
+      "not": "Bordür, nişan oku ve küçük plan turuncu (Okabe-Ito paleti; DENEME)."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık; öneri)",
+      "baslik": "Renk körlüğü açık · top dışarı çıkacak (Stadyum 2, uzaktan) (telefon boyu)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ayar-renk-korlugu-disari.jpg",
+      "not": "Kolay modda tahmin halkası mavi ve ortasında çarpı (renkten başka şekille de ayrılır)."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık; öneri)",
+      "baslik": "Vuruş sınırı anı (Stadyum 3, 10 vuruş) (telefon boyu)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ayar-vurus-siniri.jpg",
+      "not": "Sınır DENEME 10. Delik cezasız biter: \"Delik 3 tamamlandı\", skor = sınır, oyun sürer."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık; öneri)",
+      "baslik": "Tur sonu skor kartı · sınıra gelen delikler işaretli (telefon boyu)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ayar-vurus-siniri-skor.jpg",
+      "not": "Vuruşun yanında küçük SINIR işareti, tablonun altında açıklaması; o delikte rozet yok. (Vuruşlar örnek, kayıttan.)"
+    },
+    {
       "bolum": "merkez",
       "grup": "Merkez meydanı 3B önizleme (9 Aralık; ?merkezOnizleme=1, öneri)",
       "baslik": "Genel · güneybatıdan meydan ve çarşı (telefon boyu)",

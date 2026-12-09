@@ -31,6 +31,10 @@ export type Kutu = {
   // Hareketli engel (15–18; src/oyun/hareketli.ts): o anki hızı. Kutu (ox, oz) çevresinde w (radyan/sn) döner ve
   // (vx, vz) ile kayar; çarpma bu hıza göre hesaplanır (kapı topu iter, kol topa vurur).
   hiz?: { vx: number; vz: number; w: number; ox: number; oz: number };
+  // Aşılabilir engel (Stadyum koltukları; Kemal, 9 Aralık 2026: tam güçte top koltukların üstünden aşsın). Yandan bu hızdan
+  // (m/s) hızlı çarpan top seker yerine asmaY yüksekliğinin üstüne sıçrar (FIZIK.koltukAsmaHizi; DENEME).
+  asmaHizi?: number;
+  asmaY?: number;
 };
 
 // Hareketli engeller: zamana bağlı kutular. kur(zaman) kutuların yerini ve hızını o ana getirir.
@@ -68,10 +72,11 @@ export type Top = {
   carpma: number; // bu vuruşta duvara, eşyaya çarpma sayısı
   enHizliCarpma: number; // son adımdaki en sert çarpmanın hızı (çarpma titreşimi ve sesi okur: Sahne → src/ses/ses.ts)
   itildi: boolean; // duran top hareketli bir engelin çarpmasıyla yola çıktı (vuruş değil)
+  asiyor: boolean; // top bir koltuğun üstünden sıçradı, henüz yere inmedi (aşılabilir engellerin yanları yok sayılır)
 };
 
 export const yeniTop = (x: number, y: number, z: number): Top => ({
-  x, y, z, vx: 0, vy: 0, vz: 0, duruyor: true, delikte: false, disarida: false, sakin: 0, sure: 0, carpma: 0, enHizliCarpma: 0, itildi: false,
+  x, y, z, vx: 0, vy: 0, vz: 0, duruyor: true, delikte: false, disarida: false, sakin: 0, sure: 0, carpma: 0, enHizliCarpma: 0, itildi: false, asiyor: false,
 });
 
 // a → b arasında, verilen ende ve yükseklikte duvar.
@@ -154,6 +159,7 @@ export function adimAt(t: Top, d: Dunya, dt: number = FIZIK.adim): void {
   t.z += t.vz * dt;
 
   let yerde = false;
+  let yereIndi = false; // aşılabilir olmayan bir yüzeye üstten değdi (sıçrayan top indi)
   const c = d.delik;
   for (let i = 0; i < d.kutular.length; i++) {
     const k = d.kutular[i];
@@ -205,6 +211,7 @@ export function adimAt(t: Top, d: Dunya, dt: number = FIZIK.adim): void {
       if (uzak >= R || t.y < yuz - (yuz - k.y0) * 0.5) continue;
       const ez = -k.egim * ters;
       yerde = true;
+      yereIndi = true;
       degme(t, -ez * k.sin, ters, ez * k.cos, R - uzak, k.sekme, k.surtunme);
       continue;
     }
@@ -272,7 +279,23 @@ export function adimAt(t: Top, d: Dunya, dt: number = FIZIK.adim): void {
     }
     const nx = ex * k.cos - ez * k.sin;
     const nz = ex * k.sin + ez * k.cos;
-    if (ey > 0.7) yerde = true;
+    // Aşılabilir engel (koltuk): sıçrayan topun yanlarına değmesi yok sayılır; hızlı gelen top sıçrar (üstüne inen top değer).
+    if (k.asmaHizi !== undefined && ey <= 0.7) {
+      if (t.asiyor) continue;
+      const yatay = Math.hypot(t.vx, t.vz);
+      if (yatay >= k.asmaHizi && t.vx * nx + t.vz * nz < 0) {
+        const yukseklik = Math.max(0, (k.asmaY ?? k.y1) + R + 0.02 - t.y);
+        t.vx *= FIZIK.koltukAsmaKalan;
+        t.vz *= FIZIK.koltukAsmaKalan;
+        t.vy = Math.max(t.vy, Math.sqrt(2 * FIZIK.yercekimi * yukseklik));
+        t.asiyor = true;
+        continue;
+      }
+    }
+    if (ey > 0.7) {
+      yerde = true;
+      if (k.asmaHizi === undefined) yereIndi = true;
+    }
     if (k.hiz) {
       // Hareketli kutu: değme noktasının hızı = kayma + dönme (w × r).
       const h = k.hiz;
@@ -283,6 +306,8 @@ export function adimAt(t: Top, d: Dunya, dt: number = FIZIK.adim): void {
       degme(t, nx, ey, nz, girme, k.sekme, k.surtunme);
     }
   }
+
+  if (t.asiyor && yereIndi && t.vy <= 0.01) t.asiyor = false;
 
   if (!d.icerde(t.x, t.y, t.z)) {
     t.disarida = true;
@@ -316,6 +341,7 @@ export function vur(t: Top, yonX: number, yonZ: number, hiz: number): void {
   t.sure = 0;
   t.carpma = 0;
   t.itildi = false;
+  t.asiyor = false;
 }
 
 // Hareketli engellerin zamanını ilerletir (yoksa bir şey yapmaz).

@@ -10,7 +10,7 @@ import { useEffect } from 'react';
 //   rastgele aralığıyla çalar; art arda aynı kesit gelmez; seviye ±3 dB, sağ-sol konumu ±0,6, hız ±%4 oynar; aynı anda
 //   en çok 2 seyrek ses.
 // Ana ekran ve menülerde ortam sesi yok (yalnız delikte; menü sade kalır, ayar değiştirirken arkada ses dolaşmaz).
-// Seviye: Ayarlar → Ses → Ortam sesi (varsayılan açık, %35; src/ses/ses.ts). Efekt çalınca ortam kısa süre kısılır (ortamKis).
+// Seviye: Ayarlar → Ses → Ortam sesi (varsayılan açık, %20 DENEME, 9 Aralık 2026; src/ses/ses.ts). Efekt çalınca ortam kısa süre kısılır (ortamKis).
 // Web Audio ile çalar: iPhone'da ilk dokunuştan önce ses başlamaz (tarayıcı kuralı), ilk dokunuşta açılır. Sekme arka plana
 // gidince durur, dönünce sürer. Dosyalar public/sesler/ortam/ (OGG; çalamayan tarayıcıda aynı sesin MP3'ü). Kaynak ve
 // lisans: docs/lisanslar.md (hepsi CC0, OpenGameArt). Ekrandan ve 3B koddan ayrı.

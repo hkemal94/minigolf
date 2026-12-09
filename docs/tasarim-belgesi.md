@@ -38,6 +38,13 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **9 Aralık, üçüncü (Kemal, Onay bekleyenler'den; 29 soru, "hepsi şimdi"): ayarlar, erişilebilirlik, vuruş sınırı.** Oyunda
+  (öneri, `ajans/ayarlar-ve-erisilebilirlik`; 5.8): ses seviyesi ilk açılışta **orta** (50), ortam sesi **daha kısık** (%20, DENEME);
+  nişan oku sekmeyi **yalnız kolay modda** gösterir; tribünde **tam güçte top koltukların üstünden aşar** (eşik DENEME); **ayrı duraklat
+  ekranı**; **genel renk körlüğü modu**; **delik başına vuruş sınırı** (değeri DENEME 10). Belgede: delik ağzındaki sekme düzeltmesi
+  **yalnız yeni turlarda** (Stadyum ve Fener'e dokunulmaz; 2. bölüm); Fener'in toprağı yeni hızıyla kalır; sonraki turların zorluğu
+  **testere**; İngilizce adlar kalır; hukuki metinlere Play'den önce bir hukukçu bakar; veri sorumlusu ve emeği geçenler DK Lite'a
+  verilecek cevapla aynı olur; tarayıcı yakınlaştırması kapalı kalır; Fener ve Stadyum'un açık soruları kapandı (7. bölüm).
 - **8 Aralık (Kemal; soru turu, kesin): 3. tur Merkez.** Tur sırası **Merkez → Çiftlik → Liman** (3., 4., 5. tur). **Merkez turu
   ilkbahar sabahı** geçer; **pazarsız gün** (pazar tezgâhı yok). Uzakta görünebilecekler: jandarma karakolu, Dondurmacı Kızlar, cami,
   Çiftlik'in hayvanları (turun içinde değil, uzak manzara; künyeye göre Merkez'den görünenler). Plan ve kroki 3.5'te (öneri,
@@ -308,7 +315,9 @@ karakteri, adı, yüzü yok.
 - Ekran **dikey**, oyun **tek elle** oynanır.
 - Yardımcılar: **nişan çizgisi**, **geri al vuruş**, **kaldığı yerden devam**. Geri al ve kaldığı yerden devam oyunda (5 Aralık;
   öneri, 6.4 "Stadyum cilası").
-- Delik başına vuruş sınırı: sonra; web denemesinden sonra Kemal karar verir.
+- ~~Delik başına vuruş sınırı: sonra; web denemesinden sonra Kemal karar verir.~~ **Karar (Kemal, 9 Aralık 2026):** vuruş sınırı
+  **olsun**; değeri Kemal denedikten sonra söyler, şimdilik **DENEME 10** (tek yer: `src/oyun/ayarlar.ts` → `KURAL.vurusSiniri`).
+  Sınıra gelince delik ceza olmadan biter, skor = sınır, oyun sürer (5.8).
 
 **Karar (Kemal, 19 Kasım):**
 - **Nişan yardımı:** yön oku + güç çubuğunda çentikler (25 / 50 / 75) + topun duracağı tahmini yer **yalnız kolay
@@ -325,11 +334,17 @@ karakteri, adı, yüzü yok.
   vuruşa mal olur); geri alınan delikte Tertemiz rozeti gelmez.
 - **Dışarı çıkan top cezalı:** oyun alanından çıkan top (saha dışı, taç çizgisinin ötesi, su; ör. duşlardaki su
   tuzağı) **+1 ceza vuruşu** alır ve son vuruş yerine döner.
+- **Kural: delik ağzındaki sekme düzeltmesi yalnız yeni turlarda** (Kemal, 9 Aralık 2026). Çok hızlı top deliğin ağzından sekip uçtaki
+  kenarı aşabiliyor (Fener 3, 10, 11, 12'de ölçüldü). Kemal'in ilk cevabı "delik hızlı topu daha az sektirsin (bütün deliklerde)" idi;
+  son kararı: düzeltme **yalnız yeni turlarda** (Merkez, Çiftlik, Liman ve sonrası) yapılır. **Stadyum ve Fener'e dokunulmaz**; bugünkü
+  delikleri ve fizikleri olduğu gibi kalır. Kodda henüz değişiklik yok: yeni turun ilk deliği kodlanırken o turun deliğine konur.
 
 **Öneri:**
 - **Çek-bırak vuruş:** oyuncu topa dokunur, başparmağını geri çeker (ne kadar çekerse o kadar
   güçlü), bırakınca top atılır. Çekerken topun önünde ince bir nişan çizgisi çıkar. Güç-çekme oranı DENEME.
-- Nişan çizgisi yalnız yönü gösterir; sekmeyi gösterip göstermeyeceği DENEME (yardımın boyu Kemal'in).
+- ~~Nişan çizgisi yalnız yönü gösterir; sekmeyi gösterip göstermeyeceği DENEME (yardımın boyu Kemal'in).~~ **Karar (Kemal, 9 Aralık
+  2026):** nişan oku sekmeyi **yalnız kolay modda** gösterir: çekerken topun yolu noktalarla çizilir, ilk sekmenin yeri büyük nokta,
+  sekmeden sonra 0,8 m daha (DENEME); normal modda ok düz kalır (5.8).
 - **Geri al:** son vuruştan önceki yere döner. ~~Vuruş sayısından düşüp düşmeyeceği: DENEME; **Karar (Kemal, 16 Kasım)**,
   karar denemeden sonra.~~ **Karar (Kemal, 19 Kasım):** +1 vuruş (yukarıda).
 - **Vuruştan önce iptal:** çekerken parmak topa geri getirilip bırakılırsa vuruş olmaz, sayılmaz. ~~Açık soru (7. bölüm).~~
@@ -440,7 +455,9 @@ Değerler DENEME, veri yok.
   zamanlama. Zorluğu azaltanlar: geniş pist, kısa mesafe, tek engel.
 - **Turdan tura:** her tur kendi dalgasını taşır; ikinci tur birincinin sonundan başlamaz. Bir tur
   baştan sona "daha kolay" ya da "daha zor" olabilir (ör. Stadyum yumuşak bir ilk tur, Imperial uzun
-  ve zor bir tur). Turların zorluk sırası [Kemal].
+  ve zor bir tur). ~~Turların zorluk sırası [Kemal].~~ **Karar (Kemal, 9 Aralık 2026): testere.** Sonraki turlar (Merkez → Çiftlik →
+  Liman) zorlukta düz artmaz; turdan tura inip çıkar (bir zor, bir daha yumuşak). Hangi turun hangi basamakta olduğu her turun
+  planında önerilir.
 - Zorluk kelimeyle yazılır (en kolay, kolay, orta, zor, en zor); ~~"par" ya da sayı yok, denemeden sonra Kemal.~~
   **Karar (Kemal, 19 Kasım):** her deliğin hedef vuruş sayısı (par) ve yıldızı olur. ~~Değerler DENEME; Kemal oynadıktan
   sonra onaylar.~~ **Karar (Kemal, 19 Kasım, prototipi oynadıktan sonra):** değerler şimdiki gibi: kolay 2, orta 3,
@@ -1490,7 +1507,7 @@ deliklere göre yeniden yazılır. Eski 4.5 1 Aralık'ta kalktı (Kemal); geçer
 Stadyum'da: döngü kısa, kuşlar hep aynı çalıyor, "baş ağrıtır". Müzik değil; müzik kararı ayrı (7. bölüm).
 
 - **Kod:** `src/ses/ortam.ts` (Web Audio). Ayrı "ortam" kanalı: Ayarlar → Ses → **Ortam sesi** aç-kapa ve **Ortam seviyesi**;
-  varsayılan **açık, %35** (vuruş ve çarpmayı bastırmasın). Gerçek düzey = ortak Ses seviyesi × Ortam seviyesi. Kapalıyken dosya
+  varsayılan **açık, ~~%35~~ %20** (vuruş ve çarpmayı bastırmasın; Kemal 9 Aralık: "daha kısık", %20 DENEME). Gerçek düzey = ortak Ses seviyesi × Ortam seviyesi. Kapalıyken dosya
   da inmez. Efekt çalınca ortam 0,25 sn hafifçe kısılır (×0,6; efekt dosyası gelince işler).
 - **Zemin (sürekli):** her zemin sesi iki ayrı dosyadan (aynı kaydın farklı yerinden, farklı uzunlukta) iki katman. Her katman
   dosyanın rastgele bir yerinden 7–16 sn'lik parçalar çalar; parçalar 1,8 sn eşit güçlü çapraz geçişle bağlanır. Aynı yer aynı
@@ -1562,13 +1579,14 @@ yeni yazı tipi yok. Hedef görünüm kitin sayfaları: 07 telefon ana ekranı, 
 Kemal (8 Aralık): menüler **ferah ve kompakt**: az satır, bol boşluk, gruplu başlıklar, tek elle; en fazla bir alt seviye; marka dili
 korunur. Ana ekrandaki Ayarlar sekmesi gruplu oldu (her grup küçük yeşil başlık + çift çizgisiz kart):
 - **Oynanış:** kolay mod, halka rengi (eskisi gibi; oyunun içindeki küçük ayar menüsü değişmedi).
-- **Ses:** Müzik (aç-kapa), Efektler (aç-kapa), Ses seviyesi (0–100, iki kanala ortak; varsayılan en yüksek). Ses dosyası yokken
+- **Ses:** Müzik (aç-kapa), Efektler (aç-kapa), Ses seviyesi (0–100, iki kanala ortak; varsayılan ~~en yüksek~~ **orta, 50**: Kemal, 9 Aralık 2026; kayıtlı seçimi olan
+  oyuncununki korunur). Ses dosyası yokken
   küçük "Sesler yakında" notu.
 - **Titreşim:** aç-kapa (varsayılan açık); küçük not: web'de iPhone Safari titreşimi desteklemez.
 - **Görünüm:** Yazı boyu (Normal / Büyük: menü ve bilgi yazıları büyür, 3B saha aynı kalır); Animasyonları azalt (Sistem / Açık /
   Kapalı; Sistem telefonun "hareketi azalt" ayarını izler). Azaltınca pul açılışı yalnız yumuşak geçiş (eskiden yalnız telefon
   ayarıyla), menüdeki küçük geçişler durur, 3B'de ağaç ve çim salınımı durur; oynanış, hareketli engeller, bayrak ve kuşlar aynı.
-  Tema seçimi yok (oyunda tek tema).
+  Tema seçimi yok (oyunda tek tema). **Renk körlüğü modu** (9 Aralık 2026; 5.8): aç-kapa, kapalı başlar.
 - **Dil:** Türkçe / English (eskisi gibi).
 - **Yardım:** Nasıl oynanır, Yıldız ve rozet: aynı sayfada açılır kapanır (eskiden açık kartlardı).
 - **Hakkında:** tek alt sayfa (5.5).
@@ -1612,6 +1630,48 @@ delik → ana ekran (tur kaydı yazılı, ceza yok); Delik seç, Turlar, Pullar,
 "Çıkmak istiyor musun?" (Hayır / Evet). Hayır ya da yine geri pencereyi kapatır; Evet geri tuşunu tarayıcıya bırakır (önceki sayfa ya
 da telefonun uygulamayı kapatması). Oyun açıkken tarayıcının geçmişinde tek bir ara kayıt durur; geri onu alınca hemen yeniden konur,
 art arda hızlı geri de oyundan çıkmaz.
+
+### 5.8 Duraklat, renk körlüğü modu, vuruş sınırı (9 Aralık 2026; öneri, `ajans/ayarlar-ve-erisilebilirlik`)
+
+Kemal'in 9 Aralık kararları (Onay bekleyenler, 29 soru; "hepsi şimdi").
+
+**Duraklat ekranı** ("ayrı ekran olsun"; `src/oyun/Duraklat.tsx`). Deliğin sol üstündeki yuvarlak düğme (eskiden ana ekran evi)
+artık duraklat simgesi; dokununca oyunun üstünde duraklat açılır: arkada oyun soluk görünür, ortada kompakt kart (yazı logosu,
+"Duraklatıldı" kurdelesi, delik · vuruş · par satırı). Dört düğme: **Devam**, **Deliği baştan**, **Ayarlar**, **Turdan çık** (tek delik
+oyununda "Delikten çık"). Turdan çık sorar: "Turdan çıkılsın mı?" (kaldığın yer kaydedilir) · Hayır / Evet. Ayarlar ana menüdeki
+panelin aynısı (gruplar, renk körlüğü dahil; Hakkında satırı yok); altında "Devam". Açıkken top ve hareketli engeller durur.
+**Geri tuşu** (5.7'nin kuralıyla): delikte geri → duraklat açılır (eskiden doğrudan ana ekran); duraklatta Ayarlar ya da çıkış sorusu
+açıksa geri önce onu kapatır, sonra duraklat kapanır, oyun sürer. Geri oyunu yine hiçbir zaman kapatmaz; ana ekrandaki "Çıkmak istiyor
+musun?" aynı. Oyundaki küçük ayar menüsü (dişli: kolay mod, halka rengi) yerinde durur. Fener taslak turunun ekranı değişmedi
+(alttaki "Ana ekran" düğmesi ve geri tuşu yine doğrudan ana ekrana döner); istenirse ayrı küçük iş.
+
+**Renk körlüğü modu** ("genel bir renk körlüğü modu da olsun"). Ayarlar → Görünüm → **Renk körlüğü modu** (kapalı başlar, telefonda
+hatırlanır: `minigolf.renkKorlugu`). Renkler Okabe-Ito paletinden (mavi `#0072B2`, turuncu `#E69F00`; renk körlüğüne uygun, yaygın
+palet; DENEME). Açıkken:
+- **Pist kenarı (bordür):** kiremit → turuncu; çimin yeşilinden renk körlüğünde de ayrılır (daha açık).
+- **Delik bayrağı** ve **nişan oku:** kiremit → turuncu.
+- **Kolay moddaki tahmin halkası:** "top dışarı çıkacak" eskiden yalnız renkle (kiremit / krem) ayrılıyordu; şimdi mavi halka ve ortada
+  **çarpı** (şekille de ayrılır).
+- **Halka rengi seçeneği** "kiremit" turuncu görünür (engelin arkasındaki topun ve deliğin halkası).
+- **Küçük plan:** bordür çizgisi ve top turuncu.
+- **Uyarı kutusu** (top dışarı, geri alındı): kiremit zemin → mavi zemin, krem yazı.
+- **Menüler:** kiremit kullanan her yer turuncu (Tek Vuruş rozeti, flama sekmelerin şeridi, kiremit yıldız rozeti, deneme kodu hata
+  yazısı, "taslak" etiketi).
+- Etkilenmeyenler: yıldızlar (kazanılan dolu yeşil, kazanılmayan boş çizgi: zaten şekille ayrılıyor), güç çubuğu (tek renk),
+  deliği gösteren ok (lacivert), 3B sahanın dokuları (çim, toprak, beton), Fener taslak turu ve önizlemeler (ayrı sahne; dokunulmadı).
+
+**Vuruş sınırı** ("olsun, değeri denedikten sonra"). `KURAL.vurusSiniri` = **10** (DENEME; tek yer, 0 yazılırsa sınır kalkar). Sınıra
+gelen vuruştan sonra top durunca (delikte değilse) delik **ceza olmadan biter**: delik sonu kartında "Delik N tamamlandı", sayı = sınır,
+altında küçük not "Vuruş sınırı 10: skor sınırda kalır, ceza yok." Ceza vuruşları (dışarı, geri al) sayıyı sınırın üstüne çıkarsa da skor
+sınırda kalır. Oyun sürer (Sonraki delik). Tur sonu skor kartında o deliğin vuruşunun yanında küçük **"SINIR"** işareti, tablonun altında
+açıklaması; o delikte rozet yok (yıldız kuralla 1). Kaldığı yerden devam işareti de saklar. Fener taslak turunda sınır yok (o turun
+oynanışı ayrı dosyada; istenirse ayrı küçük iş).
+
+**Küçük ayarlar:** ses seviyesi ilk açılışta orta (50), ortam sesi %20 (DENEME); kayıtlı seçimi olan oyuncununki korunur. Nişan okunun
+sekmesi yalnız kolay modda (2. bölüm). **Tribün koltukları** (Stadyum 7 ve 8): koltuğa (oturak ya da sırtlık) 7,8 m/s'den hızlı çarpan top
+(güç çubuğunun ≈ %95'i ve üstü; DENEME `FIZIK.koltukAsmaHizi`) koltuğun üstünden sıçrar, yatay hızının %80'ini korur (DENEME), yere
+inince yine koltuklara çarpar. Ölçüm (her yöne 180 vuruş): tam güçte 7'de 77, 8'de 79 vuruş koltuk aşar; %90 güçte hiçbiri. Stadyum'un
+başka hiçbir yeri değişmedi.
 
 ## 6. Teknik, kapsam ve ilk sürüm
 
@@ -2228,10 +2288,10 @@ Kemal'in kararını bekleyenler.
   hangisinin nerede çıkacağı ve sayılar DENEME / [Kemal] (6.3). Soru, önerilen ilk sırada: (a) **delikte ikinci şans**: delik
   bitince bir kez, deliği baştan oynayıp iyi skoru saklama; (b) geri alın +1 cezasız olması (bir delikte bir kez); (c) pul ya da ayın
   görevinde ilerlemeyi ikiye katlama (bugün oyunda günlük ödül yok). Birden fazlası seçilebilir. Günlük sınır DENEME.
-- **Fener taslak turu ve kilit** (3.4 "Taslak tur", öneri, önerilen ilk sırada): (a) taslak kart Stadyum'un 30 yıldız kilidinin dışında
-  kalsın, turun asıl açılışında (adım 5) kilit gelsin; (b) taslak kart da kilitli olsun, yalnız gizli deneme anahtarıyla açılsın.
-- **KKM'deki oyun bağlantısı** (5.7): KKM `src/lib/depoBelgesi.ts`'te `…/minigolf/?oyna=1`. Oyun artık bu adresi de ana ekranla açıyor;
-  KKM'de adresin `…/minigolf/` yapılması ayrı küçük iş (KKM'ye Kod Geliştiricisi yazar). (a) düzeltilsin; (b) kalsın.
+- ~~**Fener taslak turu ve kilit**~~ **Kapandı (Kemal, 9 Aralık): taslakken kilitsiz; tur resmen açılınca 30 yıldız kilidi gelsin** (a).
+  Oyundaki taslak kart bugün de kilitsiz (Turlar → Fener → Başla); kod değişikliği gerekmedi. Kilit, turun resmen açıldığı adımda gelir.
+- ~~**KKM'deki oyun bağlantısı**~~ **Kapandı (Kemal, 9 Aralık): (a) düzeltilsin** (küçük KKM işi; KKM'ye Kod Geliştiricisi yazar, bu depoda
+  değişen yok).
 - ~~Yeni oynanan deliklerin par'ı~~ Cevaplandı (Kemal, 1 Aralık; PR #19'un soruları): **(a) kural kalsın**: kolay 2, orta 3, zor 4
   (2 → 3, 4 → 4, 5 → 2, 6 → 3, 8 → 4, 9 → 2, 10 → 3, 11 → 3, 12 → 2, 13 → 4, 14 → 4, 15 → 3, 16 → 4, 17 → 3, 18 → 4). Seçilmeyen: (b) delik
   delik. Oyunda par'ın yanındaki "deneme" işareti bu PR'da duruyor (Kems'e iletildi: onaylandığı için kalkabilir, ayrı küçük iş).
@@ -2248,22 +2308,22 @@ Kemal'in kararını bekleyenler.
   8. ~~Kapalı tribünde tahta yerine koltuk~~ **Kemal onayladı, 1 Aralık:** (a) bütün kapalı tribünde tek tek koltuk.
   9. ~~Hareketli engellerin sırası~~ **Kemal onayladı, 1 Aralık:** (a) Kemal denedikten sonra tek tek: 15, 16, 17, 18.
   10. ~~4.5 ve eski kartlı şema~~ **Kemal onayladı, 1 Aralık:** (a) eski 4.5 kalktı (git geçmişinde); geçerli tarif 4.8.
-- **14. delikte süzgece eğim** (29 Kasım): belgede değeri yok, oyunda zemin düz. Seçenekler: (a) düz kalsın, (b) hafif eğim
-  (değeri Kemal denedikten sonra).
+- ~~**14. delikte süzgece eğim**~~ **Kapandı (Kemal, 9 Aralık): (a) düz kalsın** (oyundaki gibi).
 - ~~**8. delik zor mu?** (29 Kasım): hesapta oluk boyunca orta güçte vurulan top çoğu açıda köşeden köprüye dönüp tek vuruşta
   sahanlıktaki deliğe giriyor (6.4, bot sonucu). Seçenekler: (a) böyle kalsın, (b) zorlaşsın (ör. sahanlığın arka kenarı
   alçalır ya da köşe topu yavaşlatır).~~ Kemal, 5 Aralık: cila "hepsi" (zorlaşsın). Uygulandı (öneri, 6.4): **arka kenar kalktı**
-  (alçak kenar ve yavaşlatan köşe ölçümde fark etmedi). Telefonda denedikten sonra Kemal: kalsın mı (`ZORLUK.delik8`).
+  (alçak kenar ve yavaşlatan köşe ölçümde fark etmedi). ~~Telefonda denedikten sonra Kemal: kalsın mı (`ZORLUK.delik8`).~~ **Kapandı
+  (Kemal, 9 Aralık): böyle kalsın (kenarsız).**
 - **Stadyum cilasından sorular** (5 Aralık; 6.4; öneri `ajans/stadyum-cila`):
   1. ~~**Geri alınan vuruş nasıl sayılsın?**~~ Cevaplandı (Kemal, 5 Aralık gece): **(b) üstüne +1** (geri al iki vuruşa mal olur).
      Seçilmeyen: (a) cezasız. Uygulama 6.4 "Gece ayarları".
   2. ~~**Geri alınan delikte Tertemiz rozeti gelsin mi?**~~ Cevaplandı (Kemal, 5 Aralık gece): **(a) gelmez** (oyundaki gibi).
-  3. **Hareketli engellerin süreleri** (`HAREKETLI`, DENEME): telefonda denedikten sonra; çok hızlı ya da yavaş olan, kalkacak olan.
+  3. ~~**Hareketli engellerin süreleri**~~ **Kapandı (Kemal, 9 Aralık): hepsi şimdilik böyle kalsın** (`HAREKETLI` değerleri aynı).
   4. ~~**9. delik (nefes) zor mu?**~~ Cevaplandı (Kemal, 5 Aralık gece): **(b) kolaylaşsın.** Uygulama 6.4 "Gece ayarları" (delik cepte
-     kenara yaklaştı; DENEME, `ZORLUK.delik9Delik`). Telefonda denedikten sonra Kemal: kalsın mı.
-- **2. delikte mini kale ve top filesi** (5 Aralık gece; 4.8): kalenin ağzı (0,60 m), filenin yeri ve kalenin ölçüleri DENEME; telefonda
-  denedikten sonra Kemal.
-- **Toprak ve karonun hızı** (29 Kasım): çimle ve betonla aynı alındı (DENEME); telefonda denedikten sonra.
+     kenara yaklaştı; DENEME, `ZORLUK.delik9Delik`). **Kapandı (Kemal, 9 Aralık): böyle kalsın.**
+- ~~**2. delikte mini kale ve top filesi**~~ **Kapandı (Kemal, 9 Aralık): şimdilik böyle kalsın** (ölçüler oyundaki gibi).
+- ~~**Toprak ve karonun hızı**~~ **Kapandı (Kemal, 9 Aralık):** Stadyum'da toprak ve karo şimdilik böyle kalsın; Fener'in toprağı **yeni
+  hızıyla kalır** (çimden yavaş, kuru ottan hızlı; Kemal: "uygun").
 
 - ~~2. delik: taç çizgisi duvarsız sınır mı olacak?~~ Cevaplandı (Kemal, 19 Kasım): **(a)**, uç duvarsız, sınır taç
   çizgisinin kendisi. Çizgiyi geçen top dışarı sayılır (kuralın ayrıntısı 2. bölümde, DENEME). Seçilmeyenler: (b) uca
@@ -2273,7 +2333,7 @@ Kemal'in kararını bekleyenler.
 - ~~8. delik: köprünün biçimi~~ Cevaplandı (Kemal, 19 Kasım): kenarsız ve korkuluksuz düz beton, en 0,6 m. Kalınlığı
   ve koridordaki iki ayağı DENEME.
 - ~~9. delik: duvar dibindeki taş sırası~~ Cevaplandı (Kemal, 19 Kasım): taş sırası yerine saha kenarı bankları.
-- **Zorluk düzeltmesindeki yeni yerleşimler** (19 Kasım; 4.4, 4.8): huni kapısı (1), üç başlığın yeri (2), dar pist (4),
+- ~~**Zorluk düzeltmesindeki yeni yerleşimler**~~ **Kapandı (Kemal, 9 Aralık): uygun.** (19 Kasım; 4.4, 4.8): huni kapısı (1), üç başlığın yeri (2), dar pist (4),
   direğin üstüne inen kol (6), uzun oluk (8), bankların ölçüsü ve yeri (9). Hepsi DENEME; uygun mu, Kemal'in kararı. 5 Aralık
   ince ayarı (6.4): 1'de kapı 0,40 m'ye genişledi, 8'de sahanlığın arka kenarı kalktı; 2, 4, 6, 9 değişmedi. 5 Aralık gece: 9'da delik cepte kenara yaklaştı, 2'de sulama
   başlıkları yerine mini kale ve top filesi (6.4 "Gece ayarları").
@@ -2287,7 +2347,7 @@ Kemal'in kararını bekleyenler.
      (c) top çatının altında görünmesin.
   3. ~~Sundurmanın direkleri~~ **(a) model böyle kalsın: 2,5 m** (19 Kasım'daki "2 m" yerine). Seçilmeyen: (b) 2 m.
 - ~~Kalan 6 deliğin adım sırası (4.9)~~ Adım 4 ve 5 tek PR'da geldi (29 Kasım; Kemal: "önce oyunun büyük oranda bitmesini istiyorum").
-- **İki parmakla yakınlaştırma ve çevirmenin sınırları:** DENEME, ilk delik denemesinde. 19 Kasım: en uzak 25'e indi;
+- ~~**İki parmakla yakınlaştırma ve çevirmenin sınırları:**~~ **Kapandı (Kemal, 9 Aralık): şimdilik böyle kalsın.** DENEME, ilk delik denemesinde. 19 Kasım: en uzak 25'e indi;
   engel şeffaflığının süresi (0,3 sn) ve penceresi (110 piksel) de DENEME (6.4). Opaklık (0,25), başlangıç yakınlığı
   (200) ve halka rengi seçimi karar (Kemal, 19 Kasım).
 - ~~Örnek delikler (3, 7, 14) onay~~ Cevaplandı (Kemal, 18 Kasım): bu dil 18 deliğe yayılır (4.9).
@@ -2303,23 +2363,23 @@ Kemal'in kararını bekleyenler.
   (Kemal, 19 Kasım): +1 vuruş.
 - ~~**Top dışarı kaçarsa:** öneri "vuruştan önceki yere döner, vuruş sayılır"; DENEME, karar denemeden sonra.~~
   Cevaplandı (Kemal, 19 Kasım): +1 ceza vuruşu, son vuruş yerine döner.
-- **Vuruş sınırı:** web denemesinden sonra.
-- **Nişan çizgisi sekmeyi göstersin mi?** (4. delik) Nişan yardımı karara bağlandı (Kemal, 19 Kasım; 2. bölüm: yön oku,
-  güç çentikleri, kolay modda duracağı yer); sekme çizgisi bu kararda yok.
+- ~~**Vuruş sınırı:** web denemesinden sonra.~~ **Kapandı (Kemal, 9 Aralık): olsun, değeri denedikten sonra.** Oyunda DENEME 10 (5.8).
+- ~~**Nişan çizgisi sekmeyi göstersin mi?**~~ **Kapandı (Kemal, 9 Aralık): yalnız kolay modda** (2. bölüm, 5.8; oyunda).
 - ~~**Kolay modun açık ya da kapalı başlaması:** DENEME (2. bölüm).~~ Cevaplandı (Kemal, 19 Kasım): kapalı başlar,
   ayar menüsünden açılır.
 - ~~**Par ve yıldız değerleri:** DENEME; Kemal oynadıktan sonra (3.3).~~ Cevaplandı (Kemal, 19 Kasım): şimdiki gibi;
   par 3 · 2 · 4 (delik 3 · 1 · 7), yıldız eşikleri par, par + 1 (3.3, 6.4).
 - ~~**Rozetler:** hangi rozetler olsun~~ Cevaplandı (Kemal, 19 Kasım): üçü kalır (tek vuruş, par altı, cezasız).
   ~~Rozetlerin adları~~ Cevaplandı (Kemal, 1 Aralık): **Tek Vuruş, Par Altı, Tertemiz** (8. bölüm).
-- **Ortam:** kuşların sayısı (6.4; DENEME). ~~Uzaktaki insanların sayısı ve yerleri; CC0 modelle değiştirilsin mi?~~
+- **Ortam:** ~~kuşların sayısı (6.4; DENEME).~~ Kuş sayısı: **şimdilik böyle kalsın** (Kemal, 9 Aralık). ~~Uzaktaki insanların sayısı ve yerleri; CC0 modelle değiştirilsin mi?~~
   Kemal, 19 Kasım: insanlar bir müddet yok (kod duruyor); dönülünce bu soru yeniden açılır.
 - **Delik ölçüsü, tur süresi, hızlar, eğimler:** DENEME, denemeden sonra.
 - ~~**Görsel dil:** İllüstratör'ün 2–3 denemesinden hangisi.~~ Cevaplandı (Kemal, 19 Kasım): dokulu gerçekçi (5.2).
 - **Oynanabilir prototipten (6.4), telefonda denedikten sonra:** ~~güç sınırı ve çekme boyu elde nasıl; çim hızlı mı
-  yavaş mı;~~ (cevaplandı, Kemal 6 Aralık: güç, çekme ve sekme tamam; çim biraz yavaşladı, 0,55 → 0,65, DENEME; yeni hâli telefonda denenir); ~~top dışarı çıkınca ek ceza olsun mu~~ (cevaplandı: +1, Kemal 19 Kasım); tribünde tam güçte top koltukların üstünden aşabilsin mi; kamera
-  başta bu kadar yandan mı baksın.
-- **Sonraki turların sırası** ve Imperial uzun turunun zamanı; turların zorluk sırası.
+  yavaş mı;~~ (cevaplandı, Kemal 6 Aralık: güç, çekme ve sekme tamam; çim biraz yavaşladı, 0,55 → 0,65, DENEME; yeni hâli telefonda denenir); ~~top dışarı çıkınca ek ceza olsun mu~~ (cevaplandı: +1, Kemal 19 Kasım); ~~tribünde tam güçte top koltukların üstünden aşabilsin mi~~ (**Kemal, 9 Aralık:
+  evet, tam güçte aşsın**; oyunda, 5.8); ~~kamera başta bu kadar yandan mı baksın~~ (**Kemal, 9 Aralık: böyle kalsın**).
+- **Sonraki turların sırası** ve Imperial uzun turunun zamanı. Sıra 8 Aralık'ta: Merkez → Çiftlik → Liman. ~~Turların zorluk sırası.~~
+  **Kapandı (Kemal, 9 Aralık): testere** (3.3). Imperial'in zamanı açık.
 - ~~**Öbür ayların turu:** Stadyum Ocak, Şubat, Mart 2027'nin (Kemal, 5 Aralık); Nisan 2027 ve sonrası [Kemal].~~ Cevaplandı
   (Kemal, 5 Aralık): Nisan, Mayıs, Haziran 2027 yalnız Fener turu (9. bölüm). Temmuz 2027 ve sonrası [Kemal].
 - ~~**2. tur hangi mekânda?**~~ Cevaplandı (Kemal, 5 Aralık): **Deniz Feneri ve Fener Burnu** (3.1). Seçilmeyenler: Merkez Meydanı ve
@@ -2358,16 +2418,20 @@ Kemal'in kararını bekleyenler.
 - ~~Kilit kuralının yıldız sayısı~~ (1 Aralık; 3.1): **cevaplandı, Kemal 1 Aralık: 30** (öneri 36'ydı; seçenekler 36, 27, 45).
 - **Çıkışa hazırlık (8 Aralık; 5.4–5.6), Kemal'in kararını bekleyenler** (oyunda şimdilik yer tutucu ya da eski hâli):
   1. Veri sorumlusu (ad, adres, iletişim): `[Kemal: …]`. (Destek e-postası 8 Aralık'ta cevaplandı: Kemal'in kişisel adresi.)
-  2. Emeği geçenlerin adları (Lisanslar ve emeği geçenler → Yapım).
-  3. Hukuki metinlerin hukuki kontrolü (kim bakar).
-  4. Seslerin kaynağı (efekt, müzik; lisanslar.md'ye girer). ~~Ortam sesi ayrı kanal mı~~ (8 Aralık: ortam sesi oyuna girdi, ayrı
-     kanal ve ayrı anahtar; 5.1.1). Ortam seviyesinin varsayılanı %35 (öneri): Kemal telefonda dinleyip değiştirebilir.
-  5. Ses seviyesinin varsayılanı: (a) en yüksek (şimdiki); (b) orta.
-  6. Duraklat ekranı (ayrı ekran yok; oyun içi küçük ayar menüsü var).
-  7. Renk körlüğü için biçim (halka rengi seçimi var; genel mod yok).
-  8. Tarayıcı yakınlaştırması: (a) kapalı kalsın (iki parmak kamerayı yakınlaştırıyor; Yazı boyu "Büyük" var); (b) menülerde açılsın.
-- **İngilizce adlar** (1 Aralık; öneri, oyunda şimdilik bunlar): tur "Stadium Course"; rozetler "Hole in One", "Under Par",
-  "Clean Round". Kemal onaylar ya da değiştirir.
+     **Kemal, 9 Aralık: DK Lite'a vereceği cevap Minigolf'e de geçer.** O cevap gelene kadar yer tutucu kalır.
+  2. Emeği geçenlerin adları (Lisanslar ve emeği geçenler → Yapım). **Kemal, 9 Aralık: DK Lite'ınkiyle aynı** (1 gibi; cevap bekleniyor).
+  3. ~~Hukuki metinlerin hukuki kontrolü (kim bakar).~~ **Kapandı (Kemal, 9 Aralık): Play'den önce bir hukukçu baksın.** Yol haritasında
+     "Yayından önce".
+  4. Seslerin kaynağı (efekt, müzik; lisanslar.md'ye girer). **Kemal, 9 Aralık: ajans ücretsiz ve ticari kullanıma açık (CC0) seslerden
+     aday listelesin** (açık iş; Kemal seçer). ~~Ortam sesi ayrı kanal mı~~ (8 Aralık: ortam sesi oyuna girdi, ayrı
+     kanal ve ayrı anahtar; 5.1.1). ~~Ortam seviyesinin varsayılanı %35 (öneri)~~ **Kemal, 9 Aralık: daha kısık**; oyunda %20 (DENEME).
+  5. ~~Ses seviyesinin varsayılanı: (a) en yüksek (şimdiki); (b) orta.~~ **Kapandı (Kemal, 9 Aralık): (b) orta** (oyunda 50).
+  6. ~~Duraklat ekranı (ayrı ekran yok; oyun içi küçük ayar menüsü var).~~ **Kapandı (Kemal, 9 Aralık): ayrı ekran olsun** (oyunda; 5.8).
+  7. ~~Renk körlüğü için biçim (halka rengi seçimi var; genel mod yok).~~ **Kapandı (Kemal, 9 Aralık): genel bir renk körlüğü modu da
+     olsun** (oyunda; 5.8).
+  8. ~~Tarayıcı yakınlaştırması~~ **Kapandı (Kemal, 9 Aralık): (a) kapalı kalsın** (Yazı boyu "Büyük" var).
+- ~~**İngilizce adlar**~~ **Kapandı (Kemal, 9 Aralık): böyle kalsın**: tur "Stadium Course"; rozetler "Hole in One", "Under Par",
+  "Clean Round".
 
 - ~~**Fener turu, adım 0**~~ Cevaplandı (Kemal, 5 Aralık akşam; 3.4): **1 (a)** sıra kesin, denize inilir; **2 (a)** haritadaki gibi;
   **3 (a)** Stadyum'daki gibi dokulu. Sorular:
@@ -2388,23 +2452,23 @@ Kemal'in kararını bekleyenler.
   duvarı): (a) böyle; (b) yandan bakar.~~ Cevaplandı (Kemal 7 Aralık; 3.4 "Adım 2"): **(1) (b) kısalsın, ≈ 8 sn** (merdiven bir buçuk tur);
   **(2) (a) böyle; (3) (a) böyle.**
 - **Fener turu planından** (8 Aralık; 3.4 "Plan", `plan/fener-turu-plani.md`; önerilen ilk sırada):
-  1. **15: fener odasındaki dönen kol hangi hızla dönsün?** (ilk sürümde sabit) (a) fenerin ışığıyla aynı turda (8 sn; 18'deki ışığı
+  1. ~~**15: fener odasındaki dönen kol hangi hızla dönsün?**~~ **Kapandı (Kemal, 9 Aralık): (a) fenerin ışığıyla aynı turda (8 sn).** (ilk sürümde sabit) (a) fenerin ışığıyla aynı turda (8 sn; 18'deki ışığı
      önceden öğretir); (b) kendi yavaş hızıyla (Stadyum 17'deki kol gibi); (c) bu turda sabit kalsın, hareketli yalnız 18.
      9 Aralık: oynanabilir taslak (a) ile kuruldu (3.4 "Adım 8"): kol kısa yolu kapatan kenar yüzünden tam tur dönemez, halkanın üst yarısında
      8 sn'de bir gidip gelir, ileri giderken ışıkla birlikte döner; cevap gelince yalnız kolun saati değişir.
-  2. **7: kıyı kayalığındaki delik nasıl olsun?** (a) kısa yol ve uzun yol: girintinin ağzında dar kaya dili (risk) ya da kara yanından
+  2. ~~**7: kıyı kayalığındaki delik nasıl olsun?**~~ **Kapandı (Kemal, 9 Aralık): (a) kısa yol ve uzun yol birlikte (taslaktaki gibi).** (a) kısa yol ve uzun yol: girintinin ağzında dar kaya dili (risk) ya da kara yanından
      dolanmak (güvenli); (b) yalnız uzun yol, deniz bir yanda (6'ya yakın, daha sakin); (c) yalnız kaya dili (köprü gibi, daha zor).
      8 Aralık gece: oynanabilir taslak (a) ile kuruldu (3.4 "Adım 5"); cevap gelince değişir.
   3. **Önce hangi delikler kodlansın?** (a) 5, 9, 12: üç nefes deliği (bu PR'da yapıldı, Adım 3); (b) 2, 3, 5: turun başından sırayla;
      (c) 10 ve 15: finali hazırlayan kapı ve dönen kol.
-- **Fener 13: kıvrımın dış yanı** (8 Aralık gece; 3.4 "Adım 6"; önerilen ilk sırada). Krokideki gibi yola bakan yan baştan sona kenarsız;
+- ~~**Fener 13: kıvrımın dış yanı**~~ **Kapandı (Kemal, 9 Aralık): (a) açık kalsın (krokideki gibi).** (8 Aralık gece; 3.4 "Adım 6"; önerilen ilk sırada). Krokideki gibi yola bakan yan baştan sona kenarsız;
   düz yöne yakın vuruşta güç %45'i geçince top çoğunlukla kıvrımı aşıp dışarı düşüyor. (a) böyle kalsın: orta delik, ölçülü vuruş ister;
   (b) kıvrımın dış yanına kısa bir kenar (≈ 2 m) konsun, düz bölüm açık kalsın (daha bağışlayıcı; krokiden ayrılır).
-- **Fener 11: yan eğim** (9 Aralık; 3.4 "Adım 7"; önerilen ilk sırada). Pist dışa doğru eğik, oranı planda açık bırakılmıştı; taslak %4 ile
+- ~~**Fener 11: yan eğim**~~ **Kapandı (Kemal, 9 Aralık): (a) %4 kalsın.** (9 Aralık; 3.4 "Adım 7"; önerilen ilk sırada). Pist dışa doğru eğik, oranı planda açık bırakılmıştı; taslak %4 ile
   kuruldu. (a) %4 kalsın: top yuvarlanırken dışa kıvrılır, durduğu yerde kalır; (b) daha dik (≈ %7 ve üstü): yerçekimi toprağın
   yavaşlamasını (0,65) aşar, top eğimde hiç durmaz, hep dış kenara iner; delik ancak top yuvarlanırken girer (daha zor; denenmedi);
   (c) eğim olmasın: yalnız kaideden ve dış kenardan sekme (daha kolay).
-- **Fener 17: sırtın eni** (9 Aralık; 3.4 "Adım 9"; önerilen ilk sırada). Krokideki gibi iki yanı kenarsız, ortası 0,92 m; ilk vuruşların
+- ~~**Fener 17: sırtın eni**~~ **Kapandı (Kemal, 9 Aralık): (a) böyle kalsın.** (9 Aralık; 3.4 "Adım 9"; önerilen ilk sırada). Krokideki gibi iki yanı kenarsız, ortası 0,92 m; ilk vuruşların
   çoğu (9000'de 5919) yandan düşüyor. Planın notu: "yorucu gelirse en genişletilir". (a) böyle kalsın: 18'den önce ikinci zor delik, ölçülü
   vuruş ister; (b) sırt 0,2 m genişlesin (ortası ≈ 1,1 m; daha bağışlayıcı, denenmedi); (c) yalnız başlangıç düzlüğünün iki yanına kısa kenar
   konsun (geri yuvarlanan top yandan düşmesin; krokiden ayrılır, denenmedi).

@@ -256,12 +256,15 @@ yaz('Tur sonu');
   await sayfa.waitForSelector('[data-deneme="ana"]');
   dogrula(true, 'tur sonundan ana ekrana dönüldü');
 }
-// Oyunun içinden ana ekrana dönüş düğmesi.
+// Oyunun içinden ana ekrana dönüş: duraklat → Turdan çık → Evet (Kemal, 9 Aralık 2026: ayrı duraklat ekranı).
 await sayfa.tap('[data-deneme="oyna"]');
 await hazirOl();
-await sayfa.tap('[data-deneme="ana-ekran"]');
+await sayfa.tap('[data-deneme="duraklat-ac"]');
+await sayfa.waitForSelector('[data-deneme="duraklat"]');
+await sayfa.tap('[data-deneme="duraklat-cik"]');
+await sayfa.tap('[data-deneme="cik-evet"]');
 await sayfa.waitForSelector('[data-deneme="ana"]');
-dogrula(true, 'oyunun içindeki düğmeyle ana ekrana dönüldü');
+dogrula(true, 'duraklat ekranından (onaylı çıkış) ana ekrana dönüldü');
 
 yaz('');
 yaz(`Tek delik (5): ${tek.vurus} vuruş`);

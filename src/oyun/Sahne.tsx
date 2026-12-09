@@ -9,7 +9,7 @@ import { DENEME, GOLF, MODEL, TOP_YARICAP, WMF } from '../maket/olculer';
 import { BOS_KOLTUK, MERDIVEN_X0, koltukX, koltukZ, siraOn, siraY } from '../maket/ornekDelikler';
 import { BarajMankenleri, BayrakKolu, Birikinti, DusOdasi, FinalEngelleri, KAPALI_TRIBUN_KESIMI, KapaliKoltuklar, KOLTUK_BOLGELERI, KOPRU_KESIMI, KapaliSaydamCati, KapaliTribunBlok, KapiYeri, Kopru, Kum, ODALAR, SUNDURMA_KESIMI, SahaKenariBanklari, SaydamCatilar, SoyunmaOdasi, MiniKaleVeTopFilesi, TUNEL_KESIMI, Tunel, VurguKenar } from '../maket/OrnekDelik';
 import type { Kesim } from '../maket/StatSahnesi';
-import { FIZIK, GORUNTU, GORUNUS, KAMERA, KUTLAMA, ORTAM, OYUNCU, SEFFAFLIK, VURUS, type HalkaRengi } from './ayarlar';
+import { FIZIK, GORUNTU, GORUNUS, KAMERA, KUTLAMA, ORTAM, OYUNCU, RENK_KORLUGU, SEFFAFLIK, VURUS, type HalkaRengi } from './ayarlar';
 import { DENEME as GORUNUM_DENEMESI } from './gorunumDenemesi';
 import { engelArkasinda, seffafDegerler, seffafYap } from './seffaflik';
 import { ArkaPlan } from './ArkaPlan';
@@ -45,6 +45,9 @@ export type Durum = {
   nisan: { aktif: boolean; yonX: number; yonZ: number; guc: number };
   kolay: boolean; // kolay mod: çekerken topun duracağı yer görünür
   halkaRengi: HalkaRengi; // engelin arkasındaki topun halkası (ayar menüsünden; Kemal, 19 Kasım)
+  renkKorlugu: boolean; // renk körlüğü modu (Ayarlar → Görünüm; Kemal, 9 Aralık 2026): kiremit yerine turuncu, "dışarı" mavi ve çarpı
+  duraklat: boolean; // duraklat ekranı açık: fizik ve hareketli engeller durur (Kemal, 9 Aralık 2026)
+  sekmeYolu: number; // kolay moddaki sekme çizgisinde o an görünen nokta sayısı (deneme için)
   // Kolay moddaki tahmin ve hangi nişan için hesaplandığı (nişan değişmedikçe yeniden hesaplanmaz).
   tahmin: (Tahmin & { yonX: number; yonZ: number; guc: number; zaman: number }) | null;
   tahminGorunur: boolean; // işaret şu an ekranda mı (deneme için)
@@ -81,6 +84,9 @@ export function yeniDurum(delik: OyunDeligi): Durum {
     nisan: { aktif: false, yonX: 0, yonZ: 0, guc: 0 },
     kolay: false,
     halkaRengi: OYUNCU.halkaRengi,
+    renkKorlugu: false,
+    duraklat: false,
+    sekmeYolu: 0,
     tahmin: null,
     tahminGorunur: false,
     topEkran: [-1, -1],
@@ -345,8 +351,14 @@ function KaleFilesi() {
   );
 }
 
+// Renk körlüğü modu (Kemal, 9 Aralık 2026; ayarlar.ts → RENK_KORLUGU): kiremidin yerine turuncu (çimin yeşilinden renk
+// körlüğünde de ayrılır, daha açık). Halka seçeneklerinden kiremit de turuncu görünür.
+const vurguRengi = (rk: boolean) => (rk ? RENK_KORLUGU.turuncu : renk.kiremit);
+const halkaRenkKodu = (r: HalkaRengi, rk: boolean) => (rk && r === 'kiremit' ? RENK_KORLUGU.turuncu : renk[r]);
+
 // Bordür: kiremit rengi korunur (düz renk); yüzeyi boyalı beton gibi hafif pürüzlü (beton kabartısı). Tek çizim.
-function Bordurler({ kutular, dokular }: { kutular: KutuCizimi[]; dokular: Dokular }) {
+// Renk körlüğü modunda turuncu (rk).
+function Bordurler({ kutular, dokular, rk }: { kutular: KutuCizimi[]; dokular: Dokular; rk: boolean }) {
   const geo = useMemo(() => {
     const parcalar = kutular.map((k) => {
       const g = new BoxGeometry(k.sx, k.sy, k.sz);
@@ -361,11 +373,11 @@ function Bordurler({ kutular, dokular }: { kutular: KutuCizimi[]; dokular: Dokul
     return sonuc;
   }, [kutular]);
   const malzeme = useMemo(() => {
-    const m = new MeshStandardMaterial({ color: renk.kiremit, roughness: 0.8, normalMap: dokular.beton.normal });
+    const m = new MeshStandardMaterial({ color: vurguRengi(rk), roughness: 0.8, normalMap: dokular.beton.normal });
     m.normalScale.setScalar(GORUNUS.kabarti.bordur);
     seffafYap(m);
     return m;
-  }, [dokular]);
+  }, [dokular, rk]);
   useEffect(() => () => geo.dispose(), [geo]);
   useEffect(() => () => malzeme.dispose(), [malzeme]);
   return <mesh geometry={geo} material={malzeme} castShadow receiveShadow />;
@@ -434,9 +446,11 @@ type Ozellik = {
   olay: (o: Olay) => void;
   // Her karede ekrandaki yazı ve işaretleri günceller (React'i yormadan).
   kare: (d: Durum) => void;
+  renkKorlugu?: boolean; // renk körlüğü modu (değişince malzemelerin rengi yeniden kurulur)
 };
 
-export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
+export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik) {
+  const rk = renkKorlugu;
   const delik = durum.delik;
   const topRef = useRef<Mesh>(null);
   const okRef = useRef<Group>(null);
@@ -472,6 +486,15 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
   useEffect(() => () => isik.dispose(), [isik]);
   const tahminRef = useRef<Group>(null);
   const tahminHalkaRef = useRef<Mesh>(null);
+  const tahminNoktaRef = useRef<Mesh>(null);
+  const tahminCarpiRef = useRef<Group>(null);
+  const sekmeRef = useRef<InstancedMesh>(null);
+  // Sekme noktalarının yeri için tek yardımcı nesne (her karede yeni nesne kurulmasın); noktalar yere yatık.
+  const sekmeNesne = useMemo(() => {
+    const o = new Object3D();
+    o.rotation.x = -Math.PI / 2;
+    return o;
+  }, []);
   const ucgen = useUcgen();
   const bordurler = useMemo(() => bordurKutulari(delik), [delik]);
   const koltuklar = useMemo(() => koltukKutulari(delik.no), [delik]);
@@ -492,7 +515,10 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
     const t = d.top;
     // --- Fizik: sabit adımlarla
     const dunya = d.delik.dunya;
-    if (dunya.hareketli) {
+    if (d.duraklat) {
+      // Duraklat ekranı açık: top ve hareketli engeller yerinde bekler (birikim sıfırlanır, dönünce sıçrama olmaz).
+      d.birikim = 0;
+    } else if (dunya.hareketli) {
       // Hareketli engeller (15–18): zaman top dursa da akar; duran topa çarpan engel onu yola çıkarır (vuruş sayılmaz).
       d.birikim += Math.min(gecen, 1 / 15);
       let son: Olay | null = null;
@@ -622,7 +648,7 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
         halka.quaternion.copy(kam.quaternion);
         halka.scale.setScalar(Math.max(1, KAMERA.yakinlik / d.yakinlik));
         (halka.material as Material).opacity = SEFFAFLIK.halkaOpaklik * yumusak;
-        (halka.material as Material & { color: Color }).color.set(renk[d.halkaRengi]);
+        (halka.material as Material & { color: Color }).color.set(halkaRenkKodu(d.halkaRengi, d.renkKorlugu));
       }
     }
 
@@ -655,7 +681,7 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
         delikHalka.quaternion.copy(kam.quaternion);
         delikHalka.scale.setScalar(Math.max(1, KAMERA.yakinlik / d.yakinlik));
         (delikHalka.material as Material).opacity = SEFFAFLIK.halkaOpaklik * delikYumusak;
-        (delikHalka.material as Material & { color: Color }).color.set(renk[d.halkaRengi]);
+        (delikHalka.material as Material & { color: Color }).color.set(halkaRenkKodu(d.halkaRengi, d.renkKorlugu));
       }
     }
 
@@ -704,9 +730,34 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
         tg.scale.setScalar(Math.max(1, KAMERA.yakinlik / d.yakinlik));
       }
       const halka = tahminHalkaRef.current;
-      if (halka) (halka.material as Material & { color: Color }).color.set(th.disarida ? renk.kiremit : renk.krem);
+      // Top dışarı çıkacaksa halka kiremit; renk körlüğü modunda mavi ve ortada çarpı (renk yerine şekil de ayırır).
+      if (halka) (halka.material as Material & { color: Color }).color.set(th.disarida ? (d.renkKorlugu ? RENK_KORLUGU.mavi : renk.kiremit) : renk.krem);
+      if (tahminCarpiRef.current) tahminCarpiRef.current.visible = th.disarida && d.renkKorlugu;
+      if (tahminNoktaRef.current) tahminNoktaRef.current.visible = !(th.disarida && d.renkKorlugu);
+      // Sekme çizgisi (Kemal, 9 Aralık 2026: nişan oku sekmeyi yalnız kolay modda gösterir): topun yolu noktalarla, ilk sekmeye
+      // kadar ve sekmeden sonra biraz (VURUS.sekmeSonrasi). Sekme noktası biraz daha büyük.
+      const yolNoktalari = sekmeRef.current;
+      if (yolNoktalari) {
+        const adet = Math.min(th.yol.length / 3, VURUS.sekmeNoktaSayisi);
+        const olcek = Math.max(1, KAMERA.yakinlik / d.yakinlik);
+        let gorunen = 0;
+        for (let i = 1; i < adet; i++) {
+          sekmeNesne.position.set(th.yol[i * 3], th.yol[i * 3 + 1] - TOP_YARICAP + d.delik.kaldirma + 0.006, th.yol[i * 3 + 2]);
+          sekmeNesne.scale.setScalar(olcek * (i === th.sekme ? 2.2 : 1));
+          sekmeNesne.updateMatrix();
+          yolNoktalari.setMatrixAt(gorunen++, sekmeNesne.matrix);
+        }
+        yolNoktalari.count = gorunen;
+        yolNoktalari.instanceMatrix.needsUpdate = true;
+        yolNoktalari.visible = gorunen > 0;
+        d.sekmeYolu = gorunen;
+      }
     } else if (tg) {
       tg.visible = false;
+    }
+    if (!d.tahminGorunur) {
+      if (sekmeRef.current) sekmeRef.current.visible = false;
+      d.sekmeYolu = 0;
     }
 
     // --- Kutlama (Kemal, 19 Kasım): top deliğe düşünce bayrak delikten kalkar, daha geniş dalgalanır; deliğin
@@ -800,7 +851,7 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
         {!kapali && <StatModeli no={delik.no} dokular={dokular} />}
         {koltuklar.length > 0 && <KutuYigini kutular={koltuklar} />}
         {/* 13'te kenar yok (odanın duvarları ve dolaplar) */}
-        {bordurler.length > 0 && <Bordurler kutular={bordurler} dokular={dokular} />}
+        {bordurler.length > 0 && <Bordurler kutular={bordurler} dokular={dokular} rk={rk} />}
         <Huniler delik={delik} />
         <SeffafGrup>
           {delik.no === 2 && <MiniKaleVeTopFilesi />}
@@ -849,7 +900,7 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
           <meshStandardMaterial color={renk.lacivert} />
         </mesh>
         <mesh position={[c.x, isaretY + DENEME.bayrakBoy - 0.08, c.z]} geometry={bayrakGeo} castShadow frustumCulled={false}>
-          <meshStandardMaterial color={renk.kiremit} roughness={0.9} side={DoubleSide} />
+          <meshStandardMaterial color={vurguRengi(rk)} roughness={0.9} side={DoubleSide} />
         </mesh>
       </group>
 
@@ -882,11 +933,25 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
           <ringGeometry args={[TOP_YARICAP * 2.2, TOP_YARICAP * 3.2, 32]} />
           <meshBasicMaterial color={renk.krem} depthTest={false} transparent />
         </mesh>
-        <mesh rotation={[-Math.PI / 2, 0, 0]} renderOrder={10}>
+        <mesh ref={tahminNoktaRef} rotation={[-Math.PI / 2, 0, 0]} renderOrder={10}>
           <circleGeometry args={[TOP_YARICAP * 0.7, 16]} />
           <meshBasicMaterial color={renk.lacivert} depthTest={false} transparent />
         </mesh>
+        {/* Renk körlüğü modu: dışarı çıkacak topun yerinde çarpı */}
+        <group ref={tahminCarpiRef} visible={false}>
+          {[Math.PI / 4, -Math.PI / 4].map((a) => (
+            <mesh key={a} rotation={[-Math.PI / 2, 0, a]} renderOrder={10}>
+              <planeGeometry args={[TOP_YARICAP * 3.6, TOP_YARICAP * 0.7]} />
+              <meshBasicMaterial color={RENK_KORLUGU.mavi} depthTest={false} transparent />
+            </mesh>
+          ))}
+        </group>
       </group>
+      {/* Kolay mod: sekme çizgisi (topun yolu noktalarla; Kemal, 9 Aralık 2026). Engellerin arkasında da görünür. */}
+      <instancedMesh ref={sekmeRef} args={[undefined, undefined, VURUS.sekmeNoktaSayisi]} visible={false} renderOrder={12} frustumCulled={false}>
+        <circleGeometry args={[TOP_YARICAP * 0.45, 12]} />
+        <meshBasicMaterial color={renk.krem} depthTest={false} transparent opacity={0.95} />
+      </instancedMesh>
 
       {/* Top */}
       <mesh ref={topRef} castShadow>
@@ -909,10 +974,10 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
       <group ref={okRef} visible={false}>
         <mesh ref={govdeRef}>
           <boxGeometry args={[1, 0.004, DENEME.nisanKalinlik]} />
-          <meshBasicMaterial color={renk.kiremit} />
+          <meshBasicMaterial color={vurguRengi(rk)} />
         </mesh>
         <mesh ref={ucRef} geometry={ucgen}>
-          <meshBasicMaterial color={renk.kiremit} side={DoubleSide} />
+          <meshBasicMaterial color={vurguRengi(rk)} side={DoubleSide} />
         </mesh>
         <mesh ref={cekmeRef}>
           <boxGeometry args={[1, 0.004, 0.01]} />

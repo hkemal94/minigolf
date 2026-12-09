@@ -5,7 +5,7 @@ import { RozetSimgesi } from '../oyun/RozetSimgesi';
 import { AyarSecenekleri } from '../oyun/AyarSecenekleri';
 import { halkaOku, halkaYaz, kolayOku, kolayYaz } from '../oyun/oyuncuAyarlari';
 import { sesAyarla, sesAyari, sesDosyasiVar, type SesAyari } from '../ses/ses';
-import { ANIMASYONLAR, YAZI_BOYLARI, animasyonOku, animasyonYaz, yaziBoyuOku, yaziBoyuYaz, type Animasyon, type YaziBoyu } from '../oyun/gorunum';
+import { ANIMASYONLAR, YAZI_BOYLARI, animasyonOku, animasyonYaz, renkKorluguOku, renkKorluguYaz, yaziBoyuOku, yaziBoyuYaz, type Animasyon, type YaziBoyu } from '../oyun/gorunum';
 import { Simge } from '../marka/Simge';
 import { useGeriTusu } from './geriTusu';
 import { YildizRozet } from '../marka/Parcalar';
@@ -65,7 +65,8 @@ function Anahtar({ baslik, not, acik, degis, deneme }: { baslik: MetinAnahtari; 
   );
 }
 
-export function AyarlarPaneli({ hakkindaAc }: { hakkindaAc: () => void }) {
+// hakkindaAc verilmezse Hakkında satırı görünmez (oyundaki duraklat ekranı; src/oyun/Duraklat.tsx, 9 Aralık 2026).
+export function AyarlarPaneli({ hakkindaAc }: { hakkindaAc?: () => void }) {
   const [kolay, setKolay] = useState(kolayOku);
   const [halkaRengi, setHalkaRengi] = useState(halkaOku);
   useEffect(() => kolayYaz(kolay), [kolay]);
@@ -78,6 +79,7 @@ export function AyarlarPaneli({ hakkindaAc }: { hakkindaAc: () => void }) {
   };
   const [yazi, setYazi] = useState<YaziBoyu>(yaziBoyuOku);
   const [animasyon, setAnimasyon] = useState<Animasyon>(animasyonOku);
+  const [renkKorlugu, setRenkKorlugu] = useState(renkKorluguOku);
   const [yardim, setYardim] = useState<'tarif' | 'puan' | null>(null);
   // Geri tuşu: açık yardım metni önce kapanır (Kemal, 8 Aralık 2026).
   useGeriTusu(() => setYardim(null), yardim !== null);
@@ -180,6 +182,17 @@ export function AyarlarPaneli({ hakkindaAc }: { hakkindaAc: () => void }) {
             deneme="animasyon"
           />
         </div>
+        {/* Renk körlüğü modu (Kemal, 9 Aralık 2026): kapalı başlar; açıkken kiremit yerine turuncu, "dışarı" mavi ve çarpı. */}
+        <Anahtar
+          baslik="ayar.renkKorlugu"
+          not={m('ayar.renkKorluguNot')}
+          acik={renkKorlugu}
+          degis={(v) => {
+            renkKorluguYaz(v);
+            setRenkKorlugu(v);
+          }}
+          deneme="renk-korlugu"
+        />
       </Grup>
       <Grup baslik="ayar.grup.dil">
         <div className="oy-ayar-satir" data-deneme="dil-secimi">
@@ -243,6 +256,7 @@ export function AyarlarPaneli({ hakkindaAc }: { hakkindaAc: () => void }) {
           )}
         </div>
       </Grup>
+      {hakkindaAc && (
       <button type="button" className="mn-kart mn-hakkinda-satir" onClick={hakkindaAc} data-deneme="hakkinda-ac">
         <span>
           <b>{m('ayar.hakkinda')}</b>
@@ -250,6 +264,7 @@ export function AyarlarPaneli({ hakkindaAc }: { hakkindaAc: () => void }) {
         </span>
         <Simge ad="ileri" boy={16} kalinlik={1.9} />
       </button>
+      )}
     </div>
   );
 }

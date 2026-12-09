@@ -13,6 +13,7 @@ export type YarimTur = {
   vuruslar: number[];
   cezalar: number[];
   top: [number, number, number] | null; // top bu delikte duruyorsa yeri; yoksa deliğin başı
+  sinirda?: boolean[]; // vuruş sınırına gelip biten delikler (9 Aralık 2026; eski kayıtta yok)
 };
 
 const ANAHTAR = 'minigolf.yarimTur';
@@ -31,7 +32,8 @@ export function yarimTurOku(turKimlik: string, delikler: number[]): YarimTur | n
     const top = Array.isArray(v.top) && v.top.length === 3 && v.top.every((n) => typeof n === 'number' && Number.isFinite(n)) ? (v.top as [number, number, number]) : null;
     // Hiç vuruş yapılmamış ve ilk delikteyse devam edilecek bir şey yok.
     if (v.sira === 0 && v.vuruslar.every((n) => n === 0)) return null;
-    return { surum: 1, turKimlik, delikler, sira: v.sira, vuruslar: v.vuruslar, cezalar: v.cezalar, top: v.sira < delikler.length ? top : null };
+    const sinirda = Array.isArray(v.sinirda) && v.sinirda.length === delikler.length ? v.sinirda.map((b) => b === true) : delikler.map(() => false);
+    return { surum: 1, turKimlik, delikler, sira: v.sira, vuruslar: v.vuruslar, cezalar: v.cezalar, top: v.sira < delikler.length ? top : null, sinirda };
   } catch {
     return null;
   }

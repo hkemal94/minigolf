@@ -27,8 +27,10 @@ export interface SesAyari {
   ortamSeviye: number; // 0-100, ortam kanalının kendi seviyesi
 }
 
-// Ortam sesi varsayılan açık ve düşük (%35): vuruş ve çarpma sesini bastırmasın.
-export const VARSAYILAN_SES: SesAyari = { muzik: true, efekt: true, seviye: 100, titresim: true, ortam: true, ortamSeviye: 35 };
+// İlk açılıştaki değerler (kayıtlı tercihi olan oyuncunun seçimi korunur; sesAyariOku telefondakini okur):
+// - Ses seviyesi: Karar (Kemal, 9 Aralık 2026) "orta" (eskiden en yüksek, 100). Orta = 50.
+// - Ortam sesi: açık; seviyesi Karar (Kemal, 9 Aralık 2026) "daha kısık" (eskiden %35). Yeni değer DENEME: %20.
+export const VARSAYILAN_SES: SesAyari = { muzik: true, efekt: true, seviye: 50, titresim: true, ortam: true, ortamSeviye: 20 /* DENEME */ };
 const ANAHTAR = 'minigolf.ses';
 
 export function sesAyariOku(): SesAyari {

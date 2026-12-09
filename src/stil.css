@@ -8,3 +8,7 @@
 * { box-sizing: border-box; }
 html, body, #kok { margin: 0; height: 100%; background: var(--krem); }
 body { overscroll-behavior: none; user-select: none; -webkit-user-select: none; touch-action: none; }
+
+/* RENK KÖRLÜĞÜ MODU (Kemal, 9 Aralık 2026; Ayarlar → Görünüm): kiremit her ekranda turuncuya döner (ayarlar.ts → RENK_KORLUGU).
+   Jetonlar köke satır içi yazıldığı için (src/marka/tema.ts) burada !important gerekir. */
+:root[data-renk='rk'] { --kiremit: #e69f00 !important; }

@@ -192,9 +192,7 @@ function tribunDeligi(): OyunDeligi {
     if (k.tur !== 'koltuk' && k.tur !== 'koltukAcik') continue;
     const sira = TRIBUN_SIRALARI.find((s) => Math.abs(koltukZ(s)[0] - k.z0) < 1e-6);
     if (sira === undefined) continue;
-    const y = siraY(sira);
-    kutular.push(kutu(k.x0, k.x1, k.z0, k.z1, y, y + MODEL.tahtaKalinlik, FIZIK.esyaSekme, FIZIK.duvarSurtunme));
-    kutular.push(kutu(k.x0 + 0.035, k.x1 - 0.035, k.z0 + 0.005, k.z0 + 0.055, y, y + MODEL.tahtaKalinlik + DENEME.koltukSirt, FIZIK.esyaSekme, FIZIK.duvarSurtunme));
+    kutular.push(...koltukKutulari(k, sira));
   }
   const [cx, cy, cz] = veri.cukur;
   const alan = { x0: TRIBUN_X0 - 0.4, x1: TRIBUN_X1 + 0.4, z0: siraArka(5) - 0.3, z1: siraOn(delikSira) + 0.03 };
@@ -260,11 +258,15 @@ function tribunOnuDeligi(): OyunDeligi {
 }
 
 // Tribün koltukları (oturak ve sırtlık), 7. delikteki gibi: verilen sıranın üstünde.
+// Kemal, 9 Aralık 2026: tam güçte top koltukların üstünden aşar (FIZIK.koltukAsmaHizi; DENEME). Oturak da sırtlık da
+// aşılabilir; sıçrayan top sırtlığın üstünü geçecek kadar yükselir.
 function koltukKutulari(k: OrnekDelik['kutular'][number], sira: number): Kutu[] {
   const y = siraY(sira);
+  const ust = y + MODEL.tahtaKalinlik + DENEME.koltukSirt;
+  const asma = { asmaHizi: FIZIK.koltukAsmaHizi, asmaY: ust };
   return [
-    kutu(k.x0, k.x1, k.z0, k.z1, y, y + MODEL.tahtaKalinlik, FIZIK.esyaSekme, FIZIK.duvarSurtunme),
-    kutu(k.x0 + 0.035, k.x1 - 0.035, k.z0 + 0.005, k.z0 + 0.055, y, y + MODEL.tahtaKalinlik + DENEME.koltukSirt, FIZIK.esyaSekme, FIZIK.duvarSurtunme),
+    { ...kutu(k.x0, k.x1, k.z0, k.z1, y, y + MODEL.tahtaKalinlik, FIZIK.esyaSekme, FIZIK.duvarSurtunme), ...asma },
+    { ...kutu(k.x0 + 0.035, k.x1 - 0.035, k.z0 + 0.005, k.z0 + 0.055, y, ust, FIZIK.esyaSekme, FIZIK.duvarSurtunme), ...asma },
   ];
 }
 

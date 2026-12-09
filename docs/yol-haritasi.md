@@ -5,6 +5,26 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık 2026; öneri, `ajans/ayarlar-ve-erisilebilirlik`)
+
+Kemal'in 9 Aralık kararları (Onay bekleyenler, 29 soru; "hepsi şimdi"). Belge 5.8, 2. bölüm, 7. bölüm.
+- **Duraklat ekranı:** deliğin sol üstündeki düğme duraklatı açar (Devam, Deliği baştan, Ayarlar, Turdan çık; çıkış sorar). Telefonun
+  geri tuşu delikte duraklatı açar; duraklatta geri önce alt sayfayı, sonra duraklatı kapatır.
+- **Renk körlüğü modu:** Ayarlar → Görünüm; açıkken kiremit yerine turuncu (bordür, bayrak, nişan oku, küçük plan, menüler), "dışarı"
+  işareti mavi ve çarpı, uyarı kutusu mavi.
+- **Vuruş sınırı:** DENEME 10; sınıra gelince delik cezasız biter (skor = sınır), skor kartında "SINIR" işareti.
+- **Küçük ayarlar:** ses ilk açılışta orta (50), ortam %20 (DENEME); kolay modda nişan oku sekmeyi noktalarla gösterir; tribünde tam güçte top
+  koltukların üstünden aşar (eşik DENEME).
+- **Yalnız belgede:** delik ağzındaki sekme düzeltmesi yalnız yeni turlarda (Stadyum ve Fener'e dokunulmadı); toprak hızı, testere zorluk,
+  İngilizce adlar, hukukçu, veri sorumlusu (DK Lite'ınkiyle aynı) ve Fener / Stadyum'un açık soruları kapandı.
+Görüntüler `docs/ekranlar/ayar-*.png` (galeride "Oynanabilir prototip"). **Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda
+(390 × 844) duraklat, ayarlar, çıkış sorusu, geri tuşu sırası, renk körlüğü açık ve kapalı, kolay moddaki sekme noktaları, vuruş sınırı anı
+ve skor kartı açılıp bakıldı; koltuk aşma fizikle ölçüldü (tam güçte her yöne 180 vuruştan 7'de 77'si, 8'de 79'u aşıyor; %90 güçte hiçbiri).
+**Denenmedi:** gerçek telefonda; renk körlüğü modunun renk körü bir oyuncuyla denenmesi; oyun botları (`scripts/oyna-bot.mjs`,
+`delik-bot.mjs`) baştan sona koşturulmadı. **Kemal'den:** vuruş sınırının değeri; renk körlüğü paletinin uygunluğu.
+**Sona kalan:** Fener taslak turunda duraklat ve vuruş sınırı yok (ayrı küçük iş); seslerin CC0 aday listesi (ajans); veri sorumlusu ve emeği
+geçenler DK Lite'ın cevabını bekliyor; KKM'deki oyun bağlantısının düzeltilmesi (KKM işi); yeni turlarda delik ağzı sekmesi.
+
 
 - 9 Aralık: renk paleti kararı (Kemal): **palet 1, sıcak Ege** kalıcı (`ajans/palet-sicak-ege`). Eski renkler `?palet=0`.
 ## Görünüm denemesi (9 Aralık 2026; öneri, `ajans/gorunum-denemesi`; karar Kemal'in)
