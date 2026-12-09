@@ -5,6 +5,12 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Ödüllü reklamın karşılığı: "Hepsi" (9 Aralık 2026, ikinci; öneri, `ajans/kemal-9-aralik-kararlar`)
+
+Kemal (Onay bekleyenler'den): ödüllü reklam minigolfte üç şey verir: delikte ikinci şans, cezasız geri al, pul ilerlemesini ikiye
+katlama. Hangisinin nerede çıkacağı ve sayılar DENEME / [Kemal] (belge 6.3). 7. bölümdeki soru kapandı. **Ekranda değişen yok**, yalnız
+belge; telefon uygulaması adımında (aşağıda "Sonra") koda girer.
+
 ## Para modeli kararı belgede (9 Aralık 2026; öneri, `ajans/reklam-karari`)
 
 Kemal (8 Aralık soru turu; 9 Aralık'ta ödüllü reklam araştırmasını onayladı): üç oyunda da **ücretsiz + yalnız isteğe bağlı ödüllü
