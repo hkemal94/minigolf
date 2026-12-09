@@ -36,7 +36,7 @@ import { renk } from '../sahne/renkler';
 import { GORUNUS } from '../oyun/ayarlar';
 import { BITKI_RENGI, DENEME as GD, sahneRengi, yuvarlakNormal } from '../oyun/gorunumDenemesi';
 import { dokuDosyalari, dokulariHazirla, dokuluMalzeme, dunyaYerlesimi, modelDokusu, modelMalzemesi, modelYerlesimi, type DokuAdi, type Dokular } from '../oyun/dokular';
-import { DENEME, DUZLUKLER, PATIKA, SAHIL_YOLU, kiyidanUzaklik, yukseklik as araziYuksekligi, yuzey, type Yuzey } from './arazi';
+import { DENEME, DUZLUKLER, PATIKA, SAHIL_YOLU, kiyiSekisiAlani, kiyidanUzaklik, yukseklik as araziYuksekligi, yuzey, type Yuzey } from './arazi';
 // ?zemin=gecis: görünen yükseklik yumuşak (geçişli zemin denemesi); adres yoksa arazi.ts'teki yükseklik aynen.
 import { gecisliAraziGeometrisi, gecisliAraziMalzemesi, gorunenYukseklik as yukseklik } from './zeminGecisi';
 import { FENER_DELIKLERI, TOPLAM_PAR, type FenerDeligi } from './delikler';
@@ -134,8 +134,9 @@ function araziGeometrileri(): Record<Yuzey, BufferGeometry> {
     for (let j = 0; j <= nz; j++) h[i][j] = yukseklik(D.xMin + i * D.aralik, D.zMin + j * D.aralik);
   }
   // İnce kareler (yalnız ?gorunum=yeni).
-  const bol = GD.yeni ? Math.round(D.aralik / GD.araziYakinAralik) : 1;
-  const kutular = GD.yeni ? pistKutulari() : [];
+  // 7'nin kıyı sekisi her zaman 1 m'lik karelerle (9 Aralık 2026): 3 m'lik karede kıyı çizgisi pistin altına kayıyordu.
+  const bol = Math.round(D.aralik / GD.araziYakinAralik);
+  const kutular = GD.yeni ? pistKutulari() : kiyiSekisiAlani();
   const ince: boolean[][] = [];
   for (let i = 0; i < nx; i++) {
     ince[i] = [];
@@ -410,7 +411,10 @@ function bosMu(x: number, z: number, pay: number): boolean {
 }
 
 type Ornek = { x: number; y: number; z: number; olcek: number; aci: number; bas?: number };
-function dagit(sayi: number, tohum: number, uygun: (x: number, z: number, y: number) => boolean, olcek: [number, number], denemeSiniri = sayi * 30): Ornek[] {
+// taban: [yarıçap, pay] (ölçek 1'de, m). Eğimde nesne ortasındaki yüksekliğe konunca yokuş aşağı yanı havada kalıyordu (9 Aralık 2026,
+// mühendislik taraması: zeytin gövdesi 6 cm, maki 58 cm havada). Nesne, tabanının çevresindeki en alçak yere göre oturur: çevredeki
+// en alçak nokta ortadan pay'dan fazla aşağıdaysa nesne o kadar aşağı iner (pay: nesnenin zaten toprağa gömülü kısmı).
+function dagit(sayi: number, tohum: number, uygun: (x: number, z: number, y: number) => boolean, olcek: [number, number], denemeSiniri = sayi * 30, taban?: [number, number]): Ornek[] {
   const D = DENEME;
   const sonuc: Ornek[] = [];
   for (let i = 0; i < denemeSiniri && sonuc.length < sayi; i++) {
@@ -418,8 +422,17 @@ function dagit(sayi: number, tohum: number, uygun: (x: number, z: number, y: num
     const z = D.zMin + 6 + karma(i, tohum + 1) * (D.zMax - D.zMin - 12);
     // Yer seçimi bugünkü araziden (?zemin=gecis'te de aynı bitki ve kaya aynı yerde); oturduğu yükseklik ekrandaki araziden.
     if (!uygun(x, z, araziYuksekligi(x, z))) continue;
-    const y = yukseklik(x, z);
-    sonuc.push({ x, y, z, olcek: olcek[0] + karma(i, tohum + 2) * (olcek[1] - olcek[0]), aci: karma(i, tohum + 3) * Math.PI * 2, bas: karma(i, tohum + 4) });
+    let y = yukseklik(x, z);
+    const o = olcek[0] + karma(i, tohum + 2) * (olcek[1] - olcek[0]);
+    if (taban) {
+      let enAlcak = y;
+      for (let a = 0; a < 8; a++) enAlcak = Math.min(enAlcak, yukseklik(x + Math.cos((a * Math.PI) / 4) * taban[0] * o, z + Math.sin((a * Math.PI) / 4) * taban[0] * o));
+      const inme = Math.max(0, y - enAlcak - taban[1] * o);
+      // Tabanı denize taşan ya da çok dik yer (nesne yarı boyundan fazla inmesi gerekirdi): buraya konmaz, yoksa bir yanı havada kalır.
+      if (enAlcak < -0.2 || inme > 0.35 * o) continue;
+      y -= inme;
+    }
+    sonuc.push({ x, y, z, olcek: o, aci: karma(i, tohum + 3) * Math.PI * 2, bas: karma(i, tohum + 4) });
   }
   return sonuc;
 }
@@ -483,22 +496,27 @@ function TasSetDuvarlari() {
   );
 }
 
+// Nesnelerin tabanı (ölçek 1'de; dagit → taban): yarıçap ve zaten gömülü pay. Ölçüler aşağıdaki çizimlerden (gövde alt yarıçapı 0,26;
+// maki yarıçap 1, 0,45 yukarıda, 0,7 yassı; kaya yarıçap 1, 0,2 yukarıda, 0,65 yassı). Nesneler 0,4 radyana kadar eğik durduğu için (Ornekler →
+// bas) pay yarıçaptan biraz az; gövde her zaman biraz gömülür (eksi pay).
+const TABAN = { zeytin: [0.3, -0.12] as [number, number], maki: [0.9, -0.1] as [number, number], kaya: [0.9, 0.3] as [number, number] };
+
 function BitkiVeKaya() {
   const dokular = useDokular();
   const veri = useMemo(() => {
     // Maki: yamaçta, kıyıdan içeride, dik olmayan yerde.
-    const maki = dagit(260, 11, (x, z, y) => y > 8 && kiyidanUzaklik(x, z) > 14 && egimi(x, z) < 0.55 && bosMu(x, z, 7) && karma(Math.round(x * 3 + z), 5) > 0.15, [0.7, 1.5]);
+    const maki = dagit(260, 11, (x, z, y) => y > 8 && kiyidanUzaklik(x, z) > 14 && egimi(x, z) < 0.55 && bosMu(x, z, 7) && karma(Math.round(x * 3 + z), 5) > 0.15, [0.7, 1.5], undefined, TABAN.maki);
     // Zeytin: künye "Liman kurulmadan önce fenerin çevresi zeytinlikti"; ağaçların bugün de durması çıkarım. Fenerin güneybatı
     // yamacında (4. delik) ve dağınık.
     const zeytin = [
-      ...dagit(16, 21, (x, z, y) => y > 30 && Math.hypot(x + 46, z - 40) < 22 && bosMu(x, z, 4.5), [0.9, 1.25]),
-      ...dagit(14, 23, (x, z, y) => y > 40 && kiyidanUzaklik(x, z) > 60 && x < -18 && egimi(x, z) < 0.45 && bosMu(x, z, 8), [0.85, 1.2]),
+      ...dagit(16, 21, (x, z, y) => y > 30 && Math.hypot(x + 46, z - 40) < 22 && bosMu(x, z, 4.5), [0.9, 1.25], undefined, TABAN.zeytin),
+      ...dagit(14, 23, (x, z, y) => y > 40 && kiyidanUzaklik(x, z) > 60 && x < -18 && egimi(x, z) < 0.45 && bosMu(x, z, 8), [0.85, 1.2], undefined, TABAN.zeytin),
     ];
     // Kaya: kıyıda, dik yerde ve tepenin çevresinde (künye: çıplak kayalık).
     const kaya = [
-      ...dagit(110, 31, (x, z, y) => y > -1 && kiyidanUzaklik(x, z) < 16 && kiyidanUzaklik(x, z) > -3 && bosMu(x, z, 4), [0.8, 2.8]),
-      ...dagit(70, 33, (x, z) => egimi(x, z) > 0.5 && bosMu(x, z, 5), [0.8, 2.2]),
-      ...dagit(30, 35, (x, z) => Math.hypot(x - DENEME.tepe.x, z - DENEME.tepe.z) < 26 && Math.hypot(x - DENEME.tepe.x, z - DENEME.tepe.z) > 5 && bosMu(x, z, 3.5), [0.6, 1.6]),
+      ...dagit(110, 31, (x, z, y) => y > -1 && kiyidanUzaklik(x, z) < 16 && kiyidanUzaklik(x, z) > -3 && bosMu(x, z, 4), [0.8, 2.8], undefined, TABAN.kaya),
+      ...dagit(70, 33, (x, z) => egimi(x, z) > 0.5 && bosMu(x, z, 5), [0.8, 2.2], undefined, TABAN.kaya),
+      ...dagit(30, 35, (x, z) => Math.hypot(x - DENEME.tepe.x, z - DENEME.tepe.z) < 26 && Math.hypot(x - DENEME.tepe.x, z - DENEME.tepe.z) > 5 && bosMu(x, z, 3.5), [0.6, 1.6], undefined, TABAN.kaya),
     ];
     return { maki, zeytin, kaya };
   }, []);

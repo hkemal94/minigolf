@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" font-family="Poppins, sans-serif">
-  <!-- Fener Turu planı · Delik 7 (taslak). Kuşbakışı kroki; ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Tasarımcısı, 08-12-2026. -->
+  <!-- Fener Turu planı · Delik 7 (taslak). Kuşbakışı kroki; ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Tasarımcısı, 08-12-2026; 09-12-2026: kısa yol tahta köprü (Kemal). -->
   <defs>
     <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E1C4F"/></marker>
   </defs>
@@ -15,8 +15,12 @@
 
   <!-- yeşil: kara yanında uzun yol, denize uzanan sekide delik; aradaki girinti deniz -->
   <path d="M380,790 L436,790 L436,200 L120,200 L120,430 L250,430 L250,256 L380,256 Z" fill="#9CBF86"/>
-  <!-- kısa yol: girintinin ağzındaki dar kaya dili (iki yanı deniz) -->
-  <path d="M385,518 L243,422 L233,438 L375,534 Z" fill="#A89F94"/>
+  <!-- kısa yol: girintinin ağzında dar tahta köprü (iki yanı deniz, korkuluksuz; 9 Aralık 2026, Kemal) -->
+  <path d="M385,518 L243,422 L233,438 L375,534 Z" fill="#8A6A48"/>
+  <g stroke="#5E4630" stroke-width="1.2" opacity="0.8">
+    <line x1="366" y1="505" x2="356" y2="521"/><line x1="347" y1="492" x2="337" y2="508"/><line x1="328" y1="479" x2="318" y2="495"/>
+    <line x1="309" y1="466" x2="299" y2="482"/><line x1="290" y1="454" x2="280" y2="470"/><line x1="271" y1="441" x2="261" y2="457"/>
+  </g>
   <!-- kenar yalnız kara yanında ve arkada; deniz yanları açık -->
   <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round">
     <line x1="436" y1="200" x2="436" y2="790"/>
@@ -29,6 +33,7 @@
   <path d="M408,750 L400,530 L250,428 L180,315" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="2 6" opacity="0.7"/>
   <text x="450" y="420" font-size="14" fill="#0E1C4F">uzun</text>
   <text x="318" y="458" text-anchor="middle" font-size="14" fill="#0E1C4F">kısa</text>
+  <text x="300" y="556" text-anchor="middle" font-size="13" fill="#FAF8F5">tahta köprü</text>
 
   <circle cx="408" cy="750" r="15" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/>
   <text x="408" y="755" text-anchor="middle" font-size="15" font-weight="600" fill="#0E1C4F">B</text>
@@ -37,7 +42,7 @@
   <line x1="175" y1="300" x2="175" y2="254" stroke="#0E1C4F" stroke-width="2.5"/>
   <path d="M175,254 L201,262 L175,270 Z" fill="#F26B6F"/>
 
-  <text x="40" y="836" font-size="13" fill="#0E1C4F" opacity="0.7">zemin: kaya · deniz yanı kenarsız (dışarı +1)</text>
+  <text x="40" y="836" font-size="13" fill="#0E1C4F" opacity="0.7">zemin: kaya, köprü tahta · deniz yanı kenarsız (dışarı +1)</text>
   <line x1="40" y1="855" x2="105" y2="855" stroke="#0E1C4F" stroke-width="4"/>
   <text x="40" y="878" font-size="14" fill="#0E1C4F">1 m</text>
   <circle cx="540" cy="830" r="36" fill="none" stroke="#0E1C4F" stroke-opacity="0.25"/>

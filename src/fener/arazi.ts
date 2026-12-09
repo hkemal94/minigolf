@@ -45,16 +45,22 @@ export const DENEME = {
 // Düzlükler: arazi burada verilen yüksekliğe yaslanır (taş setler, kıyı kayalığının alçak sekisi, tepenin kubbesi).
 // r içinde tam düz, r + gecis içinde yumuşak geçiş. Hepsi DENEME (yerleri öneri).
 // sonra: avlunun düzlüğünden sonra uygulanır (avlunun yanındaki düzlük; 3. delik, 8 Aralık gece).
-export type Duzluk = { x: number; z: number; r: number; gecis: number; y?: number; sonra?: boolean };
+export type Duzluk = { x: number; z: number; r: number; gecis: number; y?: number; sonra?: boolean; kiyi?: KiyiSekisi };
+// Kıyı sekisi (9 Aralık 2026): kuzey / güney: çapadan kıyı boyunca tam düz uzunluk (m); sekiDuz: kara yanındaki düz kayanın eni (m).
+export type KiyiSekisi = { kuzey: number; guney: number; sekiDuz: number };
 export const DUZLUKLER: Duzluk[] = [
   // Alt taş set (5. delik) ve üst taş set (9. delik): yamaçta kuru taş duvarla tutulmuş düz setler (viki çiziminden; künyede yok).
   { x: -95, z: 52, r: 9, gecis: 10 },
   { x: -66, z: -26, r: 9, gecis: 10 },
-  // Kıyı kayalığının alçak sekisi (7. delik): yarın dibinde, denizin hemen üstünde.
-  { x: -192, z: -24, r: 12, gecis: 8, y: 3 },
+  // Kıyı kayalığının alçak sekisi (7. delik): kıyı çizgisinin üstünde, denizin hemen üstünde (9 Aralık 2026, Kemal: delik iç taraftaki
+  // bir düzlüğe konmuştu, deniz yoktu). Daire değil: kıyı boyunca dar bir kaya sekisi; karaya bakan yanı düz, denize bakan yanı deniz
+  // dibine iner (KIYI_SEKISI). x, z: kıyı çizgisindeki çapa (z = -24'te kıyı; pistin kara yanındaki kolun deniz kenarının ortası); y: sekinin üstü.
+  { x: -199.22, z: -24, r: 0, gecis: 0, y: 0.3, kiyi: { kuzey: 5.5, guney: 6, sekiDuz: 2.2 } },
   // Oynanabilir taslak deliklerin pist yeri (5 Aralık akşam; src/fener/deliklerTaslak.ts): arazi pistin altında düzlenir.
   // 6: burnun ucu, yarın kenarına yakın; 8: yamaç patikası (yokuşu pistin kendisi verir).
-  { x: -188.2, z: 14.6, r: 6.5, gecis: 5 },
+  // 6 (9 Aralık 2026): burnun ucunda gerçek yarın kenarı (eskiden kıyıdan ≈ 14 m içerideki bir düzlükteydi, deniz görünmüyordu).
+  // Kıyı sekisi gibi: deniz yanı dik iner (yar), sekinin üstü denizden 4 m yukarıda (DENEME). Çapa yarın kenarında (z = 10'da kıyı).
+  { x: -204.91, z: 10, r: 0, gecis: 0, y: 4, kiyi: { kuzey: 6, guney: 6, sekiDuz: 2.6 } },
   { x: -147.5, z: -38.2, r: 8.5, gecis: 6 },
   // 18 (6 Aralık): burnun tepesi, delik tam tepede; kubbenin üstü pist boyunca 118 m'de düzlenir.
   { x: 95, z: -40, r: 9.5, gecis: 9, y: 118 },
@@ -122,6 +128,51 @@ function yaslan(h: number, x: number, z: number, merkezX: number, merkezZ: numbe
   return h + (y - h) * t;
 }
 
+// DENEME · 6. ve 7. deliğin kıyı sekisi (9 Aralık 2026). Kıyı çizgisinin çapadaki yönü boyunca (yön kıyıdan hesaplanır, delik de bunu
+// okur): kara yanında sekiDuz metre düz kaya, sonra gecis metrede doğal yara karışır; deniz yanı en az denizDibi derinliğinde (su
+// görünsün). Kıyı boyunca kuzey / güney metre tam, uclar metrede söner. Ölçüler kroki ölçeğinden (docs/galeri/fener-plan/delik-07.svg); Kemal onaylamadı.
+export const KIYI_SEKISI = { gecis: 4, denizDibi: -1.2, uclar: 5 } as const;
+// Çapadaki kıyı yönü (kuzeye giden birim vektör; x, z) ve karaya bakan yan (doğu yanı).
+export function kiyiYonu(z: number): { kuzey: [number, number]; kara: [number, number] } {
+  const e = 0.01;
+  const dx = (kiyiX(z - e) - kiyiX(z + e)) / (2 * e); // z azaldıkça (kuzeye) x'in değişimi
+  const u = Math.hypot(dx, 1);
+  return { kuzey: [dx / u, -1 / u], kara: [1 / u, dx / u] };
+}
+function kiyiSekisi(h: number, x: number, z: number, s: Duzluk): number {
+  const K = KIYI_SEKISI;
+  const { kuzey, kara } = kiyiYonu(s.z);
+  const rx = x - s.x;
+  const rz = z - s.z;
+  const yan = rx * kara[0] + rz * kara[1]; // karaya doğru (+), denize doğru (-)
+  const boy = rx * kuzey[0] + rz * kuzey[1]; // kuzeye doğru (+)
+  const k = s.kiyi!;
+  const disari = Math.max(0, boy - k.kuzey, -k.guney - boy);
+  const w = 1 - ss(0, K.uclar, disari);
+  if (w <= 0) return h;
+  const sekiY = s.y ?? 0;
+  let hedef: number;
+  if (yan < 0) hedef = Math.min(h, K.denizDibi);
+  else if (yan <= k.sekiDuz) hedef = sekiY;
+  else hedef = sekiY + (Math.max(h, sekiY) - sekiY) * ss(k.sekiDuz, k.sekiDuz + K.gecis, yan);
+  return h + (hedef - h) * w;
+}
+// Kıyı sekisinin kapladığı dikdörtgen (dünyada; arazinin orada 1 m'lik karelerle çizilmesi için: 3 m'lik karede kıyı çizgisi kayar).
+export function kiyiSekisiAlani(): [number, number, number, number][] {
+  return DUZLUKLER.filter((s) => s.kiyi).map((s) => {
+    const K = KIYI_SEKISI;
+    const { kuzey, kara } = kiyiYonu(s.z);
+    const xs: number[] = [];
+    const zs: number[] = [];
+    for (const b of [-s.kiyi!.guney - K.uclar, s.kiyi!.kuzey + K.uclar])
+      for (const y of [-8, s.kiyi!.sekiDuz + K.gecis + 2]) {
+        xs.push(s.x + kuzey[0] * b + kara[0] * y);
+        zs.push(s.z + kuzey[1] * b + kara[1] * y);
+      }
+    return [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)] as [number, number, number, number];
+  });
+}
+
 const setYukseklikleri = DUZLUKLER.map((s) => s.y ?? hamYukseklik(s.x, s.z));
 // Düzlüğün yüksekliği (m): taslak deliklerin pisti bunun üstüne oturur.
 export const duzlukY = (i: number) => setYukseklikleri[i];
@@ -131,7 +182,8 @@ export function yukseklik(x: number, z: number): number {
   const D = DENEME;
   let h = hamYukseklik(x, z);
   DUZLUKLER.forEach((s, i) => {
-    if (!s.sonra) h = yaslan(h, x, z, s.x, s.z, s.r, s.gecis, setYukseklikleri[i]);
+    if (s.kiyi) h = kiyiSekisi(h, x, z, s);
+    else if (!s.sonra) h = yaslan(h, x, z, s.x, s.z, s.r, s.gecis, setYukseklikleri[i]);
   });
   // Fenerin avlusu düz; modelin zemini (y = 0) bunun üstüne oturur.
   h = yaslan(h, x, z, 0, 0, D.fenerDuzYaricap, D.fenerGecis, D.fenerY - 0.08);

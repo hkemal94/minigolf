@@ -41,8 +41,8 @@ export const FENER_DELIKLERI: FenerDeligi[] = [
   { no: 3, bolge: 'yamac', zorluk: 'orta', par: 3, yol: [[-6.2, 0, 14.3], [-9.65, 0, 18.19], [-12.96, 0, 20.22]] },
   { no: 4, bolge: 'yamac', zorluk: 'zor', par: 4, yol: [[-40.61, 0, 36.97], [-45.53, 0, 40.91], [-50.89, 0, 42.37]] },
   { no: 5, bolge: 'yamac', zorluk: 'kolay', par: 2, yol: [[-93.66, 0, 50.88], [-96.11, 0, 52.93]] },
-  { no: 6, bolge: 'kiyi', zorluk: 'orta', par: 3, yol: [[-187, 0, 19], [-189.5, 0, 13], [-191, 0, 8]] },
-  { no: 7, bolge: 'kiyi', zorluk: 'zor', par: 4, yol: [[-188.96, 0, -20.81], [-191.25, 0, -28.47], [-194.37, 0, -26.41]] },
+  { no: 6, bolge: 'kiyi', zorluk: 'orta', par: 3, yol: [[-202.15, 0, 13.6], [-203.93, 0, 9.57], [-205.73, 0, 6.21]] }, // 9 Aralık 2026: yarın kenarında
+  { no: 7, bolge: 'kiyi', zorluk: 'zor', par: 4, yol: [[-200.22, 0, -20.17], [-197.33, 0, -27.63], [-201.06, 0, -27.92]] }, // 9 Aralık 2026: gerçek kıyıda
   { no: 8, bolge: 'yamac', zorluk: 'zor', par: 4, yol: [[-151, 0, -41], [-145, 0, -37], [-139, 0, -36]] },
   { no: 9, bolge: 'yamac', zorluk: 'kolay', par: 2, yol: [[-64.36, 0, -24.36], [-67.4, 0, -27.4]] },
   { no: 10, bolge: 'avlu', zorluk: 'orta', par: 3, yol: [[-14.7, 0, 9.4], [-16.53, 0, 3.78], [-15.81, 0, -0.08]] },

@@ -4,7 +4,7 @@
 // - tas: biraz daha sert ve parlak (pes kısıldı, tiz açıldı); beton, karo, taş, kaya bunu çalar
 // - cim: boğuk ve kısık (alçak geçiren süzgeç, düşük ses); çim, toprak ve kuru ot bunu çalar
 // - kum: hışırtılı (üstüne tiz gürültü katmanı)
-// Bugün oyunda tahta zemin yok; tahta hâli hazır, tahta zemin gelince zeminSesi'ne eklenir.
+// - tahta: Fener 7'nin tahta köprüsü (9 Aralık 2026) bunu çalar
 // Hıza göre ses düzeyi ve tonu değişir (YUVARLANMA). Top havadayken, dururken, delikteyken susar. Efekt kanalına bağlı
 // (Ayarlar → Efektler ve ses seviyesi). Ortam sesiyle aynı ses bağlamından çalar (src/ses/ortam.ts). Ekrandan ve 3B koddan ayrı.
 
@@ -28,7 +28,7 @@ export const YUVARLANMA = {
 // Zeminin sesi, topun değdiği zeminin türünden (src/oyun/zeminler.ts; 9 Aralık 2026'dan beri sürtünmeden değil: sert zeminler çim
 // kadar yavaşlatır, ses yine sert). Kum hışırtılı; beton, karo, taş, kaya sert; çim, toprak, kuru ot boğuk. Bilinmeyen zemin: çim.
 const ZEMIN_SESI: Record<Zemin, ZeminSesi> = {
-  cim: 'cim', sahaToprak: 'cim', patikaToprak: 'cim', kuruOt: 'cim', kum: 'kum', beton: 'tas', karo: 'tas', tas: 'tas', kaya: 'tas',
+  cim: 'cim', sahaToprak: 'cim', patikaToprak: 'cim', kuruOt: 'cim', kum: 'kum', beton: 'tas', karo: 'tas', tas: 'tas', kaya: 'tas', tahta: 'tahta',
 };
 export function zeminSesi(zemin: Zemin | null): ZeminSesi {
   return zemin ? ZEMIN_SESI[zemin] : 'cim';

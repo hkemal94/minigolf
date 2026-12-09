@@ -31,6 +31,12 @@ export const FIZIK = {
   koltukAsmaKalan: 0.8, // DENEME
   // Bundan yavaş çarpmada top sekmez (titreme olmasın); m/s.
   sekmeEsigi: 0.25,
+  // DENEME · Duvar boyunca kayma (9 Aralık 2026, mühendislik taraması; fizik.ts → degme): top son kaymaSuresi saniye içinde yönü
+  // benzer (iki yönün çarpımı kaymaBenzerlik'ten büyük, ≈ 25°'den az fark) bir duvara değdiyse ve yeni değmenin dik hızı yana hızın
+  // kaymaOrani katından azsa (≈ 14°'den sığ) sekmez, kayar. Kavisli duvarın kısa parçalarında titremeyi keser; köşe ve ilk çarpma eskisi gibi.
+  kaymaSuresi: 0.4,
+  kaymaBenzerlik: 0.9,
+  kaymaOrani: 0.25,
   // Bir vuruş en çok bu kadar sürer (saniye); top bir yerde sıkışıp titrerse oyun kilitlenmesin diye durdurulur.
   enUzunVurus: 30,
   // Top bu hızın altında bu kadar süre kalırsa durmuş sayılır.

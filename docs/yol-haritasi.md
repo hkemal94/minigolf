@@ -5,6 +5,23 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Mühendislik taraması: Fener 7 ve 6 gerçek kıyıda, 7'nin kısa yolu tahta köprü, duvarda titreme ve havadaki nesneler (9 Aralık 2026; öneri, `ajans/muhendislik-taramasi`)
+
+Kemal oynadı: nesneler havada, duvarlar titriyor, "su kenarı" deliklerinde su yok. 36 delik tarandı (tablo: `plan/muhendislik-taramasi-09-12.md`).
+- **Fener 7 (kıyı kayalığı):** delik iç taraftaki bir düzlükteydi, "su" ince mor bir levhaydı. Artık gerçek kıyıda: pistin solu ve girinti sahnenin
+  denizi, kara yanında kaya ve yar, kayanın suya değdiği yerde köpük. **Kısa yol tahta köprü** (Kemal): yer, açı, en aynı; yanları açık (düşen top
+  suya, +1); zemini `tahta` (çim kadar yavaşlatır, tahta sesi). Kroki güncellendi, eskisi `galeri/eski/fener-7-kaya-dili/`.
+- **Fener 6 (yarın kenarı):** kıyıdan ≈ 14 m içerideydi; artık pistin deniz yanında yar ve deniz (kroki gibi).
+- **Duvarda titreme:** kavisli duvar boyunca kayan top her duvar parçasında yeniden sekiyordu (en çok Fener 16'nın merdiveni). Artık kayar;
+  ölçülen titreme 506 → 138 atış (kalanlar dar aralıklar: geometri). Değerler DENEME (`ayarlar.ts` → `kayma…`).
+- **Havadaki nesneler:** Fener'in yamaçtaki zeytin, maki ve kayaları eğimde yokuş aşağı yanından havadaydı (6 cm – 1 m); artık zemine oturur.
+  Stadyum'da pistin yanındaki eşyanın hiçbiri havada değil; havada çıkanlar arka planda (KKM haritasından üretiliyor; düzeltilmedi).
+
+Delik ölçüsü, par, zemin değerleri, palet aynı. Görüntüler `docs/ekranlar/muhendislik-taramasi/` (pano: `karsilastirma-panosu.jpg`).
+**Denendi:** `npm run build` temiz; 36 delikte fizik taraması önce ve sonra (ekransız); Fener'de havada nesne ölçümü önce ve sonra (tarayıcıda,
+390 × 844); Fener 6 ve 7 görüntüleri. **Denenmedi:** gerçek telefon; kayma kuralından sonra par denetimi; Fener 6 ve 7'nin parmakla oynanması.
+**Kemal'den:** PR'daki üç soru.
+
 ## Vuruş göstergesi kalıcı, alt menü flamaları, Fener'de "TASLAK TUR" kalktı (9 Aralık 2026; öneri, `ajans/flama-ve-gosterge`)
 
 - **Vuruş göstergesi** (Kemal: "seçenek 1 kalıcı olsun"): kalın, güçle dolan ok (yeşil → sarı → kiremit, arkada en çok güçteki boy soluk) ve topun
