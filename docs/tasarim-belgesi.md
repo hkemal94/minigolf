@@ -42,6 +42,10 @@ En yeni üstte.
   ilkbahar sabahı** geçer; **pazarsız gün** (pazar tezgâhı yok). Uzakta görünebilecekler: jandarma karakolu, Dondurmacı Kızlar, cami,
   Çiftlik'in hayvanları (turun içinde değil, uzak manzara; künyeye göre Merkez'den görünenler). Plan ve kroki 3.5'te (öneri,
   `ajans/merkez-plani`, 9 Aralık); oyunda ve kodda değişen yok.
+- **9 Aralık, ikinci (Kemal, Onay bekleyenler'den): ödüllü reklamın minigolfteki karşılığı: "Hepsi".** Üçü de: **delikte ikinci
+  şans**, **cezasız geri al** (geri alın +1'i olmadan), **pul ilerlemesini ikiye katlama**. Hangisinin hangi ekranda, ne zaman
+  çıkacağı ve sayılar (günde kaç kez, delikte kaç kez) DENEME / [Kemal]. 7. bölümdeki soru kapandı; 6.3'e işlendi. Oyunda ve kodda
+  değişen yok (öneri, `ajans/kemal-9-aralik-kararlar`).
 - **9 Aralık (Kemal; 8 Aralık soru turu, 9 Aralık'ta ödüllü reklam araştırmasını onayladı): para modeli.** Üç oyunda da (DK Lite,
   Cards Club, Minigolf) **ücretsiz + yalnız isteğe bağlı ödüllü reklam**. Zorunlu reklam yok ("birkaç delikte bir seyrek reklam"
   kalktı); reklamsız paket satışı yok. Ödüllü reklam yalnız oyuncu bir düğmeye basınca gelir; karşılığı oyuna uyanlar (ortak liste:
@@ -1601,8 +1605,12 @@ Minigolf) **ücretsiz + yalnız isteğe bağlı ödüllü reklam**. 15 Kasım ka
 - **Ödüllü reklam yalnız oyuncu isteyince:** bir düğmeye basınca gelir; düğmenin üstünde ne kazanılacağı yazar; "Hayır, teşekkürler"
   her zaman görünür; izlemeyen hiçbir şey kaybetmez, oyun sürer. Reklam yüklenemezse düğme sakin bir "şu an reklam yok" yazısına
   döner (araştırmadaki öneri; Google'ın ödüllü reklam kuralları). Yönlendiren yazı ("bizi desteklemek için izle") yok.
-- **Karşılığı (oyuna uyanlar):** üç oyunun ortak listesi ek ipucu ya da geri al, günlük ödülü ikiye katlama, bölümde ikinci şans.
-  Minigolfte hangisinin neye karşılık geleceği [Kemal] (7. bölüm; bugün oyunda ipucu ve günlük ödül yok, geri al +1 cezalı).
+- **Karşılığı (Kemal, 9 Aralık: "Hepsi"):** minigolfte ödüllü reklamın üç karşılığı var, üçü de:
+  - **Delikte ikinci şans:** deliği baştan oynayıp iyi skoru saklama (öneri: delik bitince bir kez).
+  - **Cezasız geri al:** geri alın +1 vuruş cezası o kez yazılmaz (bugün oyunda geri al +1 cezalı).
+  - **Pul ilerlemesini ikiye katlama** (8. bölüm; bugün oyunda günlük ödül yok).
+  Hangisinin hangi ekranda ve ne zaman çıkacağı, günde ve delikte kaç kez verileceği DENEME / [Kemal]; koda girince `DENEME` diye
+  işaretlenir. Ortak listedeki "ek ipucu" minigolfte yok (oyunda ipucu yok).
 - **Reklam ağı:** AdMob (Google). **Hedef yaş:** 13 ve üstü (mağazadaki "Hedef kitle").
 - **Web sürümü:** reklam yok; ödül reklamsız verilir. Web yalnız deneme (`CLAUDE.md`).
 - **Sayılar:** günlük ödüllü reklam sınırı DENEME / [Kemal]. Gelir tahmini: veri yok.
@@ -2175,7 +2183,8 @@ Kemal'in kararını bekleyenler.
 - ~~**Para modeli: reklam sıklığı ve reklamsız paketin fiyatı**~~ (6.3, 15 Kasım'dan "Sıklık ve fiyat [Kemal]") **Kapandı (Kemal,
   9 Aralık):** zorunlu reklam ve reklamsız paket yok; yalnız isteğe bağlı ödüllü reklam, AdMob, hedef yaş 13 ve üstü, web'de ödül
   reklamsız (6.3).
-- **Ödüllü reklamın minigolfteki karşılığı** (6.3; 9 Aralık'tan açık), önerilen ilk sırada: (a) **delikte ikinci şans**: delik
+- **Ödüllü reklamın minigolfteki karşılığı** (6.3; 9 Aralık'tan açık) **Kapandı (Kemal, 9 Aralık): "Hepsi"**; üçü de (a, b, c),
+  hangisinin nerede çıkacağı ve sayılar DENEME / [Kemal] (6.3). Soru, önerilen ilk sırada: (a) **delikte ikinci şans**: delik
   bitince bir kez, deliği baştan oynayıp iyi skoru saklama; (b) geri alın +1 cezasız olması (bir delikte bir kez); (c) pul ya da ayın
   görevinde ilerlemeyi ikiye katlama (bugün oyunda günlük ödül yok). Birden fazlası seçilebilir. Günlük sınır DENEME.
 - **Fener taslak turu ve kilit** (3.4 "Taslak tur", öneri, önerilen ilk sırada): (a) taslak kart Stadyum'un 30 yıldız kilidinin dışında

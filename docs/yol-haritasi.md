@@ -17,6 +17,11 @@ Merkez'den görünüp görünmediği (arazi okunmadı). **Kemal'den:** üç soru
 8. delikte pazar binasının yanı.
 **Sıradaki:** Merkez delikleri, önce **Adım 0: meydanın 3B önizlemesi** (gizli sayfa, KKM haritasından meydan, yollar, yakın yapılar ve 18 deliğin
 yerleşimi; Fener Adım 0'ın eşi), sonra nefes delikleri 5, 9, 13, 16.
+## Ödüllü reklamın karşılığı: "Hepsi" (9 Aralık 2026, ikinci; öneri, `ajans/kemal-9-aralik-kararlar`)
+
+Kemal (Onay bekleyenler'den): ödüllü reklam minigolfte üç şey verir: delikte ikinci şans, cezasız geri al, pul ilerlemesini ikiye
+katlama. Hangisinin nerede çıkacağı ve sayılar DENEME / [Kemal] (belge 6.3). 7. bölümdeki soru kapandı. **Ekranda değişen yok**, yalnız
+belge; telefon uygulaması adımında (aşağıda "Sonra") koda girer.
 
 ## Para modeli kararı belgede (9 Aralık 2026; öneri, `ajans/reklam-karari`)
 
