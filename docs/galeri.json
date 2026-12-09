@@ -36,6 +36,87 @@
   ],
   "gorseller": [
     {
+      "bolum": "fener",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Fener 2 · önce / sonra (telefon boyu)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/fener-2-once-sonra.jpg",
+      "not": "Aynı vuruştan sonra. Önce: top avlu duvarının arkasında kalıyor, ekranda yok. Sonra: kamera topa dönüp biraz yükseliyor, duvar topun çevresinde şeffaflaşıyor, topun silüeti önde."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Fener · \"Topa dön\" düğmesi",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/fener-topa-don.jpg",
+      "not": "Alt şeritte vizör simgeli yuvarlak düğme. Kamera uzaktayken basınca topa ve deliğin başındaki bakışa yumuşakça döner."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Fener 1 · önce (başta, ortada, deliğe yakın)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/fener-1-once.jpg",
+      "not": "Önceki hâl; oyun içi kamera."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Fener 1 · sonra (başta, ortada, deliğe yakın)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/fener-1-sonra.jpg",
+      "not": "Top her üç anda görünür. Uzakta küçük kalıyor (kamera 7,6 m geriden başlıyor; deliğin başındaki bakış değişmedi)."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Fener 14 · fenerin içi (sonra)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/fener-14-kule-ici.jpg",
+      "not": "Top fenerin duvarının arkasında: duvar şeffaflaşıyor, silüet görünüyor."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Stadyum 7 · önce / sonra (telefon boyu)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/stadyum-7-once-sonra.jpg",
+      "not": "Kamera yatık, top tribün duvarının arkasında. Önce: pencere ve halka. Sonra: ayrıca topun silüeti (beyaz daire, lacivert dış hat) önde."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Stadyum · top durunca kamera kendiliğinden döner",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/stadyum-kendiliginden-ortalama.jpg",
+      "not": "Oyuncu kamerayı çok uzaklaştırıp yere yatırdıysa top durunca yakınlık ve eğim yumuşakça geri gelir (DENEME)."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Stadyum 1 · önce (başta, ortada, deliğe yakın)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/stadyum-1-once.jpg",
+      "not": "Önceki hâl; oyun içi kamera."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Stadyum 1 · sonra (başta, ortada, deliğe yakın)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/stadyum-1-sonra.jpg",
+      "not": "Top her üç anda görünür; \"Deliğe bak\"ın solunda \"Topa dön\" düğmesi."
+    },
+    {
       "bolum": "oyun",
       "grup": "Vuruş göstergesi kalıcı: kalın, dolan ok (9 Aralık; Kemal seçenek 1'i seçti)",
       "baslik": "Karşılaştırma: önce ve sonra (Stadyum, Fener, renk körlüğü)",
@@ -5308,121 +5389,184 @@
       "not": "Kuşbakışı kroki; ölçü, par (4), zorluk (en zor) DENEME. Ad yok. Tek bayrak deliğin içinde. Final: meydanın ortası, çeşmenin çevresinde halka; iki kepenk sırayla (önce sabit). Eski hâl: çeşme meydanın ortasında, çınar kuzeydoğusunda; Kemal çınarı meydanın ortasına aldı (9 Aralık)."
     },
     {
-      "bolum": "oyun",
-      "grup": "Zemin geçiş denemesi (9 Aralık; ?gorunum=yeni&zemin=gecis; 16 Aralık görünüm kararı için)",
+      "bolum": "eski",
+      "grup": "Zemin geçiş denemesi · Stadyum (9 Aralık; geri alındı)",
       "baslik": "Stadyum 6 · açılış kamerası ve delik-tribün görünüşü: bugün ve deneme yan yana",
       "tarih": "2026-12-09",
       "durum": "taslak",
-      "yol": "docs/galeri/zemin-gecis/karsilastirma-delik6.jpg",
-      "not": "Çim ile tribünün önündeki toprak keskin çizgiyle değil, titrek ve yumuşak geçişle ayrılıyor; çimin açık-koyu şeritleri de yumuşak. Üstünde çok saydam toprak ve yeşil lekeler, küçük ton farkı, ince kâğıt dokusu. Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+      "yol": "docs/galeri/eski/zemin-gecis-stadyum/karsilastirma-delik6.jpg",
+      "not": "Çim ile tribünün önündeki toprak keskin çizgiyle değil, titrek ve yumuşak geçişle ayrılıyor; çimin açık-koyu şeritleri de yumuşak. Üstünde çok saydam toprak ve yeşil lekeler, küçük ton farkı, ince kâğıt dokusu. Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME. Geri alındı (Kemal, 9 Aralık: \"Stadyum zeminleri zaten okeydi, onlara dokunma\"); deneme Fener'e taşındı, Stadyum adresli de adressiz de bugünkü gibi."
     },
     {
-      "bolum": "oyun",
-      "grup": "Zemin geçiş denemesi (9 Aralık; ?gorunum=yeni&zemin=gecis; 16 Aralık görünüm kararı için)",
+      "bolum": "eski",
+      "grup": "Zemin geçiş denemesi · Stadyum (9 Aralık; geri alındı)",
       "baslik": "Yakın plan · çim-toprak geçişi ve stadın arkasındaki set",
       "tarih": "2026-12-09",
       "durum": "taslak",
-      "yol": "docs/galeri/zemin-gecis/karsilastirma-yakin.jpg",
-      "not": "Solda tribünün önü (geçiş ve toprakta serpiştirilmiş noktalar); sağda stadın arkasındaki yamaç: köşeli yüzler pürüzsüz, set kenarındaki kırık bloklar yumuşak bir şerit oldu. Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+      "yol": "docs/galeri/eski/zemin-gecis-stadyum/karsilastirma-yakin.jpg",
+      "not": "Solda tribünün önü (geçiş ve toprakta serpiştirilmiş noktalar); sağda stadın arkasındaki yamaç: köşeli yüzler pürüzsüz, set kenarındaki kırık bloklar yumuşak bir şerit oldu. Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME. Geri alındı (Kemal, 9 Aralık: \"Stadyum zeminleri zaten okeydi, onlara dokunma\"); deneme Fener'e taşındı, Stadyum adresli de adressiz de bugünkü gibi."
     },
     {
-      "bolum": "oyun",
-      "grup": "Zemin geçiş denemesi (9 Aralık; ?gorunum=yeni&zemin=gecis; 16 Aralık görünüm kararı için)",
+      "bolum": "eski",
+      "grup": "Zemin geçiş denemesi · Stadyum (9 Aralık; geri alındı)",
       "baslik": "Stadın çevresi · tepeler, setler, çim şeritleri",
       "tarih": "2026-12-09",
       "durum": "taslak",
-      "yol": "docs/galeri/zemin-gecis/karsilastirma-cevre.jpg",
-      "not": "Uzak bakış: tepeler köşesiz gölgeleniyor, setler yuvarlak; saha çizgileri, tribün ve bordür aynı. Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+      "yol": "docs/galeri/eski/zemin-gecis-stadyum/karsilastirma-cevre.jpg",
+      "not": "Uzak bakış: tepeler köşesiz gölgeleniyor, setler yuvarlak; saha çizgileri, tribün ve bordür aynı. Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME. Geri alındı (Kemal, 9 Aralık: \"Stadyum zeminleri zaten okeydi, onlara dokunma\"); deneme Fener'e taşındı, Stadyum adresli de adressiz de bugünkü gibi."
     },
     {
-      "bolum": "oyun",
-      "grup": "Zemin geçiş denemesi (9 Aralık; ?gorunum=yeni&zemin=gecis; 16 Aralık görünüm kararı için)",
+      "bolum": "eski",
+      "grup": "Zemin geçiş denemesi · Stadyum (9 Aralık; geri alındı)",
       "baslik": "Stadyum 6 · açılış kamerası · bugün (adres yok) (telefon boyu)",
       "tarih": "2026-12-09",
       "durum": "taslak",
-      "yol": "docs/galeri/zemin-gecis/acilis-bugun.jpg",
-      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+      "yol": "docs/galeri/eski/zemin-gecis-stadyum/acilis-bugun.jpg",
+      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME. Geri alındı (Kemal, 9 Aralık: \"Stadyum zeminleri zaten okeydi, onlara dokunma\"); deneme Fener'e taşındı, Stadyum adresli de adressiz de bugünkü gibi."
     },
     {
-      "bolum": "oyun",
-      "grup": "Zemin geçiş denemesi (9 Aralık; ?gorunum=yeni&zemin=gecis; 16 Aralık görünüm kararı için)",
+      "bolum": "eski",
+      "grup": "Zemin geçiş denemesi · Stadyum (9 Aralık; geri alındı)",
       "baslik": "Stadyum 6 · açılış kamerası · deneme (telefon boyu)",
       "tarih": "2026-12-09",
       "durum": "taslak",
-      "yol": "docs/galeri/zemin-gecis/acilis-gecis.jpg",
-      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+      "yol": "docs/galeri/eski/zemin-gecis-stadyum/acilis-gecis.jpg",
+      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME. Geri alındı (Kemal, 9 Aralık: \"Stadyum zeminleri zaten okeydi, onlara dokunma\"); deneme Fener'e taşındı, Stadyum adresli de adressiz de bugünkü gibi."
     },
     {
-      "bolum": "oyun",
-      "grup": "Zemin geçiş denemesi (9 Aralık; ?gorunum=yeni&zemin=gecis; 16 Aralık görünüm kararı için)",
+      "bolum": "eski",
+      "grup": "Zemin geçiş denemesi · Stadyum (9 Aralık; geri alındı)",
       "baslik": "Stadyum 6 · delik ve tribün · bugün (adres yok) (telefon boyu)",
       "tarih": "2026-12-09",
       "durum": "taslak",
-      "yol": "docs/galeri/zemin-gecis/genel-bugun.jpg",
-      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+      "yol": "docs/galeri/eski/zemin-gecis-stadyum/genel-bugun.jpg",
+      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME. Geri alındı (Kemal, 9 Aralık: \"Stadyum zeminleri zaten okeydi, onlara dokunma\"); deneme Fener'e taşındı, Stadyum adresli de adressiz de bugünkü gibi."
     },
     {
-      "bolum": "oyun",
-      "grup": "Zemin geçiş denemesi (9 Aralık; ?gorunum=yeni&zemin=gecis; 16 Aralık görünüm kararı için)",
+      "bolum": "eski",
+      "grup": "Zemin geçiş denemesi · Stadyum (9 Aralık; geri alındı)",
       "baslik": "Stadyum 6 · delik ve tribün · deneme (telefon boyu)",
       "tarih": "2026-12-09",
       "durum": "taslak",
-      "yol": "docs/galeri/zemin-gecis/genel-gecis.jpg",
-      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+      "yol": "docs/galeri/eski/zemin-gecis-stadyum/genel-gecis.jpg",
+      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME. Geri alındı (Kemal, 9 Aralık: \"Stadyum zeminleri zaten okeydi, onlara dokunma\"); deneme Fener'e taşındı, Stadyum adresli de adressiz de bugünkü gibi."
     },
     {
-      "bolum": "oyun",
-      "grup": "Zemin geçiş denemesi (9 Aralık; ?gorunum=yeni&zemin=gecis; 16 Aralık görünüm kararı için)",
+      "bolum": "eski",
+      "grup": "Zemin geçiş denemesi · Stadyum (9 Aralık; geri alındı)",
       "baslik": "Stadyum 6 · yakın plan, çim-toprak · bugün (adres yok) (telefon boyu)",
       "tarih": "2026-12-09",
       "durum": "taslak",
-      "yol": "docs/galeri/zemin-gecis/yakin-bugun.jpg",
-      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+      "yol": "docs/galeri/eski/zemin-gecis-stadyum/yakin-bugun.jpg",
+      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME. Geri alındı (Kemal, 9 Aralık: \"Stadyum zeminleri zaten okeydi, onlara dokunma\"); deneme Fener'e taşındı, Stadyum adresli de adressiz de bugünkü gibi."
     },
     {
-      "bolum": "oyun",
-      "grup": "Zemin geçiş denemesi (9 Aralık; ?gorunum=yeni&zemin=gecis; 16 Aralık görünüm kararı için)",
+      "bolum": "eski",
+      "grup": "Zemin geçiş denemesi · Stadyum (9 Aralık; geri alındı)",
       "baslik": "Stadyum 6 · yakın plan, çim-toprak · deneme (telefon boyu)",
       "tarih": "2026-12-09",
       "durum": "taslak",
-      "yol": "docs/galeri/zemin-gecis/yakin-gecis.jpg",
-      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+      "yol": "docs/galeri/eski/zemin-gecis-stadyum/yakin-gecis.jpg",
+      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME. Geri alındı (Kemal, 9 Aralık: \"Stadyum zeminleri zaten okeydi, onlara dokunma\"); deneme Fener'e taşındı, Stadyum adresli de adressiz de bugünkü gibi."
     },
     {
-      "bolum": "oyun",
-      "grup": "Zemin geçiş denemesi (9 Aralık; ?gorunum=yeni&zemin=gecis; 16 Aralık görünüm kararı için)",
+      "bolum": "eski",
+      "grup": "Zemin geçiş denemesi · Stadyum (9 Aralık; geri alındı)",
       "baslik": "Stadyum 6 · yakın plan, set ve yamaç · bugün (adres yok) (telefon boyu)",
       "tarih": "2026-12-09",
       "durum": "taslak",
-      "yol": "docs/galeri/zemin-gecis/set-bugun.jpg",
-      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+      "yol": "docs/galeri/eski/zemin-gecis-stadyum/set-bugun.jpg",
+      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME. Geri alındı (Kemal, 9 Aralık: \"Stadyum zeminleri zaten okeydi, onlara dokunma\"); deneme Fener'e taşındı, Stadyum adresli de adressiz de bugünkü gibi."
     },
     {
-      "bolum": "oyun",
-      "grup": "Zemin geçiş denemesi (9 Aralık; ?gorunum=yeni&zemin=gecis; 16 Aralık görünüm kararı için)",
+      "bolum": "eski",
+      "grup": "Zemin geçiş denemesi · Stadyum (9 Aralık; geri alındı)",
       "baslik": "Stadyum 6 · yakın plan, set ve yamaç · deneme (telefon boyu)",
       "tarih": "2026-12-09",
       "durum": "taslak",
-      "yol": "docs/galeri/zemin-gecis/set-gecis.jpg",
-      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+      "yol": "docs/galeri/eski/zemin-gecis-stadyum/set-gecis.jpg",
+      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME. Geri alındı (Kemal, 9 Aralık: \"Stadyum zeminleri zaten okeydi, onlara dokunma\"); deneme Fener'e taşındı, Stadyum adresli de adressiz de bugünkü gibi."
     },
     {
-      "bolum": "oyun",
-      "grup": "Zemin geçiş denemesi (9 Aralık; ?gorunum=yeni&zemin=gecis; 16 Aralık görünüm kararı için)",
+      "bolum": "eski",
+      "grup": "Zemin geçiş denemesi · Stadyum (9 Aralık; geri alındı)",
       "baslik": "Stadyum 6 · stadın çevresi · bugün (adres yok) (telefon boyu)",
       "tarih": "2026-12-09",
       "durum": "taslak",
-      "yol": "docs/galeri/zemin-gecis/cevre-bugun.jpg",
-      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+      "yol": "docs/galeri/eski/zemin-gecis-stadyum/cevre-bugun.jpg",
+      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME. Geri alındı (Kemal, 9 Aralık: \"Stadyum zeminleri zaten okeydi, onlara dokunma\"); deneme Fener'e taşındı, Stadyum adresli de adressiz de bugünkü gibi."
     },
     {
-      "bolum": "oyun",
-      "grup": "Zemin geçiş denemesi (9 Aralık; ?gorunum=yeni&zemin=gecis; 16 Aralık görünüm kararı için)",
+      "bolum": "eski",
+      "grup": "Zemin geçiş denemesi · Stadyum (9 Aralık; geri alındı)",
       "baslik": "Stadyum 6 · stadın çevresi · deneme (telefon boyu)",
       "tarih": "2026-12-09",
       "durum": "taslak",
-      "yol": "docs/galeri/zemin-gecis/cevre-gecis.jpg",
-      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+      "yol": "docs/galeri/eski/zemin-gecis-stadyum/cevre-gecis.jpg",
+      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME. Geri alındı (Kemal, 9 Aralık: \"Stadyum zeminleri zaten okeydi, onlara dokunma\"); deneme Fener'e taşındı, Stadyum adresli de adressiz de bugünkü gibi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener zemin geçiş denemesi (9 Aralık; ?fenerOnizleme=1&oyna=7&zemin=gecis; 16 Aralık görünüm kararı için)",
+      "baslik": "Delik 6 · burnun ucu · bugün ve deneme yan yana (aynı kamera)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-zemin-gecis/karsilastirma-delik6.jpg",
+      "not": "Kuru ot, maki ve kaya keskin üçgen sınırlarla değil, titrek ve yumuşak geçişle ayrılıyor; çok saydam lekeler, ince doku. Deneme, Kemal onaylamadı. Adres yoksa Fener bugünkü gibi; Stadyum'a dokunulmadı. Yalnız görüntü: topun yuvarlandığı pist ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener zemin geçiş denemesi (9 Aralık; ?fenerOnizleme=1&oyna=7&zemin=gecis; 16 Aralık görünüm kararı için)",
+      "baslik": "Delik 7 · kıyı kayalığı · bugün ve deneme yan yana (aynı kamera)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-zemin-gecis/karsilastirma-delik7.jpg",
+      "not": "Pistin çevresindeki kaya ve kuru ot geçişli. Pist (kaya yüzeyi, girintideki su) aynı. Deneme, Kemal onaylamadı. Adres yoksa Fener bugünkü gibi; Stadyum'a dokunulmadı. Yalnız görüntü: topun yuvarlandığı pist ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener zemin geçiş denemesi (9 Aralık; ?fenerOnizleme=1&oyna=7&zemin=gecis; 16 Aralık görünüm kararı için)",
+      "baslik": "Kıyı görünüşü · yar ve su kenarı · bugün ve deneme",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-zemin-gecis/karsilastirma-kiyi.jpg",
+      "not": "Yarın köşeli yüzleri yumuşak eğimle, su kenarında ıslak koyu şerit, ince açık çizgi ve dar bir çakıl-kum şeridi (öneri). Deneme, Kemal onaylamadı. Adres yoksa Fener bugünkü gibi; Stadyum'a dokunulmadı. Yalnız görüntü: topun yuvarlandığı pist ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener zemin geçiş denemesi (9 Aralık; ?fenerOnizleme=1&oyna=7&zemin=gecis; 16 Aralık görünüm kararı için)",
+      "baslik": "Yakın plan · Delik 6, kıyı, Delik 7",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-zemin-gecis/karsilastirma-yakin.jpg",
+      "not": "Deneme, Kemal onaylamadı. Adres yoksa Fener bugünkü gibi; Stadyum'a dokunulmadı. Yalnız görüntü: topun yuvarlandığı pist ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Tek zemin tablosu (9 Aralık; kaygan sert zeminler, önce ve sonra)",
+      "baslik": "Stadyum 8 · köprü (beton): topun izi önce ve sonra",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/surtunme/stadyum-08.png",
+      "not": "Öneri, Kemal onaylamadı. Aynı vuruşun yukarıdan izi: kesik kiremit önce (sert zemin 0,4), düz lacivert sonra (0,65). Oyunun fizik koduyla bilgisayarda çizildi; gerçek telefonda denenmedi. Değerler DENEME."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Tek zemin tablosu (9 Aralık; kaygan sert zeminler, önce ve sonra)",
+      "baslik": "Stadyum 13 · soyunma odası (karo): topun izi önce ve sonra",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/surtunme/stadyum-13.png",
+      "not": "Öneri, Kemal onaylamadı. Aynı vuruşun yukarıdan izi: kesik kiremit önce (sert zemin 0,4), düz lacivert sonra (0,65). Oyunun fizik koduyla bilgisayarda çizildi; gerçek telefonda denenmedi. Değerler DENEME."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Tek zemin tablosu (9 Aralık; kaygan sert zeminler, önce ve sonra)",
+      "baslik": "Fener 6 · burnun ucu (kaya): topun izi önce ve sonra",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/surtunme/fener-06.png",
+      "not": "Öneri, Kemal onaylamadı. Aynı vuruşun yukarıdan izi: kesik kiremit önce (sert zemin 0,4), düz lacivert sonra (0,65). Oyunun fizik koduyla bilgisayarda çizildi; gerçek telefonda denenmedi. Değerler DENEME."
     }
   ]
 }

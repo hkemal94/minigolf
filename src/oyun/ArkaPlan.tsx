@@ -4,8 +4,6 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { meshoptBagla } from '../sahne/meshopt';
 import { CanvasTexture, Mesh, MeshLambertMaterial, SRGBColorSpace, type Object3D } from 'three';
 import { ARKA_PLAN } from './ayarlar';
-import { DENEME } from './gorunumDenemesi';
-import { araziMalzemesi, araziyiYumusat } from './zeminGecisi';
 
 // OYNANABİLİR PROTOTİP · arka plan (Kemal, 19 Kasım 2026). Stadın çevresi KKM haritasının 3B parçalarından, gerçek yerinde
 // (scripts/arka-plani-uret.mjs). Renkler köşe renklerinde, uzaklık pusu dahil; doku yok, ışık hesabı en ucuz hâliyle.
@@ -44,16 +42,11 @@ export function ArkaPlan({ dusuk }: { dusuk: () => boolean }) {
   const { sahne, ayrinti } = useMemo(() => {
     const kopya = gltf.scene.clone(true);
     const malzeme = new MeshLambertMaterial({ vertexColors: true, flatShading: true });
-    // ?zemin=gecis (görünüm denemesi): arazi yumuşak, renkleri geçişli (src/oyun/zeminGecisi.ts); evler ve ağaçlar aynı.
-    const arazi = DENEME.zemin ? araziMalzemesi() : null;
     const ayrinti: Object3D[] = [];
     kopya.traverse((o: Object3D) => {
       if (o.name === 'yapi' || o.name === 'bitki') ayrinti.push(o);
       if (!(o instanceof Mesh)) return;
-      if (arazi && o.name === 'zemin') {
-        o.geometry = araziyiYumusat(o.geometry, o.scale.x);
-        o.material = arazi;
-      } else o.material = malzeme;
+      o.material = malzeme;
       o.castShadow = false;
       o.receiveShadow = false;
       o.userData.engelDegil = true;

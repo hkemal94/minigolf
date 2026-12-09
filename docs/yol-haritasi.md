@@ -22,6 +22,33 @@ aynı nişanla gösterge, renk körlüğü modu açık ve kapalı. **Denenmedi:*
 **Kemal'e not:** Turlar'daki Fener kartında "Taslak tur · par DENEME", "18 deliğin hepsi taslak" ve tur sonundaki "Taslak tur: pul ve yıldız kaydı yok"
 yazıları duruyor (bu işin kapsamında değildi); kalksın mı?
 
+## Tek zemin tablosu: buz gibi kayan yerler düzeldi (9 Aralık 2026; öneri, `ajans/surtunme-tablosu`)
+
+Kemal (oynadıktan sonra): "bazı delikler sanki buz üstünde". Her delikte her zeminin yavaşlaması fizikle ölçüldü; kaygan olanlar sert
+zeminlerdi (beton, karo, kaya, taş 0,4 m/s²; çim 0,65): top aynı vuruşla çimin 1,6 katı gidiyordu. Kaygan bulunanlar: **Stadyum 6
+(basamak), 7, 8, 12, 13, 14, 15, 16; Fener 6, 7, 14, 15, 16, 18**. **Oyunda:** bütün zeminler tek tabloda (`src/oyun/zeminler.ts`), iki
+turun delikleri yalnız oradan okur; sert zeminler çim kadar (0,65; DENEME). Çim, toprak, kum, kuru ot aynı; delikler değişmedi.
+Tablo, önce / sonra, topun izi: `plan/surtunme-olcumu-09-12.md`; görüntüler `docs/galeri/surtunme/`. **Denendi:** `npm run build`
+temiz; ölçüm ve par denetimi oyunun fizik koduyla bilgisayarda (36 deliğin hepsi önce ve sonra par içinde). **Denenmedi:** gerçek
+telefonda; parmağın kusuruyla ortalama vuruş; dokunmatik botlar. **Kemal'den:** sert zeminin hızı; karo (9 Aralık'ta "böyle kalsın"
+denmişti); Fener'in %10'luk toprak yokuşlarında top dengede (3, 8, 17); iki toprak mı tek toprak mı (belge 7. bölüm).
+**Sona kalan:** Fener 16'da merdivenden iniş biraz uzadı (ortanca 8,9 → 10,3 sn); 8 ve 17'de gücü yetmeyen top yokuşta kalıyor (soru).
+
+## Kamera ve görüş: topa dönüş, "Topa dön", engelin arkasındaki top (9 Aralık 2026; öneri, `ajans/kamera-ve-gorus`)
+
+Kemal telefonda oynadı (9 Aralık): "top tepelerin ve binaların arkasında kalınca görünmüyor", "kamera topu ortalamıyor". Belge 2. bölüm sonu.
+- **Top durunca kamera kendiliğinden topa döner** (yumuşak). Stadyum: kamera topu zaten izliyordu; oyuncu çok uzaklaştırdıysa ya da yere
+  yatırdıysa yakınlık ve eğim geri gelir. Fener: kamera topa gelir, uzaklığı ve yerden açısı sınıra getirilir; top bir tepenin ya da
+  binanın arkasındaysa kamera biraz yükselir. Oyuncu kamerayı eliyle oynatınca dönüş bırakılır.
+- **"Topa dön" düğmesi** her an: Stadyum'da "Deliğe bak"ın solunda, Fener'de alt şeritte (vizör simgeli yuvarlak düğme; yazısı ekran okuyucu için).
+- **Engelin arkasındaki top:** Fener'de de arazi, duvarlar, fener, kaya ve bitkiler topun çevresinde şeffaflaşır (Stadyum'daki gibi); iki turda
+  da topun silüeti (beyaz daire, lacivert dış hat) engelin önünde çizilir.
+Değerler DENEME (`ayarlar.ts` → `GORUS`). Delik, fizik, renk paleti değişmedi. Görüntüler `docs/ekranlar/kamera-gorus/` (galeride).
+**Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844): Stadyum 1 ve Fener 1 başta, ortada, deliğe yakın; Fener 2'de
+duvarın arkası (önce / sonra); Stadyum 7'de tribünün arkası; Fener'in 18 deliğinde birer iki vuruşla hızlı tarama; "Topa dön" Fener turunda.
+**Denenmedi:** gerçek telefonda (akıcılık, parmakla); Stadyum'un 18 deliği tek tek taranmadı (1 ve 7'ye bakıldı); oyun botları baştan sona koşmadı.
+**Kemal'den:** dönüşün hızı ve kameranın topa uzaklığı uygun mu (DENEME).
+
 ## Vuruş göstergesi: üç seçenek (9 Aralık 2026; deneme, `ajans/vurus-gostergesi`; Kemal seçenek 1'i seçti, yukarıda)
 
 Kemal (9 Aralık): ince kırmızı çizgi beğenilmedi, topun ne kadar gideceği anlaşılmıyor. **Yalnız adresle**, oyun adres eki olmadan eskisi gibi:
@@ -48,18 +75,17 @@ Kemal'in 9 Aralık kararları (aday listesinden sonra). Belge 5.1.2.
 **Denendi:** `npm run build` temiz; ses dosyalarının süre ve seviyesi ölçüldü. **Denenmedi:** hiçbir ses kulakla dinlenmedi; telefonda
 denenmedi; yuvarlanma sesinin hıza ve zemine göre değişimi ve kodla üretilen menü tıkı yalnız kodda. **Kemal'den:** telefonda dinleyip beğenmediğini söylemek.
 
-## Zemin geçiş denemesi (9 Aralık 2026; öneri, `ajans/zemin-gecis-denemesi`; 16 Aralık görünüm kararı için)
+## Zemin geçiş denemesi Fener'e taşındı (9 Aralık 2026; öneri, `ajans/zemin-fener`; 16 Aralık görünüm kararı için)
 
-Kemal Merkez Meydanı'nın resimli harita denemesinde zemini beğendi ("taş, toprak ve çimen kesik geometrik çizgilerle ayrılmıyor, geçişli").
-**Yalnız adresle:** `?gorunum=yeni&zemin=gecis` (`zemin=gecis` tek başına da açılır). Stadyum'da çim ile toprak, çimin açık ve koyu şeritleri
-gürültüyle titreyen yumuşak geçişle birleşir; üstünde çok saydam toprak ve yeşil lekeler, küçük ton farkı, toprakta serpiştirilmiş noktalar,
-ince kâğıt dokusu. Stadın çevresindeki tepeler ve setler köşesiz, yuvarlak (arka plan). Adres yoksa oyun aynı. **Yalnız görüntü:** topun
-yuvarlandığı yüzey değişmedi (fizik dosyalarına dokunulmadı); tribün basamakları ve deliklerin kenarı bu yüzden aynı kaldı. Belge 3.4 sonu;
-görüntüler `docs/galeri/zemin-gecis/` (6. delik, aynı kameradan önce ve sonra). **Denendi:** `npm run build` temiz; telefon boyunda (390 × 844)
-bilgisayarda görüntüler. **Denenmedi:** gerçek telefonda akıcılık (zemin boyası biraz daha ağır); Fener ve Merkez önizlemeleri (bu deneme
-yalnız Stadyum'da); oyun botları koşturulmadı. **Kemal'den (16 Aralık):** geçişli zemin olsun mu; tepelerin yumuşaklığı yeterli mi.
-**Sona kalan:** 11. delikteki kum halkası kodla çiziliyor, kenarı hâlâ keskin; basamakları ve set kenarlarını topun yuvarlandığı yerde de
-yumuşatmak fiziği değiştirir (ayrı karar).
+Kemal: "Stadyum zeminleri zaten OKEYDİ, onlara dokunma. Yenilenmesi gereken DOĞA zeminleri: Fener tarafı." Önceki denemenin (#63) Stadyum'daki
+etkisi kaldırıldı: Stadyum adresli de adressiz de bugünkü gibi. **Yalnız adresle, doğrudan bir Fener deliği:**
+`https://hkemal94.github.io/minigolf/?fenerOnizleme=1&oyna=7&zemin=gecis` (oyna 1–18; alttaki düğmelerle öbür deliklere geçilir, deneme sürer).
+Kuru ot, toprak, maki, kaya, kıyı şeridi ve su kenarı keskin üçgenlerle değil, titrek yumuşak geçişle ayrılır; çok saydam lekeler, ince doku;
+yar ve sırtlar köşesiz (yumuşak rakım). Renkler aynı. Belge 3.4 sonu; görüntüler `docs/galeri/fener-zemin-gecis/`. **Yalnız görüntü:** pist ve fizik
+aynı (Fener'de arazi fiziğe girmez). **Denendi:** `npm run build` temiz; telefon boyunda (390 × 844) bilgisayarda görüntüler; Stadyum 6 adresli ve
+adressiz görüntü birebir aynı. **Denenmedi:** gerçek telefonda akıcılık (arazinin üçgeni yaklaşık iki katı); oyun botları koşturulmadı.
+**Kemal'den (16 Aralık):** Fener'in doğa zemini böyle mi olsun; kıyıdaki dar çakıl-kum şeridi kalsın mı. **Sona kalan:** Fener turu ana ekrandan
+açılınca deneme görünmez (yalnız adres); beğenilirse kalıcı yapılır.
 
 ## Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık 2026; öneri, `ajans/ayarlar-ve-erisilebilirlik`)
 

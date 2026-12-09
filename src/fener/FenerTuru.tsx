@@ -33,6 +33,8 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
   const [vuruslar, setVuruslar] = useState<number[]>(() => (devam ? [...devam.vuruslar] : FENER_HAZIR.map(() => 0)));
   const [yildiz, setYildiz] = useState<number[]>(() => (devam ? [...devam.yildizlar] : FENER_HAZIR.map(() => 0)));
   const [yeniden, setYeniden] = useState(0);
+  // "Topa dön" düğmesi (Kemal, 9 Aralık 2026): her basışta artar, sahne kamerayı topa döndürür.
+  const [topaDon, setTopaDon] = useState(0);
   const [bilgi, setBilgi] = useState<OyunBilgisi | null>(null);
   const [delikSonu, setDelikSonu] = useState(false);
   const kontrolRef = useRef<OrbitControls | null>(null);
@@ -89,7 +91,7 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
 
   return (
     <div className="fo-sayfa" data-deneme="fener-turu">
-      <FenerSahnesi gorunus="fener" sayac={0} oyna={no} yeniden={yeniden} bildir={setBilgi} kontrolRef={kontrolRef} />
+      <FenerSahnesi gorunus="fener" sayac={0} oyna={no} yeniden={yeniden} bildir={setBilgi} kontrolRef={kontrolRef} topaDon={topaDon} />
       {d && no !== null && (
         <div className="fo-ust-kutu">
           <header className="fo-ust">
@@ -119,6 +121,9 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
           </button>
           <button onClick={delikYeniden} data-deneme="yeniden">
             {m('oyna.yeniden')}
+          </button>
+          <button className="fo-topa-don" onClick={() => setTopaDon((n) => n + 1)} aria-label={m('oyna.topaDon')} title={m('oyna.topaDon')} data-deneme="topa-don">
+            <Simge ad="topaDon" boy={20} kalinlik={1.8} />
           </button>
         </nav>
       )}

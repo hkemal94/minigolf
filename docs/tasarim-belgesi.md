@@ -38,6 +38,12 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **9 Aralık, dördüncü (Kemal oynadı: "top sürtünmesi her bölümde aynı değil; bazı delikler sanki buz üstünde"; öneri,
+  `ajans/surtunme-tablosu`):** her delikte her zeminin yavaşlaması fizikle ölçüldü (`plan/surtunme-olcumu-09-12.md`). Kaygan olanlar sert
+  zeminler: beton, karo, kaya, taş 0,4 m/s² (çim 0,65; top aynı vuruşla çimin 1,6 katı gidiyordu): Stadyum 6, 7, 8, 12–16; Fener 6, 7,
+  14–16, 18. **Bütün zeminler tek tabloda** (`src/oyun/zeminler.ts`); iki turun delikleri yalnız oradan okur. Sert zeminler çim kadar
+  (0,65; DENEME); çim, saha toprağı (çimle aynı, Kemal 6 Aralık), patika toprağı (1,0, Kemal 9 Aralık), kum, kuru ot aynı. Delikler
+  değişmedi; bot her deliği önce ve sonra par içinde bitirdi. Sorular 7. bölümde ("Zemin tablosundan").
 - **9 Aralık, üçüncü (Kemal, Onay bekleyenler'den; 29 soru, "hepsi şimdi"): ayarlar, erişilebilirlik, vuruş sınırı.** Oyunda
   (öneri, `ajans/ayarlar-ve-erisilebilirlik`; 5.8): ses seviyesi ilk açılışta **orta** (50), ortam sesi **daha kısık** (%20, DENEME);
   nişan oku sekmeyi **yalnız kolay modda** gösterir; tribünde **tam güçte top koltukların üstünden aşar** (eşik DENEME); **ayrı duraklat
@@ -359,6 +365,16 @@ karakteri, adı, yüzü yok.
   düşünce kısa bir kutlama (bayrak dalgalanır); par ve yıldız 3.3'te.
 - **Tur sonu:** 18 deliğin vuruşları; "kaybettin" yok.
 
+**Kamera ve görüş (Kemal, 9 Aralık 2026; öneri, `ajans/kamera-ve-gorus`; değerler DENEME, `ayarlar.ts` → `GORUS`):**
+- Top durduktan sonra, bir sonraki vuruştan önce kamera kendiliğinden ve yumuşakça topa döner. Stadyum'da kamera topu zaten
+  izler; oyuncu çok uzaklaştırdıysa (en az 120) ya da yere yatırdıysa (en az 38°) geri gelir. Fener'de kamera topa gelir, topa
+  uzaklığı 1,8–4,5 m'ye, yerden açısı en az 30°'ye getirilir; top tepe ya da binanın arkasındaysa açı 62°'ye kadar yükselir.
+  Oyuncu kamerayı eliyle oynatınca dönüş bırakılır; telefonda "hareketi azalt" açıksa dönüş anında olur.
+- Ekranda her an "Topa dön" düğmesi (vizör simgeli, yuvarlak, krem üstüne lacivert): kamera topa ve başlangıç bakışına döner
+  (Stadyum: başlangıç yakınlığı ve eğimi, yön aynı; Fener: deliğin başındaki uzaklık ve açı).
+- Engelin arkasındaki top: Stadyum'daki şeffaf pencere (6.4) Fener'de de var (arazi, duvarlar, fener, kaya, bitki); iki turda da
+  topun silüeti (beyaz daire, lacivert dış hat, en az 7 piksel) engelin önünde çizilir.
+
 **Vuruş göstergesi (Kemal, 9 Aralık 2026: ince kırmızı çizgi beğenilmedi; üç seçenek denendi, karar: "seçenek 1 kalıcı olsun"):** kalın, güçle
 dolan ve renk değiştiren ok (yeşil → sarı → kiremit; arkada en çok güçteki boy soluk), adres eki olmadan her delikte; Stadyum ve Fener turunda aynı.
 Topun yanında "yaklaşık X m": topun duracağı yere uzaklık, oyunun kendi fiziğiyle hesaplanır (kolay moddaki gibi, sekmeler dahil; hareketli engeller
@@ -595,7 +611,7 @@ arazi pistin altında düzlenir. Ad yok; "yer" yalnız yeri anlatır.
 | 8 · yamaç patikası | toprak patika: yokuş (güç yetmezse top geri yuvarlanır, başlangıcın arka kenarında durur), üstte sağa kıvrım; kıvrımın dış kenarı kuru ot şeridi (yavaşlatır); düzlükten sonra delik | yokuş 6 m'de 0,6 m (%10); kıvrım 2,5 × 2,5 m, kuru ot şeridi 0,6 m; son düzlük ≈ 4 m | 4 · zor | tek vuruşta yok; kıvrıma çıkan top ikinci vuruşta girer (67 farklı atış) |
 | 14 · galeri | halka pist: içte fener odasının camı, dışta korkuluk; dikmelerin arasından geçen top dışarı; delik halkanın öbür yanında, başlangıçtan görünmez | korkuluk yarıçapı 3,0 m, cam 1,86 m (modelden), 48 dikme (kalınlık 3,2 cm; modelde sayılmadı); döşeme taş kadar hızlı | 4 · zor | ilk vuruş deliğin yanına gidebiliyor (173°), oradan ikinci vuruşta giren 462 atış |
 
-Yüzeyler (DENEME; 3.2 yüzey tablosu): kaya ve galeri döşemesi betonun hızında (yavaşlama 0,4 m/s²), toprak Stadyum'daki gibi (0,55), kuru ot
+Yüzeyler (DENEME; 3.2 yüzey tablosu; **9 Aralık'tan beri değerler `src/oyun/zeminler.ts`'te, 6.4 "Tek zemin tablosu"**): kaya ve galeri döşemesi betonun hızında (yavaşlama 0,4 m/s²; 9 Aralık: 0,65), toprak Stadyum'daki gibi (0,55; 9 Aralık: 1,0), kuru ot
 1,6 (uzun çim gibi; kumdan az). Pistin kenarı Stadyum'daki ince kiremit bordür (8 cm). Galerideki dikmelerin fizikteki yeri modeldeki
 dikmelerle birebir değil (modelde sayılmadı); delik yapılırken eşlenir.
 
@@ -826,19 +842,22 @@ verecek): oyun fazla pikselli ve köşeli; Fener'de yerin altı görünüyor; to
   ≈ 160 bin üçgen; Fener genel 290 çağrı, ≈ 131 bin → ≈ 195 bin üçgen; Stadyum 5 değişmedi. Gerçek telefonda akıcılık denenmedi.
 - Görüntüler `galeri/gorunum-denemesi/` (karşılaştırma: `karsilastirma-fener7.png`, `karsilastirma-palet.png`, `yeralti-once-sonra.png`).
 
-**Zemin geçiş denemesi (9 Aralık 2026; öneri, `ajans/zemin-gecis-denemesi`; 16 Aralık görünüm kararı için, karar Kemal'in).** Kemal Merkez
-Meydanı'nın resimli harita denemesinde yalnız zemini beğendi: "taş, toprak ve çimen kesik geometrik çizgilerle ayrılmıyor, geçişli". Oradaki
-teknik 3B'ye uyarlandı; yalnız adresle: `?gorunum=yeni&zemin=gecis` (`src/oyun/zeminGecisi.ts`, değerler tek yerde, DENEME).
-- *Stadın zemini:* çim, açık şerit ve toprak ayrı keskin yüzeyler değil, aynı yerde iki kat (toprak taban, üstünde yarı saydam çim). Hangisinin
-  nerede olduğu yukarıdan çizilmiş yumuşatılmış bir haritadan okunur; kenar büyük ve küçük gürültüyle titrer (≈ 0,9 m geçiş). Üstünde çok
-  saydam büyük toprak ve yeşil lekeler, küçük ton farkı, toprakta serpiştirilmiş noktalar, ince kâğıt dokusu (uzakta titremesin diye söner).
-  Renk ailesi aynı (sıcak Ege paleti ve modelin renkleri); çimin esintisi sürer.
-- *Stadın çevresi (arka plan):* tepeler pürüzsüz gölgelenir, keskin sırt ve set kenarları birkaç tur yumuşatılır (bir köşe en çok 1,2 m kayar;
-  stadın terasıyla birleşen kenar yerinde kalır), renkler komşu yüzlerle yarı yarıya karışır.
-- *Fizik değişmedi:* topun yuvarlandığı yüzey, basamaklar, deliklerin kenarı aynı. 6. delikte görünen geçiş çim ile toprağın sınırıyla birebir
-  değil, ama ikisinin hızı aynı (Kemal, 6 Aralık), oyun farkı yok. Basamak ve setleri oyun alanında da yumuşatmak fiziği değiştirir; ayrı karar.
-- Görüntüler `galeri/zemin-gecis/` (Stadyum 6; karşılaştırma `karsilastirma-delik6.jpg`, `karsilastirma-yakin.jpg`, `karsilastirma-cevre.jpg`).
-  *Denenmedi:* gerçek telefon; Fener ve Merkez önizlemeleri; 11. deliğin kum halkası (kodla çiziliyor, keskin kaldı).
+**Zemin geçiş denemesi (9 Aralık 2026; öneri; 16 Aralık görünüm kararı için, karar Kemal'in).** Kemal Merkez Meydanı'nın resimli harita
+denemesinde yalnız zemini beğendi ("taş, toprak ve çimen kesik geometrik çizgilerle ayrılmıyor, geçişli"). İlk deneme (`ajans/zemin-gecis-denemesi`)
+Stadyum'a uygulanmıştı; Kemal (9 Aralık): "Stadyum zeminleri zaten OKEYDİ, onlara dokunma. Yenilenmesi gereken DOĞA zeminleri: Fener tarafı."
+Stadyum'daki etkisi kaldırıldı (`ajans/zemin-fener`; Stadyum adresli de adressiz de bugünkü gibi), deneme Fener'e taşındı. Yalnız adresle, doğrudan
+bir delik: `?fenerOnizleme=1&oyna=7&zemin=gecis` (oyna 1–18; değerler tek yerde, `src/fener/zeminGecisi.ts`, DENEME).
+- *Doğa zemini:* kuru ot, toprak, maki, kaya ve kıyı şeridi ayrı keskin üçgenler değil; her noktada her türün payı var, paylar yumuşak geçer, sınır
+  gürültüyle titrer. Üstünde çok saydam toprak ve yeşil lekeler, küçük ton farkı, toprakta serpiştirilmiş noktalar, ince kâğıt dokusu. Su kenarında
+  kaya ıslak (koyu), suyun değdiği yerde ince açık çizgi; deniz seviyesinin hemen üstünde dar bir çakıl-kum şeridi (öneri; künyede "çıplak kayalık"
+  yazıyor, şerit istenmezse kalkar). Renkler aynı (sıcak Ege paleti).
+- *Yumuşak rakım:* arazinin yüksekliği 3 m çevresinin ortalamasına doğru çekilir (bir nokta en çok 0,9 m kayar), ızgara 3 m yerine 1,5 m, gölge
+  pürüzsüz: yar, sırt ve düzlüklerin kenarı köşesiz. Pistlerin, taş setlerin ve fenerin avlusunun altı ile 1,5 m payı olduğu gibi kalır (ölçüldü:
+  pistlerin altında fark yok). Bitki ve kayalar bugünkü yerlerinde, yalnız yeni yüksekliğe oturur.
+- *Fizik değişmedi:* Fener'de top yalnız pistin üstünde yuvarlanır; arazi fiziğe ve dokunmaya girmez. Pistin kendisi (basamak, kenar) aynı.
+- *Yük:* Fener genel görünüş ≈ 131 bin → ≈ 246 bin üçgen, 7. delik ≈ 98 bin → ≈ 212 bin (çizim sayısı aynı); bilgisayarda ölçüldü.
+- Görüntüler `galeri/fener-zemin-gecis/` (6. ve 7. delik aynı kameradan, kıyı görünüşü, yakın plan). Stadyum denemesinin görüntüleri
+  `galeri/eski/zemin-gecis-stadyum/`. *Denenmedi:* gerçek telefonda akıcılık; Fener turu ana ekrandan (Turlar) açılınca adres yok, deneme görünmez.
 
 ### 3.5 Üçüncü tur: Merkez Meydanı ve çarşı (plan, taslak)
 
@@ -1799,7 +1818,7 @@ Sıra: 3 (kale), 1 (orta yuvarlak), 7 (tribün sıraları).
 | Güç eğrisi (üs) | 1,5 | kısa vuruş daha ince ayarlanır |
 | Topa dokunma payı | 44 piksel | |
 | Çimde yavaşlama | ~~0,55~~ **0,65 m/s²** (6 Aralık; Kemal: "çimde top çok gidiyor") | 6 Aralık: top aynı vuruşla ≈ %15 daha kısa yuvarlanır (6.4 "Çim yavaşladı"). Önceki değerin kaynağı: orta hızda golf yeşili: Stimpmeter topu 1,83 m/s ile bırakır, 10 fit (3,05 m) giderse 0,55 (İngilizce Vikipedi "Stimpmeter", 19 Kasım'da okundu); "10 fit" seçimi DENEME |
-| Betonda yavaşlama | 0,4 m/s² | kaynağı yok |
+| Betonda yavaşlama | ~~0,4~~ **0,65 m/s²** (9 Aralık; çim kadar) | kaynağı yok; 9 Aralık'tan beri bütün zeminler tek tabloda (`src/oyun/zeminler.ts`; 6.4 "Tek zemin tablosu") |
 | Sekme: bordür · direk · huni ve koltuk · ağ | 0,72 · 0,6 · 0,5 · 0,1 | çarpmadan sonra kalan hız oranı; kaynağı yok |
 | Düşen topun zeminden sekmesi: çim · beton | 0,25 · 0,4 | kaynağı yok |
 | Delik: kenardan sekme · tabandan sekme · derinlik | 0,3 · 0,15 · 0,1016 m | derinlik golf kuralındaki en az 4 inç; bu oturumda kaynaktan okunmadı |
@@ -2073,8 +2092,8 @@ DENEME değerleri (Kemal onaylamadı):
 | Ne | Değer | Not |
 |---|---|---|
 | Par: delik 2 · 4 · 5 · 6 · 8 · 9 · 14 | 3 · 4 · 2 · 3 · 4 · 2 · 4 | aynı kural, zorluk kelimesinden (kolay 2, orta 3, zor 4; 3.3); belge: "kalan deliklerin par'ı Kemal'e sorulur". Ekranda "deneme" yazar (`PUAN.parZorluk`) |
-| Toprakta yavaşlama (6, 9) | 0,65 m/s² | çimle aynı (Kemal 6 Aralık: "çimle aynı olsun"; önce 0,55); kaynağı yok (`FIZIK.toprakYavaslama`) |
-| Karoda yavaşlama (14) | 0,4 m/s² | betonla aynı; kaynağı yok (`FIZIK.karoYavaslama`) |
+| Toprakta yavaşlama (6, 9) | 0,65 m/s² | çimle aynı (Kemal 6 Aralık: "çimle aynı olsun"; önce 0,55); kaynağı yok (`zeminler.ts` → saha toprağı) |
+| Karoda yavaşlama (14) | ~~0,4~~ **0,65 m/s²** (9 Aralık) | betonla aynı; kaynağı yok (`zeminler.ts` → karo) |
 | Tribün basamağı, duvarlar, taş duvar, köprü ayağı, duş bölmesinden sekme | 0,4 | 7. delikteki basamakla aynı (`FIZIK.betonZeminSekme`) |
 | Korkuluk direği ve bank ayağından sekme | 0,6 | kale direğiyle aynı (`FIZIK.direkSekme`) |
 | 14 · birikinti | top merkezi birikintiye girince dışarı | birikintinin çizilen biçimi (yatayda 1,25, derinlikte 0,85 katı basık daire) |
@@ -2108,7 +2127,7 @@ listesine girdi (`OYNANABILIR`: 1–11, 14); tur, delik listesi ve ana ekrandaki
 | Ne | Değer | Not |
 |---|---|---|
 | Par: delik 10 · 11 | 3 · 3 | aynı kural (orta → 3; `PUAN.parZorluk`); "deneme" işareti 1 Aralık'ta kalktı |
-| Kumda yavaşlama (11) | 2,5 m/s² | kaynağı yok; toprağın (0,55) birkaç katı, kum belirgin yavaşlatsın diye (`FIZIK.kumYavaslama`) |
+| Kumda yavaşlama (11) | 2,5 m/s² | kaynağı yok; toprağın (0,55) birkaç katı, kum belirgin yavaşlatsın diye (`zeminler.ts` → kum) |
 | Binanın duvarından ve kapıdan sekme (10) | 0,72 | kiremit kenarla aynı (`FIZIK.bordurSekme`) |
 | Sundurma direği ve ışık direğinden sekme | 0,6 | kale direğiyle aynı (`FIZIK.direkSekme`; 10 için Kemal'in 22 Kasım notundaki değer) |
 
@@ -2291,6 +2310,12 @@ değişmedi. Mini kale (2. delik) telefonda henüz denenmedi.
 - **Denenmedi:** gerçek telefon; botla tarayıcıda baştan sona oynanmadı (yalnız fizik hesabında). Ekranda görünen bir şey değişmedi,
   ekran görüntüsü yok.
 
+**Tek zemin tablosu (9 Aralık 2026; öneri, `ajans/surtunme-tablosu`; değerler DENEME).** Topun yuvarlandığı her zeminin yavaşlaması
+`src/oyun/zeminler.ts`'te: çim 0,65 · saha toprağı (Stadyum) çimle aynı · patika toprağı (Fener) 1,0 · beton, karo, taş, kaya 0,65 (önce
+0,4) · kum 2,5 · kuru ot 1,6 (m/s²). Kural: bilinçli kaygan zemin yok, hiçbir zemin çimden hızlı değil; sert zeminin farkı düşen topun
+sekmesinde. Eğimde aynı kural: eğimin payı (≈ 9,81 × eğim oranı) yavaşlamadan büyükse duran top kayar (Fener 16'nın basamakları bilerek
+öyle). Ölçüm, delik delik önce / sonra tablo, topun izi ve par denetimi: `plan/surtunme-olcumu-09-12.md`.
+
 ### 6.5 Öneri havuzu (19 Kasım raporundan)
 
 **Öneri** (Kemal onaylamadı; karara bağlananlar ayrıca yazılı). Dışarıdan gelen rapordaki fikirler. ✓ = prototipte (#7, ana dalda) var; "1. PR'da" =
@@ -2325,6 +2350,15 @@ kamera ve güç PR'ında geliyor.
 
 Kemal'in kararını bekleyenler.
 
+- **Zemin tablosundan** (9 Aralık; `plan/surtunme-olcumu-09-12.md`; önerilen ilk sırada):
+  1. **Sert zeminlerin hızı:** (a) çim kadar, 0,65 (bu öneri); (b) çimden biraz hızlı, 0,55 (top çimin ≈ 1,2 katı gider); (c) eskisi gibi
+     0,4 (çimin 1,6 katı).
+  2. **Karo:** 9 Aralık'ta "toprak ve karo şimdilik böyle kalsın" denmişti; "buz gibi" notuyla karo da 0,65'e çekildi. (a) böyle; (b) karo
+     0,4'e dönsün (13, 14, 15 yine kaygan).
+  3. **Fener'in %10'luk toprak yokuşları (3, 8, 17):** toprak 1,0 ile eğimin payı (≈ 0,98) neredeyse eşit: top yokuş aşağı yavaşlamıyor,
+     yokuş yukarıda gücü yetmezse yokuşta durup kalıyor (8 ve 17'nin planındaki "geri yuvarlanır" artık olmuyor). (a) böyle kalsın;
+     (b) yokuşlar biraz daha az eğik (ör. %7; deliğin biçimi değişir); (c) patika toprağı 0,8.
+  4. **İki toprak:** Stadyum'un toprağı çimle aynı, Fener'in patika toprağı 1,0. (a) böyle (iki satır); (b) tek toprak, her yerde 1,0.
 - ~~**Para modeli: reklam sıklığı ve reklamsız paketin fiyatı**~~ (6.3, 15 Kasım'dan "Sıklık ve fiyat [Kemal]") **Kapandı (Kemal,
   9 Aralık):** zorunlu reklam ve reklamsız paket yok; yalnız isteğe bağlı ödüllü reklam, AdMob, hedef yaş 13 ve üstü, web'de ödül
   reklamsız (6.3).

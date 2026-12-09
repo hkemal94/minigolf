@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 // İKONLAR (marka kiti sayfa 5, docs/marka/sayfalar/05-ikonlar.png): ince çizgi, yuvarlak uç, tek renk.
 // Kodla çizildi (24 × 24 ızgara); kitteki görsel gömülmedi. Renk dışarıdan (currentColor).
-// 12 kit ikonu + yardımcı üç ok (geri, ileri, geri al; aynı çizgi).
+// 12 kit ikonu + yardımcı üç ok (geri, ileri, geri al; aynı çizgi) ve "topa dön" (vizör içinde top; 9 Aralık 2026).
 
 export type SimgeAdi =
   | 'anaSayfa'
@@ -19,7 +19,8 @@ export type SimgeAdi =
   | 'harita'
   | 'geri'
   | 'ileri'
-  | 'geriAl';
+  | 'geriAl'
+  | 'topaDon';
 
 export const KIT_SIMGELERI: SimgeAdi[] = ['anaSayfa', 'ayarlar', 'oyna', 'turlar', 'pullar', 'bayrak', 'top', 'yildiz', 'kupa', 'kilit', 'duraklat', 'harita'];
 
@@ -152,6 +153,13 @@ const ICI: Record<SimgeAdi, ReactNode> = {
     <>
       <path d="M9.4 5.2L5 9.6l4.4 4.4" />
       <path d="M5.4 9.6h8.4a5.2 5.2 0 0 1 0 10.4H9" />
+    </>
+  ),
+  // Topa dön (9 Aralık 2026): vizörün dört köşesi, ortada top.
+  topaDon: (
+    <>
+      <path d="M4 8.6V4h4.6M15.4 4H20v4.6M20 15.4V20h-4.6M8.6 20H4v-4.6" />
+      <circle cx="12" cy="12" r="3.6" />
     </>
   ),
 };
