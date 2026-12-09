@@ -818,6 +818,20 @@ verecek): oyun fazla pikselli ve köşeli; Fener'de yerin altı görünüyor; to
   ≈ 160 bin üçgen; Fener genel 290 çağrı, ≈ 131 bin → ≈ 195 bin üçgen; Stadyum 5 değişmedi. Gerçek telefonda akıcılık denenmedi.
 - Görüntüler `galeri/gorunum-denemesi/` (karşılaştırma: `karsilastirma-fener7.png`, `karsilastirma-palet.png`, `yeralti-once-sonra.png`).
 
+**Zemin geçiş denemesi (9 Aralık 2026; öneri, `ajans/zemin-gecis-denemesi`; 16 Aralık görünüm kararı için, karar Kemal'in).** Kemal Merkez
+Meydanı'nın resimli harita denemesinde yalnız zemini beğendi: "taş, toprak ve çimen kesik geometrik çizgilerle ayrılmıyor, geçişli". Oradaki
+teknik 3B'ye uyarlandı; yalnız adresle: `?gorunum=yeni&zemin=gecis` (`src/oyun/zeminGecisi.ts`, değerler tek yerde, DENEME).
+- *Stadın zemini:* çim, açık şerit ve toprak ayrı keskin yüzeyler değil, aynı yerde iki kat (toprak taban, üstünde yarı saydam çim). Hangisinin
+  nerede olduğu yukarıdan çizilmiş yumuşatılmış bir haritadan okunur; kenar büyük ve küçük gürültüyle titrer (≈ 0,9 m geçiş). Üstünde çok
+  saydam büyük toprak ve yeşil lekeler, küçük ton farkı, toprakta serpiştirilmiş noktalar, ince kâğıt dokusu (uzakta titremesin diye söner).
+  Renk ailesi aynı (sıcak Ege paleti ve modelin renkleri); çimin esintisi sürer.
+- *Stadın çevresi (arka plan):* tepeler pürüzsüz gölgelenir, keskin sırt ve set kenarları birkaç tur yumuşatılır (bir köşe en çok 1,2 m kayar;
+  stadın terasıyla birleşen kenar yerinde kalır), renkler komşu yüzlerle yarı yarıya karışır.
+- *Fizik değişmedi:* topun yuvarlandığı yüzey, basamaklar, deliklerin kenarı aynı. 6. delikte görünen geçiş çim ile toprağın sınırıyla birebir
+  değil, ama ikisinin hızı aynı (Kemal, 6 Aralık), oyun farkı yok. Basamak ve setleri oyun alanında da yumuşatmak fiziği değiştirir; ayrı karar.
+- Görüntüler `galeri/zemin-gecis/` (Stadyum 6; karşılaştırma `karsilastirma-delik6.jpg`, `karsilastirma-yakin.jpg`, `karsilastirma-cevre.jpg`).
+  *Denenmedi:* gerçek telefon; Fener ve Merkez önizlemeleri; 11. deliğin kum halkası (kodla çiziliyor, keskin kaldı).
+
 ### 3.5 Üçüncü tur: Merkez Meydanı ve çarşı (plan, taslak)
 
 Turun adı [Kemal]; belgede "Merkez turu" diye anılır (çalışma adı, ekrana yazılmaz). Ekranda yer adı ve İngilizcesi [Kemal]. Kod kimliği
