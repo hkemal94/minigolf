@@ -14,7 +14,7 @@ import type { FenerDeligi } from './delikler';
 
 // FENER TURU · taslak deliklerin çizimi ve oynanışı (yalnız ?fenerOnizleme=1). Fizik Stadyum'unki (src/oyun/fizik.ts);
 // vuruş Stadyum'daki gibi: topa dokun, geri çek, bırak (güç çekme boyundan; VURUS). Tur, kayıt, pul yok.
-// 18'deki hareketli kanat Stadyum'un hareketli delikleri gibi: zaman top dursa da akar (src/oyun/Sahne.tsx).
+// 18'deki hareketli kanat ve 15'teki dönen kol Stadyum'un hareketli delikleri gibi: zaman top dursa da akar (src/oyun/Sahne.tsx).
 
 // Pistin görünüşü: dokusu ve rengi.
 const GORUNUS_DOKUSU: Partial<Record<Gorunus, { doku: DokuAdi; renk: string }>> = {
@@ -137,6 +137,7 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
           ))}
           <DelikBayragi d={d} />
           {d.kapak && <GecitKanadi d={d} dokular={dokular} />}
+          {d.kol && <DonenKol d={d} />}
         </group>
       ))}
     </group>
@@ -160,6 +161,33 @@ function GecitKanadi({ d, dokular }: { d: TaslakDelik; dokular: Dokular }) {
       <mesh position={[0, FENER_ISIK.kanatYukseklik / 2 + 0.03, 0]} material={malzeme} castShadow>
         <cylinderGeometry args={[0.035, 0.035, FENER_ISIK.kanatYukseklik + 0.06, 8]} />
       </mesh>
+    </group>
+  );
+}
+
+// 15 · Lambanın altındaki göbek ve dönen kol (minigolf parçası; demir rengi, kiremit uçlu). Açısını her karede fizikten okur.
+function DonenKol({ d }: { d: TaslakDelik }) {
+  const ref = useRef<Group>(null);
+  const k = d.kol!;
+  const { demir, uc } = useMemo(() => ({ demir: new MeshStandardMaterial({ color: '#3A3A3E', roughness: 0.55, metalness: 0.3 }), uc: new MeshStandardMaterial({ color: renk.kiremit, roughness: 0.6 }) }), []);
+  useFrame(() => {
+    if (ref.current) ref.current.rotation.y = -k.aci;
+  });
+  const boy = k.dis - k.ic;
+  return (
+    <group>
+      <mesh position={[0, k.gobekYukseklik / 2, 0]} material={demir} castShadow receiveShadow>
+        <cylinderGeometry args={[k.gobek, k.gobek, k.gobekYukseklik, 24]} />
+      </mesh>
+      <group ref={ref} rotation-y={-k.aci}>
+        <mesh position={[k.ic + boy / 2, k.yukseklik / 2, 0]} material={demir} castShadow receiveShadow>
+          <boxGeometry args={[boy, k.yukseklik, k.kalinlik]} />
+        </mesh>
+        {/* Kolun ucu kiremit: ucu ile cam arasındaki aralık görünsün. */}
+        <mesh position={[k.dis - 0.06, k.yukseklik / 2 + 0.001, 0]} material={uc}>
+          <boxGeometry args={[0.12, k.yukseklik + 0.004, k.kalinlik + 0.004]} />
+        </mesh>
+      </group>
     </group>
   );
 }
@@ -304,7 +332,7 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
       if (kk) {
         const a = Math.atan2(t.z, t.x) + kk.onde;
         camera.position.set(...dunyaya(d, kk.uzaklik * Math.cos(a), t.y + kk.yukari, kk.uzaklik * Math.sin(a)));
-        kontrol.current?.target.copy(topDunya().add(new Vector3(0, -0.6, 0)));
+        kontrol.current?.target.copy(kuleHedefi());
       } else {
         const fark = topDunya().sub(once);
         kontrol.current?.target.add(fark);
@@ -397,6 +425,24 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [durum, size, camera, gl]);
 
+  // 16, 11 ve 15: kamera kulenin dışında, topun açısıyla kulenin çevresinde döner (16: topla iner, kulenin kameraya bakan yarısı kesilir;
+  // 15: camın dışından, saydam camın ardından odaya bakar).
+  // Kule kamerasının baktığı yer: topun biraz altı; merkeze verilirse kulenin eksenine doğru kayar.
+  const kuleHedefi = () => {
+    const t = durum.top;
+    const f = 1 - (d.kuleKamerasi?.merkeze ?? 0);
+    return new Vector3(...dunyaya(d, t.x * f, t.y - 0.6, t.z * f));
+  };
+  const kuleKamerasi = (k: OrbitControls, dt: number) => {
+    const t = durum.top;
+    const kk = d.kuleKamerasi!;
+    const a = Math.atan2(t.z, t.x) + kk.onde;
+    const hedefKamera = new Vector3(...dunyaya(d, kk.uzaklik * Math.cos(a), t.y + kk.yukari, kk.uzaklik * Math.sin(a)));
+    const oran = 1 - Math.exp(-3 * Math.min(dt, 0.1));
+    camera.position.lerp(hedefKamera, oran);
+    k.target.lerp(kuleHedefi(), oran);
+  };
+
   useFrame((_, dt) => {
     const t = durum.top;
     const onceDunya = topDunya();
@@ -409,13 +455,15 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
         bilgi();
       }
     } else if (d.dunya.hareketli && !durum.bitti) {
-      // Hareketli engel (18): zaman top dursa da akar; duran topa çarpan kanat onu yola çıkarır (vuruş sayılmaz).
+      // Hareketli engel (15, 18): zaman top dursa da akar; duran topa çarpan kol ya da kanat onu yola çıkarır (vuruş sayılmaz).
       const dunya = d.dunya;
       const durmustu = t.duruyor;
       durum.birikim += Math.min(dt, 0.05);
+      // Deneme kancası (?bot=1) saati durdurunca top da bekler (bot vuruşu zamanla birlikte __fenerIleri ile ilerletir).
+      if (durum.saatDurdu) durum.birikim = 0;
       while (durum.birikim >= FIZIK.adim) {
         durum.birikim -= FIZIK.adim;
-        if (!durum.saatDurdu) zamaniIlerlet(dunya);
+        zamaniIlerlet(dunya);
         if (t.disarida) continue;
         if (t.duruyor) hareketliItme(t, dunya);
         if (t.duruyor) continue;
@@ -431,7 +479,8 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
         bilgi();
       }
       const k = kontrol.current;
-      if (k && !t.disarida && !t.duruyor) {
+      if (k && !t.disarida && !t.duruyor && d.kuleKamerasi) kuleKamerasi(k, dt);
+      else if (k && !t.disarida && !t.duruyor) {
         const fark = topDunya().sub(onceDunya);
         k.target.add(fark);
         camera.position.add(fark);
@@ -451,15 +500,8 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
       }
       // Kamera topu izler: hedef ve kamera topla birlikte kayar.
       const k = kontrol.current;
-      if (k && !t.disarida && d.kuleKamerasi) {
-        // 16 ve 11: kamera kulenin dışında, topun açısıyla kulenin çevresinde döner (16: topla iner, kulenin kameraya bakan yarısı kesilir).
-        const kk = d.kuleKamerasi;
-        const a = Math.atan2(t.z, t.x) + kk.onde;
-        const hedefKamera = new Vector3(...dunyaya(d, kk.uzaklik * Math.cos(a), t.y + kk.yukari, kk.uzaklik * Math.sin(a)));
-        const oran = 1 - Math.exp(-3 * Math.min(dt, 0.1));
-        camera.position.lerp(hedefKamera, oran);
-        k.target.lerp(topDunya().add(new Vector3(0, -0.6, 0)), oran);
-      } else if (k && !t.disarida) {
+      if (k && !t.disarida && d.kuleKamerasi) kuleKamerasi(k, dt);
+      else if (k && !t.disarida) {
         const simdi = topDunya();
         const fark = simdi.clone().sub(onceDunya);
         k.target.add(fark);

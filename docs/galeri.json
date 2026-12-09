@@ -33,6 +33,42 @@
   "gorseller": [
     {
       "bolum": "fener",
+      "grup": "Adım 8: 15 oynanabilir taslak (9 Aralık; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Delik 15 · fener odası: başlangıç (halka pist lambanın altındaki göbeğin çevresinde; sağda kısa yolu kapatan kiremit kenar, solda dönen kol ışıkla birlikte ileri gidiyor; odanın kameraya bakan yarısı kesitle açık)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-oyna/fener-oyna-38-delik-15-baslangic.jpg",
+      "not": "Oynanabilir taslak; ölçü, par, zorluk ve kolun dönüşü DENEME. Ad yok. Fizik Stadyum'unki. Tek bayrak, deliğin içinde. Bot fareyle oynadı (topa dokun, geri çek, bırak); kolun saati deneme kancasıyla durduruldu, zaman vuruşla birlikte ileri sarıldı. Tarayıcıda 390 × 844; gerçek telefonda denenmedi. Lambanın kaidesi modelde yok; lambanın altındaki koyu daire kolun göbeği (minigolf parçası)."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Adım 8: 15 oynanabilir taslak (9 Aralık; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Delik 15 · ilk vuruştan sonra: top kolun ardından halkayı dolandı, deliğin yanında durdu (kol solda, geri dönüyor)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-oyna/fener-oyna-40-delik-15-kolu-gecti.jpg",
+      "not": "Oynanabilir taslak; ölçü, par, zorluk ve kolun dönüşü DENEME. Ad yok. Fizik Stadyum'unki. Tek bayrak, deliğin içinde. Bot fareyle oynadı (topa dokun, geri çek, bırak); kolun saati deneme kancasıyla durduruldu, zaman vuruşla birlikte ileri sarıldı. Tarayıcıda 390 × 844; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Adım 8: 15 oynanabilir taslak (9 Aralık; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Delik 15 · delikte: 2 vuruş, 3 yıldız (bot; ilk vuruş kol ileri giderken onun ardından deliğin yanına, ikincisi deliğe)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-oyna/fener-oyna-39-delik-15-delikte.jpg",
+      "not": "Oynanabilir taslak; ölçü, par, zorluk ve kolun dönüşü DENEME. Ad yok. Fizik Stadyum'unki. Tek bayrak, deliğin içinde. Bot fareyle oynadı (topa dokun, geri çek, bırak); kolun saati deneme kancasıyla durduruldu, zaman vuruşla birlikte ileri sarıldı. Tarayıcıda 390 × 844; gerçek telefonda denenmedi. Bot nişanı kusursuz; insan için kolun zamanlaması daha zor."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Adım 8: 15 oynanabilir taslak (9 Aralık; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Turlar · Fener kartı: 17 / 18 hazır (1–16, 18), \"Yakında: 17\"",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ana-ekran-fener-turlar-15-390x844.png",
+      "not": "Taslak tur; par DENEME. Bot: ana ekran → Turlar → Fener. Tarayıcıda 390 × 844; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
       "grup": "Adım 7: 11 oynanabilir taslak (9 Aralık; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
       "baslik": "Delik 11 · kulenin çevresi: başlangıç (pist kulenin sekizgen kaidesinin dibinden kuzeye dolanır, dışa doğru %4 eğik; delik kulenin ardında, görünmez)",
       "tarih": "2026-12-09",

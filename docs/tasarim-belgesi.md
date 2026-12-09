@@ -713,6 +713,35 @@ vuruşlarla sınırlandı (insan oynayışına yakın olsun): ilk vuruş dış k
 kancasıyla ileri sarıldı. Görüntüler `galeri/fener-oyna/` 35–37; Turlar'daki kart `ekranlar/ana-ekran-fener-turlar-11-390x844.png`.
 *Denenmedi:* gerçek telefon; eğimin elde nasıl hissettirdiği (yalnız hesapla ve botla bakıldı). *Açık soru:* 7. bölüm, "11: yan eğim".
 
+**Adım 8 · 15 oynanabilir taslak (9 Aralık 2026; öneri, `ajans/fener-15`; Kemal onaylamadı).** Kems'in işi: kalan deliklerden sıradaki (15).
+Kroki plandaki gibi (`galeri/fener-plan/delik-15.svg`), ölçüler kroki ölçeğinden ve fenerin modelinden. `?fenerOnizleme=1` → "Oyna: 15" (ya da
+`&oyna=15`). Kod `src/fener/deliklerTaslak.ts` (`delik15`; ölçüler `DELIK_15`). Fizik ayarlarına dokunulmadı; yeni parça: lambanın altında dönen
+kol (göbeğin ekseninde döner, fizikte 18'deki kanat gibi hareketli kutu). Turun ilk hareketlisi. Turlar'daki taslak Fener kartı: dolu kutular
+1–16, 18; "Yakında: 17"; taslak turun par toplamı 52 (DENEME). Ekranda yeni yazı: 15'te ipucu "Kol geçince vur; topa dokun, geri çek, bırak"
+(İngilizcesi de eklendi). **Planın sorusu 1 (kolun hızı) cevaplanmadı; taslak önerilen (a) ile kuruldu** (7. bölüm); Kemal (b) ya da (c) derse
+yalnız kolun saati değişir.
+
+| Delik | Ne var (öneri) | Ölçü (DENEME) | Par · zorluk (DENEME) | Hesapla denenen (oyunun fiziğiyle) |
+|---|---|---|---|---|
+| 15 · fener odası | halka taş pist lambanın altındaki göbeğin çevresinde; dış kenarı camlı duvar (top camdan seker); başlangıçla deliğin arasındaki kısa yolu kiremit kenar kapatır, top halkayı uzun yoldan (üç çeyrek) dolanır; göbekten çıkan kol halkanın üst yarısını süpürür: fenerin ışığıyla birlikte ileri gider, yayın sonunda geri döner (8 sn'de bir gidip gelir); kolun ucuyla cam arasında dar aralık; delik kenarın öbür yanında. Eğim yok | camın köşeleri 1,75 m (16 köşe, yüzleri 1,716 m; modelden); göbek 0,55 m, 0,15 m yüksek; kol göbekten 1,6 m'ye, 0,12 m yüksek, 7 cm kalın; kolun ucuyla cam arasında ≈ 0,12 m; başlangıç ve delik eksenden 1,2 m; kolun yayı 180° (başlangıca ve deliğe 40° kala döner) | 3 · orta | 16 an × 360 yön × 25 güç = 144 000 ilk vuruşta 8'i girer (6 ayrı anda), dışarı yok. Kolsuz halkada aynı başlangıçtan kolun yayını aşan 1 336 vuruş var; kolla 16 anda denenince %11 (kol yayın başında, başlangıcın önündeyken) ile %39 (kol ileri giderken, yayın ortasında) arası yine geçiyor, öbürleri kola takılıp geride kalıyor. Top hiçbir anda kolla camın ya da göbeğin arasında sıkışmadı (40 sn'yi bulan vuruş yok). İkinci vuruş: ilk vuruşlardan duran toplardan halka boyunca seçilen 40 yerin 21'inden giren yol var (2 an × 120 yön × 25 güç); kolun yayını geçmiş her yerden var, başlangıcın çevresinden (155–240°) yok ya da çok az |
+
+*Yer:* fenerin tepesindeki camlı oda (fener odası), kulenin dibinden 18,2 m yukarıda (≈ 126 m; Adım 0'daki "≈ 125 m"). Modelden ölçüldü: odanın
+döşemesi camın altındaki kırmızı duvarın üstü (galerinin döşemesi 17,3 m); camlı duvar 16 köşeli, 18,2–20,6 m; çerçevenin dikmeleri camın üstünde
+(içeri ≤ 7 mm taşar; fizikte yok sayıldı); lamba odanın ortasında, döşemeden 0,2 m yukarıda başlar (18,4–20 m, tabanı 0,70 m yarıçaplı). Açılar
+krokiden: krokinin kuzeyi yukarıdan 20° sola, açılar buraya +20° ile geçti; kenar 155°'de, başlangıç 200°'de, delik 100°'de (doğudan güneye doğru).
+Modelde odanın camlı bölümü içi dolu bir blok: tabanı odanın döşemesiyle aynı yükseklikte olduğu için pistin taşı 3 mm üstünde çizilir. Oynarken
+fener odasının kameraya bakan yarısı (cam, çerçeve, lamba, çatı) döşemenin üstünde kesilir (16'daki kesit gibi; modelin camı koyu ve saydam değil);
+kamera camın dışında, topla birlikte lambanın çevresinde döner (16 ve 11'deki kule kamerası; burada odanın ortasına doğru bakar). Arazi değişmedi.
+*Plandan fark:* krokide "lamba" bir kaide; modelde lambanın kaidesi yok, lamba döşemeden 0,2 m yukarıda durur. Kaide çizilmedi (modelde olmayan
+yapı çizilmez); lambanın altında yalnız kolun alçak göbeği var (minigolf parçası, lambanın altına sığar). Kol krokideki gibi "döner", ama tam tur
+dönemez: kısa yolu kapatan kenara çarpar. Bu yüzden halkanın üst yarısında (240°–60°) gidip gelir; ileri giderken ışıkla aynı yönde ve hızda
+döner, yayın ortasında ışıkla aynı yöne bakar (15 oynanırken ışığın saati kolunkidir).
+*Tarayıcıda (390 × 844):* bot deliği fareyle oynadı (topa dokun, geri çek, bırak). Kolun saati deneme kancasıyla (`?bot=1`) durduruldu, vuruşla
+birlikte ileri sarıldı (bot vuruşu hesaplarken kolun yerini bilsin; bu kanca için oyunda saat durunca top da bekler). İlk vuruş kol ileri giderken
+onun ardından halkayı dolanıp deliğin ≈ 0,3 m yanına, ikincisi deliğe (2 vuruş; bot nişanı kusursuz). Görüntüler `galeri/fener-oyna/` 38–40;
+Turlar'daki kart `ekranlar/ana-ekran-fener-turlar-15-390x844.png`. *Denenmedi:* gerçek telefon; kolu elle zamanlamanın zorluğu (yalnız hesapla ve
+botla bakıldı); telefonda kesitin akıcılığı.
+
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
 ### 4.1 Yer (künye)
@@ -2199,6 +2228,8 @@ Kemal'in kararını bekleyenler.
 - **Fener turu planından** (8 Aralık; 3.4 "Plan", `plan/fener-turu-plani.md`; önerilen ilk sırada):
   1. **15: fener odasındaki dönen kol hangi hızla dönsün?** (ilk sürümde sabit) (a) fenerin ışığıyla aynı turda (8 sn; 18'deki ışığı
      önceden öğretir); (b) kendi yavaş hızıyla (Stadyum 17'deki kol gibi); (c) bu turda sabit kalsın, hareketli yalnız 18.
+     9 Aralık: oynanabilir taslak (a) ile kuruldu (3.4 "Adım 8"): kol kısa yolu kapatan kenar yüzünden tam tur dönemez, halkanın üst yarısında
+     8 sn'de bir gidip gelir, ileri giderken ışıkla birlikte döner; cevap gelince yalnız kolun saati değişir.
   2. **7: kıyı kayalığındaki delik nasıl olsun?** (a) kısa yol ve uzun yol: girintinin ağzında dar kaya dili (risk) ya da kara yanından
      dolanmak (güvenli); (b) yalnız uzun yol, deniz bir yanda (6'ya yakın, daha sakin); (c) yalnız kaya dili (köprü gibi, daha zor).
      8 Aralık gece: oynanabilir taslak (a) ile kuruldu (3.4 "Adım 5"); cevap gelince değişir.

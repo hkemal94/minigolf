@@ -108,7 +108,7 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
             ) : bilgi?.no === no && bilgi.durum === 'disari' ? (
               <em>{m('oyna.disari', 1)}</em>
             ) : (
-              <em>{m(no === 18 ? 'fener.oyna.isikIpucu' : 'oyna.ipucu')}</em>
+              <em>{m(no === 18 ? 'fener.oyna.isikIpucu' : no === 15 ? 'fener.oyna.kolIpucu' : 'oyna.ipucu')}</em>
             )}
           </header>
         </div>
