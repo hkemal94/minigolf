@@ -5,6 +5,18 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Tek zemin tablosu: buz gibi kayan yerler düzeldi (9 Aralık 2026; öneri, `ajans/surtunme-tablosu`)
+
+Kemal (oynadıktan sonra): "bazı delikler sanki buz üstünde". Her delikte her zeminin yavaşlaması fizikle ölçüldü; kaygan olanlar sert
+zeminlerdi (beton, karo, kaya, taş 0,4 m/s²; çim 0,65): top aynı vuruşla çimin 1,6 katı gidiyordu. Kaygan bulunanlar: **Stadyum 6
+(basamak), 7, 8, 12, 13, 14, 15, 16; Fener 6, 7, 14, 15, 16, 18**. **Oyunda:** bütün zeminler tek tabloda (`src/oyun/zeminler.ts`), iki
+turun delikleri yalnız oradan okur; sert zeminler çim kadar (0,65; DENEME). Çim, toprak, kum, kuru ot aynı; delikler değişmedi.
+Tablo, önce / sonra, topun izi: `plan/surtunme-olcumu-09-12.md`; görüntüler `docs/galeri/surtunme/`. **Denendi:** `npm run build`
+temiz; ölçüm ve par denetimi oyunun fizik koduyla bilgisayarda (36 deliğin hepsi önce ve sonra par içinde). **Denenmedi:** gerçek
+telefonda; parmağın kusuruyla ortalama vuruş; dokunmatik botlar. **Kemal'den:** sert zeminin hızı; karo (9 Aralık'ta "böyle kalsın"
+denmişti); Fener'in %10'luk toprak yokuşlarında top dengede (3, 8, 17); iki toprak mı tek toprak mı (belge 7. bölüm).
+**Sona kalan:** Fener 16'da merdivenden iniş biraz uzadı (ortanca 8,9 → 10,3 sn); 8 ve 17'de gücü yetmeyen top yokuşta kalıyor (soru).
+
 ## Zemin geçiş denemesi (9 Aralık 2026; öneri, `ajans/zemin-gecis-denemesi`; 16 Aralık görünüm kararı için)
 
 Kemal Merkez Meydanı'nın resimli harita denemesinde zemini beğendi ("taş, toprak ve çimen kesik geometrik çizgilerle ayrılmıyor, geçişli").

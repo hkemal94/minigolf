@@ -10,22 +10,8 @@ export const FIZIK = {
   yercekimi: 9.81,
   // Hesap adımı (saniye). Top en hızlı hâlinde bir adımda yarıçapından az yol alır; duvardan geçemez.
   adim: 1 / 480,
-  // DENEME · Çimde yuvarlanan topun yavaşlaması (m/s²). Orta hızda bir golf yeşili: Stimpmeter topu
-  // 1,83 m/s ile bırakır, top 10 fit (3,05 m) giderse yavaşlama 1,83² / (2 × 3,05) = 0,55
-  // (İngilizce Vikipedi "Stimpmeter", 19 Kasım 2026'da okundu; "10 fit" seçimi DENEME).
-  // 6 Aralık 2026 (Kemal, telefon denemesi: "çimde top çok gidiyor", biraz yavaşlasın): 0,55 → 0,65; aynı
-  // vuruşta top çimde yaklaşık %15 daha kısa yuvarlanır (ölçüm %84,6; yuvarlanma yolu yavaşlamayla ters orantılı). DENEME.
-  cimYavaslama: 0.65,
-  // DENEME · Beton basamakta yavaşlama (m/s²); kaynağı yok.
-  betonYavaslama: 0.4,
-  // DENEME · Toprakta (6. delikte tribünün önü, 9. delikte koridor) ve duşun karosunda (14) yavaşlama (m/s²).
-  // Kaynağı yok: toprak çimle, karo betonla aynı alındı (29 Kasım 2026); hız farkı denemede.
-  // 6 Aralık 2026 (Kemal: "çimle aynı olsun"): çimle birlikte 0,55 → 0,65.
-  toprakYavaslama: 0.65,
-  karoYavaslama: 0.4,
-  // DENEME · 11. delikte ışık direğinin dibindeki kumda yavaşlama (m/s²); kaynağı yok (29 Kasım 2026). Kum topu
-  // belirgin yavaşlatsın, kumdan çıkmak daha çok güç istesin diye toprağın birkaç katı alındı; değer denemede.
-  kumYavaslama: 2.5,
+  // Zeminlerin yavaşlaması (çim, toprak, beton, karo, taş, kaya, kum, kuru ot) burada değil: src/oyun/zeminler.ts (tek tablo;
+  // 9 Aralık 2026).
   // DENEME · Sekme katsayıları (çarpmadan sonra kalan hızın oranı); kaynağı yok.
   bordurSekme: 0.72,
   direkSekme: 0.6,

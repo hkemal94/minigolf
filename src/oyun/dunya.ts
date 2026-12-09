@@ -39,6 +39,7 @@ import {
 import { FIZIK, GORUNTU, ZORLUK } from './ayarlar';
 import { duvar, kutu, rampa, silindir, type Dunya, type Kutu } from './fizik';
 import { hareketliKur, hareketliMi } from './hareketli';
+import { zeminSurtunme } from './zeminler';
 
 // OYNANABİLİR PROTOTİP · deliklerin fizik dünyası. Deliklerin yeri ve ölçüsü yeniden yazılmaz:
 // maketin verisinden (src/maket/ornekDelikler.ts) okunur; burada yalnız o veriden çarpılacak
@@ -63,8 +64,9 @@ export type OyunDeligi = {
   cerceve: { x0: number; x1: number; z0: number; z1: number };
 };
 
-const cimSurtunme = FIZIK.cimYavaslama / FIZIK.yercekimi;
-const betonSurtunme = FIZIK.betonYavaslama / FIZIK.yercekimi;
+// Zeminlerin sürtünmesi tek tablodan (src/oyun/zeminler.ts); burada delik başına değer verilmez.
+const cimSurtunme = zeminSurtunme('cim');
+const betonSurtunme = zeminSurtunme('beton');
 const YONLER: Record<OrnekDelik['eksen'], N2> = { x: [1, 0], '-x': [-1, 0], z: [0, 1], '-z': [0, -1] };
 // Kameranın başlangıç yönü: maketin delik ekranındaki bakışla aynı (src/maket/OrnekDelik.tsx, BAKISLAR; DENEME).
 // Yeni oynanan deliklerde de maketin bakışı (29 Kasım 2026): 2 ve 6 sahadan tribüne, 4 ve 5 A ucuna, 8, 9 ve 14 x boyunca.
@@ -91,9 +93,9 @@ const BAKISLAR: Record<number, N2> = {
   17: [1.5, 13.3],
   18: [1.5, -13.3],
 };
-const toprakSurtunme = FIZIK.toprakYavaslama / FIZIK.yercekimi;
-const karoSurtunme = FIZIK.karoYavaslama / FIZIK.yercekimi;
-const kumSurtunme = FIZIK.kumYavaslama / FIZIK.yercekimi;
+const toprakSurtunme = zeminSurtunme('sahaToprak');
+const karoSurtunme = zeminSurtunme('karo');
+const kumSurtunme = zeminSurtunme('kum');
 
 function bordurKutulari(noktalar: N2[], y: number): Kutu[] {
   return noktalar.slice(0, -1).map((a, i) => duvar(a, noktalar[i + 1], y, y + DENEME.bordurYukseklik, DENEME.bordurEn, FIZIK.bordurSekme, FIZIK.duvarSurtunme));

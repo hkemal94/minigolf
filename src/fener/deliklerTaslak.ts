@@ -15,17 +15,13 @@
 import { DENEME as OLCU, TOP_YARICAP } from '../maket/olculer';
 import { FIZIK } from '../oyun/ayarlar';
 import { duvar, kutu, rampa, silindir, type Dunya, type Hareketli, type Kutu } from '../oyun/fizik';
+import { zeminSurtunme } from '../oyun/zeminler';
 import { DENEME as ARAZI, DUZLUKLER, duzlukY } from './arazi';
 import type { FenerDeligi } from './delikler';
 
-// DENEME · Fener turunun yüzeyleri (belge 3.2 yüzey tablosu: taş ve kaya hızlı, kuru ot yavaşlatır). Kaynak yok.
+// DENEME · Fener turunun yüzeyleri (belge 3.2 yüzey tablosu). Yavaşlamalar (toprak patika, kaya, taş, kuru ot) burada değil:
+// src/oyun/zeminler.ts (bütün turlar için tek tablo; 9 Aralık 2026). Burada yalnız sekmeler ve ölçüler. Kaynak yok.
 export const FENER_FIZIK = {
-  // 9 Aralık 2026 (Kemal: "toprak zemin buz gibi kayıyor"): Stadyum'un toprağı çimle aynı (0,65; Kemal 6 Aralık), burada toprak çimden
-  // yavaş, kuru ottan hızlı: kaya 0,4 < çim 0,65 < toprak 1,0 < kuru ot 1,6 < kum 2,5 (m/s²). DENEME; Stadyum değişmedi.
-  toprakYavaslama: 1.0,
-  kayaYavaslama: FIZIK.betonYavaslama, // kaya taş gibi hızlı: beton kadar
-  kuruOtYavaslama: 1.6, // uzun çim gibi belirgin yavaşlatır (kumdan az)
-  tasYavaslama: FIZIK.betonYavaslama, // galerinin döşemesi
   kayaZeminSekme: 0.4,
   toprakZeminSekme: 0.25,
   makiSekme: 0.3, // çalı topu yumuşak geri verir
@@ -35,7 +31,7 @@ export const FENER_FIZIK = {
   korkulukDikme: 48,
   korkulukDikmeYaricap: 0.016,
   // 16 · Dönen merdivenin basamağı (taş). Basamağın üstü iniş yönünde hafif eğik: top basamakta durmaz, kenardan bir alttakine
-  // düşer (eğim yavaşlamadan büyük olmalı: 0,12 × 9,81 = 1,18 > 0,4). Eğim DENEME.
+  // düşer (eğimin payı taşın yavaşlamasından büyük olmalı: 0,12 × 9,81 ≈ 1,17 > 0,65; zeminler.ts). Eğim DENEME.
   basamakSekme: 0.3,
   basamakEgim: 0.12,
   // 5 ve 9 · Taş setin kuru taş duvarı (pistin arka kenarı): yüksekliği, kalınlığı ve sekmesi (Adım 3, 8 Aralık; kaynak yok).
@@ -75,8 +71,6 @@ export const FENER_ISIK = {
 export const ISIK_TURU = FENER_ISIK.kapaliBekleme + FENER_ISIK.gecis + FENER_ISIK.acikBekleme + FENER_ISIK.gecis;
 
 const R = TOP_YARICAP;
-const g = FIZIK.yercekimi;
-const surt = (yavaslama: number) => yavaslama / g;
 const BY = OLCU.bordurYukseklik;
 const BE = OLCU.bordurEn;
 
@@ -153,7 +147,7 @@ function delik6(): TaslakDelik {
   const z0 = -boy + 0.6;
   const z1 = 0.6;
   const delik = { x: -0.3, y: 0, z: -8.2, yaricap: 0.054, derinlik: FIZIK.delikDerinlik };
-  const kaya = surt(FENER_FIZIK.kayaYavaslama);
+  const kaya = zeminSurtunme('kaya');
   const parcalar: Parca[] = [
     { kutu: kutu(x0, x1, z0, z1, -0.4, 0, FENER_FIZIK.kayaZeminSekme, kaya, true), gorunus: 'kaya' },
     kenar([x1, z1], [x1, z0], 0),
@@ -187,8 +181,8 @@ function delik8(): TaslakDelik {
   const disKenar = -8.5;
   const otSiniri = -7.9;
   const icKenar = -7.25;
-  const toprak = surt(FENER_FIZIK.toprakYavaslama);
-  const ot = surt(FENER_FIZIK.kuruOtYavaslama);
+  const toprak = zeminSurtunme('patikaToprak');
+  const ot = zeminSurtunme('kuruOt');
   const ts = FENER_FIZIK.toprakZeminSekme;
   const delik = { x: 5.25, y: ust, z: -7.875, yaricap: 0.054, derinlik: FIZIK.delikDerinlik };
   const parcalar: Parca[] = [
@@ -242,7 +236,7 @@ function delik8(): TaslakDelik {
 function delik14(): TaslakDelik {
   const korkuluk = 3.0;
   const cam = 1.86;
-  const tas = surt(FENER_FIZIK.tasYavaslama);
+  const tas = zeminSurtunme('tas');
   const delik = { x: -2.45, y: 0, z: 0, yaricap: 0.054, derinlik: FIZIK.delikDerinlik };
   const parcalar: Parca[] = [
     { kutu: kutu(-3.3, 3.3, -3.3, 3.3, -0.3, 0, FIZIK.betonZeminSekme, tas, true), gorunus: 'gizli' },
@@ -285,7 +279,7 @@ function delik1(): TaslakDelik {
   const z0 = -boy + 0.5;
   const z1 = 0.5;
   const delik = { x: 0.12, y: 0, z: -3.85, yaricap: 0.054, derinlik: FIZIK.delikDerinlik };
-  const toprak = surt(FENER_FIZIK.toprakYavaslama);
+  const toprak = zeminSurtunme('patikaToprak');
   const parcalar: Parca[] = [
     { kutu: kutu(x0, x1, z0, z1, -0.3, 0, FENER_FIZIK.toprakZeminSekme, toprak, true), gorunus: 'toprak' },
     kenar([x0, z1], [x1, z1], 0),
@@ -341,7 +335,7 @@ function delik16(): TaslakDelik {
   const yukseklik = (M.ustY - M.altY) / M.basamak; // ≈ 0,33 m
   const ilk = M.altSahanlik[0] - M.basamak * M.dereceBasina; // ilk basamağın açısı
   const ustSahanlik = [ilk - M.ustSahanlikAcisi, ilk];
-  const tas = surt(FENER_FIZIK.tasYavaslama);
+  const tas = zeminSurtunme('tas');
   const BS = FENER_FIZIK.basamakSekme;
   // Basamağı üç şeride bölünür (dikdörtgen kutular dilimi iç yanda da kaplasın).
   const seritler: [number, number][] = [
@@ -436,7 +430,7 @@ function delik18(): TaslakDelik {
   const yokusSon = -6.6;
   const z0 = -9.6;
   const ust = 0.12; // DENEME · kubbenin yüksekliği (yokuş 1,2 m'de 0,12 m: %10)
-  const kaya = surt(FENER_FIZIK.kayaYavaslama);
+  const kaya = zeminSurtunme('kaya');
   const ks = FENER_FIZIK.kayaZeminSekme;
   const delik = { x: -0.2, y: ust, z: -8.4, yaricap: 0.054, derinlik: FIZIK.delikDerinlik };
   const g = F.gecitEn / 2;
@@ -529,7 +523,7 @@ function delik5(): TaslakDelik {
   const z0 = z1 - boy;
   const t = FENER_FIZIK.setDuvarKalinlik;
   const delik = { x: 0, y: 0, z: z0 + 0.8, yaricap: 0.054, derinlik: FIZIK.delikDerinlik }; // DENEME: duvardan 0,8 m
-  const toprak = surt(FENER_FIZIK.toprakYavaslama);
+  const toprak = zeminSurtunme('patikaToprak');
   const parcalar: Parca[] = [
     { kutu: kutu(x0, x1, z0, z1, -0.3, 0, FENER_FIZIK.toprakZeminSekme, toprak, true), gorunus: 'toprak' },
     kenar([x0, z1], [x1, z1], 0),
@@ -562,7 +556,7 @@ function delik9(): TaslakDelik {
   const zA = -4.5; // yarım dairenin merkezi (düz bölümün sonu); pistin boyu z1 − zA + r ≈ 5,65 m (DENEME)
   const t = FENER_FIZIK.setDuvarKalinlik;
   const delik = { x: 0, y: 0, z: zA + 0.2, yaricap: 0.054, derinlik: FIZIK.delikDerinlik }; // DENEME: yayın merkezinden 0,2 m önde
-  const toprak = surt(FENER_FIZIK.toprakYavaslama);
+  const toprak = zeminSurtunme('patikaToprak');
   const ts = FENER_FIZIK.toprakZeminSekme;
   const parcalar: Parca[] = [
     // Fizikte tek kare döşeme (görünmez; yayın köşeleri duvarın dışında kalır), çizimde düz bölüm ve yarım daire.
@@ -606,7 +600,7 @@ function delik12(): TaslakDelik {
   const z1 = 0.5;
   const z0 = z1 - boy;
   const delik = { x: 0, y: 0, z: z0 + 0.7, yaricap: 0.054, derinlik: FIZIK.delikDerinlik }; // DENEME: uçtan 0,7 m
-  const toprak = surt(FENER_FIZIK.toprakYavaslama);
+  const toprak = zeminSurtunme('patikaToprak');
   const parcalar: Parca[] = [
     { kutu: kutu(x0, x1, z0, z1, -0.3, 0, FENER_FIZIK.toprakZeminSekme, toprak, true), gorunus: 'toprak' },
     kenar([x0, z1], [x1, z1], 0),
@@ -716,7 +710,7 @@ function delik2(): TaslakDelik {
   const ucX = x1 - B.uc; // duvarın doğu ucu
   const sonX = x0 + B.ikinciKol; // ikinci kolun boyu dış (güney) kenarından, köşe dahil (krokideki gibi)
   const delik = { x: sonX - 0.6, y: 0, z: duvarDis - 0.3, yaricap: 0.054, derinlik: FIZIK.delikDerinlik }; // DENEME
-  const toprak = surt(FENER_FIZIK.toprakYavaslama);
+  const toprak = zeminSurtunme('patikaToprak');
   const ts = FENER_FIZIK.toprakZeminSekme;
   const alt = -B.yatak - 0.05;
   const parcalar: Parca[] = [
@@ -766,7 +760,7 @@ function delik3(): TaslakDelik {
   const sagSon = arti(E, r, B.en / 2);
   const solSon = arti(E, r, -B.en / 2);
   const delik = { x: 1.12, y: 0, z: -8.92, yaricap: 0.054, derinlik: FIZIK.delikDerinlik }; // DENEME (krokideki yer)
-  const toprak = surt(FENER_FIZIK.toprakYavaslama);
+  const toprak = zeminSurtunme('patikaToprak');
   const ts = FENER_FIZIK.toprakZeminSekme;
   const yuk = (p: Nokta) => (p[1] >= duzSon ? ust : p[1] <= inisSon ? 0 : (ust * (p[1] - inisSon)) / (duzSon - inisSon));
   const parcalar: Parca[] = [
@@ -822,8 +816,8 @@ function delik4(): TaslakDelik {
   const sagSon = arti(E, r, B.en / 2);
   const solSon = arti(E, r, -B.en / 2);
   const delik = { x: 2.2, y: 0, z: -11.2, yaricap: 0.054, derinlik: FIZIK.delikDerinlik }; // DENEME (krokideki yer)
-  const toprak = surt(FENER_FIZIK.toprakYavaslama);
-  const ot = surt(FENER_FIZIK.kuruOtYavaslama);
+  const toprak = zeminSurtunme('patikaToprak');
+  const ot = zeminSurtunme('kuruOt');
   const ts = FENER_FIZIK.toprakZeminSekme;
   // Pistin yüksekliği: ilk kol z'ye, kıvrımdan sonrası eksen boyundaki uzaklığa (t) göre.
   const yukZ = (p: Nokta) => (p[1] >= 0 ? hBas : p[1] <= inis1Son ? hKivrim : hKivrim + (hBas - hKivrim) * (1 - p[1] / inis1Son));
@@ -905,7 +899,7 @@ function delik7(): TaslakDelik {
   const sekiSol = sekiSag - B.sekiEn;
   const sekiAlt = zUst + B.sekiBoy;
   const delik = { x: sekiSol + 0.87, y: 0, z: -6.92, yaricap: 0.054, derinlik: FIZIK.delikDerinlik }; // DENEME (krokideki yer)
-  const kaya = surt(FENER_FIZIK.kayaYavaslama);
+  const kaya = zeminSurtunme('kaya');
   const ks = FENER_FIZIK.kayaZeminSekme;
   const alt = -B.yatak - 0.1;
   // Kaya dili: kolun batı kenarından (z ≈ -3,5) sekinin güney kenarına; iki ucu kola ve sekiye biraz girer.
@@ -975,8 +969,8 @@ function delik10(): TaslakDelik {
   const [oz0, oz1] = B.otZ;
   const dc = arti(S, u, 3.93);
   const delik = { x: dc[0], y: 0, z: dc[1], yaricap: 0.054, derinlik: FIZIK.delikDerinlik }; // DENEME (krokideki yer)
-  const toprak = surt(FENER_FIZIK.toprakYavaslama);
-  const ot = surt(FENER_FIZIK.kuruOtYavaslama);
+  const toprak = zeminSurtunme('patikaToprak');
+  const ot = zeminSurtunme('kuruOt');
   const ts = FENER_FIZIK.toprakZeminSekme;
   const kayaSekme = FENER_FIZIK.kayaZeminSekme + 0.2; // 18'in kayaları gibi
   const parcalar: Parca[] = [
@@ -1051,7 +1045,7 @@ function delik13(): TaslakDelik {
   const solSon = arti(E, r, -B.en / 2);
   const sagSon = arti(E, r, B.en / 2);
   const delik = { x: B.delik[0], y: 0, z: B.delik[1], yaricap: 0.054, derinlik: FIZIK.delikDerinlik }; // DENEME (krokideki yer)
-  const toprak = surt(FENER_FIZIK.toprakYavaslama);
+  const toprak = zeminSurtunme('patikaToprak');
   const ts = FENER_FIZIK.toprakZeminSekme;
   const parcalar: Parca[] = [
     { kutu: kutu(x0, x1, Math.min(solKose[1], sagKose[1]), z1, -0.3, 0, ts, toprak), gorunus: 'toprak' },
@@ -1120,7 +1114,7 @@ function delik11(): TaslakDelik {
   const r0 = B.kaide * Math.cos(Math.PI / 8) - 0.1; // döşeme kaidenin yüzlerinin altına girer (köşelerde de aralık kalmasın)
   const r1 = B.disYaricap;
   const yuzey = (r: number) => B.egim * (r1 - r); // pistin yüzü (dış kenar 0)
-  const toprak = surt(FENER_FIZIK.toprakYavaslama);
+  const toprak = zeminSurtunme('patikaToprak');
   const ts = FENER_FIZIK.toprakZeminSekme;
   const [dx, dz] = kutupta(B.delik[0], B.delik[1]);
   const delik = { x: dx, y: yuzey(B.delik[1]), z: dz, yaricap: 0.054, derinlik: FIZIK.delikDerinlik };
@@ -1222,7 +1216,7 @@ export const DELIK_15 = {
 // Yerel eksen = kulenin ekseni (odanın döşemesi y = 0), dünyada çevrilmez (açı 0).
 function delik15(): TaslakDelik {
   const B = DELIK_15;
-  const tas = surt(FENER_FIZIK.tasYavaslama);
+  const tas = zeminSurtunme('tas');
   const sk = FIZIK.betonZeminSekme;
   const [dx, dz] = kutupta(B.delik[0], B.delik[1]);
   const delik = { x: dx, y: 0, z: dz, yaricap: 0.054, derinlik: FIZIK.delikDerinlik };
@@ -1341,8 +1335,8 @@ function delik17(): TaslakDelik {
   const B = DELIK_17;
   const [zA, zM, zU] = B.kenarZ;
   const [hA, hM, hU] = B.yariEn;
-  const toprak = surt(FENER_FIZIK.toprakYavaslama);
-  const ot = surt(FENER_FIZIK.kuruOtYavaslama);
+  const toprak = zeminSurtunme('patikaToprak');
+  const ot = zeminSurtunme('kuruOt');
   const ts = FENER_FIZIK.toprakZeminSekme;
   const alt = -B.yatak - 0.05;
   // Bu z'de sırtın yarı genişliği ve pistin yüksekliği.

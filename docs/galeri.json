@@ -5198,6 +5198,33 @@
       "durum": "taslak",
       "yol": "docs/galeri/zemin-gecis/cevre-gecis.jpg",
       "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Yalnız görüntü: topun yuvarlandığı yüzey ve fizik değişmedi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Değerler DENEME."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Tek zemin tablosu (9 Aralık; kaygan sert zeminler, önce ve sonra)",
+      "baslik": "Stadyum 8 · köprü (beton): topun izi önce ve sonra",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/surtunme/stadyum-08.png",
+      "not": "Öneri, Kemal onaylamadı. Aynı vuruşun yukarıdan izi: kesik kiremit önce (sert zemin 0,4), düz lacivert sonra (0,65). Oyunun fizik koduyla bilgisayarda çizildi; gerçek telefonda denenmedi. Değerler DENEME."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Tek zemin tablosu (9 Aralık; kaygan sert zeminler, önce ve sonra)",
+      "baslik": "Stadyum 13 · soyunma odası (karo): topun izi önce ve sonra",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/surtunme/stadyum-13.png",
+      "not": "Öneri, Kemal onaylamadı. Aynı vuruşun yukarıdan izi: kesik kiremit önce (sert zemin 0,4), düz lacivert sonra (0,65). Oyunun fizik koduyla bilgisayarda çizildi; gerçek telefonda denenmedi. Değerler DENEME."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Tek zemin tablosu (9 Aralık; kaygan sert zeminler, önce ve sonra)",
+      "baslik": "Fener 6 · burnun ucu (kaya): topun izi önce ve sonra",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/surtunme/fener-06.png",
+      "not": "Öneri, Kemal onaylamadı. Aynı vuruşun yukarıdan izi: kesik kiremit önce (sert zemin 0,4), düz lacivert sonra (0,65). Oyunun fizik koduyla bilgisayarda çizildi; gerçek telefonda denenmedi. Değerler DENEME."
     }
   ]
 }
