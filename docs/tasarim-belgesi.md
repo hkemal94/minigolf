@@ -650,6 +650,27 @@ Pistin üstü her yerde arazinin üstünde (en az 5 cm); yokuşların altı topr
 kusursuz; insan için 3 ve 4'te tek vuruş nadir). Zaman deneme kancasıyla ileri sarıldı. Görüntüler `galeri/fener-oyna/` 22–27; ana ekran → Turlar →
 Fener → Başla ile 1'den sonra 2 açıldı (`ekranlar/ana-ekran-fener-delik-2-390x844.jpg`). *Denenmedi:* gerçek telefon.
 
+**Adım 5 · 7 ve 10 oynanabilir taslak (8 Aralık 2026 gece; öneri, `ajans/fener-7-10`; Kemal onaylamadı).** Kems'in işi: kalan deliklerden
+sıradaki ikisi (7, 10). Krokiler plandaki gibi (`galeri/fener-plan/delik-07.svg`, `delik-10.svg`), ölçüler kroki ölçeğinden okundu.
+`?fenerOnizleme=1` → "Oyna: 7", "Oyna: 10" (ya da `&oyna=7`). Kod `src/fener/deliklerTaslak.ts` (`delik7`, `delik10`; ölçüler `DELIK_7_10`).
+Fizik ayarlarına dokunulmadı. Turlar'daki taslak Fener kartı: dolu kutular 1–10, 12, 14, 16, 18; "Yakında: 11 · 13 · 15 · 17"; taslak turun
+par toplamı 42 (DENEME). **7'nin biçimi açık soru** (7. bölüm, "7: kıyı kayalığındaki delik nasıl olsun?"); taslak planın önerdiği (a) ile
+kuruldu; Kemal (b) ya da (c) derse kaya dili ya da uzun yol çıkar.
+
+| Delik | Ne var (öneri) | Ölçü (DENEME) | Par · zorluk (DENEME) | Hesapla denenen (oyunun fiziğiyle) |
+|---|---|---|---|---|
+| 7 · kıyı kayalığı | kaya pist kıyı boyunca kuzeye: sağı kara (kenarlı), solu girinti (kenarsız); kolun ucunda sola dönen bant denize uzanan sekiye çıkar, delik sekide. Uzun yol: kolun ucuna gidip banttan sekiye (kuzeydeki kenar korur). Kısa yol: kolun ortasından girintinin ağzındaki dar kaya dilinin üstünden sekiye (iki yanı su). Pistten düşen top suya: dışarı (+1, son yerine) | kol 9,06 × 0,9 m; bant 2 × 0,9 m; seki 2 × 3,55 m; kaya dili 0,28 m eninde, ≈ 2,6 m; pist sekinin düzlüğünden 0,4 m yüksek kaya yatak | 4 · zor | 9000 ilk vuruşta hiçbiri girmez; 5855'i suya düşer (her yön sayıldı). Uzun yol: kolun yönündeki vuruşların 191'i kolun ucunda durur, oradan 311 vuruş sekiye, 3'ü deliğe gider. Kısa yol: arka kenardan sekip dilin üstünden sekiye çıkan ilk vuruş var, ikinci vuruşta delik |
+| 10 · avlunun dışındaki kayalar | geniş toprak pist avlunun batı duvarının dışında kuzeye, üstte sağa kıvrım; yolun ortasında iki kaya, aralarında dar kapı (18'in geçidinin sabit eşi); sağdaki kayanın yanında yan geçit, ardında kuru ot cebi (topu yavaşlatır). Eğim yok | ≈ 11,5 m (düz 6,5 m, kıvrım 28,5° sağa, 5 m), en 2 m; kapı 0,44 m; yan geçit 0,56 m; kayalar 0,5 m yüksek, 0,9 m derin; kuru ot cebi 0,56 × 1,2 m | 3 · orta | 9000 ilk vuruşta 26'sı girer; 4'ü dışarı (çok güçlü top deliğin ağzından sekip uçtaki kenarı aşıyor; 3 ve 12'deki gibi) |
+
+*Yer:* 7 Adım 0'daki kıyı kayalığının sekisinde (`DUZLUKLER[2]`, denizden 3 m), kıyı boyunca; sekinin batı ucu kıyı çizgisinden ≈ 1–2 m içeride.
+Arazinin ızgarası (3 m) 2 m'lik girintiyi oyamadığı için pist sekiden 0,4 m yüksek kaya yatak, aradaki girinti ve dış yanlar sekinin üstünde
+sığ su olarak çizildi (yalnız görünüş; fizikte su yok, düşen top dışarı). 10 avlunun düzlüğünde; avlunun batı duvarının dış yüzü modelden kulenin
+ekseninden 11,03 m batıda, pist duvardan 2,5–3,6 m açıkta (modelin duvar dibindeki kayaları pistle duvarın arasında kalır). Arazi değişmedi.
+*Tarayıcıda (390 × 844):* bot iki deliği fareyle oynadı: 7 iki vuruşta (uzun yol: ilk vuruş kolun ucundaki kenardan banda, ikinci deliğe), 10 bir
+vuruşta deliğe girdi (bot nişanı kusursuz; insan için 10'da tek vuruş nadir). Zaman deneme kancasıyla ileri sarıldı. Görüntüler
+`galeri/fener-oyna/` 28–31; Turlar'daki kart `ekranlar/ana-ekran-fener-turlar-7-10-390x844.png`. *Denenmedi:* gerçek telefon; 7'de kısa yolun
+(kaya dili) tarayıcıda parmakla oynanması (yalnız hesapla denendi).
+
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
 ### 4.1 Yer (künye)
@@ -2138,6 +2159,7 @@ Kemal'in kararını bekleyenler.
      önceden öğretir); (b) kendi yavaş hızıyla (Stadyum 17'deki kol gibi); (c) bu turda sabit kalsın, hareketli yalnız 18.
   2. **7: kıyı kayalığındaki delik nasıl olsun?** (a) kısa yol ve uzun yol: girintinin ağzında dar kaya dili (risk) ya da kara yanından
      dolanmak (güvenli); (b) yalnız uzun yol, deniz bir yanda (6'ya yakın, daha sakin); (c) yalnız kaya dili (köprü gibi, daha zor).
+     8 Aralık gece: oynanabilir taslak (a) ile kuruldu (3.4 "Adım 5"); cevap gelince değişir.
   3. **Önce hangi delikler kodlansın?** (a) 5, 9, 12: üç nefes deliği (bu PR'da yapıldı, Adım 3); (b) 2, 3, 5: turun başından sırayla;
      (c) 10 ve 15: finali hazırlayan kapı ve dönen kol.
 
