@@ -28,6 +28,7 @@ import {
   Object3D,
   Plane,
   Vector3,
+  type Group,
   type Material,
 } from 'three';
 import { m, type MetinAnahtari } from '../metinler';
@@ -890,8 +891,11 @@ export const ZORLUK: Record<FenerDeligi['zorluk'], MetinAnahtari> = {
 
 // Burnun 3B sahnesi: önizleme ve Fener turu (ana ekrandan, src/fener/FenerTuru.tsx) aynı sahneyi kullanır.
 // oyna: oynanan taslak delik (null: önizleme, işaretler görünür).
-export function FenerSahnesi({ gorunus, sayac, oyna, yeniden, bildir, kontrolRef }: { gorunus: Gorunus; sayac: number; oyna: number | null; yeniden: number; bildir: (b: OyunBilgisi) => void; kontrolRef: { current: OrbitControls | null } }) {
+// topaDon: "Topa dön" düğmesine her basışta artar (Fener turu; 9 Aralık 2026).
+export function FenerSahnesi({ gorunus, sayac, oyna, yeniden, bildir, kontrolRef, topaDon = 0 }: { gorunus: Gorunus; sayac: number; oyna: number | null; yeniden: number; bildir: (b: OyunBilgisi) => void; kontrolRef: { current: OrbitControls | null }; topaDon?: number }) {
   const [uzak, setUzak] = useState(true);
+  // Topun önünde kalınca şeffaflaşabilen her şey (arazi, yollar, bitki ve kaya, duvarlar, fener, pistler; src/fener/Oyna.tsx).
+  const engelRef = useRef<Group>(null);
   return (
     <Canvas shadows dpr={[1, 2]} camera={{ fov: 40, near: 0.5, far: 4000, position: GORUNUSLER.genel.konum }} gl={{ preserveDrawingBuffer: true, antialias: true }}>
       <color attach="background" args={[renk.lacivert]} />
@@ -900,6 +904,7 @@ export function FenerSahnesi({ gorunus, sayac, oyna, yeniden, bildir, kontrolRef
       <FenerIsigi oynanan={oyna} />
       <Suspense fallback={null}>
         <DokuluSahne>
+          <group ref={engelRef}>
           <Arazi />
           <Serit yol={SAHIL_YOLU} genislik={6} renkDegeri={YOL_RENGI} doku="beton" />
           <Serit yol={PATIKA} genislik={1.5} renkDegeri={PATIKA_RENGI} doku="toprak" yukari={0.3} />
@@ -907,13 +912,14 @@ export function FenerSahnesi({ gorunus, sayac, oyna, yeniden, bildir, kontrolRef
           <TasSetDuvarlari />
           <FenerModeli kesit={oyna === 16 || oyna === 15} kesitUstu={oyna === 15 ? DENEME.fenerY + DELIK_15.dosemeY + 0.05 : undefined} />
           <Pistler />
+          </group>
         </DokuluSahne>
       </Suspense>
       <Deniz />
       {oyna === null && <Isaretler uzakGrup={uzak} />}
       <Kontrol gorunus={gorunus} sayac={sayac} kontrolRef={kontrolRef} uzaklikBildir={setUzak} />
       {OLCUM && <Olcum />}
-      {oyna !== null && <OynaSahne key={`${oyna}-${yeniden}`} no={oyna} kontrol={kontrolRef} bildir={bildir} yeniden={yeniden} />}
+      {oyna !== null && <OynaSahne key={`${oyna}-${yeniden}`} no={oyna} kontrol={kontrolRef} bildir={bildir} yeniden={yeniden} engel={engelRef} topaDon={topaDon} />}
     </Canvas>
   );
 }

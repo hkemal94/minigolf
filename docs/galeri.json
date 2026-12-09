@@ -36,6 +36,87 @@
   ],
   "gorseller": [
     {
+      "bolum": "fener",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Fener 2 · önce / sonra (telefon boyu)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/fener-2-once-sonra.jpg",
+      "not": "Aynı vuruştan sonra. Önce: top avlu duvarının arkasında kalıyor, ekranda yok. Sonra: kamera topa dönüp biraz yükseliyor, duvar topun çevresinde şeffaflaşıyor, topun silüeti önde."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Fener · \"Topa dön\" düğmesi",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/fener-topa-don.jpg",
+      "not": "Alt şeritte vizör simgeli yuvarlak düğme. Kamera uzaktayken basınca topa ve deliğin başındaki bakışa yumuşakça döner."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Fener 1 · önce (başta, ortada, deliğe yakın)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/fener-1-once.jpg",
+      "not": "Önceki hâl; oyun içi kamera."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Fener 1 · sonra (başta, ortada, deliğe yakın)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/fener-1-sonra.jpg",
+      "not": "Top her üç anda görünür. Uzakta küçük kalıyor (kamera 7,6 m geriden başlıyor; deliğin başındaki bakış değişmedi)."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Fener 14 · fenerin içi (sonra)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/fener-14-kule-ici.jpg",
+      "not": "Top fenerin duvarının arkasında: duvar şeffaflaşıyor, silüet görünüyor."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Stadyum 7 · önce / sonra (telefon boyu)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/stadyum-7-once-sonra.jpg",
+      "not": "Kamera yatık, top tribün duvarının arkasında. Önce: pencere ve halka. Sonra: ayrıca topun silüeti (beyaz daire, lacivert dış hat) önde."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Stadyum · top durunca kamera kendiliğinden döner",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/stadyum-kendiliginden-ortalama.jpg",
+      "not": "Oyuncu kamerayı çok uzaklaştırıp yere yatırdıysa top durunca yakınlık ve eğim yumuşakça geri gelir (DENEME)."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Stadyum 1 · önce (başta, ortada, deliğe yakın)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/stadyum-1-once.jpg",
+      "not": "Önceki hâl; oyun içi kamera."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
+      "baslik": "Stadyum 1 · sonra (başta, ortada, deliğe yakın)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/kamera-gorus/stadyum-1-sonra.jpg",
+      "not": "Top her üç anda görünür; \"Deliğe bak\"ın solunda \"Topa dön\" düğmesi."
+    },
+    {
       "bolum": "oyun",
       "grup": "Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık; öneri)",
       "baslik": "Duraklat ekranı (telefon boyu)",

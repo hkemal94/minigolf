@@ -5,6 +5,21 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Kamera ve görüş: topa dönüş, "Topa dön", engelin arkasındaki top (9 Aralık 2026; öneri, `ajans/kamera-ve-gorus`)
+
+Kemal telefonda oynadı (9 Aralık): "top tepelerin ve binaların arkasında kalınca görünmüyor", "kamera topu ortalamıyor". Belge 2. bölüm sonu.
+- **Top durunca kamera kendiliğinden topa döner** (yumuşak). Stadyum: kamera topu zaten izliyordu; oyuncu çok uzaklaştırdıysa ya da yere
+  yatırdıysa yakınlık ve eğim geri gelir. Fener: kamera topa gelir, uzaklığı ve yerden açısı sınıra getirilir; top bir tepenin ya da
+  binanın arkasındaysa kamera biraz yükselir. Oyuncu kamerayı eliyle oynatınca dönüş bırakılır.
+- **"Topa dön" düğmesi** her an: Stadyum'da "Deliğe bak"ın solunda, Fener'de alt şeritte (vizör simgeli yuvarlak düğme; yazısı ekran okuyucu için).
+- **Engelin arkasındaki top:** Fener'de de arazi, duvarlar, fener, kaya ve bitkiler topun çevresinde şeffaflaşır (Stadyum'daki gibi); iki turda
+  da topun silüeti (beyaz daire, lacivert dış hat) engelin önünde çizilir.
+Değerler DENEME (`ayarlar.ts` → `GORUS`). Delik, fizik, renk paleti değişmedi. Görüntüler `docs/ekranlar/kamera-gorus/` (galeride).
+**Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844): Stadyum 1 ve Fener 1 başta, ortada, deliğe yakın; Fener 2'de
+duvarın arkası (önce / sonra); Stadyum 7'de tribünün arkası; Fener'in 18 deliğinde birer iki vuruşla hızlı tarama; "Topa dön" Fener turunda.
+**Denenmedi:** gerçek telefonda (akıcılık, parmakla); Stadyum'un 18 deliği tek tek taranmadı (1 ve 7'ye bakıldı); oyun botları baştan sona koşmadı.
+**Kemal'den:** dönüşün hızı ve kameranın topa uzaklığı uygun mu (DENEME).
+
 ## Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık 2026; öneri, `ajans/ayarlar-ve-erisilebilirlik`)
 
 Kemal'in 9 Aralık kararları (Onay bekleyenler, 29 soru; "hepsi şimdi"). Belge 5.8, 2. bölüm, 7. bölüm.

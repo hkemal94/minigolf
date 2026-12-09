@@ -2,7 +2,7 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type Point
 import { Canvas } from '@react-three/fiber';
 import { m, type MetinAnahtari } from '../metinler';
 import { metre } from '../maket/metre';
-import { ARKA_PLAN, CILA, KAMERA, KURAL, KUTLAMA, PUAN, VURUS } from './ayarlar';
+import { ARKA_PLAN, CILA, GORUS, KAMERA, KURAL, KUTLAMA, PUAN, VURUS } from './ayarlar';
 import { yarimTurSil, yarimTurYaz, type YarimTur } from './kayit';
 import { oyunDeligi } from './dunya';
 import { AyarSecenekleri } from './AyarSecenekleri';
@@ -59,6 +59,14 @@ function Yildizlar({ adet, kucuk = false }: { adet: number; kucuk?: boolean }) {
       ))}
     </div>
   );
+}
+
+// Top durunca kamera kendiliğinden topa döner (Kemal, 9 Aralık 2026; GORUS, DENEME): kamera topu zaten izler; oyuncu çok
+// uzaklaştırdıysa ya da kamerayı yere yatırdıysa yakınlık ve eğim yumuşakça geri gelir. Yön değişmez.
+function otoOrtala(d: Durum) {
+  const yakinlik = Math.max(d.yakinlik, GORUS.enAzYakinlik);
+  const egim = Math.min(KAMERA.enCokEgim, Math.max(d.egim, GORUS.enAzEgim));
+  if (yakinlik !== d.yakinlik || egim !== d.egim) d.ortala = { yakinlik, egim, aci: null };
 }
 
 // tur: delikler sırayla, sonunda tur sonu listesi. tek: delik listesinden seçilen tek delik.
@@ -244,10 +252,12 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
           setDisari(true);
         }
         setGeriAlinabilir(false); // top zaten son vuruşun yerine döndü
+        otoOrtala(durum);
         setDurusSayaci((n) => n + 1);
       } else if (o === 'durdu') {
         // Top pistte durdu: son vuruş geri alınabilir (vuruş yapılmışsa), yeri saklanır.
         if (CILA.geriAl && durum.vurusYapildi) setGeriAlinabilir(true);
+        otoOrtala(durum);
         setDurusSayaci((n) => n + 1);
       }
     },
@@ -364,6 +374,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
   const kameraElde = () => {
     durum.takip = false;
     durum.hedefAci = null;
+    durum.ortala = null;
   };
   const nisanBirak = () => {
     durum.nisan.aktif = false;
@@ -467,10 +478,17 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
 
   // Bilgisayarda deneme için: fare tekeri yakınlaştırır.
   const teker = (e: React.WheelEvent) => {
+    durum.ortala = null;
     durum.yakinlik = Math.min(KAMERA.enYakin, Math.max(KAMERA.enUzak, durum.yakinlik * Math.exp(-e.deltaY * 0.0015)));
   };
 
   // --- Düğmeler
+  // Topa dön (Kemal, 9 Aralık 2026): kamera topa ve başlangıçtaki yakınlık ile eğime yumuşakça döner (yön aynı kalır).
+  const topaDon = () => {
+    durum.takip = false;
+    durum.hedefAci = null;
+    durum.ortala = { yakinlik: KAMERA.yakinlik, egim: KAMERA.egim, aci: null };
+  };
   // Deliğe bak: kamera topun arkasına döner, delik topun önünde kalır.
   const deligeBak = () => {
     durum.takip = false;
@@ -657,6 +675,9 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
               )}
             </button>
           )}
+          <button type="button" className="oy-dugme-yuvarlak" onClick={topaDon} aria-label={m('oyna.topaDon')} title={m('oyna.topaDon')} data-deneme="topa-don">
+            <Simge ad="topaDon" boy={20} kalinlik={1.8} />
+          </button>
           <button type="button" className="oy-dugme-kucuk" onClick={deligeBak} data-deneme="delige-bak">
             <Simge ad="bayrak" boy={16} kalinlik={1.8} />
             {m('oyna.deligeBak')}

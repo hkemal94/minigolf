@@ -9,9 +9,10 @@ import { DENEME, GOLF, MODEL, TOP_YARICAP, WMF } from '../maket/olculer';
 import { BOS_KOLTUK, MERDIVEN_X0, koltukX, koltukZ, siraOn, siraY } from '../maket/ornekDelikler';
 import { BarajMankenleri, BayrakKolu, Birikinti, DusOdasi, FinalEngelleri, KAPALI_TRIBUN_KESIMI, KapaliKoltuklar, KOLTUK_BOLGELERI, KOPRU_KESIMI, KapaliSaydamCati, KapaliTribunBlok, KapiYeri, Kopru, Kum, ODALAR, SUNDURMA_KESIMI, SahaKenariBanklari, SaydamCatilar, SoyunmaOdasi, MiniKaleVeTopFilesi, TUNEL_KESIMI, Tunel, VurguKenar } from '../maket/OrnekDelik';
 import type { Kesim } from '../maket/StatSahnesi';
-import { FIZIK, GORUNTU, GORUNUS, KAMERA, KUTLAMA, ORTAM, OYUNCU, RENK_KORLUGU, SEFFAFLIK, VURUS, type HalkaRengi } from './ayarlar';
+import { FIZIK, GORUNTU, GORUNUS, GORUS, KAMERA, KUTLAMA, ORTAM, OYUNCU, RENK_KORLUGU, SEFFAFLIK, VURUS, type HalkaRengi } from './ayarlar';
 import { DENEME as GORUNUM_DENEMESI } from './gorunumDenemesi';
 import { engelArkasinda, seffafDegerler, seffafYap } from './seffaflik';
+import { hareketAzMi } from './gorunum';
 import { ArkaPlan } from './ArkaPlan';
 import { Ortam, RUZGAR, agacMalzemesi, cimeRuzgar, yeniOrtamDurumu, type OrtamDurumu } from './Ortam';
 import { carpma } from '../ses/ses';
@@ -39,6 +40,9 @@ export type Durum = {
   aci: number; // kameranın baktığı yön (radyan; x'ten z'ye)
   egim: number; // kameranın yerden açısı (radyan)
   hedefAci: number | null; // "Deliğe bak": kameranın döneceği yön
+  // Topa dönüş (Kemal, 9 Aralık 2026; GORUS, DENEME): top durunca ya da "Topa dön" düğmesiyle kameranın yumuşakça geleceği
+  // yakınlık ve eğim (yön verilmişse o yön de). Oyuncu kamerayı eliyle oynatınca bırakılır.
+  ortala: { yakinlik: number; egim: number; aci: number | null } | null;
   takip: boolean; // vuruştan sonra kamera topu izliyor (top durana ya da oyuncu kamerayı elle çevirene kadar)
   yakinlik: number;
   hedef: Vector3; // kameranın izlediği nokta (topu yumuşak izler)
@@ -78,6 +82,7 @@ export function yeniDurum(delik: OyunDeligi): Durum {
     aci: Math.atan2(delik.bakis[1], delik.bakis[0]),
     egim: KAMERA.egim,
     hedefAci: null,
+    ortala: null,
     takip: false,
     yakinlik: KAMERA.yakinlik,
     hedef: new Vector3(x, y, z),
@@ -460,6 +465,7 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
   const bayrakRef = useRef<Group>(null);
   const engelRef = useRef<Group>(null);
   const seffafHalkaRef = useRef<Mesh>(null);
+  const siluetRef = useRef<Group>(null);
   // Engelin arkasında kalan top: ışının zamanlayıcısı, sonucu ve şeffaflığın o anki gücü (SEFFAFLIK; DENEME).
   const seffaf = useMemo(() => ({ bekle: 0, arkada: false, guc: 0, yon: new Vector3(), top: new Vector3(), ara: new Vector3(), sonTop: new Vector3(1e9, 0, 0), sonYon: new Vector3() }), []);
   // Engelin arkasında kalan delik (Kemal, 19 Kasım: "aynısı delik için de olsun"): delik yerinden oynamaz; ışın yalnız
@@ -577,6 +583,21 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
         d.aci += fark * (1 - Math.exp(-KAMERA.delikBakisi * gecen));
       }
     }
+    // Topa dönüş (top durunca ya da "Topa dön" düğmesi): yakınlık, eğim ve istenmişse yön yumuşakça yerine gelir.
+    if (d.ortala) {
+      const o = d.ortala;
+      const kd = hareketAzMi() ? 1 : 1 - Math.exp(-GORUS.donus * gecen);
+      d.yakinlik += (o.yakinlik - d.yakinlik) * kd;
+      d.egim += (o.egim - d.egim) * kd;
+      if (o.aci !== null) d.aci += aciFarki(o.aci, d.aci) * kd;
+      const bitti = Math.abs(o.yakinlik - d.yakinlik) < 0.5 && Math.abs(o.egim - d.egim) < 1e-3 && (o.aci === null || Math.abs(aciFarki(o.aci, d.aci)) < 1e-3);
+      if (bitti) {
+        d.yakinlik = o.yakinlik;
+        d.egim = o.egim;
+        if (o.aci !== null) d.aci = o.aci;
+        d.ortala = null;
+      }
+    }
     const k = 1 - Math.exp(-(d.takip ? KAMERA.takipIzleme : KAMERA.izleme) * gecen);
     d.hedef.x += (t.x - d.hedef.x) * k;
     d.hedef.y += (Math.max(t.y, d.delik.zeminY) - d.hedef.y) * k;
@@ -640,13 +661,26 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
     seffafDegerler.uYaricap.value = SEFFAFLIK.pencere / d.yakinlik;
     seffafDegerler.uTopYaricap.value = TOP_YARICAP;
     d.cizim.engel = yumusak;
+    // Silüet (Kemal, 9 Aralık 2026): engelin arkasındaki top, engelin önünde dolu bir daire ve ince lacivert dış hatla
+    // çizilir; ekranda en az GORUS.siluetPiksel boyunda (DENEME). Halka silüetin dışında kalır.
+    const siluetOlcek = Math.max(1, GORUS.siluetPiksel / d.yakinlik / TOP_YARICAP);
+    const siluet = siluetRef.current;
+    if (siluet) {
+      siluet.visible = yumusak > 0.01;
+      if (siluet.visible) {
+        siluet.position.copy(seffaf.top);
+        siluet.quaternion.copy(kam.quaternion);
+        siluet.scale.setScalar(siluetOlcek);
+        siluet.children.forEach((c) => ((c as Mesh).material as Material).opacity = GORUS.siluetOpaklik * yumusak);
+      }
+    }
     const halka = seffafHalkaRef.current;
     if (halka) {
       halka.visible = yumusak > 0.01;
       if (halka.visible) {
         halka.position.copy(seffaf.top);
         halka.quaternion.copy(kam.quaternion);
-        halka.scale.setScalar(Math.max(1, KAMERA.yakinlik / d.yakinlik));
+        halka.scale.setScalar(Math.max(1, KAMERA.yakinlik / d.yakinlik, siluetOlcek / 1.4));
         (halka.material as Material).opacity = SEFFAFLIK.halkaOpaklik * yumusak;
         (halka.material as Material & { color: Color }).color.set(halkaRenkKodu(d.halkaRengi, d.renkKorlugu));
       }
@@ -959,6 +993,17 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
         <meshStandardMaterial color="#FFFFFF" roughness={0.38} normalMap={gamze} envMap={gok} envMapIntensity={0.55} />
       </mesh>
 
+      {/* Engelin arkasındaki top: silüeti (dolu daire, lacivert dış hat) engellerin önünde çizilir. */}
+      <group ref={siluetRef} visible={false} renderOrder={11}>
+        <mesh renderOrder={11}>
+          <circleGeometry args={[TOP_YARICAP * 1.18, 28]} />
+          <meshBasicMaterial color={renk.lacivert} depthTest={false} depthWrite={false} transparent opacity={0} />
+        </mesh>
+        <mesh renderOrder={12}>
+          <circleGeometry args={[TOP_YARICAP, 28]} />
+          <meshBasicMaterial color="#FFFFFF" depthTest={false} depthWrite={false} transparent opacity={0} />
+        </mesh>
+      </group>
       {/* Engelin arkasındaki top: topun çevresinde ince krem halka, engellerin önünde çizilir. */}
       <mesh ref={seffafHalkaRef} visible={false} renderOrder={11}>
         <ringGeometry args={[TOP_YARICAP * (SEFFAFLIK.halkaBoy - 0.35), TOP_YARICAP * SEFFAFLIK.halkaBoy, 32]} />
