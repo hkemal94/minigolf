@@ -681,7 +681,7 @@ export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0 }: 
 
     // Yuvarlanma sesi (9 Aralık 2026; src/ses/yuvarlanma.ts): yerde yuvarlanan topun hızı ve altındaki zemin.
     const yuvarlaniyor = !t.duruyor && !t.disarida && !t.delikte && t.yerde;
-    yuvarlanma(yuvarlaniyor ? Math.hypot(t.vx, t.vz) : 0, zeminSesi(t.zeminSurtunme * FIZIK.yercekimi));
+    yuvarlanma(yuvarlaniyor ? Math.hypot(t.vx, t.vz) : 0, zeminSesi(t.zemin));
     if (topRef.current) topRef.current.position.set(t.x, t.y, t.z);
     // Duran topun çevresinde halka (top küçük; Stadyum'daki gibi yeri belli olsun).
     const halka = halkaRef.current;

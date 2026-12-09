@@ -574,7 +574,7 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
     }
     // --- Yuvarlanma sesi (9 Aralık 2026; src/ses/yuvarlanma.ts): yerde yuvarlanan topun hızı ve altındaki zemin.
     const yuvarlaniyor = !d.duraklat && !t.duruyor && !t.disarida && !t.delikte && t.yerde;
-    yuvarlanma(yuvarlaniyor ? Math.hypot(t.vx, t.vz) : 0, zeminSesi(t.zeminSurtunme * FIZIK.yercekimi));
+    yuvarlanma(yuvarlaniyor ? Math.hypot(t.vx, t.vz) : 0, zeminSesi(t.zemin));
 
     // --- Kamera: topu yumuşak izler; top ekranın ortasının biraz altında durur.
     const kam = s.camera as OrthographicCamera;
