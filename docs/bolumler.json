@@ -1,0 +1,414 @@
+{
+  "surum": 1,
+  "guncellendi": "2026-12-09",
+  "turlar": [
+    {
+      "id": "stadyum",
+      "ad": "Stadyum Turu",
+      "delikler": [
+        {
+          "no": 1,
+          "yer": "Orta yuvarlak",
+          "par": 2,
+          "zorluk": "kolay",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-1.png",
+          "oyunda": "docs/bolumler/stadyum-01.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 2,
+          "yer": "Kenar çizgisi",
+          "par": 3,
+          "zorluk": "orta",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-2.png",
+          "oyunda": "docs/bolumler/stadyum-02.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 3,
+          "yer": "Kale (A ucu)",
+          "par": 3,
+          "zorluk": "orta",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-3.png",
+          "oyunda": "docs/bolumler/stadyum-03.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 4,
+          "yer": "Köşe (A ucu)",
+          "par": 4,
+          "zorluk": "zor",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-4.png",
+          "oyunda": "docs/bolumler/stadyum-04.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 5,
+          "yer": "Penaltı noktası",
+          "par": 2,
+          "zorluk": "kolay",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-5.png",
+          "oyunda": "docs/bolumler/stadyum-05.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 6,
+          "yer": "Açık tribün önü",
+          "par": 3,
+          "zorluk": "orta",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-6.png",
+          "oyunda": "docs/bolumler/stadyum-06.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 7,
+          "yer": "Açık tribün sıraları",
+          "par": 4,
+          "zorluk": "zor",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-7.png",
+          "oyunda": "docs/bolumler/stadyum-07.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 8,
+          "yer": "Koridor köprüsü",
+          "par": 4,
+          "zorluk": "zor",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-8.png",
+          "oyunda": "docs/bolumler/stadyum-08.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 9,
+          "yer": "Duvar içi koridor",
+          "par": 2,
+          "zorluk": "kolay",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-9.png",
+          "oyunda": "docs/bolumler/stadyum-09.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 10,
+          "yer": "Kulüp binası",
+          "par": 3,
+          "zorluk": "orta",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-10.png",
+          "oyunda": "docs/bolumler/stadyum-10.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 11,
+          "yer": "Işık direği, kum",
+          "par": 3,
+          "zorluk": "orta",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-11.png",
+          "oyunda": "docs/bolumler/stadyum-11.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 12,
+          "yer": "Oyuncu tüneli",
+          "par": 2,
+          "zorluk": "kolay",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-12.png",
+          "oyunda": "docs/bolumler/stadyum-12.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 13,
+          "yer": "Soyunma odası",
+          "par": 4,
+          "zorluk": "zor",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-13.png",
+          "oyunda": "docs/bolumler/stadyum-13.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 14,
+          "yer": "Duşlar, su",
+          "par": 4,
+          "zorluk": "zor",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-14.png",
+          "oyunda": "docs/bolumler/stadyum-14.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 15,
+          "yer": "Soyunma odası kapısı",
+          "par": 3,
+          "zorluk": "orta",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-15.png",
+          "oyunda": "docs/bolumler/stadyum-15.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 16,
+          "yer": "Kapalı tribün",
+          "par": 4,
+          "zorluk": "zor",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-16.png",
+          "oyunda": "docs/bolumler/stadyum-16.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 17,
+          "yer": "Bayrak direği",
+          "par": 3,
+          "zorluk": "orta",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-17.png",
+          "oyunda": "docs/bolumler/stadyum-17.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 18,
+          "yer": "Final: orta yuvarlak",
+          "par": 4,
+          "zorluk": "zor",
+          "durum": "oyunda",
+          "deneme": false,
+          "kroki": "docs/plan/ornek-delik-18.png",
+          "oyunda": "docs/bolumler/stadyum-18.jpg",
+          "goruntuTarihi": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "fener",
+      "ad": "Deniz Feneri ve Fener Burnu",
+      "delikler": [
+        {
+          "no": 1,
+          "yer": "Avlu: kulenin kapısı",
+          "par": 2,
+          "zorluk": "kolay",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-01.svg",
+          "oyunda": "docs/bolumler/fener-01.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 2,
+          "yer": "Avlu duvarının dışı",
+          "par": 3,
+          "zorluk": "orta",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-02.svg",
+          "oyunda": "docs/bolumler/fener-02.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 3,
+          "yer": "Avludan yamaca iniş",
+          "par": 3,
+          "zorluk": "orta",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-03.svg",
+          "oyunda": "docs/bolumler/fener-03.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 4,
+          "yer": "Yamaç: zeytin ağaçları",
+          "par": 4,
+          "zorluk": "zor",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-04.svg",
+          "oyunda": "docs/bolumler/fener-04.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 5,
+          "yer": "Yamaç: alt taş set",
+          "par": 2,
+          "zorluk": "kolay",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-05.svg",
+          "oyunda": "docs/bolumler/fener-05.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 6,
+          "yer": "Burnun ucu: yarın kenarı",
+          "par": 3,
+          "zorluk": "orta",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-06.svg",
+          "oyunda": "docs/bolumler/fener-06.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 7,
+          "yer": "Kıyı kayalığı",
+          "par": 4,
+          "zorluk": "zor",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-07.svg",
+          "oyunda": "docs/bolumler/fener-07.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 8,
+          "yer": "Yamaç: patika, yokuş yukarı",
+          "par": 4,
+          "zorluk": "zor",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-08.svg",
+          "oyunda": "docs/bolumler/fener-08.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 9,
+          "yer": "Yamaç: üst taş set",
+          "par": 2,
+          "zorluk": "kolay",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-09.svg",
+          "oyunda": "docs/bolumler/fener-09.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 10,
+          "yer": "Avlunun dışındaki kayalar",
+          "par": 3,
+          "zorluk": "orta",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-10.svg",
+          "oyunda": "docs/bolumler/fener-10.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 11,
+          "yer": "Kulenin çevresi",
+          "par": 4,
+          "zorluk": "zor",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-11.svg",
+          "oyunda": "docs/bolumler/fener-11.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 12,
+          "yer": "Bekçi evinin önü",
+          "par": 2,
+          "zorluk": "kolay",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-12.svg",
+          "oyunda": "docs/bolumler/fener-12.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 13,
+          "yer": "Avlunun yola bakan yanı",
+          "par": 3,
+          "zorluk": "orta",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-13.svg",
+          "oyunda": "docs/bolumler/fener-13.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 14,
+          "yer": "Fenerin içi: korkuluklu galeri",
+          "par": 4,
+          "zorluk": "zor",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-14.svg",
+          "oyunda": "docs/bolumler/fener-14.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 15,
+          "yer": "Fenerin içi: fener odası",
+          "par": 3,
+          "zorluk": "orta",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-15.svg",
+          "oyunda": "docs/bolumler/fener-15.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 16,
+          "yer": "Fenerin içi: merdiven (iniş)",
+          "par": 2,
+          "zorluk": "kolay",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-16.svg",
+          "oyunda": "docs/bolumler/fener-16.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 17,
+          "yer": "Burnun sırtı",
+          "par": 4,
+          "zorluk": "zor",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-17.svg",
+          "oyunda": "docs/bolumler/fener-17.jpg",
+          "goruntuTarihi": "2026-12-09"
+        },
+        {
+          "no": 18,
+          "yer": "Burnun tepesi (final)",
+          "par": 4,
+          "zorluk": "zor",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/fener-plan/delik-18.svg",
+          "oyunda": "docs/bolumler/fener-18.jpg",
+          "goruntuTarihi": "2026-12-09"
+        }
+      ]
+    }
+  ]
+}

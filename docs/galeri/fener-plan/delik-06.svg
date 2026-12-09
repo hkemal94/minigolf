@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" font-family="Poppins, sans-serif">
+  <!-- Fener Turu planı · Delik 6 (taslak). Burnun ucu: yarın kenarı. Kuşbakışı kroki, oyundaki taslağın ölçülerinden (src/fener/deliklerTaslak.ts); ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 09-12-2026. -->
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E1C4F"/></marker>
+  </defs>
+  <rect width="600" height="900" fill="#FAF8F5"/>
+  <text x="30" y="58" font-size="34" font-weight="600" fill="#0E1C4F">Delik 6</text>
+  <text x="570" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
+
+  <!-- deniz (batı yanı), yar ve kara -->
+  <rect x="30" y="110" width="230" height="700" fill="#8FB3CC"/>
+  <rect x="260" y="110" width="29.4" height="700" fill="#C9C1B5"/>
+  <rect x="370.6" y="110" width="199.4" height="700" fill="#D9CBA8"/>
+  <text x="145" y="470" text-anchor="middle" font-size="16" fill="#FAF8F5">deniz</text>
+  <text x="278" y="300" text-anchor="middle" font-size="13" fill="#0E1C4F" opacity="0.7" transform="rotate(-90 278 300)">yar</text>
+  <text x="470" y="470" text-anchor="middle" font-size="14" fill="#0E1C4F" opacity="0.6">kara</text>
+
+  <!-- yeşil: kaya pist; deniz yanı kenarsız, kara yanı ve iki ucu kenarlı -->
+  <rect x="289.4" y="130" width="81.2" height="650" fill="#9CBF86"/>
+  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round">
+    <line x1="370.6" y1="780" x2="370.6" y2="130"/>
+    <line x1="289.4" y1="780" x2="370.6" y2="780"/>
+    <line x1="289.4" y1="130" x2="370.6" y2="130"/>
+  </g>
+  <text x="281.4" y="598" text-anchor="end" font-size="13" fill="#0E1C4F">açık</text>
+
+  <!-- maki öbeği: düz yolu keser -->
+  <circle cx="344.3" cy="442" r="22.1" fill="#6E9B5A" stroke="#0E1C4F" stroke-width="2"/>
+  <text x="384.6" y="447" font-size="14" fill="#0E1C4F">maki</text>
+
+  <path d="M336.5,741 L311.8,533 L310.5,208" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+
+  <circle cx="336.5" cy="741" r="15" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/>
+  <text x="336.5" y="746" text-anchor="middle" font-size="15" font-weight="600" fill="#0E1C4F">B</text>
+
+  <circle cx="310.5" cy="208" r="9" fill="#0E1C4F"/>
+  <line x1="310.5" y1="208" x2="310.5" y2="162" stroke="#0E1C4F" stroke-width="2.5"/>
+  <path d="M310.5,162 L336.5,170 L310.5,178 Z" fill="#F26B6F"/>
+
+  <text x="40" y="836" font-size="13" fill="#0E1C4F" opacity="0.7">zemin: kaya · deniz yanı kenarsız (dışarı +1)</text>
+  <line x1="40" y1="850" x2="105" y2="850" stroke="#0E1C4F" stroke-width="4"/>
+  <text x="40" y="875" font-size="14" fill="#0E1C4F">1 m</text>
+  <circle cx="540" cy="830" r="36" fill="none" stroke="#0E1C4F" stroke-opacity="0.25"/>
+  <line x1="531.5" y1="853.5" x2="548.5" y2="806.5" stroke="#0E1C4F" stroke-width="2" marker-end="url(#ok)"/>
+  <text x="555" y="793.6" text-anchor="middle" font-size="13" font-weight="600" fill="#0E1C4F">K</text>
+</svg>

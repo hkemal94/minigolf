@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" font-family="Poppins, sans-serif">
+  <!-- Fener Turu planı · Delik 8 (taslak). Yamaç patikası, yokuş yukarı. Kuşbakışı kroki, oyundaki taslağın ölçülerinden (src/fener/deliklerTaslak.ts); ölçü, eğim, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 09-12-2026. -->
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E1C4F"/></marker>
+    <pattern id="ot" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#D8C27C"/><line x1="0" y1="0" x2="0" y2="10" stroke="#B59A4A" stroke-width="3"/></pattern>
+  </defs>
+  <rect width="600" height="900" fill="#FAF8F5"/>
+  <text x="30" y="58" font-size="34" font-weight="600" fill="#0E1C4F">Delik 8</text>
+  <text x="570" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
+
+  <!-- yamaç -->
+  <rect x="40" y="150" width="520" height="660" fill="#D9CBA8"/>
+  <text x="330" y="560" text-anchor="middle" font-size="14" fill="#0E1C4F" opacity="0.6">yamaç</text>
+
+  <!-- yeşil: başlangıç düzlüğü, yokuş, kıvrım ve düz son -->
+  <path d="M95,790 L172.5,790 L172.5,356 L250,356 L250,278.5 L505.8,278.5 L505.8,201 L95,201 Z" fill="#9CBF86"/>
+  <!-- kuru ot: kıvrımın dış kenarı, topu yavaşlatır -->
+  <rect x="95" y="201" width="155" height="37.2" fill="url(#ot)"/>
+  <text x="101" y="191" font-size="14" fill="#0E1C4F">kuru ot</text>
+  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round">
+    <line x1="95" y1="790" x2="172.5" y2="790"/>
+    <line x1="172.5" y1="790" x2="172.5" y2="356"/>
+    <line x1="172.5" y1="356" x2="250" y2="356"/>
+    <line x1="250" y1="356" x2="250" y2="278.5"/>
+    <line x1="250" y1="278.5" x2="505.8" y2="278.5"/>
+    <line x1="505.8" y1="278.5" x2="505.8" y2="201"/>
+    <line x1="505.8" y1="201" x2="95" y2="201"/>
+    <line x1="95" y1="201" x2="95" y2="790"/>
+  </g>
+
+  <!-- eğim: ok yokuş aşağıyı (başlangıca doğru) gösterir -->
+  <line x1="152.3" y1="430.4" x2="152.3" y2="510.4" stroke="#0E1C4F" stroke-width="1.6" marker-end="url(#ok)"/>
+  <line x1="152.3" y1="604" x2="152.3" y2="684" stroke="#0E1C4F" stroke-width="1.6" marker-end="url(#ok)"/>
+  <text x="186.5" y="542" font-size="14" fill="#0E1C4F">yokuş</text>
+
+  <path d="M133.8,759 L130.7,318.8 L208.1,275.4 L459.2,239.8" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+
+  <circle cx="133.8" cy="759" r="15" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/>
+  <text x="133.8" y="764" text-anchor="middle" font-size="15" font-weight="600" fill="#0E1C4F">B</text>
+
+  <circle cx="459.2" cy="239.8" r="9" fill="#0E1C4F"/>
+  <line x1="459.2" y1="239.8" x2="459.2" y2="193.8" stroke="#0E1C4F" stroke-width="2.5"/>
+  <path d="M459.2,193.8 L485.2,201.8 L459.2,209.8 Z" fill="#F26B6F"/>
+
+  <text x="40" y="836" font-size="13" fill="#0E1C4F" opacity="0.7">zemin: toprak · güç yetmezse top yokuştan geri iner</text>
+  <line x1="40" y1="850" x2="102" y2="850" stroke="#0E1C4F" stroke-width="4"/>
+  <text x="40" y="875" font-size="14" fill="#0E1C4F">1 m</text>
+  <circle cx="540" cy="830" r="36" fill="none" stroke="#0E1C4F" stroke-opacity="0.25"/>
+  <line x1="563.1" y1="820.4" x2="516.9" y2="839.6" stroke="#0E1C4F" stroke-width="2" marker-end="url(#ok)"/>
+  <text x="499.4" y="851.9" text-anchor="middle" font-size="13" font-weight="600" fill="#0E1C4F">K</text>
+</svg>

@@ -41,6 +41,9 @@ değişti, telefonda nasıl denenir, Kemal'in yapacağı bir şey var mı. Denen
 - Her yeni çizim (plan, maket, delik ekranı, şema) aynı PR'la `docs/galeri.json`'a eklenir (KKM'deki
   "Planlar ve çizimler" onu okur; Kemal, 19 Kasım). Değişen çizimin eski hâli `docs/galeri/eski/` altına
   kopyalanır ve "eski" bölümüne girer; eski sürüm silinmez.
+- Delik eklenince ya da değişince aynı PR'da `docs/bolumler.json` güncellenir ve `npm run bolum-goruntuleri` çalıştırılır
+  (KKM → Minigolf → Bölümler okur). Betik listeyi oyunun kodundan baştan yazar ve her deliğin oyundan başlangıç görüntüsünü
+  `docs/bolumler/<tur>-<NN>.jpg`'ye alır (yol aynı kalır); yeni delik için kroki de eklenir (Kemal, 9 Aralık 2026).
 - Kararı verilmemiş konu: sor, seçme. Açık sorular tasarım belgesinin 7. bölümünde.
 
 ## Teknik
