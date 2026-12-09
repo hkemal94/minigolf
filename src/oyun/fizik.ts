@@ -1,4 +1,5 @@
 import { FIZIK } from './ayarlar';
+import type { Zemin } from './zeminler';
 
 // OYNANABİLİR PROTOTİP · fizik. Tek bir top için yazılmış küçük bir çözücü (hazır kütüphane değil;
 // neden: tasarım belgesi 6.4). Ekrandan bağımsızdır: aynı kod oyunda ve denemede (scripts/) çalışır,
@@ -35,6 +36,8 @@ export type Kutu = {
   // (m/s) hızlı çarpan top seker yerine asmaY yüksekliğinin üstüne sıçrar (FIZIK.koltukAsmaHizi; DENEME).
   asmaHizi?: number;
   asmaY?: number;
+  // Topun yuvarlandığı zeminin türü (src/oyun/zeminler.ts → zeminli; yuvarlanma sesi bunu okur). Duvarda, engelde yok.
+  zemin?: Zemin;
 };
 
 // Hareketli engeller: zamana bağlı kutular. kur(zaman) kutuların yerini ve hızını o ana getirir.
@@ -54,6 +57,8 @@ export type Dunya = {
   icerde: (x: number, y: number, z: number) => boolean;
   // Top durduğunda pistte mi (koltuğun üstü gibi bir yerde durduysa dışarı sayılır).
   pistte: (x: number, y: number, z: number) => boolean;
+  // Dışarı çıkan top suya mı düştü (suya düşme sesi; 9 Aralık 2026). Yoksa su yok sayılır.
+  suda?: (x: number, z: number) => boolean;
   hareketli?: Hareketli;
 };
 
@@ -73,10 +78,12 @@ export type Top = {
   enHizliCarpma: number; // son adımdaki en sert çarpmanın hızı (çarpma titreşimi ve sesi okur: Sahne → src/ses/ses.ts)
   itildi: boolean; // duran top hareketli bir engelin çarpmasıyla yola çıktı (vuruş değil)
   asiyor: boolean; // top bir koltuğun üstünden sıçradı, henüz yere inmedi (aşılabilir engellerin yanları yok sayılır)
+  yerde: boolean; // son adımda zemine değdi (yuvarlanma sesi okur: src/ses/yuvarlanma.ts; havadaki top sessiz)
+  zemin: Zemin | null; // en son değdiği zeminin türü (zeminler.ts; yuvarlanma sesi bununla zemini seçer; delik ağzı sayılmaz)
 };
 
 export const yeniTop = (x: number, y: number, z: number): Top => ({
-  x, y, z, vx: 0, vy: 0, vz: 0, duruyor: true, delikte: false, disarida: false, sakin: 0, sure: 0, carpma: 0, enHizliCarpma: 0, itildi: false, asiyor: false,
+  x, y, z, vx: 0, vy: 0, vz: 0, duruyor: true, delikte: false, disarida: false, sakin: 0, sure: 0, carpma: 0, enHizliCarpma: 0, itildi: false, asiyor: false, yerde: false, zemin: null,
 });
 
 // a → b arasında, verilen ende ve yükseklikte duvar.
@@ -159,6 +166,7 @@ export function adimAt(t: Top, d: Dunya, dt: number = FIZIK.adim): void {
   t.z += t.vz * dt;
 
   let yerde = false;
+  let zemin: Zemin | null = null; // bu adımda değilen zeminin türü (yuvarlanma sesi)
   let yereIndi = false; // aşılabilir olmayan bir yüzeye üstten değdi (sıçrayan top indi)
   const c = d.delik;
   for (let i = 0; i < d.kutular.length; i++) {
@@ -211,6 +219,7 @@ export function adimAt(t: Top, d: Dunya, dt: number = FIZIK.adim): void {
       if (uzak >= R || t.y < yuz - (yuz - k.y0) * 0.5) continue;
       const ez = -k.egim * ters;
       yerde = true;
+      zemin = k.zemin ?? zemin;
       yereIndi = true;
       degme(t, -ez * k.sin, ters, ez * k.cos, R - uzak, k.sekme, k.surtunme);
       continue;
@@ -241,7 +250,10 @@ export function adimAt(t: Top, d: Dunya, dt: number = FIZIK.adim): void {
         const b = ro > 1e-9 ? ro : 1;
         ex = ro > 1e-9 ? dx / b : 1; ey = 0; ez = ro > 1e-9 ? dz / b : 0; girme = k.hx - ro + R;
       }
-      if (ey > 0.7) yerde = true;
+      if (ey > 0.7) {
+        yerde = true;
+        zemin = k.zemin ?? zemin;
+      }
       degme(t, ex, ey, ez, girme, k.sekme, k.surtunme);
       continue;
     }
@@ -294,6 +306,7 @@ export function adimAt(t: Top, d: Dunya, dt: number = FIZIK.adim): void {
     }
     if (ey > 0.7) {
       yerde = true;
+      zemin = k.zemin ?? zemin;
       if (k.asmaHizi === undefined) yereIndi = true;
     }
     if (k.hiz) {
@@ -308,6 +321,8 @@ export function adimAt(t: Top, d: Dunya, dt: number = FIZIK.adim): void {
   }
 
   if (t.asiyor && yereIndi && t.vy <= 0.01) t.asiyor = false;
+  t.yerde = yerde;
+  if (zemin) t.zemin = zemin;
 
   if (!d.icerde(t.x, t.y, t.z)) {
     t.disarida = true;

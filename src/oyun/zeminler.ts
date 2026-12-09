@@ -1,4 +1,5 @@
 import { FIZIK } from './ayarlar';
+import type { Kutu } from './fizik';
 
 // ZEMİNLER · topun yuvarlandığı her yüzeyin yavaşlaması TEK YERDE (Kemal, 9 Aralık 2026: "top sürtünmesi her bölümde aynı
 // değil; bazı delikler sanki buz üstünde"). Bütün turların bütün delikleri (Stadyum: src/oyun/dunya.ts, Fener:
@@ -45,3 +46,11 @@ export const ZEMIN_YAVASLAMA: Record<Zemin, number> = {
 
 // Fizikteki sürtünme katsayısı (kutuların `surtunme` alanı).
 export const zeminSurtunme = (z: Zemin): number => ZEMIN_YAVASLAMA[z] / FIZIK.yercekimi;
+
+// Bir zemin kutusunu türüyle işaretler; sürtünmesini bu tablodan yazar. Delikler zemini hep bununla kurar (yuvarlanma sesi türü
+// buradan okur: src/ses/yuvarlanma.ts → zeminSesi).
+export function zeminli<T extends Kutu>(z: Zemin, k: T): T {
+  k.zemin = z;
+  k.surtunme = zeminSurtunme(z);
+  return k;
+}

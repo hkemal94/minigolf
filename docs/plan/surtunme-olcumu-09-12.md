@@ -14,6 +14,8 @@ Kemal (9 Aralık, Minigolf'ü oynadıktan sonra): "Top sürtünmesi her bölümd
 - **Ne değişti:** bütün zeminlerin yavaşlaması tek bir tabloda (`src/oyun/zeminler.ts`). Stadyum'un ve Fener'in bütün delikleri
   yalnız buradan okur; delik içinde elle verilmiş zemin değeri kalmadı. Sert zeminler çim kadar yavaşlatır (0,4 → 0,65, DENEME):
   hiçbir zemin çimden hızlı değil. Çim, toprak, kum, kuru ot aynı kaldı.
+- **Yuvarlanma sesi** (#62 ile birleşince): ses zemini artık sürtünmeden değil, aynı tablodaki zemin türünden seçer (her zemin kutusu
+  türüyle işaretli: `zeminli`). Beton, karo, taş, kaya yine sert ses; çim, toprak, kuru ot boğuk; kum hışırtılı.
 - **Değişmeyen:** deliklerin biçimi, ölçüsü, engeller, par; vuruş gücü; düşen topun sekmesi (sert zemin hâlâ daha çok seker).
 - **Par:** fizikle oynayan bot her deliği önce de sonra da par içinde bitirdi (36 deliğin hepsi).
 

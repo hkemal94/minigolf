@@ -167,7 +167,7 @@ function uzantiSec(): 'ogg' | 'mp3' {
   }
   return uzanti;
 }
-const tampon = new Map<string, Promise<AudioBuffer | null>>();
+const tampon = new Map<string, Promise<AudioBuffer | null>>(); // anahtar: klasör + ad
 async function coz(b: AudioContext, yol: string): Promise<AudioBuffer> {
   const veri = await (await fetch(yol)).arrayBuffer();
   return await new Promise<AudioBuffer>((tamam, hata) => {
@@ -176,16 +176,28 @@ async function coz(b: AudioContext, yol: string): Promise<AudioBuffer> {
     p?.then(tamam, hata);
   });
 }
-function yukle(b: AudioContext, ad: string): Promise<AudioBuffer | null> {
-  let p = tampon.get(ad);
+// Bir ses dosyasını (klasör + ad, uzantısız) bir kez indirip çözer. Efektler ve yuvarlanma da kullanır (src/ses/ses.ts,
+// src/ses/yuvarlanma.ts; klasörleri public/sesler/efekt/).
+export function sesDosyasiYukle(b: AudioContext, klasor: string, ad: string): Promise<AudioBuffer | null> {
+  let p = tampon.get(klasor + ad);
   if (!p) {
     const u = uzantiSec();
-    p = coz(b, `${TABAN}${ad}.${u}`)
-      .catch(() => (u === 'ogg' ? coz(b, `${TABAN}${ad}.mp3`) : Promise.reject(new Error(ad))))
-      .catch(() => null); // dosya yoksa o katman sessiz kalır
-    tampon.set(ad, p);
+    p = coz(b, `${klasor}${ad}.${u}`)
+      .catch(() => (u === 'ogg' ? coz(b, `${klasor}${ad}.mp3`) : Promise.reject(new Error(ad))))
+      .catch(() => null); // dosya yoksa o ses çalmaz
+    tampon.set(klasor + ad, p);
   }
   return p;
+}
+const yukle = (b: AudioContext, ad: string) => sesDosyasiYukle(b, TABAN, ad);
+
+// Ses bağlamı (açılmamış olabilir: dosyalar yine de önden indirilip çözülür).
+export const sesBaglami = (): AudioContext | null => baglamKur();
+
+// Ortak ses bağlamı (efektler ve yuvarlanma da buradan çalar). İlk dokunuştan önce ya da sekme arka plandayken null.
+export function calanBaglam(): AudioContext | null {
+  const b = baglamKur();
+  return b && b.state === 'running' ? b : null;
 }
 
 const rastgele = (a: number, b: number) => a + Math.random() * (b - a);

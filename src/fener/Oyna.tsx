@@ -7,6 +7,8 @@ import { DENEME as OLCU, TOP_YARICAP } from '../maket/olculer';
 import { FIZIK, GORUNUS, PUAN, VURUS } from '../oyun/ayarlar';
 import { adimAt, hareketliItme, vur, yeniTop, zamaniIlerlet, type Top } from '../oyun/fizik';
 import { vurusHizi } from '../oyun/tahmin';
+import { carpma, deligeGirdi, efekt, efektleriOndenYukle, suyaDustu } from '../ses/ses';
+import { yuvarlanma, yuvarlanmaDur, zeminSesi } from '../ses/yuvarlanma';
 import { dokuluMalzeme, dunyaYerlesimi, type DokuAdi, type Dokular } from '../oyun/dokular';
 import { renk } from '../sahne/renkler';
 import { BITKI_RENGI, DENEME as GD, sahneRengi, yuvarlakNormal } from '../oyun/gorunumDenemesi';
@@ -247,6 +249,11 @@ const yildizHesap = (par: number, vurus: number) => {
 export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontrol: { current: OrbitControls | null }; bildir: (b: OyunBilgisi) => void; yeniden: number }) {
   const { camera, gl, size } = useThree();
   const d = taslakDelik(no)!;
+  // Delik açılınca efekt dosyaları önden iner; kapanınca yuvarlanma sesi durur (9 Aralık 2026).
+  useEffect(() => {
+    efektleriOndenYukle();
+    return () => yuvarlanmaDur();
+  }, []);
   const durum = useMemo<Durum>(
     () => {
       // Hareketli engelin zamanı her açılışta baştan (önizlemede ışık kendi döner; oyun başlayınca saat oyunun).
@@ -409,6 +416,7 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
         const t = durum.top;
         durum.onceki = [t.x, t.y, t.z];
         vur(t, n.yonX, n.yonZ, vurusHizi(n.guc));
+        efekt('vurus'); // vuruş sesi (9 Aralık 2026)
         durum.vurus += 1;
       }
       bilgi({ guc: null });
@@ -460,6 +468,7 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
       // Hareketli engel (15, 18): zaman top dursa da akar; duran topa çarpan kol ya da kanat onu yola çıkarır (vuruş sayılmaz).
       const dunya = d.dunya;
       const durmustu = t.duruyor;
+      let sert = 0; // bu karedeki en sert çarpma (ses ve titreşim; src/ses/ses.ts)
       durum.birikim += Math.min(dt, 0.05);
       // Deneme kancası (?bot=1) saati durdurunca top da bekler (bot vuruşu zamanla birlikte __fenerIleri ile ilerletir).
       if (durum.saatDurdu) durum.birikim = 0;
@@ -470,14 +479,20 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
         if (t.duruyor) hareketliItme(t, dunya);
         if (t.duruyor) continue;
         adimAt(t, dunya);
+        if (t.enHizliCarpma > sert) sert = t.enHizliCarpma;
         if (t.disarida || (t.delikte && t.duruyor)) break;
       }
       if (durum.birikim > FIZIK.adim) durum.birikim = 0;
+      if (sert > 0) carpma(sert);
       if (t.disarida) {
+        if (d.dunya.suda?.(t.x, t.z)) suyaDustu(); // suya düşme sesi (9 Aralık 2026)
         durum.bekle = 1.2;
         bilgi({ durum: 'disari' });
       } else if (t.duruyor && !durmustu) {
-        if (t.delikte) durum.bitti = true;
+        if (t.delikte) {
+          durum.bitti = true;
+          deligeGirdi(durum.vurus < d.par); // deliğe giriş sesi ve titreşimi; par altındaysa başarı ezgisi (par DENEME)
+        }
         bilgi();
       }
       const k = kontrol.current;
@@ -489,15 +504,22 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
       }
     } else if (!t.duruyor) {
       durum.birikim += Math.min(dt, 0.05);
+      let sert = 0; // bu karedeki en sert çarpma (ses ve titreşim; src/ses/ses.ts)
       while (durum.birikim >= FIZIK.adim && !t.duruyor && !t.disarida) {
         adimAt(t, d.dunya);
+        if (t.enHizliCarpma > sert) sert = t.enHizliCarpma;
         durum.birikim -= FIZIK.adim;
       }
+      if (sert > 0) carpma(sert);
       if (t.disarida) {
+        if (d.dunya.suda?.(t.x, t.z)) suyaDustu(); // suya düşme sesi (9 Aralık 2026)
         durum.bekle = 1.2;
         bilgi({ durum: 'disari' });
       } else if (t.duruyor) {
-        if (t.delikte) durum.bitti = true;
+        if (t.delikte) {
+          durum.bitti = true;
+          deligeGirdi(durum.vurus < d.par); // deliğe giriş sesi ve titreşimi; par altındaysa başarı ezgisi (par DENEME)
+        }
         bilgi();
       }
       // Kamera topu izler: hedef ve kamera topla birlikte kayar.
@@ -510,6 +532,9 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
         camera.position.add(fark);
       }
     }
+    // Yuvarlanma sesi (9 Aralık 2026; src/ses/yuvarlanma.ts): yerde yuvarlanan topun hızı ve altındaki zemin.
+    const yuvarlaniyor = !t.duruyor && !t.disarida && !t.delikte && t.yerde;
+    yuvarlanma(yuvarlaniyor ? Math.hypot(t.vx, t.vz) : 0, zeminSesi(t.zemin));
     if (topRef.current) topRef.current.position.set(t.x, t.y, t.z);
     // Duran topun çevresinde halka (top küçük; Stadyum'daki gibi yeri belli olsun).
     const halka = halkaRef.current;
