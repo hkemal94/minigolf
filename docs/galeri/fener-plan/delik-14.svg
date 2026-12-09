@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" font-family="Poppins, sans-serif">
+  <!-- Fener Turu planı · Delik 14 (taslak). Fenerin içi: korkuluklu galeri. Kuşbakışı kroki, oyundaki taslağın ölçülerinden (src/fener/deliklerTaslak.ts); ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 09-12-2026. -->
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E1C4F"/></marker>
+  </defs>
+  <rect width="600" height="900" fill="#FAF8F5"/>
+  <text x="30" y="58" font-size="34" font-weight="600" fill="#0E1C4F">Delik 14</text>
+  <text x="570" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
+
+  <!-- yeşil: galerinin döşemesi, fener odasının çevresinde halka -->
+  <path d="M90,470 a210,210 0 1,0 420,0 a210,210 0 1,0 -420,0 M169.8,470 a130.2,130.2 0 1,0 260.4,0 a130.2,130.2 0 1,0 -260.4,0" fill="#9CBF86" fill-rule="evenodd"/>
+  <!-- korkuluk: dikmelerin arasından geçen top dışarı (+1) -->
+  <circle cx="300" cy="470" r="210" fill="none" stroke="#0E1C4F" stroke-width="1.5" stroke-dasharray="3 5"/>
+  <g fill="#0E1C4F">
+    <circle cx="510" cy="470" r="2.6"/>
+    <circle cx="508.2" cy="497.4" r="2.6"/>
+    <circle cx="502.8" cy="524.4" r="2.6"/>
+    <circle cx="494" cy="550.4" r="2.6"/>
+    <circle cx="481.9" cy="575" r="2.6"/>
+    <circle cx="466.6" cy="597.8" r="2.6"/>
+    <circle cx="448.5" cy="618.5" r="2.6"/>
+    <circle cx="427.8" cy="636.6" r="2.6"/>
+    <circle cx="405" cy="651.9" r="2.6"/>
+    <circle cx="380.4" cy="664" r="2.6"/>
+    <circle cx="354.4" cy="672.8" r="2.6"/>
+    <circle cx="327.4" cy="678.2" r="2.6"/>
+    <circle cx="300" cy="680" r="2.6"/>
+    <circle cx="272.6" cy="678.2" r="2.6"/>
+    <circle cx="245.6" cy="672.8" r="2.6"/>
+    <circle cx="219.6" cy="664" r="2.6"/>
+    <circle cx="195" cy="651.9" r="2.6"/>
+    <circle cx="172.2" cy="636.6" r="2.6"/>
+    <circle cx="151.5" cy="618.5" r="2.6"/>
+    <circle cx="133.4" cy="597.8" r="2.6"/>
+    <circle cx="118.1" cy="575" r="2.6"/>
+    <circle cx="106" cy="550.4" r="2.6"/>
+    <circle cx="97.2" cy="524.4" r="2.6"/>
+    <circle cx="91.8" cy="497.4" r="2.6"/>
+    <circle cx="90" cy="470" r="2.6"/>
+    <circle cx="91.8" cy="442.6" r="2.6"/>
+    <circle cx="97.2" cy="415.6" r="2.6"/>
+    <circle cx="106" cy="389.6" r="2.6"/>
+    <circle cx="118.1" cy="365" r="2.6"/>
+    <circle cx="133.4" cy="342.2" r="2.6"/>
+    <circle cx="151.5" cy="321.5" r="2.6"/>
+    <circle cx="172.2" cy="303.4" r="2.6"/>
+    <circle cx="195" cy="288.1" r="2.6"/>
+    <circle cx="219.6" cy="276" r="2.6"/>
+    <circle cx="245.6" cy="267.2" r="2.6"/>
+    <circle cx="272.6" cy="261.8" r="2.6"/>
+    <circle cx="300" cy="260" r="2.6"/>
+    <circle cx="327.4" cy="261.8" r="2.6"/>
+    <circle cx="354.4" cy="267.2" r="2.6"/>
+    <circle cx="380.4" cy="276" r="2.6"/>
+    <circle cx="405" cy="288.1" r="2.6"/>
+    <circle cx="427.8" cy="303.4" r="2.6"/>
+    <circle cx="448.5" cy="321.5" r="2.6"/>
+    <circle cx="466.6" cy="342.2" r="2.6"/>
+    <circle cx="481.9" cy="365" r="2.6"/>
+    <circle cx="494" cy="389.6" r="2.6"/>
+    <circle cx="502.8" cy="415.6" r="2.6"/>
+    <circle cx="508.2" cy="442.6" r="2.6"/>
+  </g>
+  <text x="300" y="246" text-anchor="middle" font-size="14" fill="#0E1C4F">korkuluk</text>
+  <!-- fener odasının camlı duvarı (top seker) -->
+  <circle cx="300" cy="470" r="130.2" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="5" opacity="0.9"/>
+  <text x="300" y="466" text-anchor="middle" font-size="14" fill="#0E1C4F">fener odası</text>
+  <text x="300" y="486" text-anchor="middle" font-size="13" fill="#0E1C4F" opacity="0.7">cam</text>
+
+  <path d="M471.5,480.5 A171.5,171.5 0 0 1 128.5,470" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+
+  <circle cx="471.5" cy="480.5" r="15" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/>
+  <text x="471.5" y="485.5" text-anchor="middle" font-size="15" font-weight="600" fill="#0E1C4F">B</text>
+
+  <circle cx="128.5" cy="470" r="9" fill="#0E1C4F"/>
+  <line x1="128.5" y1="470" x2="128.5" y2="424" stroke="#0E1C4F" stroke-width="2.5"/>
+  <path d="M128.5,424 L154.5,432 L128.5,440 Z" fill="#F26B6F"/>
+
+  <text x="40" y="836" font-size="13" fill="#0E1C4F" opacity="0.7">zemin: taş · dikmelerden geçen top dışarı (+1)</text>
+  <line x1="40" y1="850" x2="110" y2="850" stroke="#0E1C4F" stroke-width="4"/>
+  <text x="40" y="875" font-size="14" fill="#0E1C4F">1 m</text>
+  <circle cx="540" cy="830" r="36" fill="none" stroke="#0E1C4F" stroke-opacity="0.25"/>
+  <line x1="540" y1="855" x2="540" y2="805" stroke="#0E1C4F" stroke-width="2" marker-end="url(#ok)"/>
+  <text x="540" y="791" text-anchor="middle" font-size="13" font-weight="600" fill="#0E1C4F">K</text>
+</svg>

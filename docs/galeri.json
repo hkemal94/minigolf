@@ -510,6 +510,60 @@
     },
     {
       "bolum": "fener",
+      "grup": "Fener Turu planı: ilk 6 deliğin krokisi (9 Aralık; oyundaki taslağın ölçülerinden, Bölümler için)",
+      "baslik": "Fener Turu planı · Delik 1 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-plan/delik-01.svg",
+      "not": "Kuşbakışı kroki, oyundaki taslağın ölçülerinden (src/fener/deliklerTaslak.ts); ölçü, par (2), zorluk (kolay) DENEME. Ad yok. Tek bayrak deliğin içinde. Avlu, kulenin kapısı: kapının önünden başlayan düz, kısa toprak pist; dört yanı kenarlı, engel yok."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener Turu planı: ilk 6 deliğin krokisi (9 Aralık; oyundaki taslağın ölçülerinden, Bölümler için)",
+      "baslik": "Fener Turu planı · Delik 6 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-plan/delik-06.svg",
+      "not": "Kuşbakışı kroki, oyundaki taslağın ölçülerinden (src/fener/deliklerTaslak.ts); ölçü, par (3), zorluk (orta) DENEME. Ad yok. Tek bayrak deliğin içinde. Burnun ucu, yarın kenarı: kaya pist; deniz yanı kenarsız (dışarı +1), ortada maki öbeği."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener Turu planı: ilk 6 deliğin krokisi (9 Aralık; oyundaki taslağın ölçülerinden, Bölümler için)",
+      "baslik": "Fener Turu planı · Delik 8 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-plan/delik-08.svg",
+      "not": "Kuşbakışı kroki, oyundaki taslağın ölçülerinden (src/fener/deliklerTaslak.ts); ölçü, eğim, par (4), zorluk (zor) DENEME. Ad yok. Tek bayrak deliğin içinde. Yamaç patikası: yokuş yukarı, üstte sağa kıvrım; kıvrımın dış kenarı kuru ot."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener Turu planı: ilk 6 deliğin krokisi (9 Aralık; oyundaki taslağın ölçülerinden, Bölümler için)",
+      "baslik": "Fener Turu planı · Delik 14 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-plan/delik-14.svg",
+      "not": "Kuşbakışı kroki, oyundaki taslağın ölçülerinden (src/fener/deliklerTaslak.ts); ölçü, par (4), zorluk (zor) DENEME. Ad yok. Tek bayrak deliğin içinde. Fenerin içi, galeri: fener odasının camı ile korkuluk arasında halka pist; delik halkanın öbür yanında."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener Turu planı: ilk 6 deliğin krokisi (9 Aralık; oyundaki taslağın ölçülerinden, Bölümler için)",
+      "baslik": "Fener Turu planı · Delik 16 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-plan/delik-16.svg",
+      "not": "Kuşbakışı kroki, oyundaki taslağın ölçülerinden (src/fener/deliklerTaslak.ts); ölçü, par (2), zorluk (kolay) DENEME. Ad yok. Tek bayrak deliğin içinde. Fenerin içi, dönen merdiven: üst sahanlıktan basamaklar boyunca iniş, delik kapının önündeki alt sahanlıkta. Kuşbakışı olduğu için katlar üst üste çizildi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener Turu planı: ilk 6 deliğin krokisi (9 Aralık; oyundaki taslağın ölçülerinden, Bölümler için)",
+      "baslik": "Fener Turu planı · Delik 18 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-plan/delik-18.svg",
+      "not": "Kuşbakışı kroki, oyundaki taslağın ölçülerinden (src/fener/deliklerTaslak.ts); ölçü, eğim, süre, par (4), zorluk (en zor) DENEME. Ad yok. Tek bayrak deliğin içinde. Burnun tepesi (final): kaya pist, iki kaya arasında geçit; ahşap kanat fenerin ışığı geçerken açılır; geçitten sonra kısa yokuş."
+    },
+    {
+      "bolum": "fener",
       "grup": "Adım 2: 1, 16 ve 18 oynanabilir taslak; tur akşam (6 Aralık; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
       "baslik": "Delik 1 · kulenin kapısı: başlangıç (kapının basamağının dibi; kamera deliğin ötesinden kapıya bakar)",
       "tarih": "2026-12-06",

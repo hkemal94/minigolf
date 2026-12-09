@@ -5,6 +5,17 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Bölümler: KKM için delik listesi ve görüntüler (9 Aralık 2026; öneri, `ajans/bolumler`)
+
+Kemal (9 Aralık): KKM'deki Minigolf sayfasında kalıcı "Bölümler" kısmı; her delik bir kart (kroki, oyundan görüntü, yer adı, par, zorluk).
+KKM tarafı ayrı PR; bu depoda yalnız veri. **Oyunda değişen yok.** Yeni: `docs/bolumler.json` (iki tur, 36 delik; biçim KKM'yle sabit), her deliğin
+oyundan başlangıç görüntüsü `docs/bolumler/stadyum-NN.jpg` ve `fener-NN.jpg` (telefon boyu 390 × 844), görüntüleri ve listeyi tek komutla yenileyen
+`npm run bolum-goruntuleri` (`araclar/bolum-goruntuleri.mjs`; oyunun deneme sunucusunu kendisi açar, par ve zorluğu oyunun kodundan okur). Fener'in
+krokisi olmayan altı deliğine (1, 6, 8, 14, 16, 18) oyundaki taslağın ölçülerinden kuşbakışı kroki (`docs/galeri/fener-plan/`, galeride). Kural
+(CLAUDE.md): delik eklenince ya da değişince aynı PR'da liste ve görüntüler yenilenir. Fener'in par ve zorluğu DENEME (`deneme: true`); 18'in
+"en zor"u listede "zor" yazar (biçimde üç değer var). **Denendi:** betik 36 görüntünün hepsini aldı; `npm run build` temiz. **Denenmedi:** KKM'deki
+kart (KKM PR'ı ayrı); gerçek telefon.
+
 ## Destek e-postası (8 Aralık 2026; öneri, `ajans/destek-eposta`)
 
 Kemal (8 Aralık soru turu): "Şimdilik benim şahsi mailimi kullan". **Ekranda:** Ayarlar → Hakkında → Destek e-postası satırında Kemal'in
