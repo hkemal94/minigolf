@@ -691,6 +691,28 @@ ikincisi deliğe); zaman deneme kancasıyla ileri sarıldı. Görüntüler `gale
 `ekranlar/ana-ekran-fener-turlar-13-390x844.png`. *Denenmedi:* gerçek telefon; insan elinin ilk vuruşta kıvrıma bırakma payı (güç aralığı dar,
 yalnız hesapla bakıldı). *Açık soru:* 7. bölüm, "13: kıvrımın dış yanı".
 
+**Adım 7 · 11 oynanabilir taslak (9 Aralık 2026; öneri, `ajans/fener-11`; Kemal onaylamadı).** Kems'in işi: kalan deliklerden sıradaki (11).
+Kroki plandaki gibi (`galeri/fener-plan/delik-11.svg`), ölçüler kroki ölçeğinden ve fenerin modelinden. `?fenerOnizleme=1` → "Oyna: 11" (ya da
+`&oyna=11`). Kod `src/fener/deliklerTaslak.ts` (`delik11`; ölçüler `DELIK_11`). Fizik ayarlarına dokunulmadı; yeni parça: yarıçap yönünde eğik
+döşeme dilimi (`egikDilim`, 16'daki dilimin 90° çevrilmiş hâli). Kamera 16'daki kule kamerası: top kuleyi dolanırken kamera da kulenin dışında
+onunla döner (kulenin ya da bekçi evinin içine girmez). Turlar'daki taslak Fener kartı: dolu kutular 1–14, 16, 18; "Yakında: 15 · 17"; taslak
+turun par toplamı 49 (DENEME). Planda 11 için açık soru yoktu; eğimin oranı 7. bölümde soru.
+
+| Delik | Ne var (öneri) | Ölçü (DENEME) | Par · zorluk (DENEME) | Hesapla denenen (oyunun fiziğiyle) |
+|---|---|---|---|---|
+| 11 · kulenin çevresi | toprak pist kulenin dibini kuzeydoğu yanda dolanır (kapının önünden kuzeye, bekçi evinin duvarına kadar); iç kenarı kulenin taş kaidesi (top yüzlerinden seker), dış kenarı kiremit kenar; pist dışa doğru eğik, top kuleden uzaklaşmak ister; delik kulenin ardında, kaideye yakın, başlangıçtan görünmez | 92° yay (orta çizgide ≈ 6,5 m); dış yarıçap 4,7 m; en 1,3 m (kaidenin köşelerinde) – 1,56 m (yüzlerinin ortasında); yan eğim %4 (1,3 m'de 5,2 cm); delik kaidenin yüzünden 0,34 m, uçtan ≈ 10° | 4 · zor | 9000 ilk vuruşta 28'i girer (kaideden ya da dış kenardan sekerek; hepsi güç %64 ve üstü); 8'i dışarı (çok güçlü top deliğin ağzından sekip uçtaki kenarı aşıyor; 3, 10 ve 12'deki gibi). Başlangıca bırakılan top yerinde durur (eğim yavaşlamadan küçük); pistte duran 8964 topun 2785'i dış kenarın dibinde. İkinci vuruş: duran toplardan seçilen 61 yerin hepsinden giren yol var |
+
+*Yer:* avlunun düzlüğünde, kulenin dibinde. Modelde kulenin kapısı 0°'de (doğu, yola bakar; 1'in pisti kapının önünden doğuya gider), bekçi evinin
+doğu duvarı ≈ -110°'de (açılar kulenin ekseninde, doğudan kuzeye). Pist ikisinin arasında: -12°'den -104°'ye (krokide ≈ 100°; evin duvarı yüzünden
+8° kısa). Arazi değişmedi.
+*Plandan fark:* krokide kule 2,85 m yarıçaplı bir daire, iç kenar kavisli duvar. Modelde kulenin dibindeki taş kaide **sekizgen**: köşeleri
+kulenin ekseninden 3,4 m, yüzleri 3,14 m, 1,2 m yüksek. Modelde olmayan kavisli duvar çizilmedi; pistin iç kenarı kaidenin kendisi (üç düz yüz,
+aralarında iki köşe; köşeden seken top yön değiştirir). Kaide krokidekinden geniş olduğu için pist dışa kaydı (iç kenar 3,14–3,4 m, dış 4,7 m).
+*Tarayıcıda (390 × 844):* bot deliği fareyle oynadı (topa dokun, geri çek, bırak). Tek vuruşta giren yol olduğu için botun ilk vuruşu girmeyen
+vuruşlarla sınırlandı (insan oynayışına yakın olsun): ilk vuruş dış kenardan sekip deliğin ≈ 7 cm yanına, ikincisi deliğe (2 vuruş). Zaman deneme
+kancasıyla ileri sarıldı. Görüntüler `galeri/fener-oyna/` 35–37; Turlar'daki kart `ekranlar/ana-ekran-fener-turlar-11-390x844.png`.
+*Denenmedi:* gerçek telefon; eğimin elde nasıl hissettirdiği (yalnız hesapla ve botla bakıldı). *Açık soru:* 7. bölüm, "11: yan eğim".
+
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
 ### 4.1 Yer (künye)
@@ -2185,6 +2207,10 @@ Kemal'in kararını bekleyenler.
 - **Fener 13: kıvrımın dış yanı** (8 Aralık gece; 3.4 "Adım 6"; önerilen ilk sırada). Krokideki gibi yola bakan yan baştan sona kenarsız;
   düz yöne yakın vuruşta güç %45'i geçince top çoğunlukla kıvrımı aşıp dışarı düşüyor. (a) böyle kalsın: orta delik, ölçülü vuruş ister;
   (b) kıvrımın dış yanına kısa bir kenar (≈ 2 m) konsun, düz bölüm açık kalsın (daha bağışlayıcı; krokiden ayrılır).
+- **Fener 11: yan eğim** (9 Aralık; 3.4 "Adım 7"; önerilen ilk sırada). Pist dışa doğru eğik, oranı planda açık bırakılmıştı; taslak %4 ile
+  kuruldu. (a) %4 kalsın: top yuvarlanırken dışa kıvrılır, durduğu yerde kalır; (b) daha dik (≈ %7 ve üstü): yerçekimi toprağın
+  yavaşlamasını (0,65) aşar, top eğimde hiç durmaz, hep dış kenara iner; delik ancak top yuvarlanırken girer (daha zor; denenmedi);
+  (c) eğim olmasın: yalnız kaideden ve dış kenardan sekme (daha kolay).
 
 ## 8. Ödül: pul koleksiyonu
 

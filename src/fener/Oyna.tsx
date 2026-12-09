@@ -452,7 +452,7 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
       // Kamera topu izler: hedef ve kamera topla birlikte kayar.
       const k = kontrol.current;
       if (k && !t.disarida && d.kuleKamerasi) {
-        // 16: kamera kulenin dışında, topun açısıyla kulenin çevresinde döner ve topla iner (kulenin kameraya bakan yarısı kesilir).
+        // 16 ve 11: kamera kulenin dışında, topun açısıyla kulenin çevresinde döner (16: topla iner, kulenin kameraya bakan yarısı kesilir).
         const kk = d.kuleKamerasi;
         const a = Math.atan2(t.z, t.x) + kk.onde;
         const hedefKamera = new Vector3(...dunyaya(d, kk.uzaklik * Math.cos(a), t.y + kk.yukari, kk.uzaklik * Math.sin(a)));
