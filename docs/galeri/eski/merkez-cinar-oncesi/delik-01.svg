@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" font-family="Poppins, sans-serif">
+  <!-- Merkez Turu planı · Delik 1 (taslak). Meydan, çeşmenin önü (tur burada başlar). Kuşbakışı kroki; ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 09-12-2026. -->
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E1C4F"/></marker>
+  </defs>
+  <rect width="600" height="900" fill="#FAF8F5"/>
+  <text x="30" y="58" font-size="34" font-weight="600" fill="#0E1C4F">Delik 1</text>
+  <text x="570" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
+  <rect x="40" y="120" width="520" height="640" fill="#E8DFCF"/>
+  <text x="300" y="735" text-anchor="middle" font-size="16" fill="#0E1C4F" opacity="0.55">meydan</text>
+  <!-- yeşil: pist (zemin yerin kendi zemini; kenar ince kiremit bordür) -->
+  <path d="M258,230 L342,230 L342,685 L258,685 Z" fill="#9CBF86"/>
+  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round">
+    <line x1="258" y1="230" x2="342" y2="230"/>
+    <line x1="342" y1="230" x2="342" y2="685"/>
+    <line x1="342" y1="685" x2="258" y2="685"/>
+    <line x1="258" y1="685" x2="258" y2="230"/>
+  </g>
+  <circle cx="452" cy="262" r="63" fill="#E8DFCF" stroke="#0E1C4F" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <text x="452" y="267" text-anchor="middle" font-size="13" fill="#0E1C4F">çeşme</text>
+  <text x="452" y="345" text-anchor="middle" font-size="12" fill="#0E1C4F" opacity="0.7">(yeri öneri)</text>
+  <path d="M300,645 L300,292" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+  <circle cx="300" cy="645" r="15" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/>
+  <text x="300" y="650" text-anchor="middle" font-size="15" font-weight="600" fill="#0E1C4F">B</text>
+  <circle cx="300" cy="292" r="9" fill="#0E1C4F"/>
+  <line x1="300" y1="292" x2="300" y2="246" stroke="#0E1C4F" stroke-width="2.5"/>
+  <path d="M300,246 L326,254 L300,262 Z" fill="#F26B6F"/>
+  <text x="40" y="822" font-size="13" fill="#0E1C4F" opacity="0.7">zemin: taş (kaldırım) · hızlı: az güç yeter</text>
+  <line x1="40" y1="850" x2="110" y2="850" stroke="#0E1C4F" stroke-width="4"/>
+  <text x="40" y="875" font-size="14" fill="#0E1C4F">1 m</text>
+  <circle cx="540" cy="830" r="36" fill="none" stroke="#0E1C4F" stroke-opacity="0.25"/>
+  <line x1="535.5" y1="855.6" x2="544.5" y2="804.4" stroke="#0E1C4F" stroke-width="2" marker-end="url(#ok)"/>
+  <text x="547.6" y="791.7" text-anchor="middle" font-size="13" font-weight="600" fill="#0E1C4F">K</text>
+</svg>

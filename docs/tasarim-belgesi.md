@@ -815,11 +815,12 @@ henüz yok. Plan: `plan/merkez-turu-plani.md` (Kems Ajans; taslağı Oyun Tasar�
 
 **Yer (künye ve KKM tek haritası):** meydan ≈ 60 × 60 m, çevresi taş halka yol; kuzeyde belediye, doğuda kahvehane, güneydoğuda pazar binası,
 güneybatı köşesinde karakol, batıda eczane ve dükkânlı evler; okul kuzeydoğuda, postane kuzey-kuzeybatıda. Meydanda eski taş çeşme ve yaşlı bir
-çınar (künye); haritada çeşme yok, çınarın yeri okunmadı: ikisinin yeri öneri. Çarşının dükkânları adsız (künye: kahvehane, bakkal, fırın,
+çınar (künye); **çınar meydanın ortasında** (KKM haritasındaki gibi; Kemal, 9 Aralık 2026). Haritada çeşme yok: meydanın içinde, çınarın ≈ 13 m
+güneybatısında (öneri). Çarşının dükkânları adsız (künye: kahvehane, bakkal, fırın,
 eczanenin yanında terzi, kasap, berber). Zemin ağırlıkla taş ve kaldırım (3.2 yüzey tablosu; ilk taş ağırlıklı tur); çınarın dibinde toprak,
 kahvehanenin karşısında ahşap sahanlık. İnsanlar kapalı (`ORTAM.insanlarAcik`).
 
-**Delik akışı (öneri; ölçü, zorluk, par DENEME; toplam par 54).** Çeşmenin önünde başlar, meydanın ortasında biter (3.3). Nefes delikleri 5, 9, 13, 16;
+**Delik akışı (öneri; ölçü, zorluk, par DENEME; toplam par 54).** Çeşmenin önünde başlar, meydanın ortasında çınarın çevresinde biter (3.3). Nefes delikleri 5, 9, 13, 16;
 hareketli delikler **14** (inip kalkan kepenk), **17** (açılıp kapanan kapı), **18** (iki kepenk sırayla; final); üçü de önce sabit gelir.
 
 | No | Yer | Yeni şey | Zorluk · par (DENEME) |
@@ -841,7 +842,7 @@ hareketli delikler **14** (inip kalkan kepenk), **17** (açılıp kapanan kapı)
 | 15 | Batıdaki sokak, bahçe duvarları arası | dar S sokak | zor · 4 |
 | 16 | Bahçe kapısının önü (nefes) | — | kolay · 2 |
 | 17 | Meydana dönen yol, bahçe duvarları arası | ikinci hareketli: açılıp kapanan kapı | zor · 4 |
-| 18 | Meydanın ortası, çeşmenin çevresinde halka (final) | iki kepenk sırayla | en zor · 4 |
+| 18 | Meydanın ortası, çınarın çevresinde halka (final) | iki kepenk sırayla | en zor · 4 |
 
 **Modeller:** KKM'deki hazır modeller (meydan, çeşme, yaşlı çınar, bank, sokak lambası, kahvehane, pazar binası, belediye, okul, postane,
 dükkânlı evler, müstakil evler, bahçe duvarları ve kapıları; uzakta karakol ve cami). Pazar tezgâhı kullanılmaz. Ayrı modeli olmayanlar (bakkal,
@@ -864,9 +865,10 @@ hareketliler ve turun açılması. Pul serisi ayrı iş (İllüstratör). Açık
   kopyaları tek çizimde; KKM modeli meydana 130 m'ye kadar, daha uzaktaki evler basit gövde ve çatı (pusun içinde); okul, postane ve cami her
   uzaklıkta kendi modeliyle; gölgeyi yalnız 70 m içindeki evler düşürür. KKM'nin `merkez-meydani.glb`'si (içinde zeytin, tente, saksı var) kullanılmadı:
   meydan haritadaki kareden çizildi.
-- *Çeşme ve çınar (öneri):* çeşme meydanın ortasında, çınar ≈ 22 m kuzeydoğusunda (planın krokisindeki yer). **Not:** KKM'nin ağaç dosyasında
-  meydandaki tek çınar meydanın tam ortasında (plan bunu okumamıştı); çeşme haritada yok. Kodda tek satır (`CINAR_YERI`, DENEME): 'harita'
-  seçilirse çınar KKM'deki yerine geçer, çeşme güneybatısına kayar. Soru 7. bölümde.
+- *Çınar ve çeşme (Kemal, 9 Aralık 2026: "meydanın ortasına çınar, KKM haritasındaki gibi"):* çınar KKM'nin ağaç dosyasındaki yerinde,
+  meydanın ortasında; etiketi "çınar". Çeşme haritada yok: meydanın içinde, çınarın ≈ 13 m güneybatısında; etiketi "çeşme · öneri" (`CESME`,
+  DENEME, `src/merkez/MerkezOnizleme.tsx`). Plan ve krokiler buna göre: 1 çeşmenin önünden başlar, 2 çeşmenin çevresinde, 3 ve final 18 çınarın
+  dibinde (`ajans/merkez-cinar`; eski hâlleri `galeri/eski/merkez-cinar-oncesi/`).
 - *Saat ve gün (karar 2, 3):* ilkbahar sabahı, güneş doğu-güneydoğuda alçakta; uzakta hafif pus (yakın net). Pazar tezgâhı yok; pazar binası
   KKM'deki modeliyle (kepenklerin inik mi açık mı olduğu modelde; ayrıca kapatılmadı). İnsan yok.
 - *Uzak manzara (karar 4; Kemal'in cevabı gelmedi):* planın önerisi (a) gibi **karakol ve cami görünür**, Dondurmacı Kızlar ve Çiftlik'in
@@ -2408,12 +2410,11 @@ Kemal'in kararını bekleyenler.
      (≈ 2 km) görünmez, sabah pusu; (b) dördü de görünür: uzaktakiler ufukta küçük silüet, gerçek uzaklıklarından yakına çekilir (haritadan
      ayrılır); (c) yalnız karakol.
   2. **Final (18): hareketli engel ne olsun?** (ilk sürümde sabit) (a) iki kepenk sırayla iner kalkar, 14'teki kepengin ikilisi; (b) tek kepenk
-     ve çeşmenin haznesinden sekme; (c) çeşmenin çevresinde dönen kol (Stadyum 17–18'in eşi).
+     ve çınarın köklerinden sekme; (c) çınarın çevresinde dönen kol (Stadyum 17–18'in eşi). (9 Aralık: final çınarın çevresinde.)
   3. **8: pazar binasının yanı pazarsız günde nasıl olsun?** (a) sundurmanın altında direk sırası (modelde sundurma yoksa direkler kodla
      çizilir); (b) binanın köşesiyle kenar arasında dar geçit, direk yok; (c) pazar binası turdan çıkar, 8 çarşının arka sokağına taşınır.
-- **Merkez Adım 0: çeşme ve çınarın yeri** (9 Aralık; 3.5 "Adım 0"; önerilen ilk sırada): (a) planın krokisindeki gibi: çeşme meydanın
-  ortasında, çınar kuzeydoğusunda (final 18 çeşmenin çevresinde döner); (b) KKM haritasındaki gibi: çınar meydanın tam ortasında, çeşme
-  yanında (final çınarın çevresine kayar); (c) başka bir yer [Kemal].
+- ~~**Merkez Adım 0: çeşme ve çınarın yeri**~~ **Kapandı (Kemal, 9 Aralık 2026):** (b) çınar KKM haritasındaki gibi meydanın ortasında;
+  çeşme meydanın içinde, çınarın ≈ 13 m güneybatısında (yeri öneri), final 18 çınarın çevresinde (3.5).
 
 ## 8. Ödül: pul koleksiyonu
 
