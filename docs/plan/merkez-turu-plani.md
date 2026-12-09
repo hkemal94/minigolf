@@ -30,8 +30,8 @@ Bu adım yalnız plan ve kroki: **koda dokunulmadı**, oyunda değişen bir şey
   parça adları okundu.
 
 **Ulaşılamayan / sınırlar:**
-- Haritada **çeşme yok** (çeşme modeli var, haritaya konmamış); çınarın tam yeri ağaç dosyasından (`duzada-agaclar.bin`) okunmadı. İkisinin
-  yeri krokide öneri.
+- Haritada **çeşme yok** (çeşme modeli var, haritaya konmamış); çınarın yeri planda okunmamıştı; 9 Aralık önizlemesinde ağaç dosyasından (`duzada-agaclar.bin`) okundu: meydanın ortası. İkisinin
+  yeri krokide öneriydi; 9 Aralık'ta Kemal çınarın yerini seçti (meydanın ortası), çeşmenin yeri hâlâ öneri.
 - Uzak yapıların Merkez'den **görünüp görünmediği ölçülmedi** (arazinin yükseltisi okunmadı); yalnız uzaklık ve yön.
 - Krokiler elle yazılmış SVG; tarayıcıda PNG'ye çevrilip bakıldı. **Oyunda denenmedi** (delik yok).
 
@@ -50,7 +50,9 @@ Bu adım yalnız plan ve kroki: **koda dokunulmadı**, oyunda değişen bir şey
   **ahşap** sahanlık (4). Çim yok. Taş ağırlıklı ilk tur.
 - **Hava ve ortam:** sakin, hafif esinti; çınarın yaprakları salınır, kuşlar. Rüzgâr topu etkilemez. İnsanlar kapalı (`ORTAM.insanlarAcik: false`,
   Stadyum'daki 19 Kasım kararı); açılması Kemal'in.
-- **Tur nerede başlar, nerede biter:** çeşmenin önünde başlar, meydanın ortasında, çeşmenin çevresinde biter (3.3: final turun başladığı yere döner).
+- **Tur nerede başlar, nerede biter:** çeşmenin önünde başlar, meydanın ortasında, çınarın çevresinde biter (3.3: final turun başladığı yere döner; çeşme çınarın ≈ 13 m güneybatısında).
+- **Çınar ve çeşmenin yeri (Kemal, 9 Aralık 2026):** çınar KKM haritasındaki gibi **meydanın ortasında**. Çeşme haritada yok: meydanın içinde,
+  çınarın ≈ 13 m güneybatısında (öneri, [Kemal]). Delik 1 çeşmenin önünden başlar, 2 çeşmenin çevresinde, 3 ve 18 çınarın dibinde.
 
 ## Uzak manzara (Kemal'in listesi; künye ve haritaya göre)
 
@@ -90,7 +92,7 @@ Yürüme yolunun kendisi [Kemal].
 | 15 | Batıdaki sokak, bahçe duvarlarının arası | taş | **dar S sokak** (iki dönemeç, iki sekme) | zor · 4 | ≈ 12 m, en 1,1 m |
 | 16 | Bir bahçe kapısının önü, sokak lambasının dibi (nefes) | taş | yok | kolay · 2 | 4,4 × 1,2 m |
 | 17 | Meydana dönen yol, bahçe duvarları arasındaki geçit | taş | **ikinci hareketli: açılıp kapanan kapı** (Stadyum 15'teki kapının eşi; önce sabit, yarı açık) | zor · 4 | ≈ 10,5 m, en 2,2 m |
-| 18 | Meydanın ortası: çeşmenin çevresinde halka (final) | taş | **üçüncü hareketli: iki kepenk sırayla iner kalkar** (14'teki kepengin ikilisi; önce sabit); kısa yol kenarla kapalı | en zor · 4 | halka, orta çizgide ≈ 12,7 m, en 1,1 m |
+| 18 | Meydanın ortası: çınarın çevresinde halka (final) | taş | **üçüncü hareketli: iki kepenk sırayla iner kalkar** (14'teki kepengin ikilisi; önce sabit); kısa yol kenarla kapalı | en zor · 4 | halka, orta çizgide ≈ 12,7 m, en 1,1 m |
 
 Çizimler: `docs/galeri/merkez-plan/genel-harita.svg` ve `delik-01.svg` … `delik-18.svg` (Fener krokilerinin dilinde: kuşbakışı, yeşil pist,
 kiremit kenar, B başlangıç, tek bayrak deliğin içinde, 1 m ölçeği, kuzey oku). Bayrak kuralı Fener'deki gibi: her yeşilde tek delik, tek bayrak.
@@ -116,8 +118,8 @@ Dosya adları `src/lib/binaKutuphanesi.ts` ve haritadaki `dosya` alanından. Mod
 | Yer, yapı | Model | Not |
 |---|---|---|
 | Meydan | `sokak/merkez-meydani.glb` | parça adlarında `tente2`, `ahsap` var: tezgâh ya da tente içeriyorsa pazarsız gün için gizlenir (açılıp bakılmadı) |
-| Taş çeşme | `sokak/cesme.glb` | haritada yok; yeri öneri (meydanın ortası) |
-| Yaşlı çınar | `bitkiler/cinar-yasli.glb` | haritada meydanda tek çınar; yeri öneri |
+| Taş çeşme | `sokak/cesme.glb` | haritada yok; yeri öneri (meydanın içinde, çınarın ≈ 13 m güneybatısı) |
+| Yaşlı çınar | `bitkiler/cinar-yasli.glb` | haritada meydanda tek çınar, meydanın ortasında (Kemal, 9 Aralık: KKM haritasındaki gibi) |
 | Bank, sokak lambası | `sokak/bank.glb`, `sokak/sokak-lambasi.glb` | 5, 13, 16 |
 | Kahvehane | `binalar/merkez-kahvehanesi.glb` | haritada meydanın doğusunda (KKM: "yer B, meydanın kuzeydoğu üçgeni"); masa ve tabure modelde mi, açılıp bakılmadı |
 | Pazar binası | `binalar/merkez-pazari.glb` | haritada var (43 × 26 m); parça adlarında `kepenk2`, `bez`. KKM'nin kod notu hâlâ "pazar binası modeli yok" diyor (eski not) |
@@ -173,8 +175,8 @@ Fener'deki sıra: **(0) meydanın 3B önizlemesi** (gizli sayfa, `?merkezOnizlem
    - (c) Yalnız karakol (meydanın köşesinde).
 2. **Final (18): hareketli engel ne olsun?** (ilk sürümde sabit)
    - (a) İki kepenk sırayla iner kalkar; 14'teki kepengin ikilisi. **(önerilen)**
-   - (b) Tek kepenk ve çeşmenin haznesinden sekme.
-   - (c) Çeşmenin çevresinde dönen kol (Stadyum 17–18'in eşi).
+   - (b) Tek kepenk ve çınarın köklerinden sekme (çınar meydanın ortasında; 9 Aralık).
+   - (c) Çınarın çevresinde dönen kol (Stadyum 17–18'in eşi).
 3. **8. delik: pazar binasının yanı pazarsız günde nasıl olsun?**
    - (a) Sundurmanın altında direk sırası (modelde sundurma yoksa direkler kodla çizilir). **(önerilen)**
    - (b) Binanın köşesiyle kenar arasında dar geçit (direk yok).
