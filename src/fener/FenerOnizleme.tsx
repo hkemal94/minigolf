@@ -808,7 +808,7 @@ export default function FenerOnizleme() {
   const ilk = adres.get('gorunus') as Gorunus | null;
   const [gorunus, setGorunus] = useState<Gorunus>(ilk && ilk in GORUNUSLER ? ilk : 'genel');
   const [liste, setListe] = useState(adres.has('liste'));
-  // Oynanabilir taslak delik (1–10, 12, 14, 16, 18): adresle de açılır (&oyna=8).
+  // Oynanabilir taslak delik (1–10, 12–14, 16, 18): adresle de açılır (&oyna=8).
   const ilkOyna = Number(adres.get('oyna'));
   const [oyna, setOyna] = useState<number | null>(taslakDelik(ilkOyna) ? ilkOyna : null);
   const [yeniden, setYeniden] = useState(0);

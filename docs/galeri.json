@@ -33,6 +33,42 @@
   "gorseller": [
     {
       "bolum": "fener",
+      "grup": "Adım 6: 13 oynanabilir taslak (8 Aralık gece; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Delik 13 · avlunun yola bakan yanı: başlangıç (yola bakan yanı kenarsız; sol kenara yakın iki çalı, üstte hafif sola kıvrım)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-oyna/fener-oyna-32-delik-13-baslangic.jpg",
+      "not": "Oynanabilir taslak; ölçü, par, zorluk DENEME. Ad yok. Fizik Stadyum'unki. Tek bayrak, deliğin içinde. Bot fareyle oynadı (topa dokun, geri çek, bırak); zaman deneme kancasıyla ileri sarıldı. Tarayıcıda 390 × 844; gerçek telefonda denenmedi. Krokideki \"duvarın ucu\" modelde pistin yanına düşmediği için yok."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Adım 6: 13 oynanabilir taslak (8 Aralık gece; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Delik 13 · delikte: 2 vuruş, 3 yıldız (bot; ilk vuruş çalının sağından kıvrımın başına, ikincisi deliğe)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-oyna/fener-oyna-33-delik-13-delikte.jpg",
+      "not": "Oynanabilir taslak; ölçü, par, zorluk DENEME. Ad yok. Fizik Stadyum'unki. Tek bayrak, deliğin içinde. Bot fareyle oynadı (topa dokun, geri çek, bırak); zaman deneme kancasıyla ileri sarıldı. Tarayıcıda 390 × 844; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Adım 6: 13 oynanabilir taslak (8 Aralık gece; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Önizleme · Avlu: 13'ün yeri (avlunun doğusunda, modelin çalı öbeklerinin yanında; 1, 2, 12 ile birlikte)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-oyna/fener-oyna-34-avlu-13-yeri.jpg",
+      "not": "Önizleme (?fenerOnizleme=1&gorunus=fener); ölçüler DENEME. Tarayıcıda 390 × 844; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Adım 6: 13 oynanabilir taslak (8 Aralık gece; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Turlar · Fener kartı: 15 / 18 hazır (1–10, 12–14, 16, 18), \"Yakında: 11 · 15 · 17\"",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ana-ekran-fener-turlar-13-390x844.png",
+      "not": "Taslak tur; par DENEME. Bot: ana ekran → Turlar → Fener. Tarayıcıda 390 × 844; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
       "grup": "Adım 5: 7 ve 10 oynanabilir taslak (8 Aralık gece; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
       "baslik": "Delik 7 · kıyı kayalığı: başlangıç (kara yanında kol; girintinin ağzında dar kaya dili, sekide delik; su yanları kenarsız)",
       "tarih": "2026-12-08",

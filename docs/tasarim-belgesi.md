@@ -671,6 +671,26 @@ vuruşta deliğe girdi (bot nişanı kusursuz; insan için 10'da tek vuruş nadi
 `galeri/fener-oyna/` 28–31; Turlar'daki kart `ekranlar/ana-ekran-fener-turlar-7-10-390x844.png`. *Denenmedi:* gerçek telefon; 7'de kısa yolun
 (kaya dili) tarayıcıda parmakla oynanması (yalnız hesapla denendi).
 
+**Adım 6 · 13 oynanabilir taslak (8 Aralık 2026 gece; öneri, `ajans/fener-13`; Kemal onaylamadı).** Kems'in işi: kalan deliklerden sıradaki (13).
+Kroki plandaki gibi (`galeri/fener-plan/delik-13.svg`), ölçüler kroki ölçeğinden okundu. `?fenerOnizleme=1` → "Oyna: 13" (ya da `&oyna=13`).
+Kod `src/fener/deliklerTaslak.ts` (`delik13`; ölçüler `DELIK_13`). Fizik ayarlarına dokunulmadı; yeni parça yok (6'daki maki, 10'daki kıvrım).
+Turlar'daki taslak Fener kartı: dolu kutular 1–10, 12–14, 16, 18; "Yakında: 11 · 15 · 17"; taslak turun par toplamı 45 (DENEME). Planda 13 için
+açık soru yoktu.
+
+| Delik | Ne var (öneri) | Ölçü (DENEME) | Par · zorluk (DENEME) | Hesapla denenen (oyunun fiziğiyle) |
+|---|---|---|---|---|
+| 13 · avlunun yola bakan yanı | toprak pist avlunun doğusunda kuzeye, üstte hafif sola kıvrım; yola bakan (doğu) yanı baştan sona kenarsız, pistten çıkan top dışarı (+1, son yerine); sol yanda kiremit kenar; pistin içinde sol kenara yakın iki çalı (biri düz bölümde, biri kıvrımda) topu açık yana sıkıştırır; delik açık kenara yakın. Eğim yok | ≈ 9 m (düz 4,5 m, kıvrım 15° sola, 4,6 m), en 1,2 m; çalı yarıçapı 0,27 m, 0,55 m yüksek; delik açık kenardan ≈ 0,4 m, uçtan ≈ 0,85 m | 3 · orta | 9000 ilk vuruşta hiçbiri girmez (düz çizgiyi ilk çalı kapatır); 5331'i dışarı (her yön sayıldı). Düz yöne yakın (±10°) vuruşta güç %40'a kadar dışarı yok, %45'ten sonra çoğu dışarı (çalının yanından geçen top kıvrımı aşıp açık yandan düşer); kıvrıma bırakılan 76 ilk vuruşun hepsinden ikinci vuruşta giren yol var |
+
+*Yer:* avlunun düzlüğünde. Modelde avlunun kuzey ve güney duvarı kulenin ekseninden 7 m doğuda biter, doğu yanı açıktır; açık yanın dışında
+modelin çalı öbekleri (x ≈ 9,4–11,7 m) durur. Pist bunların doğusunda: başlangıç kulenin ekseninden 13 m doğu, 3,6 m güney; uç 11,8 m doğu,
+4,7 m kuzey. Haritadaki kaba çizgi (11–12 m doğu) modelin çalılarının üstüne düştüğü için ≈ 1 m doğuya kaydı. Arazi değişmedi.
+*Plandan fark:* krokide pistin solunda "avlu duvarının ucu" var; modelde duvarlar pistin 5 m batısında bitiyor, pistin yanına düşmüyor.
+Duvar eklenmedi (modelde olmayan duvar çizilmez); sol yanı kiremit kenar ve modelin çalı öbekleri tutuyor.
+*Tarayıcıda (390 × 844):* bot deliği fareyle oynadı (topa dokun, geri çek, bırak): iki vuruşta girdi (ilk vuruş çalının sağından kıvrımın başına,
+ikincisi deliğe); zaman deneme kancasıyla ileri sarıldı. Görüntüler `galeri/fener-oyna/` 32–34; Turlar'daki kart
+`ekranlar/ana-ekran-fener-turlar-13-390x844.png`. *Denenmedi:* gerçek telefon; insan elinin ilk vuruşta kıvrıma bırakma payı (güç aralığı dar,
+yalnız hesapla bakıldı). *Açık soru:* 7. bölüm, "13: kıvrımın dış yanı".
+
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
 ### 4.1 Yer (künye)
@@ -2162,6 +2182,9 @@ Kemal'in kararını bekleyenler.
      8 Aralık gece: oynanabilir taslak (a) ile kuruldu (3.4 "Adım 5"); cevap gelince değişir.
   3. **Önce hangi delikler kodlansın?** (a) 5, 9, 12: üç nefes deliği (bu PR'da yapıldı, Adım 3); (b) 2, 3, 5: turun başından sırayla;
      (c) 10 ve 15: finali hazırlayan kapı ve dönen kol.
+- **Fener 13: kıvrımın dış yanı** (8 Aralık gece; 3.4 "Adım 6"; önerilen ilk sırada). Krokideki gibi yola bakan yan baştan sona kenarsız;
+  düz yöne yakın vuruşta güç %45'i geçince top çoğunlukla kıvrımı aşıp dışarı düşüyor. (a) böyle kalsın: orta delik, ölçülü vuruş ister;
+  (b) kıvrımın dış yanına kısa bir kenar (≈ 2 m) konsun, düz bölüm açık kalsın (daha bağışlayıcı; krokiden ayrılır).
 
 ## 8. Ödül: pul koleksiyonu
 
