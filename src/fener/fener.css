@@ -19,6 +19,7 @@
   font: 600 12px 'Poppins', system-ui, sans-serif; padding: 7px 11px; border-radius: 999px; border: 1.5px solid var(--lacivert);
   background: var(--krem); color: var(--lacivert); cursor: pointer;
 }
+.fo-alt button.fo-topa-don { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; } /* Topa dön (9 Aralık 2026) */
 .fo-alt button.secili { background: var(--lacivert); color: var(--krem); }
 .fo-liste {
   pointer-events: auto; width: min(260px, 100%); min-height: 0; flex: 0 1 auto; overflow: auto;

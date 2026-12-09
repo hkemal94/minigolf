@@ -1,10 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { BoxGeometry, BufferGeometry, Color, CylinderGeometry, DodecahedronGeometry, DoubleSide, Euler, IcosahedronGeometry, Mesh, MeshStandardMaterial, Plane, Raycaster, Vector2, Vector3, type Group, type Material } from 'three';
+import { BoxGeometry, BufferGeometry, Color, CylinderGeometry, DodecahedronGeometry, DoubleSide, Euler, IcosahedronGeometry, Mesh, MeshStandardMaterial, Plane, Raycaster, Vector2, Vector3, type Group, type Material, type PerspectiveCamera } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { DENEME as OLCU, TOP_YARICAP } from '../maket/olculer';
-import { FIZIK, GORUNUS, PUAN, VURUS } from '../oyun/ayarlar';
+import { FIZIK, GORUNUS, GORUS, PUAN, SEFFAFLIK, VURUS } from '../oyun/ayarlar';
+import { engelArkasinda, seffafDegerler, seffafYap } from '../oyun/seffaflik';
+import { hareketAzMi } from '../oyun/gorunum';
 import { adimAt, hareketliItme, vur, yeniTop, zamaniIlerlet, type Top } from '../oyun/fizik';
 import { vurusHizi } from '../oyun/tahmin';
 import { carpma, deligeGirdi, efekt, efektleriOndenYukle, suyaDustu } from '../ses/ses';
@@ -237,6 +239,11 @@ type Durum = {
   nisan: { aktif: boolean; yonX: number; yonZ: number; guc: number; basX: number; basY: number; kimlik: number };
   bitti: boolean;
   saatDurdu?: boolean; // yalnız deneme kancası (?bot=1) durdurur
+  sonDuruyor: boolean; // bir önceki karede top duruyor muydu (top durunca kamera topa döner)
+  // Topa dönüş (Kemal, 9 Aralık 2026; GORUS, DENEME): kameranın yumuşakça gideceği hedef (top) ve kameranın ona göre yeri.
+  // Kule kamerası olan deliklerde (11, 15, 16) yalnız "kule" işaretlenir; kule kamerası topa kendisi yerleşir.
+  ortala: { hedef: Vector3; fark: Vector3 } | 'kule' | null;
+  ortalaSure: number; // topa dönüşün başlangıcından beri geçen süre (sn); dönüş en çok 2,5 sn sürer
 };
 
 const yildizHesap = (par: number, vurus: number) => {
@@ -246,7 +253,9 @@ const yildizHesap = (par: number, vurus: number) => {
   return Math.max(1, y);
 };
 
-export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontrol: { current: OrbitControls | null }; bildir: (b: OyunBilgisi) => void; yeniden: number }) {
+// engel: burnun arazisi, duvarları, feneri, bitkileri ve pistleri (src/fener/FenerOnizleme.tsx); top bunların arkasında kalınca
+// aradaki yer topun çevresinde şeffaflaşır (src/oyun/seffaflik.ts, Stadyum'daki gibi). topaDon: "Topa dön" düğmesine her basışta artar.
+export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0 }: { no: number; kontrol: { current: OrbitControls | null }; bildir: (b: OyunBilgisi) => void; yeniden: number; engel?: { current: Group | null }; topaDon?: number }) {
   const { camera, gl, size } = useThree();
   const d = taslakDelik(no)!;
   // Delik açılınca efekt dosyaları önden iner; kapanınca yuvarlanma sesi durur (9 Aralık 2026).
@@ -271,6 +280,9 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
       bekle: 0,
       nisan: { aktif: false, yonX: 0, yonZ: -1, guc: 0, basX: 0, basY: 0, kimlik: -1 },
       bitti: false,
+      sonDuruyor: true,
+      ortala: null,
+      ortalaSure: 0,
       };
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -280,6 +292,10 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
   const okRef = useRef<Mesh>(null);
   const grupRef = useRef<Group>(null);
   const halkaRef = useRef<Mesh>(null);
+  const siluetRef = useRef<Group>(null);
+  const siluetHalkaRef = useRef<Mesh>(null);
+  // Engelin arkasında kalan top (Stadyum'daki gibi; SEFFAFLIK): ışının zamanlayıcısı, sonucu, şeffaflığın gücü.
+  const seffaf = useMemo(() => ({ bekle: 0, tarama: 0, arkada: false, guc: 0, yon: new Vector3(), sonTop: new Vector3(1e9, 0, 0), sonKam: new Vector3(1e9, 0, 0) }), []);
   const bilgi = (degisen: Partial<OyunBilgisi> = {}) =>
     bildir({ no, vurus: durum.vurus, par: d.par, zorluk: d.zorluk, guc: durum.nisan.aktif ? durum.nisan.guc : null, durum: durum.bitti ? 'delikte' : 'oyun', yildiz: durum.bitti ? yildizHesap(d.par, durum.vurus) : 0, ...degisen });
 
@@ -300,6 +316,29 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [durum]);
+
+  // Sahneden çıkınca pencere kapanır (Stadyum açılınca eski değer kalmasın).
+  useEffect(
+    () => () => {
+      seffafDegerler.uGuc.value = 0;
+    },
+    [],
+  );
+  // Oyuncu kamerayı eliyle oynatınca topa dönüş o an bırakılır.
+  useEffect(() => {
+    const k = kontrol.current;
+    if (!k) return;
+    const birak = () => {
+      durum.ortala = null;
+    };
+    k.addEventListener('start', birak);
+    return () => k.removeEventListener('start', birak);
+  }, [kontrol, durum]);
+  // "Topa dön" düğmesi: kamera topa ve deliğin başındaki bakışa (topun arkasından, aynı uzaklık ve açı) döner.
+  useEffect(() => {
+    if (topaDon > 0) ortalamayaBasla(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [topaDon]);
 
   // Topun dünyadaki yeri ve ekrandaki yeri.
   const topDunya = () => new Vector3(...dunyaya(d, durum.top.x, durum.top.y, durum.top.z));
@@ -359,7 +398,14 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
         h.kur(sn);
       }
     };
-    (window as unknown as Record<string, unknown>).__fenerOyun = () => ({ ekran: ekran(topDunya()), duruyor: durum.top.duruyor, delikte: durum.top.delikte, vurus: durum.vurus, zaman: d.dunya.hareketli?.zaman, yer: [durum.top.x, durum.top.y, durum.top.z], kamera: camera.position.toArray(), yon: camera.getWorldDirection(new Vector3()).toArray(), fov: (camera as unknown as { fov: number }).fov, hedef: kontrol.current?.target.toArray() });
+    (window as unknown as Record<string, unknown>).__fenerOyun = () => ({ ekran: ekran(topDunya()), duruyor: durum.top.duruyor, delikte: durum.top.delikte, vurus: durum.vurus, zaman: d.dunya.hareketli?.zaman, yer: [durum.top.x, durum.top.y, durum.top.z], kamera: camera.position.toArray(), yon: camera.getWorldDirection(new Vector3()).toArray(), fov: (camera as unknown as { fov: number }).fov, hedef: kontrol.current?.target.toArray(), engel: seffaf.guc, ortala: durum.ortala !== null });
+    // Deneme: kamerayı verilen yere koyar (dünya koordinatı; ekran görüntüsü için). Oyunda parmakla yapılanın aynısı.
+    (window as unknown as Record<string, unknown>).__fenerKamera = (konum: [number, number, number], hedef: [number, number, number]) => {
+      durum.ortala = null;
+      camera.position.set(...konum);
+      kontrol.current?.target.set(...hedef);
+      kontrol.current?.update();
+    };
   });
 
   // Dokunuş: topun yanına değen parmak nişan alır (kamera dönmez); başka yere değen parmak kamerayı çevirir.
@@ -453,6 +499,52 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
     k.target.lerp(kuleHedefi(), oran);
   };
 
+  // Topa dönüş: kamera topa döner. Kendiliğinden (top durunca) bugünkü yönü korur, yalnız uzaklığı ve yerden açısı sınıra
+  // getirir; top bir engelin arkasındaysa kamera biraz yükselir. Düğmeyle: deliğin başındaki bakış (GORUS; DENEME).
+  function ortalamayaBasla(dugme: boolean) {
+    const k = kontrol.current;
+    if (!k || durum.top.disarida) return;
+    durum.ortalaSure = 0;
+    if (d.kuleKamerasi) {
+      durum.ortala = 'kule';
+      return;
+    }
+    const hedef = topDunya();
+    const fark = dugme ? new Vector3(...dunyaya(d, ...d.kamera)).sub(new Vector3(...dunyaya(d, ...d.bakis))) : camera.position.clone().sub(k.target);
+    const boy = Math.min(GORUS.fenerEnUzak, Math.max(GORUS.fenerEnYakin, fark.length()));
+    const yatay = Math.hypot(fark.x, fark.z) || 1;
+    let aci = Math.atan2(fark.y, yatay);
+    aci = Math.max(aci, GORUS.fenerEnAzAci);
+    if (!dugme && seffaf.arkada) aci = Math.max(aci, GORUS.fenerEnCokAci);
+    const yon = Math.atan2(fark.z, fark.x);
+    fark.set(Math.cos(yon) * Math.cos(aci) * boy, Math.sin(aci) * boy, Math.sin(yon) * Math.cos(aci) * boy);
+    durum.ortala = { hedef, fark };
+  }
+  function ortalamayiSurdur(k: OrbitControls, dt: number) {
+    const o = durum.ortala;
+    if (!o) return;
+    // Kamera kontrolünün yumuşatması son milimetreleri oynatabilir: dönüş en çok 2,5 sn sürer.
+    durum.ortalaSure += dt;
+    if (durum.ortalaSure > 2.5) {
+      durum.ortala = null;
+      return;
+    }
+    if (o === 'kule') {
+      kuleKamerasi(k, hareketAzMi() ? 1 : dt);
+      if (k.target.distanceTo(kuleHedefi()) < 0.01) durum.ortala = null;
+      return;
+    }
+    const oran = hareketAzMi() ? 1 : 1 - Math.exp(-GORUS.donus * Math.min(dt, 0.1));
+    const kameraHedef = o.hedef.clone().add(o.fark);
+    k.target.lerp(o.hedef, oran);
+    camera.position.lerp(kameraHedef, oran);
+    if (k.target.distanceTo(o.hedef) < 0.01 && camera.position.distanceTo(kameraHedef) < 0.03) {
+      k.target.copy(o.hedef);
+      camera.position.copy(kameraHedef);
+      durum.ortala = null;
+    }
+  }
+
   useFrame((_, dt) => {
     const t = durum.top;
     const onceDunya = topDunya();
@@ -532,9 +624,64 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
         camera.position.add(fark);
       }
     }
+    // Top durunca (deliğe girmediyse) ya da dışarıdan geri gelince kamera kendiliğinden topa döner.
+    const duruyor = t.duruyor && !t.disarida && durum.bekle <= 0;
+    if (duruyor && !durum.sonDuruyor && !t.delikte && !durum.bitti) ortalamayaBasla(false);
+    if (!t.duruyor) durum.ortala = null;
+    durum.sonDuruyor = duruyor;
+    if (kontrol.current && durum.ortala) ortalamayiSurdur(kontrol.current, dt);
+
+    // Engelin arkasında kalan top: saniyede birkaç kez toptan kameraya ışın; arkadaysa aradaki tepe, duvar ya da bina topun
+    // çevresinde şeffaflaşır ve topun silüeti önde çizilir (Stadyum'daki gibi; SEFFAFLIK, GORUS; DENEME).
+    // Engel malzemeleri şeffaflaşabilir olur (pencere kapalıyken görünüş aynı; aynı malzeme ikinci kez işlenmez). Modeller ve
+    // dokular sonradan yüklendiği için saniyede bir bakılır. Top, işaretler, gök ve deniz bu grubun dışında.
+    seffaf.tarama -= dt;
+    if (seffaf.tarama <= 0 && engel?.current) {
+      seffaf.tarama = 1;
+      engel.current.traverse((o) => {
+        if (!(o instanceof Mesh) || o.userData.engelDegil) return;
+        for (const mm of Array.isArray(o.material) ? o.material : [o.material]) seffafYap(mm as Material);
+      });
+    }
+    const topD = topDunya();
+    const yerUzak = camera.position.distanceTo(topD);
+    seffaf.yon.copy(camera.position).sub(topD).normalize();
+    seffaf.bekle -= dt;
+    if (seffaf.bekle <= 0 && engel?.current) {
+      seffaf.bekle = 1 / SEFFAFLIK.bakisSikligi;
+      if (topD.distanceToSquared(seffaf.sonTop) > 1e-8 || camera.position.distanceToSquared(seffaf.sonKam) > 1e-8) {
+        seffaf.sonTop.copy(topD);
+        seffaf.sonKam.copy(camera.position);
+        const yakin = (camera as PerspectiveCamera).near ?? 0.1;
+        seffaf.arkada = !t.delikte && !t.disarida && engelArkasinda(engel.current, topD, seffaf.yon, Math.max(0, yerUzak - yakin), TOP_YARICAP);
+      }
+    }
+    const adim = dt / SEFFAFLIK.sure;
+    seffaf.guc = seffaf.arkada ? Math.min(1, seffaf.guc + adim) : Math.max(0, seffaf.guc - adim);
+    const yumusak = seffaf.guc * seffaf.guc * (3 - 2 * seffaf.guc);
+    // Ekranın bir pikseline düşen yer (m), topun uzaklığında: pencere ve silüet ekranda aynı boyda kalsın.
+    const fov = ((camera as PerspectiveCamera).fov ?? 40) * (Math.PI / 180);
+    const pikselM = (2 * yerUzak * Math.tan(fov / 2)) / Math.max(1, size.height);
+    seffafDegerler.uGuc.value = yumusak;
+    seffafDegerler.uTopMerkez.value.copy(topD);
+    seffafDegerler.uKameraYonu.value.copy(seffaf.yon);
+    seffafDegerler.uYaricap.value = SEFFAFLIK.pencere * pikselM;
+    seffafDegerler.uTopYaricap.value = TOP_YARICAP;
+    seffafDegerler.uDelikGuc.value = 0;
+    const siluet = siluetRef.current;
+    if (siluet) {
+      siluet.visible = yumusak > 0.01;
+      if (siluet.visible) {
+        siluet.position.copy(topD);
+        siluet.quaternion.copy(camera.quaternion);
+        siluet.scale.setScalar(Math.max(1, (GORUS.siluetPiksel * pikselM) / TOP_YARICAP));
+        siluet.children.forEach((c) => (((c as Mesh).material as Material).opacity = (c === siluetHalkaRef.current ? SEFFAFLIK.halkaOpaklik : GORUS.siluetOpaklik) * yumusak));
+      }
+    }
+
     // Yuvarlanma sesi (9 Aralık 2026; src/ses/yuvarlanma.ts): yerde yuvarlanan topun hızı ve altındaki zemin.
     const yuvarlaniyor = !t.duruyor && !t.disarida && !t.delikte && t.yerde;
-    yuvarlanma(yuvarlaniyor ? Math.hypot(t.vx, t.vz) : 0, zeminSesi(t.zeminSurtunme * FIZIK.yercekimi));
+    yuvarlanma(yuvarlaniyor ? Math.hypot(t.vx, t.vz) : 0, zeminSesi(t.zemin));
     if (topRef.current) topRef.current.position.set(t.x, t.y, t.z);
     // Duran topun çevresinde halka (top küçük; Stadyum'daki gibi yeri belli olsun).
     const halka = halkaRef.current;
@@ -556,6 +703,22 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
   });
 
   return (
+    <>
+    {/* Engelin arkasındaki top: silüeti (dolu daire, lacivert dış hat, krem halka) engellerin önünde çizilir. */}
+    <group ref={siluetRef} visible={false}>
+      <mesh renderOrder={20}>
+        <circleGeometry args={[TOP_YARICAP * 1.18, 28]} />
+        <meshBasicMaterial color={renk.lacivert} depthTest={false} depthWrite={false} transparent opacity={0} />
+      </mesh>
+      <mesh renderOrder={21}>
+        <circleGeometry args={[TOP_YARICAP, 28]} />
+        <meshBasicMaterial color="#FFFFFF" depthTest={false} depthWrite={false} transparent opacity={0} />
+      </mesh>
+      <mesh ref={siluetHalkaRef} renderOrder={21}>
+        <ringGeometry args={[TOP_YARICAP * 1.55, TOP_YARICAP * 1.9, 32]} />
+        <meshBasicMaterial color={renk.krem} depthTest={false} depthWrite={false} transparent opacity={0} />
+      </mesh>
+    </group>
     <group ref={grupRef} position={d.konum} rotation-y={d.aci}>
       <mesh ref={topRef} castShadow renderOrder={d.icMekan ? 5 : 0}>
         <sphereGeometry args={[TOP_YARICAP, 20, 14]} />
@@ -570,5 +733,6 @@ export function OynaSahne({ no, kontrol, bildir, yeniden }: { no: number; kontro
         <meshBasicMaterial color={renk.krem} />
       </mesh>
     </group>
+    </>
   );
 }

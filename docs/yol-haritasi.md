@@ -5,6 +5,43 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Tek zemin tablosu: buz gibi kayan yerler düzeldi (9 Aralık 2026; öneri, `ajans/surtunme-tablosu`)
+
+Kemal (oynadıktan sonra): "bazı delikler sanki buz üstünde". Her delikte her zeminin yavaşlaması fizikle ölçüldü; kaygan olanlar sert
+zeminlerdi (beton, karo, kaya, taş 0,4 m/s²; çim 0,65): top aynı vuruşla çimin 1,6 katı gidiyordu. Kaygan bulunanlar: **Stadyum 6
+(basamak), 7, 8, 12, 13, 14, 15, 16; Fener 6, 7, 14, 15, 16, 18**. **Oyunda:** bütün zeminler tek tabloda (`src/oyun/zeminler.ts`), iki
+turun delikleri yalnız oradan okur; sert zeminler çim kadar (0,65; DENEME). Çim, toprak, kum, kuru ot aynı; delikler değişmedi.
+Tablo, önce / sonra, topun izi: `plan/surtunme-olcumu-09-12.md`; görüntüler `docs/galeri/surtunme/`. **Denendi:** `npm run build`
+temiz; ölçüm ve par denetimi oyunun fizik koduyla bilgisayarda (36 deliğin hepsi önce ve sonra par içinde). **Denenmedi:** gerçek
+telefonda; parmağın kusuruyla ortalama vuruş; dokunmatik botlar. **Kemal'den:** sert zeminin hızı; karo (9 Aralık'ta "böyle kalsın"
+denmişti); Fener'in %10'luk toprak yokuşlarında top dengede (3, 8, 17); iki toprak mı tek toprak mı (belge 7. bölüm).
+**Sona kalan:** Fener 16'da merdivenden iniş biraz uzadı (ortanca 8,9 → 10,3 sn); 8 ve 17'de gücü yetmeyen top yokuşta kalıyor (soru).
+
+## Kamera ve görüş: topa dönüş, "Topa dön", engelin arkasındaki top (9 Aralık 2026; öneri, `ajans/kamera-ve-gorus`)
+
+Kemal telefonda oynadı (9 Aralık): "top tepelerin ve binaların arkasında kalınca görünmüyor", "kamera topu ortalamıyor". Belge 2. bölüm sonu.
+- **Top durunca kamera kendiliğinden topa döner** (yumuşak). Stadyum: kamera topu zaten izliyordu; oyuncu çok uzaklaştırdıysa ya da yere
+  yatırdıysa yakınlık ve eğim geri gelir. Fener: kamera topa gelir, uzaklığı ve yerden açısı sınıra getirilir; top bir tepenin ya da
+  binanın arkasındaysa kamera biraz yükselir. Oyuncu kamerayı eliyle oynatınca dönüş bırakılır.
+- **"Topa dön" düğmesi** her an: Stadyum'da "Deliğe bak"ın solunda, Fener'de alt şeritte (vizör simgeli yuvarlak düğme; yazısı ekran okuyucu için).
+- **Engelin arkasındaki top:** Fener'de de arazi, duvarlar, fener, kaya ve bitkiler topun çevresinde şeffaflaşır (Stadyum'daki gibi); iki turda
+  da topun silüeti (beyaz daire, lacivert dış hat) engelin önünde çizilir.
+Değerler DENEME (`ayarlar.ts` → `GORUS`). Delik, fizik, renk paleti değişmedi. Görüntüler `docs/ekranlar/kamera-gorus/` (galeride).
+**Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844): Stadyum 1 ve Fener 1 başta, ortada, deliğe yakın; Fener 2'de
+duvarın arkası (önce / sonra); Stadyum 7'de tribünün arkası; Fener'in 18 deliğinde birer iki vuruşla hızlı tarama; "Topa dön" Fener turunda.
+**Denenmedi:** gerçek telefonda (akıcılık, parmakla); Stadyum'un 18 deliği tek tek taranmadı (1 ve 7'ye bakıldı); oyun botları baştan sona koşmadı.
+**Kemal'den:** dönüşün hızı ve kameranın topa uzaklığı uygun mu (DENEME).
+
+## Vuruş göstergesi: üç seçenek (9 Aralık 2026; deneme, `ajans/vurus-gostergesi`; karar Kemal'in)
+
+Kemal (9 Aralık): ince kırmızı çizgi beğenilmedi, topun ne kadar gideceği anlaşılmıyor. **Yalnız adresle**, oyun adres eki olmadan eskisi gibi:
+`?gosterge=1` kalın ok, güç arttıkça dolup yeşil → sarı → kiremit; `?gosterge=2` zeminde topun duracağı yer (halka) ve kısa kesik yön izi;
+`?gosterge=3` topun yanında dikey güç çubuğu ve kalın kısa yön oku. Üçünde de topun altında "yaklaşık 2,7 m" (topun duracağı yere uzaklık;
+oyunun fiziğiyle, kolay moddaki gibi hesaplanır). Değerler ve yeşil, sarı tonları DENEME (`src/oyun/VurusGostergesi.tsx`). Belge 2. bölüm sonu.
+Görüntüler `docs/ekranlar/vurus-gostergesi/` (karşılaştırma: `karsilastirma.jpg`). **Denendi:** `npm run build` temiz; bilgisayarda telefon
+boyunda Stadyum 1'de aynı nişanla dört görüntü. **Denenmedi:** gerçek telefonda; Fener turunda (orada gösterge yok, ince ok kalıyor); renk körlüğü
+modunda (göstergenin renkleri o modda değişmiyor). **Kemal'den:** hangi seçenek (ya da karışımı) varsayılan olsun.
+
 ## Oyun sesleri: efektler ve yuvarlanma (9 Aralık 2026; öneri, `ajans/oyun-sesleri`)
 
 Kemal'in 9 Aralık kararları (aday listesinden sonra). Belge 5.1.2.

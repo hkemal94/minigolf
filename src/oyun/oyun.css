@@ -183,6 +183,8 @@
 /* Geri al (5 Aralık 2026): Deliğe bak'ın yanında; kullanılamazken soluk */
 .oy-arac { gap: 8px; }
 .oy-dugme-kucuk:disabled { opacity: 0.45; cursor: default; }
+/* Topa dön (Kemal, 9 Aralık 2026): simgeli yuvarlak düğme, öbür küçük düğmelerin yanında (tek elle erişilir). */
+.oy-dugme-yuvarlak { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1.6px solid var(--lacivert); border-radius: 999px; background: var(--krem); color: var(--lacivert); cursor: pointer; pointer-events: auto; flex: none; box-shadow: 0 2px 8px rgba(14, 28, 79, 0.22); }
 
 /* Geri al düğmesindeki ceza (Kemal, 5 Aralık gece: geri al +1) */
 .oy-geri-al-ceza { margin-left: 2px; padding: 1px 6px; border-radius: 999px; background: var(--kiremit, #F26B6F); color: var(--krem); font-size: 10px; font-weight: 700; line-height: 1.4; }
@@ -214,3 +216,6 @@
    mavi zemin, krem yazı. 3B sahne aynı renkleri kendi okur (Sahne.tsx). ---- */
 :root[data-renk='rk'] .oy-bildirim { background: #0072b2; color: var(--krem); }
 :root[data-renk='rk'] .oy-renk[data-renk='kiremit'] { background: #e69f00 !important; }
+
+/* Vuruş göstergesi denemesi (?gosterge=1|2|3; 9 Aralık 2026): topun duracağı yere yaklaşık uzaklık, topun yanında küçük hap. */
+.oy-gosterge-mesafe { position: absolute; transform: translateX(-50%); padding: 2px 8px; border-radius: 999px; background: rgba(14, 28, 79, 0.86); color: var(--krem); font-size: 11px; font-weight: 600; white-space: nowrap; pointer-events: none; }

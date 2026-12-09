@@ -10,6 +10,7 @@
 
 import { calanBaglam, sesDosyasiYukle } from './ortam';
 import { kanalDuzeyi, sesAyari } from './ses';
+import type { Zemin } from '../oyun/zeminler';
 
 export type ZeminSesi = 'tahta' | 'tas' | 'cim' | 'kum';
 
@@ -24,13 +25,13 @@ export const YUVARLANMA = {
   zeminGecis: 0.1, // sn: zemin değişince eski ses bu sürede söner, yenisi açılır
 } as const;
 
-// Zeminin sesi, topun değdiği yüzeyin yavaşlatmasından (m/sn²; src/oyun/ayarlar.ts → FIZIK): kum çok yavaşlatır,
-// beton, karo, taş ve kaya az; çim, toprak ve kuru ot arada. Bilinmeyen zemin (-1): çim.
-export function zeminSesi(yavaslama: number): ZeminSesi {
-  if (yavaslama < 0) return 'cim';
-  if (yavaslama >= 2) return 'kum';
-  if (yavaslama <= 0.45) return 'tas';
-  return 'cim';
+// Zeminin sesi, topun değdiği zeminin türünden (src/oyun/zeminler.ts; 9 Aralık 2026'dan beri sürtünmeden değil: sert zeminler çim
+// kadar yavaşlatır, ses yine sert). Kum hışırtılı; beton, karo, taş, kaya sert; çim, toprak, kuru ot boğuk. Bilinmeyen zemin: çim.
+const ZEMIN_SESI: Record<Zemin, ZeminSesi> = {
+  cim: 'cim', sahaToprak: 'cim', patikaToprak: 'cim', kuruOt: 'cim', kum: 'kum', beton: 'tas', karo: 'tas', tas: 'tas', kaya: 'tas',
+};
+export function zeminSesi(zemin: Zemin | null): ZeminSesi {
+  return zemin ? ZEMIN_SESI[zemin] : 'cim';
 }
 
 const KLASOR = `${import.meta.env.BASE_URL}sesler/efekt/`;

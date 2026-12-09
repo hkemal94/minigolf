@@ -39,6 +39,7 @@ import {
 import { FIZIK, GORUNTU, ZORLUK } from './ayarlar';
 import { duvar, kutu, rampa, silindir, type Dunya, type Kutu } from './fizik';
 import { hareketliKur, hareketliMi } from './hareketli';
+import { zeminli, zeminSurtunme } from './zeminler';
 
 // OYNANABİLİR PROTOTİP · deliklerin fizik dünyası. Deliklerin yeri ve ölçüsü yeniden yazılmaz:
 // maketin verisinden (src/maket/ornekDelikler.ts) okunur; burada yalnız o veriden çarpılacak
@@ -63,8 +64,9 @@ export type OyunDeligi = {
   cerceve: { x0: number; x1: number; z0: number; z1: number };
 };
 
-const cimSurtunme = FIZIK.cimYavaslama / FIZIK.yercekimi;
-const betonSurtunme = FIZIK.betonYavaslama / FIZIK.yercekimi;
+// Zeminlerin sürtünmesi tek tablodan (src/oyun/zeminler.ts); burada delik başına değer verilmez.
+const cimSurtunme = zeminSurtunme('cim');
+const betonSurtunme = zeminSurtunme('beton');
 const YONLER: Record<OrnekDelik['eksen'], N2> = { x: [1, 0], '-x': [-1, 0], z: [0, 1], '-z': [0, -1] };
 // Kameranın başlangıç yönü: maketin delik ekranındaki bakışla aynı (src/maket/OrnekDelik.tsx, BAKISLAR; DENEME).
 // Yeni oynanan deliklerde de maketin bakışı (29 Kasım 2026): 2 ve 6 sahadan tribüne, 4 ve 5 A ucuna, 8, 9 ve 14 x boyunca.
@@ -91,9 +93,9 @@ const BAKISLAR: Record<number, N2> = {
   17: [1.5, 13.3],
   18: [1.5, -13.3],
 };
-const toprakSurtunme = FIZIK.toprakYavaslama / FIZIK.yercekimi;
-const karoSurtunme = FIZIK.karoYavaslama / FIZIK.yercekimi;
-const kumSurtunme = FIZIK.kumYavaslama / FIZIK.yercekimi;
+const toprakSurtunme = zeminSurtunme('sahaToprak');
+const karoSurtunme = zeminSurtunme('karo');
+const kumSurtunme = zeminSurtunme('kum');
 
 function bordurKutulari(noktalar: N2[], y: number): Kutu[] {
   return noktalar.slice(0, -1).map((a, i) => duvar(a, noktalar[i + 1], y, y + DENEME.bordurYukseklik, DENEME.bordurEn, FIZIK.bordurSekme, FIZIK.duvarSurtunme));
@@ -121,7 +123,7 @@ function cimDeligi(no: number): OyunDeligi {
   const kutular: Kutu[] = [];
   // Çim: geniş tek kutu (üstü 0); delik bunun içinde.
   const [cx, , cz] = veri.cukur;
-  kutular.push(kutu(cx - 40, cx + 40, cz - 40, cz + 40, -3, y, FIZIK.cimZeminSekme, cimSurtunme, true));
+  kutular.push(zeminli('cim', kutu(cx - 40, cx + 40, cz - 40, cz + 40, -3, y, FIZIK.cimZeminSekme, cimSurtunme, true)));
   for (const b of bordurler) kutular.push(...bordurKutulari(b.noktalar, y));
   const aglar = veri.cizgiler.filter((c) => c.tur === 'ag');
   for (const a of aglar) kutular.push(duvar(a.a, a.b, y, y + IFAB.kaleYukseklik, FIZIK.agKalinlik, FIZIK.agSekme, 0.5));
@@ -184,7 +186,7 @@ function tribunDeligi(): OyunDeligi {
   const delikSira = 3;
   // Basamaklar: her biri kendi üst düzeyine kadar dolu kutu. Alt sıradaki top için bir üst basamağın alnı duvardır.
   for (let k: number = MODEL.acikTribunSira; k >= 1; k--) {
-    kutular.push(kutu(MODEL.acikTribunX0, MODEL.acikTribunX1, siraArka(k), siraOn(k), -1, siraY(k), FIZIK.betonZeminSekme, betonSurtunme, k === delikSira));
+    kutular.push(zeminli('beton', kutu(MODEL.acikTribunX0, MODEL.acikTribunX1, siraArka(k), siraOn(k), -1, siraY(k), FIZIK.betonZeminSekme, betonSurtunme, k === delikSira)));
   }
   for (const b of veri.bordurler) kutular.push(...bordurKutulari(b.noktalar, b.y));
   // Koltuklar: oturak (alçak, dolu) ve sırtlık (ince, yüksek). Top hızlıysa sırtlığın üstünden aşabilir.
@@ -232,10 +234,10 @@ function tribunOnuDeligi(): OyunDeligi {
   const zOn = MODEL.acikTribunOnZ;
   const zCim = MODEL.cevreCimKenarZ;
   const c = veri.cerceve;
-  kutular.push(kutu(c.x0, c.x1, zCim, c.z1 + 2, -3, 0, FIZIK.cimZeminSekme, cimSurtunme, true));
-  kutular.push(kutu(c.x0, c.x1, zOn, zCim, -3, 0, FIZIK.cimZeminSekme, toprakSurtunme, true));
+  kutular.push(zeminli('cim', kutu(c.x0, c.x1, zCim, c.z1 + 2, -3, 0, FIZIK.cimZeminSekme, cimSurtunme, true)));
+  kutular.push(zeminli('sahaToprak', kutu(c.x0, c.x1, zOn, zCim, -3, 0, FIZIK.cimZeminSekme, toprakSurtunme, true)));
   // İlk basamağın alnı (0,42 m): top ondan seker.
-  kutular.push(kutu(c.x0, c.x1, siraArka(1), zOn, -1, siraY(1), FIZIK.betonZeminSekme, betonSurtunme));
+  kutular.push(zeminli('beton', kutu(c.x0, c.x1, siraArka(1), zOn, -1, siraY(1), FIZIK.betonZeminSekme, betonSurtunme)));
   const dy = MODEL.korkulukDirekEn / 2;
   for (const x of korkulukDirekleri(c.x0, c.x1)) kutular.push(kutu(x - dy, x + dy, MODEL.korkulukZ - dy, MODEL.korkulukZ + dy, 0, MODEL.korkulukYukseklik, FIZIK.direkSekme, FIZIK.duvarSurtunme));
   for (const b of veri.bordurler) kutular.push(...bordurKutulari(b.noktalar, b.y));
@@ -282,18 +284,18 @@ function kopruDeligi(): OyunDeligi {
   const zTasIc = MODEL.tasDuvarIcZ;
   const zTasDis = MODEL.tasDuvarDisZ;
   // Üst sıra ve bir alttaki (koltuğu aşan top oraya düşer, dışarı sayılır).
-  kutular.push(kutu(c.x0 - 1, MODEL.yanDuvarX0, siraArka(UST), siraOn(UST), -1, siraY(UST), FIZIK.betonZeminSekme, betonSurtunme));
-  kutular.push(kutu(c.x0 - 1, MODEL.yanDuvarX0, siraArka(UST - 1), siraOn(UST - 1), -1, siraY(UST - 1), FIZIK.betonZeminSekme, betonSurtunme));
+  kutular.push(zeminli('beton', kutu(c.x0 - 1, MODEL.yanDuvarX0, siraArka(UST), siraOn(UST), -1, siraY(UST), FIZIK.betonZeminSekme, betonSurtunme)));
+  kutular.push(zeminli('beton', kutu(c.x0 - 1, MODEL.yanDuvarX0, siraArka(UST - 1), siraOn(UST - 1), -1, siraY(UST - 1), FIZIK.betonZeminSekme, betonSurtunme)));
   // Merdivenin taşı: basamaktan 3 cm yüksek.
-  kutular.push(kutu(MODEL.bMerdivenX0, MODEL.yanDuvarX0, siraArka(UST), siraOn(UST), -1, siraY(UST) + 0.03, FIZIK.betonZeminSekme, betonSurtunme));
+  kutular.push(zeminli('beton', kutu(MODEL.bMerdivenX0, MODEL.yanDuvarX0, siraArka(UST), siraOn(UST), -1, siraY(UST) + 0.03, FIZIK.betonZeminSekme, betonSurtunme)));
   // Arka duvar; köprünün eninde geçit (geçidin tabanı üst sıranın düzeyinde).
   kutular.push(kutu(c.x0 - 1, KOPRU.x0, zDis, zIc, 0, MODEL.arkaDuvarYukseklik, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme));
   kutular.push(kutu(KOPRU.x1, MODEL.yanDuvarX1, zDis, zIc, 0, MODEL.arkaDuvarYukseklik, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme));
-  kutular.push(kutu(KOPRU.x0, KOPRU.x1, zDis, zIc, -1, KOPRU.y0, FIZIK.betonZeminSekme, betonSurtunme));
+  kutular.push(zeminli('beton', kutu(KOPRU.x0, KOPRU.x1, zDis, zIc, -1, KOPRU.y0, FIZIK.betonZeminSekme, betonSurtunme)));
   kutular.push(kutu(MODEL.yanDuvarX0, MODEL.yanDuvarX1, zIc, c.z1, 0, MODEL.yanDuvarYukseklik, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme));
   // Köprü: koridorun üstünde duvara doğru iner (eğik döşeme), sahanlık taş duvarın üstünde düz.
-  kutular.push(rampa(KOPRU.x0, KOPRU.x1, zTasIc, zDis, kopruY(zTasIc), kopruY(zDis), DENEME.kopruKalinlik, FIZIK.betonZeminSekme, betonSurtunme));
-  kutular.push(kutu(KOPRU.x0, KOPRU.x1, zTasDis, zTasIc, -1, KOPRU.y1, FIZIK.betonZeminSekme, betonSurtunme, true));
+  kutular.push(zeminli('beton', rampa(KOPRU.x0, KOPRU.x1, zTasIc, zDis, kopruY(zTasIc), kopruY(zDis), DENEME.kopruKalinlik, FIZIK.betonZeminSekme, betonSurtunme)));
+  kutular.push(zeminli('beton', kutu(KOPRU.x0, KOPRU.x1, zTasDis, zTasIc, -1, KOPRU.y1, FIZIK.betonZeminSekme, betonSurtunme, true)));
   for (const k of veri.kutular) if (k.tur === 'koltuk') kutular.push(...koltukKutulari(k, UST));
   veri.bordurler.forEach((b, i) => {
     const yeni = bordurKutulari(b.noktalar, b.y);
@@ -336,7 +338,7 @@ function koridorDeligi(): OyunDeligi {
   const zIc = MODEL.arkaDuvarIcZ;
   const zDis = MODEL.arkaDuvarDisZ;
   const zTasIc = MODEL.tasDuvarIcZ;
-  kutular.push(kutu(c.x0 - 1, c.x1 + 1, zTasIc, c.z1, -3, 0, FIZIK.cimZeminSekme, toprakSurtunme, true));
+  kutular.push(zeminli('sahaToprak', kutu(c.x0 - 1, c.x1 + 1, zTasIc, c.z1, -3, 0, FIZIK.cimZeminSekme, toprakSurtunme, true)));
   kutular.push(kutu(c.x0 - 1, MODEL.yanDuvarX1, zDis, zIc, 0, MODEL.arkaDuvarYukseklik, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme));
   kutular.push(kutu(MODEL.yanDuvarX0, MODEL.yanDuvarX1, zIc, c.z1, 0, MODEL.yanDuvarYukseklik, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme));
   kutular.push(kutu(c.x0 - 1, c.x1 + 1, MODEL.tasDuvarDisZ, zTasIc, 0, KOPRU.y1, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme));
@@ -378,8 +380,8 @@ function sundurmaDeligi(): OyunDeligi {
   const veri = ornekDelik(10);
   const kutular: Kutu[] = [];
   const c = veri.cerceve;
-  kutular.push(kutu(c.x0 - 1, MODEL.cevreCimBUcuX, c.z0 - 1, c.z1 + 1, -3, 0, FIZIK.cimZeminSekme, cimSurtunme, true));
-  kutular.push(kutu(MODEL.cevreCimBUcuX, MODEL.binaOnX, c.z0 - 1, c.z1 + 1, -3, 0, FIZIK.cimZeminSekme, toprakSurtunme));
+  kutular.push(zeminli('cim', kutu(c.x0 - 1, MODEL.cevreCimBUcuX, c.z0 - 1, c.z1 + 1, -3, 0, FIZIK.cimZeminSekme, cimSurtunme, true)));
+  kutular.push(zeminli('sahaToprak', kutu(MODEL.cevreCimBUcuX, MODEL.binaOnX, c.z0 - 1, c.z1 + 1, -3, 0, FIZIK.cimZeminSekme, toprakSurtunme)));
   kutular.push(kutu(MODEL.binaOnX, MODEL.binaArkaX, MODEL.binaZ0, MODEL.binaZ1, 0, MODEL.binaYukseklik, FIZIK.bordurSekme, FIZIK.duvarSurtunme));
   for (const k of veri.kutular) {
     if (k.tur === 'kapi') kutular.push(kutu(k.x0, k.x1, k.z0, k.z1, 0, MODEL.binaYukseklik, FIZIK.bordurSekme, FIZIK.duvarSurtunme));
@@ -412,8 +414,8 @@ function isikDiregiDeligi(): OyunDeligi {
   const veri = ornekDelik(11);
   const kutular: Kutu[] = [];
   const c = veri.cerceve;
-  if (veri.kum) kutular.push(silindir(veri.kum.n[0], veri.kum.n[1], veri.kum.r, -3, 0, FIZIK.cimZeminSekme, kumSurtunme));
-  kutular.push(kutu(c.x0 - 1, c.x1 + 1, c.z0 - 1, c.z1 + 1, -3, 0, FIZIK.cimZeminSekme, toprakSurtunme, true));
+  if (veri.kum) kutular.push(zeminli('kum', silindir(veri.kum.n[0], veri.kum.n[1], veri.kum.r, -3, 0, FIZIK.cimZeminSekme, kumSurtunme)));
+  kutular.push(zeminli('sahaToprak', kutu(c.x0 - 1, c.x1 + 1, c.z0 - 1, c.z1 + 1, -3, 0, FIZIK.cimZeminSekme, toprakSurtunme, true)));
   const yi = MODEL.isikDirekEn / 2;
   kutular.push(kutu(ISIK_DIREGI[0] - yi, ISIK_DIREGI[0] + yi, ISIK_DIREGI[1] - yi, ISIK_DIREGI[1] + yi, 0, MODEL.isikDirekBoy, FIZIK.direkSekme, FIZIK.duvarSurtunme));
   for (const b of veri.bordurler) kutular.push(...bordurKutulari(b.noktalar, b.y));
@@ -441,7 +443,7 @@ function dusDeligi(): OyunDeligi {
   const veri = ornekDelik(14);
   const kutular: Kutu[] = [];
   const c = veri.cerceve;
-  kutular.push(kutu(c.x0, c.x1, c.z0, c.z1, -3, 0, FIZIK.betonZeminSekme, karoSurtunme, true));
+  kutular.push(zeminli('karo', kutu(c.x0, c.x1, c.z0, c.z1, -3, 0, FIZIK.betonZeminSekme, karoSurtunme, true)));
   const k = DENEME.dusBolmeKalinlik / 2;
   for (const b of DUS_BOLMELER) kutular.push(kutu(b.x - k, b.x + k, b.z0, b.z1, 0, DENEME.dusBolmeYukseklik, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme));
   for (const b of veri.bordurler) kutular.push(...bordurKutulari(b.noktalar, b.y));
@@ -496,9 +498,9 @@ function tunelDeligi(): OyunDeligi {
   const c = veri.cerceve;
   const td = DENEME.tunelDuvar;
   const kutular: Kutu[] = [
-    kutu(TUNEL.x0, TUNEL.x1, TUNEL.z0, TUNEL.z1, -3, 0, FIZIK.betonZeminSekme, betonSurtunme, true),
-    kutu(c.x0 - 1, c.x1 + 1, c.z0 - 1, MODEL.cevreCimKapaliZ, -3, 0, FIZIK.cimZeminSekme, cimSurtunme),
-    kutu(c.x0 - 1, c.x1 + 1, MODEL.cevreCimKapaliZ, TUNEL.z0, -3, 0, FIZIK.cimZeminSekme, toprakSurtunme),
+    zeminli('beton', kutu(TUNEL.x0, TUNEL.x1, TUNEL.z0, TUNEL.z1, -3, 0, FIZIK.betonZeminSekme, betonSurtunme, true)),
+    zeminli('cim', kutu(c.x0 - 1, c.x1 + 1, c.z0 - 1, MODEL.cevreCimKapaliZ, -3, 0, FIZIK.cimZeminSekme, cimSurtunme)),
+    zeminli('sahaToprak', kutu(c.x0 - 1, c.x1 + 1, MODEL.cevreCimKapaliZ, TUNEL.z0, -3, 0, FIZIK.cimZeminSekme, toprakSurtunme)),
     kutu(TUNEL.x0 - td, TUNEL.x0, TUNEL.z0, TUNEL.z1 + td, 0, 3, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
     kutu(TUNEL.x1, TUNEL.x1 + td, TUNEL.z0, TUNEL.z1 + td, 0, 3, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
     kutu(TUNEL.x0, TUNEL.x1, TUNEL.z1, TUNEL.z1 + td, 0, 3, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
@@ -508,7 +510,7 @@ function tunelDeligi(): OyunDeligi {
   // Tünelin dışında kalan tribün (top kenarı aşarsa çarpar; oyun alanının dışı).
   for (let k = 1; k <= MODEL.kapaliTribunSira; k++) {
     for (const [a, b] of [[c.x0 - 1, TUNEL.x0 - td], [TUNEL.x1 + td, c.x1 + 1]]) {
-      kutular.push(kutu(a, b, kapaliSiraOn(k), kapaliSiraOn(k + 1), -1, kapaliSiraY(k), FIZIK.betonZeminSekme, betonSurtunme));
+      kutular.push(zeminli('beton', kutu(a, b, kapaliSiraOn(k), kapaliSiraOn(k + 1), -1, kapaliSiraY(k), FIZIK.betonZeminSekme, betonSurtunme)));
     }
   }
   return duzDelik(12, kutular);
@@ -522,7 +524,7 @@ function soyunmaDeligi(): OyunDeligi {
   const B = SOYUNMA_BOY;
   const E = SOYUNMA_EN;
   const kutular: Kutu[] = [
-    kutu(-0.5, B + 0.5, -0.5, E + 0.5, -3, 0, FIZIK.betonZeminSekme, karoSurtunme, true),
+    zeminli('karo', kutu(-0.5, B + 0.5, -0.5, E + 0.5, -3, 0, FIZIK.betonZeminSekme, karoSurtunme, true)),
     kutu(-0.5, B + 0.5, -0.5, DD, 0, DENEME.dolapBoy, FIZIK.direkSekme, FIZIK.duvarSurtunme),
     kutu(-0.5, B + 0.5, E - DD, E + 0.5, 0, DENEME.dolapBoy, FIZIK.direkSekme, FIZIK.duvarSurtunme),
     kutu(-0.3, 0, -0.5, E + 0.5, 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
@@ -540,8 +542,8 @@ function kapiDeligi(): OyunDeligi {
   const B = KAPI_BOY;
   const E = KAPI_EN;
   const kutular: Kutu[] = [
-    kutu(-0.5, KAPI_DUVARI.x0, -0.5, E + 0.5, -3, 0, FIZIK.betonZeminSekme, betonSurtunme),
-    kutu(KAPI_DUVARI.x0, B + 0.5, -0.5, E + 0.5, -3, 0, FIZIK.betonZeminSekme, karoSurtunme, true),
+    zeminli('beton', kutu(-0.5, KAPI_DUVARI.x0, -0.5, E + 0.5, -3, 0, FIZIK.betonZeminSekme, betonSurtunme)),
+    zeminli('karo', kutu(KAPI_DUVARI.x0, B + 0.5, -0.5, E + 0.5, -3, 0, FIZIK.betonZeminSekme, karoSurtunme, true)),
     kutu(-0.3, 0, -0.5, E + 0.5, 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
     kutu(KAPI_DUVARI.x0, KAPI_DUVARI.x1, -0.5, KAPI_ACIKLIK[0], 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
     kutu(KAPI_DUVARI.x0, KAPI_DUVARI.x1, KAPI_ACIKLIK[1], E + 0.5, 0, 2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
@@ -559,8 +561,8 @@ function kapaliTribunDeligi(): OyunDeligi {
   const P = KAPALI_PIST;
   const S = MODEL.kapaliTribunSira;
   const kutular: Kutu[] = [
-    kutu(P.x0 - 1, P.x1 + 1, kapaliSiraOn(S), P.z1, -1, P.y, FIZIK.betonZeminSekme, betonSurtunme, true),
-    kutu(P.x0 - 1, P.x1 + 1, kapaliSiraOn(S - 1), kapaliSiraOn(S), -1, kapaliSiraY(S - 1), FIZIK.betonZeminSekme, betonSurtunme),
+    zeminli('beton', kutu(P.x0 - 1, P.x1 + 1, kapaliSiraOn(S), P.z1, -1, P.y, FIZIK.betonZeminSekme, betonSurtunme, true)),
+    zeminli('beton', kutu(P.x0 - 1, P.x1 + 1, kapaliSiraOn(S - 1), kapaliSiraOn(S), -1, kapaliSiraY(S - 1), FIZIK.betonZeminSekme, betonSurtunme)),
     kutu(P.x0 - 1, P.x1 + 1, P.z1, MODEL.kapaliArkaDuvarDisZ, 0, MODEL.kapaliArkaDuvarYukseklik, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
   ];
   // Blok: hareketliyse pistin enine gidip gelir (src/oyun/hareketli.ts), değilse bugünkü gibi ortada durur.
@@ -576,7 +578,7 @@ function bayrakDeligi(): OyunDeligi {
   const c = veri.cerceve;
   const bd = MODEL.bayrakDirekEn / 2;
   const kutular: Kutu[] = [
-    kutu(c.x0 - 1, c.x1 + 1, c.z0 - 1, MODEL.tasDuvarKapaliIcZ, -3, 0, FIZIK.cimZeminSekme, toprakSurtunme, true),
+    zeminli('sahaToprak', kutu(c.x0 - 1, c.x1 + 1, c.z0 - 1, MODEL.tasDuvarKapaliIcZ, -3, 0, FIZIK.cimZeminSekme, toprakSurtunme, true)),
     kutu(c.x0 - 1, c.x1 + 1, MODEL.tasDuvarKapaliIcZ, MODEL.tasDuvarKapaliDisZ, 0, 2.2, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
     kutu(MODEL.kapiAyagiDoguX0, MODEL.kapiAyagiDoguX1, 17.2, MODEL.kapiAyagiZ1, 0, 3.6, FIZIK.betonZeminSekme, FIZIK.duvarSurtunme),
     kutu(BAYRAK_DIREGI[0] - bd, BAYRAK_DIREGI[0] + bd, BAYRAK_DIREGI[1] - 0.06, BAYRAK_DIREGI[1] + 0.06, 0, MODEL.bayrakDirekBoy, FIZIK.direkSekme, FIZIK.duvarSurtunme),

@@ -2,7 +2,7 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type Point
 import { Canvas } from '@react-three/fiber';
 import { m, type MetinAnahtari } from '../metinler';
 import { metre } from '../maket/metre';
-import { ARKA_PLAN, CILA, KAMERA, KURAL, KUTLAMA, PUAN, VURUS } from './ayarlar';
+import { ARKA_PLAN, CILA, GORUS, KAMERA, KURAL, KUTLAMA, PUAN, VURUS } from './ayarlar';
 import { yarimTurSil, yarimTurYaz, type YarimTur } from './kayit';
 import { oyunDeligi } from './dunya';
 import { AyarSecenekleri } from './AyarSecenekleri';
@@ -14,6 +14,7 @@ import { deligeGirdi, efekt, suyaDustu } from '../ses/ses';
 import { useOrtamSesi } from '../ses/ortam';
 import { vurusHizi } from './tahmin';
 import { KucukPlan, planNoktasi } from './KucukPlan';
+import { GOSTERGE, VURUS_GOSTERGESI } from './VurusGostergesi';
 import { OyunSahnesi, delikYonu, ekranNoktasi, yeniDurum, yerNoktasi, type Durum, type Olay } from './Sahne';
 import { parDegeri, rozetler, yildizSayisi } from './puan';
 import { RozetSimgesi } from './RozetSimgesi';
@@ -59,6 +60,14 @@ function Yildizlar({ adet, kucuk = false }: { adet: number; kucuk?: boolean }) {
       ))}
     </div>
   );
+}
+
+// Top durunca kamera kendiliğinden topa döner (Kemal, 9 Aralık 2026; GORUS, DENEME): kamera topu zaten izler; oyuncu çok
+// uzaklaştırdıysa ya da kamerayı yere yatırdıysa yakınlık ve eğim yumuşakça geri gelir. Yön değişmez.
+function otoOrtala(d: Durum) {
+  const yakinlik = Math.max(d.yakinlik, GORUS.enAzYakinlik);
+  const egim = Math.min(KAMERA.enCokEgim, Math.max(d.egim, GORUS.enAzEgim));
+  if (yakinlik !== d.yakinlik || egim !== d.egim) d.ortala = { yakinlik, egim, aci: null };
 }
 
 // tur: delikler sırayla, sonunda tur sonu listesi. tek: delik listesinden seçilen tek delik.
@@ -154,6 +163,8 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
   const alanRef = useRef<HTMLDivElement>(null);
   const uzaklikRef = useRef<HTMLSpanElement>(null);
   const okRef = useRef<HTMLDivElement>(null);
+  const gostergeRef = useRef<HTMLDivElement>(null);
+  const gostergeYazi = useRef('');
   const okYaziRef = useRef<HTMLSpanElement>(null);
   const okSimgeRef = useRef<SVGSVGElement>(null);
   const gucRef = useRef<HTMLDivElement>(null);
@@ -247,10 +258,12 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
           setDisari(true);
         }
         setGeriAlinabilir(false); // top zaten son vuruşun yerine döndü
+        otoOrtala(durum);
         setDurusSayaci((n) => n + 1);
       } else if (o === 'durdu') {
         // Top pistte durdu: son vuruş geri alınabilir (vuruş yapılmışsa), yeri saklanır.
         if (CILA.geriAl && durum.vurusYapildi) setGeriAlinabilir(true);
+        otoOrtala(durum);
         setDurusSayaci((n) => n + 1);
       }
     },
@@ -316,6 +329,22 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
       if (uzaklikRef.current) uzaklikRef.current.textContent = m('oyna.uzaklik', yazi);
       if (okYaziRef.current) okYaziRef.current.textContent = yazi;
     }
+    // Vuruş göstergesi denemesi (?gosterge=1|2|3): topun duracağı yere yaklaşık uzaklık, topun altında (3'te çubuğun altında).
+    const gy = gostergeRef.current;
+    if (gy) {
+      const var_ = d.gostergeMesafe >= 0;
+      gy.style.display = var_ ? 'block' : 'none';
+      if (var_) {
+        const yazi = m('oyna.gosterge.mesafe', metre(Math.round(d.gostergeMesafe * 10) / 10));
+        if (yazi !== gostergeYazi.current) {
+          gostergeYazi.current = yazi;
+          gy.textContent = yazi;
+        }
+        const [tx, tyy] = d.topEkran;
+        gy.style.left = `${GOSTERGE === 3 ? tx + VURUS_GOSTERGESI.cubukAra : tx}px`;
+        gy.style.top = `${GOSTERGE === 3 ? tyy + VURUS_GOSTERGESI.cubukBoy / 2 + 8 : tyy + 26}px`;
+      }
+    }
     // Delik ekranın dışındaysa kenarda ona bakan ok; ekrandaysa bayrağın kendisi görünür.
     const ok = okRef.current;
     if (ok) {
@@ -367,6 +396,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
   const kameraElde = () => {
     durum.takip = false;
     durum.hedefAci = null;
+    durum.ortala = null;
   };
   const nisanBirak = () => {
     durum.nisan.aktif = false;
@@ -470,10 +500,17 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
 
   // Bilgisayarda deneme için: fare tekeri yakınlaştırır.
   const teker = (e: React.WheelEvent) => {
+    durum.ortala = null;
     durum.yakinlik = Math.min(KAMERA.enYakin, Math.max(KAMERA.enUzak, durum.yakinlik * Math.exp(-e.deltaY * 0.0015)));
   };
 
   // --- Düğmeler
+  // Topa dön (Kemal, 9 Aralık 2026): kamera topa ve başlangıçtaki yakınlık ile eğime yumuşakça döner (yön aynı kalır).
+  const topaDon = () => {
+    durum.takip = false;
+    durum.hedefAci = null;
+    durum.ortala = { yakinlik: KAMERA.yakinlik, egim: KAMERA.egim, aci: null };
+  };
   // Deliğe bak: kamera topun arkasına döner, delik topun önünde kalır.
   const deligeBak = () => {
     durum.takip = false;
@@ -614,6 +651,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
       </div>
 
       {/* Deliği gösteren ok (delik ekranın dışındayken) */}
+      {GOSTERGE !== 0 && <div className="oy-gosterge-mesafe" ref={gostergeRef} style={{ display: 'none' }} data-deneme="gosterge-mesafe" />}
       <div className="oy-ok" ref={okRef} style={{ display: 'none' }} data-deneme="delik-oku">
         <svg ref={okSimgeRef} viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
           <path d="M4 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -661,6 +699,9 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
               )}
             </button>
           )}
+          <button type="button" className="oy-dugme-yuvarlak" onClick={topaDon} aria-label={m('oyna.topaDon')} title={m('oyna.topaDon')} data-deneme="topa-don">
+            <Simge ad="topaDon" boy={20} kalinlik={1.8} />
+          </button>
           <button type="button" className="oy-dugme-kucuk" onClick={deligeBak} data-deneme="delige-bak">
             <Simge ad="bayrak" boy={16} kalinlik={1.8} />
             {m('oyna.deligeBak')}
