@@ -23,11 +23,18 @@ const MarkaSayfasi = lazy(() => import('./marka/MarkaSayfasi'));
 // ?fenerOnizleme=1 Fener turu için burun arazisinin önizlemesini açar (öneri, 5 Aralık 2026; oynanış değil, ayrı yüklenir).
 const fenerOnizleme = adres.has('fenerOnizleme');
 const FenerOnizleme = lazy(() => import('./fener/FenerOnizleme'));
+// ?merkezOnizleme=1 Merkez turu Adım 0: meydanın 3B önizlemesi (öneri, 9 Aralık 2026; delik yok, ana ekranda tur kartı yok, ayrı yüklenir).
+const merkezOnizleme = adres.has('merkezOnizleme');
+const MerkezOnizleme = lazy(() => import('./merkez/MerkezOnizleme'));
 
 // Her açılış ana ekran (29 Kasım 2026; 8 Aralık: ?oyna=1 de, yalnız deneme botu ?oyna=1&bot=1 turu doğrudan açar).
 createRoot(document.getElementById('kok')!).render(
   <StrictMode>
-    {fenerOnizleme ? (
+    {merkezOnizleme ? (
+      <Suspense fallback={null}>
+        <MerkezOnizleme />
+      </Suspense>
+    ) : fenerOnizleme ? (
       <Suspense fallback={null}>
         <FenerOnizleme />
       </Suspense>

@@ -5,6 +5,16 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Merkez turu · Adım 0: meydanın 3B önizlemesi (9 Aralık 2026; öneri, `ajans/merkez-onizleme`)
+
+Gizli sayfa `?merkezOnizleme=1`: KKM tek haritasından meydan, yollar, 250 yapı (KKM'nin modelleriyle) ve ağaçlar; çeşme ve çınar (yerleri öneri,
+etiketli); ilkbahar sabahı ışığı, uzakta hafif pus; pazarsız gün. Uzak manzara planın önerisi gibi (karakol ve cami görünür; kodda tek yerde,
+DENEME). **Delik yok, top yok, ana ekranda tur kartı yok.** Belge 3.5 "Adım 0"; görüntüler `docs/galeri/merkez-onizleme/`.
+**Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844) dört görünüş açılıp bakıldı. **Denenmedi:** gerçek telefonda akıcılık
+(sahnede ≈ 0,9 milyon üçgen ve ≈ 450 çizim, gölge geçişi hariç; bilgisayarda ölçüldü), parmakla döndürme. **Kemal'den:** uzak manzara sorusu (belge 7) ve yeni soru:
+çeşme ve çınarın yeri (KKM haritasında çınar meydanın ortasında).
+**Sıradaki:** nefes delikleri 5, 9, 13, 16 (Adım 1).
+
 ## Merkez turu · plan ve kroki (9 Aralık 2026; öneri, `ajans/merkez-plani`)
 
 Kemal (8 Aralık soru turu): tur sırası **Merkez → Çiftlik → Liman**; **Merkez ilkbahar sabahı**, **pazarsız gün** (pazar tezgâhı yok); uzakta

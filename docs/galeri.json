@@ -37,6 +37,42 @@
   "gorseller": [
     {
       "bolum": "merkez",
+      "grup": "Merkez meydanı 3B önizleme (9 Aralık; ?merkezOnizleme=1, öneri)",
+      "baslik": "Genel · güneybatıdan meydan ve çarşı (telefon boyu)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-onizleme/merkez-onizleme-1-genel.jpg",
+      "not": "Önizleme, delik yok. Yer, yollar, yapılar ve ağaçlar KKM tek haritasından; modeller KKM'nin (değiştirilmedi). Çeşme ve çınarın yeri öneri. İlkbahar sabahı, pazarsız gün (Kemal, 8 Aralık). Uzak manzara DENEME: karakol ve cami görünür (planın önerisi; Kemal'in cevabı bekleniyor). Işık, pus, renkler DENEME."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez meydanı 3B önizleme (9 Aralık; ?merkezOnizleme=1, öneri)",
+      "baslik": "Üstten · meydanın karesi, çevresindeki yollar ve yapılar",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-onizleme/merkez-onizleme-2-ustten.jpg",
+      "not": "Önizleme, delik yok. Yer, yollar, yapılar ve ağaçlar KKM tek haritasından; modeller KKM'nin (değiştirilmedi). Çeşme ve çınarın yeri öneri. İlkbahar sabahı, pazarsız gün (Kemal, 8 Aralık). Uzak manzara DENEME: karakol ve cami görünür (planın önerisi; Kemal'in cevabı bekleniyor). Işık, pus, renkler DENEME."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez meydanı 3B önizleme (9 Aralık; ?merkezOnizleme=1, öneri)",
+      "baslik": "Meydan seviyesinden · önde çeşme, arkada çarşı ve evler, uzakta caminin minaresi",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-onizleme/merkez-onizleme-3-meydan.jpg",
+      "not": "Önizleme, delik yok. Yer, yollar, yapılar ve ağaçlar KKM tek haritasından; modeller KKM'nin (değiştirilmedi). Çeşme ve çınarın yeri öneri. İlkbahar sabahı, pazarsız gün (Kemal, 8 Aralık). Uzak manzara DENEME: karakol ve cami görünür (planın önerisi; Kemal'in cevabı bekleniyor). Işık, pus, renkler DENEME."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez meydanı 3B önizleme (9 Aralık; ?merkezOnizleme=1, öneri)",
+      "baslik": "Çeşmenin önünden · taş çeşme, sağda çınar (ikisinin yeri öneri)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-onizleme/merkez-onizleme-4-cesme.jpg",
+      "not": "Önizleme, delik yok. Yer, yollar, yapılar ve ağaçlar KKM tek haritasından; modeller KKM'nin (değiştirilmedi). Çeşme ve çınarın yeri öneri. İlkbahar sabahı, pazarsız gün (Kemal, 8 Aralık). Uzak manzara DENEME: karakol ve cami görünür (planın önerisi; Kemal'in cevabı bekleniyor). Işık, pus, renkler DENEME."
+    },
+    {
+      "bolum": "merkez",
       "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
       "baslik": "Merkez Turu planı · 18 deliğin akışı (taslak)",
       "tarih": "2026-12-09",
