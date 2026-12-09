@@ -42,7 +42,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/gosterge-karsilastirma.jpg",
-      "not": "Aynı nişan, güç %47 (telefon boyu 390 × 844). Soldan: Stadyum önce (ince ok), Stadyum sonra, Stadyum sonra renk körlüğü modunda; Fener önce (ince ok ve üstte TASLAK TUR yazısı), Fener sonra, Fener sonra renk körlüğü modunda."
+      "not": "Aynı nişan, güç %47 (telefon boyu 390 × 844). Soldan: Stadyum önce (ince ok), Stadyum sonra, Stadyum sonra renk körlüğü modunda; Fener önce (ince ok ve üstte TASLAK TUR yazısı), Fener sonra, Fener sonra renk körlüğü modunda.",
+      "pr": 68
     },
     {
       "bolum": "oyun",
@@ -51,7 +52,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/gosterge-sonra-stadyum.jpg",
-      "not": "Kalın ok güçle dolar, yeşil → sarı → kiremit; arkada en çok güçteki boy soluk. \"yaklaşık 3,2 m\" topun okun tersi tarafında."
+      "not": "Kalın ok güçle dolar, yeşil → sarı → kiremit; arkada en çok güçteki boy soluk. \"yaklaşık 3,2 m\" topun okun tersi tarafında.",
+      "pr": 68
     },
     {
       "bolum": "oyun",
@@ -60,7 +62,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/gosterge-sonra-stadyum-rk.jpg",
-      "not": "Renk körlüğü modunda okun renkleri o modun paletinden: açık mavi → sarı → turuncu (DENEME)."
+      "not": "Renk körlüğü modunda okun renkleri o modun paletinden: açık mavi → sarı → turuncu (DENEME).",
+      "pr": 68
     },
     {
       "bolum": "oyun",
@@ -69,7 +72,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/gosterge-once-stadyum.jpg",
-      "not": "Eski hâl: ince kiremit ok; uzaklık yazısı yok."
+      "not": "Eski hâl: ince kiremit ok; uzaklık yazısı yok.",
+      "pr": 68
     },
     {
       "bolum": "fener",
@@ -78,7 +82,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/gosterge-sonra-fener.jpg",
-      "not": "Fener turunda da aynı gösterge ve \"yaklaşık X m\". Üstteki \"TASLAK TUR\" yazısı kalktı."
+      "not": "Fener turunda da aynı gösterge ve \"yaklaşık X m\". Üstteki \"TASLAK TUR\" yazısı kalktı.",
+      "pr": 68
     },
     {
       "bolum": "fener",
@@ -87,7 +92,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/gosterge-sonra-fener-rk.jpg",
-      "not": "Renk körlüğü modunda açık mavi → sarı → turuncu (DENEME)."
+      "not": "Renk körlüğü modunda açık mavi → sarı → turuncu (DENEME).",
+      "pr": 68
     },
     {
       "bolum": "fener",
@@ -96,7 +102,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/gosterge-once-fener.jpg",
-      "not": "Eski hâl: ince kiremit ok, üstte \"TASLAK TUR · ölçü, par, zorluk DENEME\"."
+      "not": "Eski hâl: ince kiremit ok, üstte \"TASLAK TUR · ölçü, par, zorluk DENEME\".",
+      "pr": 68
     },
     {
       "bolum": "maket",
@@ -105,7 +112,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/alt-menu-karsilastirma.jpg",
-      "not": "Yazı flamanın geniş gövdesinin (sivri uç hariç) yatay ve dikey ortasında. Uzun yazı sığmazsa dört flamanın yazısı birlikte küçülür (360 × 640 İngilizce)."
+      "not": "Yazı flamanın geniş gövdesinin (sivri uç hariç) yatay ve dikey ortasında. Uzun yazı sığmazsa dört flamanın yazısı birlikte küçülür (360 × 640 İngilizce).",
+      "pr": 68
     },
     {
       "bolum": "maket",
@@ -114,7 +122,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/ana-ekran-sonra-390x844-tr.jpg",
-      "not": "Telefon boyu."
+      "not": "Telefon boyu.",
+      "pr": 68
     },
     {
       "bolum": "maket",
@@ -123,7 +132,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/ana-ekran-sonra-390x844-en.jpg",
-      "not": "Telefon boyu, İngilizce."
+      "not": "Telefon boyu, İngilizce.",
+      "pr": 68
     },
     {
       "bolum": "maket",
@@ -132,7 +142,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/ana-ekran-sonra-360x640-tr.jpg",
-      "not": "Küçük telefon boyu."
+      "not": "Küçük telefon boyu.",
+      "pr": 68
     },
     {
       "bolum": "maket",
@@ -141,7 +152,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/ana-ekran-sonra-360x640-en.jpg",
-      "not": "Küçük telefon boyu, İngilizce (en uzun yazılar: Courses, Settings)."
+      "not": "Küçük telefon boyu, İngilizce (en uzun yazılar: Courses, Settings).",
+      "pr": 68
     },
     {
       "bolum": "maket",
@@ -150,7 +162,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/ana-ekran-once-390x844-tr.jpg",
-      "not": "Eski hâl."
+      "not": "Eski hâl.",
+      "pr": 68
     },
     {
       "bolum": "maket",
@@ -159,7 +172,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/ana-ekran-once-390x844-en.jpg",
-      "not": "Eski hâl, İngilizce."
+      "not": "Eski hâl, İngilizce.",
+      "pr": 68
     },
     {
       "bolum": "maket",
@@ -168,7 +182,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/ana-ekran-once-360x640-tr.jpg",
-      "not": "Eski hâl."
+      "not": "Eski hâl.",
+      "pr": 68
     },
     {
       "bolum": "maket",
@@ -177,7 +192,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/ana-ekran-once-360x640-en.jpg",
-      "not": "Eski hâl, İngilizce: Settings ve Courses flamanın kenarına taşıyor."
+      "not": "Eski hâl, İngilizce: Settings ve Courses flamanın kenarına taşıyor.",
+      "pr": 68
     },
     {
       "bolum": "maket",
@@ -186,7 +202,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/cizgi-once.jpg",
-      "not": "Yalnız deneme görüntüsü: alt menü 12 px aşağı, 8 px sola itildi ki flamalar çizgiye değsin. Önce: flamalar yeşil çizginin üstüne biniyor."
+      "not": "Yalnız deneme görüntüsü: alt menü 12 px aşağı, 8 px sola itildi ki flamalar çizgiye değsin. Önce: flamalar yeşil çizginin üstüne biniyor.",
+      "pr": 68
     },
     {
       "bolum": "maket",
@@ -195,7 +212,8 @@
       "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/ekranlar/flama-ve-gosterge/cizgi-sonra.jpg",
-      "not": "Aynı itilmiş hâl. Sonra: krem ve yeşil çizgi flamaların üstünden geçiyor; flamalara dokunma çalışıyor (çizgi dokunmayı engellemiyor)."
+      "not": "Aynı itilmiş hâl. Sonra: krem ve yeşil çizgi flamaların üstünden geçiyor; flamalara dokunma çalışıyor (çizgi dokunmayı engellemiyor).",
+      "pr": 68
     },
     {
       "bolum": "oyun",
