@@ -9,6 +9,13 @@
   font-family: 'Poppins', system-ui, sans-serif;
 }
 .mn-cerceve { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 12px 10px; border-radius: 26px; }
+/* Çerçevenin içteki krem ve yeşil çizgisi içeriğin (alt menü flamaları dahil) üstünde çizilir: flamalar çizginin altında kalır
+   (Kemal, 9 Aralık 2026). Çizgi dokunmayı engellemez. */
+.mn-cerceve.cift-cerceve { position: relative; box-shadow: none; }
+.mn-cerceve.cift-cerceve::after {
+  content: ''; position: absolute; inset: 0; border-radius: 23px; pointer-events: none; z-index: 2; /* 26px çerçeve − 3px kenar */
+  box-shadow: inset 0 0 0 3px var(--krem), inset 0 0 0 4.5px var(--yesil);
+}
 :where(.mn-ekran button:not(.oy-renk)) { font: inherit; border: 0; cursor: pointer; color: inherit; background: none; padding: 0; text-align: inherit; }
 .mn-ortala { align-items: center; justify-content: center; font-size: 13px; }
 .mn-yukleniyor { height: 100%; display: grid; place-items: center; font-size: 12px; background: var(--krem); color: var(--lacivert); opacity: 0.8; }

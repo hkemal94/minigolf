@@ -5,6 +5,23 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Vuruş göstergesi kalıcı, alt menü flamaları, Fener'de "TASLAK TUR" kalktı (9 Aralık 2026; öneri, `ajans/flama-ve-gosterge`)
+
+- **Vuruş göstergesi** (Kemal: "seçenek 1 kalıcı olsun"): kalın, güçle dolan ok (yeşil → sarı → kiremit, arkada en çok güçteki boy soluk) ve topun
+  yanında "yaklaşık X m" artık adres eki olmadan her delikte. Seçenek 2, 3 ve eski ince ok koddan silindi; `?gosterge=` eki yok. **Fener turunda da
+  aynı gösterge** (eski ince ok kalktı). Renk körlüğü modunda okun renkleri o modun paletinden: açık mavi → sarı → turuncu. "yaklaşık X m" yazısı
+  topun okun tersi tarafında durur (ok aşağı bakınca üstüne binmesin). Renkler ve ölçüler DENEME (`src/oyun/VurusGostergesi.tsx`).
+- **Ana ekran alt menü flamaları:** yazı flamanın geniş gövdesinin (sivri uç hariç) yatay ve dikey ortasında; uzun yazı (ör. İngilizce "Settings")
+  sığmazsa dört flamanın yazısı birlikte küçülür. Çerçevenin içteki krem ve yeşil çizgisi flamaların üstünden geçer; çizgi dokunmayı engellemez.
+- **Fener turu:** üstteki "TASLAK TUR · ölçü, par, zorluk DENEME" yazısı kalktı (yazı ve metni silindi).
+
+Görüntüler `docs/ekranlar/flama-ve-gosterge/` (karşılaştırmalar: `gosterge-karsilastirma.jpg`, `alt-menu-karsilastirma.jpg`, `cizgi-once.jpg` /
+`cizgi-sonra.jpg`). **Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844, 360 × 640) ana ekran TR ve EN; Stadyum 1 ve Fener 1'de
+aynı nişanla gösterge, renk körlüğü modu açık ve kapalı. **Denenmedi:** gerçek telefonda; Kemal'in telefonundaki çizgi-flama çakışması bu boylarda
+çıkmadı (flamalar çizgiye değmiyor), sıra yalnız alt menüyü elle aşağı itip denendi; Fener'in öbür deliklerinde (11, 15, 16 kule kamerası) gösterge.
+**Kemal'e not:** Turlar'daki Fener kartında "Taslak tur · par DENEME", "18 deliğin hepsi taslak" ve tur sonundaki "Taslak tur: pul ve yıldız kaydı yok"
+yazıları duruyor (bu işin kapsamında değildi); kalksın mı?
+
 ## Tek zemin tablosu: buz gibi kayan yerler düzeldi (9 Aralık 2026; öneri, `ajans/surtunme-tablosu`)
 
 Kemal (oynadıktan sonra): "bazı delikler sanki buz üstünde". Her delikte her zeminin yavaşlaması fizikle ölçüldü; kaygan olanlar sert
@@ -32,7 +49,7 @@ duvarın arkası (önce / sonra); Stadyum 7'de tribünün arkası; Fener'in 18 d
 **Denenmedi:** gerçek telefonda (akıcılık, parmakla); Stadyum'un 18 deliği tek tek taranmadı (1 ve 7'ye bakıldı); oyun botları baştan sona koşmadı.
 **Kemal'den:** dönüşün hızı ve kameranın topa uzaklığı uygun mu (DENEME).
 
-## Vuruş göstergesi: üç seçenek (9 Aralık 2026; deneme, `ajans/vurus-gostergesi`; karar Kemal'in)
+## Vuruş göstergesi: üç seçenek (9 Aralık 2026; deneme, `ajans/vurus-gostergesi`; Kemal seçenek 1'i seçti, yukarıda)
 
 Kemal (9 Aralık): ince kırmızı çizgi beğenilmedi, topun ne kadar gideceği anlaşılmıyor. **Yalnız adresle**, oyun adres eki olmadan eskisi gibi:
 `?gosterge=1` kalın ok, güç arttıkça dolup yeşil → sarı → kiremit; `?gosterge=2` zeminde topun duracağı yer (halka) ve kısa kesik yön izi;

@@ -25,7 +25,7 @@
 
 /* Flama sekme */
 .flama-sekme {
-  position: relative; display: flex; align-items: center; height: 40px; min-width: 0; padding: 0 0 0 9px;
+  position: relative; display: block; height: 40px; min-width: 0; padding: 0;
   border: 0; background: none; color: var(--lacivert); font: inherit; cursor: pointer;
 }
 .flama-sekme-zemin { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -33,7 +33,10 @@
 .flama-sekme-serit { fill: var(--kiremit); }
 .flama-sekme.secili { color: var(--krem); }
 .flama-sekme.secili .flama-sekme-zemin path { fill: var(--lacivert); }
-.flama-sekme-ic { position: relative; display: flex; align-items: center; gap: 3px; max-width: 68%; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+/* Yazının yeri: flamanın geniş gövdesi (soldan %7 ile %63 arası; sivri uç dışarıda). Yazı bunun yatay ve dikey ortasında.
+   Uzun yazı (ör. İngilizce) sığmazsa useFlamaYazisiSigdir (Parcalar.tsx) dört flamanın yazısını birlikte küçültür. */
+.flama-sekme-govde { position: absolute; top: 0; bottom: 0; left: 7%; width: 56%; display: flex; align-items: center; justify-content: center; }
+.flama-sekme-ic { display: block; font-size: 11.5px; line-height: 1; font-weight: 600; white-space: nowrap; }
 .flama-sekme-nokta { position: absolute; left: 77%; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: var(--kiremit); }
 
 /* Yıldız rozet */

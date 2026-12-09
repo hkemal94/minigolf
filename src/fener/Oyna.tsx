@@ -6,9 +6,12 @@ import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js
 import { DENEME as OLCU, TOP_YARICAP } from '../maket/olculer';
 import { FIZIK, GORUNUS, GORUS, PUAN, SEFFAFLIK, VURUS } from '../oyun/ayarlar';
 import { engelArkasinda, seffafDegerler, seffafYap } from '../oyun/seffaflik';
-import { hareketAzMi } from '../oyun/gorunum';
+import { hareketAzMi, renkKorluguOku } from '../oyun/gorunum';
 import { adimAt, hareketliItme, vur, yeniTop, zamaniIlerlet, type Top } from '../oyun/fizik';
 import { vurusHizi } from '../oyun/tahmin';
+import { VurusGostergesi, gostergeYazisiYeri, type GostergeDurumu } from '../oyun/VurusGostergesi';
+import { metre } from '../maket/metre';
+import { m } from '../metinler';
 import { carpma, deligeGirdi, efekt, efektleriOndenYukle, suyaDustu } from '../ses/ses';
 import { yuvarlanma, yuvarlanmaDur, zeminSesi } from '../ses/yuvarlanma';
 import { dokuluMalzeme, dunyaYerlesimi, type DokuAdi, type Dokular } from '../oyun/dokular';
@@ -289,9 +292,45 @@ export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0 }: 
     [no, yeniden],
   );
   const topRef = useRef<Mesh>(null);
-  const okRef = useRef<Mesh>(null);
   const grupRef = useRef<Group>(null);
   const halkaRef = useRef<Mesh>(null);
+  // Vuruş göstergesi (Stadyum'la aynı; src/oyun/VurusGostergesi.tsx). Renk körlüğü ayarı delik açılırken okunur.
+  const renkKorlugu = useMemo(() => renkKorluguOku(), []);
+  const gostergeDurumu = (): GostergeDurumu => ({ top: durum.top, nisan: durum.nisan, dunya: d.dunya, kaldirma: 0, acik: !durum.bitti && durum.bekle <= 0, olcek: 1, renkKorlugu });
+  // "yaklaşık X m" yazısı: topun altında küçük hap (oyun.css → .oy-gosterge-mesafe); sahnenin üstüne konur.
+  const mesafeYazisi = useRef<{ kutu: HTMLDivElement | null; yazi: string }>({ kutu: null, yazi: '' });
+  useEffect(() => {
+    const kutu = document.createElement('div');
+    kutu.className = 'oy-gosterge-mesafe';
+    kutu.dataset.deneme = 'gosterge-mesafe';
+    kutu.style.display = 'none';
+    gl.domElement.parentElement!.appendChild(kutu);
+    mesafeYazisi.current.kutu = kutu;
+    return () => {
+      kutu.remove();
+      mesafeYazisi.current = { kutu: null, yazi: '' };
+    };
+  }, [gl]);
+  const gostergeMesafe = (uzak: number) => {
+    const my = mesafeYazisi.current;
+    const kutu = my.kutu;
+    if (!kutu) return;
+    kutu.style.display = uzak >= 0 ? 'block' : 'none';
+    if (uzak < 0) return;
+    const yazi = m('oyna.gosterge.mesafe', metre(Math.round(uzak * 10) / 10));
+    if (yazi !== my.yazi) {
+      my.yazi = yazi;
+      kutu.textContent = yazi;
+    }
+    // Yazı topun okun tersi tarafında (ok hangi yöne bakarsa baksın üstüne binmesin).
+    const t = durum.top;
+    const n = durum.nisan;
+    const [x, y] = ekran(topDunya());
+    const [ox, oy] = ekran(new Vector3(...dunyaya(d, t.x + n.yonX * 0.3, t.y, t.z + n.yonZ * 0.3)));
+    const [gx, gy] = gostergeYazisiYeri(x, y, ox, oy);
+    kutu.style.left = `${gx}px`;
+    kutu.style.top = `${gy}px`;
+  };
   const siluetRef = useRef<Group>(null);
   const siluetHalkaRef = useRef<Mesh>(null);
   // Engelin arkasında kalan top (Stadyum'daki gibi; SEFFAFLIK): ışının zamanlayıcısı, sonucu, şeffaflığın gücü.
@@ -689,17 +728,6 @@ export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0 }: 
       halka.visible = t.duruyor && !t.delikte && durum.bekle <= 0;
       halka.position.set(t.x, t.y - TOP_YARICAP + 0.004, t.z);
     }
-    const ok = okRef.current;
-    if (ok) {
-      const n = durum.nisan;
-      ok.visible = n.aktif && n.guc > 0;
-      if (ok.visible) {
-        const boy = VURUS.okEnAz + (VURUS.okEnCok - VURUS.okEnAz) * n.guc;
-        ok.scale.set(1, 1, boy);
-        ok.position.set(t.x + (n.yonX * boy) / 2, t.y, t.z + (n.yonZ * boy) / 2);
-        ok.rotation.y = Math.atan2(n.yonX, n.yonZ);
-      }
-    }
   });
 
   return (
@@ -724,10 +752,8 @@ export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0 }: 
         <sphereGeometry args={[TOP_YARICAP, 20, 14]} />
         <meshStandardMaterial color="#FFFFFF" roughness={0.35} />
       </mesh>
-      <mesh ref={okRef} visible={false}>
-        <boxGeometry args={[0.03, 0.006, 1]} />
-        <meshBasicMaterial color={renk.kiremit} />
-      </mesh>
+      {/* Vuruş göstergesi: Stadyum'daki kalın, güçle dolan ok (src/oyun/VurusGostergesi.tsx) */}
+      <VurusGostergesi oku={gostergeDurumu} mesafe={gostergeMesafe} />
       <mesh ref={halkaRef} position={[d.baslangic[0], 0.003, d.baslangic[2]]} rotation-x={-Math.PI / 2}>
         <ringGeometry args={[0.06, 0.08, 28]} />
         <meshBasicMaterial color={renk.krem} />

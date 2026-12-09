@@ -22,7 +22,7 @@ import { adimAt, hareketliItme, yeniTop, zamaniIlerlet, type Top } from './fizik
 import { HareketliEngeller } from './HareketliEngeller';
 import type { HareketliDelik } from './hareketli';
 import { tahminEt, type Tahmin } from './tahmin';
-import { GOSTERGE, VurusGostergesi } from './VurusGostergesi';
+import { VurusGostergesi, type GostergeDurumu } from './VurusGostergesi';
 import type { OyunDeligi } from './dunya';
 
 // OYNANABİLİR PROTOTİP · 3B sahne. Stat modeli maketle aynı dosya (public/modeller/dirlik-stadi.glb);
@@ -57,7 +57,7 @@ export type Durum = {
   // Kolay moddaki tahmin ve hangi nişan için hesaplandığı (nişan değişmedikçe yeniden hesaplanmaz).
   tahmin: (Tahmin & { yonX: number; yonZ: number; guc: number; zaman: number }) | null;
   tahminGorunur: boolean; // işaret şu an ekranda mı (deneme için)
-  gostergeMesafe: number; // vuruş göstergesi denemesi (?gosterge=1|2|3): topun duracağı yere uzaklık (m); gösterge yokken -1
+  gostergeMesafe: number; // vuruş göstergesi: topun duracağı yere yaklaşık uzaklık (m); gösterge yokken -1
   topEkran: [number, number]; // topun ekrandaki yeri (piksel)
   kamera: OrthographicCamera | null;
   en: number;
@@ -428,16 +428,6 @@ function bayrakDalgalandir(g: BufferGeometry, t: number, carpan: number) {
   g.computeVertexNormals();
 }
 
-// Nişan okunun ucu: yere yatık üçgen.
-function useUcgen() {
-  return useMemo(() => {
-    const g = new BufferGeometry();
-    g.setAttribute('position', new Float32BufferAttribute([0, 0, -0.045, 0, 0, 0.045, 0.1, 0, 0], 3));
-    g.computeVertexNormals();
-    return g;
-  }, []);
-}
-
 // Güneşin hedefe uzaklığı (m). Gölge kutusunun derinliği bunun 25 m önü ve arkası: dar tutulur ki küçük
 // eşyaların (top 4 cm, bordür 8 cm) gölgesi kaybolmasın.
 const GUNES_UZAKLIK = Math.hypot(...GORUNUS.gunesYon);
@@ -462,10 +452,6 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
   const rk = renkKorlugu;
   const delik = durum.delik;
   const topRef = useRef<Mesh>(null);
-  const okRef = useRef<Group>(null);
-  const govdeRef = useRef<Mesh>(null);
-  const ucRef = useRef<Mesh>(null);
-  const cekmeRef = useRef<Mesh>(null);
   const bayrakRef = useRef<Group>(null);
   const engelRef = useRef<Group>(null);
   const seffafHalkaRef = useRef<Mesh>(null);
@@ -476,6 +462,19 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
   // kamera oynayınca atılır (saniyede en çok SEFFAFLIK.bakisSikligi kez).
   const seffafDelik = useMemo(() => ({ bekle: 0, arkada: false, guc: 0, sonKam: new Vector3(1e9, 0, 0), sonYon: new Vector3(), ara: new Vector3() }), []);
   const delikHalkaRef = useRef<Mesh>(null);
+  // Vuruş göstergesinin her karede okuduğu durum ve yazdığı uzaklık (src/oyun/VurusGostergesi.tsx).
+  const gostergeDurumu = (): GostergeDurumu => ({
+    top: durum.top,
+    nisan: durum.nisan,
+    dunya: durum.delik.dunya,
+    kaldirma: durum.delik.kaldirma,
+    acik: !durum.kilitli,
+    olcek: Math.max(1, KAMERA.yakinlik / durum.yakinlik), // uzaklaşınca ok ekranda incelmesin
+    renkKorlugu: durum.renkKorlugu,
+  });
+  const gostergeMesafe = (m: number) => {
+    durum.gostergeMesafe = m;
+  };
   const halkaRef = useRef<(Mesh | null)[]>([null, null]);
   const gl = useThree((s) => s.gl);
   // Dokular (Poly Haven, ambientCG; docs/lisanslar.md) ve kodla hesaplananlar (top gamzeleri, file, gök yansıması).
@@ -505,7 +504,6 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
     o.rotation.x = -Math.PI / 2;
     return o;
   }, []);
-  const ucgen = useUcgen();
   const bordurler = useMemo(() => bordurKutulari(delik), [delik]);
   const koltuklar = useMemo(() => koltukKutulari(delik.no), [delik]);
   // 13, 14, 15: soyunma odası, duşlar, soyunma odasının kapısı kapalı tribünün altında; odalar modelde yok, maketteki gibi
@@ -729,30 +727,6 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
         delikHalka.scale.setScalar(Math.max(1, KAMERA.yakinlik / d.yakinlik));
         (delikHalka.material as Material).opacity = SEFFAFLIK.halkaOpaklik * delikYumusak;
         (delikHalka.material as Material & { color: Color }).color.set(halkaRenkKodu(d.halkaRengi, d.renkKorlugu));
-      }
-    }
-
-    // --- Nişan oku: yön ve güç
-    const ok = okRef.current;
-    if (ok) {
-      const n = d.nisan;
-      // Vuruş göstergesi denemesi açıksa (?gosterge=1|2|3) ince ok yerine onun göstergesi çizilir.
-      ok.visible = GOSTERGE === 0 && n.aktif && n.guc > 0;
-      if (ok.visible) {
-        ok.position.set(t.x, ty - TOP_YARICAP + 0.006, t.z);
-        ok.rotation.y = Math.atan2(-n.yonZ, n.yonX);
-        const boy = VURUS.okEnAz + (VURUS.okEnCok - VURUS.okEnAz) * n.guc;
-        const bas = TOP_YARICAP * 1.6;
-        if (govdeRef.current) {
-          govdeRef.current.scale.x = boy;
-          govdeRef.current.position.x = bas + boy / 2;
-        }
-        if (ucRef.current) ucRef.current.position.x = bas + boy;
-        if (cekmeRef.current) {
-          const cek = 0.05 + 0.3 * n.guc;
-          cekmeRef.current.scale.x = cek;
-          cekmeRef.current.position.x = -TOP_YARICAP - cek / 2;
-        }
       }
     }
 
@@ -1029,22 +1003,8 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
         <meshBasicMaterial color={renk.krem} depthTest={false} depthWrite={false} transparent opacity={0} />
       </mesh>
 
-      {/* Vuruş göstergesi denemesi (yalnız ?gosterge=1|2|3; src/oyun/VurusGostergesi.tsx) */}
-      <VurusGostergesi durum={durum} />
-      {/* Nişan oku (kiremit) ve geri çekme çizgisi (lacivert) */}
-      <group ref={okRef} visible={false}>
-        <mesh ref={govdeRef}>
-          <boxGeometry args={[1, 0.004, DENEME.nisanKalinlik]} />
-          <meshBasicMaterial color={vurguRengi(rk)} />
-        </mesh>
-        <mesh ref={ucRef} geometry={ucgen}>
-          <meshBasicMaterial color={vurguRengi(rk)} side={DoubleSide} />
-        </mesh>
-        <mesh ref={cekmeRef}>
-          <boxGeometry args={[1, 0.004, 0.01]} />
-          <meshBasicMaterial color={renk.lacivert} transparent opacity={0.7} />
-        </mesh>
-      </group>
+      {/* Vuruş göstergesi: kalın, güçle dolan ok (src/oyun/VurusGostergesi.tsx; Fener turu da aynısını kullanır) */}
+      <VurusGostergesi oku={gostergeDurumu} mesafe={gostergeMesafe} />
     </>
   );
 }

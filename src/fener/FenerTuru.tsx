@@ -95,7 +95,6 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
       {d && no !== null && (
         <div className="fo-ust-kutu">
           <header className="fo-ust">
-            <span className="fo-rozet">{m('fener.tur.rozet')}</span>
             <strong data-deneme="fener-delik" data-no={no}>
               {m('oyna.delik', no)} · {m(`fener.yer.${no}` as MetinAnahtari)}
             </strong>

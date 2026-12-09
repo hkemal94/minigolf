@@ -14,7 +14,7 @@ import { deligeGirdi, efekt, suyaDustu } from '../ses/ses';
 import { useOrtamSesi } from '../ses/ortam';
 import { vurusHizi } from './tahmin';
 import { KucukPlan, planNoktasi } from './KucukPlan';
-import { GOSTERGE, VURUS_GOSTERGESI } from './VurusGostergesi';
+import { gostergeYazisiYeri } from './VurusGostergesi';
 import { OyunSahnesi, delikYonu, ekranNoktasi, yeniDurum, yerNoktasi, type Durum, type Olay } from './Sahne';
 import { parDegeri, rozetler, yildizSayisi } from './puan';
 import { RozetSimgesi } from './RozetSimgesi';
@@ -329,7 +329,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
       if (uzaklikRef.current) uzaklikRef.current.textContent = m('oyna.uzaklik', yazi);
       if (okYaziRef.current) okYaziRef.current.textContent = yazi;
     }
-    // Vuruş göstergesi denemesi (?gosterge=1|2|3): topun duracağı yere yaklaşık uzaklık, topun altında (3'te çubuğun altında).
+    // Vuruş göstergesi: topun duracağı yere yaklaşık uzaklık, topun altında.
     const gy = gostergeRef.current;
     if (gy) {
       const var_ = d.gostergeMesafe >= 0;
@@ -340,9 +340,12 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
           gostergeYazi.current = yazi;
           gy.textContent = yazi;
         }
+        // Yazı topun okun tersi tarafında durur (ok hangi yöne bakarsa baksın üstüne binmesin).
         const [tx, tyy] = d.topEkran;
-        gy.style.left = `${GOSTERGE === 3 ? tx + VURUS_GOSTERGESI.cubukAra : tx}px`;
-        gy.style.top = `${GOSTERGE === 3 ? tyy + VURUS_GOSTERGESI.cubukBoy / 2 + 8 : tyy + 26}px`;
+        const [ox, oy] = ekranNoktasi(d, d.top.x + d.nisan.yonX * 0.3, d.top.y + d.delik.kaldirma, d.top.z + d.nisan.yonZ * 0.3);
+        const [gx, gyy] = gostergeYazisiYeri(tx, tyy, ox, oy);
+        gy.style.left = `${gx}px`;
+        gy.style.top = `${gyy}px`;
       }
     }
     // Delik ekranın dışındaysa kenarda ona bakan ok; ekrandaysa bayrağın kendisi görünür.
@@ -651,7 +654,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
       </div>
 
       {/* Deliği gösteren ok (delik ekranın dışındayken) */}
-      {GOSTERGE !== 0 && <div className="oy-gosterge-mesafe" ref={gostergeRef} style={{ display: 'none' }} data-deneme="gosterge-mesafe" />}
+      <div className="oy-gosterge-mesafe" ref={gostergeRef} style={{ display: 'none' }} data-deneme="gosterge-mesafe" />
       <div className="oy-ok" ref={okRef} style={{ display: 'none' }} data-deneme="delik-oku">
         <svg ref={okSimgeRef} viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
           <path d="M4 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
