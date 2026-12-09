@@ -25,6 +25,8 @@ ve skor kartı açılıp bakıldı; koltuk aşma fizikle ölçüldü (tam güçt
 **Sona kalan:** Fener taslak turunda duraklat ve vuruş sınırı yok (ayrı küçük iş); seslerin CC0 aday listesi (ajans); veri sorumlusu ve emeği
 geçenler DK Lite'ın cevabını bekliyor; KKM'deki oyun bağlantısının düzeltilmesi (KKM işi); yeni turlarda delik ağzı sekmesi.
 
+
+- 9 Aralık: renk paleti kararı (Kemal): **palet 1, sıcak Ege** kalıcı (`ajans/palet-sicak-ege`). Eski renkler `?palet=0`.
 ## Görünüm denemesi (9 Aralık 2026; öneri, `ajans/gorunum-denemesi`; karar Kemal'in)
 
 Kemal'in endişeleri: köşeli ve pikselli görünüş, Fener'de yerin altı, kaygan toprak, renkler. **Yalnız adresle:** `?gorunum=yeni` (pürüzsüz
