@@ -44,6 +44,10 @@ değişti, telefonda nasıl denenir, Kemal'in yapacağı bir şey var mı. Denen
 - Delik eklenince ya da değişince aynı PR'da `docs/bolumler.json` güncellenir ve `npm run bolum-goruntuleri` çalıştırılır
   (KKM → Minigolf → Bölümler okur). Betik listeyi oyunun kodundan baştan yazar ve her deliğin oyundan başlangıç görüntüsünü
   `docs/bolumler/<tur>-<NN>.jpg`'ye alır (yol aynı kalır); yeni delik için kroki de eklenir (Kemal, 9 Aralık 2026).
+- **Krokiden oyuna aktarım birebir** (Kemal, 9 Aralık 2026; Fener 7 "berbat bir aktarım"): krokide çim olan yer oyunda çim,
+  kaya kaya, tahta tahta; renkler krokinin lejantıyla aynı. Su kenarı sığ kıyı, renk geçişi, dalga ve köpükle; dik kenarlı düz su
+  ("küvet") yok. Krokideki her engel, köprü ve kısa yol oyunda ilk bakışta seçilir. Her delik PR'ında kroki ile oyunun aynı açıdan
+  görüntüsü **yan yana** konur; tutmayan delik birleşmez. Fener turu bu kuraldan önce yapıldı, taslak olarak kalır.
 - Kararı verilmemiş konu: sor, seçme. Açık sorular tasarım belgesinin 7. bölümünde.
 
 ## Teknik
