@@ -77,8 +77,8 @@ Fener'in kayaları bilerek yarı gömülü (boyunun ≈ %45'i). Taramada 1–11 
 
 1. **Fener 7 gerçek kıyıda** (`src/fener/arazi.ts` → `KIYI_SEKISI`, `src/fener/deliklerTaslak.ts` → `delik7`). Kolun deniz kenarı kıyı
    çizgisinin üstünde; girinti, bant ve sekinin çevresi sahnenin kendi denizi (eski mor levha kalktı). Kara yanında 2,2 m düz kaya, sonra yar.
-   Pistin üstü denizden 0,4 m yukarıda; kayanın suya değdiği yerde ince köpük. Kıyı çizgisinin yerinde kaymasın diye arazi orada 1 m'lik
-   karelerle çizilir. **Kısa yol tahta köprü** (Kemal): yer, açı, en aynı (0,28 m); iki ucu kola ve sekiye 0,15 m oturur; yanları kenarsız,
+   Pistin üstü denizden 0,4 m yukarıda; kayanın suya değdiği yerde ince köpük. Kıyı çizgisinin yerinde kaymasın diye geçişli arazinin ızgarası
+   kıyı sekilerinde 0,75 m (her yerde 1,5 m; `zeminGecisi.ts` → `kiyiAralik`, DENEME). **Kısa yol tahta köprü** (Kemal): yer, açı, en aynı (0,28 m); iki ucu kola ve sekiye 0,15 m oturur; yanları kenarsız,
    altında iki çift direk. Köprünün zemini `tahta` (yeni satır; yavaşlaması çim kadar, sesi tahta). Kroki güncellendi.
 2. **Fener 6 yarın kenarında**: pistin deniz kenarından 0,45 m sonra yar dik iner, altı deniz (seki denizden 4 m; DENEME).
 3. **Duvar boyunca kayma** (`src/oyun/fizik.ts` → `degme`, `src/oyun/ayarlar.ts` → `kaymaSuresi`, `kaymaBenzerlik`, `kaymaOrani`; DENEME):
@@ -98,4 +98,4 @@ Delik geometrisi, par, zemin sürtünme değerleri ve Sıcak Ege paleti değişm
 - Kayma kuralından sonra par denetimi (36 delik) yeniden yapılmadı; titreme ölçümü yeniden yapıldı (yukarıda).
 - Fener 6 ve 7'nin tarayıcıda parmakla oynanması (yalnız görüntü ve fizik denendi; delik ve pist ölçüleri değişmediği için fizik aynı).
 - Stadyum modeli ve fener modelindeki "havada" parçalara gözle bakılmadı (duvara bitişik olduğu düşünülüyor).
-- `?zemin=gecis` (geçişli zemin denemesi) açıkken Fener 6 ve 7.
+- Arazi 0,75 m'lik satır ve sütunlarla biraz büyüdü; telefonda hız denenmedi.

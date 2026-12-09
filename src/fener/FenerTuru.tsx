@@ -8,17 +8,22 @@ import { useGeriTusu } from '../menu/geriTusu';
 import { useOrtamSesi } from '../ses/ortam';
 import { FenerSahnesi, ZORLUK } from './FenerOnizleme';
 import { TASLAK_DELIKLER, taslakDelik } from './deliklerTaslak';
-import { FENER_HAZIR, fenerKaydiSil, fenerKaydiYaz, type FenerKaydi } from './turKaydi';
+import { FENER_DELIK_SAYISI, FENER_HAZIR, fenerKaydiSil, fenerKaydiYaz, type FenerKaydi } from './turKaydi';
 import type { OyunBilgisi } from './Oyna';
+import { TURLAR, turAdi, turBittiYaz } from '../oyun/turlar';
+import { turBittiPul, type TurPulu } from '../pul/kazanma';
+import { Pul } from '../pul/Pul';
 import '../oyun/oyun.css';
 import './fener.css';
 
-// FENER TURU · TASLAK (Kemal, 8 Aralık 2026: "Stadyum Turu ve Fener Turu aynı ekrandan seçilsin"). Ana ekran → Turlar →
-// Deniz Feneri ve Fener Burnu → Başla. Oynanabilir taslağı olan delikler (bugün 1, 6, 8, 14, 16, 18) sırayla oynanır; öbürleri
-// yapılmadı, turda atlanır (Stadyum'daki gibi), Turlar'da "yakında" yazar. Sahne ve oynanış ?fenerOnizleme=1'inki (Oyna.tsx);
-// fizik ve vuruş Stadyum'unki. Par, ölçü, zorluk DENEME (src/fener/deliklerTaslak.ts). Tur taslak olduğu için pul, yıldız
-// kaydı ve kilit ilerlemesi yok; yalnız kaldığı delik telefonda hatırlanır (turKaydi.ts). Geri tuşu ve ana ekran düğmesi
-// ana ekrana döner; ceza yok.
+// FENER TURU (Kemal, 8 Aralık 2026: "Stadyum Turu ve Fener Turu aynı ekrandan seçilsin"). Ana ekran → Turlar → Deniz Feneri ve
+// Fener Burnu → Başla. 18 delik sırayla oynanır; sahne ve oynanış ?fenerOnizleme=1'inki (Oyna.tsx), fizik ve vuruş Stadyum'unki.
+// Par, ölçü, zorluk DENEME (src/fener/deliklerTaslak.ts). Kaldığı delik telefonda hatırlanır (turKaydi.ts).
+// 9 Aralık 2026 (Kemal): Fener de tam tur. Tur bitince Stadyum'daki gibi turun bitişi ve en iyi yıldızı (src/oyun/turlar.ts) ve
+// turun sıradaki pulu (src/pul/kazanma.ts; seri "fener") kaydedilir. Geri tuşu ve ana ekran düğmesi ana ekrana döner; ceza yok.
+
+const KIMLIK = 'fener';
+const FENER_TURU = TURLAR.find((t) => t.kimlik === KIMLIK)!;
 
 // Hazır delik listesi (turKaydi.ts) taslaklarla aynı mı: geliştirmede uyarır.
 if (import.meta.env.DEV && TASLAK_DELIKLER.map((d) => d.no).join(',') !== FENER_HAZIR.join(',')) {
@@ -73,6 +78,8 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
   };
   const bastan = () => {
     fenerKaydiSil();
+    pulIslendi.current = false;
+    setTurPulu(null);
     setVuruslar(FENER_HAZIR.map(() => 0));
     setYildiz(FENER_HAZIR.map(() => 0));
     setDelikSonu(false);
@@ -80,14 +87,22 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
     setSira(0);
     setYeniden((n) => n + 1);
   };
-  // Tur bitti: kayıt silinir (bir sonraki "Başla" baştan açar).
-  useEffect(() => {
-    if (turSonu) fenerKaydiSil();
-  }, [turSonu]);
-
   const toplam = vuruslar.reduce((a, b) => a + b, 0);
   const toplamPar = FENER_HAZIR.reduce((a, n) => a + taslakDelik(n)!.par, 0);
   const toplamYildiz = yildiz.reduce((a, b) => a + b, 0);
+
+  // Tur bitti: kaldığı yer silinir (bir sonraki "Başla" baştan açar). Bütün delikler oynandıysa (Stadyum'daki gibi) tur "bitti" sayılır,
+  // en iyi yıldızı saklanır ve turun sıradaki pulu gelir; seri tamamsa "tamam". Aynı tur sonu iki kez işlenmesin diye işaret.
+  const [turPulu, setTurPulu] = useState<TurPulu | 'tamam' | null>(null);
+  const pulIslendi = useRef(false);
+  useEffect(() => {
+    if (!turSonu) return;
+    fenerKaydiSil();
+    if (pulIslendi.current || FENER_HAZIR.length < FENER_DELIK_SAYISI) return;
+    pulIslendi.current = true;
+    turBittiYaz(KIMLIK, toplamYildiz);
+    setTurPulu(turBittiPul(KIMLIK) ?? 'tamam');
+  }, [turSonu, toplamYildiz]);
 
   return (
     <div className="fo-sayfa" data-deneme="fener-turu">
@@ -159,8 +174,11 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
         <div className="oy-perde">
           <div className="oy-kart oy-skor cift-cerceve" data-deneme="tur-sonu">
             <Kurdele className="oy-kurdele">{m('tur.fener.yer')}</Kurdele>
-            <div className="oy-kart-alt">{FENER_HAZIR.length < 18 ? m('fener.tur.sonNotu', FENER_HAZIR.length, 18) : m('fener.tur.sonNotuTam', 18)}</div>
-            <table className="oy-tablo oy-tablo-sik">
+            <div className="oy-kart-alt" data-deneme="tur-notu">
+              {m('oyna.turNotuTam', FENER_HAZIR.length, FENER_DELIK_SAYISI)}
+            </div>
+            {/* 18 satır: Stadyum'daki gibi çok sık tablo (pul satırıyla kart telefon ekranına sığsın) */}
+            <table className="oy-tablo oy-tablo-sik oy-tablo-cok-sik">
               <thead>
                 <tr>
                   <th>{m('oyna.liste.delik')}</th>
@@ -198,6 +216,28 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
                 </tr>
               </tbody>
             </table>
+            {turPulu === 'tamam' ? (
+              // Serinin üç pulu ve büyük pulu zaten alınmış: bu bitiş pul vermez
+              <div className="oy-pul-kazanildi" data-deneme="tur-sonu-pul" data-pul="tamam">
+                <div>
+                  <b>{m('pul.turSonuBaslik')}</b>
+                  <span>{m('pul.seriBitti')}</span>
+                </div>
+              </div>
+            ) : (
+              turPulu && (
+                // Kazanılan pul (Stadyum'daki gibi). Görseli olmayan pul (fener-3, fener-buyuk) Pul.tsx'in boş çerçevesiyle çizilir.
+                <div className="oy-pul-kazanildi" data-deneme="tur-sonu-pul" data-pul={turPulu.anahtar}>
+                  <Pul anahtar={turPulu.anahtar} durum="kazanildi" etiket={m('pul.turSonu', turAdi(FENER_TURU), turPulu.sira)} />
+                  {turPulu.buyuk && <Pul anahtar={turPulu.buyuk} durum="kazanildi" buyuk etiket={m('pul.turSonuBuyuk')} />}
+                  <div>
+                    <b>{m('pul.turSonuBaslik')}</b>
+                    <span>{m('pul.turSonu', turAdi(FENER_TURU), turPulu.sira)}</span>
+                    {turPulu.buyuk && <span>{m('pul.turSonuBuyuk')}</span>}
+                  </div>
+                </div>
+              )
+            )}
             <div className="oy-skor-dugmeler">
               <button type="button" className="hap" onClick={bastan}>
                 <Simge ad="oyna" boy={15} kalinlik={1.9} />

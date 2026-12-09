@@ -157,7 +157,7 @@ function kiyiSekisi(h: number, x: number, z: number, s: Duzluk): number {
   else hedef = sekiY + (Math.max(h, sekiY) - sekiY) * ss(k.sekiDuz, k.sekiDuz + K.gecis, yan);
   return h + (hedef - h) * w;
 }
-// Kıyı sekisinin kapladığı dikdörtgen (dünyada; arazinin orada 1 m'lik karelerle çizilmesi için: 3 m'lik karede kıyı çizgisi kayar).
+// Kıyı sekisinin kapladığı dikdörtgen (dünyada; geçişli arazinin ızgarası orada daha sık: zeminGecisi.ts → kiyiAralik).
 export function kiyiSekisiAlani(): [number, number, number, number][] {
   return DUZLUKLER.filter((s) => s.kiyi).map((s) => {
     const K = KIYI_SEKISI;
@@ -195,19 +195,8 @@ export function yukseklik(x: number, z: number): number {
   return h;
 }
 
-// Yüzey türü (renk için): kaya, kuru ot, toprak, maki. Yalnız görünüş; fiziğe girmez (önizleme).
+// Yüzey türü (renk için; zeminGecisi.ts → paylar).
 export type Yuzey = 'kaya' | 'kuruOt' | 'toprak' | 'maki';
-export function yuzey(x: number, z: number, egim: number): Yuzey {
-  const d = kiyidanUzaklik(x, z);
-  if (d < 12 || egim > 0.85) return 'kaya';
-  if (puruz(x - 200, z + 90, 13) > 0.72 && d < 110) return 'kaya'; // yamaçta çıplak kaya lekeleri
-  const tepeUzak = Math.hypot(x - DENEME.tepe.x, z - DENEME.tepe.z);
-  if (tepeUzak < 22 && puruz(x, z, 7) > -0.2) return 'kaya'; // tepeye yakın çıplak kayalık
-  const n = puruz(x + 500, z - 300, 15) * 0.7 + puruz(x - 40, z + 70, 6) * 0.3;
-  if (n > 0.42) return 'maki';
-  if (n < -0.6) return 'toprak';
-  return 'kuruOt';
-}
 
 // Sahil Yolu'nun orta çizgisi (çıkarım: KKM haritasından; fenerin doğusundan kuzey-güney geçer). Arazinin üstüne yatırılır.
 export const SAHIL_YOLU: [number, number][] = [

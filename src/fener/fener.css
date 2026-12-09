@@ -36,3 +36,6 @@
 .fo-guc { position: relative; height: 18px; border-radius: 9px; background: var(--lacivert-acik); overflow: hidden; margin-top: 4px; }
 .fo-guc i { position: absolute; inset: 0 auto 0 0; background: var(--kiremit); }
 .fo-guc span { position: relative; display: block; text-align: center; font-size: 11px; line-height: 18px; font-weight: 600; }
+/* Tur sonu: kurdelede turun yer adı ("Deniz Feneri ve Fener Burnu") uzun; kurdele geniş, yazı biraz küçük (kesilmesin). */
+.fo-sayfa .oy-skor .oy-kurdele { width: 300px; }
+.fo-sayfa .oy-skor .oy-kurdele .kurdele-yazi { font-size: 13.5px; }

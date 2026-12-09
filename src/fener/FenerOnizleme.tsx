@@ -36,12 +36,12 @@ import { renk } from '../sahne/renkler';
 import { GORUNUS } from '../oyun/ayarlar';
 import { BITKI_RENGI, DENEME as GD, sahneRengi, yuvarlakNormal } from '../oyun/gorunumDenemesi';
 import { dokuDosyalari, dokulariHazirla, dokuluMalzeme, dunyaYerlesimi, modelDokusu, modelMalzemesi, modelYerlesimi, type DokuAdi, type Dokular } from '../oyun/dokular';
-import { DENEME, DUZLUKLER, PATIKA, SAHIL_YOLU, kiyiSekisiAlani, kiyidanUzaklik, yukseklik as araziYuksekligi, yuzey, type Yuzey } from './arazi';
-// ?zemin=gecis: görünen yükseklik yumuşak (geçişli zemin denemesi); adres yoksa arazi.ts'teki yükseklik aynen.
+import { DENEME, DUZLUKLER, PATIKA, SAHIL_YOLU, kiyidanUzaklik, yukseklik as araziYuksekligi, type Yuzey } from './arazi';
+// Ekranda görünen yükseklik yumuşak (geçişli zemin; Kemal 9 Aralık 2026: Fener'de her açılışta).
 import { gecisliAraziGeometrisi, gecisliAraziMalzemesi, gorunenYukseklik as yukseklik } from './zeminGecisi';
 import { FENER_DELIKLERI, TOPLAM_PAR, type FenerDeligi } from './delikler';
 import { OynaSahne, TaslakPistler, type OyunBilgisi } from './Oyna';
-import { DELIK_15, TASLAK_DELIKLER, dunyaya, taslakDelik, yerele } from './deliklerTaslak';
+import { DELIK_15, TASLAK_DELIKLER, taslakDelik, yerele } from './deliklerTaslak';
 import './fener.css';
 
 // ?fenerOnizleme=1 · Fener turu için burun arazisinin ilk hâli (öneri; Kemal görecek). Oynanabilir delik yok: 18 deliğin yeri
@@ -85,159 +85,7 @@ function DokuluSahne({ children }: { children: ReactNode }) {
   const dokular = useMemo(() => dokulariHazirla(yuklenen, gl, FENER_DOKULARI), [yuklenen, gl]);
   return <DokuBaglami.Provider value={dokular}>{children}</DokuBaglami.Provider>;
 }
-// Yüzey → doku ve pürüz. Maki: kuru otun dokusu, yeşil tonla.
-const ARAZI_DOKUSU: Record<Yuzey, { doku: DokuAdi; puruz: number }> = {
-  kuruOt: { doku: 'kuruot', puruz: 1 },
-  maki: { doku: 'kuruot', puruz: 1 },
-  toprak: { doku: 'toprak', puruz: 1 },
-  kaya: { doku: 'kaya', puruz: 0.95 },
-};
-
 // ---------- Arazi ----------
-// ?gorunum=yeni: pistlerin çevresindeki 3 m'lik kareler 1 m'lik karelere bölünür (DENEME, gorunumDenemesi.ts); uzakta bugünkü gibi 3 m.
-// İnce karenin kaba komşusuna değen kenarındaki ara noktalar kaba kenarın doğrusu üstüne konur: iki bölge arasında açık (yarık) kalmaz.
-// Pistlerin dünyada kapladığı dikdörtgenler (pay dahil), fenerin avlusu da.
-function pistKutulari(): [number, number, number, number][] {
-  const pay = GD.araziYakinPay;
-  const sonuc: [number, number, number, number][] = [[-20 - pay, 20 + pay, -20 - pay, 20 + pay]];
-  for (const d of TASLAK_DELIKLER) {
-    if (d.icMekan) continue;
-    const xs: number[] = [];
-    const zs: number[] = [];
-    for (const k of d.dunya.kutular) {
-      for (const [lx, lz] of [[k.cx - k.kap, k.cz - k.kap], [k.cx + k.kap, k.cz - k.kap], [k.cx - k.kap, k.cz + k.kap], [k.cx + k.kap, k.cz + k.kap]]) {
-        const [wx, , wz] = dunyaya(d, lx, 0, lz);
-        xs.push(wx);
-        zs.push(wz);
-      }
-    }
-    sonuc.push([Math.min(...xs) - pay, Math.max(...xs) + pay, Math.min(...zs) - pay, Math.max(...zs) + pay]);
-  }
-  return sonuc;
-}
-// Arazinin yüzey yönü (pürüzsüz gölgelendirme için; köşeli değil): yükseklikten sayısal türev.
-function araziNormali(x: number, z: number): [number, number, number] {
-  const e = 0.5;
-  const dx = (yukseklik(x + e, z) - yukseklik(x - e, z)) / (2 * e);
-  const dz = (yukseklik(x, z + e) - yukseklik(x, z - e)) / (2 * e);
-  const u = Math.hypot(dx, 1, dz);
-  return [-dx / u, 1 / u, -dz / u];
-}
-
-function araziGeometrileri(): Record<Yuzey, BufferGeometry> {
-  const D = DENEME;
-  const nx = Math.round((D.xMax - D.xMin) / D.aralik);
-  const nz = Math.round((D.zMax - D.zMin) / D.aralik);
-  const h: number[][] = [];
-  for (let i = 0; i <= nx; i++) {
-    h[i] = [];
-    for (let j = 0; j <= nz; j++) h[i][j] = yukseklik(D.xMin + i * D.aralik, D.zMin + j * D.aralik);
-  }
-  // İnce kareler (yalnız ?gorunum=yeni).
-  // 7'nin kıyı sekisi her zaman 1 m'lik karelerle (9 Aralık 2026): 3 m'lik karede kıyı çizgisi pistin altına kayıyordu.
-  const bol = Math.round(D.aralik / GD.araziYakinAralik);
-  const kutular = GD.yeni ? pistKutulari() : kiyiSekisiAlani();
-  const ince: boolean[][] = [];
-  for (let i = 0; i < nx; i++) {
-    ince[i] = [];
-    for (let j = 0; j < nz; j++) {
-      const x0 = D.xMin + i * D.aralik;
-      const z0 = D.zMin + j * D.aralik;
-      ince[i][j] = kutular.some(([a, b, c, d]) => x0 + D.aralik > a && x0 < b && z0 + D.aralik > c && z0 < d);
-    }
-  }
-  const inceMi = (i: number, j: number) => i >= 0 && j >= 0 && i < nx && j < nz && ince[i][j];
-  const konum = { kuruOt: [], toprak: [], maki: [], kaya: [] } as Record<Yuzey, number[]>;
-  const renkler = { kuruOt: [], toprak: [], maki: [], kaya: [] } as Record<Yuzey, number[]>;
-  const a = new Vector3();
-  const b = new Vector3();
-  const n = new Vector3();
-  const ucgen = (p: [number, number, number][], tohum: number) => {
-    a.set(p[1][0] - p[0][0], p[1][1] - p[0][1], p[1][2] - p[0][2]);
-    b.set(p[2][0] - p[0][0], p[2][1] - p[0][1], p[2][2] - p[0][2]);
-    n.crossVectors(b, a).normalize();
-    if (n.y < 0) n.negate();
-    const egim = Math.sqrt(Math.max(0, 1 - n.y * n.y)) / Math.max(0.05, n.y);
-    const ox = (p[0][0] + p[1][0] + p[2][0]) / 3;
-    const oz = (p[0][2] + p[1][2] + p[2][2]) / 3;
-    const oy = (p[0][1] + p[1][1] + p[2][1]) / 3;
-    const tur: Yuzey = oy < 0.6 && kiyidanUzaklik(ox, oz) < 1.5 ? 'kaya' : yuzey(ox, oz, egim);
-    // Her üçgende ufak ışık farkı (dokunun üstünde; aynı doku düz tekrar görünmesin).
-    const s = Math.sin(tohum * 12.9898) * 43758.5453;
-    const k = 1 + ((s - Math.floor(s)) - 0.5) * 0.08;
-    for (const q of p) {
-      konum[tur].push(q[0], q[1], q[2]);
-      renkler[tur].push(k, k, k);
-    }
-  };
-  for (let i = 0; i < nx; i++) {
-    for (let j = 0; j < nz; j++) {
-      const x0 = D.xMin + i * D.aralik;
-      const z0 = D.zMin + j * D.aralik;
-      const x1 = x0 + D.aralik;
-      const z1 = z0 + D.aralik;
-      if (ince[i][j]) {
-        // Kareyi bol × bol küçük kareye böl. Kaba komşuya değen kenarda yükseklik kaba kenarın doğrusundan (yarık kalmasın).
-        const y = (a: number, b: number): number => {
-          if ((a === 0 || a === bol) && (b === 0 || b === bol)) return h[i + a / bol][j + b / bol];
-          if (a === 0 && !inceMi(i - 1, j)) return h[i][j] + ((h[i][j + 1] - h[i][j]) * b) / bol;
-          if (a === bol && !inceMi(i + 1, j)) return h[i + 1][j] + ((h[i + 1][j + 1] - h[i + 1][j]) * b) / bol;
-          if (b === 0 && !inceMi(i, j - 1)) return h[i][j] + ((h[i + 1][j] - h[i][j]) * a) / bol;
-          if (b === bol && !inceMi(i, j + 1)) return h[i][j + 1] + ((h[i + 1][j + 1] - h[i][j + 1]) * a) / bol;
-          return yukseklik(x0 + (a * D.aralik) / bol, z0 + (b * D.aralik) / bol);
-        };
-        const k = (a: number, b: number): [number, number, number] => [x0 + (a * D.aralik) / bol, y(a, b), z0 + (b * D.aralik) / bol];
-        for (let a = 0; a < bol; a++) {
-          for (let b = 0; b < bol; b++) {
-            const q00 = k(a, b);
-            const q10 = k(a + 1, b);
-            const q01 = k(a, b + 1);
-            const q11 = k(a + 1, b + 1);
-            const t = (i * 1000 + j) * 16 + a * 4 + b;
-            if ((a + b) % 2 === 0) {
-              ucgen([q00, q01, q11], t);
-              ucgen([q00, q11, q10], t + 0.5);
-            } else {
-              ucgen([q00, q01, q10], t);
-              ucgen([q10, q01, q11], t + 0.5);
-            }
-          }
-        }
-        continue;
-      }
-      const p00: [number, number, number] = [x0, h[i][j], z0];
-      const p10: [number, number, number] = [x1, h[i + 1][j], z0];
-      const p01: [number, number, number] = [x0, h[i][j + 1], z1];
-      const p11: [number, number, number] = [x1, h[i + 1][j + 1], z1];
-      // Köşegen yönü sırayla değişir (düz ızgara görünmesin).
-      if ((i + j) % 2 === 0) {
-        ucgen([p00, p01, p11], i * 1000 + j);
-        ucgen([p00, p11, p10], i * 1000 + j + 0.5);
-      } else {
-        ucgen([p00, p01, p10], i * 1000 + j);
-        ucgen([p10, p01, p11], i * 1000 + j + 0.5);
-      }
-    }
-  }
-  const sonuc = {} as Record<Yuzey, BufferGeometry>;
-  for (const tur of Object.keys(konum) as Yuzey[]) {
-    const g = new BufferGeometry();
-    g.setAttribute('position', new Float32BufferAttribute(konum[tur], 3));
-    g.setAttribute('color', new Float32BufferAttribute(renkler[tur], 3));
-    // Doku yerleşimi dünyadaki yerinden (Stadyum'daki gibi; dokular.ts).
-    sonuc[tur] = dunyaYerlesimi(g, null, GORUNUS.dokuBoyu[ARAZI_DOKUSU[tur].doku]);
-    if (GD.yeni) {
-      // Pürüzsüz: her köşenin yönü arazinin o noktadaki eğiminden (yüzey türleri arasında da kesintisiz).
-      const p = sonuc[tur].getAttribute('position');
-      const n: number[] = [];
-      for (let i = 0; i < p.count; i++) n.push(...araziNormali(p.getX(i), p.getZ(i)));
-      sonuc[tur].setAttribute('normal', new Float32BufferAttribute(n, 3));
-    } else sonuc[tur].computeVertexNormals();
-  }
-  return sonuc;
-}
-
-
 // Etek: maket bir kesit; dört kenarda arazinin altı deniz dibine kadar kapanır (masa üstü maket gibi). Işıksız düz renk.
 function etekGeometrisi(): BufferGeometry {
   const D = DENEME;
@@ -271,12 +119,8 @@ function Pistler() {
   return <TaslakPistler dokular={useDokular()} />;
 }
 
+// Arazi: geçişli zemin ve yumuşak rakım (src/fener/zeminGecisi.ts; Kemal 9 Aralık 2026: eski köşeli arazi kalktı).
 function Arazi() {
-  // ?zemin=gecis: geçişli zemin ve yumuşak rakım (src/fener/zeminGecisi.ts); yoksa bugünkü arazi.
-  return GD.zemin ? <GecisliArazi /> : <BugunkuArazi />;
-}
-
-function GecisliArazi() {
   const dokular = useDokular();
   const geo = useMemo(gecisliAraziGeometrisi, []);
   const etek = useMemo(etekGeometrisi, []);
@@ -289,35 +133,6 @@ function GecisliArazi() {
   return (
     <group>
       <mesh geometry={geo} material={malzeme} receiveShadow castShadow />
-      <mesh geometry={etek} material={etekM} />
-    </group>
-  );
-}
-
-function BugunkuArazi() {
-  const dokular = useDokular();
-  const geo = useMemo(araziGeometrileri, []);
-  const etek = useMemo(etekGeometrisi, []);
-  const malzemeler = useMemo(() => {
-    const m = {} as Record<Yuzey, MeshStandardMaterial>;
-    for (const tur of Object.keys(ARAZI_DOKUSU) as Yuzey[]) {
-      const t = ARAZI_DOKUSU[tur];
-      m[tur] = dokuluMalzeme(dokular, t.doku, new Color(ARAZI_RENGI[tur]), t.puruz);
-      m[tur].vertexColors = true;
-      m[tur].flatShading = !GD.yeni; // ?gorunum=yeni: pürüzsüz
-    }
-    return m;
-  }, [dokular]);
-  const etekM = useMemo(() => {
-    const m = dokuluMalzeme(dokular, 'toprak', new Color(ETEK_RENGI), 1);
-    m.side = DoubleSide;
-    return m;
-  }, [dokular]);
-  return (
-    <group>
-      {(Object.keys(geo) as Yuzey[]).map((tur) => (
-        <mesh key={tur} geometry={geo[tur]} material={malzemeler[tur]} receiveShadow castShadow />
-      ))}
       <mesh geometry={etek} material={etekM} />
     </group>
   );
@@ -420,7 +235,7 @@ function dagit(sayi: number, tohum: number, uygun: (x: number, z: number, y: num
   for (let i = 0; i < denemeSiniri && sonuc.length < sayi; i++) {
     const x = D.xMin + 6 + karma(i, tohum) * (D.xMax - D.xMin - 12);
     const z = D.zMin + 6 + karma(i, tohum + 1) * (D.zMax - D.zMin - 12);
-    // Yer seçimi bugünkü araziden (?zemin=gecis'te de aynı bitki ve kaya aynı yerde); oturduğu yükseklik ekrandaki araziden.
+    // Yer seçimi arazi.ts'teki yükseklikten (bitki ve kaya eskisiyle aynı yerde); oturduğu yükseklik ekrandaki yumuşak araziden.
     if (!uygun(x, z, araziYuksekligi(x, z))) continue;
     let y = yukseklik(x, z);
     const o = olcek[0] + karma(i, tohum + 2) * (olcek[1] - olcek[0]);

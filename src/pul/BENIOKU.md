@@ -12,7 +12,8 @@ fark etmez.
 - `kazanma.ts`: tur bitince sıradaki pul. Kazanılan pullar bu cihazda (`minigolf.turPullari`). Eski takvimli kaydı (`minigolf.pul`,
   kazanılan aylar) bir kez Stadyum pullarına taşır; eski kayıt silinmez.
 - `pullar.ts`: görsel kaydı (`public/pullar/`, webp, pulun tamamı) ve serisi olan turlar (`PUL_TURLARI`: Stadyum, Fener).
-  Stadyum'un dört pulu **taslak** (yapay zekâ, Kemal onaylamadı); beğenilmeyen pulun satırı silinir. Fener'in görseli yok.
+  Stadyum'un dört pulu **taslak** (yapay zekâ, Kemal onaylamadı); beğenilmeyen pulun satırı silinir. Fener'in 1. ve 2. pulu Kemal'in onayladığı
+  taslaklar (9 Aralık 2026); 3. pulun ve büyük pulun görseli yok, kazanılınca boş çerçeve. Fener turu da tur sonunda pul verir (`src/fener/FenerTuru.tsx`).
 - `Pul.tsx`: pul çerçevesi ve büyük pul. Soluk pulda kenar tam; kilitli turun pulunda kilit.
 - `acilis.ts`: pulun açılışı; gösterilenler bu cihazda (`minigolf.pulAcilislari`).
 - `KoleksiyonSayfasi.tsx`: koleksiyon sayfası; her tur bir kutu (adı, "1 / 3 pul", üç pul ve büyük pul).

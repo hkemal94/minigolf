@@ -9,12 +9,16 @@
 // Takvimli düzende Ocak, Şubat, Mart 2027 ve 1. çeyreğin büyük pulu olarak geldiler (Kems Ajans kkm/pullar.json → minigolf
 // "2027-01", "2027-02", "2027-03", "2027-Q1"; durum "taslak"); şimdi aynı sırayla Stadyum serisinin 1., 2., 3. ve büyük pulu.
 // Kemal henüz onaylamadı. Beğenilmeyen pulun satırı silinirse o pul yer tutucu çerçeveye döner.
-// Deniz Feneri turunun serisinin görseli yok (tur henüz yok): dört pul da boş çerçeve, kilitli.
+// Deniz Feneri ve Fener Burnu (9 Aralık 2026): 1. ve 2. pul Kemal'in 8 Aralık'ta Fener Turu'na bağladığı, onayladığı İllüstratör
+// taslakları (Kems Ajans kkm/pullar.json → minigolf "fener-1", "fener-2"; eski aday anahtarları "2027-11", "2027-04"). 3. pulun ve
+// büyük pulun görseli yok: kayıtta yoklar, kazanılınca yer tutucu çerçeveyle çizilirler (görsel uydurulmaz).
 export const PUL_GORSELLERI: Record<string, string | null> = {
   'stadyum-1': 'pullar/stadyum-1.webp',
   'stadyum-2': 'pullar/stadyum-2.webp',
   'stadyum-3': 'pullar/stadyum-3.webp',
   'stadyum-buyuk': 'pullar/stadyum-buyuk.webp',
+  'fener-1': 'pullar/fener-1.webp',
+  'fener-2': 'pullar/fener-2.webp',
 };
 
 export const pulGorseli = (anahtar: string): string | null => PUL_GORSELLERI[anahtar] ?? null;
