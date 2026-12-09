@@ -5,6 +5,15 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Görünüm denemesi (9 Aralık 2026; öneri, `ajans/gorunum-denemesi`; karar Kemal'in)
+
+Kemal'in endişeleri: köşeli ve pikselli görünüş, Fener'de yerin altı, kaygan toprak, renkler. **Yalnız adresle:** `?gorunum=yeni` (pürüzsüz
+arazi, kaya, maki; Fener'de pistlerin çevresinde ince arazi; yumuşak gölge; net doku) ve `?palet=1|2|3` (sahnenin üç renk seçeneği). Adres
+yoksa oyun aynı. **Normal oyunda da:** Fener'de kamera yerin altına inmez; Fener'in toprağı daha az kaygan (DENEME). Belge 3.4 sonu
+"Görünüm denemesi"; görüntüler `docs/galeri/gorunum-denemesi/`. **Denendi:** `npm run build` temiz; telefon boyunda (390 × 844) görüntüler,
+üçgen ve çizim sayısı ölçüldü (Fener'de ≈ %50–65 fazla üçgen). **Denenmedi:** gerçek telefonda akıcılık; toprağın yeni hızıyla Fener delikleri
+oynanmadı. **Kemal'den:** yeni görünüm olsun mu; hangi palet.
+
 ## Merkez turu · Adım 0: meydanın 3B önizlemesi (9 Aralık 2026; öneri, `ajans/merkez-onizleme`)
 
 Gizli sayfa `?merkezOnizleme=1`: KKM tek haritasından meydan, yollar, 250 yapı (KKM'nin modelleriyle) ve ağaçlar; çeşme ve çınar (yerleri öneri,

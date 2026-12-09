@@ -9,6 +9,7 @@ import { adimAt, hareketliItme, vur, yeniTop, zamaniIlerlet, type Top } from '..
 import { vurusHizi } from '../oyun/tahmin';
 import { dokuluMalzeme, dunyaYerlesimi, type DokuAdi, type Dokular } from '../oyun/dokular';
 import { renk } from '../sahne/renkler';
+import { BITKI_RENGI, DENEME as GD, sahneRengi, yuvarlakNormal } from '../oyun/gorunumDenemesi';
 import { FENER_ISIK, TASLAK_DELIKLER, dunyaya, taslakDelik, type Gorunus, type Parca, type TaslakDelik } from './deliklerTaslak';
 import type { FenerDeligi } from './delikler';
 
@@ -18,9 +19,9 @@ import type { FenerDeligi } from './delikler';
 
 // Pistin görünüşü: dokusu ve rengi.
 const GORUNUS_DOKUSU: Partial<Record<Gorunus, { doku: DokuAdi; renk: string }>> = {
-  toprak: { doku: 'toprak', renk: '#9C7E58' },
-  kaya: { doku: 'kaya', renk: '#9A9184' },
-  kuruOt: { doku: 'kuruot', renk: '#C2A867' },
+  toprak: { doku: 'toprak', renk: sahneRengi('toprak', '#9C7E58') }, // ?palet=1|2|3 (gorunumDenemesi.ts)
+  kaya: { doku: 'kaya', renk: sahneRengi('kaya', '#9A9184') },
+  kuruOt: { doku: 'kuruot', renk: sahneRengi('kuruOt', '#C2A867') },
   tas: { doku: 'tas', renk: '#B3A58C' },
 };
 
@@ -71,11 +72,12 @@ function birlestir(parcalar: Mesh[]): Mesh[] {
 export function TaslakPistler({ dokular }: { dokular: Dokular }) {
   const gruplar = useMemo(() => {
     const kiremit = new MeshStandardMaterial({ color: renk.kiremit, roughness: 0.6 });
-    const maki = new MeshStandardMaterial({ color: '#56643A', flatShading: true, roughness: 1 });
-    const kayaEngel = Object.assign(dokuluMalzeme(dokular, 'kaya', new Color('#8A8174'), 0.95), { flatShading: true });
+    // ?gorunum=yeni: pürüzsüz gölgelendirme (gorunumDenemesi.ts); renkler ?palet ile.
+    const maki = new MeshStandardMaterial({ color: BITKI_RENGI.maki, flatShading: !GD.yeni, roughness: 1 });
+    const kayaEngel = Object.assign(dokuluMalzeme(dokular, 'kaya', new Color(BITKI_RENGI.kaya), 0.95), { flatShading: !GD.yeni });
     // 4 · Zeytin: gövde ve taç (önizlemedeki zeytinlerin renkleri; taç yalnız görünüş).
-    const govde = new MeshStandardMaterial({ color: '#5A4632', flatShading: true, roughness: 1 });
-    const tac = new MeshStandardMaterial({ color: '#7D8758', flatShading: true, roughness: 1 });
+    const govde = new MeshStandardMaterial({ color: BITKI_RENGI.govde, flatShading: !GD.yeni, roughness: 1 });
+    const tac = new MeshStandardMaterial({ color: BITKI_RENGI.tac, flatShading: !GD.yeni, roughness: 1 });
     // 7 · Girintideki su: önizlemedeki denizin rengi (lacivertin açık tonu, kremle biraz açılmış); yalnız görünüş.
     const su = new MeshStandardMaterial({ color: new Color(renk.lacivertAcik).lerp(new Color(renk.krem), 0.1), roughness: 0.55, metalness: 0.05, transparent: true, opacity: 0.94 });
     const malzemeler = new Map<Gorunus, Material>();
@@ -92,7 +94,7 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
         }
         else if (p.gorunus === 'maki') {
           // Maki öbeği: fizikteki silindirin üstüne yuvarlak, köşeli (low-poly) bir çalı.
-          const m: Mesh = new Mesh(new IcosahedronGeometry(1, 1), maki);
+          const m: Mesh = new Mesh(yuvarlakNormal(new IcosahedronGeometry(1, 1)), maki);
           m.scale.set(p.kutu.hx * 1.15, (p.kutu.y1 - p.kutu.y0) * 0.75, p.kutu.hx * 1.15);
           m.position.set(p.kutu.cx, p.kutu.y0 + (p.kutu.y1 - p.kutu.y0) * 0.5, p.kutu.cz);
           m.castShadow = true;
@@ -104,7 +106,7 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
           g.position.set(k.cx, (k.y0 + k.y1) / 2, k.cz);
           g.castShadow = true;
           g.updateMatrix();
-          const t: Mesh = new Mesh(new IcosahedronGeometry(1, 0), tac);
+          const t: Mesh = new Mesh(yuvarlakNormal(new IcosahedronGeometry(1, GD.yeni ? 1 : 0)), tac);
           t.scale.set(0.72, 0.48, 0.72);
           t.position.set(k.cx, k.y1 + 0.25, k.cz);
           t.rotation.y = k.cx * 3;
@@ -113,7 +115,7 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
         } else if (p.gorunus === 'kayaEngel') {
           // Geçidin kayası: fizikteki kutunun üstüne köşeli (low-poly) bir kaya; kutudan biraz taşar, geçide bakan yüzü düz kalır.
           const k = p.kutu;
-          const m: Mesh = new Mesh(new DodecahedronGeometry(1, 0), kayaEngel);
+          const m: Mesh = new Mesh(yuvarlakNormal(new DodecahedronGeometry(1, 0)), kayaEngel);
           m.scale.set(k.hx * 1.25, (k.y1 - k.y0) * 1.1, k.hz * 1.15);
           m.position.set(k.cx + Math.sign(k.cx) * k.hx * 0.22, k.y0 + (k.y1 - k.y0) * 0.35, k.cz);
           m.rotation.y = 0.4;

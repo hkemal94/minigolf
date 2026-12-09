@@ -4901,6 +4901,33 @@
       "durum": "taslak",
       "yol": "docs/ekranlar/ana-ekran-fener-delik-6-390x844.jpg",
       "not": "öneri, ajans/ana-ekran-turlar; tarayıcıda telefon boyunda (390 × 844) derlenmiş oyundan alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Görünüm denemesi (9 Aralık; ?gorunum=yeni ve ?palet=1|2|3, karar Kemal'in)",
+      "baslik": "Fener 7 başlangıç · bugünkü ve yeni görünüm yan yana",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/gorunum-denemesi/karsilastirma-fener7.png",
+      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Renkler, ızgara, gölge DENEME."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Görünüm denemesi (9 Aralık; ?gorunum=yeni ve ?palet=1|2|3, karar Kemal'in)",
+      "baslik": "Fener 7, Fener genel, Stadyum 5 · bugünkü, yeni, yeni + palet 1 / 2 / 3",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/gorunum-denemesi/karsilastirma-palet.png",
+      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Renkler, ızgara, gölge DENEME."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Görünüm denemesi (9 Aralık; ?gorunum=yeni ve ?palet=1|2|3, karar Kemal'in)",
+      "baslik": "Fener 7 ve 17 · kamera aşağı döndürülünce: önce yerin altı görünüyor, sonra kamera yerin üstünde kalıyor (normal oyunda da)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/gorunum-denemesi/yeralti-once-sonra.png",
+      "not": "Deneme, Kemal onaylamadı. Adres yoksa oyun bugünkü gibi. Telefon boyunda (390 × 844) bilgisayarda çekildi; gerçek telefonda denenmedi. Renkler, ızgara, gölge DENEME."
     }
   ]
 }

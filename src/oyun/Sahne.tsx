@@ -10,6 +10,7 @@ import { BOS_KOLTUK, MERDIVEN_X0, koltukX, koltukZ, siraOn, siraY } from '../mak
 import { BarajMankenleri, BayrakKolu, Birikinti, DusOdasi, FinalEngelleri, KAPALI_TRIBUN_KESIMI, KapaliKoltuklar, KOLTUK_BOLGELERI, KOPRU_KESIMI, KapaliSaydamCati, KapaliTribunBlok, KapiYeri, Kopru, Kum, ODALAR, SUNDURMA_KESIMI, SahaKenariBanklari, SaydamCatilar, SoyunmaOdasi, MiniKaleVeTopFilesi, TUNEL_KESIMI, Tunel, VurguKenar } from '../maket/OrnekDelik';
 import type { Kesim } from '../maket/StatSahnesi';
 import { FIZIK, GORUNTU, GORUNUS, KAMERA, KUTLAMA, ORTAM, OYUNCU, SEFFAFLIK, VURUS, type HalkaRengi } from './ayarlar';
+import { DENEME as GORUNUM_DENEMESI } from './gorunumDenemesi';
 import { engelArkasinda, seffafDegerler, seffafYap } from './seffaflik';
 import { ArkaPlan } from './ArkaPlan';
 import { Ortam, RUZGAR, agacMalzemesi, cimeRuzgar, yeniOrtamDurumu, type OrtamDurumu } from './Ortam';
@@ -790,6 +791,7 @@ export function OyunSahnesi({ durum, olay, kare }: Ozellik) {
         shadow-camera-far={GUNES_UZAKLIK + 25}
         shadow-bias={-0.0001}
         shadow-normalBias={0.008}
+        shadow-radius={GORUNUM_DENEMESI.yeni ? GORUNUM_DENEMESI.golgeYumusaklik : 1}
       />
       {/* Işığın baktığı yer sahnede durmalı; yoksa güneş deliğe değil stadın köşesine bakar (gölge kutusu kayar). */}
       <primitive object={isik.target} position={[ox, 0, oz]} />

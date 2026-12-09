@@ -784,6 +784,20 @@ kusursuz). Zaman deneme kancasıyla ileri sarıldı. Kamera başlangıcın arkas
 `galeri/fener-oyna/` 41–43; Turlar'daki kart `ekranlar/ana-ekran-fener-turlar-17-390x844.png`. *Denenmedi:* gerçek telefon; tur sonundaki yeni yazı
 (yalnız derleme denetimi); 18 deliği baştan sona tek turda oynamak. *Açık soru:* 7. bölüm, "17: sırtın eni".
 
+**Görünüm denemesi (9 Aralık 2026, karar Kemal'in; öneri, `ajans/gorunum-denemesi`).** Kemal'in endişeleri (nihai karar değil, görünce karar
+verecek): oyun fazla pikselli ve köşeli; Fener'de yerin altı görünüyor; toprak buz gibi kayıyor; renkler içine sinmedi.
+- *Yalnız adresle açılan deneme* (`src/oyun/gorunumDenemesi.ts`, değerler tek yerde, DENEME): `?gorunum=yeni` → arazi, kaya, maki ve zeytinin
+  tacı pürüzsüz gölgelenir (köşeli değil; maki ve taç bir kat ince); Fener arazisi pistlerin çevresinde 1 m'lik, uzakta bugünkü gibi 3 m'lik
+  ızgara (ince ve kaba kareler arasında yarık kalmaz); gölge kenarı yumuşak (iki sahnede); eğik bakışta doku daha net (telefonun izin verdiği
+  en çok 16). `?palet=1|2|3` → sahnenin renkleri (zemin, kaya, maki, deniz, gök, ışığın tonu; arayüz değil): 1 sıcak Ege, 2 serin sabah,
+  3 doygun yaz; Stadyum'da yalnız gök ve ışık (zemini dokulu model). Adreste ikisi de yoksa oyun bugünküyle aynı.
+- *Normal oyunda da (hata düzeltmesi):* Fener'de kamera arazinin ve denizin 1,5 m altına inemez (döndürürken 7'de yerin altı, kayaların altı
+  görünüyordu); Fener'in toprağı daha az kaygan: yavaşlama 0,65 → 1,0 m/s² (kaya 0,4 < çim 0,65 < toprak 1,0 < kuru ot 1,6 < kum 2,5;
+  DENEME). Stadyum'un toprağı çimle aynı kaldı (Kemal, 6 Aralık). Fener'in delikleri (biçim, ölçü, engel) değişmedi; tur taslak kalıyor.
+- *Telefon yükü* (bilgisayarda, telefon boyunda; bir karede çizim çağrısı ve üçgen, gölge geçişi dahil): Fener 7 başlangıç 127 çağrı, ≈ 98 bin →
+  ≈ 160 bin üçgen; Fener genel 290 çağrı, ≈ 131 bin → ≈ 195 bin üçgen; Stadyum 5 değişmedi. Gerçek telefonda akıcılık denenmedi.
+- Görüntüler `galeri/gorunum-denemesi/` (karşılaştırma: `karsilastirma-fener7.png`, `karsilastirma-palet.png`, `yeralti-once-sonra.png`).
+
 ### 3.5 Üçüncü tur: Merkez Meydanı ve çarşı (plan, taslak)
 
 Turun adı [Kemal]; belgede "Merkez turu" diye anılır (çalışma adı, ekrana yazılmaz). Ekranda yer adı ve İngilizcesi [Kemal]. Kod kimliği
