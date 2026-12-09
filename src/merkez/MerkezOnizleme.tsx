@@ -42,12 +42,10 @@ import '../fener/fener.css';
 // Cevap (c) "yalnız karakol" gelirse cami: false. (b) gelirse Dondurmacı Kızlar ve hayvanlar için ayrı çizim gerekir (bu önizlemede yok).
 const UZAK_MANZARA = { karakol: true, cami: true } as const; // DENEME
 
-// Çeşme ve çınarın yeri (öneri; künyede "meydanda eski taş çeşme ve yaşlı bir çınar", yeri yok). Planın krokisindeki yer: çeşme meydanın
-// ortasında, çınar kuzeydoğusunda ≈ 22 m. KKM haritasında çınar meydanın tam ortasında (duzada-agaclar.bin); çeşme haritada yok.
-// 'harita' seçilirse çınar KKM'deki yerine geçer, çeşme onun güneybatısına kayar. DENEME.
-const CINAR_YERI: 'plan' | 'harita' = 'plan'; // DENEME
-const CESME = CINAR_YERI === 'plan' ? { x: 0, z: 0 } : { x: -9, z: 9 };
-const CINAR = CINAR_YERI === 'plan' ? { x: 16, z: -16, olcek: 1.15 } : (() => {
+// Çınar ve çeşmenin yeri (Kemal, 9 Aralık 2026: "meydanın ortasına çınar, KKM haritasındaki gibi"). Çınar KKM'nin ağaç dosyasındaki
+// yerinde, meydanın ortasında (duzada-agaclar.bin). Çeşme haritada yok: meydanın içinde, çınarın ≈ 13 m güneybatısında (öneri; künyede yeri yok). DENEME.
+const CESME = { x: -9, z: 9 }; // DENEME
+const CINAR = (() => {
   const a = VERI.agaclar.find((t) => t.grup === 'meydan' && t.tur === 'cinar')!;
   return { x: a.x, z: a.z, olcek: a.olcek };
 })();
@@ -577,7 +575,7 @@ const yer = (x: number, z: number, h: number) => [x, zeminY(x, z) + h, z] as [nu
 const GORUNUSLER: Record<Gorunus, { konum: [number, number, number]; hedef: [number, number, number] }> = {
   genel: { konum: [-120, 95, 150], hedef: [4, 0, 4] },
   ustten: { konum: [0, 200, 0.01], hedef: [0, 0, 0] },
-  // Meydanın kuzeydoğusundan batı-güneybatıya: önde çeşme, uzakta caminin minaresi.
+  // Meydanın kuzeydoğusundan batı-güneybatıya: ortada çınar, arkasında çeşme, uzakta caminin minaresi.
   meydan: { konum: yer(25, -12, 2), hedef: yer(-28, 16, 3) },
   cesme: { konum: yer(CESME.x - 5, CESME.z + 15, 1.6), hedef: yer(CESME.x + 3, CESME.z - 4, 3.2) },
 };

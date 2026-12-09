@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" font-family="Poppins, sans-serif">
-  <!-- Merkez Turu planı · Delik 1 (taslak). Meydan, çeşmenin önü (tur burada başlar). Kuşbakışı kroki; ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 09-12-2026. -->
+  <!-- Merkez Turu planı · Delik 1 (taslak). Meydan, çeşmenin önü (tur burada başlar); çeşme meydanın güneybatı yanında, çınarın ≈ 13 m güneybatısında (öneri; çınar meydanın ortasında, Kemal 9 Aralık). Kuşbakışı kroki; ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 09-12-2026. -->
   <defs>
     <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E1C4F"/></marker>
   </defs>
@@ -16,9 +16,10 @@
     <line x1="342" y1="685" x2="258" y2="685"/>
     <line x1="258" y1="685" x2="258" y2="230"/>
   </g>
-  <circle cx="452" cy="262" r="63" fill="#E8DFCF" stroke="#0E1C4F" stroke-width="1.4" stroke-dasharray="4 4"/>
-  <text x="452" y="267" text-anchor="middle" font-size="13" fill="#0E1C4F">çeşme</text>
-  <text x="452" y="345" text-anchor="middle" font-size="12" fill="#0E1C4F" opacity="0.7">(yeri öneri)</text>
+  <circle cx="430" cy="640" r="63" fill="#E8DFCF" stroke="#0E1C4F" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <text x="430" y="645" text-anchor="middle" font-size="13" fill="#0E1C4F">çeşme</text>
+  <text x="430" y="725" text-anchor="middle" font-size="12" fill="#0E1C4F" opacity="0.7">(yeri öneri)</text>
+  <text x="452" y="200" text-anchor="middle" font-size="12" fill="#0E1C4F" opacity="0.7">↗ çınar ≈ 13 m (meydanın ortası)</text>
   <path d="M300,645 L300,292" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
   <circle cx="300" cy="645" r="15" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/>
   <text x="300" y="650" text-anchor="middle" font-size="15" font-weight="600" fill="#0E1C4F">B</text>
