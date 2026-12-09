@@ -1,0 +1,316 @@
+import { BufferGeometry, Color, Float32BufferAttribute, MeshStandardMaterial, Uint32BufferAttribute, Vector2, Vector3 } from 'three';
+import { GORUNUS } from '../oyun/ayarlar';
+import type { Dokular } from '../oyun/dokular';
+import { DENEME as GD } from '../oyun/gorunumDenemesi';
+import { DENEME as ARAZI, DUZLUKLER, kiyidanUzaklik, puruz, yukseklik, type Yuzey } from './arazi';
+import { TASLAK_DELIKLER, dunyaya } from './deliklerTaslak';
+
+// FENER · ZEMİN GEÇİŞ DENEMESİ (9 Aralık 2026; Kemal 16 Aralık'taki görünüm kararında bakacak, nihai değil). Yalnız adresle açılır:
+//   ?fenerOnizleme=1&oyna=7&zemin=gecis   (oyna: 1–18, doğrudan o delik; oyna yoksa burnun önizlemesi)
+// Adres yoksa Fener bugünkü gibi: bu dosyanın çizimi hiç çalışmaz, gorunenYukseklik bugünkü yüksekliği verir.
+// Kemal (9 Aralık): "Stadyum zeminleri zaten okeydi, onlara dokunma. Yenilenmesi gereken doğa zeminleri: Fener tarafı." Yöntem Merkez
+// Meydanı'nın resimli harita denemesinden (mesai/harita/merkez-meydani-denemesi/sablon.html → zeminCiz; Kemal yalnız oradaki zemini beğendi):
+//   1. Zemin türleri (kuru ot, toprak, maki, kaya, kıyı şeridi) ayrı keskin üçgenler değil; her noktada her türün bir payı var, paylar
+//      yumuşak geçer ve sınır gürültüyle titrer. Üstüne çok saydam toprak ve yeşil lekeler, küçük ton farkı, toprakta serpiştirilmiş küçük
+//      noktalar, ince kâğıt dokusu. Su kenarında kaya ıslak (koyu), suyun değdiği yerde ince açık çizgi.
+//   2. Yumuşak rakım: arazinin yüksekliği yakın çevresinin ortalamasına doğru çekilir (yar, sırt, düzlüklerin kenarı yuvarlanır), gölge
+//      pürüzsüz. Pistlerin, taş setlerin ve fenerin avlusunun altı olduğu gibi kalır (pist araziye gömülmesin, boşlukta kalmasın).
+// Topun yuvarlandığı yüzey değişmez: Fener'de top yalnız pistin üstünde yuvarlanır (src/fener/deliklerTaslak.ts), arazi fiziğe girmez.
+// Renkler aynı (sıcak Ege paleti; FenerOnizleme.tsx → ARAZI_RENGI). Bütün değerler DENEME (aşağıda ZEMIN_GECIS).
+
+export const ZEMIN_GECIS = {
+  // Arazinin ızgarası (m). Bugün 3 m (pistlerin çevresinde ?gorunum=yeni ile 1 m); yumuşak eğim için her yerde 1,5 m. DENEME.
+  aralik: 1.5,
+  // Yumuşak rakım: ortalamanın yarıçapı (m), bir noktanın en çok yer değiştirmesi (m). DENEME.
+  yumusakYaricap: 3,
+  enCokKayma: 0.9,
+  // Pistin, setin, avlunun çevresinde dokunulmayan pay (m) ve yumuşamanın tam güce ulaştığı geçiş (m). DENEME.
+  korumaPay: 1.5,
+  korumaGecis: 3,
+  // Türlerin geçişi: kaya kıyıdan bu uzaklıklar (m) arasında söner; dik yer kaya (eğim, m / m). DENEME.
+  kayaKiyi: [8, 16],
+  kayaEgim: [0.6, 1.0],
+  // Kıyı şeridi (çakıl, kum): deniz seviyesinden bu yükseklikler (m) arasında söner, kıyıdan en çok bu kadar (m) içeride. DENEME.
+  kiyiYukseklik: [1.0, 3.2],
+  kiyiUzaklik: [14, 22],
+  // Sınırın titremesi: gürültünün boyu (m) ve gücü (0 titremez). DENEME.
+  titremeBoyu: 2.6,
+  titremeGuc: 1.25,
+  // Su kenarı: kaya bu yüksekliğe (m) kadar ıslak, ıslaklığın koyuluğu; suyun değdiği çizginin kalınlığı (m) ve açıklığı. DENEME.
+  islakYukseklik: 0.9,
+  islakKoyu: 0.28,
+  kopukKalinlik: 0.22,
+  kopukAciklik: 0.35,
+  // Büyük lekelerin boyu (m) ve saydamlığı (0 görünmez, 1 tam renk). DENEME.
+  lekeBoyu: 9,
+  lekeToprak: 0.14,
+  lekeYesil: 0.12,
+  // Ton farkı: küçük hücrelerin (m) parlaklık farkı (±). DENEME.
+  tonHucre: 1.6,
+  tonFark: 0.035,
+  // Toprakta serpiştirilmiş noktalar: sıklık (metrede), görünen payı, koyuluğu. DENEME.
+  noktaSiklik: 5,
+  noktaPay: 0.28,
+  noktaKoyu: 0.3,
+  // Kâğıt dokusu: çok ince tanecik (metrede) ve gücü (±). DENEME.
+  kagitSiklik: 34,
+  kagitGuc: 0.03,
+} as const;
+
+const Z = ZEMIN_GECIS;
+const ss = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+// ---------- Yumuşak rakım ----------
+// Dokunulmayan yerler: pistlerin dünyada kapladığı dikdörtgenler (iç mekân delikleri hariç), düzlükler (taş setler, pist yerleri), avlu.
+type Dikdortgen = [number, number, number, number];
+const PIST_KUTULARI: Dikdortgen[] = TASLAK_DELIKLER.filter((d) => !d.icMekan).map((d) => {
+  const xs: number[] = [];
+  const zs: number[] = [];
+  for (const k of d.dunya.kutular) {
+    for (const [lx, lz] of [[k.cx - k.kap, k.cz - k.kap], [k.cx + k.kap, k.cz - k.kap], [k.cx - k.kap, k.cz + k.kap], [k.cx + k.kap, k.cz + k.kap]]) {
+      const [wx, , wz] = dunyaya(d, lx, 0, lz);
+      xs.push(wx);
+      zs.push(wz);
+    }
+  }
+  return [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)];
+});
+const DAIRELER: [number, number, number][] = [...DUZLUKLER.map((s): [number, number, number] => [s.x, s.z, s.r]), [0, 0, ARAZI.fenerDuzYaricap]];
+
+// 0: olduğu gibi kalır, 1: tam yumuşar.
+function yumusamaPayi(x: number, z: number): number {
+  let u = Infinity;
+  for (const [x0, x1, z0, z1] of PIST_KUTULARI) {
+    const dx = Math.max(x0 - x, 0, x - x1);
+    const dz = Math.max(z0 - z, 0, z - z1);
+    u = Math.min(u, Math.hypot(dx, dz));
+  }
+  for (const [cx, cz, r] of DAIRELER) u = Math.min(u, Math.hypot(x - cx, z - cz) - r);
+  return ss(Z.korumaPay, Z.korumaPay + Z.korumaGecis, u);
+}
+
+// Ortalama: merkez ve iki halka (yarıçapın yarısı ve tamamı), ağırlıklar çan eğrisine yakın.
+const HALKA = 8;
+const ORNEKLER: [number, number, number][] = [[0, 0, 1]];
+for (let k = 0; k < HALKA; k++) {
+  const a = (k / HALKA) * Math.PI * 2;
+  ORNEKLER.push([Math.cos(a) * 0.5, Math.sin(a) * 0.5, 0.6], [Math.cos(a + Math.PI / HALKA), Math.sin(a + Math.PI / HALKA), 0.25]);
+}
+const AGIRLIK_TOPLAMI = ORNEKLER.reduce((t, o) => t + o[2], 0);
+
+const onbellek = new Map<number, number>();
+// Ekranda görünen yükseklik (m): ?zemin=gecis ile yumuşak, yoksa bugünkü. Arazi, bitkiler, kayalar, yol aynı yüksekliğe oturur.
+export function gorunenYukseklik(x: number, z: number): number {
+  const h = yukseklik(x, z);
+  if (!GD.zemin) return h;
+  const anahtar = Math.round(x * 100) * 1e6 + Math.round(z * 100);
+  const hazir = onbellek.get(anahtar);
+  if (hazir !== undefined) return hazir;
+  const p = yumusamaPayi(x, z);
+  let sonuc = h;
+  if (p > 0) {
+    let top = 0;
+    for (const [ox, oz, w] of ORNEKLER) top += w * yukseklik(x + ox * Z.yumusakYaricap, z + oz * Z.yumusakYaricap);
+    const fark = Math.max(-Z.enCokKayma, Math.min(Z.enCokKayma, top / AGIRLIK_TOPLAMI - h));
+    sonuc = h + fark * p;
+  }
+  if (onbellek.size > 400000) onbellek.clear();
+  onbellek.set(anahtar, sonuc);
+  return sonuc;
+}
+
+// ---------- Türlerin payları (her köşede) ----------
+// Bugünkü sınırlar (arazi.ts → yuzey) yumuşak eşiklerle: aynı yerde aynı tür ağır basar, sınır keskin değil.
+// Sıra: kuru ot, toprak, maki, kaya; ayrıca kıyı şeridi.
+function paylar(x: number, z: number, y: number, egim: number): [number, number, number, number, number] {
+  const d = kiyidanUzaklik(x, z);
+  const tepeUzak = Math.hypot(x - ARAZI.tepe.x, z - ARAZI.tepe.z);
+  const kaya = Math.max(
+    1 - ss(Z.kayaKiyi[0], Z.kayaKiyi[1], d),
+    ss(Z.kayaEgim[0], Z.kayaEgim[1], egim),
+    ss(0.62, 0.82, puruz(x - 200, z + 90, 13)) * (1 - ss(100, 120, d)),
+    (1 - ss(18, 26, tepeUzak)) * ss(-0.35, -0.05, puruz(x, z, 7)),
+  );
+  const kiyi = (1 - ss(Z.kiyiYukseklik[0], Z.kiyiYukseklik[1], y)) * (1 - ss(Z.kiyiUzaklik[0], Z.kiyiUzaklik[1], d)) * ss(-0.5, 0.2, y);
+  const n = puruz(x + 500, z - 300, 15) * 0.7 + puruz(x - 40, z + 70, 6) * 0.3;
+  const maki = ss(0.3, 0.54, n);
+  const toprak = 1 - ss(-0.72, -0.48, n);
+  const kuru = Math.max(0, 1 - maki - toprak);
+  const kalan = (1 - kaya) * (1 - kiyi);
+  return [kuru * kalan, toprak * kalan, maki * kalan, kaya * (1 - kiyi), kiyi];
+}
+
+// ---------- Geometri: tek parça, köşeleri paylaşılan ızgara (pürüzsüz gölge) ----------
+export function gecisliAraziGeometrisi(): BufferGeometry {
+  const D = ARAZI;
+  const a = Z.aralik;
+  const nx = Math.round((D.xMax - D.xMin) / a);
+  const nz = Math.round((D.zMax - D.zMin) / a);
+  const sx = nx + 1;
+  const h = new Float32Array(sx * (nz + 1));
+  for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) h[i * (nz + 1) + j] = gorunenYukseklik(D.xMin + i * a, D.zMin + j * a);
+  const H = (i: number, j: number) => h[Math.min(nx, Math.max(0, i)) * (nz + 1) + Math.min(nz, Math.max(0, j))];
+  const konum: number[] = [];
+  const uv: number[] = [];
+  const payA: number[] = [];
+  const payB: number[] = [];
+  const dokuBoyu = GORUNUS.dokuBoyu.kuruot;
+  for (let i = 0; i <= nx; i++) {
+    for (let j = 0; j <= nz; j++) {
+      const x = D.xMin + i * a;
+      const z = D.zMin + j * a;
+      const y = H(i, j);
+      const egim = Math.hypot(H(i + 1, j) - H(i - 1, j), H(i, j + 1) - H(i, j - 1)) / (2 * a);
+      const [k, t, m, ky, ki] = paylar(x, z, y, egim);
+      konum.push(x, y, z);
+      uv.push(x / dokuBoyu, z / dokuBoyu);
+      payA.push(k, t, m, ky);
+      payB.push(ki);
+    }
+  }
+  const sira: number[] = [];
+  const no = (i: number, j: number) => i * (nz + 1) + j;
+  for (let i = 0; i < nx; i++) {
+    for (let j = 0; j < nz; j++) {
+      // Köşegen yönü sırayla değişir (düz ızgara görünmesin); yüzler yukarı bakar.
+      if ((i + j) % 2 === 0) sira.push(no(i, j), no(i, j + 1), no(i + 1, j + 1), no(i, j), no(i + 1, j + 1), no(i + 1, j));
+      else sira.push(no(i, j), no(i, j + 1), no(i + 1, j), no(i + 1, j), no(i, j + 1), no(i + 1, j + 1));
+    }
+  }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(konum, 3));
+  g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
+  g.setAttribute('aZgPay', new Float32BufferAttribute(payA, 4));
+  g.setAttribute('aZgKiyi', new Float32BufferAttribute(payB, 1));
+  g.setIndex(new Uint32BufferAttribute(sira, 1));
+  g.computeVertexNormals();
+  return g;
+}
+
+// ---------- Malzeme ----------
+const sayi = (v: number) => v.toFixed(4);
+
+// Ortak gürültü (GLSL): değer gürültüsü, katmanlı gürültü.
+const GURULTU = /* glsl */ `
+float zgHash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float zgGurultu(vec2 p) {
+  vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(zgHash(i), zgHash(i + vec2(1.0, 0.0)), f.x), mix(zgHash(i + vec2(0.0, 1.0)), zgHash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+float zgKatman(vec2 p) { return 0.5 * zgGurultu(p) + 0.3 * zgGurultu(p * 2.03 + 7.1) + 0.2 * zgGurultu(p * 4.11 + 3.7); }
+`;
+
+// Lekeler, ton farkı, noktalar, kâğıt dokusu (Merkez Meydanı denemesindeki suluboya lekeleri ve kâğıt; 3B'de uzakta titremesin diye söner).
+const BOYA = /* glsl */ `
+vec3 zgBoya(vec3 renk, vec2 p, float otluk, vec3 toprakRenk, vec3 yesilRenk, float noktaPayi) {
+  float piksel = length(fwidth(p));
+  float a = zgKatman(p / ${sayi(Z.lekeBoyu)});
+  float b = zgKatman(p / ${sayi(Z.lekeBoyu * 1.3)} + 31.0);
+  renk = mix(renk, toprakRenk, ${sayi(Z.lekeToprak)} * smoothstep(0.52, 0.78, a) * otluk);
+  renk = mix(renk, yesilRenk, ${sayi(Z.lekeYesil)} * smoothstep(0.52, 0.78, b) * (1.0 - 0.6 * otluk));
+  renk *= 1.0 + ${sayi(Z.tonFark)} * (2.0 * zgGurultu(p / ${sayi(Z.tonHucre)}) - 1.0);
+  vec2 h = p * ${sayi(Z.noktaSiklik)};
+  vec2 hc = floor(h);
+  vec2 merkez = hc + 0.2 + 0.6 * vec2(zgHash(hc + 1.7), zgHash(hc + 9.3));
+  float nokta = smoothstep(0.2, 0.08, length(h - merkez)) * step(1.0 - ${sayi(Z.noktaPay)}, zgHash(hc + 4.1));
+  float noktaSon = 1.0 - smoothstep(0.03, 0.09, piksel);
+  renk *= 1.0 - ${sayi(Z.noktaKoyu)} * nokta * noktaPayi * noktaSon;
+  float kagitSon = 1.0 - smoothstep(0.01, 0.04, piksel);
+  renk *= 1.0 + ${sayi(Z.kagitGuc)} * (2.0 * zgGurultu(p * ${sayi(Z.kagitSiklik)}) - 1.0) * kagitSon;
+  return renk;
+}
+`;
+
+const dogrusal = (c: Color) => new Vector3(c.r, c.g, c.b);
+// Doku kendi ortalamasına bölünür: uzaktan verilen renk, yakından dokulu (dokular.ts → dokuluMalzeme ile aynı hesap).
+const carpan = (c: Color, ort: readonly number[]) => new Vector3(c.r / ort[0], c.g / ort[1], c.b / ort[2]);
+
+// renkler: arazinin bugünkü renkleri (paletten). Kıyı şeridi yeni renk değil: kuru ot ile kayanın ortası, biraz açık.
+export function gecisliAraziMalzemesi(dokular: Dokular, renkler: Record<Yuzey, string>): MeshStandardMaterial {
+  const R = (t: Yuzey) => new Color(renkler[t]);
+  const kiyi = R('kuruOt').lerp(R('kaya'), 0.45).multiplyScalar(1.08);
+  const krem = new Color('#F3EFE8');
+  const m = new MeshStandardMaterial({
+    map: dokular.kuruot.renk,
+    normalMap: dokular.kuruot.normal,
+    normalScale: new Vector2(GORUNUS.kabarti.kuruot, GORUNUS.kabarti.kuruot),
+    roughness: 1,
+    metalness: 0,
+  });
+  const B = GORUNUS.dokuBoyu;
+  const O = GORUNUS.dokuOrtalama;
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, {
+      uZgKuruDoku: { value: dokular.kuruot.renk },
+      uZgToprakDoku: { value: dokular.toprak.renk },
+      uZgKayaDoku: { value: dokular.kaya.renk },
+      uZgKuru: { value: carpan(R('kuruOt'), O.kuruot) },
+      uZgMaki: { value: carpan(R('maki'), O.kuruot) },
+      uZgToprak: { value: carpan(R('toprak'), O.toprak) },
+      uZgKaya: { value: carpan(R('kaya'), O.kaya) },
+      uZgKiyi: { value: carpan(kiyi, O.toprak) },
+      uZgToprakOrt: { value: dogrusal(R('toprak')) },
+      uZgYesilOrt: { value: dogrusal(R('maki')) },
+      uZgKrem: { value: dogrusal(krem) },
+    });
+    s.vertexShader =
+      'attribute vec4 aZgPay; attribute float aZgKiyi; varying vec4 vZgPay; varying float vZgKiyi; varying vec3 vZgDunya; varying vec3 vZgYon;\n' +
+      s.vertexShader.replace(
+        '#include <worldpos_vertex>',
+        `#include <worldpos_vertex>
+        vZgDunya = (modelMatrix * vec4(transformed, 1.0)).xyz;
+        vZgYon = normalize(mat3(modelMatrix) * objectNormal);
+        vZgPay = aZgPay; vZgKiyi = aZgKiyi;`,
+      );
+    s.fragmentShader =
+      `varying vec4 vZgPay; varying float vZgKiyi; varying vec3 vZgDunya; varying vec3 vZgYon;
+      uniform sampler2D uZgKuruDoku; uniform sampler2D uZgToprakDoku; uniform sampler2D uZgKayaDoku;
+      uniform vec3 uZgKuru; uniform vec3 uZgMaki; uniform vec3 uZgToprak; uniform vec3 uZgKaya; uniform vec3 uZgKiyi;
+      uniform vec3 uZgToprakOrt; uniform vec3 uZgYesilOrt; uniform vec3 uZgKrem;
+      ${GURULTU}
+      ${BOYA}
+      ` +
+      s.fragmentShader.replace(
+        '#include <map_fragment>',
+        `{
+          vec2 p = vZgDunya.xz;
+          // Sınırın titremesi: her türün payı kendi gürültüsüyle büyür ya da küçülür, sonra paylar yeniden bölüşülür.
+          vec2 q = p / ${sayi(Z.titremeBoyu)};
+          vec4 g = vec4(zgKatman(q), zgKatman(q + 19.1), zgKatman(q + 43.7), zgKatman(q + 71.3));
+          float gk = zgKatman(q + 97.9);
+          // Çarpan sıfıra inmez: tek türün olduğu yerde renk kararmasın.
+          vec4 w = vZgPay * max(vec4(0.1), 1.0 + ${sayi(Z.titremeGuc)} * (g - 0.5) * 2.0);
+          float wk = vZgKiyi * max(0.1, 1.0 + ${sayi(Z.titremeGuc)} * (gk - 0.5) * 2.0);
+          w = w * w * w; wk = wk * wk * wk;
+          float top = max(w.x + w.y + w.z + w.w + wk, 1e-6);
+          w /= top; wk /= top;
+          // Dokular dünyadaki yerinden; kaya dik yerde (yar) yandan da okunur, uzamasın.
+          vec3 kuru = texture2D(uZgKuruDoku, p / ${sayi(B.kuruot)}).rgb;
+          vec3 maki = texture2D(uZgKuruDoku, p / ${sayi(B.kuruot)} + 0.37).rgb;
+          vec3 toprak = texture2D(uZgToprakDoku, p / ${sayi(B.toprak)}).rgb;
+          vec3 yon = abs(normalize(vZgYon));
+          yon = pow(yon, vec3(4.0)); yon /= (yon.x + yon.y + yon.z);
+          // İki ölçek karışır: aynı kaya dokusu yarda sıra sıra tekrar görünmesin.
+          vec3 kaya = (texture2D(uZgKayaDoku, vZgDunya.zy / ${sayi(B.kaya)}).rgb + texture2D(uZgKayaDoku, vZgDunya.zy / ${sayi(B.kaya * 2.7)} + 0.43).rgb) * 0.5 * yon.x
+                    + (texture2D(uZgKayaDoku, p / ${sayi(B.kaya)}).rgb + texture2D(uZgKayaDoku, p / ${sayi(B.kaya * 2.7)} + 0.43).rgb) * 0.5 * yon.y
+                    + (texture2D(uZgKayaDoku, vZgDunya.xy / ${sayi(B.kaya)}).rgb + texture2D(uZgKayaDoku, vZgDunya.xy / ${sayi(B.kaya * 2.7)} + 0.43).rgb) * 0.5 * yon.z;
+          vec3 kiyi = texture2D(uZgToprakDoku, p / ${sayi(B.toprak * 0.6)} + 0.21).rgb;
+          vec3 renk = kuru * uZgKuru * w.x + toprak * uZgToprak * w.y + maki * uZgMaki * w.z + kaya * uZgKaya * w.w + kiyi * uZgKiyi * wk;
+          // Su kenarı: deniz seviyesinin (y = 0) hemen üstü ıslak; suyun değdiği yerde ince, titrek açık çizgi.
+          float y = vZgDunya.y;
+          float sn = zgGurultu(p * 0.7);
+          float islak = 1.0 - smoothstep(0.0, ${sayi(Z.islakYukseklik)} * (0.7 + 0.6 * sn), y);
+          renk *= 1.0 - ${sayi(Z.islakKoyu)} * islak;
+          float kopuk = 1.0 - smoothstep(0.0, ${sayi(Z.kopukKalinlik)}, abs(y - 0.06 - 0.1 * sn));
+          renk = mix(renk, uZgKrem, ${sayi(Z.kopukAciklik)} * kopuk * (0.6 + 0.4 * zgGurultu(p * 3.1)));
+          renk = zgBoya(renk, p, w.x + w.z, uZgToprakOrt, uZgYesilOrt, w.y + wk);
+          diffuseColor.rgb *= renk;
+        }`,
+      );
+  };
+  m.customProgramCacheKey = () => 'fener-zemin-gecis';
+  return m;
+}

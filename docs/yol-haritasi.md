@@ -21,18 +21,17 @@ Kemal'in 9 Aralık kararları (aday listesinden sonra). Belge 5.1.2.
 **Denendi:** `npm run build` temiz; ses dosyalarının süre ve seviyesi ölçüldü. **Denenmedi:** hiçbir ses kulakla dinlenmedi; telefonda
 denenmedi; yuvarlanma sesinin hıza ve zemine göre değişimi ve kodla üretilen menü tıkı yalnız kodda. **Kemal'den:** telefonda dinleyip beğenmediğini söylemek.
 
-## Zemin geçiş denemesi (9 Aralık 2026; öneri, `ajans/zemin-gecis-denemesi`; 16 Aralık görünüm kararı için)
+## Zemin geçiş denemesi Fener'e taşındı (9 Aralık 2026; öneri, `ajans/zemin-fener`; 16 Aralık görünüm kararı için)
 
-Kemal Merkez Meydanı'nın resimli harita denemesinde zemini beğendi ("taş, toprak ve çimen kesik geometrik çizgilerle ayrılmıyor, geçişli").
-**Yalnız adresle:** `?gorunum=yeni&zemin=gecis` (`zemin=gecis` tek başına da açılır). Stadyum'da çim ile toprak, çimin açık ve koyu şeritleri
-gürültüyle titreyen yumuşak geçişle birleşir; üstünde çok saydam toprak ve yeşil lekeler, küçük ton farkı, toprakta serpiştirilmiş noktalar,
-ince kâğıt dokusu. Stadın çevresindeki tepeler ve setler köşesiz, yuvarlak (arka plan). Adres yoksa oyun aynı. **Yalnız görüntü:** topun
-yuvarlandığı yüzey değişmedi (fizik dosyalarına dokunulmadı); tribün basamakları ve deliklerin kenarı bu yüzden aynı kaldı. Belge 3.4 sonu;
-görüntüler `docs/galeri/zemin-gecis/` (6. delik, aynı kameradan önce ve sonra). **Denendi:** `npm run build` temiz; telefon boyunda (390 × 844)
-bilgisayarda görüntüler. **Denenmedi:** gerçek telefonda akıcılık (zemin boyası biraz daha ağır); Fener ve Merkez önizlemeleri (bu deneme
-yalnız Stadyum'da); oyun botları koşturulmadı. **Kemal'den (16 Aralık):** geçişli zemin olsun mu; tepelerin yumuşaklığı yeterli mi.
-**Sona kalan:** 11. delikteki kum halkası kodla çiziliyor, kenarı hâlâ keskin; basamakları ve set kenarlarını topun yuvarlandığı yerde de
-yumuşatmak fiziği değiştirir (ayrı karar).
+Kemal: "Stadyum zeminleri zaten OKEYDİ, onlara dokunma. Yenilenmesi gereken DOĞA zeminleri: Fener tarafı." Önceki denemenin (#63) Stadyum'daki
+etkisi kaldırıldı: Stadyum adresli de adressiz de bugünkü gibi. **Yalnız adresle, doğrudan bir Fener deliği:**
+`https://hkemal94.github.io/minigolf/?fenerOnizleme=1&oyna=7&zemin=gecis` (oyna 1–18; alttaki düğmelerle öbür deliklere geçilir, deneme sürer).
+Kuru ot, toprak, maki, kaya, kıyı şeridi ve su kenarı keskin üçgenlerle değil, titrek yumuşak geçişle ayrılır; çok saydam lekeler, ince doku;
+yar ve sırtlar köşesiz (yumuşak rakım). Renkler aynı. Belge 3.4 sonu; görüntüler `docs/galeri/fener-zemin-gecis/`. **Yalnız görüntü:** pist ve fizik
+aynı (Fener'de arazi fiziğe girmez). **Denendi:** `npm run build` temiz; telefon boyunda (390 × 844) bilgisayarda görüntüler; Stadyum 6 adresli ve
+adressiz görüntü birebir aynı. **Denenmedi:** gerçek telefonda akıcılık (arazinin üçgeni yaklaşık iki katı); oyun botları koşturulmadı.
+**Kemal'den (16 Aralık):** Fener'in doğa zemini böyle mi olsun; kıyıdaki dar çakıl-kum şeridi kalsın mı. **Sona kalan:** Fener turu ana ekrandan
+açılınca deneme görünmez (yalnız adres); beğenilirse kalıcı yapılır.
 
 ## Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık 2026; öneri, `ajans/ayarlar-ve-erisilebilirlik`)
 
