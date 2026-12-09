@@ -38,6 +38,13 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **9 Aralık (Kemal; 8 Aralık soru turu, 9 Aralık'ta ödüllü reklam araştırmasını onayladı): para modeli.** Üç oyunda da (DK Lite,
+  Cards Club, Minigolf) **ücretsiz + yalnız isteğe bağlı ödüllü reklam**. Zorunlu reklam yok ("birkaç delikte bir seyrek reklam"
+  kalktı); reklamsız paket satışı yok. Ödüllü reklam yalnız oyuncu bir düğmeye basınca gelir; karşılığı oyuna uyanlar (ortak liste:
+  ek ipucu ya da geri al, günlük ödülü ikiye katlama, bölümde ikinci şans; minigolfteki karşılığı [Kemal], 7). Reklam ağı **AdMob**;
+  mağazada hedef yaş **13 ve üstü**; **web sürümünde ödül reklamsız verilir** (web yalnız deneme, reklam yok). Günlük sınır gibi
+  sayılar DENEME / [Kemal]. Eski 15 Kasım kararı 6.3'te üstü çizili. Kaynak: Kems Ajans `mesai/oyun/odullu-reklam-arastirma-08-12.md`.
+  Oyunda ve kodda değişen yok (öneri, `ajans/reklam-karari`).
 - **8 Aralık (Kemal; istek, Ajan Kolu iletti): oyun ana ekranla açılır, Stadyum ve Fener aynı ekrandan seçilir, geri tuşu oyunu
   kapatmaz.** Uygulama 5.7 (öneri, `ajans/ana-ekran-turlar`). Fener turunun taslak oynanışı 3.4 "Adım 2'den sonra".
 - **7 Aralık (Kemal; kesin): Fener Adım 2'nin üç sorusu** (3.4 "Adım 2"). (1) **16'da iniş kısalır:** top merdivenden ≈ 8 sn'de insin
@@ -1528,9 +1535,23 @@ art arda hızlı geri de oyundan çıkmaz.
 
 ### 6.3 Para modeli
 
-**Karar (Kemal, 15 Kasım):** yalnız telefon uygulamasında; kart oyunu gibi: ipucu gibi yardımcılar
-reklamla, birkaç delikte bir seyrek reklam, reklamsız paket. Sıklık ve fiyat [Kemal]. Web
-denemesinde reklam ve satın alma yok.
+**Karar (Kemal, 8 Aralık soru turu; 9 Aralık'ta ödüllü reklam araştırmasını onayladı):** üç oyunda da (DK Lite, Cards Club,
+Minigolf) **ücretsiz + yalnız isteğe bağlı ödüllü reklam**. 15 Kasım kararının yerine geçer.
+- **Zorunlu reklam yok:** delik arası, tur sonu, alt şerit reklamı yok. **Reklamsız paket satışı yok.**
+- **Ödüllü reklam yalnız oyuncu isteyince:** bir düğmeye basınca gelir; düğmenin üstünde ne kazanılacağı yazar; "Hayır, teşekkürler"
+  her zaman görünür; izlemeyen hiçbir şey kaybetmez, oyun sürer. Reklam yüklenemezse düğme sakin bir "şu an reklam yok" yazısına
+  döner (araştırmadaki öneri; Google'ın ödüllü reklam kuralları). Yönlendiren yazı ("bizi desteklemek için izle") yok.
+- **Karşılığı (oyuna uyanlar):** üç oyunun ortak listesi ek ipucu ya da geri al, günlük ödülü ikiye katlama, bölümde ikinci şans.
+  Minigolfte hangisinin neye karşılık geleceği [Kemal] (7. bölüm; bugün oyunda ipucu ve günlük ödül yok, geri al +1 cezalı).
+- **Reklam ağı:** AdMob (Google). **Hedef yaş:** 13 ve üstü (mağazadaki "Hedef kitle").
+- **Web sürümü:** reklam yok; ödül reklamsız verilir. Web yalnız deneme (`CLAUDE.md`).
+- **Sayılar:** günlük ödüllü reklam sınırı DENEME / [Kemal]. Gelir tahmini: veri yok.
+- Mağaza sürümünün gizlilik, KVKK ve koşullar metni reklamlı hâle göre ayrıca yazılacak (veri sorumlusunun adı gelince; yol haritası).
+  5.6'daki bugünkü taslaklar web sürümünü anlatır ("reklam, satın alma yok"), değişmedi.
+
+~~**Karar (Kemal, 15 Kasım):** yalnız telefon uygulamasında; kart oyunu gibi: ipucu gibi yardımcılar
+reklamla, birkaç delikte bir seyrek reklam, reklamsız paket. Sıklık ve fiyat [Kemal].~~ (geçersiz, 9 Aralık). Web
+denemesinde reklam ve satın alma yok (bu kısmı geçerli).
 
 ### 6.4 Oynanabilir prototip (19 Kasım; öneri, Kemal telefonda deneyecek)
 
@@ -2091,6 +2112,12 @@ kamera ve güç PR'ında geliyor.
 
 Kemal'in kararını bekleyenler.
 
+- ~~**Para modeli: reklam sıklığı ve reklamsız paketin fiyatı**~~ (6.3, 15 Kasım'dan "Sıklık ve fiyat [Kemal]") **Kapandı (Kemal,
+  9 Aralık):** zorunlu reklam ve reklamsız paket yok; yalnız isteğe bağlı ödüllü reklam, AdMob, hedef yaş 13 ve üstü, web'de ödül
+  reklamsız (6.3).
+- **Ödüllü reklamın minigolfteki karşılığı** (6.3; 9 Aralık'tan açık), önerilen ilk sırada: (a) **delikte ikinci şans**: delik
+  bitince bir kez, deliği baştan oynayıp iyi skoru saklama; (b) geri alın +1 cezasız olması (bir delikte bir kez); (c) pul ya da ayın
+  görevinde ilerlemeyi ikiye katlama (bugün oyunda günlük ödül yok). Birden fazlası seçilebilir. Günlük sınır DENEME.
 - **Fener taslak turu ve kilit** (3.4 "Taslak tur", öneri, önerilen ilk sırada): (a) taslak kart Stadyum'un 30 yıldız kilidinin dışında
   kalsın, turun asıl açılışında (adım 5) kilit gelsin; (b) taslak kart da kilitli olsun, yalnız gizli deneme anahtarıyla açılsın.
 - **KKM'deki oyun bağlantısı** (5.7): KKM `src/lib/depoBelgesi.ts`'te `…/minigolf/?oyna=1`. Oyun artık bu adresi de ana ekranla açıyor;

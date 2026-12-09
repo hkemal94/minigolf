@@ -5,6 +5,12 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Para modeli kararı belgede (9 Aralık 2026; öneri, `ajans/reklam-karari`)
+
+Kemal (8 Aralık soru turu; 9 Aralık'ta ödüllü reklam araştırmasını onayladı): üç oyunda da **ücretsiz + yalnız isteğe bağlı ödüllü
+reklam**; "birkaç delikte bir seyrek reklam" ve reklamsız paket kalktı (belge 6.3, eski karar üstü çizili); reklam ağı AdMob; hedef
+yaş 13 ve üstü; web'de ödül reklamsız. **Ekranda değişen yok**, yalnız belge. Açık soru: ödüllü reklamın minigolfteki karşılığı (7).
+
 ## Bölümler: KKM için delik listesi ve görüntüler (9 Aralık 2026; öneri, `ajans/bolumler`)
 
 Kemal (9 Aralık): KKM'deki Minigolf sayfasında kalıcı "Bölümler" kısmı; her delik bir kart (kroki, oyundan görüntü, yer adı, par, zorluk).
@@ -754,7 +760,12 @@ oynanır"); gerçek telefonda denenmedi.
 - Ayın turu ve pul (takvim ayı; geçen ayın turu sonradan bitirilebilir). Stadyum turu Ocak 2027'nin
   ayın turu; ileride Ocak'a başka bir şey alınırsa Mart'a kayabilir.
 - Imperial uzun turu.
-- Telefon uygulaması; reklam ve reklamsız paket yalnız orada.
+- Telefon uygulaması; ~~reklam ve reklamsız paket yalnız orada~~ (geçersiz, 9 Aralık). Ödüllü reklam (AdMob) yalnız orada; DK Lite ve
+  Cards Club'dan sonra, aynı parçalarla: tek reklam kapısı (`src/reklam/`; web'de ödülü reklamsız verir), AdMob eklentisi (önce yalnız
+  Google'ın deneme reklamları), Avrupa izin penceresi ve Ayarlar'da "Gizlilik seçenekleri", ödül düğmesinin yazısı ve "Hayır,
+  teşekkürler", günlük sınır DENEME. Hesapları Kemal açar (belge 6.3).
+- **Mağaza sürümünde reklamlı hâli yazılacak (veri sorumlusu adı gelince):** gizlilik, KVKK, koşullar; Play'in veri güvenliği,
+  "Reklam içerir" ve hedef kitle formları. Bugünkü hukuki taslaklar (5.6) web sürümünü anlatır ("reklam, satın alma yok"); değişmedi.
 - Yayından önce: gizli deneme anahtarı (Sürüm satırına 7 dokunuş, `DENEME_KODU`) mağaza sürümünden önce kalkar.
 
 ## Bitenler
