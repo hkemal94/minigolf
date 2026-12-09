@@ -80,10 +80,15 @@ export type Top = {
   asiyor: boolean; // top bir koltuğun üstünden sıçradı, henüz yere inmedi (aşılabilir engellerin yanları yok sayılır)
   yerde: boolean; // son adımda zemine değdi (yuvarlanma sesi okur: src/ses/yuvarlanma.ts; havadaki top sessiz)
   zemin: Zemin | null; // en son değdiği zeminin türü (zeminler.ts; yuvarlanma sesi bununla zemini seçer; delik ağzı sayılmaz)
+  // Son duvar değmesi (9 Aralık 2026, mühendislik taraması): ne zaman (bu vuruşun saniyesi) ve duvarın yönü (yatay birim). Kavisli
+  // duvar boyunca kayan top her kısa parçada yeniden sekmesin diye (degme → kayma).
+  duvarSure: number;
+  duvarNx: number;
+  duvarNz: number;
 };
 
 export const yeniTop = (x: number, y: number, z: number): Top => ({
-  x, y, z, vx: 0, vy: 0, vz: 0, duruyor: true, delikte: false, disarida: false, sakin: 0, sure: 0, carpma: 0, enHizliCarpma: 0, itildi: false, asiyor: false, yerde: false, zemin: null,
+  x, y, z, vx: 0, vy: 0, vz: 0, duruyor: true, delikte: false, disarida: false, sakin: 0, sure: 0, carpma: 0, enHizliCarpma: 0, itildi: false, asiyor: false, yerde: false, zemin: null, duvarSure: -1, duvarNx: 0, duvarNz: 0,
 });
 
 // a → b arasında, verilen ende ve yükseklikte duvar.
@@ -132,7 +137,20 @@ function degme(t: Top, nx: number, ny: number, nz: number, girme: number, sekme:
   }
   const vn = t.vx * nx + t.vy * ny + t.vz * nz;
   if (vn >= 0) return;
-  const e = -vn > FIZIK.sekmeEsigi ? sekme : 0;
+  let e = -vn > FIZIK.sekmeEsigi ? sekme : 0;
+  if (ny < 0.7) {
+    // Kayma (9 Aralık 2026, mühendislik taraması: "duvarlar titreyerek sekiyor"): kavisli duvar (kulenin duvarı, merdiven, set
+    // duvarı) kısa düz parçalardan kurulu; boyunca kayan top her parçanın ekinde küçük bir açıyla yeniden çarpıp sekiyordu (saniyede
+    // birkaç kez). Top az önce aynı yöne bakan bir duvara değdiyse ve bu değme sığ açılıysa sekmez, duvar boyunca kayar.
+    const yatay = Math.hypot(nx, nz) || 1;
+    const dnx = nx / yatay;
+    const dnz = nz / yatay;
+    const teget = Math.sqrt(Math.max(0, t.vx * t.vx + t.vy * t.vy + t.vz * t.vz - vn * vn));
+    if (e > 0 && t.duvarSure >= 0 && t.sure - t.duvarSure < FIZIK.kaymaSuresi && dnx * t.duvarNx + dnz * t.duvarNz > FIZIK.kaymaBenzerlik && -vn < FIZIK.kaymaOrani * teget) e = 0;
+    t.duvarSure = t.sure;
+    t.duvarNx = dnx;
+    t.duvarNz = dnz;
+  }
   const itme = -(1 + e) * vn;
   t.vx += itme * nx;
   t.vy += itme * ny;
@@ -149,7 +167,7 @@ function degme(t: Top, nx: number, ny: number, nz: number, girme: number, sekme:
     t.vy -= ty * azalt;
     t.vz -= tz * azalt;
   }
-  if (ny < 0.7 && -vn > FIZIK.sekmeEsigi) {
+  if (ny < 0.7 && e > 0) { // kayan (sekmeyen) değme çarpma sayılmaz: ses ve titreşim yok
     t.carpma += 1;
     if (-vn > t.enHizliCarpma) t.enHizliCarpma = -vn;
   }
@@ -357,6 +375,7 @@ export function vur(t: Top, yonX: number, yonZ: number, hiz: number): void {
   t.carpma = 0;
   t.itildi = false;
   t.asiyor = false;
+  t.duvarSure = -1;
 }
 
 // Hareketli engellerin zamanını ilerletir (yoksa bir şey yapmaz).

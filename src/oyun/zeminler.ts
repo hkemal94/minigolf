@@ -13,7 +13,7 @@ import type { Kutu } from './fizik';
 // Kural (9 Aralık 2026): bilinçli kaygan zemin yok; hiçbir zemin çimden hızlı değil. Sert zeminlerin (beton, karo, taş, kaya)
 // farkı yuvarlanmada değil, düşen topun sekmesinde (ayarlar.ts → FIZIK.betonZeminSekme, Fener'de kayaZeminSekme).
 
-export type Zemin = 'cim' | 'sahaToprak' | 'patikaToprak' | 'beton' | 'karo' | 'tas' | 'kaya' | 'kum' | 'kuruOt';
+export type Zemin = 'cim' | 'sahaToprak' | 'patikaToprak' | 'beton' | 'karo' | 'tas' | 'kaya' | 'kum' | 'kuruOt' | 'tahta';
 
 // Çim: Kemal'in isteğiyle (6 Aralık 2026: "çimde top çok gidiyor", biraz yavaşlasın) 0,55 → 0,65; değer DENEME. Önceki değerin kaynağı: orta hızda
 // golf yeşili, Stimpmeter topu 1,83 m/s ile bırakır, 10 fit (3,05 m) giderse 0,55 (İngilizce Vikipedi "Stimpmeter", 19 Kasım 2026'da
@@ -42,6 +42,9 @@ export const ZEMIN_YAVASLAMA: Record<Zemin, number> = {
   kum: 2.5,
   // DENEME · Fener: kuru ot şeridi (4, 8, 10, 17); uzun çim gibi belirgin yavaşlatır, kumdan az. Kaynağı yok.
   kuruOt: 1.6,
+  // DENEME · Fener 7'nin tahta köprüsü (9 Aralık 2026, Kemal: kısa yol tahta köprü olsun). Yeni satır; öbür değerler değişmedi.
+  // Sert zeminler gibi çim kadar (kural: hiçbir zemin çimden hızlı değil). Farkı yuvarlanma sesi (tahta). Kaynağı yok.
+  tahta: CIM,
 };
 
 // Fizikteki sürtünme katsayısı (kutuların `surtunme` alanı).

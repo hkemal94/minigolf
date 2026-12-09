@@ -16,7 +16,7 @@ import { DENEME as OLCU, TOP_YARICAP } from '../maket/olculer';
 import { FIZIK } from '../oyun/ayarlar';
 import { duvar, kutu, rampa, silindir, type Dunya, type Hareketli, type Kutu } from '../oyun/fizik';
 import { zeminli, zeminSurtunme, type Zemin } from '../oyun/zeminler';
-import { DENEME as ARAZI, DUZLUKLER, duzlukY } from './arazi';
+import { DENEME as ARAZI, DUZLUKLER, duzlukY, kiyiYonu } from './arazi';
 import type { FenerDeligi } from './delikler';
 
 // DENEME · Fener turunun yüzeyleri (belge 3.2 yüzey tablosu). Yavaşlamalar (toprak patika, kaya, taş, kuru ot) burada değil:
@@ -74,7 +74,7 @@ const R = TOP_YARICAP;
 const BY = OLCU.bordurYukseklik;
 const BE = OLCU.bordurEn;
 
-export type Gorunus = 'toprak' | 'kaya' | 'kuruOt' | 'tas' | 'bordur' | 'maki' | 'kayaEngel' | 'zeytin' | 'su' | 'gizli';
+export type Gorunus = 'toprak' | 'kaya' | 'kuruOt' | 'tas' | 'bordur' | 'maki' | 'kayaEngel' | 'zeytin' | 'kopuk' | 'tahta' | 'gizli';
 // yalnizCizim: fiziğe girmez, yalnız çizilir (16'nın yuvarlak tabanı; fizikte kare döşeme).
 export type Parca = { kutu: Kutu; gorunus: Gorunus; yalnizCizim?: boolean };
 
@@ -133,6 +133,11 @@ function yerlestir(duzluk: number, ox: number, oz: number, aci: number, ustY: nu
 // Dünyada yönü (dx, dz) olan doğrultuya yerel -z'yi çeviren açı.
 const yoneAci = (dx: number, dz: number) => Math.atan2(-dx, -dz);
 
+// Suyun kayaya değdiği kenarda ince köpük şeridi (yalnız çizim; fizikte yok). y: suyun yüzü (yerel).
+function kopukSeritleri(kenarlar: [Nokta, Nokta][], y: number): Parca[] {
+  return kenarlar.map(([a, b]) => ({ kutu: duvar(a, b, y - 0.005, y + 0.03, 0.12, 0, 0), gorunus: 'kopuk', yalnizCizim: true }));
+}
+
 // Kenarı (bordür) iki nokta arasında; zemin üstü y.
 const kenar = (a: [number, number], b: [number, number], y: number): Parca => ({ kutu: duvar(a, b, y, y + BY, BE, FIZIK.bordurSekme, FIZIK.duvarSurtunme), gorunus: 'bordur' });
 
@@ -165,8 +170,11 @@ function delik6(): TaslakDelik {
     suda: (x) => x < x0, // deniz yanından düşen top suya (suya düşme sesi, 9 Aralık 2026)
     pistte: (x, y, z) => y > -0.05 && x >= x0 - R && x <= x1 + R && z >= z0 && z <= z1,
   };
-  const aci = yoneAci(-4, -11); // haritadaki kaba çizgiyle aynı doğrultu (güneyden kuzeye, kıyı boyunca)
-  const yer = yerlestir(3, 0, -4.4, aci, 0.05);
+  // 9 Aralık 2026: gerçek yarın kenarında (eskiden kıyıdan ≈ 14 m içerideki bir düzlükteydi). Krokideki gibi pistin deniz kenarından
+  // 0,45 m sonra yar dik iner, altı deniz. Pist kıyı boyunca (güneyden kuzeye); üstü arazinin sekisinden 0,05 m yukarıda (arazi.ts).
+  const kiyi = kiyiYonu(DUZLUKLER[3].z);
+  const aci = yoneAci(kiyi.kuzey[0], kiyi.kuzey[1]);
+  const yer = yerlestir(3, x0 - 0.45, -4.4, aci, 0.05);
   return { no: 6, par: 3, zorluk: 'orta', dunya, parcalar, baslangic: [0.1, R, 0], ...yer, kamera: [0.9, 3.4, 4.4], bakis: [0, 0, -3] };
 }
 
@@ -878,7 +886,7 @@ export const DELIK_7_10 = {
   // 7 · Kara yanındaki kol (başlangıçtan kuzeydeki kenara) 9,06 m, en 0,9 m; seki 2 × 3,55 m; kaya dili 0,28 m eninde, ≈ 2,6 m.
   // Pist kayadan bir yatak: sekinin düzlüğünden 0,4 m yukarıda; aradaki girinti ve dış yanlar su (yalnız görünüş). Kenar yalnız kara
   // yanında, başlangıcın arkasında ve kuzeyde; öbür yanlar kenarsız, düşen top suya: dışarı (+1, son yerine).
-  yedi: { en: 0.9, kol: 9.06, sekiEn: 2.0, sekiBoy: 3.55, dilEn: 0.28, yatak: 0.4 },
+  yedi: { en: 0.9, kol: 9.06, sekiEn: 2.0, sekiBoy: 3.55, dilEn: 0.28, yatak: 0.4, kopruKalinlik: 0.07 },
   // 10 · Geniş pist (2 m); düz bölüm ≈ 6,5 m, sonra 28,5° sağa kıvrım (5 m). İki kaya, aralarında 0,44 m kapı (18'in geçidi 0,42);
   // sağdaki kayanın yanında 0,56 m yan geçit, ardında kuru ot cebi (1,2 m). Kayalar 18'deki gibi 0,5 m yüksek, 0,9 m derin.
   on: { en: 2.0, kapi: 0.44, yanGecit: 0.56, sagKayaEn: 0.3, kayaZ: [-3.9, -3.0] as [number, number], kayaYukseklik: 0.5, otZ: [-5.2, -4.0] as [number, number], bukum: 28.5, kivrimBoy: 5.0 },
@@ -887,8 +895,9 @@ export const DELIK_7_10 = {
 // ---------- 7 · Kıyı kayalığı (zor, par 4; kısa yol mu uzun yol mu) ----------
 // Başlangıç kara yanında; pist kıyı boyunca uzanır (sağı kara, kenarlı; solu girinti, kenarsız). Kolun ucunda sola dönen dar bir bant
 // denize uzanan sekiye çıkar; delik sekinin üstünde. Uzun yol: kolun ucuna kadar gidip banttan sekiye dönmek (kuzeydeki kenar korur).
-// Kısa yol: kolun ortasından girintinin ağzındaki dar kaya dilinin üstünden sekiye geçmek (iki yanı su). Zemin kaya (taş kadar hızlı).
-// Yerel eksen: başlangıç (0, 0, 0), kol -z (kuzeybatı), sol -x (deniz). Yer: kıyı kayalığının sekisi, DUZLUKLER[2].
+// Kısa yol: kolun ortasından girintinin ağzındaki dar tahta köprünün üstünden sekiye geçmek (iki yanı su; 9 Aralık 2026, Kemal: eskiden
+// kaya dili). Zemin kaya, köprü tahta.
+// Yerel eksen: başlangıç (0, 0, 0), kol -z (kıyı boyunca kuzey), sol -x (deniz). Yer: kıyı çizgisi, DUZLUKLER[2] (arazi.ts → KIYI_SEKISI).
 function delik7(): TaslakDelik {
   const B = DELIK_7_10.yedi;
   const x0 = -B.en / 2;
@@ -902,26 +911,46 @@ function delik7(): TaslakDelik {
   const delik = { x: sekiSol + 0.87, y: 0, z: -6.92, yaricap: 0.054, derinlik: FIZIK.delikDerinlik }; // DENEME (krokideki yer)
   const kaya = zeminSurtunme('kaya');
   const ks = FENER_FIZIK.kayaZeminSekme;
-  const alt = -B.yatak - 0.1;
-  // Kaya dili: kolun batı kenarından (z ≈ -3,5) sekinin güney kenarına; iki ucu kola ve sekiye biraz girer.
+  // Kaya yatağın görünen dibi: denizin dibine kadar iner (sudan çıkan kaya; altında boşluk görünmesin). Top oraya inmez (y < -0,25 dışarı).
+  const dip = -B.yatak - 1.3;
+  // Kısa yol (9 Aralık 2026, Kemal: "tahta köprü gibi olsun, böyle bir toprak şekli yok"): girintinin ağzında suyun üstünde dar tahta
+  // köprü; kolun batı kenarından (z ≈ -3,5) sekinin güney kenarına, iki ucu kola ve sekiye biraz oturur. Yer, açı, en eskisiyle aynı.
+  // Yanları kenarsız (krokide korkuluk yok); düşen top suya.
   const dilA: Nokta = [x0, -3.5];
   const dilB: Nokta = [sekiSag - 0.17, sekiAlt];
   const dilU: Nokta = [(dilB[0] - dilA[0]) / Math.hypot(dilB[0] - dilA[0], dilB[1] - dilA[1]), (dilB[1] - dilA[1]) / Math.hypot(dilB[0] - dilA[0], dilB[1] - dilA[1])];
-  const dil = zeminli('kaya', serit(arti(dilA, dilU, -0.15), arti(dilB, dilU, 0.15), B.dilEn, alt, 0, ks, kaya));
+  const kopruA = arti(dilA, dilU, -0.15);
+  const kopruB = arti(dilB, dilU, 0.15);
+  const dil = zeminli('tahta', serit(kopruA, kopruB, B.dilEn, -B.kopruKalinlik, 0, ks, kaya));
   const parcalar: Parca[] = [
     // Kara yanındaki kol, kuzeydeki bant ve seki (kaya yatak; deliğin olduğu parça delikli).
-    { kutu: zeminli('kaya', kutu(x0, x1, zUst, z1, alt, 0, ks, kaya)), gorunus: 'kaya' },
-    { kutu: zeminli('kaya', kutu(sekiSag, x0, zUst, bantSon, alt, 0, ks, kaya)), gorunus: 'kaya' },
-    { kutu: zeminli('kaya', kutu(sekiSol, sekiSag, zUst, sekiAlt, alt, 0, ks, kaya, true)), gorunus: 'kaya' },
-    { kutu: dil, gorunus: 'kaya' },
-    // Girinti ve dış yanlar: sekinin düzlüğünün üstünde sığ su (yalnız çizim; fizikte yok, düşen top dışarı).
-    { kutu: kutu(sekiSol - 0.9, x0, zUst - 0.9, z1 + 0.4, -B.yatak - 0.05, -B.yatak - 0.02, 0, 0), gorunus: 'su', yalnizCizim: true },
+    { kutu: zeminli('kaya', kutu(x0, x1, zUst, z1, dip, 0, ks, kaya)), gorunus: 'kaya' },
+    { kutu: zeminli('kaya', kutu(sekiSag, x0, zUst, bantSon, dip, 0, ks, kaya)), gorunus: 'kaya' },
+    { kutu: zeminli('kaya', kutu(sekiSol, sekiSag, zUst, sekiAlt, dip, 0, ks, kaya, true)), gorunus: 'kaya' },
+    { kutu: dil, gorunus: 'tahta' },
+    // Köprünün iki ayağı (yalnız çizim): girintinin ortasında, köprünün altında sudan çıkan iki direk.
+    ...[0.38, 0.68].flatMap((t): Parca[] => {
+      const m = arti(kopruA, dilU, t * Math.hypot(kopruB[0] - kopruA[0], kopruB[1] - kopruA[1]));
+      return [-1, 1].map((yan): Parca => {
+        const p = arti(m, sagi(dilU), (yan * (B.dilEn - 0.06)) / 2);
+        return { kutu: silindir(p[0], p[1], 0.035, dip, -B.kopruKalinlik, 0, 0), gorunus: 'tahta', yalnizCizim: true };
+      });
+    }),
+    // Suyun kayaya değdiği yerde ince köpük (yalnız çizim): kolun deniz yanı, bant ve seki çevresi. Deniz y = 0 (yatağın 0,4 m altı).
+    ...kopukSeritleri([
+      [[x0, z1], [x0, bantSon]],
+      [[x0, bantSon], [sekiSag, bantSon]],
+      [[sekiSag, bantSon], [sekiSag, sekiAlt]],
+      [[sekiSag, sekiAlt], [sekiSol, sekiAlt]],
+      [[sekiSol, sekiAlt], [sekiSol, zUst]],
+      [[sekiSol, zUst], [x0, zUst]],
+    ], -B.yatak),
     // Kenarlar: kara yanı (doğu), başlangıcın arkası, kuzey (bant ve sekinin arkası).
     kenar([x1, z1], [x1, zUst], 0),
     kenar([x0, z1], [x1, z1], 0),
     kenar([sekiSol, zUst], [x1, zUst], 0),
   ];
-  const dilCokgen: Nokta[] = [arti(arti(dilA, dilU, -0.15), sagi(dilU), -B.dilEn / 2), arti(arti(dilA, dilU, -0.15), sagi(dilU), B.dilEn / 2), arti(arti(dilB, dilU, 0.15), sagi(dilU), B.dilEn / 2), arti(arti(dilB, dilU, 0.15), sagi(dilU), -B.dilEn / 2)];
+  const dilCokgen: Nokta[] = [arti(kopruA, sagi(dilU), -B.dilEn / 2), arti(kopruA, sagi(dilU), B.dilEn / 2), arti(kopruB, sagi(dilU), B.dilEn / 2), arti(kopruB, sagi(dilU), -B.dilEn / 2)];
   const pistUstu = (x: number, z: number) =>
     (x >= x0 - R && x <= x1 && z >= zUst && z <= z1) ||
     (x >= sekiSag && x <= x0 && z >= zUst && z <= bantSon + R) ||
@@ -936,8 +965,12 @@ function delik7(): TaslakDelik {
     suda: (x) => x < x1, // kara yanı kenarlı; öbür yanlardan düşen top suya (suya düşme sesi, 9 Aralık 2026)
     pistte: (x, y, z) => y > -0.05 && pistUstu(x, z),
   };
-  const aci = yoneAci(-3, -10); // kıyı boyunca kuzeye (biraz batıya); sol yan deniz
-  const yer = yerlestir(2, (sekiSol + x1) / 2, (zUst + z1) / 2, aci, 0.05 + B.yatak);
+  // 9 Aralık 2026: gerçek kıyıda (eskiden iç taraftaki bir düzlükteydi, deniz yoktu). Kolun deniz kenarı kıyı çizgisinin üstünde,
+  // kol kıyı boyunca kuzeye; batısı (girinti, bant, seki) gerçek deniz. Pistin üstü denizden B.yatak yukarıda, arazinin sekisinden
+  // 0,1 m yukarıda (arazi.ts → KIYI_SEKISI).
+  const kiyi = kiyiYonu(DUZLUKLER[2].z);
+  const aci = yoneAci(kiyi.kuzey[0], kiyi.kuzey[1]);
+  const yer = yerlestir(2, x0, (zUst + z1) / 2, aci, B.yatak - DUZLUKLER[2].y!);
   return { no: 7, par: 4, zorluk: 'zor', dunya, parcalar, baslangic: [0, R, 0], ...yer, kamera: [1.8, 7.5, 7.5], bakis: [-1.5, 0, -2.6] };
 }
 

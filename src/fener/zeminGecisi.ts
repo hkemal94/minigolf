@@ -1,7 +1,7 @@
 import { BufferGeometry, Color, Float32BufferAttribute, MeshStandardMaterial, Uint32BufferAttribute, Vector2, Vector3 } from 'three';
 import { GORUNUS } from '../oyun/ayarlar';
 import type { Dokular } from '../oyun/dokular';
-import { DENEME as ARAZI, DUZLUKLER, kiyidanUzaklik, puruz, yukseklik, type Yuzey } from './arazi';
+import { DENEME as ARAZI, DUZLUKLER, kiyiSekisiAlani, kiyidanUzaklik, puruz, yukseklik, type Yuzey } from './arazi';
 import { TASLAK_DELIKLER, dunyaya } from './deliklerTaslak';
 
 // FENER · GEÇİŞLİ ZEMİN VE YUMUŞAK RAKIM (9 Aralık 2026). İlk önce ?zemin=gecis adresiyle denendi (#67); Kemal 9 Aralık'ta onayladı
@@ -19,6 +19,9 @@ import { TASLAK_DELIKLER, dunyaya } from './deliklerTaslak';
 export const ZEMIN_GECIS = {
   // Arazinin ızgarası (m). Eski arazide 3 m idi; yumuşak eğim için her yerde 1,5 m. DENEME.
   aralik: 1.5,
+  // Kıyı sekilerinde (6 ve 7; arazi.ts → kiyiSekisiAlani) ızgara daha sık (m): 1,5 m'lik karede kıyı çizgisi pistin altına kayıyordu
+  // (9 Aralık 2026, mühendislik taraması). Sıklık o bölgenin satır ve sütunlarına uygulanır. DENEME.
+  kiyiAralik: 0.75,
   // Yumuşak rakım: ortalamanın yarıçapı (m), bir noktanın en çok yer değiştirmesi (m). DENEME.
   yumusakYaricap: 3,
   enCokKayma: 0.9,
@@ -120,7 +123,7 @@ export function gorunenYukseklik(x: number, z: number): number {
 }
 
 // ---------- Türlerin payları (her köşede) ----------
-// Bugünkü sınırlar (arazi.ts → yuzey) yumuşak eşiklerle: aynı yerde aynı tür ağır basar, sınır keskin değil.
+// Eski köşeli arazinin sınırları yumuşak eşiklerle: aynı yerde aynı tür ağır basar, sınır keskin değil.
 // Sıra: kuru ot, toprak, maki, kaya; ayrıca kıyı şeridi.
 function paylar(x: number, z: number, y: number, egim: number): [number, number, number, number, number] {
   const d = kiyidanUzaklik(x, z);
@@ -141,15 +144,27 @@ function paylar(x: number, z: number, y: number, egim: number): [number, number,
 }
 
 // ---------- Geometri: tek parça, köşeleri paylaşılan ızgara (pürüzsüz gölge) ----------
+// Izgaranın çizgileri: her yerde aralik, kıyı sekilerinin aralığında kiyiAralik.
+function cizgiler(bas: number, son: number, araliklar: [number, number][]): number[] {
+  const c = new Set<number>();
+  const n = Math.round((son - bas) / Z.aralik);
+  for (let i = 0; i <= n; i++) c.add(+(bas + i * Z.aralik).toFixed(4));
+  for (const [a0, a1] of araliklar) for (let v = Math.max(bas, a0); v <= Math.min(son, a1); v += Z.kiyiAralik) c.add(+v.toFixed(4));
+  return [...c].sort((p, q) => p - q);
+}
+
 export function gecisliAraziGeometrisi(): BufferGeometry {
   const D = ARAZI;
-  const a = Z.aralik;
-  const nx = Math.round((D.xMax - D.xMin) / a);
-  const nz = Math.round((D.zMax - D.zMin) / a);
-  const sx = nx + 1;
-  const h = new Float32Array(sx * (nz + 1));
-  for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) h[i * (nz + 1) + j] = gorunenYukseklik(D.xMin + i * a, D.zMin + j * a);
+  const alanlar = kiyiSekisiAlani();
+  const xs = cizgiler(D.xMin, D.xMax, alanlar.map((k) => [k[0], k[1]]));
+  const zs = cizgiler(D.zMin, D.zMax, alanlar.map((k) => [k[2], k[3]]));
+  const nx = xs.length - 1;
+  const nz = zs.length - 1;
+  const h = new Float32Array((nx + 1) * (nz + 1));
+  for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) h[i * (nz + 1) + j] = gorunenYukseklik(xs[i], zs[j]);
   const H = (i: number, j: number) => h[Math.min(nx, Math.max(0, i)) * (nz + 1) + Math.min(nz, Math.max(0, j))];
+  const X = (i: number) => xs[Math.min(nx, Math.max(0, i))];
+  const Zc = (j: number) => zs[Math.min(nz, Math.max(0, j))];
   const konum: number[] = [];
   const uv: number[] = [];
   const payA: number[] = [];
@@ -157,10 +172,10 @@ export function gecisliAraziGeometrisi(): BufferGeometry {
   const dokuBoyu = GORUNUS.dokuBoyu.kuruot;
   for (let i = 0; i <= nx; i++) {
     for (let j = 0; j <= nz; j++) {
-      const x = D.xMin + i * a;
-      const z = D.zMin + j * a;
+      const x = xs[i];
+      const z = zs[j];
       const y = H(i, j);
-      const egim = Math.hypot(H(i + 1, j) - H(i - 1, j), H(i, j + 1) - H(i, j - 1)) / (2 * a);
+      const egim = Math.hypot((H(i + 1, j) - H(i - 1, j)) / (X(i + 1) - X(i - 1) || 1), (H(i, j + 1) - H(i, j - 1)) / (Zc(j + 1) - Zc(j - 1) || 1));
       const [k, t, m, ky, ki] = paylar(x, z, y, egim);
       konum.push(x, y, z);
       uv.push(x / dokuBoyu, z / dokuBoyu);

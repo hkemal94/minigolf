@@ -562,7 +562,7 @@ tepeye bir patika da var (çizildi, adı yazılmadı). Yarın, kıyı kayalığ�
 | Yar | kıyıdan ilk 7 m'de ≈ 20 m dik kaya |
 | Yamaç | kıyıdan 9 ile 175 m arası; ortalama eğim ≈ %50 |
 | Burnun ucu | kıyı çizgisinden denize ≈ 24 m çıkıntı (öneri) |
-| Kıyı kayalığının sekisi | denizden 3 m yukarıda, yarıçap 12 m |
+| Kıyı kayalığının sekisi | ~~denizden 3 m yukarıda, yarıçap 12 m~~ 9 Aralık 2026: kıyı çizgisinin üstünde dar kaya sekisi (denizden 0,3 m; kara yanında 2,2 m düz, sonra yar); 7. delik burada. 6. delik de yarın kenarında (seki denizden 4 m). `arazi.ts` → `KIYI_SEKISI` |
 | Taş setler | iki set, yarıçap 9 m; denize bakan kenarında alçak kuru taş duvar (≈ 1,4 m) |
 | Sahil Yolu | 6 m genişlik (yalnız görünüş) |
 | Pistler (kaba çizgi) | 5–14 m (gerçek pistler 6,25 ve 12 m, 4.8); yamaçtaki pistlerin yeri arazinin eğiminden dik (4: ≈ 9 m iniş, 8: ≈ 7 m çıkış); delik yapılırken pist yerinde düzlenir |
@@ -717,10 +717,10 @@ kuruldu; Kemal (b) ya da (c) derse kaya dili ya da uzun yol çıkar.
 
 | Delik | Ne var (öneri) | Ölçü (DENEME) | Par · zorluk (DENEME) | Hesapla denenen (oyunun fiziğiyle) |
 |---|---|---|---|---|
-| 7 · kıyı kayalığı | kaya pist kıyı boyunca kuzeye: sağı kara (kenarlı), solu girinti (kenarsız); kolun ucunda sola dönen bant denize uzanan sekiye çıkar, delik sekide. Uzun yol: kolun ucuna gidip banttan sekiye (kuzeydeki kenar korur). Kısa yol: kolun ortasından girintinin ağzındaki dar kaya dilinin üstünden sekiye (iki yanı su). Pistten düşen top suya: dışarı (+1, son yerine) | kol 9,06 × 0,9 m; bant 2 × 0,9 m; seki 2 × 3,55 m; kaya dili 0,28 m eninde, ≈ 2,6 m; pist sekinin düzlüğünden 0,4 m yüksek kaya yatak | 4 · zor | 9000 ilk vuruşta hiçbiri girmez; 5855'i suya düşer (her yön sayıldı). Uzun yol: kolun yönündeki vuruşların 191'i kolun ucunda durur, oradan 311 vuruş sekiye, 3'ü deliğe gider. Kısa yol: arka kenardan sekip dilin üstünden sekiye çıkan ilk vuruş var, ikinci vuruşta delik |
+| 7 · kıyı kayalığı | kaya pist kıyı boyunca kuzeye: sağı kara (kenarlı), solu girinti (kenarsız); kolun ucunda sola dönen bant denize uzanan sekiye çıkar, delik sekide. Uzun yol: kolun ucuna gidip banttan sekiye (kuzeydeki kenar korur). Kısa yol: kolun ortasından girintinin ağzındaki dar ~~kaya dilinin~~ tahta köprünün (9 Aralık 2026, Kemal) üstünden sekiye (iki yanı su, korkuluksuz). Pistten düşen top suya: dışarı (+1, son yerine) | kol 9,06 × 0,9 m; bant 2 × 0,9 m; seki 2 × 3,55 m; köprü 0,28 m eninde, ≈ 2,9 m (iki ucu kola ve sekiye 0,15 m oturur); pistin üstü denizden 0,4 m yukarıda | 4 · zor | 9000 ilk vuruşta hiçbiri girmez; 5855'i suya düşer (her yön sayıldı). Uzun yol: kolun yönündeki vuruşların 191'i kolun ucunda durur, oradan 311 vuruş sekiye, 3'ü deliğe gider. Kısa yol: arka kenardan sekip dilin üstünden sekiye çıkan ilk vuruş var, ikinci vuruşta delik |
 | 10 · avlunun dışındaki kayalar | geniş toprak pist avlunun batı duvarının dışında kuzeye, üstte sağa kıvrım; yolun ortasında iki kaya, aralarında dar kapı (18'in geçidinin sabit eşi); sağdaki kayanın yanında yan geçit, ardında kuru ot cebi (topu yavaşlatır). Eğim yok | ≈ 11,5 m (düz 6,5 m, kıvrım 28,5° sağa, 5 m), en 2 m; kapı 0,44 m; yan geçit 0,56 m; kayalar 0,5 m yüksek, 0,9 m derin; kuru ot cebi 0,56 × 1,2 m | 3 · orta | 9000 ilk vuruşta 26'sı girer; 4'ü dışarı (çok güçlü top deliğin ağzından sekip uçtaki kenarı aşıyor; 3 ve 12'deki gibi) |
 
-*Yer:* 7 Adım 0'daki kıyı kayalığının sekisinde (`DUZLUKLER[2]`, denizden 3 m), kıyı boyunca; sekinin batı ucu kıyı çizgisinden ≈ 1–2 m içeride.
+*Yer (9 Aralık 2026'dan beri):* gerçek kıyıda; kolun deniz kenarı kıyı çizgisinin üstünde, batısı (girinti, bant, seki) sahnenin denizi; aşağıdaki eski yer anlatımı geçmiştir. *Eski yer:* 7 Adım 0'daki kıyı kayalığının sekisinde (`DUZLUKLER[2]`, denizden 3 m), kıyı boyunca; sekinin batı ucu kıyı çizgisinden ≈ 1–2 m içeride.
 Arazinin ızgarası (3 m) 2 m'lik girintiyi oyamadığı için pist sekiden 0,4 m yüksek kaya yatak, aradaki girinti ve dış yanlar sekinin üstünde
 sığ su olarak çizildi (yalnız görünüş; fizikte su yok, düşen top dışarı). 10 avlunun düzlüğünde; avlunun batı duvarının dış yüzü modelden kulenin
 ekseninden 11,03 m batıda, pist duvardan 2,5–3,6 m açıkta (modelin duvar dibindeki kayaları pistle duvarın arasında kalır). Arazi değişmedi.
@@ -2361,6 +2361,18 @@ kamera ve güç PR'ında geliyor.
 - Delik arası kamera süzülmesi.
 - ~~Dokunmatik titreşim (Kemal'e sorulacak).~~ **Karar (Kemal, 19 Kasım):** evet; seslerle birlikte, sonra (5.1).
 - Yüzeye göre sesler (sesler sonra).
+
+**Mühendislik taraması ve kıyı düzeltmesi (9 Aralık 2026; öneri, `ajans/muhendislik-taramasi`; Kemal onaylamadı).** Kemal oynadı: nesneler havada,
+duvarlar titriyor, "su kenarı" deliklerinde su yok. Tablo ve ölçüm: `plan/muhendislik-taramasi-09-12.md`.
+- **Fener 7:** delik gerçek kıyıya taşındı (eskiden iç taraftaki bir düzlükte, ince mor bir "su" levhasıyla). Kolun deniz kenarı kıyı çizgisinde,
+  girinti, bant ve sekinin çevresi sahnenin kendi denizi; kayanın suya değdiği yerde ince köpük. Kısa yol tahta köprü (Kemal); köprünün zemini
+  `tahta` (yavaşlaması çim kadar, sesi tahta; `zeminler.ts`'e yeni satır, öbür değerler aynı). Kroki güncellendi (eski hâli `galeri/eski/fener-7-kaya-dili/`).
+  Pistin ölçüsü, par, delik yeri ve fizik aynı (pistin yerel ölçüleri değişmedi; yalnız dünyadaki yeri ve yönü).
+- **Fener 6:** "Burnun ucu: yarın kenarı" iç taraftaki bir düzlükteydi (kıyıdan ≈ 14 m, deniz görünmüyordu). Krokideki gibi pistin deniz kenarından
+  0,45 m sonra yar iner, altı deniz (seki denizden 4 m; DENEME). Pist, par, fizik aynı.
+- **Duvar boyunca kayma (fizik, iki tur):** kavisli duvarlar kısa düz parçalardan kurulu; boyunca kayan top her parçada yeniden sekiyordu (titreme).
+  Aynı yöne bakan duvara az önce değmiş topun sığ açılı değmesi artık sekme değil kayma (`ayarlar.ts` → `kaymaSuresi`, `kaymaBenzerlik`, `kaymaOrani`; DENEME).
+- **Fener'in bitki ve kayaları:** eğimde ortadaki yüksekliğe konduğu için yokuş aşağı yanı havadaydı; artık tabanının çevresindeki en alçak yere oturur.
 
 ## 7. Açık sorular
 

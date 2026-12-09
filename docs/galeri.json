@@ -1069,10 +1069,28 @@
       "bolum": "fener",
       "grup": "Fener Turu planı: kalan 12 delik (8 Aralık; kuşbakışı kroki, öneri)",
       "baslik": "Fener Turu planı · Delik 7 (taslak)",
-      "tarih": "2026-12-08",
+      "tarih": "2026-12-09",
       "durum": "taslak",
       "yol": "docs/galeri/fener-plan/delik-07.svg",
-      "not": "Kuşbakışı kroki; ölçü, par (4), zorluk (zor) DENEME. Ad yok. Tek bayrak deliğin içinde. Kıyı kayalığı: kısa yol (kaya dili) ya da uzun yol; deniz yanı kenarsız."
+      "not": "Kuşbakışı kroki; ölçü, par (4), zorluk (zor) DENEME. Ad yok. Tek bayrak deliğin içinde. Kıyı kayalığı: kısa yol (tahta köprü; 9 Aralık, Kemal: eskiden kaya dili) ya da uzun yol; deniz yanı kenarsız."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Mühendislik taraması (9 Aralık): kroki, önce, sonra",
+      "baslik": "Karşılaştırma panosu · Fener 7 ve 6 (kroki | önce | sonra)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/muhendislik-taramasi/karsilastirma-panosu.jpg",
+      "not": "Telefon boyu (390 × 844). 7 gerçek kıyıda, kısa yol tahta köprü; 6 yarın kenarında. Ölçü, par, zorluk DENEME."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Mühendislik taraması (9 Aralık): kroki, önce, sonra",
+      "baslik": "Fener 7 · üstten (sonra)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/muhendislik-taramasi/fener-07-sonra-ustten.jpg",
+      "not": "Kuşbakışı: solda ve girintide deniz, sağda kara; krokiyle aynı açıdan karşılaştırma için."
     },
     {
       "bolum": "fener",
@@ -2700,6 +2718,15 @@
       "durum": "taslak",
       "pr": 6,
       "yol": "docs/plan/ornek-delik-14.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Fener 7 · kısa yol kaya diliyken (8 Aralık)",
+      "baslik": "Fener Turu planı · Delik 7 · kaya dili (eski)",
+      "tarih": "2026-12-08",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/fener-7-kaya-dili/delik-07.svg",
+      "not": "9 Aralık'ta kısa yol tahta köprüye çevrildi (Kemal: \"böyle bir toprak şekli yok\")."
     },
     {
       "bolum": "eski",

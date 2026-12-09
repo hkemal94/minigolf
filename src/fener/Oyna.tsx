@@ -85,8 +85,9 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
     // 4 · Zeytin: gövde ve taç (önizlemedeki zeytinlerin renkleri; taç yalnız görünüş).
     const govde = new MeshStandardMaterial({ color: BITKI_RENGI.govde, flatShading: !GD.yeni, roughness: 1 });
     const tac = new MeshStandardMaterial({ color: BITKI_RENGI.tac, flatShading: !GD.yeni, roughness: 1 });
-    // 7 · Girintideki su: önizlemedeki denizin rengi (lacivertin açık tonu, kremle biraz açılmış); yalnız görünüş.
-    const su = new MeshStandardMaterial({ color: new Color(renk.lacivertAcik).lerp(new Color(renk.krem), 0.1), roughness: 0.55, metalness: 0.05, transparent: true, opacity: 0.94 });
+    // 7 · Tahta köprü (kalaslar, ayaklar) ve suyun kayaya değdiği yerdeki köpük (yalnız görünüş; 9 Aralık 2026).
+    const tahta = dokuluMalzeme(dokular, 'ahsap', new Color('#8A6A48'), 0.85);
+    const kopuk = new MeshStandardMaterial({ color: renk.krem, roughness: 0.9 });
     const malzemeler = new Map<Gorunus, Material>();
     for (const [g, t] of Object.entries(GORUNUS_DOKUSU)) malzemeler.set(g as Gorunus, dokuluMalzeme(dokular, t.doku, new Color(t.renk), 0.95));
     return TASLAK_DELIKLER.map((d) => {
@@ -94,10 +95,32 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
       for (const p of d.parcalar) {
         if (p.gorunus === 'gizli') continue;
         if (p.gorunus === 'bordur') parcalar.push(kutuMesh(p, kiremit));
-        else if (p.gorunus === 'su') {
-          const m = kutuMesh(p, su);
+        else if (p.gorunus === 'kopuk') {
+          const m = kutuMesh(p, kopuk);
           m.castShadow = false;
+          m.receiveShadow = false;
           parcalar.push(m);
+        } else if (p.gorunus === 'tahta') {
+          const k = p.kutu;
+          if (p.yalnizCizim || k.silindir) parcalar.push(kutuMesh(p, tahta));
+          else {
+            // Köprünün yüzü enine kalaslar: fizikteki tek kutunun üstü (aralar 1 cm; top için yüz kesintisiz).
+            const kalas = 0.14;
+            const sayi = Math.max(1, Math.round((k.hz * 2) / kalas));
+            const adim = (k.hz * 2) / sayi;
+            const ux = -k.sin;
+            const uz = k.cos;
+            for (let i = 0; i < sayi; i++) {
+              const t = -k.hz + adim * (i + 0.5);
+              const m: Mesh = new Mesh(new BoxGeometry(k.hx * 2, k.y1 - k.y0, adim - 0.01), tahta);
+              m.position.set(k.cx + ux * t, (k.y0 + k.y1) / 2, k.cz + uz * t);
+              m.rotation.set(0, -Math.atan2(k.sin, k.cos), 0);
+              m.castShadow = true;
+              m.receiveShadow = true;
+              m.updateMatrix();
+              parcalar.push(m);
+            }
+          }
         }
         else if (p.gorunus === 'maki') {
           // Maki öbeği: fizikteki silindirin üstüne yuvarlak, köşeli (low-poly) bir çalı.
