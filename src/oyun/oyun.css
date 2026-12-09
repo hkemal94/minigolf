@@ -186,3 +186,31 @@
 
 /* Geri al düğmesindeki ceza (Kemal, 5 Aralık gece: geri al +1) */
 .oy-geri-al-ceza { margin-left: 2px; padding: 1px 6px; border-radius: 999px; background: var(--kiremit, #F26B6F); color: var(--krem); font-size: 10px; font-weight: 700; line-height: 1.4; }
+
+/* ---- DURAKLAT EKRANI (Kemal, 9 Aralık 2026; src/oyun/Duraklat.tsx). Oyunun üstünde tam ekran, ana menünün dili. ---- */
+.oy-duraklat { position: absolute; inset: 0; z-index: 30; height: auto; }
+/* Ana sayfası: oyun arkada soluk görünür, ortada kompakt kart (ekrana yayılmaz). */
+.oy-duraklat.oy-duraklat-perde { background: rgba(243, 239, 232, 0.78); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); justify-content: center; }
+.oy-duraklat .oy-duraklat-cerceve { flex: none; justify-content: center; align-items: center; gap: 12px; background: var(--krem); padding: 18px 16px 14px; box-shadow: 0 8px 30px rgba(14, 28, 79, 0.25); }
+.oy-duraklat-bas { display: grid; place-items: center; margin-bottom: 2px; }
+.oy-duraklat-kurdele { width: 230px; }
+.oy-duraklat-bilgi { font-size: 13px; font-weight: 600; text-align: center; }
+.oy-duraklat-dugmeler { width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 10px; }
+.oy-duraklat-dugmeler .hap { gap: 9px; }
+.oy-duraklat-devam { min-height: 52px; font-size: 17px; }
+.oy-duraklat-soru { width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 8px; text-align: center; padding: 14px; border: 1.5px solid var(--lacivert); border-radius: 16px; }
+.oy-duraklat-soru b { font-size: 15px; }
+.oy-duraklat-soru small { font-size: 11.5px; opacity: 0.8; }
+.oy-duraklat-satir { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.oy-duraklat-not { font-size: 10.5px; opacity: 0.6; text-align: center; }
+.oy-duraklat .mn-ayar-alan { width: 100%; }
+
+/* ---- VURUŞ SINIRI (Kemal, 9 Aralık 2026; KURAL.vurusSiniri DENEME): sakin not ve skor kartındaki işaret ---- */
+.oy-sinir-not { font-size: 11.5px; opacity: 0.85; }
+.oy-sinir-isaret { display: inline-block; margin-left: 3px; padding: 0 4px; border: 1px solid var(--lacivert); border-radius: 999px; font-size: 7.5px; font-weight: 600; line-height: 1.5; letter-spacing: 0.04em; vertical-align: middle; text-transform: uppercase; }
+.oy-sinir-aciklama { font-size: 10px; opacity: 0.8; text-align: left; }
+
+/* ---- RENK KÖRLÜĞÜ MODU (Kemal, 9 Aralık 2026; ayarlar.ts → RENK_KORLUGU). Kiremit her yerde turuncuya döner; uyarı kutusu
+   mavi zemin, krem yazı. 3B sahne aynı renkleri kendi okur (Sahne.tsx). ---- */
+:root[data-renk='rk'] .oy-bildirim { background: #0072b2; color: var(--krem); }
+:root[data-renk='rk'] .oy-renk[data-renk='kiremit'] { background: #e69f00 !important; }

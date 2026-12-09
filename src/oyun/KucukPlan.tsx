@@ -63,11 +63,11 @@ export function KucukPlan({ delik, topRef }: { delik: OyunDeligi; topRef: RefObj
         <polygon key={`k${i}`} points={`${n(k.x0, k.z0)} ${n(k.x1, k.z0)} ${n(k.x1, k.z1)} ${n(k.x0, k.z1)}`} fill={renk.lacivert} fillOpacity="0.35" />
       ))}
       {delik.bordurler.map((b, i) => (
-        <polyline key={`b${i}`} points={b.noktalar.map(([x, z]) => n(x, z)).join(' ')} fill="none" stroke={renk.kiremit} strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
+        <polyline key={`b${i}`} points={b.noktalar.map(([x, z]) => n(x, z)).join(' ')} fill="none" style={{ stroke: 'var(--kiremit)' }} strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
       ))}
       <circle cx={bx} cy={by} r="2.6" fill="none" stroke={renk.lacivert} strokeWidth="1" />
       <circle cx={cx} cy={cy} r="3" fill={renk.lacivert} />
-      <circle ref={topRef} cx={bx} cy={by} r="2.4" fill="#FFFFFF" stroke={renk.kiremit} strokeWidth="1.2" />
+      <circle ref={topRef} cx={bx} cy={by} r="2.4" fill="#FFFFFF" style={{ stroke: 'var(--kiremit)' }} strokeWidth="1.2" />
     </svg>
   );
 }

@@ -7,6 +7,8 @@ import { yarimTurSil, yarimTurYaz, type YarimTur } from './kayit';
 import { oyunDeligi } from './dunya';
 import { AyarSecenekleri } from './AyarSecenekleri';
 import { halkaOku, halkaYaz, kolayOku, kolayYaz } from './oyuncuAyarlari';
+import { renkKorluguOku } from './gorunum';
+import { Duraklat, type DuraklatGorunumu } from './Duraklat';
 import { vur, yeniTop } from './fizik';
 import { deligeGirdi, efekt } from '../ses/ses';
 import { useOrtamSesi } from '../ses/ortam';
@@ -103,10 +105,27 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
   const [kolay, setKolay] = useState(kolayOku);
   const [halkaRengi, setHalkaRengi] = useState(halkaOku);
   const [ayarAcik, setAyarAcik] = useState(false);
-  // Telefonun geri tuşu (Kemal, 8 Aralık 2026): delikte ana ekrana döner (tur kaydı kendiliğinden yazılı, ceza yok);
-  // küçük ayar menüsü açıksa önce o kapanır. Oynanışa dokunmaz.
-  useGeriTusu(anaEkran);
-  useGeriTusu(() => setAyarAcik(false), ayarAcik);
+  const [renkKorlugu, setRenkKorlugu] = useState(renkKorluguOku);
+  // Vuruş sınırına gelip biten delikler (Kemal, 9 Aralık 2026; KURAL.vurusSiniri DENEME): skor kartında işaret.
+  const [sinirda, setSinirda] = useState<boolean[]>(() => (acilis?.sinirda ? [...acilis.sinirda] : OYUN_SIRASI.map(() => false)));
+  // Duraklat ekranı (Kemal, 9 Aralık 2026: "ayrı ekran olsun"; src/oyun/Duraklat.tsx). null: kapalı.
+  const [duraklat, setDuraklat] = useState<DuraklatGorunumu | null>(null);
+  // Duraklattaki Ayarlar oyuncu ayarlarını telefona yazar; çıkınca oyun yeniden okur (kolay mod, halka rengi, renk körlüğü).
+  const duraklatGit = (g: DuraklatGorunumu | null) => {
+    if (duraklat === 'ayarlar' && g !== 'ayarlar') {
+      setKolay(kolayOku());
+      setHalkaRengi(halkaOku());
+      setRenkKorlugu(renkKorluguOku());
+    }
+    setDuraklat(g);
+  };
+  // Telefonun geri tuşu (Kemal, 8 Aralık 2026; 9 Aralık 2026'dan beri): delikte duraklat ekranını açar (oyunu kapatmaz);
+  // küçük ayar menüsü açıksa önce o kapanır. Duraklattaki geri tuşu Duraklat.tsx'te.
+  useGeriTusu(() => {
+    nisanBirak();
+    setDuraklat('ana');
+  }, duraklat === null);
+  useGeriTusu(() => setAyarAcik(false), ayarAcik && duraklat === null);
   // Ortam sesi (8 Aralık 2026; src/ses/ortam.ts): delik yüklenince yumuşakça girer, tur boyunca sürer, ana ekrana dönünce susar.
   useOrtamSesi(yuklendi && turKimlik === 'stadyum' ? 'stadyum' : null);
 
@@ -127,6 +146,8 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
   }, [no, tekrar]);
   durum.kolay = kolay;
   durum.halkaRengi = halkaRengi;
+  durum.renkKorlugu = renkKorlugu;
+  durum.duraklat = duraklat !== null;
   useEffect(() => kolayYaz(kolay), [kolay]);
   useEffect(() => halkaYaz(halkaRengi), [halkaRengi]);
 
@@ -169,6 +190,10 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
         hedefAci: durum.hedefAci,
         kolay: durum.kolay,
         halkaRengi: durum.halkaRengi,
+        renkKorlugu: durum.renkKorlugu,
+        duraklat,
+        sinirda,
+        sekmeYolu: durum.sekmeYolu,
         tahmin: durum.tahmin,
         tahminGorunur: durum.tahminGorunur,
         delikYonu: delikYonu(durum),
@@ -195,7 +220,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
     return () => {
       delete w.__minigolf;
     };
-  }, [durum, no, sira, asama, vuruslar, cezalar, yuklendi, mod, OYUN_SIRASI, geriAlinabilir]);
+  }, [durum, no, sira, asama, vuruslar, cezalar, yuklendi, mod, OYUN_SIRASI, geriAlinabilir, duraklat, sinirda]);
 
   // --- Sahnedeki olaylar
   const olay = useCallback(
@@ -256,8 +281,26 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
     const bitti = asama === 'kutlama' || asama === 'delikSonu';
     const t = durum.top;
     const top: [number, number, number] | null = bitti ? null : t.duruyor && !t.disarida ? [t.x, t.y, t.z] : durum.onceki;
-    yarimTurYaz({ surum: 1, turKimlik, delikler: OYUN_SIRASI, sira: bitti ? sira + 1 : sira, vuruslar, cezalar, top });
-  }, [kayitAcik, asama, sira, vuruslar, cezalar, durum, durusSayaci, turKimlik, OYUN_SIRASI]);
+    yarimTurYaz({ surum: 1, turKimlik, delikler: OYUN_SIRASI, sira: bitti ? sira + 1 : sira, vuruslar, cezalar, top, sinirda });
+  }, [kayitAcik, asama, sira, vuruslar, cezalar, durum, durusSayaci, turKimlik, OYUN_SIRASI, sinirda]);
+
+  // --- Vuruş sınırı (Karar: Kemal, 9 Aralık 2026; değeri DENEME: ayarlar.ts → KURAL.vurusSiniri). Sınıra gelince, son vuruştan
+  // sonra top durduğunda (delikte değilse) delik cezasız biter: skor = sınır (ceza vuruşları sınırı aşsa da), sakin bir
+  // "delik tamamlandı" kartı, oyun sürer. Skor kartında o delik işaretli.
+  useEffect(() => {
+    const sinir = KURAL.vurusSiniri;
+    if (sinir <= 0 || asama !== 'oyun' || durum.kilitli) return;
+    if (vuruslar[sira] < sinir || !durum.top.duruyor || durum.top.delikte) return;
+    durum.kilitli = true;
+    nisanBirak();
+    setGeriAlinabilir(false);
+    setDisari(false);
+    setGeriAlindi(false);
+    setVuruslar((v) => v.map((n, i) => (i === sira ? sinir : n)));
+    setSinirda((v) => v.map((b, i) => (i === sira ? true : b)));
+    setAsama('delikSonu');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [asama, vuruslar, sira, durum, durusSayaci]);
 
   // --- Her karede: uzaklık yazısı, deliği gösteren ok, küçük plandaki top
   const kare = useCallback((d: Durum) => {
@@ -461,6 +504,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
     temizle();
     setVuruslar((v) => v.map((s, i) => (i === sira ? 0 : s)));
     setCezalar((v) => v.map((s, i) => (i === sira ? 0 : s)));
+    setSinirda((v) => v.map((b, i) => (i === sira ? false : b)));
     setTekrar((n) => n + 1);
     setAsama('oyun');
   };
@@ -479,6 +523,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
     setTurPulu(null);
     setVuruslar(OYUN_SIRASI.map(() => 0));
     setCezalar(OYUN_SIRASI.map(() => 0));
+    setSinirda(OYUN_SIRASI.map(() => false));
     setSira(0);
     setTekrar((n) => n + 1);
     setAsama('oyun');
@@ -516,7 +561,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
           }}
         >
           <Suspense fallback={null}>
-            <OyunSahnesi key={`${no}-${tekrar}`} durum={durum} olay={olay} kare={kare} />
+            <OyunSahnesi key={`${no}-${tekrar}`} durum={durum} olay={olay} kare={kare} renkKorlugu={renkKorlugu} />
           </Suspense>
         </Canvas>
       </div>
@@ -525,8 +570,20 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
 
       {/* Üst bilgi: delik numarası, yer, vuruş, deliğe uzaklık */}
       <div className="oy-ust">
-        <button type="button" className="oy-ev" onClick={anaEkran} aria-label={m('oyna.anaEkran')} title={m('oyna.anaEkran')} data-deneme="ana-ekran">
-          <Simge ad="anaSayfa" boy={20} kalinlik={1.8} />
+        {/* Duraklat (Kemal, 9 Aralık 2026): eskiden doğrudan ana ekrana dönen düğme; şimdi duraklat ekranını açar. */}
+        <button
+          type="button"
+          className="oy-ev"
+          onClick={() => {
+            nisanBirak();
+            setAyarAcik(false);
+            setDuraklat('ana');
+          }}
+          aria-label={m('duraklat.ac')}
+          title={m('duraklat.ac')}
+          data-deneme="duraklat-ac"
+        >
+          <Simge ad="duraklat" boy={20} kalinlik={1.8} />
         </button>
         <div className="oy-kunye">
           <div className="oy-delik">
@@ -634,14 +691,30 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
         </div>
       )}
 
+      {duraklat !== null && (
+        <Duraklat
+          gorunum={duraklat}
+          git={duraklatGit}
+          tur={mod === 'tur'}
+          bilgi={m('duraklat.bilgi', no, vuruslar[sira], parDegeri(no))}
+          delikBastan={delikYeniden}
+          cik={anaEkran}
+        />
+      )}
+
       {asama === 'delikSonu' && (
         <div className="oy-perde">
           <div className="oy-kart cift-cerceve" data-deneme="delik-sonu">
-            <Kurdele className="oy-kurdele">{m('oyna.delikBitti', no)}</Kurdele>
+            <Kurdele className="oy-kurdele">{sinirda[sira] ? m('oyna.sinirBaslik', no) : m('oyna.delikBitti', no)}</Kurdele>
             <div className="oy-kart-sayi">{vuruslar[sira]}</div>
             <div className="oy-kart-alt">
               {m('oyna.vurus')} · <span data-deneme="delik-par">{m('oyna.par', parDegeri(no))}</span>
             </div>
+            {sinirda[sira] && (
+              <div className="oy-sinir-not" data-deneme="vurus-siniri">
+                {m('oyna.sinirNot', KURAL.vurusSiniri)}
+              </div>
+            )}
             <Yildizlar adet={yildizSayisi(no, vuruslar[sira])} />
             {mod === 'tur' ? (
               <button type="button" className="hap" onClick={sonraki} data-deneme="sonraki">
@@ -698,7 +771,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
                         <b>{m('oyna.delik', d)}</b>
                         {/* Rozetler: küçük simge, yalnız listede (pulun yerine geçmez) */}
                         <span className="oy-rozetler" data-deneme="rozetler">
-                          {rozetler(d, vuruslar[i], cezalar[i]).map((r) => (
+                          {(sinirda[i] ? [] : rozetler(d, vuruslar[i], cezalar[i])).map((r) => (
                             <RozetSimgesi key={r} tur={r} />
                           ))}
                         </span>
@@ -708,7 +781,15 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
                     <td className="oy-tablo-orta">
                       {parDegeri(d)}
                     </td>
-                    <td className="oy-tablo-orta oy-tablo-sayi">{vuruslar[i]}</td>
+                    <td className="oy-tablo-orta oy-tablo-sayi">
+                      {vuruslar[i]}
+                      {/* Vuruş sınırına gelip biten delik: küçük işaret (açıklaması tablonun altında) */}
+                      {sinirda[i] && (
+                        <span className="oy-sinir-isaret" title={m('oyna.sinirAciklama', KURAL.vurusSiniri)} data-deneme="sinir-isaret">
+                          {m('oyna.sinirIsaret')}
+                        </span>
+                      )}
+                    </td>
                     <td className="oy-tablo-sag">
                       <Yildizlar adet={yildizSayisi(d, vuruslar[i])} kucuk />
                     </td>
@@ -727,6 +808,11 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
                 </tr>
               </tbody>
             </table>
+            {sinirda.some(Boolean) && (
+              <div className="oy-sinir-aciklama" data-deneme="sinir-aciklama">
+                <span className="oy-sinir-isaret">{m('oyna.sinirIsaret')}</span> {m('oyna.sinirAciklama', KURAL.vurusSiniri)}
+              </div>
+            )}
             {/* Rozetlerin açıklaması: adlar Kemal'in (1 Aralık); simgeler deneme */}
             <div className="oy-rozet-aciklama" data-deneme="rozet-aciklama">
               <span>{m('oyna.rozet.baslik')}</span>

@@ -37,6 +37,12 @@ export const FIZIK = {
   delikTabanSekme: 0.15,
   // DENEME · Duvara sürtünme (çarpma anında yana kayışı keser); kaynağı yok.
   duvarSurtunme: 0.12,
+  // Karar (Kemal, 9 Aralık 2026): tribünde tam güçte vurulan top koltukların üstünden aşabilsin. Koltuğa (oturak ya da
+  // sırtlık) bu hızdan (m/s) hızlı çarpan top koltuğun üstünden sıçrar; yavaş top eskisi gibi seker. Eşik DENEME:
+  // 7,8 m/s; güç çubuğunun yaklaşık %95 ve üstü (hız = 8,5 × güç^1,5), yani tam güçte. Sıçrayan top yatay hızının
+  // koltukAsmaKalan kadarını korur (DENEME). Yalnız Stadyum'un koltukları (7 ve 8. delik); başka engel aşılmaz.
+  koltukAsmaHizi: 7.8, // DENEME
+  koltukAsmaKalan: 0.8, // DENEME
   // Bundan yavaş çarpmada top sekmez (titreme olmasın); m/s.
   sekmeEsigi: 0.25,
   // Bir vuruş en çok bu kadar sürer (saniye); top bir yerde sıkışıp titrerse oyun kilitlenmesin diye durdurulur.
@@ -70,6 +76,11 @@ export const VURUS = {
   // DENEME · Nişan okunun boyu (m): en az ve en çok güçte.
   okEnAz: 0.25,
   okEnCok: 1.4,
+  // Karar (Kemal, 9 Aralık 2026): nişan oku sekmeyi yalnız kolay modda gösterir. Kolay modda çekerken topun yolu noktalarla
+  // çizilir: ilk sekmeye kadar, sekmeden sonra bu kadar (m) daha. Normal modda ok düz kalır. Değerler DENEME.
+  sekmeSonrasi: 0.8, // DENEME
+  sekmeNoktaAraligi: 0.12, // DENEME · iki nokta arası (m)
+  sekmeNoktaSayisi: 48, // en çok bu kadar nokta (telefonda ucuz)
 } as const;
 
 // --- Kamera (eğik yukarıdan, izometrik; topu izler). 19 Kasım (Kemal): topun çevresinde tam tur, yukarı aşağı
@@ -136,6 +147,16 @@ export const OYUNCU = {
   halkaRengi: 'krem' as HalkaRengi,
 } as const;
 export const HALKA_RENKLERI = ['krem', 'lacivert', 'kiremit'] as const;
+
+// --- Renk körlüğü modu (Karar: Kemal, 9 Aralık 2026: "genel bir renk körlüğü modu da olsun"). Ayarlar → Görünüm'de anahtar,
+// kapalı başlar, telefonda hatırlanır (src/oyun/renkKorlugu.ts). Açıkken kırmızı-yeşil ayrımına dayanan yerler mavi-turuncu
+// palete geçer ve şekille de ayrılır. Renkler Okabe-Ito paletinden (renk körlüğüne uygun, yaygın kullanılan bilimsel palet;
+// kaynak: Okabe ve Ito, "Color Universal Design", 2008; bu oturumda sayfası açılmadı). Seçim DENEME: Kemal telefonda bakar.
+export const RENK_KORLUGU = {
+  turuncu: '#E69F00', // kiremidin yerine: bordür, bayrak, nişan oku, halka seçeneği
+  mavi: '#0072B2', // "dışarı" işaretleri (kolay moddaki tahmin halkası), uyarı kutusu
+  acikMavi: '#56B4E9',
+} as const;
 export type HalkaRengi = (typeof HALKA_RENKLERI)[number];
 
 // --- Kural
@@ -149,6 +170,10 @@ export const KURAL = {
   geriAlEk: 1,
   // Karar (Kemal, 5 Aralık 2026 gece): geri alınan delikte Tertemiz rozeti (cezasız) gelmez. false: gelir.
   geriAlTertemiziBozar: true as boolean,
+  // Karar (Kemal, 9 Aralık 2026): delik başına vuruş sınırı olsun; değeri Kemal denedikten sonra söyler. DENEME: 10 (tek yer).
+  // Sınıra gelince (son vuruştan sonra top durunca, delikte değilse) delik ceza olmadan biter, skor = sınır; oyun sürer.
+  // Ceza vuruşları (dışarı, geri al) sayıyı sınırın üstüne çıkarsa da skor sınırda kalır. Sınırı kaldırmak için 0 yazılır.
+  vurusSiniri: 10, // DENEME
 } as const;
 
 // --- Stadyum Turu cilası (5 Aralık 2026; Kemal: "Hepsi; son hâlinde bazı çıkaracağım şeyler olacak"). Her yeni davranış
