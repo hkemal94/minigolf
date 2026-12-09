@@ -359,6 +359,16 @@ karakteri, adı, yüzü yok.
   düşünce kısa bir kutlama (bayrak dalgalanır); par ve yıldız 3.3'te.
 - **Tur sonu:** 18 deliğin vuruşları; "kaybettin" yok.
 
+**Kamera ve görüş (Kemal, 9 Aralık 2026; öneri, `ajans/kamera-ve-gorus`; değerler DENEME, `ayarlar.ts` → `GORUS`):**
+- Top durduktan sonra, bir sonraki vuruştan önce kamera kendiliğinden ve yumuşakça topa döner. Stadyum'da kamera topu zaten
+  izler; oyuncu çok uzaklaştırdıysa (en az 120) ya da yere yatırdıysa (en az 38°) geri gelir. Fener'de kamera topa gelir, topa
+  uzaklığı 1,8–4,5 m'ye, yerden açısı en az 30°'ye getirilir; top tepe ya da binanın arkasındaysa açı 62°'ye kadar yükselir.
+  Oyuncu kamerayı eliyle oynatınca dönüş bırakılır; telefonda "hareketi azalt" açıksa dönüş anında olur.
+- Ekranda her an "Topa dön" düğmesi (vizör simgeli, yuvarlak, krem üstüne lacivert): kamera topa ve başlangıç bakışına döner
+  (Stadyum: başlangıç yakınlığı ve eğimi, yön aynı; Fener: deliğin başındaki uzaklık ve açı).
+- Engelin arkasındaki top: Stadyum'daki şeffaf pencere (6.4) Fener'de de var (arazi, duvarlar, fener, kaya, bitki); iki turda da
+  topun silüeti (beyaz daire, lacivert dış hat, en az 7 piksel) engelin önünde çizilir.
+
 **Vuruş göstergesi denemesi (Kemal, 9 Aralık 2026: ince kırmızı çizgi beğenilmedi; deneme, `ajans/vurus-gostergesi`; karar Kemal'in):**
 üç seçenek yalnız adresle açılır, varsayılan değişmedi: `?gosterge=1` kalın, güçle dolan ve renk değiştiren ok (yeşil → sarı → kiremit; arkada en
 çok güçteki boy soluk); `?gosterge=2` zeminde topun duracağı yer (halka) ve kısa kesik yön izi; `?gosterge=3` topun yanında dikey güç çubuğu ve
