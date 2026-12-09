@@ -10,7 +10,7 @@ import { halkaOku, halkaYaz, kolayOku, kolayYaz } from './oyuncuAyarlari';
 import { renkKorluguOku } from './gorunum';
 import { Duraklat, type DuraklatGorunumu } from './Duraklat';
 import { vur, yeniTop } from './fizik';
-import { deligeGirdi, efekt } from '../ses/ses';
+import { deligeGirdi, efekt, suyaDustu } from '../ses/ses';
 import { useOrtamSesi } from '../ses/ortam';
 import { vurusHizi } from './tahmin';
 import { KucukPlan, planNoktasi } from './KucukPlan';
@@ -114,7 +114,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
   const [halkaRengi, setHalkaRengi] = useState(halkaOku);
   const [ayarAcik, setAyarAcik] = useState(false);
   const [renkKorlugu, setRenkKorlugu] = useState(renkKorluguOku);
-  // Vuruş sınırına gelip biten delikler (Kemal, 9 Aralık 2026; KURAL.vurusSiniri DENEME): skor kartında işaret.
+  // Vuruş sınırına gelip biten delikler (Kemal, 9 Aralık 2026; KURAL.vurusSiniri 10, Kemal onayladı): skor kartında işaret.
   const [sinirda, setSinirda] = useState<boolean[]>(() => (acilis?.sinirda ? [...acilis.sinirda] : OYUN_SIRASI.map(() => false)));
   // Duraklat ekranı (Kemal, 9 Aralık 2026: "ayrı ekran olsun"; src/oyun/Duraklat.tsx). null: kapalı.
   const [duraklat, setDuraklat] = useState<DuraklatGorunumu | null>(null);
@@ -237,12 +237,15 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
         // Kısa kutlama (bayrak kalkar, dalgalanır); delik sonu kartı ondan sonra açılır.
         durum.kilitli = true;
         durum.kutlama = 0;
-        deligeGirdi(); // ses (dosya yoksa sessiz) ve deliğe giriş titreşimi (Kemal, 8 Aralık; src/ses/ses.ts); kutlamanın akışı aynı
+        // Ses (dosya yoksa sessiz) ve deliğe giriş titreşimi (Kemal, 8 Aralık; src/ses/ses.ts); par altında bittiyse başarı
+        // ezgisi de çalar (9 Aralık). Kutlamanın akışı aynı.
+        deligeGirdi(vuruslar[sira] < parDegeri(no));
         setAsama('kutlama');
       } else if (o === 'disari') {
         // Top dışarı çıktı (Kemal, 19 Kasım): son vuruşun yerine döner; vuruş sayıldı, üstüne KURAL.disariCeza ceza vuruşu.
         // Duran topu hareketli bir engel dışarı attıysa (vuruş değil) ceza yok; top yine son vuruşun yerine döner (DENEME).
         const itildi = durum.top.itildi;
+        if (durum.delik.dunya.suda?.(durum.top.x, durum.top.z)) suyaDustu(); // suya düşme sesi (14'teki birikinti)
         const [x, y, z] = durum.onceki;
         durum.top = yeniTop(x, y, z);
         durum.birikim = 0;
@@ -261,7 +264,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
         setDurusSayaci((n) => n + 1);
       }
     },
-    [durum, sira],
+    [durum, sira, no, vuruslar],
   );
   useEffect(() => {
     if (asama !== 'kutlama' || durum.kutlamaDur !== null) return;
@@ -294,7 +297,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
     yarimTurYaz({ surum: 1, turKimlik, delikler: OYUN_SIRASI, sira: bitti ? sira + 1 : sira, vuruslar, cezalar, top, sinirda });
   }, [kayitAcik, asama, sira, vuruslar, cezalar, durum, durusSayaci, turKimlik, OYUN_SIRASI, sinirda]);
 
-  // --- Vuruş sınırı (Karar: Kemal, 9 Aralık 2026; değeri DENEME: ayarlar.ts → KURAL.vurusSiniri). Sınıra gelince, son vuruştan
+  // --- Vuruş sınırı (Karar: Kemal, 9 Aralık 2026; değeri 10, Kemal onayladı: ayarlar.ts → KURAL.vurusSiniri). Sınıra gelince, son vuruştan
   // sonra top durduğunda (delikte değilse) delik cezasız biter: skor = sınır (ceza vuruşları sınırı aşsa da), sakin bir
   // "delik tamamlandı" kartı, oyun sürer. Skor kartında o delik işaretli.
   useEffect(() => {
@@ -458,7 +461,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
         durum.onceki = [t.x, t.y, t.z];
         durum.birikim = 0;
         vur(t, n.yonX, n.yonZ, vurusHizi(n.guc));
-        efekt('vurus'); // ses dosyası yoksa sessiz (src/ses/ses.ts); vuruşta titreşim yok (Kemal, 8 Aralık)
+        efekt('vurus'); // vuruş sesi (src/ses/ses.ts); vuruşta titreşim yok (Kemal, 8 Aralık)
         durum.vurusYapildi = true;
         setGeriAlinabilir(false);
         // Kamera top durana kadar topu izler.
@@ -532,6 +535,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
       setSira(sira + 1);
       setAsama('oyun');
     } else {
+      efekt('turSonu'); // tur sonu ezgisi (9 Aralık 2026)
       setAsama('turSonu');
     }
   };

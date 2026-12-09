@@ -20,6 +20,35 @@ duvarın arkası (önce / sonra); Stadyum 7'de tribünün arkası; Fener'in 18 d
 **Denenmedi:** gerçek telefonda (akıcılık, parmakla); Stadyum'un 18 deliği tek tek taranmadı (1 ve 7'ye bakıldı); oyun botları baştan sona koşmadı.
 **Kemal'den:** dönüşün hızı ve kameranın topa uzaklığı uygun mu (DENEME).
 
+## Oyun sesleri: efektler ve yuvarlanma (9 Aralık 2026; öneri, `ajans/oyun-sesleri`)
+
+Kemal'in 9 Aralık kararları (aday listesinden sonra). Belge 5.1.2.
+- **Delikte müzik yok;** ortam sesi ve efektler.
+- **Yuvarlanma sesi:** top yuvarlanırken zemine göre ses (taş sert ve parlak, çim boğuk ve kısık, kum hışırtılı; tahta hâli hazır, oyunda
+  tahta zemin yok). Hızlı top daha yüksek ve tiz, yavaşlayınca söner. Kemal'in seçtiği Freesound kaydı indirilemedi (giriş istiyor);
+  yerine OpenGameArt'tan CC0 bir yuvarlanma kaydı (qubodup) kullanıldı.
+- **Efektler:** vuruş, deliğe düşme, kenara çarpma (hıza göre), suya düşme (14'teki birikinti, Fener'de deniz), par altı başarı ezgisi, tur sonu ezgisi.
+  OpenGameArt ve Freesound (önizleme kaydı), hepsi CC0 (`docs/lisanslar.md`; Hakkında → Lisanslar ve emeği geçenler).
+- **Vuruş ve deliğe düşme** (Kemal'in PR'a cevabı): Freesound'un herkese açık önizleme kayıtlarından (CC0; lmbubec, Scottrex05).
+- **Menü tık:** kodla üretilen yumuşak "tahta blok" tıkı (dosya yok; DENEME), menü düğmelerinde; efekt ayarına uyar.
+- Ayarlar'daki Müzik anahtarı ve Fener taslak turundaki sesler kalır (Kemal).
+- **Vuruş sınırı 10** Kemal onayladı (DENEME işareti kalktı).
+**Denendi:** `npm run build` temiz; ses dosyalarının süre ve seviyesi ölçüldü. **Denenmedi:** hiçbir ses kulakla dinlenmedi; telefonda
+denenmedi; yuvarlanma sesinin hıza ve zemine göre değişimi ve kodla üretilen menü tıkı yalnız kodda. **Kemal'den:** telefonda dinleyip beğenmediğini söylemek.
+
+## Zemin geçiş denemesi (9 Aralık 2026; öneri, `ajans/zemin-gecis-denemesi`; 16 Aralık görünüm kararı için)
+
+Kemal Merkez Meydanı'nın resimli harita denemesinde zemini beğendi ("taş, toprak ve çimen kesik geometrik çizgilerle ayrılmıyor, geçişli").
+**Yalnız adresle:** `?gorunum=yeni&zemin=gecis` (`zemin=gecis` tek başına da açılır). Stadyum'da çim ile toprak, çimin açık ve koyu şeritleri
+gürültüyle titreyen yumuşak geçişle birleşir; üstünde çok saydam toprak ve yeşil lekeler, küçük ton farkı, toprakta serpiştirilmiş noktalar,
+ince kâğıt dokusu. Stadın çevresindeki tepeler ve setler köşesiz, yuvarlak (arka plan). Adres yoksa oyun aynı. **Yalnız görüntü:** topun
+yuvarlandığı yüzey değişmedi (fizik dosyalarına dokunulmadı); tribün basamakları ve deliklerin kenarı bu yüzden aynı kaldı. Belge 3.4 sonu;
+görüntüler `docs/galeri/zemin-gecis/` (6. delik, aynı kameradan önce ve sonra). **Denendi:** `npm run build` temiz; telefon boyunda (390 × 844)
+bilgisayarda görüntüler. **Denenmedi:** gerçek telefonda akıcılık (zemin boyası biraz daha ağır); Fener ve Merkez önizlemeleri (bu deneme
+yalnız Stadyum'da); oyun botları koşturulmadı. **Kemal'den (16 Aralık):** geçişli zemin olsun mu; tepelerin yumuşaklığı yeterli mi.
+**Sona kalan:** 11. delikteki kum halkası kodla çiziliyor, kenarı hâlâ keskin; basamakları ve set kenarlarını topun yuvarlandığı yerde de
+yumuşatmak fiziği değiştirir (ayrı karar).
+
 ## Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık 2026; öneri, `ajans/ayarlar-ve-erisilebilirlik`)
 
 Kemal'in 9 Aralık kararları (Onay bekleyenler, 29 soru; "hepsi şimdi"). Belge 5.8, 2. bölüm, 7. bölüm.
@@ -27,7 +56,7 @@ Kemal'in 9 Aralık kararları (Onay bekleyenler, 29 soru; "hepsi şimdi"). Belge
   geri tuşu delikte duraklatı açar; duraklatta geri önce alt sayfayı, sonra duraklatı kapatır.
 - **Renk körlüğü modu:** Ayarlar → Görünüm; açıkken kiremit yerine turuncu (bordür, bayrak, nişan oku, küçük plan, menüler), "dışarı"
   işareti mavi ve çarpı, uyarı kutusu mavi.
-- **Vuruş sınırı:** DENEME 10; sınıra gelince delik cezasız biter (skor = sınır), skor kartında "SINIR" işareti.
+- **Vuruş sınırı:** 10 (Kemal onayladı, 9 Aralık); sınıra gelince delik cezasız biter (skor = sınır), skor kartında "SINIR" işareti.
 - **Küçük ayarlar:** ses ilk açılışta orta (50), ortam %20 (DENEME); kolay modda nişan oku sekmeyi noktalarla gösterir; tribünde tam güçte top
   koltukların üstünden aşar (eşik DENEME).
 - **Yalnız belgede:** delik ağzındaki sekme düzeltmesi yalnız yeni turlarda (Stadyum ve Fener'e dokunulmadı); toprak hızı, testere zorluk,
@@ -36,8 +65,8 @@ Görüntüler `docs/ekranlar/ayar-*.png` (galeride "Oynanabilir prototip"). **De
 (390 × 844) duraklat, ayarlar, çıkış sorusu, geri tuşu sırası, renk körlüğü açık ve kapalı, kolay moddaki sekme noktaları, vuruş sınırı anı
 ve skor kartı açılıp bakıldı; koltuk aşma fizikle ölçüldü (tam güçte her yöne 180 vuruştan 7'de 77'si, 8'de 79'u aşıyor; %90 güçte hiçbiri).
 **Denenmedi:** gerçek telefonda; renk körlüğü modunun renk körü bir oyuncuyla denenmesi; oyun botları (`scripts/oyna-bot.mjs`,
-`delik-bot.mjs`) baştan sona koşturulmadı. **Kemal'den:** vuruş sınırının değeri; renk körlüğü paletinin uygunluğu.
-**Sona kalan:** Fener taslak turunda duraklat ve vuruş sınırı yok (ayrı küçük iş); seslerin CC0 aday listesi (ajans); veri sorumlusu ve emeği
+`delik-bot.mjs`) baştan sona koşturulmadı. **Kemal'den:** ~~vuruş sınırının değeri~~ (10, onaylandı); renk körlüğü paletinin uygunluğu.
+**Sona kalan:** Fener taslak turunda duraklat ve vuruş sınırı yok (ayrı küçük iş); ~~seslerin CC0 aday listesi (ajans)~~ (geldi, yukarıda); veri sorumlusu ve emeği
 geçenler DK Lite'ın cevabını bekliyor; KKM'deki oyun bağlantısının düzeltilmesi (KKM işi); yeni turlarda delik ağzı sekmesi.
 
 

@@ -168,6 +168,7 @@ function delik6(): TaslakDelik {
     topYaricap: R,
     // Pistin deniz yanından düşen top denize gider: pistin altına inince dışarı.
     icerde: (x, y, z) => y > -0.25 && z < z1 + 0.5 && z > z0 - 0.5 && x < x1 + 0.5 && x > x0 - 0.4,
+    suda: (x) => x < x0, // deniz yanından düşen top suya (suya düşme sesi, 9 Aralık 2026)
     pistte: (x, y, z) => y > -0.05 && x >= x0 - R && x <= x1 + R && z >= z0 && z <= z1,
   };
   const aci = yoneAci(-4, -11); // haritadaki kaba çizgiyle aynı doğrultu (güneyden kuzeye, kıyı boyunca)
@@ -938,6 +939,7 @@ function delik7(): TaslakDelik {
     topYaricap: R,
     // Pistten düşen top suya iner: pistin altına inince dışarı (6'daki gibi).
     icerde: (x, y, z) => y > -0.25 && x > sekiSol - 0.6 && x < x1 + 0.5 && z > zUst - 0.5 && z < z1 + 0.5,
+    suda: (x) => x < x1, // kara yanı kenarlı; öbür yanlardan düşen top suya (suya düşme sesi, 9 Aralık 2026)
     pistte: (x, y, z) => y > -0.05 && pistUstu(x, z),
   };
   const aci = yoneAci(-3, -10); // kıyı boyunca kuzeye (biraz batıya); sol yan deniz

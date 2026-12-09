@@ -316,7 +316,7 @@ karakteri, adı, yüzü yok.
 - Yardımcılar: **nişan çizgisi**, **geri al vuruş**, **kaldığı yerden devam**. Geri al ve kaldığı yerden devam oyunda (5 Aralık;
   öneri, 6.4 "Stadyum cilası").
 - ~~Delik başına vuruş sınırı: sonra; web denemesinden sonra Kemal karar verir.~~ **Karar (Kemal, 9 Aralık 2026):** vuruş sınırı
-  **olsun**; değeri Kemal denedikten sonra söyler, şimdilik **DENEME 10** (tek yer: `src/oyun/ayarlar.ts` → `KURAL.vurusSiniri`).
+  **olsun**; değeri **10** (Kemal onayladı, 9 Aralık 2026; tek yer: `src/oyun/ayarlar.ts` → `KURAL.vurusSiniri`).
   Sınıra gelince delik ceza olmadan biter, skor = sınır, oyun sürer (5.8).
 
 **Karar (Kemal, 19 Kasım):**
@@ -827,6 +827,20 @@ verecek): oyun fazla pikselli ve köşeli; Fener'de yerin altı görünüyor; to
 - *Telefon yükü* (bilgisayarda, telefon boyunda; bir karede çizim çağrısı ve üçgen, gölge geçişi dahil): Fener 7 başlangıç 127 çağrı, ≈ 98 bin →
   ≈ 160 bin üçgen; Fener genel 290 çağrı, ≈ 131 bin → ≈ 195 bin üçgen; Stadyum 5 değişmedi. Gerçek telefonda akıcılık denenmedi.
 - Görüntüler `galeri/gorunum-denemesi/` (karşılaştırma: `karsilastirma-fener7.png`, `karsilastirma-palet.png`, `yeralti-once-sonra.png`).
+
+**Zemin geçiş denemesi (9 Aralık 2026; öneri, `ajans/zemin-gecis-denemesi`; 16 Aralık görünüm kararı için, karar Kemal'in).** Kemal Merkez
+Meydanı'nın resimli harita denemesinde yalnız zemini beğendi: "taş, toprak ve çimen kesik geometrik çizgilerle ayrılmıyor, geçişli". Oradaki
+teknik 3B'ye uyarlandı; yalnız adresle: `?gorunum=yeni&zemin=gecis` (`src/oyun/zeminGecisi.ts`, değerler tek yerde, DENEME).
+- *Stadın zemini:* çim, açık şerit ve toprak ayrı keskin yüzeyler değil, aynı yerde iki kat (toprak taban, üstünde yarı saydam çim). Hangisinin
+  nerede olduğu yukarıdan çizilmiş yumuşatılmış bir haritadan okunur; kenar büyük ve küçük gürültüyle titrer (≈ 0,9 m geçiş). Üstünde çok
+  saydam büyük toprak ve yeşil lekeler, küçük ton farkı, toprakta serpiştirilmiş noktalar, ince kâğıt dokusu (uzakta titremesin diye söner).
+  Renk ailesi aynı (sıcak Ege paleti ve modelin renkleri); çimin esintisi sürer.
+- *Stadın çevresi (arka plan):* tepeler pürüzsüz gölgelenir, keskin sırt ve set kenarları birkaç tur yumuşatılır (bir köşe en çok 1,2 m kayar;
+  stadın terasıyla birleşen kenar yerinde kalır), renkler komşu yüzlerle yarı yarıya karışır.
+- *Fizik değişmedi:* topun yuvarlandığı yüzey, basamaklar, deliklerin kenarı aynı. 6. delikte görünen geçiş çim ile toprağın sınırıyla birebir
+  değil, ama ikisinin hızı aynı (Kemal, 6 Aralık), oyun farkı yok. Basamak ve setleri oyun alanında da yumuşatmak fiziği değiştirir; ayrı karar.
+- Görüntüler `galeri/zemin-gecis/` (Stadyum 6; karşılaştırma `karsilastirma-delik6.jpg`, `karsilastirma-yakin.jpg`, `karsilastirma-cevre.jpg`).
+  *Denenmedi:* gerçek telefon; Fener ve Merkez önizlemeleri; 11. deliğin kum halkası (kodla çiziliyor, keskin kaldı).
 
 ### 3.5 Üçüncü tur: Merkez Meydanı ve çarşı (plan, taslak)
 
@@ -1511,6 +1525,27 @@ deliklere göre yeniden yazılır. Eski 4.5 1 Aralık'ta kalktı (Kemal); geçer
   (Milisaniye ve hız eşikleri Kems Ajans'ın seçtiği değerler; Kemal telefonda deneyip değiştirebilir.)
 - Sesler yalnız ücretsiz ve ticari kullanıma açık kaynaklardan; her biri `docs/lisanslar.md`'ye, kaynağı Kemal'e sorularak.
 
+#### 5.1.2 Efektler ve yuvarlanma (9 Aralık 2026; öneri, `ajans/oyun-sesleri`)
+
+**Kararlar (Kemal, 9 Aralık 2026):**
+- **Delikte müzik yok;** yalnız ortam sesi ve efektler. Müzik dosyası eklenmez (`MUZIK_DOSYALARI` boş kalır).
+- **Yuvarlanma:** tek CC0 kayıttan her zemin için tonu ayarlanmış hâller: tahta olduğu gibi, taş biraz daha sert ve parlak, çim
+  boğuk ve kısık, kum hışırtılı. Hıza göre ses düzeyi ve tonu değişir. Kemal'in seçtiği kayıt (Freesound, LiezelDippenaar, "Marble
+  rolling on wooden floor") indirilemedi (Freesound giriş istiyor); yerine OpenGameArt'taki CC0 "Bowling Ball Rolling" (qubodup)
+  kullanıldı, golf topu boyuna tizleştirildi. Zemin topun değdiği yüzeyden seçilir: beton, karo, taş, kaya → taş; çim, toprak, kuru
+  ot → çim; kum → kum. Bugün oyunda tahta zemin yok; tahta hâli hazır bekler. Değerler `src/ses/yuvarlanma.ts` → `YUVARLANMA` (DENEME).
+- **Öbür efektler** aday listesindeki önerilenlerden; indirilemeyen yerde listedeki OpenGameArt yedeği. Kemal dinleyip değiştirebilir.
+  - Kenara, engele çarpma: tahta vuruşu (üç ses sırayla); seviyesi çarpma hızına göre (`CARPMA_SESI`, DENEME).
+  - Suya düşme: kısa sıçrama (14'teki birikinti; Fener'de deniz).
+  - Başarı ezgisi: delik par altında bitince, deliğe giriş sesinden hemen sonra.
+  - Tur sonu ezgisi: turun son deliğinden sonra tur sonu açılınca.
+  - **Vuruş ve deliğe düşme (Kemal, 9 Aralık, PR #62'ye cevap):** aday listesindeki önerilenlerin Freesound'daki herkese açık önizleme
+    kayıtlarından (asıl dosya giriş istiyor). Deliğe düşmede kayıttaki iki ayrı düşüş sırayla çalar.
+  - **Menü tık (Kemal, 9 Aralık):** dosya değil, **kodla üretilen** kısa, yumuşak "tahta blok" tıkı (birkaç ms, düşük ses; DENEME);
+    menü düğmelerinde çalar (oyun alanı hariç), efekt sesi ayarına uyar.
+  - **Ayarlar'daki Müzik anahtarı kalır** (Kemal, 9 Aralık: ileride müzik gelebilir). **Fener taslak turundaki sesler kalır.**
+- Efektler ortam sesiyle aynı yoldan (Web Audio) çalar: iPhone'da da seviyeye uyar; ilk dokunuştan önce çalmaz.
+
 #### 5.1.1 Ortam sesi (8 Aralık 2026; öneri, `ajans/ortam-sesi`)
 
 **Karar (Kemal, 8 Aralık; Ajan Kolu iletti):** ortam sesi oyuna girer. Kemal 16 adayı dinledi, "çok beğendi"; tek düzeltmesi
@@ -1670,7 +1705,7 @@ palet; DENEME). Açıkken:
 - Etkilenmeyenler: yıldızlar (kazanılan dolu yeşil, kazanılmayan boş çizgi: zaten şekille ayrılıyor), güç çubuğu (tek renk),
   deliği gösteren ok (lacivert), 3B sahanın dokuları (çim, toprak, beton), Fener taslak turu ve önizlemeler (ayrı sahne; dokunulmadı).
 
-**Vuruş sınırı** ("olsun, değeri denedikten sonra"). `KURAL.vurusSiniri` = **10** (DENEME; tek yer, 0 yazılırsa sınır kalkar). Sınıra
+**Vuruş sınırı** ("olsun, değeri denedikten sonra"). `KURAL.vurusSiniri` = **10** (Kemal onayladı, 9 Aralık 2026; tek yer, 0 yazılırsa sınır kalkar). Sınıra
 gelen vuruştan sonra top durunca (delikte değilse) delik **ceza olmadan biter**: delik sonu kartında "Delik N tamamlandı", sayı = sınır,
 altında küçük not "Vuruş sınırı 10: skor sınırda kalır, ceza yok." Ceza vuruşları (dışarı, geri al) sayıyı sınırın üstüne çıkarsa da skor
 sınırda kalır. Oyun sürer (Sonraki delik). Tur sonu skor kartında o deliğin vuruşunun yanında küçük **"SINIR"** işareti, tablonun altında
@@ -2373,7 +2408,7 @@ Kemal'in kararını bekleyenler.
   (Kemal, 19 Kasım): +1 vuruş.
 - ~~**Top dışarı kaçarsa:** öneri "vuruştan önceki yere döner, vuruş sayılır"; DENEME, karar denemeden sonra.~~
   Cevaplandı (Kemal, 19 Kasım): +1 ceza vuruşu, son vuruş yerine döner.
-- ~~**Vuruş sınırı:** web denemesinden sonra.~~ **Kapandı (Kemal, 9 Aralık): olsun, değeri denedikten sonra.** Oyunda DENEME 10 (5.8).
+- ~~**Vuruş sınırı:** web denemesinden sonra.~~ **Kapandı (Kemal, 9 Aralık): olsun, değeri 10** (Kemal onayladı; 5.8).
 - ~~**Nişan çizgisi sekmeyi göstersin mi?**~~ **Kapandı (Kemal, 9 Aralık): yalnız kolay modda** (2. bölüm, 5.8; oyunda).
 - ~~**Kolay modun açık ya da kapalı başlaması:** DENEME (2. bölüm).~~ Cevaplandı (Kemal, 19 Kasım): kapalı başlar,
   ayar menüsünden açılır.
@@ -2433,7 +2468,8 @@ Kemal'in kararını bekleyenler.
   3. ~~Hukuki metinlerin hukuki kontrolü (kim bakar).~~ **Kapandı (Kemal, 9 Aralık): Play'den önce bir hukukçu baksın.** Yol haritasında
      "Yayından önce".
   4. Seslerin kaynağı (efekt, müzik; lisanslar.md'ye girer). **Kemal, 9 Aralık: ajans ücretsiz ve ticari kullanıma açık (CC0) seslerden
-     aday listelesin** (açık iş; Kemal seçer). ~~Ortam sesi ayrı kanal mı~~ (8 Aralık: ortam sesi oyuna girdi, ayrı
+     aday listelesin** (açık iş; Kemal seçer). **Kemal, 9 Aralık (sonra): delikte müzik yok; efektler önerilen adaylardan, yuvarlanma
+  tek kayıttan zemine göre** (5.1.2; öneri `ajans/oyun-sesleri`, Kemal dinleyip değiştirebilir). ~~Ortam sesi ayrı kanal mı~~ (8 Aralık: ortam sesi oyuna girdi, ayrı
      kanal ve ayrı anahtar; 5.1.1). ~~Ortam seviyesinin varsayılanı %35 (öneri)~~ **Kemal, 9 Aralık: daha kısık**; oyunda %20 (DENEME).
   5. ~~Ses seviyesinin varsayılanı: (a) en yüksek (şimdiki); (b) orta.~~ **Kapandı (Kemal, 9 Aralık): (b) orta** (oyunda 50).
   6. ~~Duraklat ekranı (ayrı ekran yok; oyun içi küçük ayar menüsü var).~~ **Kapandı (Kemal, 9 Aralık): ayrı ekran olsun** (oyunda; 5.8).

@@ -3,6 +3,9 @@ import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
 // GÖRÜNÜM DENEMESİ (9 Aralık 2026; Kemal görünce karar verecek, nihai değil). Yalnız adresle açılır:
 //   ?gorunum=yeni  → yumuşak gölgelendirme (arazi, kaya, maki köşeli değil), Fener arazisinde ince ızgara, yumuşak gölge kenarı,
 //                    eğik bakışta daha net doku.
+//   ?zemin=gecis   → geçişli zemin (9 Aralık, Kemal 16 Aralık'ta bakacak): çim, toprak arasında keskin çizgi yok, gürültülü yumuşak
+//                    geçiş, lekeler, kâğıt dokusu; stadın çevresindeki tepeler ve setler yumuşak. Yalnız görüntü (src/oyun/zeminGecisi.ts).
+//                    Önerilen adres ?gorunum=yeni&zemin=gecis.
 //   ?palet=1|2|3   → sahnenin renkleri (zemin, kaya, maki, deniz, gök, ışığın tonu) üç alternatiften biri; arayüz değişmez.
 // Palet 1 (sıcak Ege) 9 Aralık'tan beri kalıcı (Kemal). Yumuşak görünüm yalnız adresle; değerleri DENEME.
 // Paletler marka kitinin çerçevesinde (lacivert #0E1C4F, krem #F3EFE8, kiremit #F26B6F az): gök ve deniz lacivertin tonları, ufuk
@@ -15,6 +18,8 @@ const paletAdresi = Number(adres.get('palet'));
 
 export const DENEME = {
   yeni: adres.get('gorunum') === 'yeni',
+  // Geçişli zemin ve yumuşak arazi (src/oyun/zeminGecisi.ts). Fizik değişmez.
+  zemin: adres.get('zemin') === 'gecis',
   // Kemal (9 Aralık): palet 1, sıcak Ege, kalıcı. Adreste ?palet=2|3 öbürlerini, ?palet=0 eski renkleri gösterir.
   palet: (adres.get('palet') === '0' ? null : [1, 2, 3].includes(paletAdresi) ? paletAdresi : 1) as PaletNo | null,
   // Fener arazisinin ızgarası (m): deliklerin ve pistlerin çevresinde ince (1 m), uzakta bugünkü gibi 3 m (src/fener/arazi.ts).

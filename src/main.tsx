@@ -6,11 +6,14 @@ import './stil.css';
 import { AnaMenu } from './menu/AnaMenu';
 import { temayiUygula } from './marka/tema';
 import { gorunumuBaslat } from './oyun/gorunum';
+import { menuTikiniBagla } from './ses/ses';
 
 // Renk jetonları tek yerden (src/marka/tema.ts): CSS değişkenleri ilk çizimden önce yazılır.
 temayiUygula();
 // Yazı boyu ve animasyonları azalt (Ayarlar → Görünüm; 8 Aralık 2026): sayfanın köküne işaret olarak yazılır.
 gorunumuBaslat();
+// Menü düğmelerinde kodla üretilen yumuşak tık sesi (Kemal, 9 Aralık 2026; src/ses/ses.ts → menuTiki).
+menuTikiniBagla();
 
 // ?maket=<ekran> ile ekran maketleri açılır (öneri, oynanış değil). Maket kodu ayrı yüklenir,
 // oyunun kendi ekranına karışmaz.

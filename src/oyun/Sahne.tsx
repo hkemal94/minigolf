@@ -11,11 +11,13 @@ import { BarajMankenleri, BayrakKolu, Birikinti, DusOdasi, FinalEngelleri, KAPAL
 import type { Kesim } from '../maket/StatSahnesi';
 import { FIZIK, GORUNTU, GORUNUS, GORUS, KAMERA, KUTLAMA, ORTAM, OYUNCU, RENK_KORLUGU, SEFFAFLIK, VURUS, type HalkaRengi } from './ayarlar';
 import { DENEME as GORUNUM_DENEMESI } from './gorunumDenemesi';
+import { zeminGecisMalzemesi, zeminGecisMi } from './zeminGecisi';
 import { engelArkasinda, seffafDegerler, seffafYap } from './seffaflik';
 import { hareketAzMi } from './gorunum';
 import { ArkaPlan } from './ArkaPlan';
 import { Ortam, RUZGAR, agacMalzemesi, cimeRuzgar, yeniOrtamDurumu, type OrtamDurumu } from './Ortam';
-import { carpma } from '../ses/ses';
+import { carpma, efektleriOndenYukle } from '../ses/ses';
+import { yuvarlanma, yuvarlanmaDur, zeminSesi } from '../ses/yuvarlanma';
 import { DOKU_DOSYALARI, dokuBellegi, dokulariHazirla, dunyaYerlesimi, fileDokusu, fileGeometrisi, gokYansimasi, modelDokusu, modelMalzemesi, modelYerlesimi, topKabartisi, type Dokular } from './dokular';
 import { adimAt, hareketliItme, yeniTop, zamaniIlerlet, type Top } from './fizik';
 import { HareketliEngeller } from './HareketliEngeller';
@@ -180,7 +182,11 @@ function StatModeli({ no, dokular }: { no: number; dokular: Dokular }) {
       // dünyadaki yerinden verilir. Modelin kendi rengi korunur (dokular.ts).
       const dokulu = modelMalzemesi(dokular, o.material as Material);
       const doku = modelDokusu(ad);
-      if (dokulu && doku) {
+      if (dokulu && doku && zeminGecisMi(ad)) {
+        // ?zemin=gecis (görünüm denemesi, src/oyun/zeminGecisi.ts): çim ve toprak geçişli; esinti ve toprağın geri itilmesi içinde.
+        o.geometry = modelYerlesimi(o, GORUNUS.dokuBoyu[doku]);
+        o.material = zeminGecisMalzemesi(gltf.scene, dokular, ad, dokulu as MeshStandardMaterial);
+      } else if (dokulu && doku) {
         o.geometry = modelYerlesimi(o, GORUNUS.dokuBoyu[doku]);
         o.material = dokulu;
         // Maçsız gün (Kemal, 19 Kasım): çimin üstünden esinti geçer.
@@ -194,7 +200,7 @@ function StatModeli({ no, dokular }: { no: number; dokular: Dokular }) {
         demir.roughness = 0.55;
         o.material = demir;
       }
-      if (ad === 'zemin') {
+      if (ad === 'zemin' && !zeminGecisMi(ad)) {
         // Toprak zemin ile çimin tabanı üst üste titremesin diye zemin geriye itilir.
         const zemin = (o.material as Material).clone();
         zemin.polygonOffset = true;
@@ -516,6 +522,12 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
   const oz = (delik.cerceve.z0 + delik.cerceve.z1) / 2;
   const yari = Math.hypot(delik.cerceve.x1 - delik.cerceve.x0, delik.cerceve.z1 - delik.cerceve.z0) / 2 + 2;
 
+  // Delik ekranı açılınca efekt dosyaları önden iner; kapanınca yuvarlanma sesi durur.
+  useEffect(() => {
+    efektleriOndenYukle();
+    return () => yuvarlanmaDur();
+  }, []);
+
   useFrame((s, gecen) => {
     const d = durum;
     const t = d.top;
@@ -557,6 +569,9 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
       if (t.disarida) olay('disari');
       else if (t.duruyor) olay(t.delikte ? 'delik' : 'durdu');
     }
+    // --- Yuvarlanma sesi (9 Aralık 2026; src/ses/yuvarlanma.ts): yerde yuvarlanan topun hızı ve altındaki zemin.
+    const yuvarlaniyor = !d.duraklat && !t.duruyor && !t.disarida && !t.delikte && t.yerde;
+    yuvarlanma(yuvarlaniyor ? Math.hypot(t.vx, t.vz) : 0, zeminSesi(t.zeminSurtunme * FIZIK.yercekimi));
 
     // --- Kamera: topu yumuşak izler; top ekranın ortasının biraz altında durur.
     const kam = s.camera as OrthographicCamera;
