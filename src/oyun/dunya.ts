@@ -454,7 +454,7 @@ function dusDeligi(): OyunDeligi {
   return {
     no: 14,
     veri,
-    dunya: { kutular, delik: { x: cx, y: 0, z: cz, yaricap: GOLF.delikCap / 2, derinlik: FIZIK.delikDerinlik }, topYaricap: TOP_YARICAP, icerde, pistte: icerde },
+    dunya: { kutular, delik: { x: cx, y: 0, z: cz, yaricap: GOLF.delikCap / 2, derinlik: FIZIK.delikDerinlik }, topYaricap: TOP_YARICAP, icerde, pistte: icerde, suda: birikintide },
     baslangic: [veri.baslangic[0], TOP_YARICAP, veri.baslangic[2]],
     bordurler: veri.bordurler,
     zeminY: 0,
