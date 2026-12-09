@@ -58,6 +58,8 @@ const DENIZ_RENGI = new Color(renk.lacivertAcik).lerp(new Color(renk.krem), 0.1)
 const PATIKA_RENGI = '#9A7C56';
 const ETEK_RENGI = '#B49C7C';
 const ETEK_DERINLIK = 14;
+// Kameranın yerden (ya da deniz yüzeyinden) en az yüksekliği (m); DENEME.
+const KAMERA_YERDEN = 1.5;
 
 // Fenerin modeli zemini (y = 0) avlunun yüksekliğine oturur. Modelin zemin dikdörtgeni (model ölçüsü).
 const MODEL_ZEMINI = { x0: -11, x1: 13, z0: -11, z1: 9 };
@@ -771,6 +773,12 @@ function Kontrol({ gorunus, sayac, kontrolRef, uzaklikBildir }: { gorunus: Gorun
   const son = useRef<boolean | null>(null);
   useFrame(() => {
     kontrol.update();
+    // Kamera arazinin (ve denizin) altına inmez: döndürürken yerin altı, kayaların altı görünmesin (9 Aralık 2026, hata düzeltmesi).
+    const altSinir = Math.max(zeminY(camera.position.x, camera.position.z), 0) + KAMERA_YERDEN;
+    if (camera.position.y < altSinir) {
+      camera.position.y = altSinir;
+      camera.lookAt(kontrol.target);
+    }
     const uzak = camera.position.distanceTo(new Vector3(0, DENEME.fenerY, 0)) > 140;
     if (uzak !== son.current) {
       son.current = uzak;
