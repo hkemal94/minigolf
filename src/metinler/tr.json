@@ -400,6 +400,7 @@
   "fener.oyna.delikte": "Delikte: {0} vuruş · {1}",
   "fener.oyna.dugme": "Oyna: {0}",
   "fener.oyna.cik": "Önizlemeye dön",
+  "fener.oyna.kolIpucu": "Kol geçince vur; topa dokun, geri çek, bırak",
   "fener.oyna.isikIpucu": "Işık tepeye gelince geçit açılır; topa dokun, geri çek, bırak",
   "ayar.grup.oynanis": "Oynanış",
   "ayar.grup.ses": "Ses",

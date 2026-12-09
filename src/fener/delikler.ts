@@ -35,7 +35,7 @@ const merdiven = (): [number, number, number][] =>
   });
 
 export const FENER_DELIKLERI: FenerDeligi[] = [
-  // 1, 16 ve 18'in (6 Aralık), 5, 9, 12'nin (8 Aralık), 2, 3, 4'ün, 7, 10'un ve 13'ün (8 Aralık gece) oynanabilir taslağı var (deliklerTaslak.ts): çizgi taslağın başlangıcından deliğine.
+  // 1, 16 ve 18'in (6 Aralık), 5, 9, 12'nin (8 Aralık), 2, 3, 4'ün, 7, 10'un ve 13'ün (8 Aralık gece), 11'in ve 15'in (9 Aralık) oynanabilir taslağı var (deliklerTaslak.ts): çizgi taslağın başlangıcından deliğine.
   { no: 1, bolge: 'avlu', zorluk: 'kolay', par: 2, yol: [[3.7, 0, 0.12], [7.47, 0, 0.9]] },
   { no: 2, bolge: 'avlu', zorluk: 'orta', par: 3, yol: [[7.18, 0, 3.03], [7.18, 0, 7.58], [4.83, 0, 7.33]] },
   { no: 3, bolge: 'yamac', zorluk: 'orta', par: 3, yol: [[-6.2, 0, 14.3], [-9.65, 0, 18.19], [-12.96, 0, 20.22]] },
@@ -46,11 +46,11 @@ export const FENER_DELIKLERI: FenerDeligi[] = [
   { no: 8, bolge: 'yamac', zorluk: 'zor', par: 4, yol: [[-151, 0, -41], [-145, 0, -37], [-139, 0, -36]] },
   { no: 9, bolge: 'yamac', zorluk: 'kolay', par: 2, yol: [[-64.36, 0, -24.36], [-67.4, 0, -27.4]] },
   { no: 10, bolge: 'avlu', zorluk: 'orta', par: 3, yol: [[-14.7, 0, 9.4], [-16.53, 0, 3.78], [-15.81, 0, -0.08]] },
-  { no: 11, bolge: 'avlu', zorluk: 'zor', par: 4, yol: yay(4.6, 0, -15, -105, 10) },
+  { no: 11, bolge: 'avlu', zorluk: 'zor', par: 4, yol: yay(4.05, 0, -18, -94, 10) },
   { no: 12, bolge: 'avlu', zorluk: 'kolay', par: 2, yol: [[-2.5, 0, 4.6], [-6.3, 0, 4.6]] },
   { no: 13, bolge: 'avlu', zorluk: 'orta', par: 3, yol: [[13, 0, 3.6], [13, 0, -0.3], [12.23, 0, -3.98]] },
   { no: 14, bolge: 'ic', zorluk: 'zor', par: 4, icMekan: true, yol: yay(2.55, GALERI_Y, 30, 330, 10) },
-  { no: 15, bolge: 'ic', zorluk: 'orta', par: 3, icMekan: true, yol: yay(1.2, GALERI_Y + 0.15, 200, 470, 15) },
+  { no: 15, bolge: 'ic', zorluk: 'orta', par: 3, icMekan: true, yol: yay(1.2, DENEME.fenerY + 18.25, 200, 460, 15) },
   { no: 16, bolge: 'ic', zorluk: 'kolay', par: 2, icMekan: true, yol: merdiven() },
   { no: 17, bolge: 'tepe', zorluk: 'zor', par: 4, yol: [[37, 0, -10.5], [43, 0, -13.5], [48, 0, -16]] },
   { no: 18, bolge: 'tepe', zorluk: 'enZor', par: 4, yol: [[87.77, 0, -35.7], [91.4, 0, -37.9], [95, 0, -40]] },

@@ -5,6 +5,8 @@
 // Adım 3 (8 Aralık): üç nefes deliği 5 (alt taş set), 9 (üst taş set) ve 12 (bekçi evinin önü); plan docs/plan/fener-turu-plani.md.
 // Adım 4 (8 Aralık gece): turun başı 2 (avlu duvarının dışı), 3 (avludan yamaca iniş) ve 4 (yamaç, zeytin ağaçları); aynı plan.
 // Adım 5 (8 Aralık gece): 7 (kıyı kayalığı: kısa yol ve uzun yol) ve 10 (avlunun dışındaki kayalar: dar kapı); aynı plan.
+// Adım 6 (8 Aralık gece): 13 (avlunun yola bakan yanı). Adım 7 (9 Aralık): 11 (kulenin çevresi: yan eğim, kaideden sekme); aynı plan.
+// Adım 8 (9 Aralık): 15 (fener odası: lambanın altında dönen kol, turun ilk hareketlisi; fenerin ışığının saatine bağlı); aynı plan.
 // Fizik Stadyum'unkiyle aynı (src/oyun/fizik.ts): kutular, delik, aynı top ve vuruş. Her delik kendi yerel ekseninde kurulur
 // (başlangıç (0, 0, 0) yakını, pist -z yönünde), sonra arazinin üstüne taşınıp çevrilir. Ad yok.
 // BÜTÜN ölçüler, eğimler, yavaşlamalar, par ve zorluk DENEME (Kemal onaylamadı).
@@ -94,12 +96,17 @@ export type TaslakDelik = {
   bakis: [number, number, number];
   // Modelin içinde mi (14: zemin, cam ve korkuluk modelde çizili; pist çizilmez. 16: kulenin içi; oynarken kule kesitle açılır).
   icMekan?: boolean;
-  // 16: top inerken kamera kulenin dışında kalır, topun açısıyla kulenin çevresinde döner (uzaklık eksenden, yukarı topun
-  // üstünden, önde açı farkı radyan).
-  kuleKamerasi?: { uzaklik: number; yukari: number; onde: number };
+  // 16 ve 11: top inerken ya da kuleyi dolanırken kamera kulenin dışında kalır, topun açısıyla kulenin çevresinde döner (uzaklık eksenden, yukarı topun
+  // üstünden, önde açı farkı radyan). merkeze: kameranın baktığı yer toptan kulenin eksenine doğru bu oranda kayar (15: oda ekranın ortasında).
+  kuleKamerasi?: { uzaklik: number; yukari: number; onde: number; merkeze?: number };
   // 18: geçidin hareketli kanadı (fizikteki kutusu dunya.kutular içinde; açısı zamana göre).
   kapak?: KapakDurumu;
+  // 15: lambanın altında dönen kol (fizikteki kutusu dunya.kutular içinde; açısı zamana göre).
+  kol?: KolDurumu;
 };
+
+// 15 · Kolun o anki açısı (yerel = dünya; x'ten z'ye), göbekten uca uzunluğu, kalınlığı ve yüksekliği; çizim her karede buradan okur.
+export type KolDurumu = { aci: number; ic: number; dis: number; kalinlik: number; yukseklik: number; gobek: number; gobekYukseklik: number };
 
 // 18 · Kanadın o anki açısı (yerel; x'ten z'ye), menteşesi, boyu ve fenerin ışığının açısı (dünyada); çizim her karede buradan okur.
 export type KapakDurumu = { aci: number; isikAcisi: number; mentese: [number, number]; boy: number };
@@ -406,13 +413,22 @@ function delik16(): TaslakDelik {
 // Tur akşam geçer: fenerin ışığı yanar ve döner. Kaya pist tepeye çıkar; yolun ortasında iki kaya, aralarında dar bir geçit.
 // Geçidin önünde menteşeli bir ahşap kanat var; fenerin ışığı tepeyi süpürürken kanat açılır (geçit açılır), ışık geçince kapanır.
 // Oyuncu vuruşu ışığın dönüşüne göre zamanlar. Geçitten sonra kısa bir yokuş (tepenin kubbesi), delik tepede.
+// 18'in yeri ve fenerin ışığının açısı (15'teki kol da bu saate bağlı). Işık geçide açık bekleyişin ortasında döner.
+const finalYeri = () => yerlestir(5, -0.2, -8.4, yoneAci(11.3, -6.1), 0.05); // haritadaki kaba çizginin doğrultusu: patikanın ucundan tepeye
+const ISIK_ORTASI = FENER_ISIK.kapaliBekleme + FENER_ISIK.gecis + FENER_ISIK.acikBekleme / 2;
+const FINAL_GECIT_Z = -4.5;
+const GECIT_DUNYA = dunyaya(finalYeri(), 0, 0, FINAL_GECIT_Z);
+const GECIT_YONU = Math.atan2(GECIT_DUNYA[2], GECIT_DUNYA[0]); // fenerden (0, 0) geçide; x'ten z'ye
+// Işığın o anki açısı (dünyada, fenerin ekseninde; x'ten z'ye): bir turu ISIK_TURU, açı arttıkça döner.
+export const isikAcisi = (zaman: number) => GECIT_YONU + (2 * Math.PI * (zaman - ISIK_ORTASI)) / ISIK_TURU;
+
 function delik18(): TaslakDelik {
   const F = FENER_ISIK;
   const en = 1.3; // DENEME
   const x0 = -en / 2;
   const x1 = en / 2;
   const z1 = 0.6;
-  const gecitZ = -4.5;
+  const gecitZ = FINAL_GECIT_Z;
   const yokusBas = -5.4;
   const yokusSon = -6.6;
   const z0 = -9.6;
@@ -445,11 +461,7 @@ function delik18(): TaslakDelik {
   const kanatKutu: Kutu = { cx: 0, cz: 0, hx: L / 2, hz: F.kanatKalinlik / 2, cos: 1, sin: 0, y0: 0, y1: F.kanatYukseklik, sekme: FIZIK.esyaSekme, surtunme: FIZIK.duvarSurtunme, kap: Math.hypot(L / 2, F.kanatKalinlik / 2), hiz: { vx: 0, vz: 0, w: 0, ox: mentese[0], oz: mentese[1] } };
   const durum: KapakDurumu = { aci: 0, isikAcisi: 0, mentese, boy: L };
   // Geçidin dünyadaki yeri: ışığın tam ona döndüğü an açık bekleyişin ortası.
-  const aci = yoneAci(11.3, -6.1); // haritadaki kaba çizginin doğrultusu: patikanın ucundan tepeye
-  const yer = yerlestir(5, -0.2, -8.4, aci, 0.05);
-  const gecitDunya = dunyaya(yer, 0, 0, gecitZ);
-  const gecitYonu = Math.atan2(gecitDunya[2], gecitDunya[0]); // fenerden (0, 0) geçide; x'ten z'ye
-  const ortasi = F.kapaliBekleme + F.gecis + F.acikBekleme / 2;
+  const yer = finalYeri();
   const yumusak = (f: number) => f * f * (3 - 2 * f);
   // Açıklık: 0 kapalı, 1 açık.
   const aciklik = (zaman: number) => {
@@ -477,7 +489,7 @@ function delik18(): TaslakDelik {
       kanatKutu.sin = s;
       kanatKutu.hiz!.w = (kanatAcisi(zaman + e) - kanatAcisi(zaman - e)) / (2 * e);
       durum.aci = a;
-      durum.isikAcisi = gecitYonu + (2 * Math.PI * (zaman - ortasi)) / ISIK_TURU;
+      durum.isikAcisi = isikAcisi(zaman);
     },
   };
   hareketli.kur(0);
@@ -1063,7 +1075,239 @@ function delik13(): TaslakDelik {
   return { no: 13, par: 3, zorluk: 'orta', dunya, parcalar, baslangic: [0, R, 0], konum: [13.0, ARAZI.fenerY + 0.04, 3.6], aci: 0, kamera: [0.6, 7.4, 6.8], bakis: [-0.3, 0, -3.2] };
 }
 
+// ---------- Adım 7 (9 Aralık): 11 (Oyun Tasarımcısı'nın planı, docs/plan/fener-turu-plani.md) ----------
+// Krokideki biçim (docs/galeri/fener-plan/delik-11.svg; 80 piksel = 1 m). Kulenin dibindeki taş kaide modelde krokidekinden geniş ve
+// sekizgen (krokide 2,85 m yarıçaplı daire; modelde köşeleri 3,4 m'de, yüzleri 3,14 m'de, 1,2 m yüksek, köşeler ±22,5°, ±67,5°, ±112,5°…).
+// Pistin iç kenarı modelin kaidesi: kavis yerine üç düz yüz ve iki köşe. Ölçü, eğim, par, zorluk DENEME. Ad yok.
+
+// DENEME · 11'in ölçüleri (krokiden ve modelden; Kemal onaylamadı).
+export const DELIK_11 = {
+  // Açılar derece, kulenin ekseninde x'ten (doğu) z'ye (güney); pist azalan açıyla kuzeye doğru dolanır. Kapı 0°'de (1'in pisti
+  // kapının önünden doğuya gider), bekçi evinin doğu duvarı ≈ -110°'de; pist ikisinin arasında, kulenin kuzeydoğu yanında.
+  kaide: 3.4, // modelin sekizgen taş kaidesinin köşesi (yerde): pistin iç kenarı, top yüzlerinden seker
+  disYaricap: 4.7, // kaidenin köşesi + 1,3 m (krokideki en; yüzlerin ortasında en 1,56 m)
+  bas: -12, // başlangıcın arkasındaki kenar
+  son: -104, // ucun kenarı (92°; krokide ≈ 100°, ev yüzünden kısaldı)
+  dilim: 4, // eğik döşemenin parçası (derece)
+  egim: 0.04, // yan eğim: dışa doğru %4 (1,3 m'de 5,2 cm); top duvardan uzaklaşmak ister, durunca yerinde kalır (0,04 × 9,81 < 0,65)
+  baslangic: [-18, 4.05] as [number, number], // [açı, yarıçap]: krokideki B (pistin ortası)
+  delik: [-94, 3.49] as [number, number], // kulenin ardında, kaidenin yüzünden 0,34 m (krokideki gibi duvara yakın); başlangıçtan görünmez
+} as const;
+
+// ---------- 11 · Kulenin çevresi (zor, par 4; yan eğim ve kavisli duvardan sekme) ----------
+// Toprak pist kulenin dibini kuzeydoğu yanda dolanır; iç kenarı kulenin sekizgen taş kaidesi (modelde çizili; fizikte görünmez duvar), dış kenarı
+// kiremit kenar. Pist dışa doğru hafif eğik: top kuleden uzaklaşmak ister. Delik kulenin ardında, duvara yakın; başlangıçtan görünmez.
+// Top kaideden sekerek ya da eğime karşı vurularak gider. Yerel eksen = kulenin ekseni (avlunun zemini), dünyada çevrilmez (açı 0).
+function egikDilim(a0: number, a1: number, r0: number, r1: number, yDis: number, egim: number, sekme: number, surtunme: number, delikli = false): Kutu {
+  // Kulenin çevresinde a0–a1 arasındaki dilimi kaplayan kutu; üstü yarıçap yönünde eğik (dışa doğru alçalır), dış kenarda yDis.
+  // Kutunun yerel x'i dilimin teğeti, yerel z'si dışa doğru yarıçap (16'daki dilim() 90° çevrilmiş hâli).
+  const yarim = derece(Math.abs(a1 - a0)) / 2;
+  const am = derece((a0 + a1) / 2);
+  const ic = r0 * Math.cos(yarim);
+  const hz = (r1 - ic) / 2;
+  const hx = r1 * Math.sin(yarim) + 0.004; // komşuyla 4 mm bindirme (16'daki gibi)
+  const rc = (ic + r1) / 2;
+  const yOrta = yDis + egim * (r1 - rc);
+  return { cx: rc * Math.cos(am), cz: rc * Math.sin(am), hx, hz, cos: Math.sin(am), sin: -Math.cos(am), y0: yOrta - 0.3, y1: yOrta, sekme, surtunme, delikli, kap: Math.hypot(hx, hz), egim: -egim };
+}
+const kutupta = (aci: number, r: number): Nokta => [r * Math.cos(derece(aci)), r * Math.sin(derece(aci))];
+
+function delik11(): TaslakDelik {
+  const B = DELIK_11;
+  const r0 = B.kaide * Math.cos(Math.PI / 8) - 0.1; // döşeme kaidenin yüzlerinin altına girer (köşelerde de aralık kalmasın)
+  const r1 = B.disYaricap;
+  const yuzey = (r: number) => B.egim * (r1 - r); // pistin yüzü (dış kenar 0)
+  const toprak = surt(FENER_FIZIK.toprakYavaslama);
+  const ts = FENER_FIZIK.toprakZeminSekme;
+  const [dx, dz] = kutupta(B.delik[0], B.delik[1]);
+  const delik = { x: dx, y: yuzey(B.delik[1]), z: dz, yaricap: 0.054, derinlik: FIZIK.delikDerinlik };
+  const parcalar: Parca[] = [];
+  // Eğik döşeme: dilim dilim (delik bir dilimin ortasında).
+  for (let a = B.bas; a > B.son + 1e-6; a -= B.dilim) {
+    const b = a - B.dilim;
+    const delikBurada = B.delik[0] < a && B.delik[0] > b;
+    parcalar.push({ kutu: egikDilim(b, a, r0, r1, 0, B.egim, ts, toprak, delikBurada), gorunus: 'toprak' });
+  }
+  // Kulenin sekizgen kaidesi: top yüzlerinden seker (modelde çizili). Pistin önündeki üç yüz (köşeler 22,5°, -22,5°, -67,5°, -112,5°);
+  // 0,2 m kalın duvarın dış yüzü kaidenin yüzünde; uçları köşeden taşmasın diye duvar kalınlığın yarısı kadar kısa.
+  const kalin = 0.2;
+  const rv = (B.kaide * Math.cos(Math.PI / 8) - kalin / 2) / Math.cos(Math.PI / 8);
+  for (const a of [22.5, -22.5, -67.5]) {
+    const p = kutupta(a, rv);
+    const q = kutupta(a - 45, rv);
+    const boy = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const u: Nokta = [(q[0] - p[0]) / boy, (q[1] - p[1]) / boy];
+    parcalar.push({ kutu: duvar(arti(p, u, kalin / 2), arti(q, u, -kalin / 2), -0.3, 1.2, kalin, FIZIK.bordurSekme, FIZIK.duvarSurtunme), gorunus: 'gizli' });
+  }
+  // Dış kenar: yay boyunca kısa parçalar (kenarın iç yüzü dış yarıçapta).
+  const rk = r1 + BE / 2;
+  for (let a = B.bas; a > B.son + 1e-6; a -= B.dilim) {
+    parcalar.push(kenar(kutupta(a, rk), kutupta(a - B.dilim, rk), 0));
+  }
+  // Baş ve uç kenarları: kaideden dış kenara, eğimle birlikte yükselir (tek parça, iç ucun yüksekliğinde).
+  for (const a of [B.bas, B.son]) {
+    // Kaidenin yüzü bu açıda kuleden ne kadar uzakta (en yakın yüzün ortası 45°'nin katı).
+    const yuz = (B.kaide * Math.cos(Math.PI / 8)) / Math.cos(derece(a - Math.round(a / 45) * 45));
+    parcalar.push({ kutu: duvar(kutupta(a, yuz - 0.05), kutupta(a, r1 + BE), 0, yuzey(yuz) + BY, BE, FIZIK.bordurSekme, FIZIK.duvarSurtunme), gorunus: 'bordur' });
+  }
+  const acida = (x: number, z: number) => {
+    const a = (Math.atan2(z, x) * 180) / Math.PI;
+    return a <= B.bas + 3 && a >= B.son - 3;
+  };
+  const dunya: Dunya = {
+    kutular: parcalar.map((p) => p.kutu),
+    delik,
+    topYaricap: R,
+    icerde: (x, y, z) => y > -0.3 && Math.hypot(x, z) < r1 + 0.6 && acida(x, z),
+    pistte: (x, y, z) => y > -0.05 && Math.hypot(x, z) <= r1 + R && acida(x, z),
+  };
+  const [bx, bz] = kutupta(B.baslangic[0], B.baslangic[1]);
+  const by = yuzey(B.baslangic[1]) + R;
+  // Kamera kulenin dışında, topun biraz gerisinde (16'daki kule kamerası): top kuleyi dolanırken kamera da onunla döner, kulenin ya da
+  // evin içine girmez. Başta başlangıcın arkasında (doğu-güneydoğu), pistin kıvrıldığı yana bakar; delik kulenin ardında kalır.
+  const kk = { uzaklik: 8.6, yukari: 5.2, onde: 0.5 };
+  const ka = derece(B.baslangic[0]) + kk.onde;
+  return {
+    no: 11,
+    par: 4,
+    zorluk: 'zor',
+    dunya,
+    parcalar,
+    baslangic: [bx, by, bz],
+    konum: [0, ARAZI.fenerY + 0.04, 0],
+    aci: 0,
+    kuleKamerasi: kk,
+    kamera: [kk.uzaklik * Math.cos(ka), by + kk.yukari, kk.uzaklik * Math.sin(ka)],
+    bakis: [bx, by - 0.6, bz],
+  };
+}
+
+// ---------- Adım 8 (9 Aralık): 15 (Oyun Tasarımcısı'nın planı, docs/plan/fener-turu-plani.md) ----------
+// Krokideki biçim (docs/galeri/fener-plan/delik-15.svg; 110 piksel = 1 m; krokinin kuzeyi yukarıdan 20° sola, açılar buraya +20° ile geçti).
+// Fener odası modelden ölçüldü: odanın döşemesi camın altındaki kırmızı duvarın üstü (kulenin dibinden 18,2 m; galeri 17,3 m); camlı duvar
+// 16 köşeli, köşeleri eksenden 1,75 m (yüzlerin ortası 1,716 m), 18,2–20,6 m; lamba 18,4–20 m'de, tabanı 0,70 m yarıçaplı. Modelde lambanın
+// kaidesi yok: lamba döşemeden 0,2 m yukarıda durur. Kaide çizilmedi; lambanın altında yalnız kolun alçak göbeği var (minigolf parçası).
+// Ölçü, par, zorluk ve kolun dönüşü DENEME. Ad yok.
+
+// DENEME · 15'in ölçüleri (krokiden ve modelden; Kemal onaylamadı).
+export const DELIK_15 = {
+  dosemeY: 18.2, // odanın döşemesi (kulenin dibinden; modelde kırmızı duvarın üstü)
+  camKose: 1.75, // camın köşeleri (16 köşe, ilki 11,25°'de; modelden)
+  camKalinlik: 0.1,
+  // Kolun göbeği: lambanın tam altında (krokide "lamba", 0,55 m), lambanın altından geçmeyecek kadar alçak (lamba 0,2 m yukarıda).
+  gobek: 0.55,
+  gobekYukseklik: 0.15,
+  // Kol: göbekten 1,6 m'ye (krokideki gibi); ucuyla cam arasında ≈ 0,12 m (topun çapının ≈ 2,7 katı) kalır, top orada sıkışmaz.
+  kolDis: 1.6,
+  kolKalinlik: 0.07,
+  kolYukseklik: 0.12,
+  // Kısa yolu kapatan kenar (krokideki kiremit çizgi): göbekten cama, 155°'de.
+  kenarAci: 155,
+  // Açılar derece, kulenin ekseninde x'ten (doğu) z'ye (güney). Top açı artan yönde (üç çeyrek) dolanır: başlangıç 200°'de, delik 100°'de (460°).
+  baslangic: [200, 1.2] as [number, number], // [açı, yarıçap]: krokideki B
+  delik: [100, 1.2] as [number, number],
+  // Kolun gidip geldiği yay: 240°'den 420°'ye (60°) ve geri; başlangıca ve deliğe 40° kala durur (orada topu sıkıştırmaz).
+  // Planın sorusu 1'in önerilen cevabı (a): fenerin ışığıyla aynı turda (8 sn); kol ışığın bir turunda bir kez gidip gelir, ileri giderken
+  // yayın ortasında ışıkla aynı yöne bakar. Tam tur dönemez: kısa yolu kapatan kenara çarpar.
+  kolYay: [240, 420] as [number, number],
+} as const;
+
+// ---------- 15 · Fenerin içi: fener odası (orta, par 3; dönen kol, turun ilk hareketlisi) ----------
+// Halka pist lambanın altındaki göbeğin çevresinde; dış kenarı camlı duvar (top camdan seker). Başlangıçla deliğin arasındaki kısa yol bir
+// kenarla kapalı; top halkayı uzun yoldan (üç çeyrek) dolanır. Göbekten çıkan kol halkanın üst yarısını süpürür: fenerin ışığıyla birlikte
+// ileri gider, sonra geri döner. Oyuncu kol geçince vurur (ya da kolun ucuyla camın arasındaki dar aralıktan geçirir). Eğim yok.
+// Yerel eksen = kulenin ekseni (odanın döşemesi y = 0), dünyada çevrilmez (açı 0).
+function delik15(): TaslakDelik {
+  const B = DELIK_15;
+  const tas = surt(FENER_FIZIK.tasYavaslama);
+  const sk = FIZIK.betonZeminSekme;
+  const [dx, dz] = kutupta(B.delik[0], B.delik[1]);
+  const delik = { x: dx, y: 0, z: dz, yaricap: 0.054, derinlik: FIZIK.delikDerinlik };
+  const parcalar: Parca[] = [
+    // Döşeme: fizikte kare (camın dışı zaten kapalı). Çizimde camın içini dolduran yuvarlak taş pist: modelde camlı oda içi dolu bir
+    // blok, tabanı kırmızı duvarın üstüyle aynı yükseklikte; pist 3 mm üstünde çizilir (iki yüz üst üste titremesin).
+    { kutu: kutu(-1.9, 1.9, -1.9, 1.9, -0.3, 0, sk, tas, true), gorunus: 'gizli' },
+    { kutu: silindir(0, 0, B.camKose, -0.05, 0.003, sk, tas), gorunus: 'tas', yalnizCizim: true },
+    // Kolun göbeği (minigolf parçası; lambanın altında).
+    { kutu: silindir(0, 0, B.gobek, 0, B.gobekYukseklik, FIZIK.direkSekme, FIZIK.duvarSurtunme), gorunus: 'gizli' },
+  ];
+  // Camlı duvar: 16 düz cam, iç yüzü camda (modelde çizili; fizikte görünmez duvar).
+  const n = 16;
+  const rd = (B.camKose * Math.cos(Math.PI / n) + B.camKalinlik / 2) / Math.cos(Math.PI / n);
+  for (let i = 0; i < n; i++) {
+    const a = derece(11.25 + 22.5 * i);
+    const b = derece(11.25 + 22.5 * (i + 1));
+    parcalar.push({ kutu: duvar([rd * Math.cos(a), rd * Math.sin(a)], [rd * Math.cos(b), rd * Math.sin(b)], -0.3, 2.4, B.camKalinlik, FENER_FIZIK.camSekme, FIZIK.duvarSurtunme), gorunus: 'gizli' });
+  }
+  // Kısa yolu kapatan kiremit kenar: göbeğin içinden camın içine.
+  parcalar.push(kenar(kutupta(B.kenarAci, B.gobek - 0.05), kutupta(B.kenarAci, B.camKose), 0));
+  // Dönen kol: göbeğin ekseninde döner; kutusu kolun kendisi (x ekseni koldan dışa).
+  const ic = B.gobek - 0.05;
+  const L = B.kolDis - ic;
+  const kolKutu: Kutu = { cx: 0, cz: 0, hx: L / 2, hz: B.kolKalinlik / 2, cos: 1, sin: 0, y0: 0, y1: B.kolYukseklik, sekme: FIZIK.esyaSekme, surtunme: FIZIK.duvarSurtunme, kap: Math.hypot(L / 2, B.kolKalinlik / 2), hiz: { vx: 0, vz: 0, w: 0, ox: 0, oz: 0 } };
+  const durum: KolDurumu = { aci: 0, ic, dis: B.kolDis, kalinlik: B.kolKalinlik, yukseklik: B.kolYukseklik, gobek: B.gobek, gobekYukseklik: B.gobekYukseklik };
+  // Kolun saati ışığınki: ileri giderken yayın ortasında (330°) ışıkla aynı yöne bakar. Işığın açısı zamanla 45°/sn artar (8 sn'de bir tur).
+  const [y0, y1] = B.kolYay;
+  const ortaAci = derece((y0 + y1) / 2);
+  const isikHizi = (2 * Math.PI) / ISIK_TURU;
+  const fark = (((ortaAci - isikAcisi(0)) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+  const t0 = fark / isikHizi - ISIK_TURU / 4; // ileri gidişin başladığı an (ileri gidiş yarım tur sürer)
+  const yumusak = (f: number) => f * f * (3 - 2 * f);
+  const kolAcisi = (zaman: number) => {
+    const p = ((((zaman - t0) % ISIK_TURU) + ISIK_TURU) % ISIK_TURU) / (ISIK_TURU / 2);
+    const f = p < 1 ? yumusak(p) : 1 - yumusak(p - 1);
+    return derece(y0 + (y1 - y0) * f);
+  };
+  const hareketli: Hareketli = {
+    zaman: 0,
+    kutular: [kolKutu],
+    kur: (zaman) => {
+      const a = kolAcisi(zaman);
+      const e = 1e-3;
+      const c = Math.cos(a);
+      const s = Math.sin(a);
+      kolKutu.cx = (c * (ic + B.kolDis)) / 2;
+      kolKutu.cz = (s * (ic + B.kolDis)) / 2;
+      kolKutu.cos = c;
+      kolKutu.sin = s;
+      kolKutu.hiz!.w = (kolAcisi(zaman + e) - kolAcisi(zaman - e)) / (2 * e);
+      durum.aci = a;
+    },
+  };
+  hareketli.kur(0);
+  const r = (x: number, z: number) => Math.hypot(x, z);
+  const dunya: Dunya = {
+    kutular: [...parcalar.filter((p) => !p.yalnizCizim).map((p) => p.kutu), kolKutu],
+    delik,
+    topYaricap: R,
+    icerde: (x, y, z) => y > -0.3 && r(x, z) < B.camKose + 0.1,
+    pistte: (x, y, z) => y > -0.05 && r(x, z) < B.camKose,
+
+    hareketli,
+  };
+  const [bx, bz] = kutupta(B.baslangic[0], B.baslangic[1]);
+  // Kamera camın dışında, galerinin korkuluğunun üstünde; top lambayı dolanırken onunla döner (kulenin kamerası, 16 ve 11'deki gibi).
+  // Oynanırken fener odasının kameraya bakan yarısı döşemenin üstünde kesilir (16'daki kesit gibi; FenerOnizleme.tsx).
+  const kk = { uzaklik: 6.0, yukari: 6.0, onde: -0.3, merkeze: 0.5 };
+  const ka = derece(B.baslangic[0]) + kk.onde;
+  return {
+    no: 15,
+    par: 3,
+    zorluk: 'orta',
+    dunya,
+    parcalar,
+    baslangic: [bx, R, bz],
+    konum: [0, ARAZI.fenerY + B.dosemeY, 0],
+    aci: 0,
+    icMekan: true,
+    kuleKamerasi: kk,
+    kamera: [kk.uzaklik * Math.cos(ka), R + kk.yukari, kk.uzaklik * Math.sin(ka)],
+    bakis: [bx * (1 - kk.merkeze), R - 0.6, bz * (1 - kk.merkeze)],
+    kol: durum,
+  };
+}
+
 // Fener deliklerinin tek listesi (oynanabilir taslaklar); düğmelerin sırası deliğin numarasıyla. 8 Aralık: 5, 9, 12; gece 2, 3, 4, sonra 7, 10 eklendi;
-// ardından 13.
-export const TASLAK_DELIKLER: TaslakDelik[] = [delik1(), delik2(), delik3(), delik4(), delik5(), delik6(), delik7(), delik8(), delik9(), delik10(), delik12(), delik13(), delik14(), delik16(), delik18()];
+// ardından 13; 9 Aralık 11, sonra 15.
+export const TASLAK_DELIKLER: TaslakDelik[] = [delik1(), delik2(), delik3(), delik4(), delik5(), delik6(), delik7(), delik8(), delik9(), delik10(), delik11(), delik12(), delik13(), delik14(), delik15(), delik16(), delik18()];
 export const taslakDelik = (no: number) => TASLAK_DELIKLER.find((d) => d.no === no);

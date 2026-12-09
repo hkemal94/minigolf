@@ -37,7 +37,7 @@ import { dokuDosyalari, dokulariHazirla, dokuluMalzeme, dunyaYerlesimi, modelDok
 import { DENEME, DUZLUKLER, PATIKA, SAHIL_YOLU, kiyidanUzaklik, yukseklik, yuzey, type Yuzey } from './arazi';
 import { FENER_DELIKLERI, TOPLAM_PAR, type FenerDeligi } from './delikler';
 import { OynaSahne, TaslakPistler, type OyunBilgisi } from './Oyna';
-import { TASLAK_DELIKLER, taslakDelik, yerele } from './deliklerTaslak';
+import { DELIK_15, TASLAK_DELIKLER, taslakDelik, yerele } from './deliklerTaslak';
 import './fener.css';
 
 // ?fenerOnizleme=1 · Fener turu için burun arazisinin ilk hâli (öneri; Kemal görecek). Oynanabilir delik yok: 18 deliğin yeri
@@ -423,11 +423,13 @@ const KULE_PARCALARI = new Set(['tas4', 'badana2', 'beyaz', 'harc', 'cam', 'demi
 const KESIT_YARICAP = 3.6;
 // Tur akşam geçer (Kemal, 6 Aralık): fener odasının lambası yanar.
 const LAMBA_RENGI = '#FFD58A';
-function FenerModeli({ kesit }: { kesit: boolean }) {
+// 15 (fener odası) oynanırken kesit yalnız odanın döşemesinin üstünde (kesitUstu verilir): fener odasının kameraya bakan yarısı (cam, çerçeve,
+// lamba, çatı) kesilir, lambanın altındaki kol görünür; döşeme ve kulenin gövdesi bütün kalır. Model değişmez.
+function FenerModeli({ kesit, kesitUstu }: { kesit: boolean; kesitUstu?: number }) {
   const gltf = useLoader(GLTFLoader, FENER_MODELI, meshoptBagla);
   const dokular = useDokular();
   const { gl, camera } = useThree();
-  const duzlemler = useMemo(() => [new Plane(), new Plane(), new Plane(), new Plane()], []);
+  const duzlemler = useMemo(() => [new Plane(), new Plane(), new Plane(), new Plane(), new Plane()], []);
   const { sahne, kule } = useMemo(() => {
     const kopya = gltf.scene.clone(true);
     const kule: { mesh: Mesh; asil: Material; kesik: Material }[] = [];
@@ -470,9 +472,9 @@ function FenerModeli({ kesit }: { kesit: boolean }) {
       k.mesh.castShadow = !kesit;
       (k.mesh.material as Material).needsUpdate = true;
     }
-  }, [kule, kesit, gl]);
-  // Kesit düzlemleri her karede kameraya göre: kulenin eksenine göre kameraya bakan yarı (0–3,6 m) ve yanlarda ±3,6 m.
-  // Dört düzlemin hepsinin "dışında" kalan nokta kesilir (clipIntersection).
+  }, [kule, kesit, kesitUstu, gl]);
+  // Kesit düzlemleri her karede kameraya göre: kulenin eksenine göre kameraya bakan yarı (0–3,6 m) ve yanlarda ±3,6 m; kesitUstu verilirse
+  // yalnız o yüksekliğin üstü. Düzlemlerin hepsinin "dışında" kalan nokta kesilir (clipIntersection).
   useFrame(() => {
     if (!kesit) return;
     const nx = camera.position.x;
@@ -484,12 +486,15 @@ function FenerModeli({ kesit }: { kesit: boolean }) {
     duzlemler[1].set(n, -KESIT_YARICAP);
     duzlemler[2].set(t, -KESIT_YARICAP);
     duzlemler[3].set(t.clone().negate(), -KESIT_YARICAP);
+    // Yükseklik: kesitUstu yoksa her yükseklik kesilir (düzlemin dışı bütün uzay).
+    duzlemler[4].set(new Vector3(0, -1, 0), kesitUstu ?? -1e6);
   });
   return <primitive object={sahne} position={[0, DENEME.fenerY, 0]} />;
 }
 
 // ---------- Fenerin ışığı (akşam; 18'deki geçit buna bağlı) ----------
-// Işık 18'deki geçidin saatine bağlı döner (deliklerTaslak.ts → FENER_ISIK): ışık tepeyi süpürürken geçit açıktır. 18 oynanmazken
+// Işık 18'deki geçidin saatine bağlı döner (deliklerTaslak.ts → FENER_ISIK): ışık tepeyi süpürürken geçit açıktır. 15'teki kol da bu
+// saate bağlı (15 oynanırken saati 15'in kolu verir). 18 oynanmazken
 // saat burada ilerler (önizlemede de ışık döner, kanat açılıp kapanır); 18 oynanırken saati oyun ilerletir.
 const LAMBA_Y = DENEME.fenerY + 19.2;
 const HUZME_BOY = 170; // DENEME (yalnız görünüş)
@@ -518,12 +523,21 @@ function FenerIsigi({ oynanan }: { oynanan: number | null }) {
   const hedef = useMemo(() => new Object3D(), []);
   useFrame((_, dt) => {
     const h = final.dunya.hareketli!;
-    if (!Number.isNaN(SABIT_SAAT) && oynanan !== 18) {
+    // 15'teki kol ışıkla aynı saatte: 15 oynanırken ışığın saati kolunki, öbür zamanlarda kol ışığın saatiyle döner (önizlemede de).
+    const kol = taslakDelik(15)?.dunya.hareketli;
+    if (kol && oynanan === 15) {
+      h.zaman = kol.zaman;
+      h.kur(h.zaman);
+    } else if (!Number.isNaN(SABIT_SAAT) && oynanan !== 18) {
       h.zaman = SABIT_SAAT;
       h.kur(h.zaman);
     } else if (oynanan !== 18) {
       h.zaman += Math.min(dt, 0.1);
       h.kur(h.zaman);
+    }
+    if (kol && oynanan !== 15) {
+      kol.zaman = h.zaman;
+      kol.kur(kol.zaman);
     }
     const a = final.kapak!.isikAcisi;
     if (ref.current) ref.current.rotation.set(0, -a, HUZME_EGIM);
@@ -791,7 +805,7 @@ export function FenerSahnesi({ gorunus, sayac, oyna, yeniden, bildir, kontrolRef
           <Serit yol={PATIKA} genislik={1.5} renkDegeri={PATIKA_RENGI} doku="toprak" yukari={0.3} />
           <BitkiVeKaya />
           <TasSetDuvarlari />
-          <FenerModeli kesit={oyna === 16} />
+          <FenerModeli kesit={oyna === 16 || oyna === 15} kesitUstu={oyna === 15 ? DENEME.fenerY + DELIK_15.dosemeY + 0.05 : undefined} />
           <Pistler />
         </DokuluSahne>
       </Suspense>
@@ -808,7 +822,7 @@ export default function FenerOnizleme() {
   const ilk = adres.get('gorunus') as Gorunus | null;
   const [gorunus, setGorunus] = useState<Gorunus>(ilk && ilk in GORUNUSLER ? ilk : 'genel');
   const [liste, setListe] = useState(adres.has('liste'));
-  // Oynanabilir taslak delik (1–10, 12–14, 16, 18): adresle de açılır (&oyna=8).
+  // Oynanabilir taslak delik (1–16, 18): adresle de açılır (&oyna=8).
   const ilkOyna = Number(adres.get('oyna'));
   const [oyna, setOyna] = useState<number | null>(taslakDelik(ilkOyna) ? ilkOyna : null);
   const [yeniden, setYeniden] = useState(0);
@@ -852,7 +866,7 @@ export default function FenerOnizleme() {
             ) : bilgi?.durum === 'disari' ? (
               <em>{m('oyna.disari', 1)}</em>
             ) : (
-              <em>{m(oyna === 18 ? 'fener.oyna.isikIpucu' : 'oyna.ipucu')}</em>
+              <em>{m(oyna === 18 ? 'fener.oyna.isikIpucu' : oyna === 15 ? 'fener.oyna.kolIpucu' : 'oyna.ipucu')}</em>
             )}
           </header>
         )}
