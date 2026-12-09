@@ -784,6 +784,9 @@ kusursuz). Zaman deneme kancasıyla ileri sarıldı. Kamera başlangıcın arkas
 `galeri/fener-oyna/` 41–43; Turlar'daki kart `ekranlar/ana-ekran-fener-turlar-17-390x844.png`. *Denenmedi:* gerçek telefon; tur sonundaki yeni yazı
 (yalnız derleme denetimi); 18 deliği baştan sona tek turda oynamak. *Açık soru:* 7. bölüm, "17: sırtın eni".
 
+**Renk paleti kararı (Kemal, 9 Aralık 2026): palet 1, "sıcak Ege" kalıcı.** Oyun artık bu renklerle açılır; `?palet=2|3` öbürlerini,
+`?palet=0` eski renkleri gösterir (karşılaştırma için). Yumuşak görünüm (`?gorunum=yeni`) hâlâ yalnız adresle; Kemal telefonda bakacak.
+
 **Görünüm denemesi (9 Aralık 2026, karar Kemal'in; öneri, `ajans/gorunum-denemesi`).** Kemal'in endişeleri (nihai karar değil, görünce karar
 verecek): oyun fazla pikselli ve köşeli; Fener'de yerin altı görünüyor; toprak buz gibi kayıyor; renkler içine sinmedi.
 - *Yalnız adresle açılan deneme* (`src/oyun/gorunumDenemesi.ts`, değerler tek yerde, DENEME): `?gorunum=yeni` → arazi, kaya, maki ve zeytinin

@@ -5,6 +5,8 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+
+- 9 Aralık: renk paleti kararı (Kemal): **palet 1, sıcak Ege** kalıcı (`ajans/palet-sicak-ege`). Eski renkler `?palet=0`.
 ## Görünüm denemesi (9 Aralık 2026; öneri, `ajans/gorunum-denemesi`; karar Kemal'in)
 
 Kemal'in endişeleri: köşeli ve pikselli görünüş, Fener'de yerin altı, kaygan toprak, renkler. **Yalnız adresle:** `?gorunum=yeni` (pürüzsüz

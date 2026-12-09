@@ -4,7 +4,7 @@ import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
 //   ?gorunum=yeni  → yumuşak gölgelendirme (arazi, kaya, maki köşeli değil), Fener arazisinde ince ızgara, yumuşak gölge kenarı,
 //                    eğik bakışta daha net doku.
 //   ?palet=1|2|3   → sahnenin renkleri (zemin, kaya, maki, deniz, gök, ışığın tonu) üç alternatiften biri; arayüz değişmez.
-// Adreste ikisi de yoksa oyun bugünkü hâliyle aynıdır. Buradaki her değer DENEME.
+// Palet 1 (sıcak Ege) 9 Aralık'tan beri kalıcı (Kemal). Yumuşak görünüm yalnız adresle; değerleri DENEME.
 // Paletler marka kitinin çerçevesinde (lacivert #0E1C4F, krem #F3EFE8, kiremit #F26B6F az): gök ve deniz lacivertin tonları, ufuk
 // kremin, güneş ışığı sıcak; kiremit sahnede yok (yalnız pist kenarı, o değişmez).
 
@@ -15,7 +15,8 @@ const paletAdresi = Number(adres.get('palet'));
 
 export const DENEME = {
   yeni: adres.get('gorunum') === 'yeni',
-  palet: ([1, 2, 3].includes(paletAdresi) ? paletAdresi : null) as PaletNo | null,
+  // Kemal (9 Aralık): palet 1, sıcak Ege, kalıcı. Adreste ?palet=2|3 öbürlerini, ?palet=0 eski renkleri gösterir.
+  palet: (adres.get('palet') === '0' ? null : [1, 2, 3].includes(paletAdresi) ? paletAdresi : 1) as PaletNo | null,
   // Fener arazisinin ızgarası (m): deliklerin ve pistlerin çevresinde ince (1 m), uzakta bugünkü gibi 3 m (src/fener/arazi.ts).
   araziYakinAralik: 1,
   // Pistin çevresinde ince ızgaranın uzandığı pay (m).
