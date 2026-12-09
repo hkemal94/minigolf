@@ -1,21 +1,29 @@
 // SES VE TİTREŞİM (çıkışa hazırlık, 8 Aralık 2026; tasarım belgesi 5.1). Tek yer: üç kanal (müzik, efekt ve ortam; ortam
 // sesi src/ses/ortam.ts, kendi seviyesiyle), ortak ses
-// seviyesi, titreşim. Kanal kapalıysa ya da seviye 0'sa hiçbir şey çalmaz. Efekt ve müzik dosyası henüz yok: aşağıdaki
-// listeler boş (oyunda yalnız ortam sesi çalar). Gerçek sesler gelince yalnız SES_DOSYALARI ve MUZIK_DOSYALARI doldurulur
-// (kaynağı Kemal'e sorulur, docs/lisanslar.md'ye girer). Titreşim telefonda navigator.vibrate varsa çalışır (web'de
+// seviyesi, titreşim. Kanal kapalıysa ya da seviye 0'sa hiçbir şey çalmaz. Efektler (9 Aralık 2026, Kemal: CC0 sesler)
+// public/sesler/efekt/ altında, OGG ve MP3; kaynak ve lisans docs/lisanslar.md. Efekt sesi ortam sesiyle aynı ses bağlamından
+// (Web Audio) çalar: iPhone'da da seviyesi uyar, ilk dokunuştan önce çalmaz. Topun yuvarlanma sesi ayrı: src/ses/yuvarlanma.ts.
+// Titreşim telefonda navigator.vibrate varsa çalışır (web'de
 // iPhone Safari desteklemez; desenler aşağıda TITRESIM, Kemal 8 Aralık). Ayarlar telefonda hatırlanır (minigolf.ses). Ekrandan ve 3B koddan ayrı.
 
-import { ortamDuzeyiAyarla, ortamKis } from './ortam';
+import { calanBaglam, ortamDuzeyiAyarla, ortamKis, sesBaglami, sesDosyasiYukle } from './ortam';
 
-export type SesOlayi = 'vurus' | 'carpma' | 'delik';
+export type SesOlayi = 'vurus' | 'carpma' | 'delik' | 'su' | 'basari' | 'turSonu' | 'menu';
 
-// DENEME: dosya yolları boş (ses yok). Ör. delik: ['./sesler/delik.mp3'] gibi dolar; birden çoksa sırayla değişir.
+// Efekt dosyaları (public/sesler/efekt/<ad>.ogg|mp3; 9 Aralık 2026). Birden çoksa sırayla değişir. Kemal dinleyip değiştirebilir.
+// Boş olanlar: aday Freesound'daydı, indirme giriş istedi; Kenney sitesi erişime kapalıydı (docs/lisanslar.md). Dosya gelince
+// yalnız buraya adı yazılır.
 export const SES_DOSYALARI: Record<SesOlayi, string[]> = {
-  vurus: [],
-  carpma: [],
-  delik: [],
+  vurus: [], // indirilemedi (Freesound giriş istiyor)
+  carpma: ['carpma-1', 'carpma-2', 'carpma-3'], // kenara, engele çarpma (tahta vuruşu)
+  delik: [], // indirilemedi (Freesound giriş istiyor)
+  su: ['su-1', 'su-2'], // suya düşme (14'teki birikinti; Fener'de deniz)
+  basari: ['basari'], // delik par altında bitti (deliğe giriş sesinden hemen sonra)
+  turSonu: ['tur-sonu'], // turun son deliği bitip tur sonu açılınca
+  menu: [], // menü tık: indirilemedi (Kenney sitesi erişime kapalı, Freesound giriş istiyor)
 };
-// DENEME: müzik dosyası yok (Kemal'in müzik kararı bekleniyor). Ortam sesi müzik değil, ayrı kanal: src/ses/ortam.ts
+const EFEKT_KLASORU = `${import.meta.env.BASE_URL}sesler/efekt/`;
+// Karar (Kemal, 9 Aralık 2026): delikte müzik yok; yalnız ortam sesi ve efektler. Müzik dosyası eklenmez.
 export const MUZIK_DOSYALARI: string[] = [];
 
 export interface SesAyari {
@@ -47,7 +55,7 @@ export function sesAyariOku(): SesAyari {
 
 let ayar: SesAyari = typeof window === 'undefined' ? { ...VARSAYILAN_SES } : sesAyariOku();
 let muzikCalar: HTMLAudioElement | null = null;
-const sira: Record<SesOlayi, number> = { vurus: 0, carpma: 0, delik: 0 };
+const sira: Record<SesOlayi, number> = { vurus: 0, carpma: 0, delik: 0, su: 0, basari: 0, turSonu: 0, menu: 0 };
 
 // Ayar değişince Ayarlar çağırır: hemen geçerli olur ve telefonda saklanır.
 export function sesAyarla(yeni: SesAyari): void {
@@ -83,19 +91,53 @@ export function titret(desen: number | number[]): void {
   }
 }
 
-// Oyun olayının efekt sesi (dosya yoksa sessiz).
-export function efekt(o: SesOlayi): void {
+// Efektlerin kendi seviyeleri (1 = dosyanın seviyesi); sonra Ayarlar'daki seviyeyle çarpılır. DENEME (kulakla denenmedi).
+export const EFEKT_SEVIYESI: Record<SesOlayi, number> = { vurus: 1, carpma: 0.7, delik: 1, su: 0.8, basari: 0.6, turSonu: 0.6, menu: 0.5 };
+
+let hazirlandi = false;
+// Bütün efekt dosyalarını önden indirir (ilk çarpma gecikmesin). Ses bağlamı açıldıktan sonra bir kez.
+function efektleriHazirla(b: AudioContext): void {
+  if (hazirlandi) return;
+  hazirlandi = true;
+  for (const liste of Object.values(SES_DOSYALARI)) for (const ad of liste) void sesDosyasiYukle(b, EFEKT_KLASORU, ad);
+}
+
+// Oyun olayının efekt sesi (dosya yoksa sessiz). kat: bu çalışın seviyesi (çarpmada hıza göre; 0-1).
+export function efekt(o: SesOlayi, kat = 1): void {
   const liste = SES_DOSYALARI[o];
-  const duzey = kanalDuzeyi(ayar, 'efekt');
-  if (duzey === 0 || liste.length === 0 || typeof Audio !== 'function') return;
-  try {
-    const a = new Audio(liste[sira[o]++ % liste.length]);
-    a.volume = duzey;
-    ortamKis(); // ortam sesi kısa süre hafifçe kısılır
-    void a.play().catch(() => {});
-  } catch {
-    // Ses çalınamazsa oyun sessiz sürer
-  }
+  const duzey = kanalDuzeyi(ayar, 'efekt') * EFEKT_SEVIYESI[o] * kat;
+  if (duzey <= 0 || liste.length === 0) return;
+  const b = calanBaglam();
+  if (!b) return;
+  efektleriHazirla(b);
+  const ad = liste[sira[o]++ % liste.length];
+  void sesDosyasiYukle(b, EFEKT_KLASORU, ad).then((t) => {
+    if (!t || b.state !== 'running') return;
+    try {
+      const k = b.createBufferSource();
+      k.buffer = t;
+      const g = b.createGain();
+      g.gain.value = duzey;
+      k.connect(g);
+      g.connect(b.destination);
+      k.onended = () => {
+        k.disconnect();
+        g.disconnect();
+      };
+      ortamKis(); // ortam sesi kısa süre hafifçe kısılır
+      k.start();
+    } catch {
+      // Ses çalınamazsa oyun sessiz sürer
+    }
+  });
+}
+
+// Efekt ve yuvarlanma dosyalarını önden indirir (delik ekranı açılınca çağrılır; ilk dokunuştan önce de çözülebilir).
+export function efektleriOndenYukle(): void {
+  const b = sesBaglami();
+  if (!b) return;
+  efektleriHazirla(b);
+  for (const z of ['tahta', 'tas', 'cim', 'kum']) void sesDosyasiYukle(b, EFEKT_KLASORU, `yuvarlanma-${z}`);
 }
 
 // Müzik kanalı: dosya varsa döngüde çalar; kapalıysa durur. Tarayıcı ilk dokunuştan önce çalmaya izin vermeyebilir.
@@ -142,15 +184,26 @@ export function carpma(hiz: number, simdi: number = performance.now()): void {
   const desen = carpmaDeseni(hiz);
   if (desen === null || simdi - sonCarpma < TITRESIM.carpmaBekleme) return;
   sonCarpma = simdi;
-  efekt('carpma');
+  efekt('carpma', carpmaSesi(hiz));
   titret(desen);
 }
 
-// Top deliğe girdi: efekt sesi ve deliğe giriş titreşimi.
-export function deligeGirdi(): void {
+// Çarpma sesinin seviyesi hıza göre (DENEME, kulakla denenmedi): titreşim eşiğinde (enAzHiz) %30, tamHiz ve üstünde %100.
+export const CARPMA_SESI = { enAz: 0.3, tamHiz: 5 } as const; // tamHiz: m/sn
+export const carpmaSesi = (hiz: number): number =>
+  CARPMA_SESI.enAz + (1 - CARPMA_SESI.enAz) * Math.min(1, Math.max(0, (hiz - TITRESIM.enAzHiz) / (CARPMA_SESI.tamHiz - TITRESIM.enAzHiz)));
+
+// Top deliğe girdi: efekt sesi ve deliğe giriş titreşimi. parAlti: delik par altında bitti (başarı ezgisi de çalar).
+export function deligeGirdi(parAlti = false): void {
   efekt('delik');
   titret(TITRESIM.delik);
+  if (parAlti) window.setTimeout(() => efekt('basari'), BASARI_GECIKME * 1000);
 }
+// Başarı ezgisi deliğe giriş sesinden bu kadar saniye sonra (DENEME).
+export const BASARI_GECIKME = 0.35;
+
+// Top suya düştü (14'teki birikinti, Fener'de deniz).
+export const suyaDustu = (): void => efekt('su');
 
 // Efekt ya da müzik dosyası var mı (Ayarlar'daki "efekt sesleri ve müzik yakında" notu bunu okur; ortam sesi sayılmaz)
 export const sesDosyasiVar = () => MUZIK_DOSYALARI.length > 0 || Object.values(SES_DOSYALARI).some((l) => l.length > 0);

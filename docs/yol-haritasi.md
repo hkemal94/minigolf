@@ -5,6 +5,20 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Oyun sesleri: efektler ve yuvarlanma (9 Aralık 2026; öneri, `ajans/oyun-sesleri`)
+
+Kemal'in 9 Aralık kararları (aday listesinden sonra). Belge 5.1.2.
+- **Delikte müzik yok;** ortam sesi ve efektler.
+- **Yuvarlanma sesi:** top yuvarlanırken zemine göre ses (taş sert ve parlak, çim boğuk ve kısık, kum hışırtılı; tahta hâli hazır, oyunda
+  tahta zemin yok). Hızlı top daha yüksek ve tiz, yavaşlayınca söner. Kemal'in seçtiği Freesound kaydı indirilemedi (giriş istiyor);
+  yerine OpenGameArt'tan CC0 bir yuvarlanma kaydı (qubodup) kullanıldı.
+- **Efektler:** kenara çarpma (hıza göre), suya düşme (14'teki birikinti, Fener'de deniz), par altı başarı ezgisi, tur sonu ezgisi.
+  Hepsi OpenGameArt, CC0 (`docs/lisanslar.md`; Hakkında → Lisanslar ve emeği geçenler).
+- **Yok:** vuruş, deliğe düşme, menü tık sesi (adaylar Freesound'da, indirme giriş istiyor; Kenney sitesi erişime kapalı). Kod hazır.
+- **Vuruş sınırı 10** Kemal onayladı (DENEME işareti kalktı).
+**Denendi:** `npm run build` temiz; ses dosyalarının süre ve seviyesi ölçüldü. **Denenmedi:** hiçbir ses kulakla dinlenmedi; telefonda
+denenmedi; yuvarlanma sesinin hıza ve zemine göre değişimi yalnız kodda. **Kemal'den:** telefonda dinleyip beğenmediğini söylemek.
+
 ## Ayarlar ve erişilebilirlik: duraklat, renk körlüğü, vuruş sınırı (9 Aralık 2026; öneri, `ajans/ayarlar-ve-erisilebilirlik`)
 
 Kemal'in 9 Aralık kararları (Onay bekleyenler, 29 soru; "hepsi şimdi"). Belge 5.8, 2. bölüm, 7. bölüm.
@@ -12,7 +26,7 @@ Kemal'in 9 Aralık kararları (Onay bekleyenler, 29 soru; "hepsi şimdi"). Belge
   geri tuşu delikte duraklatı açar; duraklatta geri önce alt sayfayı, sonra duraklatı kapatır.
 - **Renk körlüğü modu:** Ayarlar → Görünüm; açıkken kiremit yerine turuncu (bordür, bayrak, nişan oku, küçük plan, menüler), "dışarı"
   işareti mavi ve çarpı, uyarı kutusu mavi.
-- **Vuruş sınırı:** DENEME 10; sınıra gelince delik cezasız biter (skor = sınır), skor kartında "SINIR" işareti.
+- **Vuruş sınırı:** 10 (Kemal onayladı, 9 Aralık); sınıra gelince delik cezasız biter (skor = sınır), skor kartında "SINIR" işareti.
 - **Küçük ayarlar:** ses ilk açılışta orta (50), ortam %20 (DENEME); kolay modda nişan oku sekmeyi noktalarla gösterir; tribünde tam güçte top
   koltukların üstünden aşar (eşik DENEME).
 - **Yalnız belgede:** delik ağzındaki sekme düzeltmesi yalnız yeni turlarda (Stadyum ve Fener'e dokunulmadı); toprak hızı, testere zorluk,
@@ -21,8 +35,8 @@ Görüntüler `docs/ekranlar/ayar-*.png` (galeride "Oynanabilir prototip"). **De
 (390 × 844) duraklat, ayarlar, çıkış sorusu, geri tuşu sırası, renk körlüğü açık ve kapalı, kolay moddaki sekme noktaları, vuruş sınırı anı
 ve skor kartı açılıp bakıldı; koltuk aşma fizikle ölçüldü (tam güçte her yöne 180 vuruştan 7'de 77'si, 8'de 79'u aşıyor; %90 güçte hiçbiri).
 **Denenmedi:** gerçek telefonda; renk körlüğü modunun renk körü bir oyuncuyla denenmesi; oyun botları (`scripts/oyna-bot.mjs`,
-`delik-bot.mjs`) baştan sona koşturulmadı. **Kemal'den:** vuruş sınırının değeri; renk körlüğü paletinin uygunluğu.
-**Sona kalan:** Fener taslak turunda duraklat ve vuruş sınırı yok (ayrı küçük iş); seslerin CC0 aday listesi (ajans); veri sorumlusu ve emeği
+`delik-bot.mjs`) baştan sona koşturulmadı. **Kemal'den:** ~~vuruş sınırının değeri~~ (10, onaylandı); renk körlüğü paletinin uygunluğu.
+**Sona kalan:** Fener taslak turunda duraklat ve vuruş sınırı yok (ayrı küçük iş); ~~seslerin CC0 aday listesi (ajans)~~ (geldi, yukarıda); veri sorumlusu ve emeği
 geçenler DK Lite'ın cevabını bekliyor; KKM'deki oyun bağlantısının düzeltilmesi (KKM işi); yeni turlarda delik ağzı sekmesi.
 
 

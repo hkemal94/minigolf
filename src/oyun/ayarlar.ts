@@ -170,10 +170,10 @@ export const KURAL = {
   geriAlEk: 1,
   // Karar (Kemal, 5 Aralık 2026 gece): geri alınan delikte Tertemiz rozeti (cezasız) gelmez. false: gelir.
   geriAlTertemiziBozar: true as boolean,
-  // Karar (Kemal, 9 Aralık 2026): delik başına vuruş sınırı olsun; değeri Kemal denedikten sonra söyler. DENEME: 10 (tek yer).
+  // Karar (Kemal, 9 Aralık 2026): delik başına vuruş sınırı olsun; değeri 10 (Kemal onayladı, 9 Aralık 2026; tek yer).
   // Sınıra gelince (son vuruştan sonra top durunca, delikte değilse) delik ceza olmadan biter, skor = sınır; oyun sürer.
   // Ceza vuruşları (dışarı, geri al) sayıyı sınırın üstüne çıkarsa da skor sınırda kalır. Sınırı kaldırmak için 0 yazılır.
-  vurusSiniri: 10, // DENEME
+  vurusSiniri: 10, // Kemal onayladı (9 Aralık 2026)
 } as const;
 
 // --- Stadyum Turu cilası (5 Aralık 2026; Kemal: "Hepsi; son hâlinde bazı çıkaracağım şeyler olacak"). Her yeni davranış
