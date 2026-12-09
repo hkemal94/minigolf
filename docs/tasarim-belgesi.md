@@ -359,6 +359,12 @@ karakteri, adı, yüzü yok.
   düşünce kısa bir kutlama (bayrak dalgalanır); par ve yıldız 3.3'te.
 - **Tur sonu:** 18 deliğin vuruşları; "kaybettin" yok.
 
+**Vuruş göstergesi denemesi (Kemal, 9 Aralık 2026: ince kırmızı çizgi beğenilmedi; deneme, `ajans/vurus-gostergesi`; karar Kemal'in):**
+üç seçenek yalnız adresle açılır, varsayılan değişmedi: `?gosterge=1` kalın, güçle dolan ve renk değiştiren ok (yeşil → sarı → kiremit; arkada en
+çok güçteki boy soluk); `?gosterge=2` zeminde topun duracağı yer (halka) ve kısa kesik yön izi; `?gosterge=3` topun yanında dikey güç çubuğu ve
+kalın kısa yön oku. Topun duracağı yer oyunun kendi fiziğiyle hesaplanır (kolay moddaki gibi, sekmeler dahil); ekranda "yaklaşık" yazılır
+(hareketli engeller yer değiştirebilir). Ölçüler ve yeşil, sarı tonları DENEME.
+
 ## 3. Turlar, delikler, engeller, zorluk
 
 ### 3.1 Tur ve delik düzeni
