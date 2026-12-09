@@ -33,6 +33,42 @@
   "gorseller": [
     {
       "bolum": "fener",
+      "grup": "Adım 9: 17 oynanabilir taslak (9 Aralık; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Delik 17 · burnun sırtı: başlangıç (dar toprak sırt tepeye doğru yokuş yukarı; iki yanı kenarsız, ortası en dar; solda kuru ot şeridi; delik üstteki düzlükte, ekranın üstünde kalır)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-oyna/fener-oyna-41-delik-17-baslangic.jpg",
+      "not": "Oynanabilir taslak; ölçü, eğim, par ve zorluk DENEME. Ad yok. Fizik Stadyum'unki. Tek bayrak, deliğin içinde. Bot fareyle oynadı (topa dokun, geri çek, bırak); zaman deneme kancasıyla ileri sarıldı. Tarayıcıda 390 × 844; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Adım 9: 17 oynanabilir taslak (9 Aralık; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Delik 17 · delikte: 2 vuruş, 3 yıldız (bot; ilk vuruş başlangıcın arka kenarından sekip sırtı çıktı, deliğin ≈ 0,3 m yanında durdu; ikincisi deliğe)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-oyna/fener-oyna-42-delik-17-delikte.jpg",
+      "not": "Oynanabilir taslak; ölçü, eğim, par ve zorluk DENEME. Ad yok. Fizik Stadyum'unki. Tek bayrak, deliğin içinde. Bot fareyle oynadı (topa dokun, geri çek, bırak); zaman deneme kancasıyla ileri sarıldı. Tarayıcıda 390 × 844; gerçek telefonda denenmedi. Bot nişanı kusursuz; insan için sırtta düz kalmak daha zor."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Adım 9: 17 oynanabilir taslak (9 Aralık; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Delik 17'nin yeri: önizleme, Tepe görünüşü (sırt Sahil Yolu'nun doğusunda, patikanın üstünde; önde 18, arkada fener)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/fener-oyna/fener-oyna-43-tepe-17-yeri.jpg",
+      "not": "Önizleme; arazi ve ölçüler DENEME. Sırtın altındaki arazi pist boyunca düzlendi (8'deki gibi). Tarayıcıda 390 × 844; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Adım 9: 17 oynanabilir taslak (9 Aralık; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
+      "baslik": "Ana ekran → Turlar: Fener kartında 18 kutunun hepsi dolu; \"18 deliğin hepsi taslak\"",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/ana-ekran-fener-turlar-17-390x844.png",
+      "not": "Taslak tur; par DENEME. Bot: ana ekran → Turlar → Fener. Tarayıcıda 390 × 844; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
       "grup": "Adım 8: 15 oynanabilir taslak (9 Aralık; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",
       "baslik": "Delik 15 · fener odası: başlangıç (halka pist lambanın altındaki göbeğin çevresinde; sağda kısa yolu kapatan kiremit kenar, solda dönen kol ışıkla birlikte ileri gidiyor; odanın kameraya bakan yarısı kesitle açık)",
       "tarih": "2026-12-09",

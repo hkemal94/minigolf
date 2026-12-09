@@ -7,6 +7,7 @@
 // Adım 5 (8 Aralık gece): 7 (kıyı kayalığı: kısa yol ve uzun yol) ve 10 (avlunun dışındaki kayalar: dar kapı); aynı plan.
 // Adım 6 (8 Aralık gece): 13 (avlunun yola bakan yanı). Adım 7 (9 Aralık): 11 (kulenin çevresi: yan eğim, kaideden sekme); aynı plan.
 // Adım 8 (9 Aralık): 15 (fener odası: lambanın altında dönen kol, turun ilk hareketlisi; fenerin ışığının saatine bağlı); aynı plan.
+// Adım 9 (9 Aralık): 17 (burnun sırtı: iki yanı açık dar sırt, yokuş yukarı); aynı plan. Bununla 18 deliğin hepsi oynanabilir taslak.
 // Fizik Stadyum'unkiyle aynı (src/oyun/fizik.ts): kutular, delik, aynı top ve vuruş. Her delik kendi yerel ekseninde kurulur
 // (başlangıç (0, 0, 0) yakını, pist -z yönünde), sonra arazinin üstüne taşınıp çevrilir. Ad yok.
 // BÜTÜN ölçüler, eğimler, yavaşlamalar, par ve zorluk DENEME (Kemal onaylamadı).
@@ -1307,7 +1308,89 @@ function delik15(): TaslakDelik {
   };
 }
 
+// ---------- Adım 9 (9 Aralık): 17 (Oyun Tasarımcısı'nın planı, docs/plan/fener-turu-plani.md) ----------
+// Krokideki biçim (docs/galeri/fener-plan/delik-17.svg); ölçüler kroki ölçeğinden (50 piksel = 1 m) okundu. Ölçü, eğim, par, zorluk DENEME. Ad yok.
+
+// DENEME · 17'nin ölçüleri (krokiden; Kemal onaylamadı).
+export const DELIK_17 = {
+  // Sırtın yarı genişliği üç yerde (krokide başlangıç ucu 1,4 m, ortası 0,92 m, delik ucu 1,52 m); arası düz çizgiyle daralır, açılır.
+  // z: yerel (başlangıç 0, pist -z); başlangıç ucu +0,7 m'de, en dar yer -5,3 m'de, delik ucu -10,1 m'de.
+  kenarZ: [0.7, -5.3, -10.1] as [number, number, number],
+  yariEn: [0.7, 0.46, 0.76] as [number, number, number],
+  // Yokuş: 8'deki oran (%10); başlangıcın düzlüğünden sonra 7 m'de 0,7 m çıkar, üstte düzlük (delik orada).
+  yokusBas: -0.3,
+  yokusSon: -7.3,
+  ust: 0.7,
+  // Kuru ot şeridi: sol (yerel -x) kenarda, yokuşun üstünde; sırtın kenarından pistin ortasına 0,2 m kalana kadar.
+  otZ: [-4.1, -2.5] as [number, number],
+  otIcX: -0.2,
+  delik: [0, -9.3] as [number, number], // krokideki yer: delik ucundan 0,8 m
+  // Sırt topraktan bir yatak: arazinin düzlüğünden 0,45 m yüksek (iki yanından düşen top dışarı; 7'deki kaya yatak gibi).
+  yatak: 0.45,
+  parca: 0.5, // eni değişen pist bu boyda dilimlere bölünür (her dilim kendi ortalama eninde; kenarda en çok 1 cm basamak)
+} as const;
+
+// ---------- 17 · Burnun sırtı (zor, par 4; iki yanı açık dar sırt, yokuş yukarı) ----------
+// Sahil Yolu'nu geçen patikanın üstünde, tepeye doğru dar bir toprak sırt: iki yanı kenarsız, sırttan düşen top dışarı (+1, son yerine).
+// Başlangıç düzlüğünden sonra yokuş (güç yetmezse top geri yuvarlanır, başlangıcın arka kenarında durur; 8'deki gibi), ortası en dar; yokuşun
+// sol kenarında kısa bir kuru ot şeridi kenardan düşmeden önce topu yavaşlatır. Üstte düzlük, delik orada. Kenar yalnız baş ve sonda.
+// Yerel eksen: başlangıç (0, 0, 0), pist -z (doğu-kuzeydoğu, tepeye doğru), sol -x (kuzey). Yer: patikanın 40/-13 çevresi, DUZLUKLER[8].
+function delik17(): TaslakDelik {
+  const B = DELIK_17;
+  const [zA, zM, zU] = B.kenarZ;
+  const [hA, hM, hU] = B.yariEn;
+  const toprak = surt(FENER_FIZIK.toprakYavaslama);
+  const ot = surt(FENER_FIZIK.kuruOtYavaslama);
+  const ts = FENER_FIZIK.toprakZeminSekme;
+  const alt = -B.yatak - 0.05;
+  // Bu z'de sırtın yarı genişliği ve pistin yüksekliği.
+  const yariEn = (z: number) => (z >= zM ? hM + ((hA - hM) * (z - zM)) / (zA - zM) : hM + ((hU - hM) * (z - zM)) / (zU - zM));
+  const yuk = (z: number) => (z >= B.yokusBas ? 0 : z <= B.yokusSon ? B.ust : (B.ust * (B.yokusBas - z)) / (B.yokusBas - B.yokusSon));
+  // Dilim sınırları: yokuşun başı ve sonu, kuru otun iki ucu ve en dar yer her zaman sınır; arası en çok B.parca.
+  const sabit = [zA, B.yokusBas, B.otZ[1], B.otZ[0], zM, B.yokusSon, zU];
+  const sinir: number[] = [];
+  for (let i = 0; i < sabit.length - 1; i++) {
+    const n = Math.max(1, Math.ceil((sabit[i] - sabit[i + 1]) / B.parca - 1e-9));
+    for (let k = 0; k < n; k++) sinir.push(sabit[i] + ((sabit[i + 1] - sabit[i]) * k) / n);
+  }
+  sinir.push(zU);
+  const delik = { x: B.delik[0], y: B.ust, z: B.delik[1], yaricap: 0.054, derinlik: FIZIK.delikDerinlik };
+  const parcalar: Parca[] = [];
+  for (let i = 0; i < sinir.length - 1; i++) {
+    const z1 = sinir[i];
+    const z0 = sinir[i + 1];
+    const h = (yariEn(z0) + yariEn(z1)) / 2;
+    const y1 = yuk(z1);
+    const y0 = yuk(z0);
+    const egik = y0 !== y1;
+    const otta = z0 >= B.otZ[0] - 1e-9 && z1 <= B.otZ[1] + 1e-9;
+    const delikli = z0 <= B.delik[1] && z1 >= B.delik[1];
+    const parca = (xa: number, xb: number, surtunme: number, gorunus: Gorunus): Parca => ({
+      kutu: egik ? rampa(xa, xb, z0, z1, y0, y1, 0.3, ts, surtunme) : kutu(xa, xb, z0, z1, alt, y0, ts, surtunme, delikli),
+      gorunus,
+    });
+    if (otta) parcalar.push(parca(-h, B.otIcX, ot, 'kuruOt'), parca(B.otIcX, h, toprak, 'toprak'));
+    else parcalar.push(parca(-h, h, toprak, 'toprak'));
+    // Yokuşun altı toprak dolgu (yalnız çizim; yandan bakınca sırt havada durmasın).
+    if (egik) parcalar.push({ kutu: kutu(-h + 0.01, h - 0.01, z0, z1, alt, Math.min(y0, y1) - 0.03, 0, 0), gorunus: 'toprak', yalnizCizim: true });
+  }
+  parcalar.push(kenar([-hA, zA], [hA, zA], 0), kenar([-hU, zU], [hU, zU], B.ust));
+  const cokgen: Nokta[] = [[-hA, zA], [hA, zA], [hM, zM], [hU, zU], [-hU, zU], [-hM, zM]];
+  const dunya: Dunya = {
+    kutular: parcalar.filter((p) => !p.yalnizCizim).map((p) => p.kutu),
+    delik,
+    topYaricap: R,
+    // Sırttan düşen top yamaca iner: pistin altına inince dışarı (6 ve 7'deki gibi).
+    icerde: (x, y, z) => y > -0.3 && x > -hU - 0.6 && x < hU + 0.6 && z > zU - 0.6 && z < zA + 0.6,
+    pistte: (x, y, z) => y > -0.05 && icinde(cokgen, x, z),
+  };
+  // Patikanın doğrultusu (Sahil Yolu'ndan tepeye; arazi.ts PATIKA 40/-13 → 54/-20). Arazi pistin altında DUZLUKLER[8]'da düzlenir.
+  const aci = yoneAci(14, -7);
+  const yer = yerlestir(8, 0, (zA + zU) / 2, aci, 0.05 + B.yatak);
+  return { no: 17, par: 4, zorluk: 'zor', dunya, parcalar, baslangic: [0, R, 0], ...yer, kamera: [0.3, 3.0, 4.0], bakis: [0, 0.3, -1.2] };
+}
+
 // Fener deliklerinin tek listesi (oynanabilir taslaklar); düğmelerin sırası deliğin numarasıyla. 8 Aralık: 5, 9, 12; gece 2, 3, 4, sonra 7, 10 eklendi;
-// ardından 13; 9 Aralık 11, sonra 15.
-export const TASLAK_DELIKLER: TaslakDelik[] = [delik1(), delik2(), delik3(), delik4(), delik5(), delik6(), delik7(), delik8(), delik9(), delik10(), delik11(), delik12(), delik13(), delik14(), delik15(), delik16(), delik18()];
+// ardından 13; 9 Aralık 11, sonra 15, sonra 17 (18 deliğin hepsi).
+export const TASLAK_DELIKLER: TaslakDelik[] = [delik1(), delik2(), delik3(), delik4(), delik5(), delik6(), delik7(), delik8(), delik9(), delik10(), delik11(), delik12(), delik13(), delik14(), delik15(), delik16(), delik17(), delik18()];
 export const taslakDelik = (no: number) => TASLAK_DELIKLER.find((d) => d.no === no);

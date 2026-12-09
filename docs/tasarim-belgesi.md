@@ -742,6 +742,31 @@ onun ardından halkayı dolanıp deliğin ≈ 0,3 m yanına, ikincisi deliğe (2
 Turlar'daki kart `ekranlar/ana-ekran-fener-turlar-15-390x844.png`. *Denenmedi:* gerçek telefon; kolu elle zamanlamanın zorluğu (yalnız hesapla ve
 botla bakıldı); telefonda kesitin akıcılığı.
 
+**Adım 9 · 17 oynanabilir taslak (9 Aralık 2026; öneri, `ajans/fener-17`; Kemal onaylamadı).** Kems'in işi: Fener'in son kalan deliği (17).
+Kroki plandaki gibi (`galeri/fener-plan/delik-17.svg`), ölçüler kroki ölçeğinden (50 piksel = 1 m). `?fenerOnizleme=1` → "Oyna: 17" (ya da
+`&oyna=17`). Kod `src/fener/deliklerTaslak.ts` (`delik17`; ölçüler `DELIK_17`). Fizik ayarlarına dokunulmadı; yeni parça yok (8'deki yokuş, 6 ve 7'deki
+kenarsız yan, kuru ot). **Bununla Fener'in 18 deliğinin hepsi oynanabilir taslak:** Turlar'daki taslak Fener kartında 18 kutunun hepsi dolu,
+"Yakında" yerine "18 deliğin hepsi taslak"; taslak turun par toplamı 56 (DENEME; Adım 0 tablosuyla aynı). Ekranda yeni yazı (İngilizcesi de):
+Turlar'daki "18 deliğin hepsi taslak" ve tur sonundaki "Bu turun 18 deliğinin hepsi taslak. Taslak tur: pul ve yıldız kaydı yok." (eski yazı
+"öbürleri yakında" diyordu). Planda 17 için açık soru yoktu; sırtın eni 7. bölümde soru. Turun asıl açılışı (`TURLAR`'da `hazir: true`, 30 yıldız
+kilidi) değişmedi.
+
+| Delik | Ne var (öneri) | Ölçü (DENEME) | Par · zorluk (DENEME) | Hesapla denenen (oyunun fiziğiyle) |
+|---|---|---|---|---|
+| 17 · burnun sırtı | dar toprak sırt, tepeye doğru: kısa başlangıç düzlüğü, yokuş yukarı, üstte düzlük ve delik. İki yanı baştan sona kenarsız: sırttan düşen top dışarı (+1, son yerine); kenar yalnız başlangıcın arkasında ve sırtın ucunda. Ortası en dar. Yokuşun sol kenarında kısa kuru ot şeridi (kenardan düşmeden önce topu yavaşlatır). Güç yetmezse top geri yuvarlanır, başlangıcın arka kenarında durur (8'deki gibi) | ≈ 10,8 m; en uçlarda 1,4 ve 1,52 m, ortada (başlangıçtan 5,3 m) 0,92 m; yokuş 7 m'de 0,7 m (%10, 8'in oranı); kuru ot 1,6 m × ≈ 0,3 m; delik uçtan 0,8 m; sırt düzlenmiş arazinin 0,45 m üstünde | 4 · zor | 9000 ilk vuruşta 10'u girer (biri düz vuruşla güç %72'de; dokuzu başlangıcın arka kenarından sekip, güç %92–100); 5919'u dışarı (her yön sayıldı). Düz vuruşta güç %70–80 sırtın üstüne çıkar, azı geri yuvarlanır, fazlası çoğu zaman yandan düşer; düz yöne yakın (±10°) vuruşta güç %48'den sonra çoğu dışarı. Üst düzlükte duran 82 ilk vuruştan seçilen 21 yerin hepsinden ikinci vuruşta giren yol var; başlangıçta bekleyen toptan seçilen yerlerin çoğundan da (40 yerin 31'i) |
+
+*Yer:* Sahil Yolu'nun doğusunda, yoldan tepeye çıkan patikanın üstünde (haritadaki kaba çizgi; patikanın doğrultusu, doğu-kuzeydoğu); başlangıç kulenin
+ekseninden 37,2 m doğu, 10,6 m kuzey; delik 45,5 m doğu, 14,8 m kuzey. Sırtın altındaki arazi pist boyunca düzlendi (`src/fener/arazi.ts` →
+`DUZLUKLER`, 8'deki gibi; yolun orta çizgisine ≈ 16 m, ona değmez): düzlük ≈ 111 m, pistin üstü 111,5–112,2 m (Adım 0'daki "112 m").
+*Plandan fark:* arazide (kodla çizilen burun, `arazi.ts`) burada bir sırt biçimi yok; arazi tepeye doğru düzgün yükselir. "İki yanı yamaç" bu yüzden
+sırtın kendisiyle verildi: pist düzlenmiş arazinin 0,45 m üstünde toprak bir yatak, iki yanı açık (7'deki kaya yatak gibi); arazinin biçimi
+değiştirilmedi. Sırtın daralıp genişleyen kenarı fizikte 0,5 m'lik dilimlerden (kenarda en çok 1 cm basamak; yakından bakınca yan yüzde ince basamaklar görünür).
+*Tarayıcıda (390 × 844):* bot deliği fareyle oynadı (topa dokun, geri çek, bırak). Tek vuruşta giren yol olduğu için botun ilk vuruşu girmeyen
+vuruşlarla sınırlandı: ilk vuruş başlangıcın arka kenarından sekip sırtı çıktı, deliğin ≈ 0,3 m yanında durdu; ikincisi deliğe (2 vuruş; bot nişanı
+kusursuz). Zaman deneme kancasıyla ileri sarıldı. Kamera başlangıcın arkasında; delik ekranın üstünde kalır (parmakla çevrilir). Görüntüler
+`galeri/fener-oyna/` 41–43; Turlar'daki kart `ekranlar/ana-ekran-fener-turlar-17-390x844.png`. *Denenmedi:* gerçek telefon; tur sonundaki yeni yazı
+(yalnız derleme denetimi); 18 deliği baştan sona tek turda oynamak. *Açık soru:* 7. bölüm, "17: sırtın eni".
+
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
 ### 4.1 Yer (künye)
@@ -2242,6 +2267,10 @@ Kemal'in kararını bekleyenler.
   kuruldu. (a) %4 kalsın: top yuvarlanırken dışa kıvrılır, durduğu yerde kalır; (b) daha dik (≈ %7 ve üstü): yerçekimi toprağın
   yavaşlamasını (0,65) aşar, top eğimde hiç durmaz, hep dış kenara iner; delik ancak top yuvarlanırken girer (daha zor; denenmedi);
   (c) eğim olmasın: yalnız kaideden ve dış kenardan sekme (daha kolay).
+- **Fener 17: sırtın eni** (9 Aralık; 3.4 "Adım 9"; önerilen ilk sırada). Krokideki gibi iki yanı kenarsız, ortası 0,92 m; ilk vuruşların
+  çoğu (9000'de 5919) yandan düşüyor. Planın notu: "yorucu gelirse en genişletilir". (a) böyle kalsın: 18'den önce ikinci zor delik, ölçülü
+  vuruş ister; (b) sırt 0,2 m genişlesin (ortası ≈ 1,1 m; daha bağışlayıcı, denenmedi); (c) yalnız başlangıç düzlüğünün iki yanına kısa kenar
+  konsun (geri yuvarlanan top yandan düşmesin; krokiden ayrılır, denenmedi).
 
 ## 8. Ödül: pul koleksiyonu
 
