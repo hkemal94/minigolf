@@ -123,6 +123,27 @@ export const SEFFAFLIK = {
   halkaBoy: 1.9,
 } as const;
 
+// --- Kamera ve görüş (Kemal, 9 Aralık 2026, telefonda oynayınca: "top tepelerin ve binaların arkasında kalınca görünmüyor").
+// Top durunca kamera kendiliğinden topa döner; ekranda her an "Topa dön" düğmesi; engelin arkasındaki topun silüeti
+// engelin önünde çizilir. Stadyum (src/oyun/Sahne.tsx) ve Fener turu (src/fener/Oyna.tsx). Bütün değerler DENEME.
+export const GORUS = {
+  // DENEME · Kameranın topa dönüşünün yumuşaklığı (büyük: daha çabuk). Telefonda "hareketi azalt" açıksa dönüş anında olur.
+  donus: 4,
+  // DENEME · Stadyum: top durunca kamera en az bu yakınlığa (KAMERA.yakinlik ölçüsünde) ve en az bu eğime gelir; oyuncu
+  // çok uzaklaştırdıysa ya da kamerayı yere yatırdıysa geri gelir. Daha yakın ya da daha tepeden bakıyorsa dokunulmaz.
+  enAzYakinlik: 120,
+  enAzEgim: (38 * Math.PI) / 180,
+  // DENEME · Fener turu: top durunca kameranın topa uzaklığı (m) bu aralığa, yerden açısı en az bu değere gelir.
+  fenerEnYakin: 1.8,
+  fenerEnUzak: 4.5,
+  fenerEnAzAci: (30 * Math.PI) / 180,
+  // DENEME · Fener turu: aradaki tepe ya da bina topu örtünce kamera bu açıya kadar (yerden) yükselir.
+  fenerEnCokAci: (62 * Math.PI) / 180,
+  // DENEME · Engelin arkasındaki topun silüeti: ekrandaki en küçük yarıçapı (piksel) ve opaklığı.
+  siluetPiksel: 7,
+  siluetOpaklik: 0.92,
+} as const;
+
 // --- Oyuncu ayarları (oyundaki küçük ayar menüsü)
 export const OYUNCU = {
   // Karar: Kemal, 19 Kasım 2026 · Kolay mod: çekerken topun duracağı yer gösterilir (aynı fizikle, sekmeler dahil).

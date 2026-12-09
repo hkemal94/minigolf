@@ -17,6 +17,21 @@ telefonda; parmağın kusuruyla ortalama vuruş; dokunmatik botlar. **Kemal'den:
 denmişti); Fener'in %10'luk toprak yokuşlarında top dengede (3, 8, 17); iki toprak mı tek toprak mı (belge 7. bölüm).
 **Sona kalan:** Fener 16'da merdivenden iniş biraz uzadı (ortanca 8,9 → 10,3 sn); 8 ve 17'de gücü yetmeyen top yokuşta kalıyor (soru).
 
+## Kamera ve görüş: topa dönüş, "Topa dön", engelin arkasındaki top (9 Aralık 2026; öneri, `ajans/kamera-ve-gorus`)
+
+Kemal telefonda oynadı (9 Aralık): "top tepelerin ve binaların arkasında kalınca görünmüyor", "kamera topu ortalamıyor". Belge 2. bölüm sonu.
+- **Top durunca kamera kendiliğinden topa döner** (yumuşak). Stadyum: kamera topu zaten izliyordu; oyuncu çok uzaklaştırdıysa ya da yere
+  yatırdıysa yakınlık ve eğim geri gelir. Fener: kamera topa gelir, uzaklığı ve yerden açısı sınıra getirilir; top bir tepenin ya da
+  binanın arkasındaysa kamera biraz yükselir. Oyuncu kamerayı eliyle oynatınca dönüş bırakılır.
+- **"Topa dön" düğmesi** her an: Stadyum'da "Deliğe bak"ın solunda, Fener'de alt şeritte (vizör simgeli yuvarlak düğme; yazısı ekran okuyucu için).
+- **Engelin arkasındaki top:** Fener'de de arazi, duvarlar, fener, kaya ve bitkiler topun çevresinde şeffaflaşır (Stadyum'daki gibi); iki turda
+  da topun silüeti (beyaz daire, lacivert dış hat) engelin önünde çizilir.
+Değerler DENEME (`ayarlar.ts` → `GORUS`). Delik, fizik, renk paleti değişmedi. Görüntüler `docs/ekranlar/kamera-gorus/` (galeride).
+**Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844): Stadyum 1 ve Fener 1 başta, ortada, deliğe yakın; Fener 2'de
+duvarın arkası (önce / sonra); Stadyum 7'de tribünün arkası; Fener'in 18 deliğinde birer iki vuruşla hızlı tarama; "Topa dön" Fener turunda.
+**Denenmedi:** gerçek telefonda (akıcılık, parmakla); Stadyum'un 18 deliği tek tek taranmadı (1 ve 7'ye bakıldı); oyun botları baştan sona koşmadı.
+**Kemal'den:** dönüşün hızı ve kameranın topa uzaklığı uygun mu (DENEME).
+
 ## Vuruş göstergesi: üç seçenek (9 Aralık 2026; deneme, `ajans/vurus-gostergesi`; karar Kemal'in)
 
 Kemal (9 Aralık): ince kırmızı çizgi beğenilmedi, topun ne kadar gideceği anlaşılmıyor. **Yalnız adresle**, oyun adres eki olmadan eskisi gibi:
