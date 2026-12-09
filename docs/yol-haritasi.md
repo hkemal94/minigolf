@@ -5,6 +5,19 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Merkez turu · plan ve kroki (9 Aralık 2026; öneri, `ajans/merkez-plani`)
+
+Kemal (8 Aralık soru turu): tur sırası **Merkez → Çiftlik → Liman**; **Merkez ilkbahar sabahı**, **pazarsız gün** (pazar tezgâhı yok); uzakta
+karakol, Dondurmacı Kızlar, cami, Çiftlik'in hayvanları görünebilir (künyeye göre görünenler). **Oyunda değişen yok**, yalnız plan ve kroki:
+`docs/plan/merkez-turu-plani.md` (18 deliğin yeri, zemini, engeli, zorluk dalgası, hareketli sırası 14 → 17 → 18; KKM modelleriyle eşleşme, modeli
+olmayanlar "model yok"), krokiler `docs/galeri/merkez-plan/` (genel harita ve 18 delik, Fener krokilerinin dilinde; galeride "Merkez turu"), belge
+3.5. Ölçü, zorluk, par DENEME (toplam 54); ad yok. Meydan, yollar ve yapıların yeri KKM tek haritasından; çeşmenin ve çınarın yeri öneri.
+**Denendi:** `npm run build` temiz; krokiler tarayıcıda resme çevrilip bakıldı. **Denenmedi:** oyunda hiçbir şey (delik yok); uzak yapıların
+Merkez'den görünüp görünmediği (arazi okunmadı). **Kemal'den:** üç soru (belge 7, "Merkez turu planından"): uzak manzara, finalin hareketlisi,
+8. delikte pazar binasının yanı.
+**Sıradaki:** Merkez delikleri, önce **Adım 0: meydanın 3B önizlemesi** (gizli sayfa, KKM haritasından meydan, yollar, yakın yapılar ve 18 deliğin
+yerleşimi; Fener Adım 0'ın eşi), sonra nefes delikleri 5, 9, 13, 16.
+
 ## Para modeli kararı belgede (9 Aralık 2026; öneri, `ajans/reklam-karari`)
 
 Kemal (8 Aralık soru turu; 9 Aralık'ta ödüllü reklam araştırmasını onayladı): üç oyunda da **ücretsiz + yalnız isteğe bağlı ödüllü
@@ -640,7 +653,7 @@ oynanır"); gerçek telefonda denenmedi.
 - **Durum (9 Aralık):** Stadyum Turu'nun 18 deliğinin hepsi oynanır (PR #19) ve cilası tamam (kaldığı yerden devam, geri al, hareketli
   engeller; PR #32). Fener Turu'nda 12 oynanabilir taslak delik birleşti: 1–6, 8, 9, 12, 14, 16, 18 (PR #34, #37, #38, #42, #45); 7 ve 10
   (PR #47), 13 (PR #48), 11 (PR #49), 15 (PR #50) ve 17 (`ajans/fener-17`) öneride; bunlarla 18 deliğin hepsi oynanabilir taslak. Pullar her
-  turun kendi serisi (PR #33).
+  turun kendi serisi (PR #33). 3. tur Merkez (Kemal, 8 Aralık): plan ve kroki öneride (`ajans/merkez-plani`), delik yok.
 
 - **Par "deneme" işareti kalktı (1 Aralık, Kemal):** par kuralı onaylı (kolay 2, orta 3, zor 4; 1, 3, 7 Kemal'in sayıları). Par sayılarının yanındaki "deneme" yazısı delik listesinden, oyun içi göstergeden ve skor kartından kalktı; delik listesindeki "DENEME yazan par henüz onaylanmadı" notu da kalktı. Ana ekranda 3B stat, alt menüde dört flama sekme, skor kartında tek tablo kaldı (Kemal'in cevapları).
 
@@ -751,6 +764,8 @@ oynanır"); gerçek telefonda denenmedi.
 6. **Kemal'in telefon denemesi** (Stadyum cilasından sonra): tam tur, kaldığı yerden devam, geri al, hareketli engellerin süreleri;
    çıkarılacaklar `src/oyun/ayarlar.ts`'ten kapatılır (`CILA`, `ZORLUK`).
 7. **2. tur (Fener):** delik planı (Oyun Tasarımcısı), sonra oynanır delikler; Nisan 2027'nin ayın turu.
+8. **3. tur (Merkez; Kemal 8 Aralık, sonra 4. Çiftlik, 5. Liman):** plan ve kroki geldi (9 Aralık; öneri, `ajans/merkez-plani`). Sıradaki:
+   Merkez delikleri, önce meydanın 3B önizlemesi (Adım 0), sonra nefes delikleri 5, 9, 13, 16; hareketliler (14, 17, 18) en sonda.
 
 ## Sona kalanlar
 

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" font-family="Poppins, sans-serif">
+  <!-- Merkez Turu planı · Delik 8 (taslak). Pazar binasının yanı; pazarsız gün, tezgâh yok. Sundurma modelde varsa (açılıp bakılmadı). Kuşbakışı kroki; ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 09-12-2026. -->
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E1C4F"/></marker>
+  </defs>
+  <rect width="600" height="900" fill="#FAF8F5"/>
+  <text x="30" y="58" font-size="34" font-weight="600" fill="#0E1C4F">Delik 8</text>
+  <text x="570" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
+  <rect x="40" y="120" width="520" height="640" fill="#E8DFCF"/>
+  <rect x="60" y="160" width="150" height="560" fill="#D9D2C5"/>
+  <text x="135" y="440" text-anchor="middle" font-size="13" fill="#0E1C4F" opacity="0.75">pazar binası</text>
+  <!-- yeşil: pist (zemin yerin kendi zemini; kenar ince kiremit bordür) -->
+  <path d="M232,190 L367,190 L367,685 L232,685 Z" fill="#9CBF86"/>
+  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round">
+    <line x1="232" y1="190" x2="367" y2="190"/>
+    <line x1="367" y1="190" x2="367" y2="685"/>
+    <line x1="367" y1="685" x2="232" y2="685"/>
+    <line x1="232" y1="685" x2="232" y2="190"/>
+  </g>
+  <rect x="222" y="255" width="155" height="350" fill="none" stroke="#0E1C4F" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.7"/>
+  <text x="388" y="250" font-size="13" fill="#0E1C4F" opacity="0.8">sundurma</text>
+  <text x="388" y="268" font-size="12" fill="#0E1C4F" opacity="0.7">(modelde varsa;</text>
+  <text x="388" y="284" font-size="12" fill="#0E1C4F" opacity="0.7">soru 3)</text>
+  <circle cx="265" cy="575" r="9" fill="#0E1C4F"/>
+  <circle cx="335" cy="575" r="9" fill="#0E1C4F"/>
+  <circle cx="300" cy="500" r="9" fill="#0E1C4F"/>
+  <circle cx="255" cy="425" r="9" fill="#0E1C4F"/>
+  <circle cx="345" cy="425" r="9" fill="#0E1C4F"/>
+  <circle cx="300" cy="350" r="9" fill="#0E1C4F"/>
+  <circle cx="265" cy="285" r="9" fill="#0E1C4F"/>
+  <circle cx="335" cy="285" r="9" fill="#0E1C4F"/>
+  <text x="440" y="470" font-size="13" fill="#0E1C4F">direkler</text>
+  <path d="M300,650 L300,540 L262,500 L300,460 L300,390 L338,350 L300,310 L300,232" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+  <circle cx="300" cy="650" r="15" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/>
+  <text x="300" y="655" text-anchor="middle" font-size="15" font-weight="600" fill="#0E1C4F">B</text>
+  <circle cx="300" cy="232" r="9" fill="#0E1C4F"/>
+  <line x1="300" y1="232" x2="300" y2="186" stroke="#0E1C4F" stroke-width="2.5"/>
+  <path d="M300,186 L326,194 L300,202 Z" fill="#F26B6F"/>
+  <text x="40" y="822" font-size="13" fill="#0E1C4F" opacity="0.7">zemin: taş (pazar yeri döşemesi)</text>
+  <line x1="40" y1="850" x2="85" y2="850" stroke="#0E1C4F" stroke-width="4"/>
+  <text x="40" y="875" font-size="14" fill="#0E1C4F">1 m</text>
+  <circle cx="540" cy="830" r="36" fill="none" stroke="#0E1C4F" stroke-opacity="0.25"/>
+  <line x1="564.4" y1="838.9" x2="515.6" y2="821.1" stroke="#0E1C4F" stroke-width="2" marker-end="url(#ok)"/>
+  <text x="498.7" y="820" text-anchor="middle" font-size="13" font-weight="600" fill="#0E1C4F">K</text>
+</svg>

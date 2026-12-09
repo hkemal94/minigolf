@@ -26,11 +26,186 @@
       "baslik": "Fener turu (Deniz Feneri ve Fener Burnu)"
     },
     {
+      "id": "merkez",
+      "baslik": "Merkez turu (taslak plan)"
+    },
+    {
       "id": "eski",
       "baslik": "Eski sürümler"
     }
   ],
   "gorseller": [
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · 18 deliğin akışı (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/genel-harita.svg",
+      "not": "Kems Ajans taslağı (Oyun Tasarımcısı 8 Aralık; Oyun Geliştiricisi 9 Aralık). İlkbahar sabahı, pazarsız gün (Kemal, 8 Aralık). Meydan, yollar ve yapılar KKM tek haritasından; deliklerin, çeşmenin ve çınarın yeri öneri. Yürüme yolu [Kemal]. Zorluk ve par DENEME (toplam 54). Ad yok."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 1 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-01.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (2), zorluk (en kolay) DENEME. Ad yok. Tek bayrak deliğin içinde. Meydan, çeşmenin önü; tur burada başlar. Düz kısa pist (yeni şey: taşın hızı). Çeşmenin yeri öneri."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 2 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-02.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (2), zorluk (kolay) DENEME. Ad yok. Tek bayrak deliğin içinde. Çeşmenin çevresi; taş hazneden ya da kenardan sekme."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 3 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-03.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (3), zorluk (orta) DENEME. Ad yok. Tek bayrak deliğin içinde. Çınarın dibi; L pist, kökler alçak tümsek, taştan toprağa geçiş."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 4 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-04.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (3), zorluk (orta) DENEME. Ad yok. Tek bayrak deliğin içinde. Meydanın doğu kenarı, kahvehanenin karşısı; ahşap sahanlık, masa ve tabure kümesi."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 5 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-05.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (2), zorluk (kolay) DENEME. Ad yok. Tek bayrak deliğin içinde. Nefes deliği; meydanın güneydoğu kenarı, bank ve sokak lambası pistin dışında."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 6 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-06.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (3), zorluk (orta) DENEME. Ad yok. Tek bayrak deliğin içinde. Pazar binasının önü (pazarsız gün, kapalı); kaldırımdan yola inen basamak."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 7 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-07.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (4), zorluk (zor) DENEME. Ad yok. Tek bayrak deliğin içinde. Pazar binasının cephesi boyunca; iki sabit kepenk dizisi (inik duvar, yarı inik altından geçit)."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 8 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-08.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (4), zorluk (zor) DENEME. Ad yok. Tek bayrak deliğin içinde. Pazar binasının kuzey yanı; sundurmanın direkleri arasından kıvrılma (sundurma modelde varsa; soru 3)."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 9 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-09.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (2), zorluk (kolay) DENEME. Ad yok. Tek bayrak deliğin içinde. Nefes deliği; meydanın güney kenarı. Karakol arkada, uzakta; pist yaklaşmaz."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 10 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-10.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (3), zorluk (orta) DENEME. Ad yok. Tek bayrak deliğin içinde. Çarşı sırası (eczane ve adsız dükkânlar); sabit kepenk ve basamak."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 11 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-11.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (3), zorluk (orta) DENEME. Ad yok. Tek bayrak deliğin içinde. Belediyenin önü; giriş basamaklarının yanında rampa, güç yetmezse top geri iner."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 12 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-12.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (4), zorluk (zor) DENEME. Ad yok. Tek bayrak deliğin içinde. Okulun bahçe duvarının dışı; uzun duvar boyunca bant vuruşu, iki payanda."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 13 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-13.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (2), zorluk (kolay) DENEME. Ad yok. Tek bayrak deliğin içinde. Nefes deliği; belediyenin arkasındaki sokak, bankın önü."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 14 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-14.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (3), zorluk (orta) DENEME. Ad yok. Tek bayrak deliğin içinde. Postanenin önü; turun ilk hareketlisi: inip kalkan kepenk (önce sabit, yarı inik)."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 15 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-15.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (4), zorluk (zor) DENEME. Ad yok. Tek bayrak deliğin içinde. Batıdaki sokak; bahçe duvarları arasında dar S (iki dönemeç)."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 16 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-16.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (2), zorluk (kolay) DENEME. Ad yok. Tek bayrak deliğin içinde. Nefes deliği; bir bahçe kapısının önü, sokak lambasının dibi."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 17 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-17.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (4), zorluk (zor) DENEME. Ad yok. Tek bayrak deliğin içinde. Bahçe duvarları arasındaki geçitte açılıp kapanan kapı; turun ikinci hareketlisi (önce sabit, yarı açık)."
+    },
+    {
+      "bolum": "merkez",
+      "grup": "Merkez Turu planı: 18 delik (9 Aralık; kuşbakışı kroki, öneri)",
+      "baslik": "Merkez Turu planı · Delik 18 (taslak)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/merkez-plan/delik-18.svg",
+      "not": "Kuşbakışı kroki; ölçü, par (4), zorluk (en zor) DENEME. Ad yok. Tek bayrak deliğin içinde. Final: meydanın ortası, çeşmenin çevresinde halka; iki kepenk sırayla (önce sabit)."
+    },
     {
       "bolum": "fener",
       "grup": "Adım 9: 17 oynanabilir taslak (9 Aralık; ?fenerOnizleme=1, \"Oyna\" düğmeleri)",

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" font-family="Poppins, sans-serif">
+  <!-- Merkez Turu planı · Delik 4 (taslak). Kahvehanenin önü, meydanın doğu kenarı. Kuşbakışı kroki; ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 09-12-2026. -->
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E1C4F"/></marker>
+  </defs>
+  <rect width="600" height="900" fill="#FAF8F5"/>
+  <text x="30" y="58" font-size="34" font-weight="600" fill="#0E1C4F">Delik 4</text>
+  <text x="570" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
+  <rect x="40" y="120" width="330" height="640" fill="#E8DFCF"/>
+  <rect x="372" y="120" width="44" height="640" fill="#D9D2C5"/>
+  <text x="394" y="440" text-anchor="middle" font-size="12" fill="#0E1C4F" opacity="0.7">yol</text>
+  <rect x="420" y="180" width="140" height="520" fill="#E8DFCF"/>
+  <text x="490" y="440" text-anchor="middle" font-size="13" fill="#0E1C4F" opacity="0.7">kahvehane</text>
+  <text x="490" y="462" text-anchor="middle" font-size="12" fill="#0E1C4F" opacity="0.6">(cephe)</text>
+  <!-- yeşil: pist (zemin yerin kendi zemini; kenar ince kiremit bordür) -->
+  <path d="M245,180 L355,180 L355,700 L245,700 Z" fill="#9CBF86"/>
+  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round">
+    <line x1="245" y1="180" x2="355" y2="180"/>
+    <line x1="355" y1="180" x2="355" y2="700"/>
+    <line x1="355" y1="700" x2="245" y2="700"/>
+    <line x1="245" y1="700" x2="245" y2="180"/>
+  </g>
+  <rect x="247" y="360" width="106" height="160" fill="#C9A26B" opacity="0.6"/>
+  <g stroke="#8A6A3E" stroke-width="1" opacity="0.6"><line x1="247" y1="376" x2="353" y2="376"/><line x1="247" y1="392" x2="353" y2="392"/><line x1="247" y1="408" x2="353" y2="408"/><line x1="247" y1="424" x2="353" y2="424"/><line x1="247" y1="440" x2="353" y2="440"/><line x1="247" y1="456" x2="353" y2="456"/><line x1="247" y1="472" x2="353" y2="472"/><line x1="247" y1="488" x2="353" y2="488"/><line x1="247" y1="504" x2="353" y2="504"/></g>
+  <text x="212" y="444" text-anchor="middle" font-size="13" fill="#0E1C4F" opacity="0.75">ahşap</text>
+  <text x="212" y="460" text-anchor="middle" font-size="13" fill="#0E1C4F" opacity="0.75">sahanlık</text>
+  <circle cx="278" cy="415" r="19" fill="#0E1C4F"/>
+  <circle cx="307.1" cy="425.6" r="9" fill="#0E1C4F"/>
+  <circle cx="254.3" cy="434.9" r="9" fill="#0E1C4F"/>
+  <circle cx="272.6" cy="384.5" r="9" fill="#0E1C4F"/>
+  <circle cx="325" cy="488" r="19" fill="#0E1C4F"/>
+  <circle cx="354.1" cy="498.6" r="9" fill="#0E1C4F"/>
+  <circle cx="301.3" cy="507.9" r="9" fill="#0E1C4F"/>
+  <circle cx="319.6" cy="457.5" r="9" fill="#0E1C4F"/>
+  <text x="300" y="555" text-anchor="middle" font-size="13" fill="#0E1C4F">masa ve tabure</text>
+  <path d="M300,662 L348,440 L300,226" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+  <circle cx="300" cy="662" r="15" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/>
+  <text x="300" y="667" text-anchor="middle" font-size="15" font-weight="600" fill="#0E1C4F">B</text>
+  <circle cx="300" cy="226" r="9" fill="#0E1C4F"/>
+  <line x1="300" y1="226" x2="300" y2="180" stroke="#0E1C4F" stroke-width="2.5"/>
+  <path d="M300,180 L326,188 L300,196 Z" fill="#F26B6F"/>
+  <text x="40" y="822" font-size="13" fill="#0E1C4F" opacity="0.7">zemin: taş; ortada ahşap sahanlık (hızlı, düz)</text>
+  <line x1="40" y1="850" x2="95" y2="850" stroke="#0E1C4F" stroke-width="4"/>
+  <text x="40" y="875" font-size="14" fill="#0E1C4F">1 m</text>
+  <circle cx="540" cy="830" r="36" fill="none" stroke="#0E1C4F" stroke-opacity="0.25"/>
+  <line x1="515.6" y1="821.1" x2="564.4" y2="838.9" stroke="#0E1C4F" stroke-width="2" marker-end="url(#ok)"/>
+  <text x="581.3" y="850" text-anchor="middle" font-size="13" font-weight="600" fill="#0E1C4F">K</text>
+</svg>

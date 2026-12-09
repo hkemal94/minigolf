@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" font-family="Poppins, sans-serif">
+  <!-- Merkez Turu planı · Delik 12 (taslak). Okulun bahçe duvarının dışı; bahçeye girilmez. Kuşbakışı kroki; ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 09-12-2026. -->
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E1C4F"/></marker>
+  </defs>
+  <rect width="600" height="900" fill="#FAF8F5"/>
+  <text x="30" y="58" font-size="34" font-weight="600" fill="#0E1C4F">Delik 12</text>
+  <text x="570" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
+  <rect x="40" y="120" width="520" height="640" fill="#E8DFCF"/>
+  <!-- yeşil: pist (zemin yerin kendi zemini; kenar ince kiremit bordür) -->
+  <path d="M200,700 L250,700 L250,260 L470,260 L470,210 L200,210 Z" fill="#9CBF86"/>
+  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round">
+    <line x1="200" y1="700" x2="250" y2="700"/>
+    <line x1="250" y1="700" x2="250" y2="260"/>
+    <line x1="250" y1="260" x2="470" y2="260"/>
+    <line x1="470" y1="260" x2="470" y2="210"/>
+    <line x1="470" y1="210" x2="200" y2="210"/>
+    <line x1="200" y1="210" x2="200" y2="700"/>
+  </g>
+  <rect x="186" y="160" width="12" height="560" rx="2" fill="#0E1C4F"/>
+  <text x="120" y="440" text-anchor="middle" font-size="13" fill="#0E1C4F" opacity="0.75">okulun</text>
+  <text x="120" y="458" text-anchor="middle" font-size="13" fill="#0E1C4F" opacity="0.75">bahçe duvarı</text>
+  <rect x="198" y="480" width="26" height="16" rx="2" fill="#0E1C4F"/>
+  <text x="268" y="492" font-size="12" fill="#0E1C4F">payanda</text>
+  <rect x="226" y="355" width="24" height="16" rx="2" fill="#0E1C4F"/>
+  <text x="268" y="367" font-size="12" fill="#0E1C4F">payanda</text>
+  <path d="M225,670 L237,540 L212,420 L237,300 L225,235 L440,235" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+  <circle cx="225" cy="670" r="15" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/>
+  <text x="225" y="675" text-anchor="middle" font-size="15" font-weight="600" fill="#0E1C4F">B</text>
+  <circle cx="440" cy="235" r="9" fill="#0E1C4F"/>
+  <line x1="440" y1="235" x2="440" y2="189" stroke="#0E1C4F" stroke-width="2.5"/>
+  <path d="M440,189 L466,197 L440,205 Z" fill="#F26B6F"/>
+  <text x="40" y="822" font-size="13" fill="#0E1C4F" opacity="0.7">zemin: taş (kaldırım)</text>
+  <line x1="40" y1="850" x2="90" y2="850" stroke="#0E1C4F" stroke-width="4"/>
+  <text x="40" y="875" font-size="14" fill="#0E1C4F">1 m</text>
+  <circle cx="540" cy="830" r="36" fill="none" stroke="#0E1C4F" stroke-opacity="0.25"/>
+  <line x1="540" y1="856" x2="540" y2="804" stroke="#0E1C4F" stroke-width="2" marker-end="url(#ok)"/>
+  <text x="540" y="791" text-anchor="middle" font-size="13" font-weight="600" fill="#0E1C4F">K</text>
+</svg>
