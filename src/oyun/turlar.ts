@@ -15,11 +15,13 @@ export type Tur = {
 };
 
 // Sıra önemlidir: her tur kendinden öncekine bağlıdır. Sonraki turların yeri ve sırası [Kemal]; kartta "Sonraki tur" yazar.
-// 2. tur Deniz Feneri ve Fener Burnu (Kemal, 5 Aralık 2026): yeri kararlaştı, kilitli kartta yer adı yazar; turun adı [Kemal],
-// delikleri henüz yok (hazir: false). Kimlik "fener" ekranda görünmez; pul serisinin anahtarı da bu (src/pul/pullar.ts).
+// 2. tur Deniz Feneri ve Fener Burnu (Kemal, 5 Aralık 2026): yeri kararlaştı, ekranda yer adı yazar; turun adı [Kemal].
+// 18 deliği oyunda (src/fener/); 9 Aralık 2026'dan beri tam tur: bitişi, yıldızı ve pulu Stadyum'daki gibi kaydedilir.
+// Turlar'da kendi kartından her zaman oynanır (8 Aralık; kilit kuralı Fener kartına uygulanmıyor, Kemal'e soru).
+// Kimlik "fener" ekranda görünmez; pul serisinin anahtarı da bu (src/pul/pullar.ts).
 export const TURLAR: Tur[] = [
   { kimlik: 'stadyum', delik: 18, ad: 'maket.tur.ad', yer: 'maket.tur.yer', hazir: true },
-  { kimlik: 'fener', delik: 18, yer: 'tur.fener.yer', hazir: false },
+  { kimlik: 'fener', delik: 18, yer: 'tur.fener.yer', hazir: true },
   { kimlik: 'sonraki-2', delik: 18, hazir: false },
   { kimlik: 'sonraki-3', delik: 18, hazir: false },
 ];

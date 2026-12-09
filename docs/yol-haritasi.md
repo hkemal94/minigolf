@@ -5,6 +5,40 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Fener tam tur: yıldız ve pul kaydı; yeni zemin her açılışta (9 Aralık 2026; öneri, `ajans/fener-tam-tur`)
+
+Kemal'in Onay bekleyenler cevapları (9 Aralık). Belge 3.4 "Fener tam tur".
+- **Turlar → Fener kartı:** "Taslak tur · par DENEME" ve "18 deliğin hepsi taslak" kalktı. Yer adının altında turun pul sayısı ("0 / 3 pul"),
+  sağ altta Stadyum'daki gibi "En iyi tur: 42 / 54 yıldız" (bitmemişse "En iyi tur: –", yarım tur varsa "Kaldığın yer: delik N").
+- **Tur sonu:** "Taslak tur: pul ve yıldız kaydı yok" kalktı; yerine "Bu turda 18 / 18 delik oynandı." ve Stadyum'daki pul satırı ("Turun pulu ·
+  Deniz Feneri ve Fener Burnu: 1. pul koleksiyona girdi."). Kart artık telefon ekranına sığıyor (tablo Stadyum'daki gibi sık, kurdeledeki uzun
+  yer adı kesilmiyor). Turun bitişi, en iyi yıldızı ve pulu Stadyum'unkiyle aynı yerde saklanır; eski kayıtlar bozulmaz (kaldığı yerin kaydı aynı
+  adla okunur).
+- **Fener pulları:** 1. ve 2. pulun görseli Kemal'in 8 Aralık'ta onayladığı taslaklar; 3. pul ve büyük pul görselsiz, kazanılınca boş çerçeve.
+  Pullar'da Fener serisi artık açık (kart her zaman oynanabildiği için).
+- **Yeni zemin normal oyunda:** geçişli zemin ve yumuşak rakım (kıyıdaki kum şeridi dahil) Fener'de her açılışta; `?zemin=gecis` adresi ve eski
+  köşeli arazinin kodu silindi. Değerler DENEME.
+
+Görüntüler `docs/ekranlar/fener-tam-tur/` (galeride). **Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844): Turlar (boş
+kayıt ve tur bittikten sonra), Fener tur sonu (17 delik kayıttan, 18. delik oyunun deneme kancasıyla tek vuruşta; kayıtta `fener` bitti, 42 yıldız,
+`fener-1`), 3. bitiş (3. pul ve büyük pul boş çerçeveyle), Pullar, Fener 6'nın açılışı; kare hızı Fener 1, 7, 16'da önce / sonra (aşağıda).
+**Denenmedi:** gerçek telefonda (akıcılık dahil); seri tamamken bitiş ("Bu turun serisi tamam."; Stadyum'unkiyle aynı kod); İngilizce ekran;
+botla 18 deliği baştan sona oynama. **Sona kalan:** KKM → Bölümler'deki Fener görüntüleri (`docs/bolumler/fener-*.jpg`) eski zeminle; yenilenmedi
+(mühendislik işiyle çakışmasın diye; `npm run bolum-goruntuleri -- fener:1 …` ile yenilenir). `arazi.ts`'teki `yuzey` artık kullanılmıyor (dosyaya
+bu işte dokunulmadı).
+**Kare hızı** (bilgisayarda, ekran kartı yok, yazılımla çizim; telefon boyu, deliğin açılış kamerası, 8 sn, üç ölçümün ortası; sayılar telefonu
+göstermez, yalnız farkı):
+
+| Delik | Önce (kare / sn) | Sonra (kare / sn) |
+|---|---|---|
+| Fener 1 | 1,5 (1,5 · 1,4 · 1,5) | 1,3 (1,2 · 1,3 · 1,3) |
+| Fener 7 | 3,6 (4,2 · 3,4 · 3,6) | 3,4 (3,4 · 3,5 · 3,4) |
+| Fener 16 | 0,8 (0,9 · 0,8 · 0,8) | 0,7 (0,8 · 0,7 · 0,7) |
+
+Sonra yaklaşık %5–15 yavaş. Arazinin üçgeni ≈ 2 kat (#67'de ölçüldü: genel görünüş ≈ 131 bin → ≈ 246 bin, 7. delik ≈ 98 bin → ≈ 212 bin).
+Telefonda yavaşlarsa ilk ayar ızgara aralığı (1,5 m → 2 m, `zeminGecisi.ts` → `aralik`, DENEME).
+**Kemal'den:** Fener'in 30 yıldız kilidi şimdi mi gelsin (belge 7. bölüm).
+
 ## Vuruş göstergesi kalıcı, alt menü flamaları, Fener'de "TASLAK TUR" kalktı (9 Aralık 2026; öneri, `ajans/flama-ve-gosterge`)
 
 - **Vuruş göstergesi** (Kemal: "seçenek 1 kalıcı olsun"): kalın, güçle dolan ok (yeşil → sarı → kiremit, arkada en çok güçteki boy soluk) ve topun

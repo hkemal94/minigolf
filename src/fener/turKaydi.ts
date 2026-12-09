@@ -1,4 +1,5 @@
-// FENER TURU · TASLAK: hazır delikler ve kaldığı yer (8 Aralık 2026). 3B koddan bağımsız: ana ekran bunun için 3B yüklemez.
+// FENER TURU: hazır delikler ve kaldığı yer (8 Aralık 2026). 3B koddan bağımsız: ana ekran bunun için 3B yüklemez.
+// Turun bitişi ve yıldızı Stadyum'unkiyle aynı yerde (src/oyun/turlar.ts → "fener"), pulları src/pul/kazanma.ts'te (9 Aralık 2026).
 
 // Oynanabilir taslağı olan delikler, tur sırasıyla. src/fener/deliklerTaslak.ts → TASLAK_DELIKLER ile aynı olmalı
 // (yeni taslak delik eklenince buraya da yazılır; geliştirmede FenerTuru.tsx uyuşmazlığı uyarır). Öbürleri "yakında".
@@ -7,6 +8,7 @@ export const FENER_DELIK_SAYISI = 18;
 
 // Kaldığı yer: sıradaki deliğin sırası ve biten deliklerin vuruşu, yıldızı. Yarım delik saklanmaz (o delik baştan açılır).
 export type FenerKaydi = { sira: number; vuruslar: number[]; yildizlar: number[] };
+// Anahtarın adı taslak günlerinden; eski kayıtlar okunmaya devam etsin diye değişmedi.
 const ANAHTAR = 'minigolf.fenerTaslakTur';
 
 const dizi = (v: unknown): v is number[] => Array.isArray(v) && v.length === FENER_HAZIR.length && v.every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0);

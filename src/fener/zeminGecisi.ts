@@ -1,13 +1,11 @@
 import { BufferGeometry, Color, Float32BufferAttribute, MeshStandardMaterial, Uint32BufferAttribute, Vector2, Vector3 } from 'three';
 import { GORUNUS } from '../oyun/ayarlar';
 import type { Dokular } from '../oyun/dokular';
-import { DENEME as GD } from '../oyun/gorunumDenemesi';
 import { DENEME as ARAZI, DUZLUKLER, kiyidanUzaklik, puruz, yukseklik, type Yuzey } from './arazi';
 import { TASLAK_DELIKLER, dunyaya } from './deliklerTaslak';
 
-// FENER · ZEMİN GEÇİŞ DENEMESİ (9 Aralık 2026; Kemal 16 Aralık'taki görünüm kararında bakacak, nihai değil). Yalnız adresle açılır:
-//   ?fenerOnizleme=1&oyna=7&zemin=gecis   (oyna: 1–18, doğrudan o delik; oyna yoksa burnun önizlemesi)
-// Adres yoksa Fener bugünkü gibi: bu dosyanın çizimi hiç çalışmaz, gorunenYukseklik bugünkü yüksekliği verir.
+// FENER · GEÇİŞLİ ZEMİN VE YUMUŞAK RAKIM (9 Aralık 2026). İlk önce ?zemin=gecis adresiyle denendi (#67); Kemal 9 Aralık'ta onayladı
+// (kıyıdaki kum şeridi dahil): Fener her açılışta bununla gelir, eski köşeli arazi ve adres kalktı.
 // Kemal (9 Aralık): "Stadyum zeminleri zaten okeydi, onlara dokunma. Yenilenmesi gereken doğa zeminleri: Fener tarafı." Yöntem Merkez
 // Meydanı'nın resimli harita denemesinden (mesai/harita/merkez-meydani-denemesi/sablon.html → zeminCiz; Kemal yalnız oradaki zemini beğendi):
 //   1. Zemin türleri (kuru ot, toprak, maki, kaya, kıyı şeridi) ayrı keskin üçgenler değil; her noktada her türün bir payı var, paylar
@@ -19,7 +17,7 @@ import { TASLAK_DELIKLER, dunyaya } from './deliklerTaslak';
 // Renkler aynı (sıcak Ege paleti; FenerOnizleme.tsx → ARAZI_RENGI). Bütün değerler DENEME (aşağıda ZEMIN_GECIS).
 
 export const ZEMIN_GECIS = {
-  // Arazinin ızgarası (m). Bugün 3 m (pistlerin çevresinde ?gorunum=yeni ile 1 m); yumuşak eğim için her yerde 1,5 m. DENEME.
+  // Arazinin ızgarası (m). Eski arazide 3 m idi; yumuşak eğim için her yerde 1,5 m. DENEME.
   aralik: 1.5,
   // Yumuşak rakım: ortalamanın yarıçapı (m), bir noktanın en çok yer değiştirmesi (m). DENEME.
   yumusakYaricap: 3,
@@ -102,10 +100,9 @@ for (let k = 0; k < HALKA; k++) {
 const AGIRLIK_TOPLAMI = ORNEKLER.reduce((t, o) => t + o[2], 0);
 
 const onbellek = new Map<number, number>();
-// Ekranda görünen yükseklik (m): ?zemin=gecis ile yumuşak, yoksa bugünkü. Arazi, bitkiler, kayalar, yol aynı yüksekliğe oturur.
+// Ekranda görünen yükseklik (m), yumuşak. Arazi, bitkiler, kayalar, yol aynı yüksekliğe oturur.
 export function gorunenYukseklik(x: number, z: number): number {
   const h = yukseklik(x, z);
-  if (!GD.zemin) return h;
   const anahtar = Math.round(x * 100) * 1e6 + Math.round(z * 100);
   const hazir = onbellek.get(anahtar);
   if (hazir !== undefined) return hazir;
