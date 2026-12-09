@@ -37,6 +37,42 @@
   "gorseller": [
     {
       "bolum": "fener",
+      "grup": "Fener tam tur: yıldız ve pul kaydı; yeni zemin her açılışta (9 Aralık; öneri)",
+      "baslik": "Turlar · Fener kartı · önce / sonra",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener-tam-tur/turlar-once-sonra.jpg",
+      "not": "Önce: \"Taslak tur · par DENEME\", \"18 deliğin hepsi taslak\". Sonra: yer adının altında pul sayısı (\"0 / 3 pul\"), sağ altta Stadyum'daki gibi en iyi tur (\"En iyi tur: –\"; tur bitince \"42 / 54 yıldız\")."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener tam tur: yıldız ve pul kaydı; yeni zemin her açılışta (9 Aralık; öneri)",
+      "baslik": "Fener tur sonu · önce / sonra",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener-tam-tur/tur-sonu-once-sonra.jpg",
+      "not": "Önce: \"Taslak tur: pul ve yıldız kaydı yok\" ve ekrana sığmayan kart. Sonra: \"Bu turda 18 / 18 delik oynandı.\", sık tablo, turun pulu; 3. bitişte 3. pul ve büyük pul görselsiz, boş çerçeveyle."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener tam tur: yıldız ve pul kaydı; yeni zemin her açılışta (9 Aralık; öneri)",
+      "baslik": "Fener 6 · açılış · önce / sonra",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener-tam-tur/fener-6-once-sonra.jpg",
+      "not": "Turun içinden aynı kamera. Sonra: geçişli zemin ve yumuşak rakım adres eki olmadan (eski ?zemin=gecis denemesi). Yalnız görüntü; fizik aynı."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener tam tur: yıldız ve pul kaydı; yeni zemin her açılışta (9 Aralık; öneri)",
+      "baslik": "Pullar · Fener serisi",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener-tam-tur/pullar-sonra.jpg",
+      "not": "Fener serisi açık. 1. ve 2. pul Kemal'in onayladığı taslak görseller; 3. pul ve büyük pul görselsiz (boş çerçeve)."
+    },
+    {
+      "bolum": "fener",
       "grup": "Kamera ve görüş: topa dönüş, \"Topa dön\" düğmesi, engelin arkasındaki top (9 Aralık; öneri)",
       "baslik": "Fener 2 · önce / sonra (telefon boyu)",
       "tarih": "2026-12-09",
