@@ -840,19 +840,22 @@ verecek): oyun fazla pikselli ve köşeli; Fener'de yerin altı görünüyor; to
   ≈ 160 bin üçgen; Fener genel 290 çağrı, ≈ 131 bin → ≈ 195 bin üçgen; Stadyum 5 değişmedi. Gerçek telefonda akıcılık denenmedi.
 - Görüntüler `galeri/gorunum-denemesi/` (karşılaştırma: `karsilastirma-fener7.png`, `karsilastirma-palet.png`, `yeralti-once-sonra.png`).
 
-**Zemin geçiş denemesi (9 Aralık 2026; öneri, `ajans/zemin-gecis-denemesi`; 16 Aralık görünüm kararı için, karar Kemal'in).** Kemal Merkez
-Meydanı'nın resimli harita denemesinde yalnız zemini beğendi: "taş, toprak ve çimen kesik geometrik çizgilerle ayrılmıyor, geçişli". Oradaki
-teknik 3B'ye uyarlandı; yalnız adresle: `?gorunum=yeni&zemin=gecis` (`src/oyun/zeminGecisi.ts`, değerler tek yerde, DENEME).
-- *Stadın zemini:* çim, açık şerit ve toprak ayrı keskin yüzeyler değil, aynı yerde iki kat (toprak taban, üstünde yarı saydam çim). Hangisinin
-  nerede olduğu yukarıdan çizilmiş yumuşatılmış bir haritadan okunur; kenar büyük ve küçük gürültüyle titrer (≈ 0,9 m geçiş). Üstünde çok
-  saydam büyük toprak ve yeşil lekeler, küçük ton farkı, toprakta serpiştirilmiş noktalar, ince kâğıt dokusu (uzakta titremesin diye söner).
-  Renk ailesi aynı (sıcak Ege paleti ve modelin renkleri); çimin esintisi sürer.
-- *Stadın çevresi (arka plan):* tepeler pürüzsüz gölgelenir, keskin sırt ve set kenarları birkaç tur yumuşatılır (bir köşe en çok 1,2 m kayar;
-  stadın terasıyla birleşen kenar yerinde kalır), renkler komşu yüzlerle yarı yarıya karışır.
-- *Fizik değişmedi:* topun yuvarlandığı yüzey, basamaklar, deliklerin kenarı aynı. 6. delikte görünen geçiş çim ile toprağın sınırıyla birebir
-  değil, ama ikisinin hızı aynı (Kemal, 6 Aralık), oyun farkı yok. Basamak ve setleri oyun alanında da yumuşatmak fiziği değiştirir; ayrı karar.
-- Görüntüler `galeri/zemin-gecis/` (Stadyum 6; karşılaştırma `karsilastirma-delik6.jpg`, `karsilastirma-yakin.jpg`, `karsilastirma-cevre.jpg`).
-  *Denenmedi:* gerçek telefon; Fener ve Merkez önizlemeleri; 11. deliğin kum halkası (kodla çiziliyor, keskin kaldı).
+**Zemin geçiş denemesi (9 Aralık 2026; öneri; 16 Aralık görünüm kararı için, karar Kemal'in).** Kemal Merkez Meydanı'nın resimli harita
+denemesinde yalnız zemini beğendi ("taş, toprak ve çimen kesik geometrik çizgilerle ayrılmıyor, geçişli"). İlk deneme (`ajans/zemin-gecis-denemesi`)
+Stadyum'a uygulanmıştı; Kemal (9 Aralık): "Stadyum zeminleri zaten OKEYDİ, onlara dokunma. Yenilenmesi gereken DOĞA zeminleri: Fener tarafı."
+Stadyum'daki etkisi kaldırıldı (`ajans/zemin-fener`; Stadyum adresli de adressiz de bugünkü gibi), deneme Fener'e taşındı. Yalnız adresle, doğrudan
+bir delik: `?fenerOnizleme=1&oyna=7&zemin=gecis` (oyna 1–18; değerler tek yerde, `src/fener/zeminGecisi.ts`, DENEME).
+- *Doğa zemini:* kuru ot, toprak, maki, kaya ve kıyı şeridi ayrı keskin üçgenler değil; her noktada her türün payı var, paylar yumuşak geçer, sınır
+  gürültüyle titrer. Üstünde çok saydam toprak ve yeşil lekeler, küçük ton farkı, toprakta serpiştirilmiş noktalar, ince kâğıt dokusu. Su kenarında
+  kaya ıslak (koyu), suyun değdiği yerde ince açık çizgi; deniz seviyesinin hemen üstünde dar bir çakıl-kum şeridi (öneri; künyede "çıplak kayalık"
+  yazıyor, şerit istenmezse kalkar). Renkler aynı (sıcak Ege paleti).
+- *Yumuşak rakım:* arazinin yüksekliği 3 m çevresinin ortalamasına doğru çekilir (bir nokta en çok 0,9 m kayar), ızgara 3 m yerine 1,5 m, gölge
+  pürüzsüz: yar, sırt ve düzlüklerin kenarı köşesiz. Pistlerin, taş setlerin ve fenerin avlusunun altı ile 1,5 m payı olduğu gibi kalır (ölçüldü:
+  pistlerin altında fark yok). Bitki ve kayalar bugünkü yerlerinde, yalnız yeni yüksekliğe oturur.
+- *Fizik değişmedi:* Fener'de top yalnız pistin üstünde yuvarlanır; arazi fiziğe ve dokunmaya girmez. Pistin kendisi (basamak, kenar) aynı.
+- *Yük:* Fener genel görünüş ≈ 131 bin → ≈ 246 bin üçgen, 7. delik ≈ 98 bin → ≈ 212 bin (çizim sayısı aynı); bilgisayarda ölçüldü.
+- Görüntüler `galeri/fener-zemin-gecis/` (6. ve 7. delik aynı kameradan, kıyı görünüşü, yakın plan). Stadyum denemesinin görüntüleri
+  `galeri/eski/zemin-gecis-stadyum/`. *Denenmedi:* gerçek telefonda akıcılık; Fener turu ana ekrandan (Turlar) açılınca adres yok, deneme görünmez.
 
 ### 3.5 Üçüncü tur: Merkez Meydanı ve çarşı (plan, taslak)
 

@@ -72,12 +72,12 @@ const ss = (a: number, b: number, x: number) => {
   return t * t * (3 - 2 * t);
 };
 
-// Tekrarlanabilir pürüz (rastgele değil; her açılışta aynı arazi).
+// Tekrarlanabilir pürüz (rastgele değil; her açılışta aynı arazi). Geçişli zemin denemesi de kullanır (zeminGecisi.ts).
 function karma(ix: number, iz: number): number {
   const s = Math.sin(ix * 127.1 + iz * 311.7) * 43758.5453;
   return s - Math.floor(s);
 }
-function puruz(x: number, z: number, olcek: number): number {
+export function puruz(x: number, z: number, olcek: number): number {
   const fx = x / olcek;
   const fz = z / olcek;
   const ix = Math.floor(fx);

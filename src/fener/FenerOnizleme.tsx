@@ -36,7 +36,9 @@ import { renk } from '../sahne/renkler';
 import { GORUNUS } from '../oyun/ayarlar';
 import { BITKI_RENGI, DENEME as GD, sahneRengi, yuvarlakNormal } from '../oyun/gorunumDenemesi';
 import { dokuDosyalari, dokulariHazirla, dokuluMalzeme, dunyaYerlesimi, modelDokusu, modelMalzemesi, modelYerlesimi, type DokuAdi, type Dokular } from '../oyun/dokular';
-import { DENEME, DUZLUKLER, PATIKA, SAHIL_YOLU, kiyidanUzaklik, yukseklik, yuzey, type Yuzey } from './arazi';
+import { DENEME, DUZLUKLER, PATIKA, SAHIL_YOLU, kiyidanUzaklik, yukseklik as araziYuksekligi, yuzey, type Yuzey } from './arazi';
+// ?zemin=gecis: görünen yükseklik yumuşak (geçişli zemin denemesi); adres yoksa arazi.ts'teki yükseklik aynen.
+import { gecisliAraziGeometrisi, gecisliAraziMalzemesi, gorunenYukseklik as yukseklik } from './zeminGecisi';
 import { FENER_DELIKLERI, TOPLAM_PAR, type FenerDeligi } from './delikler';
 import { OynaSahne, TaslakPistler, type OyunBilgisi } from './Oyna';
 import { DELIK_15, TASLAK_DELIKLER, dunyaya, taslakDelik, yerele } from './deliklerTaslak';
@@ -269,6 +271,29 @@ function Pistler() {
 }
 
 function Arazi() {
+  // ?zemin=gecis: geçişli zemin ve yumuşak rakım (src/fener/zeminGecisi.ts); yoksa bugünkü arazi.
+  return GD.zemin ? <GecisliArazi /> : <BugunkuArazi />;
+}
+
+function GecisliArazi() {
+  const dokular = useDokular();
+  const geo = useMemo(gecisliAraziGeometrisi, []);
+  const etek = useMemo(etekGeometrisi, []);
+  const malzeme = useMemo(() => gecisliAraziMalzemesi(dokular, ARAZI_RENGI), [dokular]);
+  const etekM = useMemo(() => {
+    const m = dokuluMalzeme(dokular, 'toprak', new Color(ETEK_RENGI), 1);
+    m.side = DoubleSide;
+    return m;
+  }, [dokular]);
+  return (
+    <group>
+      <mesh geometry={geo} material={malzeme} receiveShadow castShadow />
+      <mesh geometry={etek} material={etekM} />
+    </group>
+  );
+}
+
+function BugunkuArazi() {
   const dokular = useDokular();
   const geo = useMemo(araziGeometrileri, []);
   const etek = useMemo(etekGeometrisi, []);
@@ -391,13 +416,14 @@ function dagit(sayi: number, tohum: number, uygun: (x: number, z: number, y: num
   for (let i = 0; i < denemeSiniri && sonuc.length < sayi; i++) {
     const x = D.xMin + 6 + karma(i, tohum) * (D.xMax - D.xMin - 12);
     const z = D.zMin + 6 + karma(i, tohum + 1) * (D.zMax - D.zMin - 12);
+    // Yer seçimi bugünkü araziden (?zemin=gecis'te de aynı bitki ve kaya aynı yerde); oturduğu yükseklik ekrandaki araziden.
+    if (!uygun(x, z, araziYuksekligi(x, z))) continue;
     const y = yukseklik(x, z);
-    if (!uygun(x, z, y)) continue;
     sonuc.push({ x, y, z, olcek: olcek[0] + karma(i, tohum + 2) * (olcek[1] - olcek[0]), aci: karma(i, tohum + 3) * Math.PI * 2, bas: karma(i, tohum + 4) });
   }
   return sonuc;
 }
-const egimi = (x: number, z: number) => Math.hypot(yukseklik(x + 1.5, z) - yukseklik(x - 1.5, z), yukseklik(x, z + 1.5) - yukseklik(x, z - 1.5)) / 3;
+const egimi = (x: number, z: number) => Math.hypot(araziYuksekligi(x + 1.5, z) - araziYuksekligi(x - 1.5, z), araziYuksekligi(x, z + 1.5) - araziYuksekligi(x, z - 1.5)) / 3;
 
 function Ornekler({ ornekler, geo, malzeme, yukari = 0, yassi = 1, golge = true }: { ornekler: Ornek[]; geo: BufferGeometry; malzeme: Material; yukari?: number; yassi?: number; golge?: boolean }) {
   const ref = useRef<InstancedMesh>(null);
