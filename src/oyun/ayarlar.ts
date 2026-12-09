@@ -2,6 +2,8 @@
 // Kemal onaylamadı; telefonda denendikten sonra Kemal karar verir (tasarım belgesi 6.4).
 // Gerçek ölçüler (top 42,67 mm, delik 108 mm) src/maket/olculer.ts'ten gelir, burada tekrar edilmez.
 
+import { DENEME as GORUNUM_DENEMESI, sahneRengi } from './gorunumDenemesi';
+
 // --- Fizik
 export const FIZIK = {
   // Yerçekimi: 9,81 m/s² (gerçek; DENEME değil).
@@ -228,14 +230,14 @@ export const GORUNUS = {
   // DENEME · Kabartının (normal dokusu) gücü.
   kabarti: { cim: 0.7, toprak: 0.8, beton: 0.7, tas: 1.2, ahsap: 0.8, bordur: 0.5, kuruot: 0.8, kaya: 1.0 },
   // DENEME · Eğik bakışta dokunun netliği (telefonun izin verdiği kadar; en çok bu).
-  netlik: 4,
+  netlik: GORUNUM_DENEMESI.yeni ? GORUNUM_DENEMESI.dokuNetlik : 4, // ?gorunum=yeni: daha net (gorunumDenemesi.ts)
   // DENEME · Güneş: yönü (hedefe göre; x, y, z), rengi, gücü. Sakin gün ışığı (maçsız gün).
   gunesYon: [22, 40, 26],
-  gunesRenk: '#FFF3DC',
+  gunesRenk: sahneRengi('stadGunes', '#FFF3DC'), // ?palet=1|2|3 (gorunumDenemesi.ts)
   gunesGuc: 2.8,
   // DENEME · Gökten ve yerden gelen dolgu ışığı.
-  gokRenk: '#DCE9F5',
-  yerRenk: '#7A6A4F',
+  gokRenk: sahneRengi('stadGok', '#DCE9F5'),
+  yerRenk: sahneRengi('stadYer', '#7A6A4F'),
   dolguGuc: 1.7,
   // DENEME · Gölge dokusunun kenarı (piksel). Tek gölge veren ışık; kutu deliğin tamamını kaplar.
   golgeBoyu: 2048,
@@ -295,8 +297,8 @@ export const KUTLAMA = {
 // Üretim: scripts/arka-plani-uret.mjs → public/modeller/arka-plan.glb. Engel sayılmaz (şeffaflık ışınına girmez), gölge almaz, vermez.
 export const ARKA_PLAN = {
   // DENEME · Gök: ekranın üstünden altına yumuşak geçiş (yukarıda açık mavi, ufukta uzaklık pusu).
-  gokUst: '#A9C6DA',
-  gokAlt: '#E3E7E6',
+  gokUst: sahneRengi('stadGokUst', '#A9C6DA'),
+  gokAlt: sahneRengi('stadGokAlt', '#E3E7E6'),
   // DENEME · Oyun yavaşlayıp gölgeleri kapatınca evler, duvarlar ve ağaçlar gizlenir; yalnız arazi ve deniz kalır.
   dusukteAyrintiYok: true as boolean,
   // DENEME · Kameranın en uzak çizim mesafesi (m). Önce 200; uzaklaşıp eğince çevre yarıda kesilmesin diye 600.

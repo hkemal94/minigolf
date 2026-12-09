@@ -20,7 +20,9 @@ import type { FenerDeligi } from './delikler';
 
 // DENEME · Fener turunun yüzeyleri (belge 3.2 yüzey tablosu: taş ve kaya hızlı, kuru ot yavaşlatır). Kaynak yok.
 export const FENER_FIZIK = {
-  toprakYavaslama: FIZIK.toprakYavaslama, // Stadyum'daki toprak
+  // 9 Aralık 2026 (Kemal: "toprak zemin buz gibi kayıyor"): Stadyum'un toprağı çimle aynı (0,65; Kemal 6 Aralık), burada toprak çimden
+  // yavaş, kuru ottan hızlı: kaya 0,4 < çim 0,65 < toprak 1,0 < kuru ot 1,6 < kum 2,5 (m/s²). DENEME; Stadyum değişmedi.
+  toprakYavaslama: 1.0,
   kayaYavaslama: FIZIK.betonYavaslama, // kaya taş gibi hızlı: beton kadar
   kuruOtYavaslama: 1.6, // uzun çim gibi belirgin yavaşlatır (kumdan az)
   tasYavaslama: FIZIK.betonYavaslama, // galerinin döşemesi
