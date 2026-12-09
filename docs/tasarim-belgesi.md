@@ -38,6 +38,10 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **8 Aralık (Kemal; soru turu, kesin): 3. tur Merkez.** Tur sırası **Merkez → Çiftlik → Liman** (3., 4., 5. tur). **Merkez turu
+  ilkbahar sabahı** geçer; **pazarsız gün** (pazar tezgâhı yok). Uzakta görünebilecekler: jandarma karakolu, Dondurmacı Kızlar, cami,
+  Çiftlik'in hayvanları (turun içinde değil, uzak manzara; künyeye göre Merkez'den görünenler). Plan ve kroki 3.5'te (öneri,
+  `ajans/merkez-plani`, 9 Aralık); oyunda ve kodda değişen yok.
 - **9 Aralık, ikinci (Kemal, Onay bekleyenler'den): ödüllü reklamın minigolfteki karşılığı: "Hepsi".** Üçü de: **delikte ikinci
   şans**, **cezasız geri al** (geri alın +1'i olmadan), **pul ilerlemesini ikiye katlama**. Hangisinin hangi ekranda, ne zaman
   çıkacağı ve sayılar (günde kaç kez, delikte kaç kez) DENEME / [Kemal]. 7. bölümdeki soru kapandı; 6.3'e işlendi. Oyunda ve kodda
@@ -389,6 +393,8 @@ karakteri, adı, yüzü yok.
   da Kemal'e sorulur), final [Kemal]. Planda dikkat: künyedeki eşya 18 deliğe az; hareketli engel bulmak zor. Bu yüzden delik planı
   çizilmeden önce künye ve viki yeniden okunur, eksik yer bilgisi Kemal'e sorulur. **5 Aralık akşam (Kemal):** planın kararları 3.4'te
   (içi merdiven, fener odası, galeri; kapıda başlar, burnun tepesinde biter; mevcut fener modeli + yeni burun arazisi modeli).
+- **Karar (Kemal, 8 Aralık 2026): 3. tur Merkez Meydanı ve çarşı** (Merkez Mahallesi), sonra 4. tur Çiftlik, 5. tur Liman. Merkez ilkbahar
+  sabahı, pazarsız gün. Kararlar ve plan 3.5'te.
 - Her yerin planından önce künyede ve vikide yeri, rakımı, çevresi yeniden okunur; varsa ortak 3B model temel alınır.
 
 ### 3.2 Engeller
@@ -777,6 +783,60 @@ vuruşlarla sınırlandı: ilk vuruş başlangıcın arka kenarından sekip sır
 kusursuz). Zaman deneme kancasıyla ileri sarıldı. Kamera başlangıcın arkasında; delik ekranın üstünde kalır (parmakla çevrilir). Görüntüler
 `galeri/fener-oyna/` 41–43; Turlar'daki kart `ekranlar/ana-ekran-fener-turlar-17-390x844.png`. *Denenmedi:* gerçek telefon; tur sonundaki yeni yazı
 (yalnız derleme denetimi); 18 deliği baştan sona tek turda oynamak. *Açık soru:* 7. bölüm, "17: sırtın eni".
+
+### 3.5 Üçüncü tur: Merkez Meydanı ve çarşı (plan, taslak)
+
+Turun adı [Kemal]; belgede "Merkez turu" diye anılır (çalışma adı, ekrana yazılmaz). Ekranda yer adı ve İngilizcesi [Kemal]. Kod kimliği
+henüz yok. Plan: `plan/merkez-turu-plani.md` (Kems Ajans; taslağı Oyun Tasarımcısı 8 Aralık, oyun deposu biçimine çeviren Oyun Geliştiricisi
+9 Aralık; öneri, `ajans/merkez-plani`). Krokiler `galeri/merkez-plan/` (genel harita ve 18 delik; galeride "Merkez turu"). **Koda dokunulmadı.**
+
+**Kararlar (Kemal, 8 Aralık 2026 soru turu):**
+1. **Tur sırası:** 3. tur Merkez, 4. tur Çiftlik, 5. tur Liman.
+2. **Saat ve mevsim: ilkbahar sabahı.** Alçak, yumuşak ışık; çınar taze yeşil; künyedeki "bahar sabahları sis" yalnız uzakta hafif pus.
+3. **Pazarsız gün:** pazar tezgâhı yok. Pazar binası kapalı, kepenkleri inik (kapalı görünüş öneri).
+4. **Uzak manzara:** jandarma karakolu, Dondurmacı Kızlar, cami, Çiftlik'in hayvanları turun içinde değil; künyeye ve haritaya göre Merkez'den
+   görünenler uzakta görünür. Planın önerisi: karakol (meydanın güneybatı köşesi, ≈ 45 m) ve cami (≈ 175 m batı-güneybatı) görünür;
+   Dondurmacı Kızlar (≈ 4,8 km, Liman kıyısı) ve Çiftlik (sınırı ≈ 2 km) seçilmez, görünmez önerisi (7. bölüm, Merkez sorusu 1). Uzaklıklar KKM tek
+   haritasından; görüş hattı ölçülmedi.
+
+**Yer (künye ve KKM tek haritası):** meydan ≈ 60 × 60 m, çevresi taş halka yol; kuzeyde belediye, doğuda kahvehane, güneydoğuda pazar binası,
+güneybatı köşesinde karakol, batıda eczane ve dükkânlı evler; okul kuzeydoğuda, postane kuzey-kuzeybatıda. Meydanda eski taş çeşme ve yaşlı bir
+çınar (künye); haritada çeşme yok, çınarın yeri okunmadı: ikisinin yeri öneri. Çarşının dükkânları adsız (künye: kahvehane, bakkal, fırın,
+eczanenin yanında terzi, kasap, berber). Zemin ağırlıkla taş ve kaldırım (3.2 yüzey tablosu; ilk taş ağırlıklı tur); çınarın dibinde toprak,
+kahvehanenin karşısında ahşap sahanlık. İnsanlar kapalı (`ORTAM.insanlarAcik`).
+
+**Delik akışı (öneri; ölçü, zorluk, par DENEME; toplam par 54).** Çeşmenin önünde başlar, meydanın ortasında biter (3.3). Nefes delikleri 5, 9, 13, 16;
+hareketli delikler **14** (inip kalkan kepenk), **17** (açılıp kapanan kapı), **18** (iki kepenk sırayla; final); üçü de önce sabit gelir.
+
+| No | Yer | Yeni şey | Zorluk · par (DENEME) |
+|---|---|---|---|
+| 1 | Meydan: çeşmenin önü | taşın hızı | en kolay · 2 |
+| 2 | Çeşmenin çevresi | taş hazneden sekme | kolay · 2 |
+| 3 | Çınarın dibi | kökler; taştan toprağa | orta · 3 |
+| 4 | Meydanın doğu kenarı, kahvehanenin karşısı | masa ve tabure kümesi; ahşap | orta · 3 |
+| 5 | Meydanın güneydoğu kenarı (nefes) | — | kolay · 2 |
+| 6 | Pazar binasının önü | kaldırımdan yola inen basamak | orta · 3 |
+| 7 | Pazar binasının cephesi | sabit kepenk dizisi | zor · 4 |
+| 8 | Pazar binasının kuzey yanı | sundurmanın direkleri | zor · 4 |
+| 9 | Meydanın güney kenarı (nefes) | — | kolay · 2 |
+| 10 | Çarşı sırası, meydanın batısı | karışım: kepenk ve basamak | orta · 3 |
+| 11 | Belediyenin önü | basamak kılığında yokuş (rampa) | orta · 3 |
+| 12 | Okulun bahçe duvarının dışı | uzun duvar boyunca bant vuruşu | zor · 4 |
+| 13 | Belediyenin arkasındaki sokak (nefes) | — | kolay · 2 |
+| 14 | Postanenin önü | ilk hareketli: inip kalkan kepenk | orta · 3 |
+| 15 | Batıdaki sokak, bahçe duvarları arası | dar S sokak | zor · 4 |
+| 16 | Bahçe kapısının önü (nefes) | — | kolay · 2 |
+| 17 | Meydana dönen yol, bahçe duvarları arası | ikinci hareketli: açılıp kapanan kapı | zor · 4 |
+| 18 | Meydanın ortası, çeşmenin çevresinde halka (final) | iki kepenk sırayla | en zor · 4 |
+
+**Modeller:** KKM'deki hazır modeller (meydan, çeşme, yaşlı çınar, bank, sokak lambası, kahvehane, pazar binası, belediye, okul, postane,
+dükkânlı evler, müstakil evler, bahçe duvarları ve kapıları; uzakta karakol ve cami). Pazar tezgâhı kullanılmaz. Ayrı modeli olmayanlar (bakkal,
+fırın, terzi, kasap, berber, itfaiye) dükkânlı ev modelleriyle adsız ya da hiç. Yeni gereken parçalar: ayrı kepenk, masa ve tabure, çınarın
+kökleri, rampa, payandalar, posta kutusu (yazısız), gerekirse sundurma direkleri. Ayrıntı ve tablo planda.
+
+**Yapım sırası (öneri; her adım tek PR):** (0) meydanın 3B önizlemesi ve 18 deliğin kuşbakışı yerleşimi (KKM haritasından; Fener Adım 0'ın eşi);
+(1) nefes delikleri 5, 9, 13, 16; (2) meydanın içi 1–4 ve 18'in sabit hâli; (3) pazar binası ve çarşı 6–8, 10; (4) 11, 12, 14, 15, 17; (5)
+hareketliler ve turun açılması. Pul serisi ayrı iş (İllüstratör). Açık sorular 7. bölümde ("Merkez turu planından").
 
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
@@ -2307,6 +2367,14 @@ Kemal'in kararını bekleyenler.
   çoğu (9000'de 5919) yandan düşüyor. Planın notu: "yorucu gelirse en genişletilir". (a) böyle kalsın: 18'den önce ikinci zor delik, ölçülü
   vuruş ister; (b) sırt 0,2 m genişlesin (ortası ≈ 1,1 m; daha bağışlayıcı, denenmedi); (c) yalnız başlangıç düzlüğünün iki yanına kısa kenar
   konsun (geri yuvarlanan top yandan düşmesin; krokiden ayrılır, denenmedi).
+- **Merkez turu planından** (9 Aralık; 3.5, `plan/merkez-turu-plani.md`; önerilen ilk sırada):
+  1. **Uzak manzara: Kemal'in listesinden hangileri görünsün?** (a) karakol ve cami görünür; Dondurmacı Kızlar (≈ 4,8 km) ve Çiftlik'in hayvanları
+     (≈ 2 km) görünmez, sabah pusu; (b) dördü de görünür: uzaktakiler ufukta küçük silüet, gerçek uzaklıklarından yakına çekilir (haritadan
+     ayrılır); (c) yalnız karakol.
+  2. **Final (18): hareketli engel ne olsun?** (ilk sürümde sabit) (a) iki kepenk sırayla iner kalkar, 14'teki kepengin ikilisi; (b) tek kepenk
+     ve çeşmenin haznesinden sekme; (c) çeşmenin çevresinde dönen kol (Stadyum 17–18'in eşi).
+  3. **8: pazar binasının yanı pazarsız günde nasıl olsun?** (a) sundurmanın altında direk sırası (modelde sundurma yoksa direkler kodla
+     çizilir); (b) binanın köşesiyle kenar arasında dar geçit, direk yok; (c) pazar binası turdan çıkar, 8 çarşının arka sokağına taşınır.
 
 ## 8. Ödül: pul koleksiyonu
 
