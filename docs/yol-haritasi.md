@@ -12,6 +12,17 @@ kişisel adresi; dokununca telefonun e-posta uygulaması açılır. Gizlilik, ku
 sayfalarda, Türkçe ve İngilizce) aynı adres. Veri sorumlusu yine `[Kemal: …]`; derleme denetimi destek adresinden başka e-postaya izin vermez.
 Görüntü `docs/ekranlar/destek-eposta-hakkinda-390x844.png`. **Denendi:** `npm run build` temiz; tarayıcıda 390 × 844. **Denenmedi:** gerçek telefon.
 
+## Fener turu · adım 6: 13 oynanabilir taslak (8 Aralık 2026 gece; öneri, `ajans/fener-13`)
+
+Kems'in işi: Fener'in kalan deliklerinden sıradaki (13). **Ekranda:** `?fenerOnizleme=1` altında yeni düğme "Oyna: 13"; Turlar → Fener taslak
+turu artık 15 delik (1–10, 12–14, 16, 18), "Yakında: 11 · 15 · 17". 13: avlunun doğusunda, yola bakan açık düzlükte toprak pist; kuzeye uzanır,
+üstte hafif sola kıvrılır; yola bakan yanı kenarsız (çıkan top dışarı), sol yanında kiremit kenar; pistin içinde iki çalı topu açık yana sıkıştırır;
+delik açık kenara yakın. Tek bayrak, deliğin içinde. Ölçü, par DENEME; ad yok (belge 3.4 "Adım 6"). Krokideki "duvarın ucu" modelde pistin yanına
+düşmediği için eklenmedi. **Denendi:** `npm run build` temiz; oyunun fiziğiyle 9000 ilk vuruş (tek vuruşta giren yok; kıvrıma bırakılan her
+yerden ikinci vuruşta giren yol var); tarayıcıda 390 × 844 bot fareyle iki vuruşta bitirdi; Turlar'daki kart 15 dolu kutu gösterdi. Görüntüler
+`docs/galeri/fener-oyna/` 32–34. **Denenmedi:** gerçek telefon. **Kemal'den:** 13'te kıvrımın dış yanı açık mı kalsın (7. bölüm); par'ı.
+**Sıradaki:** 11, 15, 17.
+
 ## Fener turu · adım 5: 7 ve 10 oynanabilir taslak (8 Aralık 2026 gece; öneri, `ajans/fener-7-10`)
 
 Kems'in işi: Fener'in kalan deliklerinden sıradaki ikisi. **Ekranda:** `?fenerOnizleme=1` altında yeni düğmeler "Oyna: 7", "Oyna: 10";
@@ -22,7 +33,7 @@ Her yeşilde tek bayrak, deliğin içinde. Ölçü, par DENEME; ad yok (belge 3.
 **Denendi:** `npm run build` temiz; oyunun fiziğiyle 9000'er ilk vuruş (7'de tek vuruşta giren yok, 10'da 26); tarayıcıda 390 × 844 bot
 ikisini fareyle baştan sona oynadı (7 iki vuruş, 10 bir vuruş); Turlar'daki kart 14 dolu kutu gösterdi. Görüntüler `docs/galeri/fener-oyna/` 28–31.
 **Denenmedi:** gerçek telefon; 7'nin kısa yolu tarayıcıda (yalnız hesapla). **Kemal'den:** 7'nin biçimi (7. bölümdeki soru); iki deliğin par'ı.
-**Sıradaki:** 13, sonra 11, 15, 17.
+**Sıradaki:** 13, sonra 11, 15, 17. ~~13~~ 8 Aralık gecesi yapıldı (yukarıda).
 
 ## Fener turu · adım 4: 2, 3, 4 oynanabilir taslak (8 Aralık 2026 gece; öneri, `ajans/fener-2-3-4`)
 
@@ -571,8 +582,8 @@ oynanır"); gerçek telefonda denenmedi.
 ## Neredeyiz
 
 - **Durum (8 Aralık):** Stadyum Turu'nun 18 deliğinin hepsi oynanır (PR #19) ve cilası tamam (kaldığı yerden devam, geri al, hareketli
-  engeller; PR #32). Fener Turu'nda 9 oynanabilir taslak delik var: 1, 5, 6, 8, 9, 12, 14, 16, 18 (PR #34, #37, #38, #42); kalanlar
-  "yakında". Pullar her turun kendi serisi (PR #33).
+  engeller; PR #32). Fener Turu'nda 12 oynanabilir taslak delik birleşti: 1–6, 8, 9, 12, 14, 16, 18 (PR #34, #37, #38, #42, #45); 7 ve 10
+  (PR #47) ile 13 (`ajans/fener-13`) öneride; kalan 11, 15, 17 "yakında". Pullar her turun kendi serisi (PR #33).
 
 - **Par "deneme" işareti kalktı (1 Aralık, Kemal):** par kuralı onaylı (kolay 2, orta 3, zor 4; 1, 3, 7 Kemal'in sayıları). Par sayılarının yanındaki "deneme" yazısı delik listesinden, oyun içi göstergeden ve skor kartından kalktı; delik listesindeki "DENEME yazan par henüz onaylanmadı" notu da kalktı. Ana ekranda 3B stat, alt menüde dört flama sekme, skor kartında tek tablo kaldı (Kemal'in cevapları).
 
