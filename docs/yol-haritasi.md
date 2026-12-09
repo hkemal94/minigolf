@@ -20,6 +20,16 @@ duvarın arkası (önce / sonra); Stadyum 7'de tribünün arkası; Fener'in 18 d
 **Denenmedi:** gerçek telefonda (akıcılık, parmakla); Stadyum'un 18 deliği tek tek taranmadı (1 ve 7'ye bakıldı); oyun botları baştan sona koşmadı.
 **Kemal'den:** dönüşün hızı ve kameranın topa uzaklığı uygun mu (DENEME).
 
+## Vuruş göstergesi: üç seçenek (9 Aralık 2026; deneme, `ajans/vurus-gostergesi`; karar Kemal'in)
+
+Kemal (9 Aralık): ince kırmızı çizgi beğenilmedi, topun ne kadar gideceği anlaşılmıyor. **Yalnız adresle**, oyun adres eki olmadan eskisi gibi:
+`?gosterge=1` kalın ok, güç arttıkça dolup yeşil → sarı → kiremit; `?gosterge=2` zeminde topun duracağı yer (halka) ve kısa kesik yön izi;
+`?gosterge=3` topun yanında dikey güç çubuğu ve kalın kısa yön oku. Üçünde de topun altında "yaklaşık 2,7 m" (topun duracağı yere uzaklık;
+oyunun fiziğiyle, kolay moddaki gibi hesaplanır). Değerler ve yeşil, sarı tonları DENEME (`src/oyun/VurusGostergesi.tsx`). Belge 2. bölüm sonu.
+Görüntüler `docs/ekranlar/vurus-gostergesi/` (karşılaştırma: `karsilastirma.jpg`). **Denendi:** `npm run build` temiz; bilgisayarda telefon
+boyunda Stadyum 1'de aynı nişanla dört görüntü. **Denenmedi:** gerçek telefonda; Fener turunda (orada gösterge yok, ince ok kalıyor); renk körlüğü
+modunda (göstergenin renkleri o modda değişmiyor). **Kemal'den:** hangi seçenek (ya da karışımı) varsayılan olsun.
+
 ## Oyun sesleri: efektler ve yuvarlanma (9 Aralık 2026; öneri, `ajans/oyun-sesleri`)
 
 Kemal'in 9 Aralık kararları (aday listesinden sonra). Belge 5.1.2.

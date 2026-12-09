@@ -216,3 +216,6 @@
    mavi zemin, krem yazı. 3B sahne aynı renkleri kendi okur (Sahne.tsx). ---- */
 :root[data-renk='rk'] .oy-bildirim { background: #0072b2; color: var(--krem); }
 :root[data-renk='rk'] .oy-renk[data-renk='kiremit'] { background: #e69f00 !important; }
+
+/* Vuruş göstergesi denemesi (?gosterge=1|2|3; 9 Aralık 2026): topun duracağı yere yaklaşık uzaklık, topun yanında küçük hap. */
+.oy-gosterge-mesafe { position: absolute; transform: translateX(-50%); padding: 2px 8px; border-radius: 999px; background: rgba(14, 28, 79, 0.86); color: var(--krem); font-size: 11px; font-weight: 600; white-space: nowrap; pointer-events: none; }

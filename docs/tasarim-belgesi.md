@@ -369,6 +369,12 @@ karakteri, adı, yüzü yok.
 - Engelin arkasındaki top: Stadyum'daki şeffaf pencere (6.4) Fener'de de var (arazi, duvarlar, fener, kaya, bitki); iki turda da
   topun silüeti (beyaz daire, lacivert dış hat, en az 7 piksel) engelin önünde çizilir.
 
+**Vuruş göstergesi denemesi (Kemal, 9 Aralık 2026: ince kırmızı çizgi beğenilmedi; deneme, `ajans/vurus-gostergesi`; karar Kemal'in):**
+üç seçenek yalnız adresle açılır, varsayılan değişmedi: `?gosterge=1` kalın, güçle dolan ve renk değiştiren ok (yeşil → sarı → kiremit; arkada en
+çok güçteki boy soluk); `?gosterge=2` zeminde topun duracağı yer (halka) ve kısa kesik yön izi; `?gosterge=3` topun yanında dikey güç çubuğu ve
+kalın kısa yön oku. Topun duracağı yer oyunun kendi fiziğiyle hesaplanır (kolay moddaki gibi, sekmeler dahil); ekranda "yaklaşık" yazılır
+(hareketli engeller yer değiştirebilir). Ölçüler ve yeşil, sarı tonları DENEME.
+
 ## 3. Turlar, delikler, engeller, zorluk
 
 ### 3.1 Tur ve delik düzeni
