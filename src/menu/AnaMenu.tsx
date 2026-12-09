@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState } from 'react';
+import { Suspense, lazy, useRef, useState } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
 import { ORNEK_DELIKLER } from '../maket/ornekDelikler';
 import { OYNANABILIR } from '../oyun/dunya';
@@ -9,7 +9,7 @@ import { denemeAcikMi } from '../oyun/deneme';
 import type { OyunModu } from '../oyun/Oyun';
 import { Logo } from '../marka/Logo';
 import { Simge } from '../marka/Simge';
-import { FlamaSekme, Kurdele } from '../marka/Parcalar';
+import { FlamaSekme, Kurdele, useFlamaYazisiSigdir } from '../marka/Parcalar';
 import { KoleksiyonSayfasi, type PulYazilari, type SeriTuru } from '../pul/KoleksiyonSayfasi';
 import { acilisKurulumu } from '../pul/acilis';
 import { PUL_TURLARI } from '../pul/pullar';
@@ -64,8 +64,10 @@ function AltMenu({ secili, git }: { secili: Sekme; git: (s: Sekme) => void }) {
   const ogeler = ['oyna', 'turlar', 'pullar', 'ayarlar'] as const;
   const sekmesi = (o: (typeof ogeler)[number]): Sekme => (o === 'oyna' ? 'ana' : o);
   const etkin = secili === 'delikler' ? 'ana' : secili === 'hakkinda' ? 'ayarlar' : secili;
+  const kap = useRef<HTMLElement>(null);
+  useFlamaYazisiSigdir(kap);
   return (
-    <nav className="mn-altmenu" data-deneme="alt-menu">
+    <nav className="mn-altmenu" data-deneme="alt-menu" ref={kap}>
       {ogeler.map((o) => (
         <FlamaSekme key={o} secili={sekmesi(o) === etkin} onClick={() => git(sekmesi(o))} data-sekme={o}>
           {m(`maket.menu.${o}` as MetinAnahtari)}

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useLayoutEffect, type ReactNode, type RefObject } from 'react';
 import { yildizYolu } from './Simge';
 import './marka.css';
 
@@ -14,10 +14,39 @@ export function FlamaSekme({ secili, children, onClick, ...veri }: { secili: boo
         <path d="M1.5 1.5L98.5 20 1.5 38.5z" vectorEffect="non-scaling-stroke" />
         {secili && <rect className="flama-sekme-serit" x="0" y="0" width="3.6" height="40" />}
       </svg>
-      <span className="flama-sekme-ic">{children}</span>
+      {/* Yazı flamanın geniş gövdesinin ortasında (sivri uç hesaba katılmaz; Kemal, 9 Aralık 2026) */}
+      <span className="flama-sekme-govde">
+        <span className="flama-sekme-ic">{children}</span>
+      </span>
       {secili && <i className="flama-sekme-nokta" aria-hidden="true" />}
     </button>
   );
+}
+
+// Flama yazılarını sığdırır: en uzun yazı gövdeye sığmıyorsa bütün flamaların yazısı birlikte küçülür (hepsi aynı boyda kalır).
+// kap: flamaların kutusu. Dil ya da ekran eni değişince yeniden ölçülür.
+const FLAMA_YAZI_BOYU = 11.5; // px; marka.css → .flama-sekme-ic ile aynı
+const FLAMA_EN_KUCUK_YAZI = 8; // px; daha küçüğü okunmaz, yazı o zaman gövdeden biraz taşar
+export function useFlamaYazisiSigdir(kap: RefObject<HTMLElement | null>) {
+  useLayoutEffect(() => {
+    const k = kap.current;
+    if (!k) return;
+    const olc = () => {
+      const yazilar = [...k.querySelectorAll<HTMLElement>('.flama-sekme-ic')];
+      for (const y of yazilar) y.style.fontSize = '';
+      let oran = 1;
+      for (const y of yazilar) {
+        const govde = y.parentElement!.clientWidth;
+        if (y.scrollWidth > govde && govde > 0) oran = Math.min(oran, govde / y.scrollWidth);
+      }
+      const boy = Math.max(FLAMA_EN_KUCUK_YAZI, Math.floor(FLAMA_YAZI_BOYU * oran * 10) / 10);
+      if (oran < 1) for (const y of yazilar) y.style.fontSize = `${boy}px`;
+    };
+    olc();
+    const izle = new ResizeObserver(olc);
+    izle.observe(k);
+    return () => izle.disconnect();
+  });
 }
 
 // Yıldız rozet: yeşil (dolu, krem yıldız), lacivert ve kiremit (krem zemin, çift halka); boş: soluk çizgi.

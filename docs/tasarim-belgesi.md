@@ -359,11 +359,11 @@ karakteri, adı, yüzü yok.
   düşünce kısa bir kutlama (bayrak dalgalanır); par ve yıldız 3.3'te.
 - **Tur sonu:** 18 deliğin vuruşları; "kaybettin" yok.
 
-**Vuruş göstergesi denemesi (Kemal, 9 Aralık 2026: ince kırmızı çizgi beğenilmedi; deneme, `ajans/vurus-gostergesi`; karar Kemal'in):**
-üç seçenek yalnız adresle açılır, varsayılan değişmedi: `?gosterge=1` kalın, güçle dolan ve renk değiştiren ok (yeşil → sarı → kiremit; arkada en
-çok güçteki boy soluk); `?gosterge=2` zeminde topun duracağı yer (halka) ve kısa kesik yön izi; `?gosterge=3` topun yanında dikey güç çubuğu ve
-kalın kısa yön oku. Topun duracağı yer oyunun kendi fiziğiyle hesaplanır (kolay moddaki gibi, sekmeler dahil); ekranda "yaklaşık" yazılır
-(hareketli engeller yer değiştirebilir). Ölçüler ve yeşil, sarı tonları DENEME.
+**Vuruş göstergesi (Kemal, 9 Aralık 2026: ince kırmızı çizgi beğenilmedi; üç seçenek denendi, karar: "seçenek 1 kalıcı olsun"):** kalın, güçle
+dolan ve renk değiştiren ok (yeşil → sarı → kiremit; arkada en çok güçteki boy soluk), adres eki olmadan her delikte; Stadyum ve Fener turunda aynı.
+Topun yanında "yaklaşık X m": topun duracağı yere uzaklık, oyunun kendi fiziğiyle hesaplanır (kolay moddaki gibi, sekmeler dahil; hareketli engeller
+yer değiştirebilir diye "yaklaşık"); yazı topun okun tersi tarafında durur. Renk körlüğü modunda renkler o modun paletinden (açık mavi → sarı →
+turuncu). Eski ince ok ve öbür iki seçenek (duruş halkası, güç çubuğu) koddan silindi. Ölçüler ve renk tonları DENEME (`src/oyun/VurusGostergesi.tsx`).
 
 ## 3. Turlar, delikler, engeller, zorluk
 
@@ -644,6 +644,8 @@ taslak deliklerinki (2, 3, 4, 4, 2, 4; toplam 19; hepsi DENEME). Delik sonunda k
 listesi. Taslak olduğu için **pul, tur kaydı ve kilit ilerlemesi yok**; yalnız kaldığı delik telefonda hatırlanır (`minigolf.fenerTaslakTur`;
 Turlar'da "Kaldığın yer", düğme "Devam et"). Turun asıl açılışı (adım 5, `TURLAR`'da `hazir: true`, 30 yıldız kilidi) değişmedi;
 taslak kart kilidin dışında (7. bölümde soru).
+9 Aralık 2026 (Kems'in işi, Kemal: Fener yeniden açıldı, taslak değil): oyun ekranının üstündeki "TASLAK TUR · ölçü, par, zorluk DENEME" yazısı
+kalktı. Turlar'daki karttaki ve tur sonundaki "taslak" yazıları bu işin dışında kaldı, duruyor (Kemal'e soruldu).
 
 **Plan (8 Aralık 2026, taslak, Kemal onayında):** kalan 12 deliğin (2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 15, 17) planı Kems Ajans Oyun
 Tasarımcısı'nın taslağı: `plan/fener-turu-plani.md`; kuşbakışı krokiler ve genel harita `galeri/fener-plan/` (galeride "Fener turu planı").
@@ -1605,7 +1607,8 @@ yeni yazı tipi yok. Hedef görünüm kitin sayfaları: 07 telefon ana ekranı, 
   düğmesi (ayarlar), Oyna ve Başla (oyna), tur kartı (turlar), Pullar kutusu (pullar), Ayın turu kutusu ve "Deliğe bak"
   (bayrak), vuruş sayacı (top), yıldız rozetleri (yıldız), tur sonu başlığı (kupa), kilitli turlar (kilit), "Delik seç"
   (harita). **Duraklat** oyunda kullanılmadı: oyunda duraklatma yok (ikon hazır).
-- **Parçalar** (`src/marka/Parcalar.tsx`, `marka.css`): flama sekmeler (alt menü; seçili olan dolu lacivert, kiremit şerit),
+- **Parçalar** (`src/marka/Parcalar.tsx`, `marka.css`): flama sekmeler (alt menü; seçili olan dolu lacivert, kiremit şerit; yazı flamanın geniş
+  gövdesinin ortasında, uzun yazıda dördü birlikte küçülür; ana ekran çerçevesinin iç çizgisi flamaların üstünden geçer, 9 Aralık 2026),
   dolu ve çizgili hap düğmeler, çift çizgili kart çerçevesi (dışta lacivert, içte ince yeşil), yıldız rozetler (kazanılan yıldız
   yeşil rozet), kurdele başlık (alt ekranlar ve delik sonu).
 - **Ekranlar:** ana ekran kitin telefon sayfasına yakın (krem zemin, çift çerçeve, yazı logosu, 3B stat vitrini, tur kartı,
