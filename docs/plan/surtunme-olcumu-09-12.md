@@ -3,6 +3,9 @@
 > **Öneri · Kemal onaylamadı.** Yeni değerler DENEME. Ölçüm oyunun kendi fizik koduyla bilgisayarda yapıldı; gerçek telefonda
 > denenmedi.
 
+> **10 Aralık (Kemal, "Eskisi gibi kalsın"):** sert zeminler (beton, karo, taş, kaya) bu belgedeki "Önce" değerine, 0,4'e döndü
+> (`ajans/sert-zemin-eski`). Toprak yokuşları ve iki toprak böyle kaldı. Aşağıdaki "Sonra" sütunları 9 Aralık önerisinin ölçümüdür.
+
 Kemal (9 Aralık, Minigolf'ü oynadıktan sonra): "Top sürtünmesi her bölümde aynı değil; bazı delikler sanki buz üstünde."
 
 ## Kısaca

@@ -38,6 +38,10 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **10 Aralık (Kemal, Onay bekleyenler'den; "Zemin tablosundan" üç soru; öneri, `ajans/sert-zemin-eski`):** sert zeminler (beton, karo,
+  taş, kaya) **eskisi gibi**: yavaşlama 0,65 → **0,4 m/s²** (9 Aralık öncesi; DENEME). Top bu zeminlerde aynı vuruşla çimin ≈ 1,6 katı
+  gider. Fener'in %10'luk toprak yokuşları (3, 8, 17) **böyle kalsın**; iki toprak (Stadyum çim kadar, Fener 1,0) **ayrı kalsın**. Çim,
+  saha toprağı, patika toprağı, kum, kuru ot, tahta (Fener 7'nin köprüsü, çim kadar) değişmedi; tablo yine tek yerde (`src/oyun/zeminler.ts`).
 - **9 Aralık, dördüncü (Kemal oynadı: "top sürtünmesi her bölümde aynı değil; bazı delikler sanki buz üstünde"; öneri,
   `ajans/surtunme-tablosu`):** her delikte her zeminin yavaşlaması fizikle ölçüldü (`plan/surtunme-olcumu-09-12.md`). Kaygan olanlar sert
   zeminler: beton, karo, kaya, taş 0,4 m/s² (çim 0,65; top aynı vuruşla çimin 1,6 katı gidiyordu): Stadyum 6, 7, 8, 12–16; Fener 6, 7,
@@ -611,7 +615,7 @@ arazi pistin altında düzlenir. Ad yok; "yer" yalnız yeri anlatır.
 | 8 · yamaç patikası | toprak patika: yokuş (güç yetmezse top geri yuvarlanır, başlangıcın arka kenarında durur), üstte sağa kıvrım; kıvrımın dış kenarı kuru ot şeridi (yavaşlatır); düzlükten sonra delik | yokuş 6 m'de 0,6 m (%10); kıvrım 2,5 × 2,5 m, kuru ot şeridi 0,6 m; son düzlük ≈ 4 m | 4 · zor | tek vuruşta yok; kıvrıma çıkan top ikinci vuruşta girer (67 farklı atış) |
 | 14 · galeri | halka pist: içte fener odasının camı, dışta korkuluk; dikmelerin arasından geçen top dışarı; delik halkanın öbür yanında, başlangıçtan görünmez | korkuluk yarıçapı 3,0 m, cam 1,86 m (modelden), 48 dikme (kalınlık 3,2 cm; modelde sayılmadı); döşeme taş kadar hızlı | 4 · zor | ilk vuruş deliğin yanına gidebiliyor (173°), oradan ikinci vuruşta giren 462 atış |
 
-Yüzeyler (DENEME; 3.2 yüzey tablosu; **9 Aralık'tan beri değerler `src/oyun/zeminler.ts`'te, 6.4 "Tek zemin tablosu"**): kaya ve galeri döşemesi betonun hızında (yavaşlama 0,4 m/s²; 9 Aralık: 0,65), toprak Stadyum'daki gibi (0,55; 9 Aralık: 1,0), kuru ot
+Yüzeyler (DENEME; 3.2 yüzey tablosu; **9 Aralık'tan beri değerler `src/oyun/zeminler.ts`'te, 6.4 "Tek zemin tablosu"**): kaya ve galeri döşemesi betonun hızında (yavaşlama 0,4 m/s²; 9 Aralık: 0,65; 10 Aralık, Kemal: yine 0,4), toprak Stadyum'daki gibi (0,55; 9 Aralık: 1,0), kuru ot
 1,6 (uzun çim gibi; kumdan az). Pistin kenarı Stadyum'daki ince kiremit bordür (8 cm). Galerideki dikmelerin fizikteki yeri modeldeki
 dikmelerle birebir değil (modelde sayılmadı); delik yapılırken eşlenir.
 
@@ -1834,7 +1838,7 @@ Sıra: 3 (kale), 1 (orta yuvarlak), 7 (tribün sıraları).
 | Güç eğrisi (üs) | 1,5 | kısa vuruş daha ince ayarlanır |
 | Topa dokunma payı | 44 piksel | |
 | Çimde yavaşlama | ~~0,55~~ **0,65 m/s²** (6 Aralık; Kemal: "çimde top çok gidiyor") | 6 Aralık: top aynı vuruşla ≈ %15 daha kısa yuvarlanır (6.4 "Çim yavaşladı"). Önceki değerin kaynağı: orta hızda golf yeşili: Stimpmeter topu 1,83 m/s ile bırakır, 10 fit (3,05 m) giderse 0,55 (İngilizce Vikipedi "Stimpmeter", 19 Kasım'da okundu); "10 fit" seçimi DENEME |
-| Betonda yavaşlama | ~~0,4~~ **0,65 m/s²** (9 Aralık; çim kadar) | kaynağı yok; 9 Aralık'tan beri bütün zeminler tek tabloda (`src/oyun/zeminler.ts`; 6.4 "Tek zemin tablosu") |
+| Betonda yavaşlama | **0,4 m/s²** (10 Aralık, Kemal: "eskisi gibi kalsın"; 9 Aralık'ta bir gün 0,65 idi) | kaynağı yok; 9 Aralık'tan beri bütün zeminler tek tabloda (`src/oyun/zeminler.ts`; 6.4 "Tek zemin tablosu") |
 | Sekme: bordür · direk · huni ve koltuk · ağ | 0,72 · 0,6 · 0,5 · 0,1 | çarpmadan sonra kalan hız oranı; kaynağı yok |
 | Düşen topun zeminden sekmesi: çim · beton | 0,25 · 0,4 | kaynağı yok |
 | Delik: kenardan sekme · tabandan sekme · derinlik | 0,3 · 0,15 · 0,1016 m | derinlik golf kuralındaki en az 4 inç; bu oturumda kaynaktan okunmadı |
@@ -2109,7 +2113,7 @@ DENEME değerleri (Kemal onaylamadı):
 |---|---|---|
 | Par: delik 2 · 4 · 5 · 6 · 8 · 9 · 14 | 3 · 4 · 2 · 3 · 4 · 2 · 4 | aynı kural, zorluk kelimesinden (kolay 2, orta 3, zor 4; 3.3); belge: "kalan deliklerin par'ı Kemal'e sorulur". Ekranda "deneme" yazar (`PUAN.parZorluk`) |
 | Toprakta yavaşlama (6, 9) | 0,65 m/s² | çimle aynı (Kemal 6 Aralık: "çimle aynı olsun"; önce 0,55); kaynağı yok (`zeminler.ts` → saha toprağı) |
-| Karoda yavaşlama (14) | ~~0,4~~ **0,65 m/s²** (9 Aralık) | betonla aynı; kaynağı yok (`zeminler.ts` → karo) |
+| Karoda yavaşlama (14) | **0,4 m/s²** (10 Aralık, Kemal; 9 Aralık'ta bir gün 0,65 idi) | betonla aynı; kaynağı yok (`zeminler.ts` → karo) |
 | Tribün basamağı, duvarlar, taş duvar, köprü ayağı, duş bölmesinden sekme | 0,4 | 7. delikteki basamakla aynı (`FIZIK.betonZeminSekme`) |
 | Korkuluk direği ve bank ayağından sekme | 0,6 | kale direğiyle aynı (`FIZIK.direkSekme`) |
 | 14 · birikinti | top merkezi birikintiye girince dışarı | birikintinin çizilen biçimi (yatayda 1,25, derinlikte 0,85 katı basık daire) |
@@ -2327,9 +2331,9 @@ değişmedi. Mini kale (2. delik) telefonda henüz denenmedi.
   ekran görüntüsü yok.
 
 **Tek zemin tablosu (9 Aralık 2026; öneri, `ajans/surtunme-tablosu`; değerler DENEME).** Topun yuvarlandığı her zeminin yavaşlaması
-`src/oyun/zeminler.ts`'te: çim 0,65 · saha toprağı (Stadyum) çimle aynı · patika toprağı (Fener) 1,0 · beton, karo, taş, kaya 0,65 (önce
-0,4) · kum 2,5 · kuru ot 1,6 (m/s²). Kural: bilinçli kaygan zemin yok, hiçbir zemin çimden hızlı değil; sert zeminin farkı düşen topun
-sekmesinde. Eğimde aynı kural: eğimin payı (≈ 9,81 × eğim oranı) yavaşlamadan büyükse duran top kayar (Fener 16'nın basamakları bilerek
+`src/oyun/zeminler.ts`'te: çim 0,65 · saha toprağı (Stadyum) çimle aynı · patika toprağı (Fener) 1,0 · beton, karo, taş, kaya 0,4 (9 Aralık
+önerisi 0,65; 10 Aralık, Kemal: "eskisi gibi kalsın") · kum 2,5 · kuru ot 1,6 · tahta çim kadar (m/s²). Sert zeminler çimden hızlıdır (top aynı
+vuruşla ≈ 1,6 katı gider) ve düşen topu daha çok sektirir. 9 Aralık önerisindeki "hiçbir zemin çimden hızlı değil" kuralı 10 Aralık kararıyla kalktı. Eğimde aynı kural: eğimin payı (≈ 9,81 × eğim oranı) yavaşlamadan büyükse duran top kayar (Fener 16'nın basamakları bilerek
 öyle). Ölçüm, delik delik önce / sonra tablo, topun izi ve par denetimi: `plan/surtunme-olcumu-09-12.md`.
 
 ### 6.5 Öneri havuzu (19 Kasım raporundan)
@@ -2382,15 +2386,11 @@ Kemal'in kararını bekleyenler.
   açılınca 30 yıldız kilidi gelsin". Fener artık yıldız ve pul kaydeden tam tur; kart yine kilitsiz. (a) Şimdilik kilitsiz kalsın, kilit çıkıştan
   önce gelsin; (b) şimdi gelsin: Stadyum bitmeden ve 30 yıldız olmadan Fener kartı kilitli (bugün Fener'i oynamış oyuncu da kilitlenir);
   (c) kilit hiç olmasın.
-- **Zemin tablosundan** (9 Aralık; `plan/surtunme-olcumu-09-12.md`; önerilen ilk sırada):
-  1. **Sert zeminlerin hızı:** (a) çim kadar, 0,65 (bu öneri); (b) çimden biraz hızlı, 0,55 (top çimin ≈ 1,2 katı gider); (c) eskisi gibi
-     0,4 (çimin 1,6 katı).
-  2. **Karo:** 9 Aralık'ta "toprak ve karo şimdilik böyle kalsın" denmişti; "buz gibi" notuyla karo da 0,65'e çekildi. (a) böyle; (b) karo
-     0,4'e dönsün (13, 14, 15 yine kaygan).
-  3. **Fener'in %10'luk toprak yokuşları (3, 8, 17):** toprak 1,0 ile eğimin payı (≈ 0,98) neredeyse eşit: top yokuş aşağı yavaşlamıyor,
-     yokuş yukarıda gücü yetmezse yokuşta durup kalıyor (8 ve 17'nin planındaki "geri yuvarlanır" artık olmuyor). (a) böyle kalsın;
-     (b) yokuşlar biraz daha az eğik (ör. %7; deliğin biçimi değişir); (c) patika toprağı 0,8.
-  4. **İki toprak:** Stadyum'un toprağı çimle aynı, Fener'in patika toprağı 1,0. (a) böyle (iki satır); (b) tek toprak, her yerde 1,0.
+- ~~**Zemin tablosundan**~~ **Kapandı (Kemal, 10 Aralık; Onay bekleyenler'den):** (9 Aralık; `plan/surtunme-olcumu-09-12.md`)
+  1. ~~Sert zeminlerin hızı~~ **"Eskisi gibi kalsın"**: beton, karo, taş, kaya 0,4 (çimin ≈ 1,6 katı gider; `ajans/sert-zemin-eski`).
+  2. ~~Karo~~ birinci cevapla birlikte: karo da 0,4 (Stadyum 13, 14, 15).
+  3. ~~Fener'in %10'luk toprak yokuşları (3, 8, 17)~~ **"Böyle kalsın"** (yokuş ve toprak değişmedi).
+  4. ~~İki toprak~~ **"İki ayrı kalsın"** (Stadyum'un toprağı çim kadar, Fener'in patika toprağı 1,0).
 - ~~**Para modeli: reklam sıklığı ve reklamsız paketin fiyatı**~~ (6.3, 15 Kasım'dan "Sıklık ve fiyat [Kemal]") **Kapandı (Kemal,
   9 Aralık):** zorunlu reklam ve reklamsız paket yok; yalnız isteğe bağlı ödüllü reklam, AdMob, hedef yaş 13 ve üstü, web'de ödül
   reklamsız (6.3).
