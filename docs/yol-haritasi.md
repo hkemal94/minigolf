@@ -5,6 +5,19 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Fener'in 30 yıldız kilidi, taslak; ayar kapalı (10 Aralık 2026; öneri, `ajans/fener-yildiz-kilidi`)
+
+Kemal'in kararı (10 Aralık): "Şimdilik kilitsiz, kilit çıkıştan önce gelsin." Kilit hazırlandı ama **kapalı**: oyunda bugün hiçbir şey
+değişmez, Fener kartı yine her zaman oynanır. **Kilit tek satırla açılır:** `src/oyun/turlar.ts` → `KILIT.fenerKilidi` (`false` → `true`).
+Kural 3.1'deki: Stadyum Turu bitmiş ve en iyi turu en az **30 yıldız** (`KILIT.yildiz`, Kemal 1 Aralık; DENEME değil). **Ayar açıkken:**
+Turlar → Fener kartında Başla yerine kesik çizgili kilit satırı (öbür kilitli turlarla aynı dil): kilit simgesi, "Önceki tur bitince ve 30
+yıldızla açılır", yeşil ilerleme çubuğu ve "12 / 30 yıldız" (Stadyum'un en iyi turu; bitmemişse 0). Deliklerin kutuları soluklaşır; Pullar'da
+Fener serisi kilitli görünür. Gizli deneme modunda kilit açık sayılır (Stadyum'daki gibi). Yeni yazı: `menu.kilitYildiz` (tr, en).
+Görüntüler `docs/ekranlar/fener-yildiz-kilidi/` (galeride). **Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844):
+ayar kapalı (boş kayıt), ayar açık (boş kayıt: 0 / 30; Stadyum 12 yıldızla bitmiş: 12 / 30; 36 yıldızla bitmiş: kart açık, Başla).
+**Denenmedi:** gerçek telefon; İngilizce ekran; Pullar'da kilitli Fener serisinin görüntüsü; yarım Fener turu varken kilidin açılması.
+**Kemal'den:** yayından önce `KILIT.fenerKilidi`'yi açma kararı (Sona kalanlar).
+
 ## Tek tip yazım "Düzada" ve imza satırı (10 Aralık 2026; öneri, `ajans/duzada-yazim`)
 
 Kemal'in kararı (tescil yerine önceki kullanım kanıtı): her yerde aynı yazım **Düzada**; imza satırı yalnız Düzada adının geçtiği
@@ -999,7 +1012,8 @@ oynanır"); gerçek telefonda denenmedi.
 
 - Dar aralıklarda titreme (Kemal, 10 Aralık: "ayrı işte bakılsın"): topun sığmadığı aralıklarda top kenarla engel arasında titriyor
   (Fener 6 maki ile kenar 3,5 cm, top 4,3 cm; Fener 13 çalı ile kenar; Stadyum 13 ve 16 dar koridor; `plan/muhendislik-taramasi-09-12.md`).
-- Fener'in 30 yıldız kilidi (Kemal, 10 Aralık): şimdilik kilitsiz; mağaza çıkışından önce gelir.
+- Fener'in 30 yıldız kilidi (Kemal, 10 Aralık): şimdilik kilitsiz; mağaza çıkışından önce gelir. Kod hazır, kapalı (10 Aralık,
+  `ajans/fener-yildiz-kilidi`): çıkıştan önce `src/oyun/turlar.ts` → `KILIT.fenerKilidi` `true` yapılır.
 - Dokuların sıkıştırılmış biçimi (KTX2): telefonda doku belleğini azaltır; bu adımda araç yoktu, WebP kullanıldı.
 - ~~Hareketli engeller (engeller içinde en son).~~ Geldi (5 Aralık; öneri, `ajans/stadyum-cila`).
 - ~~Görsel dil: İllüstratör 2–3 deneme.~~ Karar (Kemal, 19 Kasım): dokulu gerçekçi; prototipte uygulandı (yukarıda).

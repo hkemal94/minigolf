@@ -4,7 +4,7 @@ import { ORNEK_DELIKLER } from '../maket/ornekDelikler';
 import { OYNANABILIR } from '../oyun/dunya';
 import { parDegeri } from '../oyun/puan';
 import { yarimTurOku, yarimTurSil, type YarimTur } from '../oyun/kayit';
-import { KILIT, TURLAR, kosulTamam, turAcik, turAdi, turEnCokYildiz, turKaydiOku } from '../oyun/turlar';
+import { KILIT, TURLAR, kilitIlerlemesi, kosulTamam, turAcik, turAdi, turEnCokYildiz, turKaydiOku } from '../oyun/turlar';
 import { denemeAcikMi } from '../oyun/deneme';
 import type { OyunModu } from '../oyun/Oyun';
 import { Logo } from '../marka/Logo';
@@ -279,8 +279,12 @@ function Turlar({ oyna, devam, fenerOyna, git }: { oyna: () => void; devam: Yari
   const stadyum = TURLAR[0];
   const kayit = turKaydiOku(stadyum.kimlik);
   const fenerDevam = fenerKaydiOku();
-  const fener = TURLAR.find((t) => t.kimlik === 'fener')!;
+  const fenerSira = TURLAR.findIndex((t) => t.kimlik === 'fener');
+  const fener = TURLAR[fenerSira];
   const fenerKayit = turKaydiOku(fener.kimlik);
+  // Fener'in kilidi (turlar.ts → KILIT.fenerKilidi; bugün kapalı, kart her zaman açık).
+  const fenerAcik = turAcik(fenerSira);
+  const fenerKilit = kilitIlerlemesi(fenerSira);
   useGeriTusu(() => git('ana'));
   return (
     <div className="mn-ekran" data-deneme="turlar">
@@ -315,8 +319,9 @@ function Turlar({ oyna, devam, fenerOyna, git }: { oyna: () => void; devam: Yari
             {devam ? m('menu.devam') : m('maket.turlar.basla')}
           </button>
         </div>
-        {/* Fener turu (Kemal, 8 Aralık 2026; 9 Aralık: tam tur, yıldız ve pul kaydı Stadyum'daki gibi). Her zaman oynanır. */}
-        <div className="mn-fener-kart" data-deneme="fener-tur">
+        {/* Fener turu (Kemal, 8 Aralık 2026; 9 Aralık: tam tur, yıldız ve pul kaydı Stadyum'daki gibi). Kilidi ayarla açılır
+            (10 Aralık: şimdilik kilitsiz); kilitliyken Başla yerine kilit satırı ve yıldız ilerlemesi. */}
+        <div className={`mn-fener-kart${fenerAcik ? '' : ' kilitli'}`} data-deneme="fener-tur" data-acik={fenerAcik ? '1' : '0'}>
           <div className="mn-tur-bilgi">
             <div>
               <div className="mn-tur-yer koyu">{m('tur.fener.yer')}</div>
@@ -339,10 +344,35 @@ function Turlar({ oyna, devam, fenerOyna, git }: { oyna: () => void; devam: Yari
               {fenerDevam ? m('menu.kaldiginYer', FENER_HAZIR[fenerDevam.sira]) : fenerKayit.bitti ? m('menu.enIyiTur', fenerKayit.enIyiYildiz, turEnCokYildiz(fener)) : m('menu.enIyiTurYok')}
             </span>
           </div>
-          <button type="button" className="hap hap-cizgili" onClick={fenerOyna} data-deneme="fener-basla">
-            <Simge ad="oyna" boy={16} kalinlik={1.9} />
-            {fenerDevam ? m('menu.devam') : m('maket.turlar.basla')}
-          </button>
+          {fenerAcik ? (
+            <button type="button" className="hap hap-cizgili" onClick={fenerOyna} data-deneme="fener-basla">
+              <Simge ad="oyna" boy={16} kalinlik={1.9} />
+              {fenerDevam ? m('menu.devam') : m('maket.turlar.basla')}
+            </button>
+          ) : (
+            <div className="mn-kilitli mn-fener-kilit" data-deneme="fener-kilit">
+              <span className="mn-kilit">
+                <Simge ad="kilit" boy={18} />
+              </span>
+              <div>
+                <div className="mn-kilitli-ad">{m('maket.turlar.kilitNot', KILIT.yildiz)}</div>
+                <div className="mn-kilit-satir">
+                  <div
+                    className="mn-kilit-ilerleme"
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={fenerKilit.gereken}
+                    aria-valuenow={Math.min(fenerKilit.yildiz, fenerKilit.gereken)}
+                  >
+                    <span style={{ width: `${(Math.min(fenerKilit.yildiz, fenerKilit.gereken) / fenerKilit.gereken) * 100}%` }} />
+                  </div>
+                  <span className="mn-kilit-sayi" data-deneme="fener-kilit-yildiz">
+                    {m('menu.kilitYildiz', Math.min(fenerKilit.yildiz, fenerKilit.gereken), fenerKilit.gereken)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
         <div className="mn-kilitliler">
           {TURLAR.map((t, i) =>
@@ -382,8 +412,8 @@ const PUL_YAZILARI: PulYazilari = {
 function seriTurlari(): SeriTuru[] {
   return PUL_TURLARI.flatMap((kimlik) => {
     const i = TURLAR.findIndex((t) => t.kimlik === kimlik);
-    // Fener'in kartı Turlar'da her zaman oynanır (8 Aralık 2026): serisi de açık görünür.
-    return i < 0 ? [] : [{ kimlik, ad: turAdi(TURLAR[i]), acik: kimlik === 'fener' || turAcik(i) }];
+    // Fener'in kilidi kapalıyken (turlar.ts → KILIT.fenerKilidi) turAcik onu açık sayar: serisi de açık görünür.
+    return i < 0 ? [] : [{ kimlik, ad: turAdi(TURLAR[i]), acik: turAcik(i) }];
   });
 }
 

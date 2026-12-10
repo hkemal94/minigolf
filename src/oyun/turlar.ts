@@ -17,7 +17,7 @@ export type Tur = {
 // Sıra önemlidir: her tur kendinden öncekine bağlıdır. Sonraki turların yeri ve sırası [Kemal]; kartta "Sonraki tur" yazar.
 // 2. tur Deniz Feneri ve Fener Burnu (Kemal, 5 Aralık 2026): yeri kararlaştı, ekranda yer adı yazar; turun adı [Kemal].
 // 18 deliği oyunda (src/fener/); 9 Aralık 2026'dan beri tam tur: bitişi, yıldızı ve pulu Stadyum'daki gibi kaydedilir.
-// Turlar'da kendi kartından her zaman oynanır (8 Aralık; kilit kuralı Fener kartına uygulanmıyor, Kemal'e soru).
+// Kilidi bir ayarla açılıp kapanır: KILIT.fenerKilidi (aşağıda; Kemal, 10 Aralık: "Şimdilik kilitsiz, kilit çıkıştan önce gelsin").
 // Kimlik "fener" ekranda görünmez; pul serisinin anahtarı da bu (src/pul/pullar.ts).
 export const TURLAR: Tur[] = [
   { kimlik: 'stadyum', delik: 18, ad: 'maket.tur.ad', yer: 'maket.tur.yer', hazir: true },
@@ -33,7 +33,21 @@ export const KILIT = {
   // Önceki turda en az bu kadar yıldız (Kemal, 1 Aralık 2026: 30). Bir turda en çok 18 × 3 = 54 yıldız; turu bitiren
   // en az 18 alır (her delik en az 1).
   yildiz: 30,
+  // Fener turunun kilidi (Kemal, 10 Aralık 2026: "Şimdilik kilitsiz, kilit çıkıştan önce gelsin"). false: Fener kartı her zaman
+  // oynanır (bugünkü gibi). true: Fener de yukarıdaki kurala girer; Stadyum Turu bitmiş ve en iyi turu en az `yildiz` yıldız
+  // olmadan açılmaz, kartta kilit ve "N / 30 yıldız" görünür. Yayından önce Kemal true yapar.
+  fenerKilidi: false as boolean,
 } as const;
+
+// Kilidi ayarla kapatılmış tur: kural uygulanmaz, her zaman açık sayılır (bugün yalnız Fener).
+export const kilitKapali = (t: Tur) => t.kimlik === 'fener' && !KILIT.fenerKilidi;
+
+// Kilit ilerlemesi: önceki turun en iyi yıldızı (yalnız bitmiş turda yazılır, bitmemişse 0) ve gereken sayı.
+export function kilitIlerlemesi(sira: number, oku: (kimlik: string) => TurKaydi = turKaydiOku): { onceki: Tur; yildiz: number; gereken: number } {
+  const onceki = TURLAR[Math.max(0, sira - 1)];
+  const k = oku(onceki.kimlik);
+  return { onceki, yildiz: k.bitti ? k.enIyiYildiz : 0, gereken: KILIT.yildiz };
+}
 
 // Bir turun en çok yıldızı.
 export const turEnCokYildiz = (t: Tur) => t.delik * PUAN.yildizSayisi;
@@ -77,4 +91,6 @@ export function kosulTamam(sira: number, oku: (kimlik: string) => TurKaydi = tur
 }
 
 // Oynanabilir mi: koşul tamam ve delikleri hazır. Delikleri hazır olmayan tur koşul tamam olsa da kilitli görünür.
-export const turAcik = (sira: number, oku?: (kimlik: string) => TurKaydi) => TURLAR[sira].hazir && kosulTamam(sira, oku);
+// Kilidi kapatılmış tur (kilitKapali) koşulsuz açıktır.
+export const turAcik = (sira: number, oku?: (kimlik: string) => TurKaydi) =>
+  TURLAR[sira].hazir && (kilitKapali(TURLAR[sira]) || kosulTamam(sira, oku));
