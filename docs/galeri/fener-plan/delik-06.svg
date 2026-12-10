@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" font-family="Poppins, sans-serif">
-  <!-- Fener Turu planı · Delik 6 (taslak). Burnun ucu: yarın kenarı. Kuşbakışı kroki, oyundaki taslağın ölçülerinden (src/fener/deliklerTaslak.ts); ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 09-12-2026. -->
+  <!-- Fener Turu planı · Delik 6 (taslak). Burnun ucu: yarın kenarı. Kuşbakışı kroki, oyundaki taslağın ölçülerinden (src/fener/deliklerTaslak.ts); ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 09-12-2026; 10-12-2026: pist kaya rengi (Kemal: "Kaya kalsın, kroki rengi düzeltilsin"). -->
   <defs>
     <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E1C4F"/></marker>
   </defs>
@@ -15,8 +15,8 @@
   <text x="278" y="300" text-anchor="middle" font-size="13" fill="#0E1C4F" opacity="0.7" transform="rotate(-90 278 300)">yar</text>
   <text x="470" y="470" text-anchor="middle" font-size="14" fill="#0E1C4F" opacity="0.6">kara</text>
 
-  <!-- yeşil: kaya pist; deniz yanı kenarsız, kara yanı ve iki ucu kenarlı -->
-  <rect x="289.4" y="130" width="81.2" height="650" fill="#9CBF86"/>
+  <!-- kaya pist (krokinin kaya rengi; 10 Aralık 2026, Kemal); deniz yanı kenarsız, kara yanı ve iki ucu kenarlı -->
+  <rect x="289.4" y="130" width="81.2" height="650" fill="#C9C1B5" stroke="#0E1C4F" stroke-width="1.5" stroke-opacity="0.45"/>
   <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round">
     <line x1="370.6" y1="780" x2="370.6" y2="130"/>
     <line x1="289.4" y1="780" x2="370.6" y2="780"/>

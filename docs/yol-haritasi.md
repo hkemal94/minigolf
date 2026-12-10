@@ -5,6 +5,21 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Fener'in 3. pulu ve büyük pulu, Fener 6 ve 7 krokisinde kaya rengi, üç karar (10 Aralık 2026; öneri, `ajans/fener-pullar-kroki`)
+
+Kemal'in 10 Aralık cevapları.
+- **Fener pulları tamam:** 3. pul ve büyük pul Kemal'in onayladığı yapay zekâ taslakları (Antigravity); 1. ve 2. pul gibi girdi (`public/pullar/`,
+  zemini saydam webp, 250 × 300, büyük pul 264 × 320; `docs/lisanslar.md`). Pullar'da ve tur sonunda artık boş çerçeve yok.
+- **Fener 6 ve 7 krokisi:** pist yeşil değil, krokinin kaya rengiyle çizildi (Kemal: "Kaya kalsın, kroki rengi düzeltilsin"). Oyun değişmedi.
+  Eski krokiler `docs/galeri/eski/fener-6-7-yesil-pist/`.
+- **Kararlar belgeye işlendi (7. bölüm):** Fener 6'nın yarı 4 m kalır (DENEME); Fener'in 30 yıldız kilidi şimdilik yok, çıkıştan önce gelir;
+  dar aralıklardaki titreme ayrı işte (Sona kalanlar).
+
+Görüntüler `docs/ekranlar/fener-pullar-kroki/` (galeride). **Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844): Fener tur
+sonu (17 delik kayıttan, kayıtta 1. ve 2. pul; 18. delik oyunun deneme kancasıyla tek vuruşta; 3. pul ve büyük pul geldi), Pullar (Fener serisi
+dördü de görselli); iki krokinin önce / sonrası. **Denenmedi:** gerçek telefonda; pulun açılış hareketi gözle izlenmedi; İngilizce ekran.
+**Kemal'den:** yok.
+
 ## Sert zeminler eskisi gibi hızlı (10 Aralık 2026; öneri, `ajans/sert-zemin-eski`)
 
 Kemal'in kararı (Onay bekleyenler, #65'in soruları): sert zeminler **"eskisi gibi kalsın"**; Fener'in toprak yokuşları (3, 8, 17) **böyle
@@ -40,7 +55,8 @@ Kemal'in Onay bekleyenler cevapları (9 Aralık). Belge 3.4 "Fener tam tur".
   Deniz Feneri ve Fener Burnu: 1. pul koleksiyona girdi."). Kart artık telefon ekranına sığıyor (tablo Stadyum'daki gibi sık, kurdeledeki uzun
   yer adı kesilmiyor). Turun bitişi, en iyi yıldızı ve pulu Stadyum'unkiyle aynı yerde saklanır; eski kayıtlar bozulmaz (kaldığı yerin kaydı aynı
   adla okunur).
-- **Fener pulları:** 1. ve 2. pulun görseli Kemal'in 8 Aralık'ta onayladığı taslaklar; 3. pul ve büyük pul görselsiz, kazanılınca boş çerçeve.
+- **Fener pulları:** 1. ve 2. pulun görseli Kemal'in 8 Aralık'ta onayladığı taslaklar; 3. pul ve büyük pul görselsiz, kazanılınca boş çerçeve
+  (10 Aralık'tan beri görselli; yukarıda).
   Pullar'da Fener serisi artık açık (kart her zaman oynanabildiği için).
 - **Yeni zemin normal oyunda:** geçişli zemin ve yumuşak rakım (kıyıdaki kum şeridi dahil) Fener'de her açılışta; `?zemin=gecis` adresi ve eski
   köşeli arazinin kodu silindi. Değerler DENEME.
@@ -964,6 +980,9 @@ oynanır"); gerçek telefonda denenmedi.
 
 ## Sona kalanlar
 
+- Dar aralıklarda titreme (Kemal, 10 Aralık: "ayrı işte bakılsın"): topun sığmadığı aralıklarda top kenarla engel arasında titriyor
+  (Fener 6 maki ile kenar 3,5 cm, top 4,3 cm; Fener 13 çalı ile kenar; Stadyum 13 ve 16 dar koridor; `plan/muhendislik-taramasi-09-12.md`).
+- Fener'in 30 yıldız kilidi (Kemal, 10 Aralık): şimdilik kilitsiz; mağaza çıkışından önce gelir.
 - Dokuların sıkıştırılmış biçimi (KTX2): telefonda doku belleğini azaltır; bu adımda araç yoktu, WebP kullanıldı.
 - ~~Hareketli engeller (engeller içinde en son).~~ Geldi (5 Aralık; öneri, `ajans/stadyum-cila`).
 - ~~Görsel dil: İllüstratör 2–3 deneme.~~ Karar (Kemal, 19 Kasım): dokulu gerçekçi; prototipte uygulandı (yukarıda).

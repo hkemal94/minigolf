@@ -37,6 +37,33 @@
   "gorseller": [
     {
       "bolum": "fener",
+      "grup": "Fener'in 3. pulu ve büyük pulu; Fener 6 ve 7 krokisinde kaya rengi (10 Aralık; öneri)",
+      "baslik": "Fener tur sonu · 3. pul ve büyük pul (telefon boyu)",
+      "tarih": "2026-12-10",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener-pullar-kroki/fener-tur-sonu.jpg",
+      "not": "Kayıtta 1. ve 2. pul varken turun 3. bitişi: 3. pul ve serinin büyük pulu görselleriyle (Kemal'in 10 Aralık'ta onayladığı Antigravity taslakları). Skor kayıttan deneme verisi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener'in 3. pulu ve büyük pulu; Fener 6 ve 7 krokisinde kaya rengi (10 Aralık; öneri)",
+      "baslik": "Pullar · Fener serisi tamam (telefon boyu)",
+      "tarih": "2026-12-10",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener-pullar-kroki/pullar.jpg",
+      "not": "Fener serisinin dört pulu da görselli; boş çerçeve kalmadı. Stadyum serisi bu denemede kazanılmamış (soluk)."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener'in 3. pulu ve büyük pulu; Fener 6 ve 7 krokisinde kaya rengi (10 Aralık; öneri)",
+      "baslik": "Fener 6 ve 7 krokisi · önce (yeşil pist) / sonra (kaya rengi)",
+      "tarih": "2026-12-10",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener-pullar-kroki/kroki-once-sonra.jpg",
+      "not": "Kemal: \"Kaya kalsın, kroki rengi düzeltilsin\". Pist krokinin kaya rengiyle (#C9C1B5), ince lacivert çizgiyle; oyun değişmedi."
+    },
+    {
+      "bolum": "fener",
       "grup": "Fener tam tur: yıldız ve pul kaydı; yeni zemin her açılışta (9 Aralık; öneri)",
       "baslik": "Turlar · Fener kartı · önce / sonra",
       "tarih": "2026-12-09",
@@ -1069,10 +1096,10 @@
       "bolum": "fener",
       "grup": "Fener Turu planı: kalan 12 delik (8 Aralık; kuşbakışı kroki, öneri)",
       "baslik": "Fener Turu planı · Delik 7 (taslak)",
-      "tarih": "2026-12-09",
+      "tarih": "2026-12-10",
       "durum": "taslak",
       "yol": "docs/galeri/fener-plan/delik-07.svg",
-      "not": "Kuşbakışı kroki; ölçü, par (4), zorluk (zor) DENEME. Ad yok. Tek bayrak deliğin içinde. Kıyı kayalığı: kısa yol (tahta köprü; 9 Aralık, Kemal: eskiden kaya dili) ya da uzun yol; deniz yanı kenarsız."
+      "not": "Kuşbakışı kroki; ölçü, par (4), zorluk (zor) DENEME. Ad yok. Tek bayrak deliğin içinde. Kıyı kayalığı: kısa yol (tahta köprü; 9 Aralık, Kemal: eskiden kaya dili) ya da uzun yol; deniz yanı kenarsız. 10 Aralık: pist krokide de kaya rengi (Kemal: \"Kaya kalsın, kroki rengi düzeltilsin\")."
     },
     {
       "bolum": "fener",
@@ -1168,10 +1195,10 @@
       "bolum": "fener",
       "grup": "Fener Turu planı: ilk 6 deliğin krokisi (9 Aralık; oyundaki taslağın ölçülerinden, Bölümler için)",
       "baslik": "Fener Turu planı · Delik 6 (taslak)",
-      "tarih": "2026-12-09",
+      "tarih": "2026-12-10",
       "durum": "taslak",
       "yol": "docs/galeri/fener-plan/delik-06.svg",
-      "not": "Kuşbakışı kroki, oyundaki taslağın ölçülerinden (src/fener/deliklerTaslak.ts); ölçü, par (3), zorluk (orta) DENEME. Ad yok. Tek bayrak deliğin içinde. Burnun ucu, yarın kenarı: kaya pist; deniz yanı kenarsız (dışarı +1), ortada maki öbeği."
+      "not": "Kuşbakışı kroki, oyundaki taslağın ölçülerinden (src/fener/deliklerTaslak.ts); ölçü, par (3), zorluk (orta) DENEME. Ad yok. Tek bayrak deliğin içinde. Burnun ucu, yarın kenarı: kaya pist (10 Aralık: krokide de kaya rengi, Kemal); deniz yanı kenarsız (dışarı +1), ortada maki öbeği."
     },
     {
       "bolum": "fener",
@@ -2718,6 +2745,24 @@
       "durum": "taslak",
       "pr": 6,
       "yol": "docs/plan/ornek-delik-14.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Fener 6 ve 7 · pist yeşil çizilmişken (9 Aralık)",
+      "baslik": "Fener Turu planı · Delik 6 · yeşil pist (eski)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/fener-6-7-yesil-pist/delik-06.svg",
+      "not": "Zemin kaya, ama pist yeşil çizilmişti. 10 Aralık'ta kaya rengine çevrildi (Kemal: \"Kaya kalsın, kroki rengi düzeltilsin\")."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Fener 6 ve 7 · pist yeşil çizilmişken (9 Aralık)",
+      "baslik": "Fener Turu planı · Delik 7 · yeşil pist (eski)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/fener-6-7-yesil-pist/delik-07.svg",
+      "not": "Zemin kaya, ama pist yeşil çizilmişti. 10 Aralık'ta kaya rengine çevrildi (Kemal: \"Kaya kalsın, kroki rengi düzeltilsin\")."
     },
     {
       "bolum": "eski",

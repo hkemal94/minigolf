@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" font-family="Poppins, sans-serif">
-  <!-- Fener Turu planı · Delik 7 (taslak). Kuşbakışı kroki; ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Tasarımcısı, 08-12-2026; 09-12-2026: kısa yol tahta köprü (Kemal). -->
+  <!-- Fener Turu planı · Delik 7 (taslak). Kuşbakışı kroki; ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Tasarımcısı, 08-12-2026; 09-12-2026: kısa yol tahta köprü (Kemal); 10-12-2026: pist kaya rengi (Kemal: "Kaya kalsın, kroki rengi düzeltilsin"). -->
   <defs>
     <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E1C4F"/></marker>
   </defs>
@@ -13,8 +13,8 @@
   <text x="170" y="640" text-anchor="middle" font-size="16" fill="#FAF8F5">deniz</text>
   <text x="505" y="500" text-anchor="middle" font-size="14" fill="#0E1C4F" opacity="0.6">kaya</text>
 
-  <!-- yeşil: kara yanında uzun yol, denize uzanan sekide delik; aradaki girinti deniz -->
-  <path d="M380,790 L436,790 L436,200 L120,200 L120,430 L250,430 L250,256 L380,256 Z" fill="#9CBF86"/>
+  <!-- kaya pist (krokinin kaya rengi; 10 Aralık 2026, Kemal): kara yanında uzun yol, denize uzanan sekide delik; aradaki girinti deniz -->
+  <path d="M380,790 L436,790 L436,200 L120,200 L120,430 L250,430 L250,256 L380,256 Z" fill="#C9C1B5" stroke="#0E1C4F" stroke-width="1.5" stroke-opacity="0.45"/>
   <!-- kısa yol: girintinin ağzında dar tahta köprü (iki yanı deniz, korkuluksuz; 9 Aralık 2026, Kemal) -->
   <path d="M385,518 L243,422 L233,438 L375,534 Z" fill="#8A6A48"/>
   <g stroke="#5E4630" stroke-width="1.2" opacity="0.8">
