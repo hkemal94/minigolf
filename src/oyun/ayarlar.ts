@@ -37,6 +37,13 @@ export const FIZIK = {
   kaymaSuresi: 0.4,
   kaymaBenzerlik: 0.9,
   kaymaOrani: 0.25,
+  // DENEME · Dar aralık (10 Aralık 2026; fizik.ts → degme): top son kaymaSuresi saniye içinde karşı yüze bakan (iki yönün çarpımı
+  // darKarsi'dan küçük, ≈ 120°'den çok fark) bir yüzeyden sekmiş ve o sekmeden bu yana darAralik metreden az yol almışsa gidip geliyor
+  // demektir; ikinci gidip gelmede sekmez, dayanır (aldığı yol darSiki'den kısaysa, yani top aralığa ancak sığıyorsa, ilkinde). Topun
+  // sığmadığı ya da ancak sığdığı aralıkta (Fener 6, 13; Stadyum 13, 16) titremeyi keser.
+  darKarsi: -0.5,
+  darAralik: 0.2,
+  darSiki: 0.1,
   // Bir vuruş en çok bu kadar sürer (saniye); top bir yerde sıkışıp titrerse oyun kilitlenmesin diye durdurulur.
   enUzunVurus: 30,
   // Top bu hızın altında bu kadar süre kalırsa durmuş sayılır.

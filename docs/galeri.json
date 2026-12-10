@@ -36,6 +36,33 @@
   ],
   "gorseller": [
     {
+      "bolum": "oyun",
+      "grup": "Dar aralıkta titreme (10 Aralık; öneri)",
+      "baslik": "Dar aralıkta top · önce ve sonra (grafik)",
+      "tarih": "2026-12-10",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/dar-aralik-titreme/titreme-grafik-390x844.jpg",
+      "not": "Oyunun kendisinde (tarayıcı, 390 × 844) aynı vuruş: topun yana konumu zamanla. Fener 6'da önce top maki ile kenar arasında 4 kez gidip geliyordu, sonra dayanıyor; Fener 13'te son gidip gelme kalktı."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Dar aralıkta titreme (10 Aralık; öneri)",
+      "baslik": "Fener 6 · top maki ile kenar arasında durdu (sonra)",
+      "tarih": "2026-12-10",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/dar-aralik-titreme/fener-06-sonra-390x844.jpg",
+      "not": "Telefon boyu (390 × 844). Aralık 3,5 cm, top 4,3 cm: top artık titremeden dayanıyor."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Dar aralıkta titreme (10 Aralık; öneri)",
+      "baslik": "Fener 13 · top çalı ile kenar arasında durdu (sonra)",
+      "tarih": "2026-12-10",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/dar-aralik-titreme/fener-13-sonra-390x844.jpg",
+      "not": "Telefon boyu (390 × 844). Alttaki çalı ile sol kenar arasında top bir kez sekip duruyor."
+    },
+    {
       "bolum": "fener",
       "grup": "Fener'in 30 yıldız kilidi, taslak (10 Aralık; öneri, kilit kapalı)",
       "baslik": "Turlar · kilit kapalı (bugünkü ayar; telefon boyu)",

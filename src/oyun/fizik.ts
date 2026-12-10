@@ -85,10 +85,14 @@ export type Top = {
   duvarSure: number;
   duvarNx: number;
   duvarNz: number;
+  // Son duvar değmesinde topun yeri (10 Aralık 2026, dar aralık): karşı yüze değince arada ne kadar yol aldığına bakılır.
+  duvarX: number;
+  duvarZ: number;
+  darSayac: number; // art arda kaç kez karşı yüzlerin arasında gidip geldi (dar aralık)
 };
 
 export const yeniTop = (x: number, y: number, z: number): Top => ({
-  x, y, z, vx: 0, vy: 0, vz: 0, duruyor: true, delikte: false, disarida: false, sakin: 0, sure: 0, carpma: 0, enHizliCarpma: 0, itildi: false, asiyor: false, yerde: false, zemin: null, duvarSure: -1, duvarNx: 0, duvarNz: 0,
+  x, y, z, vx: 0, vy: 0, vz: 0, duruyor: true, delikte: false, disarida: false, sakin: 0, sure: 0, carpma: 0, enHizliCarpma: 0, itildi: false, asiyor: false, yerde: false, zemin: null, duvarSure: -1, duvarNx: 0, duvarNz: 0, duvarX: 0, duvarZ: 0, darSayac: 0,
 });
 
 // a → b arasında, verilen ende ve yükseklikte duvar.
@@ -146,10 +150,23 @@ function degme(t: Top, nx: number, ny: number, nz: number, girme: number, sekme:
     const dnx = nx / yatay;
     const dnz = nz / yatay;
     const teget = Math.sqrt(Math.max(0, t.vx * t.vx + t.vy * t.vy + t.vz * t.vz - vn * vn));
-    if (e > 0 && t.duvarSure >= 0 && t.sure - t.duvarSure < FIZIK.kaymaSuresi && dnx * t.duvarNx + dnz * t.duvarNz > FIZIK.kaymaBenzerlik && -vn < FIZIK.kaymaOrani * teget) e = 0;
+    const yakinda = t.duvarSure >= 0 && t.sure - t.duvarSure < FIZIK.kaymaSuresi;
+    const benzerlik = dnx * t.duvarNx + dnz * t.duvarNz;
+    if (e > 0 && yakinda && benzerlik > FIZIK.kaymaBenzerlik && -vn < FIZIK.kaymaOrani * teget) e = 0;
+    // Dar aralık (10 Aralık 2026; Fener 6 ve 13'te maki / çalı ile kenar, Stadyum 13'te bank ile duvar, 16'da blok ile duvar): her
+    // değme ayrı bir sekme olarak çözülünce top birbirine bakan iki yüzün arasında, birkaç santimde 4–6 kez gidip geliyordu (titreme).
+    // Top karşı yüze bakan bir yüzeyden az önce ve az ötede (darAralik) sekmişse bu bir gidip gelmedir; ikinci gidip gelmede (aralık
+    // çok darsa, darSiki, ilkinde) artık sekmez, yüze dayanır (yana hızı sürtünmeyle kalır). İki engelin arasından bir kez sekip geçen
+    // top ve geniş aralık eskisi gibi.
+    const ara = Math.hypot(t.x - t.duvarX, t.z - t.duvarZ);
+    const gidipGelme = yakinda && benzerlik < FIZIK.darKarsi && ara < FIZIK.darAralik;
+    t.darSayac = gidipGelme ? t.darSayac + 1 : 0;
+    if (e > 0 && (t.darSayac >= 2 || (gidipGelme && ara < FIZIK.darSiki))) e = 0;
     t.duvarSure = t.sure;
     t.duvarNx = dnx;
     t.duvarNz = dnz;
+    t.duvarX = t.x;
+    t.duvarZ = t.z;
   }
   const itme = -(1 + e) * vn;
   t.vx += itme * nx;
