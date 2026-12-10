@@ -37,6 +37,36 @@
   "gorseller": [
     {
       "bolum": "fener",
+      "grup": "Fener'in 30 yıldız kilidi, taslak (10 Aralık; öneri, kilit kapalı)",
+      "baslik": "Turlar · kilit kapalı (bugünkü ayar; telefon boyu)",
+      "tarih": "2026-12-10",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener-yildiz-kilidi/kilit-kapali.jpg",
+      "not": "Ayar kapalıyken (KILIT.fenerKilidi = false) Fener kartı eskisi gibi: Başla düğmesi, her zaman oynanır. Boş kayıt.",
+      "pr": 0
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener'in 30 yıldız kilidi, taslak (10 Aralık; öneri, kilit kapalı)",
+      "baslik": "Turlar · kilit açık, Stadyum oynanmamış (0 / 30)",
+      "tarih": "2026-12-10",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener-yildiz-kilidi/kilit-acik-0.jpg",
+      "not": "Ayar açıkken, kayıt boş: Fener kartında Başla yerine kilit satırı, \"Önceki tur bitince ve 30 yıldızla açılır\" ve boş ilerleme çubuğu.",
+      "pr": 0
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener'in 30 yıldız kilidi, taslak (10 Aralık; öneri, kilit kapalı)",
+      "baslik": "Turlar · kilit açık, Stadyum 12 yıldızla bitmiş (12 / 30)",
+      "tarih": "2026-12-10",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener-yildiz-kilidi/kilit-acik-12.jpg",
+      "not": "Ayar açıkken, kayıtta Stadyum Turu bitmiş, en iyi 12 yıldız (deneme verisi): çubuk 12 / 30. 30 ve üstünde kart açılır, Başla döner.",
+      "pr": 0
+    },
+    {
+      "bolum": "fener",
       "grup": "Fener'in 3. pulu ve büyük pulu; Fener 6 ve 7 krokisinde kaya rengi (10 Aralık; öneri)",
       "baslik": "Fener tur sonu · 3. pul ve büyük pul (telefon boyu)",
       "tarih": "2026-12-10",
