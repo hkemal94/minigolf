@@ -1683,7 +1683,7 @@ yakınlaştırması kapalı kaldı (oyunda iki parmak kamerayı yakınlaştırı
 ### 5.5 Hakkında (8 Aralık 2026; öneri, `ajans/cikis-hazirligi`)
 
 Ayarlar → Hakkında (`src/menu/Hakkinda.tsx`; adresle `?ekran=hakkinda`): yazı logosu (oyunun adı), Kems Company, **Sürüm** satırı,
-**Destek e-postası** (Kemal'in kişisel adresi, 8 Aralık 2026 soru turu; dokununca e-posta açılır), sonra açılır kapanır dört satır: Gizlilik politikası, Kullanım koşulları, KVKK
+**Destek e-postası** (contact@kems.company, Kems Company'nin kurumsal adresi, 10 Aralık 2026; dokununca e-posta açılır), sonra açılır kapanır dört satır: Gizlilik politikası, Kullanım koşulları, KVKK
 aydınlatma metni, Lisanslar ve emeği geçenler. İkinci alt seviye yok. **Gizli deneme anahtarı** (5 Aralık kararı) Ayarlar'ın altından
 buradaki Sürüm satırına taşındı; davranışı aynı (7 dokunuş, 4 haneli kod, "Deneme modu açık · Kapat").
 
@@ -1692,7 +1692,7 @@ buradaki Sürüm satırına taşındı; davranışı aynı (7 dokunuş, 4 haneli
 Üç metin, hepsi **TASLAK · hukuki kontrol bekliyor**. İçerik yalnız oyunun gerçekten yaptığından (`docs/cikis-hazirlik.json` →
 `veriler`): hesap yok, kişisel veri istenmez; ayarlar ve ilerleme yalnız tarayıcının yerel kaydında; internete veri gönderilmez
 (analitik, reklam, satın alma yok; yazı tipi, model, doku oyunla gelir); okunan tek cihaz ayarı "hareketi azalt", titreşim kullanılır;
-GitHub Pages'in sunucu günlüğü notu. Veri sorumlusu `[Kemal: veri sorumlusu]` (şirket kurulmadı); destek e-postası Kemal'in kişisel adresi (8 Aralık 2026).
+GitHub Pages'in sunucu günlüğü notu. Veri sorumlusu `[Kemal: veri sorumlusu]` (şirket kurulmadı); destek e-postası contact@kems.company (10 Aralık 2026).
 - **Tek kaynak:** yazılar `src/metinler/tr.json` ve `en.json`'da (`hukuk.*`, `lisans.*`; bölüm n: `hukuk.<sayfa>.<n>.b` / `.m`).
   Oyundaki Hakkında ve herkese açık sayfalar aynı yazıyı gösterir.
 - **Herkese açık sayfalar:** `public/gizlilik.html`, `kosullar.html`, `kvkk.html` (tek sayfa düz HTML, Türkçe ve İngilizce alt alta,
@@ -2533,7 +2533,7 @@ Kemal'in kararını bekleyenler.
   4. ~~Üç rozetin adı~~ **Tek Vuruş, Par Altı, Tertemiz.**
 - ~~Kilit kuralının yıldız sayısı~~ (1 Aralık; 3.1): **cevaplandı, Kemal 1 Aralık: 30** (öneri 36'ydı; seçenekler 36, 27, 45).
 - **Çıkışa hazırlık (8 Aralık; 5.4–5.6), Kemal'in kararını bekleyenler** (oyunda şimdilik yer tutucu ya da eski hâli):
-  1. Veri sorumlusu (ad, adres, iletişim): `[Kemal: …]`. (Destek e-postası 8 Aralık'ta cevaplandı: Kemal'in kişisel adresi.)
+  1. Veri sorumlusu (ad, adres, iletişim): `[Kemal: …]`. (Destek e-postası cevaplandı: contact@kems.company, 10 Aralık 2026.)
      **Kemal, 9 Aralık: DK Lite'a vereceği cevap Minigolf'e de geçer.** O cevap gelene kadar yer tutucu kalır.
   2. Emeği geçenlerin adları (Lisanslar ve emeği geçenler → Yapım). **Kemal, 9 Aralık: DK Lite'ınkiyle aynı** (1 gibi; cevap bekleniyor).
   3. ~~Hukuki metinlerin hukuki kontrolü (kim bakar).~~ **Kapandı (Kemal, 9 Aralık): Play'den önce bir hukukçu baksın.** Yol haritasında

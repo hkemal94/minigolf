@@ -40,7 +40,7 @@
      "id": "hakkinda",
      "ad": "Hakkında / künye",
      "durum": "var",
-     "not": "src/menu/Hakkinda.tsx: Ayarlar'dan açılan tek alt sayfa: logo (oyunun adı), Kems Company, Sürüm (gizli deneme anahtarı buraya taşındı), Destek e-postası (Kemal'in kişisel adresi, 8 Aralık 2026; dokununca e-posta açılır), Gizlilik / Kullanım koşulları / KVKK / Lisanslar ve emeği geçenler aynı sayfada açılır kapanır. Adres: ?ekran=hakkinda"
+     "not": "src/menu/Hakkinda.tsx: Ayarlar'dan açılan tek alt sayfa: logo (oyunun adı), Kems Company, Sürüm (gizli deneme anahtarı buraya taşındı), Destek e-postası (contact@kems.company, 10 Aralık 2026; dokununca e-posta açılır), Gizlilik / Kullanım koşulları / KVKK / Lisanslar ve emeği geçenler aynı sayfada açılır kapanır. Adres: ?ekran=hakkinda"
     }
    ]
   },
@@ -178,7 +178,7 @@
      "id": "gizlilikPolitikasi",
      "ad": "Gizlilik politikası",
      "durum": "yarim",
-     "not": "Taslak hazır: Ayarlar → Hakkında → Gizlilik politikası ve herkese açık public/gizlilik.html (TR+EN; birleşince https://hkemal94.github.io/minigolf/gizlilik.html). İçerik veriler listesinden; veri sorumlusu [Kemal] yer tutucu, destek e-postası Kemal'in kişisel adresi (8 Aralık 2026); TASLAK · hukuki kontrol bekliyor"
+     "not": "Taslak hazır: Ayarlar → Hakkında → Gizlilik politikası ve herkese açık public/gizlilik.html (TR+EN; birleşince https://hkemal94.github.io/minigolf/gizlilik.html). İçerik veriler listesinden; veri sorumlusu [Kemal] yer tutucu, destek e-postası contact@kems.company (10 Aralık 2026); TASLAK · hukuki kontrol bekliyor"
     },
     {
      "id": "kvkk",
@@ -238,7 +238,7 @@
      "id": "destekEposta",
      "ad": "Destek e-postası",
      "durum": "var",
-     "not": "Hakkında → Destek e-postası (dokununca e-posta uygulaması açılır) ve hukuki metinlerde (oyunda ve herkese açık sayfalarda): Kemal'in kişisel adresi (8 Aralık 2026, Kemal: \"Şimdilik benim şahsi mailimi kullan\"); şirket kurulunca değişebilir"
+     "not": "Hakkında → Destek e-postası (dokununca e-posta uygulaması açılır) ve hukuki metinlerde (oyunda ve herkese açık sayfalarda): Kems Company'nin kurumsal adresi contact@kems.company (10 Aralık 2026, Kemal); 8 Aralık'taki geçici kişisel adresin yerine"
     }
    ]
   }
