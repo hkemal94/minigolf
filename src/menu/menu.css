@@ -209,3 +209,11 @@ html[data-hareket='az'] .oy-anahtar::after { transition: none; }
   border: 1.2px dashed rgba(14, 28, 79, 0.35); color: rgba(14, 28, 79, 0.45);
 }
 .mn-fener-delikler span.hazir { border: 0; background: var(--yesil); color: var(--krem); }
+
+/* Fener'in kilidi (10 Aralık 2026; turlar.ts → KILIT.fenerKilidi): Başla yerine kilit satırı, önceki turun en iyi yıldızı / gereken */
+.mn-fener-kart.kilitli .mn-fener-delikler { opacity: 0.55; }
+.mn-fener-kilit { padding: 6px 10px; }
+.mn-kilit-satir { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
+.mn-kilit-sayi { flex: none; font-size: 11px; font-weight: 600; }
+.mn-kilit-ilerleme { flex: 1; height: 5px; border-radius: 3px; background: rgba(14, 28, 79, 0.12); overflow: hidden; }
+.mn-kilit-ilerleme span { display: block; height: 100%; border-radius: 3px; background: var(--yesil); }

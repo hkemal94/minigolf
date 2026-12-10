@@ -343,6 +343,7 @@
   "marka.ikon.harita": "Harita",
   "menu.enIyiTur": "En iyi tur: {0} / {1} yıldız",
   "menu.enIyiTurYok": "En iyi tur: –",
+  "menu.kilitYildiz": "{0} / {1} yıldız",
   "menu.rozetTanim.tekVurus": "tek vuruşta delik",
   "menu.rozetTanim.parAlti": "par'dan az vuruş",
   "menu.rozetTanim.cezasiz": "ceza vuruşu yok",

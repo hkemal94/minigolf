@@ -419,6 +419,8 @@ turuncu). Eski ince ok ve öbür iki seçenek (duruş halkası, güç çubuğu) 
   yetmez, biraz özen ister; ama par'ı tutturmak gerekmez, oyunun sakin ruhuna (cezasız, kaybetme yok) uyar, tekrar oynayan herkes
   ulaşır. Yıldız aynı turda kazanılır (birkaç turun toplamı değil); her turun eşiği aynı. Seçilmeyenler: 27 (yarısı; bitirmeye çok
   yakın), 45 (delik başına 2,5; zor deliklerde par'ı ister, sakin ruha ağır). Kemal 30'u seçti (1 Aralık).
+  Fener kartı (10 Aralık): kilit ayarla açılır, bugün kapalı (`KILIT.fenerKilidi`; 7. bölüm). Açıkken kartta Başla yerine kilit satırı ve
+  önceki turun en iyi yıldızı "N / 30 yıldız" ilerleme çubuğuyla.
 - Imperial'deki uzun tur sonra; otelin planları (The Imperial Kemskoy deposu ve künye; otel 1954
   yapımı) kullanılır, plan dışı yer uydurulmaz.
 
@@ -2395,6 +2397,7 @@ Kemal'in kararını bekleyenler.
 - ~~**Fener'in kilidi, tam tur olunca**~~ **Kapandı (Kemal, 10 Aralık): (a) şimdilik kilitsiz, kilit çıkıştan önce gelir.** (9 Aralık,
   `ajans/fener-tam-tur`.) Fener kartı bugün kilitsiz kalır; Stadyum'u bitirme ve 30 yıldız kilidi mağaza çıkışından önceki bir adımda gelir.
   Seçilmeyenler: (b) şimdi gelsin; (c) kilit hiç olmasın.
+  Kilit hazır, ayarla kapalı (10 Aralık, `ajans/fener-yildiz-kilidi`): `src/oyun/turlar.ts` → `KILIT.fenerKilidi`; çıkıştan önce `true` yapılır.
 - ~~**Mühendislik taramasının soruları**~~ **Kapandı (Kemal, 10 Aralık; PR #70'in soruları, önerilen seçenekler):**
   1. ~~Fener 6 ve 7'nin krokisinde pist yeşil, zemin kaya~~ **(a) "Kaya kalsın, kroki rengi düzeltilsin"**: iki krokide pist krokinin kaya
      rengiyle (`#C9C1B5`) çizildi; oyun değişmedi (`ajans/fener-pullar-kroki`; eski krokiler `galeri/eski/fener-6-7-yesil-pist/`).
