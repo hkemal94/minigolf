@@ -5,6 +5,25 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Dar aralıkta titreme bitti: Fener 6, 13 ve Stadyum 13, 16 (10 Aralık 2026; öneri, `ajans/dar-aralik-titreme`)
+
+Kemal'in 10 Aralık kararı ("böyle kalsın, ayrı işte bakılsın") üzerine ayrı iş. **Neden titriyordu:** fizik her değmeyi ayrı bir sekme olarak
+çözüyor; top birbirine bakan iki yüzün arasında (maki ya da çalı ile kenar, bankın ucu ile duvar, kapalı tribünün bloğu ile duvar) sekince
+birkaç santim ötedeki karşı yüze hemen çarpıp yine sekiyordu: çeyrek saniyede 4–6 kez gidip gelme. **Oyunda:** top karşı yüzden az önce ve
+az ötede (20 cm) sekmişse ikinci gidip gelmede artık sekmez, yüze dayanır; aralık topun ancak sığdığı kadar darsa (10 cm) ilkinde dayanır.
+Bir engelden sekip öbürüne bir kez çarparak geçen top ve geniş aralık eskisi gibi. Değerler DENEME (`ayarlar.ts` → `darKarsi`, `darAralik`,
+`darSiki`). Hız, sürtünme, sekme katsayıları ve delikler değişmedi (bölüm görüntüleri yenilenmedi).
+- **Ölçüm** (oyunun fizik koduyla, ekransız; `scripts/titreme-olcumu.mjs`; her delikte 1584 atış; titreme = 0,25 sn içinde 4+ sekme):
+  Stadyum 13: 4 → 0 · Stadyum 16: 14 → 0 · Fener 6: 19 → 0 · Fener 13: 88 → 0. 36 delikte toplam 248 → 67; hiçbir delikte artmadı.
+- **Oyunun kendisinde** (tarayıcıda, 390 × 844, aynı vuruş, topun yeri 4 ms'de bir): Fener 6'da top yana 4 kez yön değiştiriyordu (0,04 sn
+  içinde), artık 1; Fener 13'te 3 → 2, top 0,35 sn erken duruyor. Grafik `docs/ekranlar/dar-aralik-titreme/titreme-grafik-390x844.jpg`.
+- **Öbür delikler:** başlangıçtan 1080'er atışta deliğe giren sayısı 35 delikte aynı, Stadyum 16'da 9 → 8; dışarı çıkan Fener 13'te 803 → 804,
+  öbürlerinde aynı. Atışların %0,4'ünde top 5 cm'den uzak bir yerde duruyor (çoğu Fener 4 ve Stadyum 5: kenarla engel arasındaki sekmeler).
+
+**Denendi:** `npm run build` temiz; 36 delikte fizik taraması önce ve sonra; Fener 6 ve 13'te oyunun kendisinde (tarayıcı, telefon boyu).
+**Denenmedi:** gerçek telefonda; Stadyum 13 ve 16 tarayıcıda (yalnız fizik taramasıyla); par denetimi ve dokunmatik botlar. **Kalan:** Fener 9'un
+set duvarı köşesi (43 atış, değişmedi; dar köşe değil, ayrı iş) ve Fener 15'in dönen kolu (12 → 10). **Kemal'den:** yok.
+
 ## Tek tip yazım "Düzada" ve imza satırı (10 Aralık 2026; öneri, `ajans/duzada-yazim`)
 
 Kemal'in kararı (tescil yerine önceki kullanım kanıtı): her yerde aynı yazım **Düzada**; imza satırı yalnız Düzada adının geçtiği
@@ -22,7 +41,7 @@ Kemal'in 10 Aralık cevapları.
 - **Fener 6 ve 7 krokisi:** pist yeşil değil, krokinin kaya rengiyle çizildi (Kemal: "Kaya kalsın, kroki rengi düzeltilsin"). Oyun değişmedi.
   Eski krokiler `docs/galeri/eski/fener-6-7-yesil-pist/`.
 - **Kararlar belgeye işlendi (7. bölüm):** Fener 6'nın yarı 4 m kalır (DENEME); Fener'in 30 yıldız kilidi şimdilik yok, çıkıştan önce gelir;
-  dar aralıklardaki titreme ayrı işte (Sona kalanlar).
+  dar aralıklardaki titreme ayrı işte (Sona kalanlar; 10 Aralık'ta geldi, yukarıda).
 
 Görüntüler `docs/ekranlar/fener-pullar-kroki/` (galeride). **Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844): Fener tur
 sonu (17 delik kayıttan, kayıtta 1. ve 2. pul; 18. delik oyunun deneme kancasıyla tek vuruşta; 3. pul ve büyük pul geldi), Pullar (Fener serisi
@@ -997,8 +1016,9 @@ oynanır"); gerçek telefonda denenmedi.
 
 ## Sona kalanlar
 
-- Dar aralıklarda titreme (Kemal, 10 Aralık: "ayrı işte bakılsın"): topun sığmadığı aralıklarda top kenarla engel arasında titriyor
-  (Fener 6 maki ile kenar 3,5 cm, top 4,3 cm; Fener 13 çalı ile kenar; Stadyum 13 ve 16 dar koridor; `plan/muhendislik-taramasi-09-12.md`).
+- ~~Dar aralıklarda titreme (Kemal, 10 Aralık: "ayrı işte bakılsın"): topun sığmadığı aralıklarda top kenarla engel arasında titriyor
+  (Fener 6 maki ile kenar 3,5 cm, top 4,3 cm; Fener 13 çalı ile kenar; Stadyum 13 ve 16 dar koridor; `plan/muhendislik-taramasi-09-12.md`).~~
+  Geldi (10 Aralık; öneri, `ajans/dar-aralik-titreme`; yukarıda).
 - Fener'in 30 yıldız kilidi (Kemal, 10 Aralık): şimdilik kilitsiz; mağaza çıkışından önce gelir.
 - Dokuların sıkıştırılmış biçimi (KTX2): telefonda doku belleğini azaltır; bu adımda araç yoktu, WebP kullanıldı.
 - ~~Hareketli engeller (engeller içinde en son).~~ Geldi (5 Aralık; öneri, `ajans/stadyum-cila`).

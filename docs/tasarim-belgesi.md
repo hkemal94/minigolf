@@ -2382,6 +2382,11 @@ duvarlar titriyor, "su kenarı" deliklerinde su yok. Tablo ve ölçüm: `plan/mu
 - **Duvar boyunca kayma (fizik, iki tur):** kavisli duvarlar kısa düz parçalardan kurulu; boyunca kayan top her parçada yeniden sekiyordu (titreme).
   Aynı yöne bakan duvara az önce değmiş topun sığ açılı değmesi artık sekme değil kayma (`ayarlar.ts` → `kaymaSuresi`, `kaymaBenzerlik`, `kaymaOrani`; DENEME).
 - **Fener'in bitki ve kayaları:** eğimde ortadaki yüksekliğe konduğu için yokuş aşağı yanı havadaydı; artık tabanının çevresindeki en alçak yere oturur.
+- **Dar aralık (fizik; 10 Aralık 2026, `ajans/dar-aralik-titreme`; Kemal onaylamadı):** her değme ayrı sekme olarak çözülünce top birbirine bakan
+  iki yüzün arasında (maki, çalı, bank ucu ya da blok ile kenar) birkaç santimde 4–6 kez gidip geliyordu. Top karşı yüze bakan (≈ 120°'den çok
+  fark) bir yüzeyden son 0,4 sn içinde ve 20 cm'den yakında sekmişse ikinci gidip gelmede sekmez, dayanır; 10 cm'den yakındaysa ilkinde
+  (`ayarlar.ts` → `darKarsi`, `darAralik`, `darSiki`; DENEME). Ölçüm `scripts/titreme-olcumu.mjs`: Stadyum 13, 16 ve Fener 6, 13'te titreme
+  125 → 0; 36 delikte 248 → 67. Hız, sürtünme, sekme katsayıları, delikler aynı.
 
 ## 7. Açık sorular
 
@@ -2395,7 +2400,7 @@ Kemal'in kararını bekleyenler.
      rengiyle (`#C9C1B5`) çizildi; oyun değişmedi (`ajans/fener-pullar-kroki`; eski krokiler `galeri/eski/fener-6-7-yesil-pist/`).
   2. ~~Fener 6'da yarın yüksekliği~~ **(a) 4 m kalsın.** Değer DENEME olarak kalır (`src/fener/arazi.ts`, 6. deliğin sekisi `y: 4`); kod değişmedi.
   3. ~~Dar aralıklarda titreme~~ **(a) böyle kalsın, ayrı işte bakılsın** (Fener 6 maki ile kenar, Fener 13 çalı ile kenar, Stadyum 13 ve 16
-     dar koridor; `plan/muhendislik-taramasi-09-12.md`). Yol haritasının "Sona kalanlar"ında.
+     dar koridor; `plan/muhendislik-taramasi-09-12.md`). Ayrı iş geldi (10 Aralık, `ajans/dar-aralik-titreme`; aşağıda "Dar aralık").
 - ~~**Zemin tablosundan**~~ **Kapandı (Kemal, 10 Aralık; Onay bekleyenler'den):** (9 Aralık; `plan/surtunme-olcumu-09-12.md`)
   1. ~~Sert zeminlerin hızı~~ **"Eskisi gibi kalsın"**: beton, karo, taş, kaya 0,4 (çimin ≈ 1,6 katı gider; `ajans/sert-zemin-eski`).
   2. ~~Karo~~ birinci cevapla birlikte: karo da 0,4 (Stadyum 13, 14, 15).
