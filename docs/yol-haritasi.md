@@ -5,6 +5,15 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Sert zeminler eskisi gibi hızlı (10 Aralık 2026; öneri, `ajans/sert-zemin-eski`)
+
+Kemal'in kararı (Onay bekleyenler, #65'in soruları): sert zeminler **"eskisi gibi kalsın"**; Fener'in toprak yokuşları (3, 8, 17) **böyle
+kalsın**; iki toprak **ayrı kalsın**. **Oyunda:** beton, karo, taş, kaya yine 0,4 m/s² (#65 öncesi; DENEME): top bu zeminlerde aynı vuruşla
+çimin ≈ 1,6 katı gider. Değişen delikler: **Stadyum 6 (basamak), 7, 8, 12, 13, 14, 15, 16; Fener 6, 7, 14, 15, 16, 18**. Çim, iki toprak,
+kum, kuru ot, tahta (Fener 7'nin köprüsü) ve duvar boyunca kayma kuralı aynı; deliklerin biçimi ve görüntüsü değişmedi (bölüm görüntüleri
+yenilenmedi). **Denendi:** `npm run build` temiz; par denetimi oyunun fizik koduyla bilgisayarda, 14 sert zeminli delikte (hepsi par içinde; Fener 16 tam par, 2 vuruş).
+**Denenmedi:** gerçek telefonda; parmağın kusuruyla ortalama vuruş; dokunmatik botlar. **Kemal'den:** yok.
+
 ## Mühendislik taraması: Fener 7 ve 6 gerçek kıyıda, 7'nin kısa yolu tahta köprü, duvarda titreme ve havadaki nesneler (9 Aralık 2026; öneri, `ajans/muhendislik-taramasi`)
 
 Kemal oynadı: nesneler havada, duvarlar titriyor, "su kenarı" deliklerinde su yok. 36 delik tarandı (tablo: `plan/muhendislik-taramasi-09-12.md`).

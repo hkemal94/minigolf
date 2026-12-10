@@ -10,8 +10,10 @@ import type { Kutu } from './fizik';
 // src/oyun/fizik.ts). Aynı vuruşta yuvarlanma yolu yavaşlamayla ters orantılıdır: yavaşlama yarıya inerse top iki kat gider.
 // Eğimde aynı kural: eğimin yerçekimi payı (≈ 9,81 × eğim oranı) bu değerden büyükse duran top yokuş aşağı kendiliğinden kayar.
 //
-// Kural (9 Aralık 2026): bilinçli kaygan zemin yok; hiçbir zemin çimden hızlı değil. Sert zeminlerin (beton, karo, taş, kaya)
-// farkı yuvarlanmada değil, düşen topun sekmesinde (ayarlar.ts → FIZIK.betonZeminSekme, Fener'de kayaZeminSekme).
+// Karar (Kemal, 10 Aralık 2026, #65'in sorusu: "Eskisi gibi kalsın"): sert zeminler (beton, karo, taş, kaya) #65 öncesindeki
+// hızlarında, 0,4: top aynı vuruşla çimin ≈ 1,6 katı gider. Değerler yine DENEME. 9 Aralık'taki "hiçbir zemin çimden hızlı değil"
+// önerisi (0,65) bu kararla kalktı. Sert zeminler ayrıca düşen topu daha çok sektirir (ayarlar.ts → FIZIK.betonZeminSekme,
+// Fener'de kayaZeminSekme).
 
 export type Zemin = 'cim' | 'sahaToprak' | 'patikaToprak' | 'beton' | 'karo' | 'tas' | 'kaya' | 'kum' | 'kuruOt' | 'tahta';
 
@@ -19,6 +21,8 @@ export type Zemin = 'cim' | 'sahaToprak' | 'patikaToprak' | 'beton' | 'karo' | '
 // golf yeşili, Stimpmeter topu 1,83 m/s ile bırakır, 10 fit (3,05 m) giderse 0,55 (İngilizce Vikipedi "Stimpmeter", 19 Kasım 2026'da
 // okundu; "10 fit" seçimi DENEME).
 const CIM = 0.65;
+// DENEME · Sert zeminler (beton, karo, taş, kaya): #65 öncesindeki değer (Kemal, 10 Aralık 2026: "Eskisi gibi kalsın"). Kaynağı yok.
+const SERT = 0.4;
 
 export const ZEMIN_YAVASLAMA: Record<Zemin, number> = {
   cim: CIM,
@@ -28,22 +32,22 @@ export const ZEMIN_YAVASLAMA: Record<Zemin, number> = {
   // Fener turunun toprak patikası: Karar (Kemal, 9 Aralık 2026: "uygun"; "toprak zemin buz gibi kayıyor" üzerine 0,65 → 1,0):
   // çimden yavaş, kuru ottan hızlı.
   patikaToprak: 1.0,
-  // DENEME · Stadyum'un beton basamakları, köprü, tünel ve kapalı tribün (7, 8, 12, 15, 16). 9 Aralık 2026: 0,4 → 0,65 (çim kadar);
-  // 0,4'te top aynı vuruşla çimin 1,6 katı gidiyordu ("buz gibi"). Kaynağı yok.
-  beton: CIM,
-  // DENEME · Duşların ve soyunma odasının karosu (13, 14, 15). 9 Aralık 2026: 0,4 → 0,65 (beton gibi). Kaynağı yok.
-  karo: CIM,
-  // DENEME · Fener: galeri döşemesi ve fener odası (14, 15), dönen merdivenin basamakları (16). 9 Aralık 2026: 0,4 → 0,65.
+  // DENEME · Stadyum'un beton basamakları, köprü, tünel ve kapalı tribün (6, 7, 8, 12, 15, 16). Kaynağı yok. 9 Aralık 2026: 0,4 → 0,65
+  // (çim kadar); 10 Aralık 2026 (Kemal: "Eskisi gibi kalsın"): yine 0,4.
+  beton: SERT,
+  // DENEME · Duşların ve soyunma odasının karosu (13, 14, 15); betonla aynı. Kaynağı yok. 9 Aralık 2026: 0,4 → 0,65; 10 Aralık: yine 0,4.
+  karo: SERT,
+  // DENEME · Fener: galeri döşemesi ve fener odası (14, 15), dönen merdivenin basamakları (16). 9 Aralık 2026: 0,4 → 0,65; 10 Aralık: yine 0,4.
   // Merdivenin basamakları bilerek eğik (FENER_FIZIK.basamakEgim): eğimin payı (≈ 1,17) yavaşlamadan büyük, top durmadan iner.
-  tas: CIM,
-  // DENEME · Fener: kıyı kayalığı ve burnun tepesi (6, 7, 18). 9 Aralık 2026: 0,4 → 0,65. Kaynağı yok.
-  kaya: CIM,
+  tas: SERT,
+  // DENEME · Fener: kıyı kayalığı ve burnun tepesi (6, 7, 18). Kaynağı yok. 9 Aralık 2026: 0,4 → 0,65; 10 Aralık: yine 0,4.
+  kaya: SERT,
   // DENEME · Stadyum 11: ışık direğinin dibindeki kum; topu belirgin yavaşlatır (29 Kasım 2026). Kaynağı yok.
   kum: 2.5,
   // DENEME · Fener: kuru ot şeridi (4, 8, 10, 17); uzun çim gibi belirgin yavaşlatır, kumdan az. Kaynağı yok.
   kuruOt: 1.6,
   // DENEME · Fener 7'nin tahta köprüsü (9 Aralık 2026, Kemal: kısa yol tahta köprü olsun). Yeni satır; öbür değerler değişmedi.
-  // Sert zeminler gibi çim kadar (kural: hiçbir zemin çimden hızlı değil). Farkı yuvarlanma sesi (tahta). Kaynağı yok.
+  // Çim kadar; farkı yuvarlanma sesi (tahta). 10 Aralık'ta sert zeminler 0,4'e döndü, tahta değişmedi (Kemal'in kararı sert zeminler için). Kaynağı yok.
   tahta: CIM,
 };
 

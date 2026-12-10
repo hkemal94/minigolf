@@ -31,7 +31,7 @@ export const FENER_FIZIK = {
   korkulukDikme: 48,
   korkulukDikmeYaricap: 0.016,
   // 16 · Dönen merdivenin basamağı (taş). Basamağın üstü iniş yönünde hafif eğik: top basamakta durmaz, kenardan bir alttakine
-  // düşer (eğimin payı taşın yavaşlamasından büyük olmalı: 0,12 × 9,81 ≈ 1,17 > 0,65; zeminler.ts). Eğim DENEME.
+  // düşer (eğimin payı taşın yavaşlamasından büyük olmalı: 0,12 × 9,81 ≈ 1,17 > 0,4; zeminler.ts). Eğim DENEME.
   basamakSekme: 0.3,
   basamakEgim: 0.12,
   // 5 ve 9 · Taş setin kuru taş duvarı (pistin arka kenarı): yüksekliği, kalınlığı ve sekmesi (Adım 3, 8 Aralık; kaynak yok).
