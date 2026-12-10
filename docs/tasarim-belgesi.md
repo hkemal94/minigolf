@@ -38,6 +38,10 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **10 Aralık (Kemal; öneri, `ajans/duzada-yazim`):** tescil yerine önceki kullanım kanıtı için **tek tip yazım "Düzada"** (ü, D büyük;
+  İngilizcede de). İmza satırı Kemal'in metni, harfiyen: TR "Düzada, bir Kems Company markasıdır." / EN "Düzada is a Kems Company brand."
+  (`marka.imza`). Yalnız Düzada adının geçtiği yerde konur: Hakkında (logo "Düzada Minigolf Club"), herkese açık hukuki sayfalar
+  (başlıkta oyunun adı), mağaza açıklaması yazılınca sonunda. Oyun içi kanon metinleri (delik, tur) ve dosya adları değişmez.
 - **10 Aralık (Kemal, Onay bekleyenler'den; "Zemin tablosundan" üç soru; öneri, `ajans/sert-zemin-eski`):** sert zeminler (beton, karo,
   taş, kaya) **eskisi gibi**: yavaşlama 0,65 → **0,4 m/s²** (9 Aralık öncesi; DENEME). Top bu zeminlerde aynı vuruşla çimin ≈ 1,6 katı
   gider. Fener'in %10'luk toprak yokuşları (3, 8, 17) **böyle kalsın**; iki toprak (Stadyum çim kadar, Fener 1,0) **ayrı kalsın**. Çim,

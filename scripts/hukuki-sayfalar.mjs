@@ -1,7 +1,7 @@
 // HERKESE AÇIK HUKUKİ SAYFALAR (çıkışa hazırlık, 8 Aralık 2026; tasarım belgesi 5.6).
 // src/metinler/tr.json ve en.json'daki hukuk.* yazılarından public/gizlilik.html, public/kosullar.html, public/kvkk.html
 // üretir: tek sayfa düz HTML, Türkçe ve İngilizce alt alta, marka renkleri; dış yazı tipi ya da istek yok. Oyundaki
-// Hakkında sayfası aynı yazıları okur (src/hukuk/metinler.ts). Oyun yayınlanınca
+// Hakkında sayfası aynı yazıları okur (src/hukuk/metinler.ts). Her dilin sonunda imza satırı (marka.imza; 10 Aralık 2026, Kemal). Oyun yayınlanınca
 // https://hkemal94.github.io/minigolf/gizlilik.html gibi adreslerde açılır. Sayfalar elle düzenlenmez.
 // Çalıştırma: node scripts/hukuki-sayfalar.mjs            (sayfaları yeniden yazar; npm run hukuk)
 //             node scripts/hukuki-sayfalar.mjs --denetle  (npm run build: sayfalar yazılarla aynı değilse derleme durur)
@@ -34,6 +34,7 @@ function dilBolumu(s, d, dil) {
     <h1>${kacir(d[`hukuk.${s}.baslik`])}</h1>
     <p class="alt">${kacir(d['oyun.ad'])} · ${kacir(d['oyun.sirket'])} · ${kacir(d['hukuk.sonGuncelleme'])}</p>
 ${govde}
+    <p class="imza">${kacir(d['marka.imza'])}</p>
   </section>`;
 }
 
@@ -61,6 +62,7 @@ function sayfa(s) {
     .alt { margin: 2px 0 12px; font-size: 12.5px; opacity: 0.7; }
     h2 { margin: 16px 0 2px; font-size: 15px; font-weight: 600; }
     p { margin: 0; font-size: 14.5px; }
+    .imza { margin-top: 18px; font-size: 12.5px; opacity: 0.7; }
   </style>
 </head>
 <body>
