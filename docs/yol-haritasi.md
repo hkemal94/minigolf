@@ -5,6 +5,14 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Destek e-postası kurumsal adrese geçti (10 Aralık 2026; öneri, `ajans/destek-eposta-kurumsal`)
+
+Kemal'in kararı: Kems Company'nin kurumsal postası açıldı. **Ekranda:** Ayarlar → Hakkında → Destek e-postası satırında artık
+**contact@kems.company** (dokununca telefonun e-posta uygulaması açılır). Gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda ve herkese
+açık sayfalarda, Türkçe ve İngilizce) aynı adres; Kemal'in kişisel adresi oyunda ve belgelerde kalmadı. Veri sorumlusu yine `[Kemal: …]`.
+Görüntü `docs/ekranlar/destek-eposta-kurumsal-hakkinda-390x844.png`. **Denendi:** `npm run build` temiz; tarayıcıda 390 × 844. **Denenmedi:**
+gerçek telefon; adrese gerçekten posta gönderme. **Kemal'den:** yok.
+
 ## Sert zeminler eskisi gibi hızlı (10 Aralık 2026; öneri, `ajans/sert-zemin-eski`)
 
 Kemal'in kararı (Onay bekleyenler, #65'in soruları): sert zeminler **"eskisi gibi kalsın"**; Fener'in toprak yokuşları (3, 8, 17) **böyle
@@ -235,7 +243,7 @@ kart (KKM PR'ı ayrı); gerçek telefon.
 Kemal (8 Aralık soru turu): "Şimdilik benim şahsi mailimi kullan". **Ekranda:** Ayarlar → Hakkında → Destek e-postası satırında Kemal'in
 kişisel adresi; dokununca telefonun e-posta uygulaması açılır. Gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda ve herkese açık
 sayfalarda, Türkçe ve İngilizce) aynı adres. Veri sorumlusu yine `[Kemal: …]`; derleme denetimi destek adresinden başka e-postaya izin vermez.
-Görüntü `docs/ekranlar/destek-eposta-hakkinda-390x844.png`. **Denendi:** `npm run build` temiz; tarayıcıda 390 × 844. **Denenmedi:** gerçek telefon.
+10 Aralık'ta kurumsal adrese geçti (yukarıda); eski görüntü kişisel adresi gösterdiği için silindi.
 
 ## Fener turu · adım 9: 17 oynanabilir taslak; 18 deliğin hepsi (9 Aralık 2026; öneri, `ajans/fener-17`)
 

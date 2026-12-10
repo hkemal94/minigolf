@@ -5251,11 +5251,11 @@
     {
       "bolum": "oyun",
       "grup": "Çıkışa hazırlık (8 Aralık)",
-      "baslik": "Hakkında · destek e-postası yazıldı",
-      "tarih": "2026-12-08",
+      "baslik": "Hakkında · destek e-postası kurumsal adres (contact@kems.company)",
+      "tarih": "2026-12-10",
       "durum": "taslak",
-      "yol": "docs/ekranlar/destek-eposta-hakkinda-390x844.png",
-      "not": "öneri, ajans/destek-eposta; tarayıcıda telefon boyunda alındı, gerçek telefonda denenmedi."
+      "yol": "docs/ekranlar/destek-eposta-kurumsal-hakkinda-390x844.png",
+      "not": "öneri, ajans/destek-eposta-kurumsal; tarayıcıda telefon boyunda alındı, gerçek telefonda denenmedi. 8 Aralık'taki görüntü kişisel adresi gösterdiği için silindi (Kemal, 10 Aralık: kişisel adres hiç kalmasın)."
     },
     {
       "bolum": "oyun",

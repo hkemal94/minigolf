@@ -86,7 +86,7 @@ for (const s of SAYFALAR) {
     console.log(`yazıldı: public/${s}.html`);
   }
 }
-// Veri sorumlusu uydurulmasın: Kemal yer tutucusu kalmalı. Destek e-postası Kemal'in verdiği adres (8 Aralık 2026);
+// Veri sorumlusu uydurulmasın: Kemal yer tutucusu kalmalı. Destek e-postası Kems Company'nin kurumsal adresi (10 Aralık 2026);
 // metinlerde ondan başka e-posta adresi olmamalı, Türkçe ile İngilizcede aynı olmalı.
 if (TR['hakkinda.destekAdres'] !== EN['hakkinda.destekAdres']) farkli.push('destek e-postası Türkçe ile İngilizcede farklı');
 for (const d of [TR, EN]) {
