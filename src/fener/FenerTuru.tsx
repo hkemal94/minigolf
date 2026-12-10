@@ -226,7 +226,7 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
               </div>
             ) : (
               turPulu && (
-                // Kazanılan pul (Stadyum'daki gibi). Görseli olmayan pul (fener-3, fener-buyuk) Pul.tsx'in boş çerçevesiyle çizilir.
+                // Kazanılan pul (Stadyum'daki gibi). Fener'in dört pulunun da görseli var (10 Aralık 2026).
                 <div className="oy-pul-kazanildi" data-deneme="tur-sonu-pul" data-pul={turPulu.anahtar}>
                   <Pul anahtar={turPulu.anahtar} durum="kazanildi" etiket={m('pul.turSonu', turAdi(FENER_TURU), turPulu.sira)} />
                   {turPulu.buyuk && <Pul anahtar={turPulu.buyuk} durum="kazanildi" buyuk etiket={m('pul.turSonuBuyuk')} />}

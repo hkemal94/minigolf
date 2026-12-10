@@ -566,7 +566,7 @@ tepeye bir patika da var (çizildi, adı yazılmadı). Yarın, kıyı kayalığ�
 | Yar | kıyıdan ilk 7 m'de ≈ 20 m dik kaya |
 | Yamaç | kıyıdan 9 ile 175 m arası; ortalama eğim ≈ %50 |
 | Burnun ucu | kıyı çizgisinden denize ≈ 24 m çıkıntı (öneri) |
-| Kıyı kayalığının sekisi | ~~denizden 3 m yukarıda, yarıçap 12 m~~ 9 Aralık 2026: kıyı çizgisinin üstünde dar kaya sekisi (denizden 0,3 m; kara yanında 2,2 m düz, sonra yar); 7. delik burada. 6. delik de yarın kenarında (seki denizden 4 m). `arazi.ts` → `KIYI_SEKISI` |
+| Kıyı kayalığının sekisi | ~~denizden 3 m yukarıda, yarıçap 12 m~~ 9 Aralık 2026: kıyı çizgisinin üstünde dar kaya sekisi (denizden 0,3 m; kara yanında 2,2 m düz, sonra yar); 7. delik burada. 6. delik de yarın kenarında (seki denizden 4 m; DENEME, Kemal 10 Aralık: "4 m kalsın"). `arazi.ts` → `KIYI_SEKISI` |
 | Taş setler | iki set, yarıçap 9 m; denize bakan kenarında alçak kuru taş duvar (≈ 1,4 m) |
 | Sahil Yolu | 6 m genişlik (yalnız görünüş) |
 | Pistler (kaba çizgi) | 5–14 m (gerçek pistler 6,25 ve 12 m, 4.8); yamaçtaki pistlerin yeri arazinin eğiminden dik (4: ≈ 9 m iniş, 8: ≈ 7 m çıkış); delik yapılırken pist yerinde düzlenir |
@@ -873,11 +873,12 @@ adres yok, her açılışta bu zemin** (aşağıda "Fener tam tur").
   Kayıt Stadyum'unkiyle aynı yerde: turun bitişi ve en iyi yıldızı (`src/oyun/turlar.ts`, kimlik `fener`), pullar (`src/pul/kazanma.ts`).
   Kaldığı yerin eski kaydı (`minigolf.fenerTaslakTur`) aynı adla okunmaya devam eder; eski kayıtlar bozulmaz.
 - *Pul görselleri:* `fener-1` ve `fener-2` Kemal'in 8 Aralık'ta Fener Turu'na bağlayıp onayladığı İllüstratör taslakları (Stadyum pulları gibi
-  zemini saydam, 250 × 300 webp; `docs/lisanslar.md`). `fener-3` ve `fener-buyuk`'un görseli yok: kazanılınca boş pul çerçevesiyle çizilir
-  (Stadyum'da görseli olmayan pulun davranışı; görsel uydurulmadı). Pullar ekranında Fener serisi artık açık (kart her zaman oynanabildiği için).
+  zemini saydam, 250 × 300 webp; `docs/lisanslar.md`). `fener-3` ve `fener-buyuk` 10 Aralık'tan beri
+  Kemal'in onayladığı Antigravity taslakları (aynı biçim; büyük pul 264 × 320); seride boş çerçeve kalmadı. Pullar ekranında Fener serisi artık açık (kart her zaman oynanabildiği için).
 - *Yeni zemin normal oyunda:* yukarıdaki geçişli zemin ve yumuşak rakım (kıyıdaki kum şeridi dahil; Kemal onayladı) Fener'de her açılışta, adres
   eki olmadan. `?zemin=gecis` adresi ve eski köşeli arazinin kodu silindi. Değerler DENEME (`src/fener/zeminGecisi.ts`).
-- Fener'in 30 yıldız kilidi (7. bölümde 9 Aralık kararı: "tur resmen açılınca") bu işte eklenmedi; soru 7. bölümde.
+- Fener'in 30 yıldız kilidi (7. bölümde 9 Aralık kararı: "tur resmen açılınca") bu işte eklenmedi. **Karar (Kemal, 10 Aralık): şimdilik kilitsiz,
+  kilit çıkıştan önce gelir** (7. bölüm).
 
 ### 3.5 Üçüncü tur: Merkez Meydanı ve çarşı (plan, taslak)
 
@@ -2382,10 +2383,15 @@ duvarlar titriyor, "su kenarı" deliklerinde su yok. Tablo ve ölçüm: `plan/mu
 
 Kemal'in kararını bekleyenler.
 
-- **Fener'in kilidi, tam tur olunca** (9 Aralık, `ajans/fener-tam-tur`; önerilen ilk sırada). 9 Aralık kararı: "taslakken kilitsiz; tur resmen
-  açılınca 30 yıldız kilidi gelsin". Fener artık yıldız ve pul kaydeden tam tur; kart yine kilitsiz. (a) Şimdilik kilitsiz kalsın, kilit çıkıştan
-  önce gelsin; (b) şimdi gelsin: Stadyum bitmeden ve 30 yıldız olmadan Fener kartı kilitli (bugün Fener'i oynamış oyuncu da kilitlenir);
-  (c) kilit hiç olmasın.
+- ~~**Fener'in kilidi, tam tur olunca**~~ **Kapandı (Kemal, 10 Aralık): (a) şimdilik kilitsiz, kilit çıkıştan önce gelir.** (9 Aralık,
+  `ajans/fener-tam-tur`.) Fener kartı bugün kilitsiz kalır; Stadyum'u bitirme ve 30 yıldız kilidi mağaza çıkışından önceki bir adımda gelir.
+  Seçilmeyenler: (b) şimdi gelsin; (c) kilit hiç olmasın.
+- ~~**Mühendislik taramasının soruları**~~ **Kapandı (Kemal, 10 Aralık; PR #70'in soruları, önerilen seçenekler):**
+  1. ~~Fener 6 ve 7'nin krokisinde pist yeşil, zemin kaya~~ **(a) "Kaya kalsın, kroki rengi düzeltilsin"**: iki krokide pist krokinin kaya
+     rengiyle (`#C9C1B5`) çizildi; oyun değişmedi (`ajans/fener-pullar-kroki`; eski krokiler `galeri/eski/fener-6-7-yesil-pist/`).
+  2. ~~Fener 6'da yarın yüksekliği~~ **(a) 4 m kalsın.** Değer DENEME olarak kalır (`src/fener/arazi.ts`, 6. deliğin sekisi `y: 4`); kod değişmedi.
+  3. ~~Dar aralıklarda titreme~~ **(a) böyle kalsın, ayrı işte bakılsın** (Fener 6 maki ile kenar, Fener 13 çalı ile kenar, Stadyum 13 ve 16
+     dar koridor; `plan/muhendislik-taramasi-09-12.md`). Yol haritasının "Sona kalanlar"ında.
 - ~~**Zemin tablosundan**~~ **Kapandı (Kemal, 10 Aralık; Onay bekleyenler'den):** (9 Aralık; `plan/surtunme-olcumu-09-12.md`)
   1. ~~Sert zeminlerin hızı~~ **"Eskisi gibi kalsın"**: beton, karo, taş, kaya 0,4 (çimin ≈ 1,6 katı gider; `ajans/sert-zemin-eski`).
   2. ~~Karo~~ birinci cevapla birlikte: karo da 0,4 (Stadyum 13, 14, 15).
@@ -2643,7 +2649,7 @@ açılış aynı).
 - **Eski ilerleme korunur:** takvimli düzende kazanılmış her ay pulu bir Stadyum bitişiydi; telefondaki eski kayıttaki ay sayısı kadar
   Stadyum pulu sırayla verilir (3'üyle büyük pul), açılışları yeniden oynamaz. Eski kayıt silinmez; taşıma bir kez olur.
 - **Kayıt yapısı (KKM ile uyum):** pul anahtarları artık ay değil, tur ve sıra: `stadyum-1`, `stadyum-2`, `stadyum-3`, `stadyum-buyuk`
-  (Fener: `fener-1` … `fener-buyuk`). Görseller `public/pullar/stadyum-*.webp`; 9 Aralık'tan beri `fener-1.webp`, `fener-2.webp` de (3.4). Kems Ajans `kkm/pullar.json` → `minigolf` hâlâ ay
+  (Fener: `fener-1` … `fener-buyuk`). Görseller `public/pullar/stadyum-*.webp`; 9 Aralık'tan beri `fener-1.webp`, `fener-2.webp`, 10 Aralık'tan beri `fener-3.webp`, `fener-buyuk.webp` de (3.4). Kems Ajans `kkm/pullar.json` → `minigolf` hâlâ ay
   anahtarlı (`2027-01` … ); eşleme: `2027-01` → `stadyum-1`, `2027-02` → `stadyum-2`, `2027-03` → `stadyum-3`, `2027-Q1` → `stadyum-buyuk`.
   Oradaki öbür ayların (Nisan 2027 ve sonrası) taslakları oyuna girmedi. KKM'deki kaydın yeni yapıya geçişi ajansın ayrı işi (bu depoya
   yazılmaz).

@@ -10,8 +10,9 @@
 // "2027-01", "2027-02", "2027-03", "2027-Q1"; durum "taslak"); şimdi aynı sırayla Stadyum serisinin 1., 2., 3. ve büyük pulu.
 // Kemal henüz onaylamadı. Beğenilmeyen pulun satırı silinirse o pul yer tutucu çerçeveye döner.
 // Deniz Feneri ve Fener Burnu (9 Aralık 2026): 1. ve 2. pul Kemal'in 8 Aralık'ta Fener Turu'na bağladığı, onayladığı İllüstratör
-// taslakları (Kems Ajans kkm/pullar.json → minigolf "fener-1", "fener-2"; eski aday anahtarları "2027-11", "2027-04"). 3. pulun ve
-// büyük pulun görseli yok: kayıtta yoklar, kazanılınca yer tutucu çerçeveyle çizilirler (görsel uydurulmaz).
+// taslakları (Kems Ajans kkm/pullar.json → minigolf "fener-1", "fener-2"; eski aday anahtarları "2027-11", "2027-04").
+// 3. pul ve büyük pul (10 Aralık 2026): Kemal'in onayladığı Antigravity taslakları (Kems Ajans gece-turu-gorseller dalı
+// gorseller/2026-12-10/antigravity-pul-mg-fener-3-fener-yamaci.jpg, antigravity-pul-mg-fener-buyuk-fener-burnu.jpg). Seri tamam.
 export const PUL_GORSELLERI: Record<string, string | null> = {
   'stadyum-1': 'pullar/stadyum-1.webp',
   'stadyum-2': 'pullar/stadyum-2.webp',
@@ -19,6 +20,8 @@ export const PUL_GORSELLERI: Record<string, string | null> = {
   'stadyum-buyuk': 'pullar/stadyum-buyuk.webp',
   'fener-1': 'pullar/fener-1.webp',
   'fener-2': 'pullar/fener-2.webp',
+  'fener-3': 'pullar/fener-3.webp',
+  'fener-buyuk': 'pullar/fener-buyuk.webp',
 };
 
 export const pulGorseli = (anahtar: string): string | null => PUL_GORSELLERI[anahtar] ?? null;
