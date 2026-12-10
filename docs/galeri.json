@@ -42,7 +42,8 @@
       "tarih": "2026-12-10",
       "durum": "taslak",
       "yol": "docs/ekranlar/fener-pullar-kroki/fener-tur-sonu.jpg",
-      "not": "Kayıtta 1. ve 2. pul varken turun 3. bitişi: 3. pul ve serinin büyük pulu görselleriyle (Kemal'in 10 Aralık'ta onayladığı Antigravity taslakları). Skor kayıttan deneme verisi."
+      "not": "Kayıtta 1. ve 2. pul varken turun 3. bitişi: 3. pul ve serinin büyük pulu görselleriyle (Kemal'in 10 Aralık'ta onayladığı Antigravity taslakları). Skor kayıttan deneme verisi.",
+      "pr": 72
     },
     {
       "bolum": "fener",
@@ -51,7 +52,8 @@
       "tarih": "2026-12-10",
       "durum": "taslak",
       "yol": "docs/ekranlar/fener-pullar-kroki/pullar.jpg",
-      "not": "Fener serisinin dört pulu da görselli; boş çerçeve kalmadı. Stadyum serisi bu denemede kazanılmamış (soluk)."
+      "not": "Fener serisinin dört pulu da görselli; boş çerçeve kalmadı. Stadyum serisi bu denemede kazanılmamış (soluk).",
+      "pr": 72
     },
     {
       "bolum": "fener",
@@ -60,7 +62,8 @@
       "tarih": "2026-12-10",
       "durum": "taslak",
       "yol": "docs/ekranlar/fener-pullar-kroki/kroki-once-sonra.jpg",
-      "not": "Kemal: \"Kaya kalsın, kroki rengi düzeltilsin\". Pist krokinin kaya rengiyle (#C9C1B5), ince lacivert çizgiyle; oyun değişmedi."
+      "not": "Kemal: \"Kaya kalsın, kroki rengi düzeltilsin\". Pist krokinin kaya rengiyle (#C9C1B5), ince lacivert çizgiyle; oyun değişmedi.",
+      "pr": 72
     },
     {
       "bolum": "fener",
@@ -1099,7 +1102,8 @@
       "tarih": "2026-12-10",
       "durum": "taslak",
       "yol": "docs/galeri/fener-plan/delik-07.svg",
-      "not": "Kuşbakışı kroki; ölçü, par (4), zorluk (zor) DENEME. Ad yok. Tek bayrak deliğin içinde. Kıyı kayalığı: kısa yol (tahta köprü; 9 Aralık, Kemal: eskiden kaya dili) ya da uzun yol; deniz yanı kenarsız. 10 Aralık: pist krokide de kaya rengi (Kemal: \"Kaya kalsın, kroki rengi düzeltilsin\")."
+      "not": "Kuşbakışı kroki; ölçü, par (4), zorluk (zor) DENEME. Ad yok. Tek bayrak deliğin içinde. Kıyı kayalığı: kısa yol (tahta köprü; 9 Aralık, Kemal: eskiden kaya dili) ya da uzun yol; deniz yanı kenarsız. 10 Aralık: pist krokide de kaya rengi (Kemal: \"Kaya kalsın, kroki rengi düzeltilsin\").",
+      "pr": 72
     },
     {
       "bolum": "fener",
@@ -1198,7 +1202,8 @@
       "tarih": "2026-12-10",
       "durum": "taslak",
       "yol": "docs/galeri/fener-plan/delik-06.svg",
-      "not": "Kuşbakışı kroki, oyundaki taslağın ölçülerinden (src/fener/deliklerTaslak.ts); ölçü, par (3), zorluk (orta) DENEME. Ad yok. Tek bayrak deliğin içinde. Burnun ucu, yarın kenarı: kaya pist (10 Aralık: krokide de kaya rengi, Kemal); deniz yanı kenarsız (dışarı +1), ortada maki öbeği."
+      "not": "Kuşbakışı kroki, oyundaki taslağın ölçülerinden (src/fener/deliklerTaslak.ts); ölçü, par (3), zorluk (orta) DENEME. Ad yok. Tek bayrak deliğin içinde. Burnun ucu, yarın kenarı: kaya pist (10 Aralık: krokide de kaya rengi, Kemal); deniz yanı kenarsız (dışarı +1), ortada maki öbeği.",
+      "pr": 72
     },
     {
       "bolum": "fener",
