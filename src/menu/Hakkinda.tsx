@@ -34,6 +34,8 @@ export function HakkindaIcerik() {
       <div className="mn-kart mn-kunye">
         <div className="mn-sirket">{m('oyun.sirket')}</div>
         <Logo ad="yazi" boy={58} className="mn-logo" />
+        {/* İmza satırı (10 Aralık 2026, Kemal: her yerde tek tip yazım "Düzada"; metin Kemal'in) */}
+        <div className="mn-imza">{m('marka.imza')}</div>
       </div>
 
       <div className="mn-kart mn-grup-kart">

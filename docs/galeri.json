@@ -5301,6 +5301,15 @@
     {
       "bolum": "oyun",
       "grup": "Çıkışa hazırlık (8 Aralık)",
+      "baslik": "Hakkında · imza satırı \"Düzada, bir Kems Company markasıdır.\"",
+      "tarih": "2026-12-10",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/duzada-imza-hakkinda-390x844.png",
+      "not": "öneri, ajans/duzada-yazim; Kemal'in 10 Aralık kararı (tek tip yazım Düzada, imza yalnız Düzada adının geçtiği yerde). Tarayıcıda telefon boyunda alındı, gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Çıkışa hazırlık (8 Aralık)",
       "baslik": "Hakkında · destek e-postası kurumsal adres (contact@kems.company)",
       "tarih": "2026-12-10",
       "durum": "taslak",

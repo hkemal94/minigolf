@@ -5,6 +5,15 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Tek tip yazım "Düzada" ve imza satırı (10 Aralık 2026; öneri, `ajans/duzada-yazim`)
+
+Kemal'in kararı (tescil yerine önceki kullanım kanıtı): her yerde aynı yazım **Düzada**; imza satırı yalnız Düzada adının geçtiği
+marka, yasal ve mağaza metinlerinde. **Ekranda:** Ayarlar → Hakkında'da logonun altında küçük satır "Düzada, bir Kems Company
+markasıdır." (İngilizcede "Düzada is a Kems Company brand."). Herkese açık gizlilik, koşullar ve KVKK sayfalarında her dilin sonunda
+aynı satır. Mağaza açıklaması henüz yok (yazılınca sonuna eklenir). Taramada kapsam içinde yanlış yazım çıkmadı; dosya adlarındaki
+küçük harf `duzada-…` değişmedi. Görüntü `docs/ekranlar/duzada-imza-hakkinda-390x844.png`. **Denendi:** `npm run build` temiz; tarayıcıda
+390 × 844. **Denenmedi:** gerçek telefon. **Kemal'den:** yok.
+
 ## Fener'in 3. pulu ve büyük pulu, Fener 6 ve 7 krokisinde kaya rengi, üç karar (10 Aralık 2026; öneri, `ajans/fener-pullar-kroki`)
 
 Kemal'in 10 Aralık cevapları.
