@@ -5,6 +5,13 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Bölüm görüntüleri: Fener 1, 7, 12, 14 yeniden çekildi (11 Aralık 2026; öneri, `ajans/bolum-goruntuleri-fener`)
+
+KKM → Minigolf → Bölümler'deki dört Fener görüntüsü çoğu boş lacivert bir leke gibiydi. **Neden:** görüntü betiği top ve kamera hazır
+olunca 2,5 sn bekleyip çekiyordu; Fener'de arazi, pist, duvar ve fener (dokular, model) ayrıca yükleniyor, yavaş kalınca sahne gelmeden
+boş arka plan çekiliyordu. **Düzeltme:** `araclar/bolum-goruntuleri.mjs` dokular ve model inene dek bekliyor. Oyunun kodu değişmedi.
+**Denendi:** dört görüntü telefon boyunda (390 × 844) yeniden alındı ve bakıldı; `npm run build` temiz. **Kemal'den:** yok.
+
 ## Fener 15: cam köşesinde titreme bitti (11 Aralık 2026; öneri, `ajans/fener15-donen-kol`)
 
 Mühendislik taramasının son titreme işi; taramada "dönen kol" diye geçiyordu. **Neden titriyordu:** ölçümde titreyen 10 atışın 9'unda kol hiç
