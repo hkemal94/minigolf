@@ -37,6 +37,24 @@
   "gorseller": [
     {
       "bolum": "oyun",
+      "grup": "Fener 9 · set duvarında titreme (11 Aralık; öneri)",
+      "baslik": "Fener 9 · topun izi, önce ve sonra (kuşbakışı)",
+      "tarih": "2026-12-11",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener9-set-duvari/topun-izi-once-sonra.jpg",
+      "not": "Oyunun fizik koduyla, aynı vuruş (en güçlü). 12 parçalı yay duvarda top her ekte yeniden sekiyordu (7 sekme); 24 parçada duvar boyunca kayıyor (2 sekme)."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Fener 9 · set duvarında titreme (11 Aralık; öneri)",
+      "baslik": "Fener 9 · kroki ve oyun yan yana (önce, sonra)",
+      "tarih": "2026-12-11",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener9-set-duvari/kroki-ve-oyun.jpg",
+      "not": "Telefon boyu (390 × 844), deliğin açılış görüntüsü. Kroki değişmedi; yay duvar 24 parçayla krokideki yarım daireye daha yakın."
+    },
+    {
+      "bolum": "oyun",
       "grup": "Dar aralıkta titreme (10 Aralık; öneri)",
       "baslik": "Dar aralıkta top · önce ve sonra (grafik)",
       "tarih": "2026-12-10",
