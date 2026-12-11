@@ -55,6 +55,15 @@
     },
     {
       "bolum": "oyun",
+      "grup": "Fener 15 · lambanın yerindeki beyaz dikdörtgen (11 Aralık; öneri)",
+      "baslik": "Fener 15 · kroki, önce ve sonra yan yana",
+      "tarih": "2026-12-11",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener15-lamba/kroki-once-sonra.jpg",
+      "not": "Telefon boyu (390 × 844), deliğin açılış görüntüsü. Önce: kesilen lambanın içi parıltıdan düz beyaz görünüyordu. Sonra: 15'te lamba kesilmez, parıltısı kısılır (DENEME, yalnız görünüş). Fizik, kol, kenar, delik ve par aynı. Gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "oyun",
       "grup": "Fener 9 · set duvarında titreme (11 Aralık; öneri)",
       "baslik": "Fener 9 · topun izi, önce ve sonra (kuşbakışı)",
       "tarih": "2026-12-11",
@@ -5786,6 +5795,15 @@
       "durum": "taslak",
       "yol": "docs/galeri/surtunme/fener-06.png",
       "not": "Öneri, Kemal onaylamadı. Aynı vuruşun yukarıdan izi: kesik kiremit önce (sert zemin 0,4), düz lacivert sonra (0,65). Oyunun fizik koduyla bilgisayarda çizildi; gerçek telefonda denenmedi. Değerler DENEME."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Fener 15 · lamba düzeltmesinden önce (11 Aralık)",
+      "baslik": "Fener 15 · açılış görüntüsü · lambanın yerinde beyaz dikdörtgen",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/fener-15-lamba-oncesi/fener-15-acilis.jpg",
+      "not": "docs/bolumler/fener-15.jpg'nin lamba düzeltmesinden önceki hâli."
     }
   ]
 }
