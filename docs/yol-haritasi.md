@@ -5,6 +5,31 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Kalan titremeler: Stadyum 5 ve 7 bitti (11 Aralık 2026; öneri, `ajans/titreme-kalan`)
+
+#77 ve #78'den sonra 36 delikte kalan 17 titreyen atışın en çok olduğu delikler tek tek incelendi (Fener 15 hariç; ona ayrı bakılıyor).
+**Neden titriyordu, ne yapıldı:**
+- **Stadyum 7 (2 → 0):** yan yana iki koltuğun arasında 2 cm aralık var (top 4,3 cm; geçemez). Koltukların önü boyunca giden top bu aralığın
+  köşesine takılıp yön değiştiriyor, aynı anda iki koltuğa birden çarpmış sayılıyordu; ardından basamağın köşesinde iki sekme daha. **Oyunda:**
+  fizikte yan yana koltukların oturakları tek parça (boş koltuğun yeri açık kalır); sırtlıklar tek tek. Koltukların çizimi, yeri, eni aynı.
+- **Stadyum 5 (2 → 0):** oval kenar fizikte 96 kısa kutudan (≈ 9 cm). Ovalin sivri ucuna tam güçle çarpan top kısa kutunun ucundaki köşeye de
+  değiyor, tek çarpma iki sekme oluyordu. **Oyunda:** her kutu fizikte komşusunun arkasına 15 cm uzanır (önceden 3 cm; `FIZIK.ovalBindirme`,
+  DENEME). Uzantı ovalin dışında kalır; kenarın çizimi, yeri, yüksekliği, sekmesi aynı.
+- **Dokunulmayanlar (gerçek sekme, titreme değil):** Stadyum 4 (3 atış): top 45° kenar ile köşe bayrağının direği arasında (16 cm) 0,06–0,07 sn
+  arayla dört ayrı yere çarpıyor; yuvarlak direk ve direkte az sekme denendi, kesmedi; ancak direğin ya da kenarın yeri değişirse biter.
+  Stadyum 18 (2): kayan blok topu yan kenara birkaç kez itiyor. Fener 16 (2): kulenin duvarı ile kiremit kenarın dik köşesi. Kalan birer
+  atışlık delikler (Stadyum 2, Fener 1, 4, 9) de ayrı yüzeylere ayrı çarpmalar.
+- **Ölçüm** (`scripts/titreme-olcumu.mjs`, delik başına 1584 atış; titreme = 0,25 sn içinde 4+ sekme): Stadyum 5: 2 → 0, Stadyum 7: 2 → 0;
+  36 delikte toplam 17 → 13; öbür 34 deliğin satırları birebir aynı. Daha geniş örnekte (delik başına 15 624 atış, 5° aralık, 7 hız) Stadyum 5:
+  15 → 7, Stadyum 7: 14 → 2.
+- **Par:** başlangıçtan 5760 atışta (1°, 16 hız) deliğe giren Stadyum 5: 82 → 83, Stadyum 7: 0 → 0; deliğe en yakın 30 duruştan ikinci vuruşla
+  biten Stadyum 5: 30 / 30 (önce de), Stadyum 7: 29 / 30 (önce de). Deneme botu iki delikte de önceki vuruşlarla bitiriyor (5'te 1, 7'de 2 vuruş).
+  Par 2 ve 4 değişmedi. Bölüm görüntüleri değişmedi (açılış görüntüsü önce ve sonra piksel piksel aynı).
+
+Görüntüler `docs/ekranlar/titreme-kalan/` (galeride: topun izi önce / sonra; kroki ve oyun yan yana). **Denendi:** `npm run build` temiz;
+36 delikte titreme ölçümü önce ve sonra; Stadyum 5 ve 7'nin açılış görüntüsü tarayıcıda telefon boyunda (390 × 844). **Denenmedi:** gerçek
+telefonda; iki deliğin parmakla oynanması. **Kemal'den:** yok.
+
 ## Fener 15: cam köşesinde titreme bitti (11 Aralık 2026; öneri, `ajans/fener15-donen-kol`)
 
 Mühendislik taramasının son titreme işi; taramada "dönen kol" diye geçiyordu. **Neden titriyordu:** ölçümde titreyen 10 atışın 9'unda kol hiç
@@ -1070,6 +1095,8 @@ oynanır"); gerçek telefonda denenmedi.
   Geldi (10 Aralık; öneri, `ajans/dar-aralik-titreme`; yukarıda).
 - ~~Fener 9'un yay duvarında titreme (43 atış)~~ Geldi (11 Aralık; öneri, `ajans/fener9-set-duvari`; yukarıda).
 - ~~Fener 15'in dönen kolunda titreme (10 atış)~~ Geldi (11 Aralık; öneri, `ajans/fener15-donen-kol`; yukarıda): sebep kol değil, camın köşeleriydi.
+- ~~Kalan titremeler (17 atış)~~ Stadyum 5 ve 7 geldi (11 Aralık; öneri, `ajans/titreme-kalan`; yukarıda): 17 → 13. Kalanlar gerçek sekme (Stadyum 4'te
+  köşe bayrağı ile 45° kenar arası, 18'de kayan blok, Fener 16'da dik köşe); yalnız engelin yeri değişirse biter (Kemal'in kararı).
 - Fener'in 30 yıldız kilidi (Kemal, 10 Aralık): şimdilik kilitsiz; mağaza çıkışından önce gelir. Kod hazır, kapalı (10 Aralık,
   `ajans/fener-yildiz-kilidi`): çıkıştan önce `src/oyun/turlar.ts` → `KILIT.fenerKilidi` `true` yapılır.
 - Dokuların sıkıştırılmış biçimi (KTX2): telefonda doku belleğini azaltır; bu adımda araç yoktu, WebP kullanıldı.
