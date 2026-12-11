@@ -577,7 +577,9 @@ function delik9(): TaslakDelik {
     kenar([x1, z1], [x1, zA], 0),
   ];
   // Kavisli duvar: iç yüzü kenarların iç yüzüyle aynı hizada (top ek yerinde takılmasın).
-  const parca = 12;
+  // 24 parça (11 Aralık 2026; önce 12): her ekte duvar 7,5° döner. 12 parçada 15° dönüyordu; bu, kaymanın sığ değme sınırından
+  // (FIZIK.kaymaOrani, ≈ 14°) büyük olduğu için duvar boyunca kayan top her ekte yeniden sekiyordu (titreme ölçümünde 43 / 1584 atış).
+  const parca = 24;
   const ic = r - BE / 2;
   const rd = (ic + t / 2) / Math.cos(Math.PI / (2 * parca));
   for (let i = 0; i < parca; i++) {

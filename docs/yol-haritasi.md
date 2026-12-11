@@ -5,6 +5,23 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Fener 9: set duvarında titreme bitti (11 Aralık 2026; öneri, `ajans/fener9-set-duvari`)
+
+Kemal'in 9 Aralık öncelik sırasındaki mühendislik taramasının kalanı (duvarda titreme). **Neden titriyordu:** Fener 9'un arkasındaki yay
+biçimli kuru taş duvar fizikte 12 düz parçadan kurulu; her ekte duvar 15° dönüyor. 9 Aralık'taki kayma kuralı top ancak ≈ 14°'den sığ
+değince sekmeyi kesiyor; 15° bunun hemen üstünde kaldığı için duvar boyunca giden top her ekte yeniden sekiyordu (köşede değil, yay boyunca
+her 15–37 cm'de bir). **Oyunda:** yay duvar 24 parça (her ekte 7,5°): hızlı top artık duvar boyunca kayıp dönüyor. Duvarın yeri, yarıçapı,
+iç yüzü, yüksekliği, sekmesi, pist ve delik aynı; görünüşte yay krokideki yarım daireye biraz daha yakın. Kroki değişmedi. Bölüm görüntüsü
+yenilendi (`docs/bolumler/fener-09.jpg`).
+- **Ölçüm** (oyunun fizik koduyla, ekransız; `scripts/titreme-olcumu.mjs`, 1584 atış; titreme = 0,25 sn içinde 4+ sekme): Fener 9: 43 → 1
+  (kalan: tam güçle yayın tepesine dik vuran top). 36 delikte toplam 67 → 25; öbür 35 delikte sayı aynı.
+- **Par:** başlangıçtan 5760 atışta (1° aralıkla, 16 hız) deliğe giren 91 → 113; deliğe düz ilk vuruşun 30 hızının hepsinde iki vuruşta
+  bitiyor (önce de 30 / 30). Par 2 değişmedi.
+
+Görüntüler `docs/ekranlar/fener9-set-duvari/` (galeride: topun izi önce / sonra; kroki ve oyun yan yana). **Denendi:** `npm run build` temiz;
+36 delikte titreme ölçümü önce ve sonra; Fener 9'un açılış görüntüsü tarayıcıda telefon boyunda (390 × 844). **Denenmedi:** gerçek telefonda;
+Fener 9'un parmakla oynanması; kare hızı (duvar 12 kutu daha). **Kalan:** Fener 15'in dönen kolu (10 atış; ayrı iş). **Kemal'den:** yok.
+
 ## Dar aralıkta titreme bitti: Fener 6, 13 ve Stadyum 13, 16 (10 Aralık 2026; öneri, `ajans/dar-aralik-titreme`)
 
 Kemal'in 10 Aralık kararı ("böyle kalsın, ayrı işte bakılsın") üzerine ayrı iş. **Neden titriyordu:** fizik her değmeyi ayrı bir sekme olarak
@@ -22,7 +39,7 @@ Bir engelden sekip öbürüne bir kez çarparak geçen top ve geniş aralık esk
 
 **Denendi:** `npm run build` temiz; 36 delikte fizik taraması önce ve sonra; Fener 6 ve 13'te oyunun kendisinde (tarayıcı, telefon boyu).
 **Denenmedi:** gerçek telefonda; Stadyum 13 ve 16 tarayıcıda (yalnız fizik taramasıyla); par denetimi ve dokunmatik botlar. **Kalan:** Fener 9'un
-set duvarı köşesi (43 atış, değişmedi; dar köşe değil, ayrı iş) ve Fener 15'in dönen kolu (12 → 10). **Kemal'den:** yok.
+set duvarı köşesi (43 atış, değişmedi; dar köşe değil, ayrı iş; 11 Aralık'ta geldi, yukarıda) ve Fener 15'in dönen kolu (12 → 10). **Kemal'den:** yok.
 
 ## Fener'in 30 yıldız kilidi, taslak; ayar kapalı (10 Aralık 2026; öneri, `ajans/fener-yildiz-kilidi`)
 
@@ -1032,6 +1049,8 @@ oynanır"); gerçek telefonda denenmedi.
 - ~~Dar aralıklarda titreme (Kemal, 10 Aralık: "ayrı işte bakılsın"): topun sığmadığı aralıklarda top kenarla engel arasında titriyor
   (Fener 6 maki ile kenar 3,5 cm, top 4,3 cm; Fener 13 çalı ile kenar; Stadyum 13 ve 16 dar koridor; `plan/muhendislik-taramasi-09-12.md`).~~
   Geldi (10 Aralık; öneri, `ajans/dar-aralik-titreme`; yukarıda).
+- ~~Fener 9'un yay duvarında titreme (43 atış)~~ Geldi (11 Aralık; öneri, `ajans/fener9-set-duvari`; yukarıda). Kalan titreme: Fener 15'in
+  dönen kolu (10 atış).
 - Fener'in 30 yıldız kilidi (Kemal, 10 Aralık): şimdilik kilitsiz; mağaza çıkışından önce gelir. Kod hazır, kapalı (10 Aralık,
   `ajans/fener-yildiz-kilidi`): çıkıştan önce `src/oyun/turlar.ts` → `KILIT.fenerKilidi` `true` yapılır.
 - Dokuların sıkıştırılmış biçimi (KTX2): telefonda doku belleğini azaltır; bu adımda araç yoktu, WebP kullanıldı.
