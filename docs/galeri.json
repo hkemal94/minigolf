@@ -37,6 +37,24 @@
   "gorseller": [
     {
       "bolum": "oyun",
+      "grup": "Fener 15 · cam köşesinde titreme (11 Aralık; öneri)",
+      "baslik": "Fener 15 · topun izi, önce ve sonra (kuşbakışı)",
+      "tarih": "2026-12-11",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener15-cam-kosesi/topun-izi-once-sonra.jpg",
+      "not": "Oyunun fizik koduyla, aynı vuruş (tam güç). Camlar köşede 22,5° dönüyordu; top cam boyunca giderken köşede yeniden sekiyordu. Köşelerde 6 cm pahla kayıp geçiyor. Kenarın köşesindeki çarpma aynı."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Fener 15 · cam köşesinde titreme (11 Aralık; öneri)",
+      "baslik": "Fener 15 · kroki ve oyun yan yana",
+      "tarih": "2026-12-11",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener15-cam-kosesi/kroki-ve-oyun.jpg",
+      "not": "Telefon boyu (390 × 844), deliğin açılış görüntüsü. Kroki ve oyunun görüntüsü değişmedi (pah yalnız fizikte; yeni görüntü eskisiyle piksel piksel aynı)."
+    },
+    {
+      "bolum": "oyun",
       "grup": "Fener 9 · set duvarında titreme (11 Aralık; öneri)",
       "baslik": "Fener 9 · topun izi, önce ve sonra (kuşbakışı)",
       "tarih": "2026-12-11",

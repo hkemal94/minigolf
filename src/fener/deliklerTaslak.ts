@@ -1228,6 +1228,8 @@ export const DELIK_15 = {
   dosemeY: 18.2, // odanın döşemesi (kulenin dibinden; modelde kırmızı duvarın üstü)
   camKose: 1.75, // camın köşeleri (16 köşe, ilki 11,25°'de; modelden)
   camKalinlik: 0.1,
+  // DENEME · Fizikte camın köşelerindeki pah: köşeden her iki cama bu kadar (m). Görünüş değişmez (11 Aralık 2026; titreme).
+  camPah: 0.06,
   // Kolun göbeği: lambanın tam altında (krokide "lamba", 0,55 m), lambanın altından geçmeyecek kadar alçak (lamba 0,2 m yukarıda).
   gobek: 0.55,
   gobekYukseklik: 0.15,
@@ -1265,13 +1267,27 @@ function delik15(): TaslakDelik {
     // Kolun göbeği (minigolf parçası; lambanın altında).
     { kutu: silindir(0, 0, B.gobek, 0, B.gobekYukseklik, FIZIK.direkSekme, FIZIK.duvarSurtunme), gorunus: 'gizli' },
   ];
-  // Camlı duvar: 16 düz cam, iç yüzü camda (modelde çizili; fizikte görünmez duvar).
+  // Camlı duvar: 16 düz cam, iç yüzü camda (modelde çizili; fizikte görünmez duvar). Her köşede kısa bir pah (11 Aralık 2026): camlar
+  // köşede 22,5° döner; bu, kaymanın sığ değme sınırından (FIZIK.kaymaOrani, ≈ 14°) büyük olduğu için cam boyunca giden top her köşede
+  // yeniden sekiyordu (titreme ölçümünde 10 / 1584 atış; kısa yolu kapatan kenarın köşesinde art arda). Pah köşeyi iki 11,25°'lik
+  // dönüşe böler, top cam boyunca kayar. Köşeden her iki cama camPah kadar; köşe en çok ≈ 1 cm içeri alınır (modeldeki cam aynı).
   const n = 16;
-  const rd = (B.camKose * Math.cos(Math.PI / n) + B.camKalinlik / 2) / Math.cos(Math.PI / n);
+  const pah = B.camPah;
+  const kose = (i: number): Nokta => kutupta(11.25 + 22.5 * i, B.camKose);
+  const camParca = (a: Nokta, b: Nokta, aci: number) => {
+    // İç yüzü a → b çizgisinde: duvarın ekseni yarım kalınlık dışarıda (aci yönünde).
+    const ox = (Math.cos(derece(aci)) * B.camKalinlik) / 2;
+    const oz = (Math.sin(derece(aci)) * B.camKalinlik) / 2;
+    parcalar.push({ kutu: duvar([a[0] + ox, a[1] + oz], [b[0] + ox, b[1] + oz], -0.3, 2.4, B.camKalinlik, FENER_FIZIK.camSekme, FIZIK.duvarSurtunme), gorunus: 'gizli' });
+  };
+  const uzat = (a: Nokta, b: Nokta, m: number): Nokta => {
+    const boy = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    return [a[0] + ((b[0] - a[0]) * m) / boy, a[1] + ((b[1] - a[1]) * m) / boy];
+  };
   for (let i = 0; i < n; i++) {
-    const a = derece(11.25 + 22.5 * i);
-    const b = derece(11.25 + 22.5 * (i + 1));
-    parcalar.push({ kutu: duvar([rd * Math.cos(a), rd * Math.sin(a)], [rd * Math.cos(b), rd * Math.sin(b)], -0.3, 2.4, B.camKalinlik, FENER_FIZIK.camSekme, FIZIK.duvarSurtunme), gorunus: 'gizli' });
+    const [a, b, c] = [kose(i), kose(i + 1), kose(i + 2)];
+    camParca(uzat(a, b, pah), uzat(b, a, pah), 22.5 * (i + 1)); // cam
+    camParca(uzat(b, a, pah), uzat(b, c, pah), 11.25 + 22.5 * (i + 1)); // köşedeki pah
   }
   // Kısa yolu kapatan kiremit kenar: göbeğin içinden camın içine.
   parcalar.push(kenar(kutupta(B.kenarAci, B.gobek - 0.05), kutupta(B.kenarAci, B.camKose), 0));
