@@ -5,6 +5,16 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Fener 7: su kenarı sığ kıyı (12 Aralık 2026; öneri, `ajans/fener7-su-kiyi`)
+
+Kemal'in 9 Aralık kuralı ("su kenarı sığ kıyı, renk geçişi, dalga ve köpükle; küvet yok"). **Önce:** deniz tek renk, neredeyse opak, düz;
+7'nin kaya yatağı sudan dik bir kutu gibi çıkıyordu. **Oyunda:** kayanın dibinde su altında eğimli kaya sığlığı (yalnız görünüş); suyun rengi
+derinliğe göre (sığ açık ve saydam, derin koyu), yüzeyde hafif kıpırtı, kayaya ve kıyıya değdiği yerde titrek köpük, sığda kıyıya gelen ince
+çizgiler. "Hareketi azalt" açıkken su durur. Yeni yöntem (Minigolf'te başka su yoktu) `src/fener/kiyiSuyu.ts`; bütün Fener denizi bununla
+çizilir, sığlık bugün yalnız 7'de (sudan çıkan tek pist). Pist, köprü, kenar, delik, fizik, par aynı. Değerler DENEME. Görüntüler
+`docs/ekranlar/fener7-su-kiyi/`; bölüm görüntüsü yenilendi. **Denendi:** `npm run build` temiz; tarayıcıda telefon boyunda (390 × 844) açılış,
+üstten, yandan ve Fener genel görünüşü. **Denenmedi:** gerçek telefonda, kare hızı. **Kemal'den:** yok.
+
 ## Fener 15: cam köşesinde titreme bitti (11 Aralık 2026; öneri, `ajans/fener15-donen-kol`)
 
 Mühendislik taramasının son titreme işi; taramada "dönen kol" diye geçiyordu. **Neden titriyordu:** ölçümde titreyen 10 atışın 9'unda kol hiç

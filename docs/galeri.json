@@ -1218,6 +1218,24 @@
     },
     {
       "bolum": "fener",
+      "grup": "Fener 7 · su kenarı sığ kıyı (12 Aralık; öneri)",
+      "baslik": "Fener 7 · kroki ve oyun yan yana (üstten; önce, sonra)",
+      "tarih": "2026-12-12",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener7-su-kiyi/kroki-ve-oyun.jpg",
+      "not": "Telefon boyu (390 × 844), kuşbakışı, krokiyle aynı yön (kuzey yukarı). Önce: deniz tek renk, kaya yatak sudan dik kutu gibi çıkıyor. Sonra: kayanın dibinde sığlık, açıktan koyuya renk geçişi, kıyıda köpük. Pist, köprü, kenar, delik aynı. Değerler DENEME."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener 7 · su kenarı sığ kıyı (12 Aralık; öneri)",
+      "baslik": "Fener 7 · açılış ve yandan, önce / sonra",
+      "tarih": "2026-12-12",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener7-su-kiyi/su-kenari-once-sonra.jpg",
+      "not": "Telefon boyu (390 × 844). Önce: kayanın dik yanı suyun altında kutu gibi görünüyordu (küvet). Sonra: su altında eğimli kaya sığlığı, sığ su açık ve saydam, derin koyu; yüzeyde hafif kıpırtı."
+    },
+    {
+      "bolum": "fener",
       "grup": "Fener Turu planı: kalan 12 delik (8 Aralık; kuşbakışı kroki, öneri)",
       "baslik": "Fener Turu planı · Delik 9 (taslak)",
       "tarih": "2026-12-08",
@@ -2870,6 +2888,15 @@
       "durum": "taslak",
       "yol": "docs/galeri/eski/fener-7-kaya-dili/delik-07.svg",
       "not": "9 Aralık'ta kısa yol tahta köprüye çevrildi (Kemal: \"böyle bir toprak şekli yok\")."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Fener 7 · su düz ve tek renkliyken (12 Aralık öncesi)",
+      "baslik": "Fener 7 · açılış (eski)",
+      "tarih": "2026-12-09",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/fener-07-su-oncesi/fener-07-acilis.jpg",
+      "not": "Deniz tek renk ve neredeyse opak; kaya yatağın dik yanı suda kutu gibi. 12 Aralık'ta sığ kıyı, renk geçişi, dalga ve köpük geldi. (Ana daldaki bölüm görüntüsü sahne yüklenmeden alınmıştı; bu görüntü ana dalın kodundan yeniden alındı.)"
     },
     {
       "bolum": "eski",

@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncellendi": "2026-12-11",
+  "guncellendi": "2026-12-12",
   "turlar": [
     {
       "id": "stadyum",
@@ -285,7 +285,7 @@
           "deneme": true,
           "kroki": "docs/galeri/fener-plan/delik-07.svg",
           "oyunda": "docs/bolumler/fener-07.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-12"
         },
         {
           "no": 8,
