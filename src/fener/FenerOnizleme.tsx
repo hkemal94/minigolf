@@ -39,6 +39,8 @@ import { dokuDosyalari, dokulariHazirla, dokuluMalzeme, dunyaYerlesimi, modelDok
 import { DENEME, DUZLUKLER, PATIKA, SAHIL_YOLU, kiyidanUzaklik, yukseklik as araziYuksekligi, type Yuzey } from './arazi';
 // Ekranda görünen yükseklik yumuşak (geçişli zemin; Kemal 9 Aralık 2026: Fener'de her açılışta).
 import { gecisliAraziGeometrisi, gecisliAraziMalzemesi, gorunenYukseklik as yukseklik } from './zeminGecisi';
+import { kiyiSuyuMalzemesi, sigGeometrisi, suyuIlerlet } from './kiyiSuyu';
+import { hareketAzMi } from '../oyun/gorunum';
 import { FENER_DELIKLERI, TOPLAM_PAR, type FenerDeligi } from './delikler';
 import { OynaSahne, TaslakPistler, type OyunBilgisi } from './Oyna';
 import { DELIK_15, TASLAK_DELIKLER, taslakDelik, yerele } from './deliklerTaslak';
@@ -138,17 +140,35 @@ function Arazi() {
   );
 }
 
-// Deniz: y = 0'da düz yüzey; kıyıya yakın sığlık biraz açık.
+// Deniz: y = 0'da yüzey; renk derinlikten (sığ açık ve saydam, derin koyu), hafif kıpırtı, kıyıda köpük (src/fener/kiyiSuyu.ts; 12 Aralık 2026).
 function Deniz() {
   const D = DENEME;
+  const malzeme = useMemo(() => kiyiSuyuMalzemesi(DENIZ_RENGI), []);
+  useFrame((_, dt) => {
+    if (!hareketAzMi()) suyuIlerlet(malzeme, dt);
+  });
   return (
     <group>
-      <mesh rotation-x={-Math.PI / 2} position={[(D.xMin + D.xMax) / 2, 0, (D.zMin + D.zMax) / 2]} receiveShadow>
+      <mesh rotation-x={-Math.PI / 2} position={[(D.xMin + D.xMax) / 2, 0, (D.zMin + D.zMax) / 2]} material={malzeme}>
         <planeGeometry args={[D.xMax - D.xMin, D.zMax - D.zMin]} />
-        <meshStandardMaterial color={DENIZ_RENGI} roughness={0.55} metalness={0.05} transparent opacity={0.94} />
       </mesh>
     </group>
   );
+}
+
+// Sudan çıkan kaya pistin (7) çevresinde su altındaki eğimli kaya sığlığı (yalnız çizim; kiyiSuyu.ts). Rengi kaya, biraz kıyı şeridine çekili.
+function Siglik() {
+  const dokular = useDokular();
+  const geo = useMemo(() => {
+    const g = sigGeometrisi();
+    if (!g) return null;
+    const sonuc = dunyaYerlesimi(g, null, GORUNUS.dokuBoyu.kaya);
+    sonuc.computeVertexNormals();
+    return sonuc;
+  }, []);
+  const malzeme = useMemo(() => dokuluMalzeme(dokular, 'kaya', new Color(ARAZI_RENGI.kaya).lerp(new Color(ARAZI_RENGI.kuruOt), 0.3), 1), [dokular]);
+  if (!geo) return null;
+  return <mesh geometry={geo} material={malzeme} receiveShadow />;
 }
 
 // Arazinin üstüne yatırılmış şerit (Sahil Yolu, patika).
@@ -772,6 +792,7 @@ export function FenerSahnesi({ gorunus, sayac, oyna, yeniden, bildir, kontrolRef
           <FenerModeli kesit={oyna === 16 || oyna === 15} kesitUstu={oyna === 15 ? DENEME.fenerY + DELIK_15.dosemeY + 0.05 : undefined} />
           <Pistler />
           </group>
+          <Siglik />
         </DokuluSahne>
       </Suspense>
       <Deniz />
