@@ -1,18 +1,13 @@
 import { Suspense, createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {
-  BackSide,
   BoxGeometry,
   BufferGeometry,
   Color,
   CylinderGeometry,
-  DirectionalLight,
   DoubleSide,
   ExtrudeGeometry,
-  Float32BufferAttribute,
-  IcosahedronGeometry,
   InstancedMesh,
   LatheGeometry,
   Matrix4,
@@ -20,7 +15,6 @@ import {
   MeshStandardMaterial,
   Quaternion,
   Shape,
-  SphereGeometry,
   TextureLoader,
   Vector2,
   Vector3,
@@ -32,9 +26,11 @@ import { renk } from '../sahne/renkler';
 import { GORUNUS } from '../oyun/ayarlar';
 import { DENEME as OLCU } from '../maket/olculer';
 import { yay } from './plan';
-import { BITKI_RENGI, DENEME as GORUNUM_DENEMESI } from '../oyun/gorunumDenemesi';
+import { BITKI_RENGI } from '../oyun/gorunumDenemesi';
 import { dokuDosyalari, dokulariHazirla, dokuluMalzeme, dunyaYerlesimi, type DokuAdi, type Dokular } from '../oyun/dokular';
 import { Simge } from '../marka/Simge';
+import { GunGogu, GunIsigi, agacBicimi, birlestir } from '../sahne/GunIsigi';
+import { ETEK, HARPUSTA } from '../sahne/tarz';
 import { OynaSahne, type OyunBilgisi } from '../fener/Oyna';
 import { ARA_DUVAR, AVLU, BINA, BOLGELER, DELIK, ENGELLER, PIST, RENK, SUSLER, zeytinlik, type Nokta, type ZeminTuru } from './plan';
 import { ZEYTIN_DELIGI } from './delik';
@@ -139,41 +135,6 @@ function DelikBayragi() {
       </mesh>
     </group>
   );
-}
-
-// ---------- Birleştirme: aynı malzemeli parçalar tek çizim (telefonda akıcılık) ----------
-// Avlu, bina, eşya ve kenar yüzlerce küçük parçadan oluşur; her biri ayrı çizilirse telefonda yavaşlar. Aynı malzemeyi (ve aynı
-// gölge ayarını) paylaşan parçalar yerinde tek biçime birleştirilir; görünüş aynı kalır. Engelin arkasındaki topun şeffaflığı
-// piksel piksel çalıştığı için birleşik parçada da aynı çalışır (src/oyun/seffaflik.ts).
-function birlestir(parcalar: Mesh[]): Mesh[] {
-  const gruplar = new Map<Material, Map<boolean, BufferGeometry[]>>();
-  for (const o of parcalar) {
-    o.updateMatrix();
-    const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
-    g.applyMatrix4(o.matrix);
-    for (const ad of Object.keys(g.attributes)) if (ad !== 'position' && ad !== 'normal' && ad !== 'uv') g.deleteAttribute(ad);
-    if (!g.getAttribute('normal')) g.computeVertexNormals();
-    if (!g.getAttribute('uv')) g.setAttribute('uv', new Float32BufferAttribute(new Float32Array(g.getAttribute('position').count * 2), 2));
-    g.clearGroups();
-    o.geometry.dispose();
-    const malzeme = o.material as Material;
-    if (!gruplar.has(malzeme)) gruplar.set(malzeme, new Map());
-    const golgeye = gruplar.get(malzeme)!;
-    if (!golgeye.has(o.castShadow)) golgeye.set(o.castShadow, []);
-    golgeye.get(o.castShadow)!.push(g);
-  }
-  const sonuc: Mesh[] = [];
-  for (const [malzeme, golgeye] of gruplar)
-    for (const [at, liste] of golgeye) {
-      const birlesik = mergeGeometries(liste, false);
-      liste.forEach((g) => g.dispose());
-      if (!birlesik) continue;
-      const m = new Mesh(birlesik, malzeme);
-      m.castShadow = at;
-      m.receiveShadow = true;
-      sonuc.push(m);
-    }
-  return sonuc;
 }
 
 function Parcalar({ parcalar }: { parcalar: Mesh[] }) {
@@ -332,8 +293,7 @@ function Esyalar() {
 // Kemal (14 Aralık 2026): tur kooperatifin fabrikasında (Çiftlik; 1950, modern ve küçük, faaliyette), duvarlar sağlam ve
 // bakımlı. Duvarlar sıvalı ve badanalı, dipte taş etek, üstte taş harpusta; arka duvar fabrika binasının cephesi (kiremit çatı,
 // yeşil doğramalı kapı ve pencereler). Künyede binanın biçimi yok: yalnız görünüş, kanon değil. Tabela, yazı, logo yok. DENEME.
-const ETEK = 0.45; // duvar dibindeki taş eteğin boyu (m; DENEME)
-const HARPUSTA = { boy: 0.1, tasma: 0.05 } as const;
+// Taş eteğin ve harpustanın ölçüsü ortak tarzdan (src/sahne/tarz.ts → ETEK, HARPUSTA; Fener'in taş setleri de aynı).
 
 function Avlu() {
   const dokular = useDokular();
@@ -541,30 +501,7 @@ function Avlu() {
 }
 
 // ---------- Zeytinlik: duvara yakın zeytinler ve çevredeki sıra sıra ağaçlar ----------
-// Zeytin ağacı: eğri gövde (iki parça) ve birkaç köşeli taç öbeği (low-poly; Fener'deki zeytinin renkleri). Bütün ağaçlar tek
-// ağaç biçiminin kopyası (gövde ve taç ikişer çizim; telefonda akıcı), her biri kendi yerinde, boyunda ve yönünde.
-function agacBicimi(): { govde: BufferGeometry; tac: BufferGeometry } {
-  const parca = (g: BufferGeometry, x: number, y: number, z: number, rx: number, ry: number, rz: number, s: [number, number, number] = [1, 1, 1]) => {
-    const o = new Mesh(g);
-    o.position.set(x, y, z);
-    o.rotation.set(rx, ry, rz);
-    o.scale.set(...s);
-    o.updateMatrix();
-    const k = (g.index ? g.toNonIndexed() : g.clone()).applyMatrix4(o.matrix);
-    g.dispose();
-    for (const ad of Object.keys(k.attributes)) if (ad !== 'position' && ad !== 'normal') k.deleteAttribute(ad);
-    return k;
-  };
-  const govde = mergeGeometries([parca(new CylinderGeometry(0.16, 0.24, 1.3, 7), 0, 0.6, 0, 0.22, 0, 0), parca(new CylinderGeometry(0.1, 0.15, 1.1, 6), 0.2, 1.55, 0.2, -0.22, 0, 0.2)])!;
-  const taclar: BufferGeometry[] = [];
-  for (let k = 0; k < 4; k++) {
-    const a = k * 1.6;
-    const o = 0.75 + ((k * 7) % 4) * 0.12;
-    taclar.push(parca(new IcosahedronGeometry(1, 0), Math.cos(a) * 0.7, 2.25 + (k % 2) * 0.35, Math.sin(a) * 0.7, 0, a, 0, [o, o * 0.62, o]));
-  }
-  return { govde, tac: mergeGeometries(taclar)! };
-}
-
+// Zeytin ağacı: ortak biçim (src/sahne/GunIsigi.tsx → agacBicimi; Fener'in zeytinleri de bu). Bütün ağaçlar tek biçimin kopyası.
 function Zeytinler() {
   const { govdeler, taclar } = useMemo(() => {
     const govdeM = new MeshStandardMaterial({ color: BITKI_RENGI.govde, flatShading: true, roughness: 1 });
@@ -604,88 +541,9 @@ function Zeytinler() {
 }
 
 // ---------- Gök, ışık, kamera ----------
-// Gök: ufukta sıcak krem, tepede açık mavi (sabah; Antigravity görsellerindeki yumuşak sabah ışığı). DENEME.
-function Gok() {
-  const geo = useMemo(() => {
-    const g = new SphereGeometry(300, 24, 12);
-    const p = g.getAttribute('position');
-    const ufuk = new Color(renk.krem);
-    const tepe = new Color('#AFC8D8');
-    const renkler: number[] = [];
-    for (let i = 0; i < p.count; i++) {
-      const t = Math.min(1, Math.max(0, p.getY(i) / 300));
-      const c = ufuk.clone().lerp(tepe, Math.pow(t, 0.6));
-      renkler.push(c.r, c.g, c.b);
-    }
-    g.setAttribute('color', new Float32BufferAttribute(renkler, 3));
-    return g;
-  }, []);
-  return (
-    <mesh geometry={geo} renderOrder={-1}>
-      <meshBasicMaterial vertexColors side={BackSide} depthWrite={false} fog={false} />
-    </mesh>
-  );
-}
-
-// Işık: Stadyum'un gün ışığıyla aynı değerler (GORUNUS: güneşin yönü, rengi, gücü; gökten ve yerden dolgu; gölge dokusu ve
-// yumuşaklığı) (cila, 14 Aralık 2026: ışık ve gölge Stadyum ve Fener'le tutarlı). Gölge kutusu avluyu ve binayı kaplar.
-// Telefonda akıcılık: kare hızı art arda iki ölçümde GORUNUS.golgeKapatFps'in altındaysa gölgeler kapanır (o açılış için; Stadyum
-// gibi). ?kalite=yuksek ya da deneme kancası (?bot) açıkken ölçülmez, ?kalite=dusuk gölgesiz açar. Değerler DENEME.
-const ISIK_ADRES = new URLSearchParams(window.location.search);
-const ISIK_KALITE = ISIK_ADRES.get('kalite');
-const ISIK_HEDEF = new Vector3(2, 0, -4.6);
-function Isik() {
-  const { scene } = useThree();
-  const isik = useMemo(() => {
-    const i = new DirectionalLight(GORUNUS.gunesRenk, GORUNUS.gunesGuc);
-    const [gx, gy, gz] = GORUNUS.gunesYon;
-    const uz = 22 / Math.hypot(gx, gy, gz);
-    i.position.set(ISIK_HEDEF.x + gx * uz, ISIK_HEDEF.y + gy * uz, ISIK_HEDEF.z + gz * uz);
-    i.target.position.copy(ISIK_HEDEF);
-    i.castShadow = ISIK_KALITE !== 'dusuk';
-    i.shadow.mapSize.set(GORUNUS.golgeBoyu, GORUNUS.golgeBoyu);
-    const s = i.shadow.camera;
-    s.left = -12;
-    s.right = 12;
-    s.top = 12;
-    s.bottom = -12;
-    s.near = 6;
-    s.far = 40;
-    i.shadow.bias = -0.0003;
-    i.shadow.normalBias = 0.02;
-    i.shadow.radius = GORUNUM_DENEMESI.yeni ? GORUNUM_DENEMESI.golgeYumusaklik : 1;
-    return i;
-  }, []);
-  useLayoutEffect(() => {
-    scene.add(isik, isik.target);
-    return () => {
-      scene.remove(isik, isik.target);
-      isik.dispose();
-    };
-  }, [scene, isik]);
-  const olcum = useRef({ sure: 0, kare: 0, bekleme: GORUNUS.olcumBekleme as number, dusuk: 0, bitti: ISIK_KALITE !== null || ISIK_ADRES.has('bot') });
-  useFrame((_, gecen) => {
-    const o = olcum.current;
-    if (o.bitti) return;
-    if (o.bekleme > 0) {
-      o.bekleme -= gecen;
-      return;
-    }
-    o.sure += gecen;
-    o.kare += 1;
-    if (o.sure < GORUNUS.olcumSuresi) return;
-    o.dusuk = o.kare / o.sure < GORUNUS.golgeKapatFps ? o.dusuk + 1 : 0;
-    o.sure = 0;
-    o.kare = 0;
-    if (o.dusuk >= 2) {
-      o.bitti = true;
-      isik.castShadow = false;
-      isik.shadow.map?.dispose();
-      isik.shadow.map = null;
-    }
-  });
-  return <hemisphereLight args={[GORUNUS.gokRenk, GORUNUS.yerRenk, GORUNUS.dolguGuc]} />;
-}
+// Gök ve ışık ortak tarzdan (src/sahne/GunIsigi.tsx; 14 Aralık 2026'dan beri Fener de aynısını kullanır). Gök: ufukta krem, tepede
+// açık mavi. Işık: Stadyum'un gün ışığıyla aynı değerler; gölge kutusu avluyu ve binayı kaplar; kare hızı düşükse gölgeler kapanır.
+const ISIK_HEDEF = [2, 0, -4.6] as const;
 
 function Kontrol({ kontrolRef }: { kontrolRef: { current: OrbitControls | null } }) {
   const { camera, gl } = useThree();
@@ -722,8 +580,8 @@ export function ZeytinyagiSahnesi({ yeniden, bildir, kontrolRef, topaDon }: { ye
     <Canvas shadows dpr={[1, 2]} camera={{ fov: 40, near: 0.1, far: 800, position: d.kamera }} gl={{ preserveDrawingBuffer: true, antialias: true }}>
       <color attach="background" args={[renk.krem]} />
       <fog attach="fog" args={[renk.krem, 40, 120]} />
-      <Gok />
-      <Isik />
+      <GunGogu />
+      <GunIsigi hedef={ISIK_HEDEF} kutu={12} uzaklik={22} yakin={6} uzak={40} />
       <Suspense fallback={null}>
         <DokuluSahne>
           <group ref={engelRef}>

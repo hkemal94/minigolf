@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" font-family="Poppins, sans-serif">
+  <!-- Fener Turu planı · Delik 4 (taslak). Kuşbakışı kroki; ölçü, eğim, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Tasarımcısı, 08-12-2026. -->
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E1C4F"/></marker>
+    <pattern id="ot" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#D8C27C"/><line x1="0" y1="0" x2="0" y2="10" stroke="#B59A4A" stroke-width="3"/></pattern>
+  </defs>
+  <rect width="600" height="900" fill="#FAF8F5"/>
+  <text x="30" y="58" font-size="34" font-weight="600" fill="#0E1C4F">Delik 4</text>
+  <text x="570" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
+
+  <!-- zeytinlerin taçları (yalnız görünüş, engel değil) -->
+  <circle cx="283" cy="600" r="46" fill="#5E7F4A" opacity="0.15"/>
+  <circle cx="320" cy="490" r="46" fill="#5E7F4A" opacity="0.15"/>
+
+  <!-- yeşil: uzun iniş, üstte sağa kıvrım -->
+  <path d="M269,790 L331,790 L331,462 L458,158 L400,134 L269,438 Z" fill="#9CBF86" stroke="#F26B6F" stroke-width="4" stroke-linejoin="round"/>
+  <!-- kuru ot: kıvrımın dış kenarı -->
+  <path d="M269,438 L339,275 L354,281 L284,444 Z" fill="url(#ot)"/>
+  <text x="250" y="330" text-anchor="end" font-size="14" fill="#0E1C4F">kuru ot</text>
+
+  <!-- zeytin gövdeleri (engel) -->
+  <circle cx="283" cy="600" r="13" fill="#0E1C4F"/>
+  <circle cx="320" cy="490" r="13" fill="#0E1C4F"/>
+  <text x="225" y="604" text-anchor="end" font-size="14" fill="#0E1C4F">zeytin</text>
+
+  <!-- eğim (ok yokuş aşağı) -->
+  <line x1="318" y1="740" x2="318" y2="650" stroke="#0E1C4F" stroke-width="1.6" marker-end="url(#ok)"/>
+  <text x="345" y="700" font-size="14" fill="#0E1C4F">eğim</text>
+  <line x1="352" y1="352" x2="384" y2="278" stroke="#0E1C4F" stroke-width="1.6" marker-end="url(#ok)"/>
+  <text x="410" y="330" font-size="14" fill="#0E1C4F">eğim</text>
+
+  <path d="M300,755 L300,640 L302,540 L300,455 L410,195" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+
+  <circle cx="300" cy="755" r="15" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/>
+  <text x="300" y="760" text-anchor="middle" font-size="15" font-weight="600" fill="#0E1C4F">B</text>
+
+  <circle cx="410" cy="195" r="9" fill="#0E1C4F"/>
+  <line x1="410" y1="195" x2="410" y2="149" stroke="#0E1C4F" stroke-width="2.5"/>
+  <path d="M410,149 L436,157 L410,165 Z" fill="#F26B6F"/>
+
+  <text x="40" y="822" font-size="13" fill="#0E1C4F" opacity="0.7">zemin: toprak · ok yokuş aşağıyı gösterir</text>
+  <line x1="40" y1="850" x2="90" y2="850" stroke="#0E1C4F" stroke-width="4"/>
+  <text x="40" y="875" font-size="14" fill="#0E1C4F">1 m</text>
+  <circle cx="540" cy="830" r="36" fill="none" stroke="#0E1C4F" stroke-opacity="0.25"/>
+  <line x1="519.7" y1="813.8" x2="560.3" y2="846.3" stroke="#0E1C4F" stroke-width="2" marker-end="url(#ok)"/>
+  <text x="574" y="862" text-anchor="middle" font-size="13" font-weight="600" fill="#0E1C4F">K</text>
+</svg>

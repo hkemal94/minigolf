@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" font-family="Poppins, sans-serif">
+  <!-- Fener Turu planı · Delik 16 (taslak). Fenerin içi: dönen merdiven (iniş). Kuşbakışı kroki, oyundaki taslağın ölçülerinden (src/fener/deliklerTaslak.ts); ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 09-12-2026. -->
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E1C4F"/></marker>
+  </defs>
+  <rect width="600" height="900" fill="#FAF8F5"/>
+  <text x="30" y="58" font-size="34" font-weight="600" fill="#0E1C4F">Delik 16</text>
+  <text x="570" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
+
+  <!-- yeşil: merdivenin basamakları ve iki sahanlık (kuşbakışı üst üste) -->
+  <path d="M105.3,470 a194.7,194.7 0 1,0 389.5,0 a194.7,194.7 0 1,0 -389.5,0 M271.5,470 a28.5,28.5 0 1,0 57,0 a28.5,28.5 0 1,0 -57,0" fill="#9CBF86" fill-rule="evenodd"/>
+  <!-- basamakların alnı (12°de bir) -->
+  <g stroke="#0E1C4F" stroke-width="1" opacity="0.35">
+    <line x1="285.8" y1="494.7" x2="202.6" y2="638.7"/>
+    <line x1="280.9" y1="491.2" x2="169.7" y2="614.7"/>
+    <line x1="276.9" y1="486.8" x2="142.4" y2="584.5"/>
+    <line x1="274" y1="481.6" x2="122.1" y2="549.2"/>
+    <line x1="272.1" y1="475.9" x2="109.5" y2="510.5"/>
+    <line x1="271.5" y1="470" x2="105.3" y2="470"/>
+    <line x1="272.1" y1="464.1" x2="109.5" y2="429.5"/>
+    <line x1="274" y1="458.4" x2="122.1" y2="390.8"/>
+    <line x1="276.9" y1="453.2" x2="142.4" y2="355.5"/>
+    <line x1="280.9" y1="448.8" x2="169.7" y2="325.3"/>
+    <line x1="285.8" y1="445.3" x2="202.6" y2="301.3"/>
+    <line x1="291.2" y1="442.9" x2="239.8" y2="284.8"/>
+    <line x1="297" y1="441.7" x2="279.6" y2="276.3"/>
+    <line x1="303" y1="441.7" x2="320.4" y2="276.3"/>
+    <line x1="308.8" y1="442.9" x2="360.2" y2="284.8"/>
+    <line x1="314.2" y1="445.3" x2="397.4" y2="301.3"/>
+    <line x1="319.1" y1="448.8" x2="430.3" y2="325.3"/>
+    <line x1="323.1" y1="453.2" x2="457.6" y2="355.5"/>
+    <line x1="326" y1="458.4" x2="477.9" y2="390.8"/>
+    <line x1="327.9" y1="464.1" x2="490.5" y2="429.5"/>
+    <line x1="328.5" y1="470" x2="494.8" y2="470"/>
+    <line x1="327.9" y1="475.9" x2="490.5" y2="510.5"/>
+    <line x1="326" y1="481.6" x2="477.9" y2="549.2"/>
+    <line x1="323.1" y1="486.8" x2="457.6" y2="584.5"/>
+    <line x1="319.1" y1="491.2" x2="430.3" y2="614.7"/>
+    <line x1="314.2" y1="494.7" x2="397.4" y2="638.7"/>
+    <line x1="308.8" y1="497.1" x2="360.2" y2="655.2"/>
+    <line x1="303" y1="498.3" x2="320.4" y2="663.7"/>
+    <line x1="297" y1="498.3" x2="279.6" y2="663.7"/>
+    <line x1="291.2" y1="497.1" x2="239.8" y2="655.2"/>
+  </g>
+  <!-- üst sahanlık (başlangıç) ve alt sahanlık (kapının eşiği hizası, delik) -->
+  <path d="M449.2,595.2 A194.7,194.7 0 0 1 202.6,638.7 L285.8,494.7 A28.5,28.5 0 0 0 321.8,488.3 Z" fill="#F3EFE8" opacity="0.55"/>
+  <path d="M397.4,301.3 A194.7,194.7 0 0 1 449.2,595.2 L321.8,488.3 A28.5,28.5 0 0 0 314.2,445.3 Z" fill="#E8DFCF" opacity="0.7"/>
+  <text x="294.9" y="617.2" text-anchor="middle" font-size="13" fill="#0E1C4F">üst sahanlık</text>
+  <text x="409.4" y="371.5" text-anchor="middle" font-size="13" fill="#0E1C4F">alt sahanlık</text>
+  <!-- kenar: üst sahanlığın arkası ve alt sahanlığın sonu (aynı açıda, iki katta) -->
+  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round">
+    <line x1="321.8" y1="488.3" x2="449.2" y2="595.2"/>
+  </g>
+  <!-- kulenin duvarı ve ortadaki taş direk -->
+  <circle cx="300" cy="470" r="199.7" fill="none" stroke="#0E1C4F" stroke-width="9"/>
+  <circle cx="300" cy="470" r="28.5" fill="#0E1C4F"/>
+  <path d="M497,438.8 A199.7,199.7 0 0 1 497,501.2" fill="none" stroke="#FAF8F5" stroke-width="11"/>
+  <text x="525.1" y="475" font-size="14" fill="#0E1C4F">kapı</text>
+  <text x="300" y="257.2" text-anchor="middle" font-size="14" fill="#0E1C4F">kulenin duvarı</text>
+
+  <path d="M350.2,577.6 L340.6,585 L330.1,591.5 L318.7,597.1 L306.5,601.5 L293.6,604.7 L280.2,606.7 L266.3,607.3 L252.1,606.4 L237.8,604.1 L224.3,599 L212.4,590.7 L201.5,581.4 L191.5,571 L182.6,559.8 L174.9,547.8 L168.3,535.2 L163,522 L159.1,508.4 L156.5,494.6 L155.2,480.5 L155.3,466.5 L156.7,452.6 L159.5,439 L163.6,425.7 L168.9,412.9 L175.4,400.7 L183,389.2 L191.7,378.6 L201.3,368.9 L211.8,360.2 L223.1,352.5 L235,346 L247.4,340.7 L260.3,336.7 L273.4,333.9 L286.8,332.4 L300.1,332.2 L313.4,333.3 L326.4,335.7 L339.1,339.3 L351.4,344 L363.1,350 L374.2,357 L384.5,365 L393.9,374 L402.4,383.8 L409.9,394.3 L416.3,405.5 L421.6,417.2 L425.7,429.4 L428.6,441.8 L430.3,454.4 L430.8,467.1 L430,479.7 L428.1,492.1 L424.9,504.2 L420.6,516 L415.2,527.2 L408.8,537.9 L401.4,547.8 L393.1,556.9 L384,565.2 L374.1,572.5 L363.7,578.8 L352.7,584 L341.3,588.2 L329.6,591.2 L317.7,593 L305.7,593.7 L293.7,593.3 L281.9,591.6 L270.4,588.9 L259.2,585.1 L248.4,580.2 L238.2,574.3 L228.7,567.5 L219.9,559.9 L211.9,551.4 L204.8,542.3 L198.7,532.5 L193.5,522.2 L189.3,511.6 L186.3,500.6 L184.3,489.4 L183.4,478.1 L183.6,466.8 L184.9,455.6 L187.2,444.7 L190.6,434 L195,423.8 L200.3,414.1 L206.6,405 L213.6,396.5 L221.4,388.8 L229.9,382 L238.9,376 L248.5,370.9 L258.5,366.8 L268.8,363.7 L279.3,361.6 L289.9,360.5 L300.5,360.5 L311,361.5 L321.3,363.5 L331.4,366.5 L341.1,370.4 L350.3,375.2 L359,380.9 L367,387.3 L374.4,394.5 L382.1,401.4 L389.8,408.7 L396.9,416.7 L403.3,425.6 L408.9,435.2 L413.5,445.5 L417.2,456.4 L419.8,467.7 L421.3,479.5 L421.6,491.4" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+
+  <circle cx="350.2" cy="577.6" r="15" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/>
+  <text x="350.2" y="582.6" text-anchor="middle" font-size="15" font-weight="600" fill="#0E1C4F">B</text>
+
+  <circle cx="421.6" cy="491.4" r="9" fill="#0E1C4F"/>
+  <line x1="421.6" y1="491.4" x2="421.6" y2="445.4" stroke="#0E1C4F" stroke-width="2.5"/>
+  <path d="M421.6,445.4 L447.6,453.4 L421.6,461.4 Z" fill="#F26B6F"/>
+
+  <text x="40" y="836" font-size="13" fill="#0E1C4F" opacity="0.7">zemin: taş · basamaklar iner, top kendiliğinden döner</text>
+  <line x1="40" y1="850" x2="135" y2="850" stroke="#0E1C4F" stroke-width="4"/>
+  <text x="40" y="875" font-size="14" fill="#0E1C4F">1 m</text>
+  <circle cx="540" cy="830" r="36" fill="none" stroke="#0E1C4F" stroke-opacity="0.25"/>
+  <line x1="540" y1="855" x2="540" y2="805" stroke="#0E1C4F" stroke-width="2" marker-end="url(#ok)"/>
+  <text x="540" y="791" text-anchor="middle" font-size="13" font-weight="600" fill="#0E1C4F">K</text>
+</svg>

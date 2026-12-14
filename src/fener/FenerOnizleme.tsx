@@ -16,7 +16,7 @@ import {
   DoubleSide,
   TextureLoader,
   Color,
-  CylinderGeometry,
+  BoxGeometry,
   DirectionalLight,
   DodecahedronGeometry,
   Float32BufferAttribute,
@@ -34,8 +34,8 @@ import {
 import { m, type MetinAnahtari } from '../metinler';
 import { renk } from '../sahne/renkler';
 import { GORUNUS } from '../oyun/ayarlar';
-import { BITKI_RENGI, DENEME as GD, sahneRengi, yuvarlakNormal } from '../oyun/gorunumDenemesi';
-import { dokuDosyalari, dokulariHazirla, dokuluMalzeme, dunyaYerlesimi, modelDokusu, modelMalzemesi, modelYerlesimi, type DokuAdi, type Dokular } from '../oyun/dokular';
+import { DENEME as GD, sahneRengi, yuvarlakNormal } from '../oyun/gorunumDenemesi';
+import { dokuDosyalari, dokulariHazirla, dokuluMalzeme, dunyaYerlesimi, modelDokusu, modelYerlesimi, type DokuAdi, type Dokular } from '../oyun/dokular';
 import { DENEME, DUZLUKLER, PATIKA, SAHIL_YOLU, kiyidanUzaklik, yukseklik as araziYuksekligi, type Yuzey } from './arazi';
 // Ekranda görünen yükseklik yumuşak (geçişli zemin; Kemal 9 Aralık 2026: Fener'de her açılışta).
 import { gecisliAraziGeometrisi, gecisliAraziMalzemesi, gorunenYukseklik as yukseklik } from './zeminGecisi';
@@ -43,7 +43,10 @@ import { kiyiSuyuMalzemesi, sigGeometrisi, suyuIlerlet } from './kiyiSuyu';
 import { hareketAzMi } from '../oyun/gorunum';
 import { FENER_DELIKLERI, TOPLAM_PAR, type FenerDeligi } from './delikler';
 import { OynaSahne, TaslakPistler, type OyunBilgisi } from './Oyna';
-import { DELIK_15, TASLAK_DELIKLER, taslakDelik, yerele } from './deliklerTaslak';
+import { DELIK_15, TASLAK_DELIKLER, dunyaya, taslakDelik, yerele } from './deliklerTaslak';
+import { ARAZI_RENGI as FENER_ARAZI, MODEL_RENGI } from './renkler';
+import { GunGogu, GunIsigi, agacBicimi, birlestir } from '../sahne/GunIsigi';
+import { ETEK, HARPUSTA, TARZ } from '../sahne/tarz';
 import './fener.css';
 
 // ?fenerOnizleme=1 · Fener turu için burun arazisinin ilk hâli (öneri; Kemal görecek). Oynanabilir delik yok: 18 deliğin yeri
@@ -51,19 +54,24 @@ import './fener.css';
 
 const FENER_MODELI = `${import.meta.env.BASE_URL}modeller/deniz-feneri.glb`;
 
-// Arazinin renkleri (low-poly, düz renk). Marka renkleri: deniz lacivertin açık tonu, gökyüzü krem, işaretler kiremit.
-// ?palet=1|2|3: alternatif renkler (src/oyun/gorunumDenemesi.ts); yoksa bugünkü.
+// Arazinin renkleri: Zeytinyağı fabrikasının tarzı (14 Aralık 2026, Kemal: "ışığıyla, renkleriyle, tarzıyla"); src/fener/renkler.ts.
+// Eski akşam renkleri ve ?palet=1|2|3 denemesi Fener'de kalktı (gök ve ışık ?aksam=1 ile eski hâlinde görünür).
 const ARAZI_RENGI: Record<Yuzey, string> = {
-  kuruOt: sahneRengi('kuruOt', '#C8B07A'),
-  toprak: sahneRengi('toprak', '#A98B63'),
-  maki: sahneRengi('maki', '#66713F'),
-  kaya: sahneRengi('kaya', '#8E857A'),
+  kuruOt: FENER_ARAZI.kuruOt,
+  toprak: FENER_ARAZI.toprak,
+  maki: FENER_ARAZI.maki,
+  kaya: FENER_ARAZI.kaya,
 };
-const YOL_RENGI = '#B7AE9E';
-// Deniz: lacivertin açık tonu, kremle biraz açılmış.
-const DENIZ_RENGI = GD.palet ? new Color(sahneRengi('deniz', '')) : new Color(renk.lacivertAcik).lerp(new Color(renk.krem), 0.1);
-const PATIKA_RENGI = '#9A7C56';
-const ETEK_RENGI = '#B49C7C';
+const YOL_RENGI = FENER_ARAZI.sahilYolu;
+// Deniz: gün ışığında Ege mavisi; kıyıda açık ve saydam (kiyiSuyu.ts derinliğe göre açar).
+const DENIZ_RENGI = new Color(FENER_ARAZI.deniz);
+const PATIKA_RENGI = FENER_ARAZI.patika;
+const ETEK_RENGI = FENER_ARAZI.etek;
+// Akşam görünüşü (6 Aralık kararı: tur akşam geçer) yalnız adresle: ?aksam=1. 14 Aralık'tan beri Fener gün ışığında (Kemal'in
+// isteği: Zeytinyağı'nın ışığı); iki karar arasındaki soru tasarım belgesinin 7. bölümünde.
+// Önizlemede delik numaraları gizli (yalnız ekran görüntüsü için: &isaretsiz).
+const ISARETSIZ = new URLSearchParams(window.location.search).has('isaretsiz');
+const AKSAM = new URLSearchParams(window.location.search).get('aksam') === '1';
 const ETEK_DERINLIK = 14;
 // Kameranın yerden (ya da deniz yüzeyinden) en az yüksekliği (m); DENEME.
 const KAMERA_YERDEN = 1.5;
@@ -227,12 +235,12 @@ const pistAlanlari = TASLAK_DELIKLER.filter((d) => !d.icMekan).map((d) => {
   const k = d.dunya.kutular;
   return { d, x0: Math.min(...k.map((b) => b.cx - b.kap)), x1: Math.max(...k.map((b) => b.cx + b.kap)), z0: Math.min(...k.map((b) => b.cz - b.kap)), z1: Math.max(...k.map((b) => b.cz + b.kap)) };
 });
-function bosMu(x: number, z: number, pay: number): boolean {
+function bosMu(x: number, z: number, pay: number, pistPay = 2): boolean {
   if (Math.hypot(x, z) < 20) return false; // fenerin avlusu ve çevresi
   for (const [px, pz] of delikNoktalari) if (Math.hypot(x - px, z - pz) < pay) return false;
   for (const a of pistAlanlari) {
     const [lx, lz] = yerele(a.d, x, z);
-    if (lx > a.x0 - 2 && lx < a.x1 + 2 && lz > a.z0 - 2 && lz < a.z1 + 2) return false;
+    if (lx > a.x0 - pistPay && lx < a.x1 + pistPay && lz > a.z0 - pistPay && lz < a.z1 + pistPay) return false;
   }
   for (let i = 0; i < yolNoktalari.length - 1; i++) {
     const [ax, az] = yolNoktalari[i];
@@ -273,7 +281,8 @@ function dagit(sayi: number, tohum: number, uygun: (x: number, z: number, y: num
 }
 const egimi = (x: number, z: number) => Math.hypot(araziYuksekligi(x + 1.5, z) - araziYuksekligi(x - 1.5, z), araziYuksekligi(x, z + 1.5) - araziYuksekligi(x, z - 1.5)) / 3;
 
-function Ornekler({ ornekler, geo, malzeme, yukari = 0, yassi = 1, golge = true }: { ornekler: Ornek[]; geo: BufferGeometry; malzeme: Material; yukari?: number; yassi?: number; golge?: boolean }) {
+// dik: nesne eğilmez (zeytin ağaçları; bakımlı zeytinlik, 14 Aralık 2026).
+function Ornekler({ ornekler, geo, malzeme, yukari = 0, yassi = 1, golge = true, dik = false }: { ornekler: Ornek[]; geo: BufferGeometry; malzeme: Material; yukari?: number; yassi?: number; golge?: boolean; dik?: boolean }) {
   const ref = useRef<InstancedMesh>(null);
   useLayoutEffect(() => {
     const im = ref.current;
@@ -282,7 +291,7 @@ function Ornekler({ ornekler, geo, malzeme, yukari = 0, yassi = 1, golge = true 
     const e = new Object3D();
     ornekler.forEach((o, i) => {
       e.position.set(o.x, o.y + yukari * o.olcek, o.z);
-      e.rotation.set((o.bas ?? 0) * 0.4, o.aci, 0);
+      e.rotation.set(dik ? 0 : (o.bas ?? 0) * 0.4, o.aci, 0);
       e.scale.set(o.olcek, o.olcek * yassi, o.olcek);
       e.updateMatrix();
       mtx.copy(e.matrix);
@@ -290,44 +299,61 @@ function Ornekler({ ornekler, geo, malzeme, yukari = 0, yassi = 1, golge = true 
     });
     im.instanceMatrix.needsUpdate = true;
     im.computeBoundingSphere();
-  }, [ornekler, yukari, yassi]);
+  }, [ornekler, yukari, yassi, dik]);
   return <instancedMesh ref={ref} args={[geo, malzeme, ornekler.length]} castShadow={golge} receiveShadow />;
 }
 
-// Taş setlerin kuru taş duvarı: setin yamaç aşağı (denize bakan) kenarında alçak duvar (viki çiziminden; künyede yok).
+// Taş setlerin duvarı: setin yamaç aşağı (denize bakan) kenarında alçak duvar (viki çiziminden; künyede yok). 14 Aralık 2026 (ortak
+// tarz; Kemal'in onayladığı Antigravity Fener görselleri): eskiden tek tek dizilmiş kaba taş bloklardı; şimdi sağlam, bakımlı, kesintisiz
+// alçak duvar: dipte taş etek, gövde badanalı sıva, üstte düz taş harpusta (Zeytinyağı fabrikasının duvar diliyle aynı). Yeri, yayı,
+// boyu aynı. Bütün setler üç çizim (taş, sıva, harpusta).
 function TasSetDuvarlari() {
   const dokular = useDokular();
-  const malzeme = useMemo(() => dokuluMalzeme(dokular, 'tas', new Color('#A4977F'), 0.95), [dokular]);
-  const ornekler = useMemo(() => {
-    const sonuc: { x: number; y: number; z: number; aci: number }[] = [];
+  const parcalar = useMemo(() => {
+    const tasM = dokuluMalzeme(dokular, 'tas', new Color(FENER_ARAZI.tasSet), 0.95);
+    const sivaM = dokuluMalzeme(dokular, 'beton', new Color(TARZ.siva), 0.95, 0.25);
+    const harpustaM = dokuluMalzeme(dokular, 'tas', new Color(TARZ.tasEtek).multiplyScalar(1.04), 0.95);
+    const sonuc: Mesh[] = [];
+    const BOY = 1.05; // görünen boy (eskiden 1,4 m'lik blok 0,35 m gömülüydü: üstü aynı yükseklikte)
+    const KAL = 0.6;
     for (const s of DUZLUKLER.slice(0, 2)) {
       const y = yukseklik(s.x, s.z);
       const r = s.r + 0.6;
-      for (let a = 100; a <= 260; a += 6) {
+      const adim = 6;
+      for (let a = 100; a <= 260; a += adim) {
         const ra = (a * Math.PI) / 180;
-        sonuc.push({ x: s.x + r * Math.cos(ra), y, z: s.z + r * Math.sin(ra), aci: -ra });
+        const uzunluk = r * ((adim * Math.PI) / 180) + 0.08; // komşusuyla hafif bindirme: aralık görünmesin
+        // Taş etek: gömülü 0,7 m ve görünen ETEK; biraz taşkın.
+        const etek = new Mesh(new BoxGeometry(KAL + 0.05, ETEK + 0.7, uzunluk), tasM);
+        etek.position.set(s.x + r * Math.cos(ra), y + (ETEK - 0.7) / 2, s.z + r * Math.sin(ra));
+        etek.rotation.y = -ra;
+        etek.castShadow = true;
+        sonuc.push(etek);
+        const govde = new Mesh(new BoxGeometry(KAL, BOY - ETEK, uzunluk), sivaM);
+        govde.position.set(s.x + r * Math.cos(ra), y + (BOY + ETEK) / 2, s.z + r * Math.sin(ra));
+        govde.rotation.y = -ra;
+        govde.castShadow = true;
+        sonuc.push(govde);
+        const ust = new Mesh(new BoxGeometry(KAL + 2 * HARPUSTA.tasma, HARPUSTA.boy, uzunluk), harpustaM);
+        ust.position.set(s.x + r * Math.cos(ra), y + BOY + HARPUSTA.boy / 2, s.z + r * Math.sin(ra));
+        ust.rotation.y = -ra;
+        ust.castShadow = true;
+        sonuc.push(ust);
       }
     }
-    return sonuc;
-  }, []);
-  const ref = useRef<InstancedMesh>(null);
-  useLayoutEffect(() => {
-    const im = ref.current;
-    if (!im) return;
-    const e = new Object3D();
-    ornekler.forEach((o, i) => {
-      e.position.set(o.x, o.y + 0.35, o.z);
-      e.rotation.set(0, o.aci, 0);
-      e.updateMatrix();
-      im.setMatrixAt(i, e.matrix);
-    });
-    im.instanceMatrix.needsUpdate = true;
-    im.computeBoundingSphere();
-  }, [ornekler]);
+    for (const o of sonuc) {
+      o.updateMatrix();
+      o.geometry = dunyaYerlesimi(o.geometry, o.matrix, o.material === sivaM ? GORUNUS.dokuBoyu.beton : GORUNUS.dokuBoyu.tas); // doku dünyaya göre
+    }
+    return birlestir(sonuc);
+  }, [dokular]);
+  useEffect(() => () => parcalar.forEach((o) => o.geometry.dispose()), [parcalar]);
   return (
-    <instancedMesh ref={ref} args={[undefined, malzeme, ornekler.length]} castShadow receiveShadow>
-      <boxGeometry args={[0.7, 1.4, 1.1]} />
-    </instancedMesh>
+    <group>
+      {parcalar.map((o, i) => (
+        <primitive key={i} object={o} />
+      ))}
+    </group>
   );
 }
 
@@ -339,8 +365,8 @@ const TABAN = { zeytin: [0.3, -0.12] as [number, number], maki: [0.9, -0.1] as [
 function BitkiVeKaya() {
   const dokular = useDokular();
   const veri = useMemo(() => {
-    // Maki: yamaçta, kıyıdan içeride, dik olmayan yerde.
-    const maki = dagit(260, 11, (x, z, y) => y > 8 && kiyidanUzaklik(x, z) > 14 && egimi(x, z) < 0.55 && bosMu(x, z, 7) && karma(Math.round(x * 3 + z), 5) > 0.15, [0.7, 1.5], undefined, TABAN.maki);
+    // Maki: yamaçta, kıyıdan içeride, dik olmayan yerde. 14 Aralık 2026 (Antigravity Fener görselleri: seyrek çalı): 260 → 170.
+    const maki = dagit(170, 11, (x, z, y) => y > 8 && kiyidanUzaklik(x, z) > 14 && egimi(x, z) < 0.55 && bosMu(x, z, 7) && karma(Math.round(x * 3 + z), 5) > 0.15, [0.7, 1.5], undefined, TABAN.maki);
     // Zeytin: künye "Liman kurulmadan önce fenerin çevresi zeytinlikti"; ağaçların bugün de durması çıkarım. Fenerin güneybatı
     // yamacında (4. delik) ve dağınık.
     const zeytin = [
@@ -351,29 +377,36 @@ function BitkiVeKaya() {
     const kaya = [
       ...dagit(110, 31, (x, z, y) => y > -1 && kiyidanUzaklik(x, z) < 16 && kiyidanUzaklik(x, z) > -3 && bosMu(x, z, 4), [0.8, 2.8], undefined, TABAN.kaya),
       ...dagit(70, 33, (x, z) => egimi(x, z) > 0.5 && bosMu(x, z, 5), [0.8, 2.2], undefined, TABAN.kaya),
+      // Kıyıda iri, kum-bej kaya öbekleri (14 Aralık 2026; Kemal'in onayladığı Antigravity Fener görselleri: kıyı low-poly kayalık).
+      // Yarın dibini ve su kenarını böler; pistlerin 14 m yakınına (kamera ile top arasına) ve yolların üstüne düşmez. Yalnız görünüş.
+      ...dagit(90, 37, (x, z, y) => y > -0.5 && y < 9 && kiyidanUzaklik(x, z) < 9 && kiyidanUzaklik(x, z) > -2 && bosMu(x, z, 5, 14), [1.8, 4.2], 4000),
       ...dagit(30, 35, (x, z) => Math.hypot(x - DENEME.tepe.x, z - DENEME.tepe.z) < 26 && Math.hypot(x - DENEME.tepe.x, z - DENEME.tepe.z) > 5 && bosMu(x, z, 3.5), [0.6, 1.6], undefined, TABAN.kaya),
     ];
     return { maki, zeytin, kaya };
   }, []);
-  const parca = useMemo(
-    () => ({
-      // ?gorunum=yeni: maki ve taç biraz daha yuvarlak (bir kat ince), kaya ve bitki pürüzsüz gölgelenir.
+  const parca = useMemo(() => {
+    // Zeytin: Zeytinyağı fabrikasındaki ağacın aynısı (eğri gövde, dört öbek taç; 14 Aralık 2026, ortak tarz). Eskisi kadar büyük
+    // kalsın diye 1,35 kat (eski ağaç ≈ 4 m, ortak biçim ≈ 2,9 m).
+    const agac = agacBicimi();
+    agac.govde.scale(1.35, 1.35, 1.35);
+    agac.tac.scale(1.35, 1.35, 1.35);
+    return {
+      // ?gorunum=yeni: maki biraz daha yuvarlak (bir kat ince), kaya ve bitki pürüzsüz gölgelenir.
       maki: yuvarlakNormal(new IcosahedronGeometry(1, GD.yeni ? 1 : 0)),
-      govde: new CylinderGeometry(0.16, 0.26, 1.8, GD.yeni ? 7 : 5),
-      tac: yuvarlakNormal(new IcosahedronGeometry(1.7, GD.yeni ? 1 : 0)),
+      govde: agac.govde,
+      tac: agac.tac,
       kaya: yuvarlakNormal(new DodecahedronGeometry(1, 0)),
-      makiM: new MeshStandardMaterial({ color: BITKI_RENGI.maki, flatShading: !GD.yeni, roughness: 1 }),
-      govdeM: new MeshStandardMaterial({ color: BITKI_RENGI.govde, flatShading: !GD.yeni, roughness: 1 }),
-      tacM: new MeshStandardMaterial({ color: BITKI_RENGI.tac, flatShading: !GD.yeni, roughness: 1 }),
-      kayaM: Object.assign(dokuluMalzeme(dokular, 'kaya', new Color(BITKI_RENGI.kaya), 0.95), { flatShading: !GD.yeni }),
-    }),
-    [dokular],
-  );
+      makiM: new MeshStandardMaterial({ color: FENER_ARAZI.maki, flatShading: !GD.yeni, roughness: 1 }),
+      govdeM: new MeshStandardMaterial({ color: TARZ.govde, flatShading: true, roughness: 1 }),
+      tacM: new MeshStandardMaterial({ color: TARZ.zeytin, flatShading: true, roughness: 1 }),
+      kayaM: Object.assign(dokuluMalzeme(dokular, 'kaya', new Color(FENER_ARAZI.kaya), 0.95), { flatShading: !GD.yeni }),
+    };
+  }, [dokular]);
   return (
     <group>
       <Ornekler ornekler={veri.maki} geo={parca.maki} malzeme={parca.makiM} yukari={0.45} yassi={0.7} />
-      <Ornekler ornekler={veri.zeytin} geo={parca.govde} malzeme={parca.govdeM} yukari={0.9} />
-      <Ornekler ornekler={veri.zeytin} geo={parca.tac} malzeme={parca.tacM} yukari={2.4} yassi={0.62} />
+      <Ornekler ornekler={veri.zeytin} geo={parca.govde} malzeme={parca.govdeM} yukari={-0.1} dik />
+      <Ornekler ornekler={veri.zeytin} geo={parca.tac} malzeme={parca.tacM} yukari={-0.1} dik />
       <Ornekler ornekler={veri.kaya} geo={parca.kaya} malzeme={parca.kayaM} yukari={0.2} yassi={0.65} />
     </group>
   );
@@ -393,6 +426,30 @@ const LAMBA_ODADA = 0.3;
 // çatı) kesilir, lambanın altındaki kol görünür; döşeme ve kulenin gövdesi bütün kalır. Model değişmez.
 // Lamba 15'te kesilmez (11 Aralık 2026): kesilen lambanın içi kameraya dönüyor, parıltısı ve içindeki ışık yüzünden düz beyaz bir dikdörtgen
 // gibi görünüyordu. Krokideki gibi odanın ortasında bütün, yuvarlak bir lamba durur; parıltısı LAMBA_ODADA'ya kısılır.
+// Ortak tarz (14 Aralık 2026): modelin malzemeleri Zeytinyağı fabrikasının renklerine iner (src/fener/renkler.ts → MODEL_RENGI):
+// badanalar sıvalı krem, taşlar taş etek, kiremitler çatı, kepenk ve kapılar golf yeşili doğrama, avlu taş döşeme; hepsi mat.
+// Model dosyası değişmedi. Aynı renge inen, kulenin dışındaki parçalar tek çizimde birleşir (telefonda akıcılık).
+const MODEL_DOKUSU_FENER: Record<string, DokuAdi> = { badana: 'beton', badana2: 'beton', badana_kir: 'beton', beyaz: 'beton', zemin: 'tas', harc: 'tas', tas1: 'beton', tas2: 'beton', tas3: 'beton' };
+const ORTAK_MALZEME: Record<string, string> = { badana_kir: 'badana', tas1: 'badana', tas2: 'badana', tas3: 'badana', kiremit2: 'kiremit1', kiremit3: 'kiremit1', kiremit4: 'kiremit1', kepenk2: 'kepenk', yesil_kepenk: 'kepenk', mavi_kapi: 'kepenk', zeytin2: 'zeytin1', zeytin3: 'zeytin1', kaya2: 'kaya', kaya3: 'kaya', servi2: 'servi' };
+// Evin duvarlarına badana: köşe renkleri sıvanın taşa oranı (dokulu malzemenin rengiyle çarpılır), kaide ve kule 1.
+const EV_SINIRI_X = -3.2;
+const EV_ETEK_Y = 0.6;
+const c = (h: string) => new Color(h);
+function badanaliEv(g: BufferGeometry, tas: Color) {
+  if (g.getAttribute('color')) return;
+  const p = g.getAttribute('position');
+  const siva = c(TARZ.siva);
+  const oran = [siva.r / tas.r, siva.g / tas.g, siva.b / tas.b];
+  const renkler = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i += 3) {
+    // Üçgenin ortası evdeyse bütün üçgen badanalı (kenarlar keskin, yüzün ortasında geçiş olmasın).
+    const x = (p.getX(i) + p.getX(i + 1) + p.getX(i + 2)) / 3;
+    const y = (p.getY(i) + p.getY(i + 1) + p.getY(i + 2)) / 3;
+    const ev = x < EV_SINIRI_X && y > EV_ETEK_Y;
+    for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++) renkler[(i + k) * 3 + j] = ev ? oran[j] : 1;
+  }
+  g.setAttribute('color', new Float32BufferAttribute(renkler, 3));
+}
 function FenerModeli({ kesit, kesitUstu }: { kesit: boolean; kesitUstu?: number }) {
   const gltf = useLoader(GLTFLoader, FENER_MODELI, meshoptBagla);
   const dokular = useDokular();
@@ -401,17 +458,45 @@ function FenerModeli({ kesit, kesitUstu }: { kesit: boolean; kesitUstu?: number 
   const { sahne, kule } = useMemo(() => {
     const kopya = gltf.scene.clone(true);
     const kule: { mesh: Mesh; asil: Material; kesik: Material; odada?: Material }[] = [];
+    const yeniMalzeme = new Map<string, Material>();
+    const birlesecek = new Map<Material, Mesh[]>();
+    kopya.updateMatrixWorld(true);
     kopya.traverse((o) => {
       if (o instanceof Mesh) {
         o.castShadow = true;
         o.receiveShadow = true;
-        // Stadyum'daki gibi: modelin taş, badana, ahşap, zemin malzemeleri dokulu olur, rengi korunur (dokular.ts).
         const ad = (o.material as Material).name;
-        const dokulu = modelMalzemesi(dokular, o.material as Material);
-        const doku = modelDokusu(ad);
-        if (dokulu && doku) {
-          o.geometry = modelYerlesimi(o, GORUNUS.dokuBoyu[doku]);
-          o.material = dokulu;
+        const yeniRenk = MODEL_RENGI[ad];
+        const doku: DokuAdi | null = MODEL_DOKUSU_FENER[ad] ?? modelDokusu(ad);
+        if (yeniRenk || doku) {
+          // Ortak tarz: rengi yeni renk (yoksa modelinki), dokulu olanlar dünyaya göre dokulu, hepsi mat.
+          const anahtar = ORTAK_MALZEME[ad] ?? ad;
+          let m = yeniMalzeme.get(anahtar);
+          if (!m) {
+            const c = new Color(yeniRenk ?? (o.material as MeshStandardMaterial).color);
+            m = doku ? dokuluMalzeme(dokular, doku, c, doku === 'ahsap' ? 0.8 : 0.95, doku === 'beton' ? 0.25 : undefined) : new MeshStandardMaterial({ color: c, roughness: 0.95, metalness: 0, flatShading: (o.material as MeshStandardMaterial).flatShading });
+            m.name = ad;
+            yeniMalzeme.set(anahtar, m);
+          }
+          if (doku) o.geometry = modelYerlesimi(o, GORUNUS.dokuBoyu[doku]);
+          // Bekçi evinin duvar taşı modelde kulenin kaidesiyle aynı malzeme (tas4, harc): evin duvarları dipteki taş sıranın üstünde
+          // badanalı (görseldeki gibi; kulenin kaidesi taş kalır). Ayrım modelde yerden: kulenin ekseninden 3,2 m batıdaki parçalar ev.
+          if (ad === 'tas4' || ad === 'harc') {
+            badanaliEv(o.geometry, c(yeniRenk ?? '#FFFFFF'));
+            (m as MeshStandardMaterial).vertexColors = true;
+          }
+          o.material = m;
+        } else if (ad !== 'cam' && ad !== 'demir' && ad !== 'isik' && ad !== 'bakir' && ad !== 'kursun') {
+          // Yeni rengi olmayan (çiçek, saksı, asma…): kendi renginde, mat.
+          const m = (o.material as MeshStandardMaterial).clone();
+          m.roughness = Math.max(m.roughness, 0.9);
+          m.metalness = 0;
+          o.material = m;
+        }
+        if (!KULE_PARCALARI.has(ad) && ad !== 'isik') {
+          const liste = birlesecek.get(o.material as Material) ?? [];
+          liste.push(o);
+          birlesecek.set(o.material as Material, liste);
         }
         if (ad === 'isik') {
           const lamba = (o.material as MeshStandardMaterial).clone();
@@ -436,6 +521,17 @@ function FenerModeli({ kesit, kesitUstu }: { kesit: boolean; kesitUstu?: number 
         }
       }
     });
+    // Kulenin dışında aynı malzemeyi paylaşan parçalar tek çizim (kulenin parçaları kesit için ayrı kalır).
+    for (const [, liste] of birlesecek) {
+      if (liste.length < 2) continue;
+      for (const o of liste) {
+        o.updateWorldMatrix(true, false);
+        o.matrix.copy(o.matrixWorld);
+        o.matrix.decompose(o.position, o.quaternion, o.scale);
+        o.removeFromParent();
+      }
+      for (const m of birlestir(liste)) kopya.add(m);
+    }
     return { sahne: kopya, kule };
   }, [gltf, dokular, duzlemler]);
   useLayoutEffect(() => {
@@ -489,7 +585,9 @@ function FenerIsigi({ oynanan }: { oynanan: number | null }) {
     const c = new Color(LAMBA_RENGI);
     for (let i = 0; i < p.count; i++) {
       const t = Math.min(1, Math.max(0, p.getX(i) / HUZME_BOY));
-      const k = Math.pow(1 - t, 0.9) * 0.3;
+      // Gün ışığında (14 Aralık 2026) huzme daha soluk: açık gökte bütün ekranı sarıya boyamasın; 18'deki geçidin işareti yerde
+      // (pistin aydınlanması) aynı kalır. Akşamda (?aksam=1) eskisi gibi.
+      const k = Math.pow(1 - t, 0.9) * (AKSAM ? 0.3 : 0.14);
       renkler.push(c.r * k, c.g * k, c.b * k);
     }
     g.setAttribute('color', new Float32BufferAttribute(renkler, 3));
@@ -537,7 +635,7 @@ function FenerIsigi({ oynanan }: { oynanan: number | null }) {
   );
 }
 
-// Gök: akşam (Kemal, 6 Aralık: tur akşam geçer). Ufukta kiremidin açık tonu, yukarıda lacivert; ayrı bir kubbe.
+// Gök (eski akşam hâli; ?aksam=1): akşam (Kemal, 6 Aralık: tur akşam geçer). Ufukta kiremidin açık tonu, yukarıda lacivert; ayrı bir kubbe.
 function Gok() {
   const geo = useMemo(() => {
     const g = new SphereGeometry(2600, 32, 16);
@@ -678,6 +776,31 @@ function Isaretler({ uzakGrup }: { uzakGrup: boolean }) {
 }
 
 // ---------- Işık ----------
+// Gün ışığı (14 Aralık 2026, ortak tarz): Zeytinyağı fabrikası ve Stadyum'la aynı güneş, dolgu ve gölge (src/sahne/GunIsigi.tsx).
+// Gölge kutusu oynanan deliğin çevresini kaplar (eskiden bütün burnu 480 m'lik tek gölge dokusu kaplıyordu; pistteki gölge bulanıktı);
+// önizlemede (delik oynanmıyorken) bütün burun. Telefon yavaşsa gölgeler kapanır.
+function deliginCevresi(no: number | null): { hedef: [number, number, number]; kutu: number } | null {
+  const d = no === null ? undefined : taslakDelik(no);
+  if (!d) return null;
+  const k = d.dunya.kutular;
+  const x0 = Math.min(...k.map((b) => b.cx - b.kap));
+  const x1 = Math.max(...k.map((b) => b.cx + b.kap));
+  const z0 = Math.min(...k.map((b) => b.cz - b.kap));
+  const z1 = Math.max(...k.map((b) => b.cz + b.kap));
+  const y = Math.min(...k.map((b) => b.y0));
+  const hedef = dunyaya(d, (x0 + x1) / 2, Math.max(y, -2), (z0 + z1) / 2);
+  // Pistin yarı boyu ve çevresinde 6 m (duvar, ağaç, kaya gölgesi; DENEME).
+  return { hedef, kutu: Math.max(x1 - x0, z1 - z0) / 2 + 6 };
+}
+// Yerden gelen dolgu: burnun kum-bej toprağının yansıması (Stadyum'un koyu toprak tonu yerine). Güneşe bakmayan yarlar ve kayalar
+// koyu kahve değil, onaylanan görsellerdeki gibi sıcak bej kalır. DENEME.
+const YER_YANSIMASI = '#B9A47C';
+function GunIsigiFener({ oyna }: { oyna: number | null }) {
+  const c = deliginCevresi(oyna);
+  if (c) return <GunIsigi hedef={c.hedef} kutu={c.kutu} uzaklik={70} yakin={20} uzak={130} normalBias={0.04} yerRenk={YER_YANSIMASI} />;
+  return <GunIsigi hedef={[-50, 45, -5]} kutu={240} uzaklik={420} yakin={10} uzak={1000} golgeBoyu={4096} bias={-0.0008} normalBias={0.4} yerRenk={YER_YANSIMASI} />;
+}
+
 // Akşam (Kemal, 6 Aralık: tur akşam geçer): güneş batıda, denizin üstünde alçakta; ışığı sıcak. Değerler DENEME (yalnız görünüş).
 function Isik() {
   const { scene } = useThree();
@@ -709,8 +832,17 @@ function Isik() {
 const OLCUM = new URLSearchParams(window.location.search).has('olc');
 function Olcum() {
   const gl = useThree((s) => s.gl);
+  // Bir karenin bütün çizimleri (gölge geçişi dahil): sayaç kendiliğinden sıfırlanmaz, her karenin başında okunup sıfırlanır
+  // (14 Aralık 2026; önceden yalnız son çizim geçişi sayılıyordu).
+  useLayoutEffect(() => {
+    gl.info.autoReset = false;
+    return () => {
+      gl.info.autoReset = true;
+    };
+  }, [gl]);
   useFrame(() => {
-    if (OLCUM) (window as unknown as { __bilgi: unknown }).__bilgi = { ucgen: gl.info.render.triangles, cizim: gl.info.render.calls };
+    (window as unknown as { __bilgi: unknown }).__bilgi = { ucgen: gl.info.render.triangles, cizim: gl.info.render.calls };
+    gl.info.reset();
   });
   return null;
 }
@@ -754,6 +886,15 @@ function Kontrol({ gorunus, sayac, kontrolRef, uzaklikBildir }: { gorunus: Gorun
     kontrol.update();
   }, [gorunus, sayac, camera, kontrol, yatay]);
   useEffect(() => () => kontrol.dispose(), [kontrol]);
+  // Deneme kancası (ekran görüntüsü için; oyunda düğmesi yok): önizlemede kamerayı verilen yere koyar (dünya koordinatı). 14 Aralık 2026:
+  // Antigravity'nin Fener tarz görselleriyle oyunu aynı açıdan yan yana koymak için.
+  useEffect(() => {
+    (window as unknown as Record<string, unknown>).__fenerBakis = (konum: [number, number, number], hedef: [number, number, number]) => {
+      camera.position.set(...konum);
+      kontrol.target.set(...hedef);
+      kontrol.update();
+    };
+  }, [camera, kontrol]);
   const son = useRef<boolean | null>(null);
   useFrame(() => {
     kontrol.update();
@@ -789,9 +930,10 @@ export function FenerSahnesi({ gorunus, sayac, oyna, yeniden, bildir, kontrolRef
   const engelRef = useRef<Group>(null);
   return (
     <Canvas shadows dpr={[1, 2]} camera={{ fov: 40, near: 0.5, far: 4000, position: GORUNUSLER.genel.konum }} gl={{ preserveDrawingBuffer: true, antialias: true }}>
-      <color attach="background" args={[renk.lacivert]} />
-      <Gok />
-      <Isik />
+      <color attach="background" args={[AKSAM ? renk.lacivert : renk.krem]} />
+      {AKSAM ? <Gok /> : <GunGogu yaricap={2600} />}
+      {!AKSAM && <fog attach="fog" args={[renk.krem, 500, 2600]} />}
+      {AKSAM ? <Isik /> : <GunIsigiFener oyna={oyna} />}
       <FenerIsigi oynanan={oyna} />
       <Suspense fallback={null}>
         <DokuluSahne>
@@ -808,7 +950,7 @@ export function FenerSahnesi({ gorunus, sayac, oyna, yeniden, bildir, kontrolRef
         </DokuluSahne>
       </Suspense>
       <Deniz />
-      {oyna === null && <Isaretler uzakGrup={uzak} />}
+      {oyna === null && !ISARETSIZ && <Isaretler uzakGrup={uzak} />}
       <Kontrol gorunus={gorunus} sayac={sayac} kontrolRef={kontrolRef} uzaklikBildir={setUzak} />
       {OLCUM && <Olcum />}
       {oyna !== null && <OynaSahne key={`${oyna}-${yeniden}`} no={oyna} kontrol={kontrolRef} bildir={bildir} yeniden={yeniden} engel={engelRef} topaDon={topaDon} />}

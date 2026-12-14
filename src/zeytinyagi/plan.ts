@@ -10,28 +10,31 @@
 // Künyede fabrikanın içi tarif edilmiyor (KKM docs/03-duzada-kunyesi.md): avlu, taş duvar, değirmen taşı, küp, zeytin ağacı
 // yalnız görünüş içindir, kanon değildir.
 
+import { TARZ } from '../sahne/tarz';
+
 export type Nokta = [number, number]; // [x, z]
 export type ZeminTuru = 'cim' | 'tas' | 'tahta';
 
-// Renkler: kroki ve oyun aynı değeri kullanır (DENEME; Antigravity görsellerinden göz kararı, ölçülmedi).
+// Renkler: kroki ve oyun aynı değeri kullanır (DENEME; Antigravity görsellerinden göz kararı, ölçülmedi). Fener'le paylaşılanlar
+// 14 Aralık 2026'dan beri ortak tarz dosyasında (src/sahne/tarz.ts; değerler aynı).
 export const RENK = {
   cim: '#6E9E4C', // pistin yeşili (çim)
-  tas: '#B5A891', // pistin içindeki taş döşeme
-  tahta: '#8A6A48', // pistin içindeki tahta (Fener 7'nin köprüsüyle aynı renk)
-  kenar: '#F26B6F', // pistin kenarı (marka kiremidi)
-  avlu: '#D9C9A8', // avlunun taş döşemesi (pistin dışı; oynanmaz)
+  tas: TARZ.tasDoseme, // pistin içindeki taş döşeme
+  tahta: TARZ.tahta, // pistin içindeki tahta (Fener 7'nin köprüsüyle aynı renk)
+  kenar: TARZ.kenar, // pistin kenarı (marka kiremidi)
+  avlu: TARZ.avlu, // avlunun taş döşemesi (pistin dışı; oynanmaz)
   degirmen: '#A8A194', // değirmen taşı (engel ve süs)
   kup: '#B8683F', // toprak küp (engel ve süs)
   blok: '#BFB29A', // kesme taş blok (engel)
-  toprak: '#C9B386', // avlunun dışı (kuru toprak)
-  zeytin: '#7D8758', // zeytin ağacının tacı (Fener'deki zeytinle aynı)
+  toprak: TARZ.toprak, // avlunun dışı (kuru toprak)
+  zeytin: TARZ.zeytin, // zeytin ağacının tacı (Fener'deki zeytinle aynı)
   sandik: '#9A774F', // tahta sandık ve zeytin kasası (süs)
   delik: '#141414',
   // Cila (14 Aralık 2026, Kemal: tur kooperatifin fabrikasında; duvarlar sağlam ve bakımlı). DENEME.
-  siva: '#EFE7D6', // duvarların sıvası (badanalı, krem; marka kreminden bir ton koyu)
-  harpusta: '#C9BCA2', // duvarların üstündeki taş harpusta ve dipteki taş etek
-  cati: '#C25B3C', // fabrika binasının kiremit çatısı
-  dograma: '#16432A', // kapı ve pencere doğraması (paletin golf yeşili)
+  siva: TARZ.siva, // duvarların sıvası (badanalı, krem; marka kreminden bir ton koyu)
+  harpusta: TARZ.tasEtek, // duvarların üstündeki taş harpusta ve dipteki taş etek
+  cati: TARZ.cati, // fabrika binasının kiremit çatısı
+  dograma: TARZ.dograma, // kapı ve pencere doğraması (paletin golf yeşili)
   zeytinTanesi: '#4A4A2C', // kasalardaki zeytin
   teneke: '#B9B8AE', // yağ tenekesi
 } as const;

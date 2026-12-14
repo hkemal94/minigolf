@@ -905,6 +905,40 @@ adres yok, her açılışta bu zemin** (aşağıda "Fener tam tur").
 - Fener'in 30 yıldız kilidi (7. bölümde 9 Aralık kararı: "tur resmen açılınca") bu işte eklenmedi. **Karar (Kemal, 10 Aralık): şimdilik kilitsiz,
   kilit çıkıştan önce gelir** (7. bölüm).
 
+**Yeni tarz: Zeytinyağı fabrikasının görünüşü Fener'de (14 Aralık 2026; öneri, `ajans/fener-yeni-tarz`).** Kemal (14 Aralık, Zeytinyağı
+deneme deliğinin cilasını görünce, Kems iletti): "Bu tarzın aynısını Fener delikleri için de istiyorum; ışığıyla, renkleriyle, tarzıyla."
+Aynı gün Antigravity'nin iki Fener tarz görselini onayladı ("müthiş, böyle ilerleyelim"; Kems-Ajans `gece-turu-gorseller` dalı
+`gorseller/2026-12-14/antigravity-fener-tarz-1.jpg` ve `-2.jpg`; yapay zekâ taslağı, yalnız yön, kopyalanmadı).
+- *Ortak tarz:* renkler ve ölçüler tek yerde, `src/sahne/tarz.ts` (sıva, taş etek, harpusta, kiremit çatı, golf yeşili doğrama, avlu taşı,
+  zeytin, tahta, kenar, gök); ışık, gök, parça birleştirme ve zeytin ağacı `src/sahne/GunIsigi.tsx`. Zeytinyağı da bunları kullanır (değerler
+  aynı, görünüşü değişmedi). Fener'e özgü renkler `src/fener/renkler.ts`.
+- *Işık:* Fener artık **gün ışığında**: Stadyum ve Zeytinyağı'yla aynı güneş, dolgu ve gölge (`GORUNUS`); gök ufukta krem, tepede açık mavi.
+  Gölge kutusu oynanan deliğin çevresini kaplar (eskiden bütün burnu tek gölge dokusu kaplıyordu, pistteki gölge bulanıktı); telefon yavaşsa
+  gölgeler kapanır (Stadyum gibi). Fenerin lambası yanar, ışığı yine döner; 18'in geçidi aynı saatle açılır, huzme gün ışığında daha soluk
+  (yerdeki aydınlanma aynı). Eski akşam görünüşü (6 Aralık kararı) yalnız adresle: `?aksam=1` (soru 7. bölümde).
+- *Renkler (DENEME):* pist zeminleri toprak `#C29B6E`, kaya `#C4AF8A` (kum-bej), kuru ot `#CDB777`, taş `#C9BCA2`, tahta `#8A6A48`; kenar marka
+  kiremidi. Arazi kuru ot `#CDBC8C`, kaya kum-bej `#CBB38C`, maki `#76824F`, Sahil Yolu `#CFC6B4`, patika `#B69A74`; deniz `#2E86A6` (kıyıda
+  açık, saydam, köpüklü; sığ kıyı kuralı aynı, `kiyiSuyu.ts`).
+- *Yapılar:* fenerin modeli (`deniz-feneri.glb`, dosya değişmedi) yeni renklere boyanır: kule ve avlu duvarları badanalı sıva, kulenin kaidesi
+  taş, bekçi evinin duvarları dipteki taş sıranın üstünde badanalı, kiremitler tek çatı rengi, kepenk ve kapılar golf yeşili, avlu taş döşeme;
+  hepsi mat. Taş setlerin duvarı (5, 9'un çevresi) kaba blok sırası yerine kesintisiz alçak duvar: taş etek, badanalı gövde, taş harpusta.
+  Künyede olmayan yapı eklenmedi (bekçi evi künyede: "bekçi fenerin yanındaki evde yaşardı").
+- *Bitki ve kaya:* zeytinler Zeytinyağı'nın ağacı (eğri gövde, dört öbek taç; dik, bakımlı); maki seyrek (260 → 170); kayalar kum-bej, low-poly;
+  kıyıda, yarın dibinde iri kum-bej kaya öbekleri (90; pist ve yol üstüne düşmez). Yerden gelen dolgu ışığı kum-bej (güneşe bakmayan yar koyu
+  kahve görünmesin).
+- *Görsel ile oyun yan yana:* `ekranlar/fener-yeni-tarz/antigravity-1-ve-oyun-sonra.jpg` (kıyıdaki kaya pist ve köprü; Fener 7) ve
+  `-2-` (alçaktan fener ve bekçi evi; Fener 3'ün arkası). Oyunda fener kıyı deliklerinden ≈ 200 m uzakta, 108 m yukarıda: görseldeki gibi
+  aynı karede seçilmez (burnun biçimi KKM haritasındaki gibi kalır, 5 Aralık kararı). Görüntü için önizlemede deneme kancası `__fenerBakis`
+  ve `&isaretsiz` (oyunda düğmesi yok).
+- *Kenar:* aynı ölçü (6 cm), parça uçlarında yuvarlak dikme (Zeytinyağı'ndaki gibi kesintisiz).
+- *Akıcılık:* 18 deliğin pistleri bütün deliklerde aynı malzemeli tek çizim; fenerin modelinde kulenin dışındaki aynı renkli parçalar tek
+  çizim. Bir karede çizim sayısı (gölge dahil, tarayıcıda sayıldı) delik başına ortalama ≈ 142 → ≈ 57 (en çok 180 → 94); genel görünüş 287 → 193.
+- *Değişmeyen:* delik biçimleri, pist yerleşimi, engeller, zemin türleri ve sürtünme, fizik, par, kilitler, pul ve yıldız kayıtları, kamera;
+  her yeşilde tek delik, tek bayrak.
+- *Kroki:* Fener krokileri elle çizildi; biçimleri aynı kaldı, boyaları ve lejantları oyunun renk dosyasından yazılır
+  (`node scripts/fener-kroki-renk.mjs`). Pist eskiden her krokide aynı yeşildi ("zemin: toprak" yazıyordu); artık oyundaki zeminin rengi.
+  Eski krokiler `galeri/eski/fener-yeni-tarz-oncesi/`. Kroki, önce ve sonra yan yana: `ekranlar/fener-yeni-tarz/delik-NN-kroki-once-sonra.jpg`.
+
 ### 3.5 Üçüncü tur: Merkez Meydanı ve çarşı (plan, taslak)
 
 Turun adı [Kemal]; belgede "Merkez turu" diye anılır (çalışma adı, ekrana yazılmaz). Ekranda yer adı ve İngilizcesi [Kemal]. Kod kimliği
@@ -2459,6 +2493,14 @@ duvarlar titriyor, "su kenarı" deliklerinde su yok. Tablo ve ölçüm: `plan/mu
 ## 7. Açık sorular
 
 Kemal'in kararını bekleyenler.
+
+- **Fener'in yeni tarzı: üç soru** (14 Aralık 2026, `ajans/fener-yeni-tarz`; 3.4 "Yeni tarz"). Önerilen ilk sırada.
+  1. **Pistin rengi.** Onaylanan Antigravity görsellerinde pist yeşil (çim); oyunda Fener'in pistleri toprak, kaya, kuru ot ve taş (zemin türü
+     topun hızını belirler; toprak 1,0, çim 0,65). (a) zemin türleri kalsın, renkler bugünkü gibi (fizik aynı); (b) pistler çim olsun (top
+     daha çok gider, par ve zorluk yeniden denenir); (c) yalnız görünüş yeşil, fizik toprak (önerilmez: göründüğünden yavaş).
+  2. **Turun saati.** 6 Aralık kararı "tur akşam geçer"; 14 Aralık'ta istenen tarz gün ışığı. (a) gün ışığı kalsın, fenerin ışığı ve 18'in
+     geçidi aynı (bugünkü); (b) akşam kalsın (`?aksam=1`'deki gibi), renkler yeni; (c) gün batımı (ikisinin arası, yeni ayar).
+  3. **Ortam sesi.** Fener'in sesinde cırcır böceği var (akşam için seçilmişti). (a) gün ışığında cırcır kısılsın; (b) böyle kalsın.
 
 - ~~**Fener'in kilidi, tam tur olunca**~~ **Kapandı (Kemal, 10 Aralık): (a) şimdilik kilitsiz, kilit çıkıştan önce gelir.** (9 Aralık,
   `ajans/fener-tam-tur`.) Fener kartı bugün kilitsiz kalır; Stadyum'u bitirme ve 30 yıldız kilidi mağaza çıkışından önceki bir adımda gelir.

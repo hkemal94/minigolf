@@ -6,9 +6,15 @@
   <rect width="600" height="900" fill="#FAF8F5"/>
   <text x="30" y="58" font-size="34" font-weight="600" fill="#0E1C4F">Delik 14</text>
   <text x="570" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
+  <g id="lejant" data-kaynak="src/fener/renkler.ts">
+    <rect x="30" y="75" width="14" height="14" rx="2" fill="#C9BCA2" stroke="#0E1C4F" stroke-opacity="0.35"/>
+    <text x="49" y="86.5" font-size="11.5" fill="#0E1C4F">pist: taş</text>
+    <rect x="118.6" y="80" width="14" height="4" fill="#F26B6F"/>
+    <text x="137.6" y="86.5" font-size="11.5" fill="#0E1C4F">kenar</text>
+  </g>
 
   <!-- yeşil: galerinin döşemesi, fener odasının çevresinde halka -->
-  <path d="M90,470 a210,210 0 1,0 420,0 a210,210 0 1,0 -420,0 M169.8,470 a130.2,130.2 0 1,0 260.4,0 a130.2,130.2 0 1,0 -260.4,0" fill="#9CBF86" fill-rule="evenodd"/>
+  <path d="M90,470 a210,210 0 1,0 420,0 a210,210 0 1,0 -420,0 M169.8,470 a130.2,130.2 0 1,0 260.4,0 a130.2,130.2 0 1,0 -260.4,0" fill="#C9BCA2" fill-rule="evenodd" data-zemin="tas"/>
   <!-- korkuluk: dikmelerin arasından geçen top dışarı (+1) -->
   <circle cx="300" cy="470" r="210" fill="none" stroke="#0E1C4F" stroke-width="1.5" stroke-dasharray="3 5"/>
   <g fill="#0E1C4F">
