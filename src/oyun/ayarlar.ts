@@ -394,6 +394,8 @@ export const ORTAM = {
   dusukInsan: 3,
 } as const;
 
-// --- Gizli deneme anahtarı (Kemal, 5 Aralık 2026): Ayarlar'daki sürüm satırına 7 kez dokununca sorulan kod
-// (src/oyun/deneme.ts). Dört oyunda aynı. DENEME: mağaza sürümünden önce kalkar (yol haritası, "Yayından önce").
-export const DENEME_KODU = '4815'; // DENEME
+// --- Gizli deneme anahtarı (Kemal, 5 Aralık 2026): Ayarlar → Hakkında → Sürüm → "Deneme kodu" düğmesiyle sorulan kod
+// (src/oyun/deneme.ts; iki aşamalı giriş 13 Aralık 2026). Dört oyunda aynı: DK Lite'ta Kemal'in 13 Aralık'ta seçtiği kod
+// (önceden 4 haneli sayıydı). Kaynakta düz yazıyla durur: gerçek bir kilit değil. Mağaza derlemesinde
+// (VITE_DENEME_GIRISI=kapali) kullanılmadığı için pakete girmez (araclar/deneme-denetimi.mjs denetler).
+export const DENEME_KODU = 'komuta'; // DENEME: Minigolf için Kemal başka kod seçerse yalnız bu satır değişir

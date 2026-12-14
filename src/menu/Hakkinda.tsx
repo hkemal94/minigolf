@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
-import { denemeAcikMi, denemeAyarla, denemeKoduDene, surumDokunusu } from '../oyun/deneme';
+import { DENEME_GIRISI, denemeAcikMi, denemeAyarla, denemeKoduDogruMu } from '../oyun/deneme';
+import { DENEME_KODU } from '../oyun/ayarlar';
 import { HUKUKI_SAYFALAR, LISANSLAR, bolumler, sayfaBasligi, webAdresi, type HukukiSayfa } from '../hukuk/metinler';
 import { Logo } from '../marka/Logo';
 import { Simge } from '../marka/Simge';
@@ -9,18 +10,23 @@ import { useGeriTusu } from './geriTusu';
 // HAKKINDA (çıkışa hazırlık, 8 Aralık 2026; Kemal: menüler ferah ve kompakt, en fazla bir alt seviye). Ayarlar'dan açılan
 // tek alt sayfa: oyunun adı, Kems Company, sürüm, destek e-postası; gizlilik politikası, kullanım koşulları, KVKK
 // aydınlatma metni, lisanslar ve emeği geçenler. Metinler aynı sayfanın içinde açılır kapanır (yeni sayfa açılmaz).
-// Hukuki metinler taslak (src/hukuk/metinler.ts). Sürüm satırına 7 kez art arda dokununca gizli deneme kodu penceresi
-// açılır (Kemal, 5 Aralık 2026; src/oyun/deneme.ts; 8 Aralık'a kadar Ayarlar'ın altındaydı).
+// Hukuki metinler taslak (src/hukuk/metinler.ts). Gizli deneme girişi iki aşamalı (Kemal, 13 Aralık 2026; src/oyun/deneme.ts):
+// Sürüm satırı aynı sayfada açılır, içinde "Deneme kodu" düğmesi; ona basınca kod alanı ve "Aç" gelir. 5 Aralık'taki
+// 7 dokunuş kalktı. Mağaza derlemesinde (VITE_DENEME_GIRISI=kapali) Sürüm satırı düz yazıdır.
 
 type Acik = HukukiSayfa | 'lisanslar' | null;
 
 export function HakkindaIcerik() {
   const [acik, setAcik] = useState<Acik>(null);
   const [deneme, setDeneme] = useState(denemeAcikMi);
+  // Sürüm satırı açık mı (içinde "Deneme kodu" düğmesi), kod alanı açık mı.
+  const [surumAcik, setSurumAcik] = useState(false);
   const [kodAcik, setKodAcik] = useState(false);
   const ac = (a: Exclude<Acik, null>) => setAcik((o) => (o === a ? null : a));
-  // Geri tuşu: açık metin önce kapanır (Kemal, 8 Aralık 2026); kod penceresi kendi geri işini ekler.
+  // Geri tuşu: açık metin önce kapanır (Kemal, 8 Aralık 2026); sonra kod alanı, sonra açık Sürüm satırı.
   useGeriTusu(() => setAcik(null), acik !== null);
+  useGeriTusu(() => setSurumAcik(false), DENEME_GIRISI && surumAcik && !kodAcik);
+  useGeriTusu(() => setKodAcik(false), DENEME_GIRISI && kodAcik);
 
   const satir = (a: Exclude<Acik, null>, baslik: MetinAnahtari) => (
     <button type="button" className="mn-ac-satir" aria-expanded={acik === a} onClick={() => ac(a)} data-deneme={`hakkinda-${a}`}>
@@ -39,18 +45,52 @@ export function HakkindaIcerik() {
       </div>
 
       <div className="mn-kart mn-grup-kart">
-        {/* Sürüm satırı: 7 kez art arda dokununca gizli deneme kodu penceresi */}
-        <div
-          className="mn-bilgi-satir"
-          data-deneme="surum-satiri"
-          onClick={() => {
-            if (surumDokunusu() && !deneme) setKodAcik(true);
-          }}
-        >
-          <span>{m('menu.surum')}</span>
-          <b>{m('ust.surum')}</b>
-        </div>
-        {deneme && (
+        {/* Sürüm satırı. Web deneme sürümünde açılır: içinde "Deneme kodu" düğmesi (iki aşamalı giriş, 13 Aralık 2026).
+            Deneme modu açıkken ya da mağaza derlemesinde düz yazı. */}
+        {DENEME_GIRISI && !deneme ? (
+          <div className="mn-ac-oge" data-deneme="surum-kutu">
+            <button
+              type="button"
+              className="mn-ac-satir mn-surum-satir"
+              aria-expanded={surumAcik}
+              onClick={() => {
+                setSurumAcik((o) => !o);
+                setKodAcik(false);
+              }}
+              data-deneme="surum-satiri"
+            >
+              <span>{m('menu.surum')}</span>
+              <span className="mn-surum-sag">
+                <b>{m('ust.surum')}</b>
+                <Simge ad="ileri" boy={15} kalinlik={1.9} className={`mn-ac-ok${surumAcik ? ' acik' : ''}`} />
+              </span>
+            </button>
+            {surumAcik && (
+              <div className="mn-ac-ic">
+                {kodAcik ? (
+                  <DenemeKodu
+                    kapat={() => setKodAcik(false)}
+                    acildi={() => {
+                      setKodAcik(false);
+                      setSurumAcik(false);
+                      setDeneme(true);
+                    }}
+                  />
+                ) : (
+                  <button type="button" className="hap hap-kucuk hap-cizgili mn-deneme-dugme" onClick={() => setKodAcik(true)} data-deneme="deneme-kodu-dugme">
+                    {m('deneme.kodBaslik')}
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="mn-bilgi-satir" data-deneme="surum-satiri">
+            <span>{m('menu.surum')}</span>
+            <b>{m('ust.surum')}</b>
+          </div>
+        )}
+        {DENEME_GIRISI && deneme && (
           <div className="mn-bilgi-satir mn-deneme-satir" data-deneme="deneme-acik">
             <span>{m('deneme.acik')}</span>
             <button
@@ -112,42 +152,31 @@ export function HakkindaIcerik() {
         </div>
       </div>
 
-      {kodAcik && (
-        <DenemeKodu
-          kapat={() => setKodAcik(false)}
-          acildi={() => {
-            setKodAcik(false);
-            setDeneme(true);
-          }}
-        />
-      )}
     </div>
   );
 }
 
-// Gizli deneme anahtarının küçük kod penceresi: 4 haneli kod; doğruysa bu telefon deneme olur.
+// Kod alanı (Sürüm satırının içinde): kod ve "Aç". Doğruysa bu telefon deneme olur; yanlışsa alan sessizce kapanır,
+// "Deneme kodu" düğmesi geri gelir (Kemal, 13 Aralık 2026; hata yazısı yok). Büyük-küçük harf önemsiz.
 function DenemeKodu({ kapat, acildi }: { kapat: () => void; acildi: () => void }) {
   const [kod, setKod] = useState('');
-  const [yanlis, setYanlis] = useState(false);
-  useGeriTusu(kapat);
   const dene = () => {
-    if (denemeKoduDene(kod)) acildi();
-    else {
-      setYanlis(true);
-      setKod('');
-    }
+    if (denemeKoduDogruMu(kod, DENEME_KODU)) {
+      denemeAyarla(true);
+      acildi();
+    } else kapat();
   };
   return (
-    <div className="mn-deneme-ortu" onClick={kapat}>
-      <div className="mn-kart mn-deneme-kutu" role="dialog" aria-label={m('deneme.kodBaslik')} onClick={(e) => e.stopPropagation()} data-deneme="deneme-kodu">
-        <div className="mn-kutu-baslik">{m('deneme.kodBaslik')}</div>
-        <div className="mn-bilgi-not">{m('deneme.kodNot')}</div>
+    <div className="mn-deneme-alan" data-deneme="deneme-kodu">
+      <div className="mn-bilgi-not">{m('deneme.kodNot')}</div>
+      <div className="mn-deneme-sira">
         <input
           className="mn-deneme-giris"
           type="password"
-          inputMode="numeric"
-          maxLength={4}
           autoComplete="off"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
           autoFocus
           aria-label={m('deneme.kodBaslik')}
           value={kod}
@@ -155,16 +184,11 @@ function DenemeKodu({ kapat, acildi }: { kapat: () => void; acildi: () => void }
           onKeyDown={(e) => {
             if (e.key === 'Enter') dene();
           }}
+          data-deneme="deneme-kodu-giris"
         />
-        <div className="mn-deneme-hata">{yanlis ? m('deneme.yanlis') : ''}</div>
-        <div className="mn-deneme-dugmeler">
-          <button type="button" className="hap hap-kucuk hap-cizgili" onClick={kapat}>
-            {m('deneme.vazgec')}
-          </button>
-          <button type="button" className="hap hap-kucuk" onClick={dene}>
-            {m('deneme.ac')}
-          </button>
-        </div>
+        <button type="button" className="hap hap-kucuk" onClick={dene} data-deneme="deneme-kodu-ac">
+          {m('deneme.ac')}
+        </button>
       </div>
     </div>
   );
