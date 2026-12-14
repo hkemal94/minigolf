@@ -101,6 +101,12 @@ function bordurKutulari(noktalar: N2[], y: number): Kutu[] {
   return noktalar.slice(0, -1).map((a, i) => duvar(a, noktalar[i + 1], y, y + DENEME.bordurYukseklik, DENEME.bordurEn, FIZIK.bordurSekme, FIZIK.duvarSurtunme));
 }
 
+// Kutuyu kendi boyunca iki ucundan verilen kadar uzatır (fizikte; çizim kutudan okunmaz).
+function uzat(k: Kutu, pay: number): void {
+  k.hx += pay;
+  k.kap = Math.hypot(k.hx, k.hz);
+}
+
 function sinir(noktalar: N2[], pay: number) {
   const xs = noktalar.map((n) => n[0]);
   const zs = noktalar.map((n) => n[1]);
@@ -124,7 +130,12 @@ function cimDeligi(no: number): OyunDeligi {
   // Çim: geniş tek kutu (üstü 0); delik bunun içinde.
   const [cx, , cz] = veri.cukur;
   kutular.push(zeminli('cim', kutu(cx - 40, cx + 40, cz - 40, cz + 40, -3, y, FIZIK.cimZeminSekme, cimSurtunme, true)));
-  for (const b of bordurler) kutular.push(...bordurKutulari(b.noktalar, y));
+  for (const b of bordurler) {
+    const parcalar = bordurKutulari(b.noktalar, y);
+    // 5 · Ovalin kısa parçaları komşularının arkasına uzar (FIZIK.ovalBindirme; çizim aynı).
+    if (no === 5) for (const k of parcalar) uzat(k, FIZIK.ovalBindirme - DENEME.bordurEn / 2);
+    kutular.push(...parcalar);
+  }
   const aglar = veri.cizgiler.filter((c) => c.tur === 'ag');
   for (const a of aglar) kutular.push(duvar(a.a, a.b, y, y + IFAB.kaleYukseklik, FIZIK.agKalinlik, FIZIK.agSekme, 0.5));
   for (const k of veri.kutular) {
@@ -190,11 +201,21 @@ function tribunDeligi(): OyunDeligi {
   }
   for (const b of veri.bordurler) kutular.push(...bordurKutulari(b.noktalar, b.y));
   // Koltuklar: oturak (alçak, dolu) ve sırtlık (ince, yüksek). Top hızlıysa sırtlığın üstünden aşabilir.
-  for (const k of veri.kutular) {
-    if (k.tur !== 'koltuk' && k.tur !== 'koltukAcik') continue;
-    const sira = TRIBUN_SIRALARI.find((s) => Math.abs(koltukZ(s)[0] - k.z0) < 1e-6);
-    if (sira === undefined) continue;
-    kutular.push(...koltukKutulari(k, sira));
+  // Yan yana koltukların oturakları fizikte tek parça (11 Aralık 2026, titreme): aradaki 2 cm'lik aralık topun geçemeyeceği kadar
+  // dar, ama koltukların önü boyunca giden top aralığın köşesine takılıp birkaç kez sekiyordu. Çizim, koltukların yeri, eni ve
+  // boş koltuk aynı; sırtlıklar tek tek kalır.
+  for (const sira of TRIBUN_SIRALARI) {
+    const dizi = veri.kutular
+      .filter((k) => (k.tur === 'koltuk' || k.tur === 'koltukAcik') && Math.abs(koltukZ(sira)[0] - k.z0) < 1e-6)
+      .sort((a, b) => a.x0 - b.x0);
+    let bas = 0;
+    for (let i = 1; i <= dizi.length; i++) {
+      if (i < dizi.length && dizi[i].x0 - dizi[i - 1].x1 < 2 * TOP_YARICAP) continue;
+      const [oturak] = koltukKutulari({ ...dizi[bas], x1: dizi[i - 1].x1 }, sira);
+      kutular.push(oturak);
+      for (let j = bas; j < i; j++) kutular.push(koltukKutulari(dizi[j], sira)[1]);
+      bas = i;
+    }
   }
   const [cx, cy, cz] = veri.cukur;
   const alan = { x0: TRIBUN_X0 - 0.4, x1: TRIBUN_X1 + 0.4, z0: siraArka(5) - 0.3, z1: siraOn(delikSira) + 0.03 };

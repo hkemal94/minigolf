@@ -37,6 +37,24 @@
   "gorseller": [
     {
       "bolum": "oyun",
+      "grup": "Kalan titremeler: Stadyum 5 ve 7 (11 Aralık; öneri)",
+      "baslik": "Stadyum 5 ve 7 · topun izi, önce ve sonra (kuşbakışı)",
+      "tarih": "2026-12-11",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/titreme-kalan/topun-izi-once-sonra.jpg",
+      "not": "Oyunun fizik koduyla, aynı vuruş. Stadyum 5: ovalin sivri ucunda kısa kutunun köşesi aynı çarpmayı iki kez saydırıyordu (4 sekme → 2). Stadyum 7: iki koltuğun arasındaki 2 cm aralığın köşesi topu çeviriyordu (4 sekme → 2)."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Kalan titremeler: Stadyum 5 ve 7 (11 Aralık; öneri)",
+      "baslik": "Stadyum 5 ve 7 · kroki ve oyun yan yana",
+      "tarih": "2026-12-11",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/titreme-kalan/kroki-ve-oyun.jpg",
+      "not": "Telefon boyu (390 × 844), deliğin açılış görüntüsü. Kroki değişmedi; değişiklik yalnız fizikte, oyunun görüntüsü önce ve sonra piksel piksel aynı."
+    },
+    {
+      "bolum": "oyun",
       "grup": "Fener 15 · cam köşesinde titreme (11 Aralık; öneri)",
       "baslik": "Fener 15 · topun izi, önce ve sonra (kuşbakışı)",
       "tarih": "2026-12-11",
