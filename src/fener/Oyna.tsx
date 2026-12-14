@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { BoxGeometry, BufferGeometry, Color, CylinderGeometry, DodecahedronGeometry, DoubleSide, Euler, IcosahedronGeometry, Mesh, MeshStandardMaterial, Plane, Raycaster, Vector2, Vector3, type Group, type Material, type PerspectiveCamera } from 'three';
+import { BoxGeometry, BufferGeometry, Color, CylinderGeometry, DodecahedronGeometry, DoubleSide, Euler, IcosahedronGeometry, Matrix4, Mesh, Quaternion, MeshStandardMaterial, Plane, Raycaster, Vector2, Vector3, type Group, type Material, type PerspectiveCamera } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { DENEME as OLCU, TOP_YARICAP } from '../maket/olculer';
@@ -16,21 +16,38 @@ import { carpma, deligeGirdi, efekt, efektleriOndenYukle, suyaDustu } from '../s
 import { yuvarlanma, yuvarlanmaDur, zeminSesi } from '../ses/yuvarlanma';
 import { dokuluMalzeme, dunyaYerlesimi, type DokuAdi, type Dokular } from '../oyun/dokular';
 import { renk } from '../sahne/renkler';
-import { BITKI_RENGI, DENEME as GD, sahneRengi, yuvarlakNormal } from '../oyun/gorunumDenemesi';
+import { DENEME as GD, yuvarlakNormal } from '../oyun/gorunumDenemesi';
 import { FENER_ISIK, TASLAK_DELIKLER, dunyaya, taslakDelik, type Gorunus, type Parca, type TaslakDelik } from './deliklerTaslak';
 import type { FenerDeligi } from './delikler';
+import { ARAZI_RENGI, PIST_RENGI } from './renkler';
+import { TARZ } from '../sahne/tarz';
 
 // FENER TURU · taslak deliklerin çizimi ve oynanışı (yalnız ?fenerOnizleme=1). Fizik Stadyum'unki (src/oyun/fizik.ts);
 // vuruş Stadyum'daki gibi: topa dokun, geri çek, bırak (güç çekme boyundan; VURUS). Tur, kayıt, pul yok.
 // 18'deki hareketli kanat ve 15'teki dönen kol Stadyum'un hareketli delikleri gibi: zaman top dursa da akar (src/oyun/Sahne.tsx).
 
-// Pistin görünüşü: dokusu ve rengi.
+// Pistin görünüşü: dokusu ve rengi. Renkler 14 Aralık 2026'dan beri ortak tarzdan (src/fener/renkler.ts; krokiler de aynı renkle:
+// scripts/fener-kroki-renk.mjs). Zemin türleri ve fizik aynı.
 const GORUNUS_DOKUSU: Partial<Record<Gorunus, { doku: DokuAdi; renk: string }>> = {
-  toprak: { doku: 'toprak', renk: sahneRengi('toprak', '#9C7E58') }, // ?palet=1|2|3 (gorunumDenemesi.ts)
-  kaya: { doku: 'kaya', renk: sahneRengi('kaya', '#9A9184') },
-  kuruOt: { doku: 'kuruot', renk: sahneRengi('kuruOt', '#C2A867') },
-  tas: { doku: 'tas', renk: '#B3A58C' },
+  toprak: { doku: 'toprak', renk: PIST_RENGI.toprak },
+  kaya: { doku: 'kaya', renk: PIST_RENGI.kaya },
+  kuruOt: { doku: 'kuruot', renk: PIST_RENGI.kuruOt },
+  tas: { doku: 'tas', renk: PIST_RENGI.tas },
 };
+// Kenarın iki ucunda yuvarlak dikme (Zeytinyağı'ndaki gibi kesintisiz, köşesiz kenar; yalnız çizim).
+function kenarUclari(p: Parca, malzeme: Material): Mesh[] {
+  const k = p.kutu;
+  if (k.egim !== undefined || k.silindir) return [];
+  const r = Math.min(k.hz, 0.05);
+  return [1, -1].map((y) => {
+    const m: Mesh = new Mesh(new CylinderGeometry(r, r, k.y1 - k.y0, 10), malzeme);
+    m.position.set(k.cx + y * k.cos * k.hx, (k.y0 + k.y1) / 2, k.cz + y * k.sin * k.hx);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    m.updateMatrix();
+    return m;
+  });
+}
 
 // Bir fizik kutusunu çizer (eğik üst yüzlü kutu yokuşta eğilir).
 function kutuMesh(p: Parca, malzeme: Material, dokuBoyu?: number): Mesh {
@@ -78,23 +95,29 @@ function birlestir(parcalar: Mesh[]): Mesh[] {
 // Taslak deliklerin pistleri, bayrakları (her zaman görünür; oynanmasa da yerleri belli olsun).
 export function TaslakPistler({ dokular }: { dokular: Dokular }) {
   const gruplar = useMemo(() => {
-    const kiremit = new MeshStandardMaterial({ color: renk.kiremit, roughness: 0.6 });
-    // ?gorunum=yeni: pürüzsüz gölgelendirme (gorunumDenemesi.ts); renkler ?palet ile.
-    const maki = new MeshStandardMaterial({ color: BITKI_RENGI.maki, flatShading: !GD.yeni, roughness: 1 });
-    const kayaEngel = Object.assign(dokuluMalzeme(dokular, 'kaya', new Color(BITKI_RENGI.kaya), 0.95), { flatShading: !GD.yeni });
+    const kiremit = new MeshStandardMaterial({ color: TARZ.kenar, roughness: 0.6 });
+    // ?gorunum=yeni: pürüzsüz gölgelendirme (gorunumDenemesi.ts). Renkler ortak tarzdan (14 Aralık 2026).
+    const maki = new MeshStandardMaterial({ color: ARAZI_RENGI.maki, flatShading: !GD.yeni, roughness: 1 });
+    const kayaEngel = Object.assign(dokuluMalzeme(dokular, 'kaya', new Color(ARAZI_RENGI.kaya), 0.95), { flatShading: !GD.yeni });
     // 4 · Zeytin: gövde ve taç (önizlemedeki zeytinlerin renkleri; taç yalnız görünüş).
-    const govde = new MeshStandardMaterial({ color: BITKI_RENGI.govde, flatShading: !GD.yeni, roughness: 1 });
-    const tac = new MeshStandardMaterial({ color: BITKI_RENGI.tac, flatShading: !GD.yeni, roughness: 1 });
+    const govde = new MeshStandardMaterial({ color: TARZ.govde, flatShading: true, roughness: 1 });
+    const tac = new MeshStandardMaterial({ color: TARZ.zeytin, flatShading: true, roughness: 1 });
     // 7 · Tahta köprü (kalaslar, ayaklar) ve suyun kayaya değdiği yerdeki köpük (yalnız görünüş; 9 Aralık 2026).
-    const tahta = dokuluMalzeme(dokular, 'ahsap', new Color('#8A6A48'), 0.85);
+    const tahta = dokuluMalzeme(dokular, 'ahsap', new Color(PIST_RENGI.tahta), 0.85);
     const kopuk = new MeshStandardMaterial({ color: renk.krem, roughness: 0.9 });
     const malzemeler = new Map<Gorunus, Material>();
     for (const [g, t] of Object.entries(GORUNUS_DOKUSU)) malzemeler.set(g as Gorunus, dokuluMalzeme(dokular, t.doku, new Color(t.renk), 0.95));
-    return TASLAK_DELIKLER.map((d) => {
+    // Telefonda akıcılık (14 Aralık 2026): 18 deliğin pistleri eskiden delik delik çiziliyordu (her delikte malzeme başına bir çizim,
+    // gölge geçişinde bir daha). Şimdi her parça yerine (dünyaya) konup bütün deliklerde aynı malzemeli parçalar tek çizim olur.
+    // Bayrak, 18'in kanadı ve 15'in kolu deliğin kendi grubunda kalır (hareketli ya da tek).
+    const hepsi: Mesh[] = [];
+    const donus = new Quaternion();
+    const bir = new Vector3(1, 1, 1);
+    for (const d of TASLAK_DELIKLER) {
       const parcalar: Mesh[] = [];
       for (const p of d.parcalar) {
         if (p.gorunus === 'gizli') continue;
-        if (p.gorunus === 'bordur') parcalar.push(kutuMesh(p, kiremit));
+        if (p.gorunus === 'bordur') parcalar.push(kutuMesh(p, kiremit), ...kenarUclari(p, kiremit));
         else if (p.gorunus === 'kopuk') {
           const m = kutuMesh(p, kopuk);
           m.castShadow = false;
@@ -157,16 +180,24 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
           parcalar.push(kutuMesh(p, malzemeler.get(p.gorunus)!, GORUNUS.dokuBoyu[t.doku]));
         }
       }
-      return { d, parcalar: birlestir(parcalar) };
-    });
+      const delikM = new Matrix4().compose(new Vector3(...d.konum), donus.setFromAxisAngle(new Vector3(0, 1, 0), d.aci), bir);
+      for (const m of parcalar) {
+        m.updateMatrix();
+        m.matrix.premultiply(delikM);
+        m.matrix.decompose(m.position, m.quaternion, m.scale);
+        hepsi.push(m);
+      }
+    }
+    return birlestir(hepsi);
   }, [dokular]);
+  useEffect(() => () => gruplar.forEach((m) => m.geometry.dispose()), [gruplar]);
   return (
     <group>
-      {gruplar.map(({ d, parcalar }) => (
+      {gruplar.map((m, i) => (
+        <primitive key={i} object={m} />
+      ))}
+      {TASLAK_DELIKLER.map((d) => (
         <group key={d.no} position={d.konum} rotation-y={d.aci}>
-          {parcalar.map((m, i) => (
-            <primitive key={i} object={m} />
-          ))}
           <DelikBayragi d={d} />
           {d.kapak && <GecitKanadi d={d} dokular={dokular} />}
           {d.kol && <DonenKol d={d} />}
@@ -179,7 +210,7 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
 // 18 · Geçidin ahşap kanadı: menteşede döner; açısını her karede fizikten okur (çizim ile çarpma aynı yerde).
 function GecitKanadi({ d, dokular }: { d: TaslakDelik; dokular: Dokular }) {
   const ref = useRef<Group>(null);
-  const malzeme = useMemo(() => dokuluMalzeme(dokular, 'ahsap', new Color('#6E4E33'), 0.85), [dokular]);
+  const malzeme = useMemo(() => dokuluMalzeme(dokular, 'ahsap', new Color(PIST_RENGI.tahta).multiplyScalar(0.85), 0.85), [dokular]);
   const k = d.kapak!;
   useFrame(() => {
     if (ref.current) ref.current.rotation.y = -k.aci;

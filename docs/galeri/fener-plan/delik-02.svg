@@ -6,13 +6,21 @@
   <rect width="600" height="900" fill="#FAF8F5"/>
   <text x="30" y="58" font-size="34" font-weight="600" fill="#0E1C4F">Delik 2</text>
   <text x="570" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
+  <g id="lejant" data-kaynak="src/fener/renkler.ts">
+    <rect x="30" y="75" width="14" height="14" rx="2" fill="#C29B6E" stroke="#0E1C4F" stroke-opacity="0.35"/>
+    <text x="49" y="86.5" font-size="11.5" fill="#0E1C4F">pist: toprak</text>
+    <rect x="137.8" y="75" width="14" height="14" rx="2" fill="#D9C9A8" stroke="#0E1C4F" stroke-opacity="0.35"/>
+    <text x="156.8" y="86.5" font-size="11.5" fill="#0E1C4F">avlu, set</text>
+    <rect x="226.4" y="80" width="14" height="4" fill="#F26B6F"/>
+    <text x="245.4" y="86.5" font-size="11.5" fill="#0E1C4F">kenar</text>
+  </g>
 
   <!-- avlu (duvarın içi) -->
-  <rect x="167" y="421" width="360" height="330" fill="#E8DFCF"/>
+  <rect x="167" y="421" width="360" height="330" fill="#D9C9A8" data-zemin="avlu"/>
   <text x="350" y="600" text-anchor="middle" font-size="16" fill="#0E1C4F" opacity="0.55">avlu</text>
 
   <!-- yeşil: L biçimli pist, köşede sağa döner -->
-  <path d="M90,720 L167,720 L167,407 L512,407 L512,330 L90,330 Z" fill="#9CBF86"/>
+  <path d="M90,720 L167,720 L167,407 L512,407 L512,330 L90,330 Z" fill="#C29B6E" data-zemin="toprak"/>
   <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round">
     <line x1="90" y1="330" x2="90" y2="720"/>
     <line x1="90" y1="720" x2="167" y2="720"/>

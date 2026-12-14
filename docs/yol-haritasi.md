@@ -5,6 +5,24 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Fener: Zeytinyağı'nın tarzı, 18 delikte (14 Aralık 2026; öneri, `ajans/fener-yeni-tarz`)
+
+Kemal (14 Aralık): Zeytinyağı deneme deliğinin görünüşü "müthiş bir tarz", **aynısı Fener delikleri için**; aynı gün Antigravity'nin iki Fener
+tarz görselini onayladı. **Önce:** akşam ışığı, koyu kızıl toprak pistler, koyu lacivert deniz, kaba taş blok duvarlar, bütün burnu kaplayan tek
+bulanık gölge. **Oyunda (18 delik ve önizleme):** Stadyum ve Zeytinyağı'nın gün ışığı (gölge oynanan deliğin çevresinde, keskin); açık, sıcak
+renkler (toprak pist, kum-bej kaya, turkuaza yakın deniz, sığ kıyıda köpük); fener ve bekçi evi badanalı, kulenin kaidesi taş, kiremit çatı, yeşil
+kepenk; taş setlerin duvarı taş etekli, badanalı, harpustalı; Zeytinyağı'nın zeytin ağaçları; seyrek maki; kıyıda iri kum-bej kayalar;
+kenar uçları yuvarlak. Delik, pist,
+engel, zemin türü, fizik, par, kilit, pul, kamera **aynı**. Bir karede çizim sayısı delik başına ortalama ≈ 142 → ≈ 57. Ortak tarz tek yerde
+(`src/sahne/tarz.ts`, `GunIsigi.tsx`); Zeytinyağı da onu kullanır (görünüşü değişmedi). Krokilerin boyası ve lejantı oyunun renk dosyasından
+(`scripts/fener-kroki-renk.mjs`); eski krokiler `docs/galeri/eski/fener-yeni-tarz-oncesi/`. Her delik için kroki, önce, sonra yan yana
+`docs/ekranlar/fener-yeni-tarz/`; Antigravity görseli ve oyun yan yana aynı yerde. 18 bölüm görüntüsü yenilendi. Belge 3.4 "Yeni tarz",
+7. bölümde üç soru (pistin rengi, turun saati, ortam sesi). Eski akşam ışığı `?aksam=1`. Bölüm görüntüsü betiği Fener'de artık sahnenin
+çizildiğini bekliyor (ağ durulunca sahne bazen daha kuruluyordu, görüntü boş çıkıyordu). Yeni model, doku, ses yok. Renkler DENEME.
+**Denendi:** `npm run build` temiz; tarayıcıda telefon boyunda (390 × 844) 18 deliğin açılışı önce ve sonra, önizlemenin genel ve kule
+görünüşü; çizim sayısı tarayıcıda. **Denenmedi:** gerçek telefonda, kare hızı (tarayıcı burada ekran kartsız), parmakla oynama.
+**Kemal'den:** telefonda bakmak; 7. bölümdeki üç soru.
+
 ## Zeytinyağı fabrikası: deneme deliğinin görünüş cilası (14 Aralık 2026; öneri, `ajans/zeytinyagi-cila`)
 
 Kemal (14 Aralık): tur **kooperatifin fabrikasında** (Çiftlik; 1950, modern ve küçük, faaliyette), duvarlar **sağlam ve bakımlı**, sırada

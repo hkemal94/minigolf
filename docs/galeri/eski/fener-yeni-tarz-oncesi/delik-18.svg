@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" font-family="Poppins, sans-serif">
+  <!-- Fener Turu planı · Delik 18 (taslak). Burnun tepesi (final). Kuşbakışı kroki, oyundaki taslağın ölçülerinden (src/fener/deliklerTaslak.ts); ölçü, süre, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 09-12-2026. -->
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E1C4F"/></marker>
+  </defs>
+  <rect width="600" height="900" fill="#FAF8F5"/>
+  <text x="30" y="58" font-size="34" font-weight="600" fill="#0E1C4F">Delik 18</text>
+  <text x="570" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
+
+  <!-- tepe -->
+  <rect x="150" y="110" width="300" height="700" fill="#D9CBA8"/>
+  <text x="200" y="620" text-anchor="middle" font-size="14" fill="#0E1C4F" opacity="0.6">tepe</text>
+
+  <!-- yeşil: kaya pist; geçitten sonra kısa yokuş, delik tepede -->
+  <rect x="258.4" y="132.2" width="83.2" height="652.8" fill="#9CBF86"/>
+  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round">
+    <line x1="258.4" y1="132.2" x2="341.6" y2="132.2"/>
+    <line x1="341.6" y1="132.2" x2="341.6" y2="785"/>
+    <line x1="341.6" y1="785" x2="258.4" y2="785"/>
+    <line x1="258.4" y1="785" x2="258.4" y2="132.2"/>
+  </g>
+
+  <!-- iki kaya, aralarında dar geçit -->
+  <rect x="258.4" y="433" width="28.2" height="51.2" rx="5" fill="#0E1C4F"/>
+  <rect x="313.4" y="433" width="28.2" height="51.2" rx="5" fill="#0E1C4F"/>
+  <text x="248.4" y="463.6" text-anchor="end" font-size="14" fill="#0E1C4F">kayalar</text>
+  <!-- ahşap kanat: kapalıyken geçidin önünde (düz), ışık geçerken açılır (kesik) -->
+  <line x1="313.4" y1="462.6" x2="285.3" y2="462.6" stroke="#D9A441" stroke-width="5" stroke-linecap="round"/>
+  <line x1="309.4" y1="458.6" x2="309.4" y2="430.4" stroke="#D9A441" stroke-width="3" stroke-dasharray="4 3"/>
+  <text x="353.6" y="452.6" font-size="14" fill="#0E1C4F">kanat</text>
+  <text x="353.6" y="472.6" font-size="12" fill="#0E1C4F" opacity="0.75">fenerin ışığı</text>
+  <text x="353.6" y="488.6" font-size="12" fill="#0E1C4F" opacity="0.75">geçerken açılır</text>
+
+  <!-- eğim: ok yokuş aşağıyı (başlangıca doğru) gösterir -->
+  <line x1="326.9" y1="330.6" x2="326.9" y2="390.6" stroke="#0E1C4F" stroke-width="1.6" marker-end="url(#ok)"/>
+  <text x="353.6" y="362.6" font-size="14" fill="#0E1C4F">yokuş</text>
+
+  <path d="M309.6,746.6 L300,497 L300,420.2 L287.2,209" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+
+  <circle cx="309.6" cy="746.6" r="15" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/>
+  <text x="309.6" y="751.6" text-anchor="middle" font-size="15" font-weight="600" fill="#0E1C4F">B</text>
+
+  <circle cx="287.2" cy="209" r="9" fill="#0E1C4F"/>
+  <line x1="287.2" y1="209" x2="287.2" y2="163" stroke="#0E1C4F" stroke-width="2.5"/>
+  <path d="M287.2,163 L313.2,171 L287.2,179 Z" fill="#F26B6F"/>
+
+  <text x="40" y="836" font-size="13" fill="#0E1C4F" opacity="0.7">zemin: kaya · geçit yalnız ışık geçerken açık</text>
+  <line x1="40" y1="850" x2="104" y2="850" stroke="#0E1C4F" stroke-width="4"/>
+  <text x="40" y="875" font-size="14" fill="#0E1C4F">1 m</text>
+  <circle cx="540" cy="830" r="36" fill="none" stroke="#0E1C4F" stroke-opacity="0.25"/>
+  <line x1="562" y1="841.9" x2="518" y2="818.1" stroke="#0E1C4F" stroke-width="2" marker-end="url(#ok)"/>
+  <text x="501.3" y="814.1" text-anchor="middle" font-size="13" font-weight="600" fill="#0E1C4F">K</text>
+</svg>

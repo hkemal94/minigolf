@@ -155,7 +155,7 @@ try {
 
     const isler = [
       ...stadyum.filter((d) => d.durum === 'oyunda').map((d) => ({ tur: 'stadyum', d, url: `${adres}?oyna=1&bot=1&delik=${d.no}` })),
-      ...fener.filter((d) => d.oyunda).map((d) => ({ tur: 'fener', d, url: `${adres}?fenerOnizleme=1&oyna=${d.no}&bot=1&temiz` })),
+      ...fener.filter((d) => d.oyunda).map((d) => ({ tur: 'fener', d, url: `${adres}?fenerOnizleme=1&oyna=${d.no}&bot=1&temiz&olc` })),
       ...zeytinyagi.map((d) => ({ tur: 'zeytinyagi', d, url: `${adres}?tur=zeytinyagi&bot=1&temiz` })),
     ].filter((i) => secildiMi(i.tur, i.d.no));
 
@@ -176,6 +176,9 @@ try {
           // çıkıyordu (fener 1, 7, 12, 14; 11 Aralık 2026). Bu yüzden dokular ve model inene dek (ağ durulana dek) beklenir.
           // Renge bakarak denetim konmadı: Fener 7 gibi kıyı deliklerinde deniz de lacivert.
           await sayfa.waitForLoadState('networkidle', { timeout: 180000 });
+          // 14 Aralık 2026: ağ durulduktan sonra da sahne (arazi, pistlerin birleşik çizimi, fener) bir süre kurulabiliyor; Fener'de
+          // sahnenin gerçekten çizildiğini çizim sayacından bekle (&olc; FenerOnizleme.tsx → Olcum). Zeytinyağı'nda sayaç yok.
+          if (tur === 'fener') await sayfa.waitForFunction(() => window.__bilgi && window.__bilgi.cizim > 15, null, { timeout: 180000, polling: 200 });
           // 18 ve 15: hareketli parçalar başlangıç anında dursun (görüntü her seferinde aynı olsun).
           await sayfa.evaluate(() => window.__fenerSaat?.(0));
         }
