@@ -61,7 +61,7 @@ function sayfa(s) {
     h1 { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.25; }
     .alt { margin: 2px 0 12px; font-size: 12.5px; opacity: 0.7; }
     h2 { margin: 16px 0 2px; font-size: 15px; font-weight: 600; }
-    p { margin: 0; font-size: 14.5px; }
+    p { margin: 0; font-size: 14.5px; overflow-wrap: anywhere; }
     .imza { margin-top: 18px; font-size: 12.5px; opacity: 0.7; }
   </style>
 </head>
