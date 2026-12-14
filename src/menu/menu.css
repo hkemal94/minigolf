@@ -158,7 +158,7 @@
 .mn-bilgi-satir b { font-weight: 600; text-align: right; }
 .mn-destek-adres { font-weight: 600; text-align: right; color: inherit; overflow-wrap: anywhere; }
 .mn-yer-tutucu { font-size: 11px; opacity: 0.7; }
-.mn-hukuk { margin: 6px 0 2px; display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; line-height: 1.45; user-select: text; -webkit-user-select: text; }
+.mn-hukuk { margin: 6px 0 2px; display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; line-height: 1.45; user-select: text; -webkit-user-select: text; overflow-wrap: anywhere; }
 .mn-hukuk p { margin: 0; }
 .mn-hukuk p b { display: block; font-size: 12px; font-weight: 600; }
 .mn-taslak { align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: var(--kiremit); color: var(--krem); font-size: 10.5px; font-weight: 600; }

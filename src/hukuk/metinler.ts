@@ -6,6 +6,8 @@ import type { MetinAnahtari } from '../metinler';
 // hukuk.<sayfa>.<n>.b, yazısı hukuk.<sayfa>.<n>.m; lisans satırları lisans.<n>.b / lisans.<n>.m. Bölüm eklemek için
 // yalnız iki dosyaya yeni anahtar girer. İçerik oyunun gerçekten yaptığından (docs/cikis-hazirlik.json → veriler);
 // veri sorumlusu H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026); destek e-postası Kems Company'nin kurumsal adresi (10 Aralık 2026). Hepsi "TASLAK · hukuki kontrol bekliyor".
+// 14 Aralık 2026: gizlilik ve KVKK metinlerine mağaza sürümünün ödüllü reklamı (AdMob, Avrupa'da onay formu, 13 yaş ve üstü)
+// eklendi (DK Lite #109'daki metin; para modeli belge 6.3); web sürümünde reklam yok.
 // Oyun içinde Hakkında sayfası (src/menu/Hakkinda.tsx), web'de public/gizlilik.html, kosullar.html, kvkk.html aynı
 // yazıları gösterir (scripts/hukuki-sayfalar.mjs üretir; npm run build eskiyse durur).
 
