@@ -366,8 +366,13 @@ const KULE_PARCALARI = new Set(['tas4', 'badana2', 'beyaz', 'harc', 'cam', 'demi
 const KESIT_YARICAP = 3.6;
 // Tur akşam geçer (Kemal, 6 Aralık): fener odasının lambası yanar.
 const LAMBA_RENGI = '#FFD58A';
+// 15'te lambanın parıltısı (11 Aralık 2026): oda içinden yakından bakılınca 1,8 lambayı düz beyaz bir lekeye çevirir (rengi taşar, gölgesi
+// kalmaz); bu değerde lamba yuvarlak ve gölgeli görünür, yine yanar. Yalnız görünüş. DENEME
+const LAMBA_ODADA = 0.3;
 // 15 (fener odası) oynanırken kesit yalnız odanın döşemesinin üstünde (kesitUstu verilir): fener odasının kameraya bakan yarısı (cam, çerçeve,
-// lamba, çatı) kesilir, lambanın altındaki kol görünür; döşeme ve kulenin gövdesi bütün kalır. Model değişmez.
+// çatı) kesilir, lambanın altındaki kol görünür; döşeme ve kulenin gövdesi bütün kalır. Model değişmez.
+// Lamba 15'te kesilmez (11 Aralık 2026): kesilen lambanın içi kameraya dönüyor, parıltısı ve içindeki ışık yüzünden düz beyaz bir dikdörtgen
+// gibi görünüyordu. Krokideki gibi odanın ortasında bütün, yuvarlak bir lamba durur; parıltısı LAMBA_ODADA'ya kısılır.
 function FenerModeli({ kesit, kesitUstu }: { kesit: boolean; kesitUstu?: number }) {
   const gltf = useLoader(GLTFLoader, FENER_MODELI, meshoptBagla);
   const dokular = useDokular();
@@ -375,7 +380,7 @@ function FenerModeli({ kesit, kesitUstu }: { kesit: boolean; kesitUstu?: number 
   const duzlemler = useMemo(() => [new Plane(), new Plane(), new Plane(), new Plane(), new Plane()], []);
   const { sahne, kule } = useMemo(() => {
     const kopya = gltf.scene.clone(true);
-    const kule: { mesh: Mesh; asil: Material; kesik: Material }[] = [];
+    const kule: { mesh: Mesh; asil: Material; kesik: Material; odada?: Material }[] = [];
     kopya.traverse((o) => {
       if (o instanceof Mesh) {
         o.castShadow = true;
@@ -400,7 +405,14 @@ function FenerModeli({ kesit, kesitUstu }: { kesit: boolean; kesitUstu?: number 
           kesik.clippingPlanes = duzlemler;
           kesik.clipIntersection = true;
           kesik.side = DoubleSide;
-          kule.push({ mesh: o, asil, kesik });
+          // 15'te lamba kesilmez, parıltısı kısılır (yukarıdaki not).
+          let odada: Material | undefined;
+          if (ad === 'isik') {
+            const l = (asil as MeshStandardMaterial).clone();
+            l.emissiveIntensity = LAMBA_ODADA;
+            odada = l;
+          }
+          kule.push({ mesh: o, asil, kesik, odada });
         }
       }
     });
@@ -409,7 +421,7 @@ function FenerModeli({ kesit, kesitUstu }: { kesit: boolean; kesitUstu?: number 
   useLayoutEffect(() => {
     gl.localClippingEnabled = kesit;
     for (const k of kule) {
-      k.mesh.material = kesit ? k.kesik : k.asil;
+      k.mesh.material = kesit ? (kesitUstu !== undefined && k.odada ? k.odada : k.kesik) : k.asil;
       // Kesitte iç yüzler de çizilir; kendi gölgesini almasın (çizgili gölge lekesi olmasın).
       k.mesh.receiveShadow = !kesit;
       k.mesh.castShadow = !kesit;
