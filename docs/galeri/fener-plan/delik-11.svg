@@ -14,7 +14,7 @@
   </g>
 
   <!-- yeşil: kulenin dibini çeyrek tur dolanan kavisli pist; iç kenarı kulenin duvarı -->
-  <path d="M328,760 L432,760 A332,332 0 0 0 42.4,433 L60.4,535.5 A228,228 0 0 1 328,760 Z" fill="#C29B6E" stroke="#F26B6F" stroke-width="4" stroke-linejoin="round" data-zemin="toprak"/>
+  <path d="M328,760 L432,760 A332,332 0 0 0 42.4,433 L60.4,535.5 A228,228 0 0 1 328,760 Z" fill="#C29B6E" stroke="#F26B6F" stroke-width="4" stroke-linejoin="round" data-zemin="pist"/>
   <!-- kule (engel; top duvarından seker) -->
   <circle cx="100" cy="760" r="228" fill="#0E1C4F"/>
   <text x="150" y="700" text-anchor="middle" font-size="16" fill="#F3EFE8">kule</text>

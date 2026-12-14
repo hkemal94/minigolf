@@ -86,7 +86,7 @@ const zeminY = (x: number, z: number) => {
 
 // ---------- Dokular (Stadyum'la aynı kaynak ve yükleme yolu: src/oyun/dokular.ts; docs/lisanslar.md) ----------
 // Stadyum'un dokularından burada gerekenler ve burnun kuru otu ile kayası (Poly Haven, CC0).
-const FENER_DOKULARI: DokuAdi[] = ['toprak', 'beton', 'tas', 'ahsap', 'kuruot', 'kaya'];
+const FENER_DOKULARI: DokuAdi[] = ['toprak', 'beton', 'tas', 'ahsap', 'kuruot', 'kaya', 'cim']; // çim: çim görünüşlü pistler (14 Aralık 2026)
 const DokuBaglami = createContext<Dokular | null>(null);
 const useDokular = () => useContext(DokuBaglami)!;
 function DokuluSahne({ children }: { children: ReactNode }) {
@@ -254,6 +254,50 @@ function bosMu(x: number, z: number, pay: number, pistPay = 2): boolean {
 }
 
 type Ornek = { x: number; y: number; z: number; olcek: number; aci: number; bas?: number };
+
+// Deliklerin çevresi (14 Aralık 2026; Kems'in incelemesi, onaylı Antigravity görselleri): pistin yakınına kum-bej köşeli kayalar, seyrek
+// çalı ve küçük zeytinler. Yalnız oynanmayan yerde: bütün pistlerin 1,2 m yakınına, yolların üstüne, avluya, suya ve deliğin açılış
+// kamerasıyla pist arasına (görüşü kapatmasın) konmaz. Yerleri her açılışta aynı. Sayılar ve ölçüler DENEME.
+const CEVRE = { kaya: 12, cali: 9, zeytin: 3, halka: 7 };
+function delikCevresi(): { kaya: Ornek[]; cali: Ornek[]; zeytin: Ornek[] } {
+  const sonuc = { kaya: [] as Ornek[], cali: [] as Ornek[], zeytin: [] as Ornek[] };
+  const seritUzakligi = (x: number, z: number, a: readonly number[], b: readonly number[]) => {
+    const dx = b[0] - a[0];
+    const dz = b[2] - a[2];
+    const t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[2]) * dz) / (dx * dx + dz * dz || 1)));
+    return Math.hypot(x - (a[0] + dx * t), z - (a[2] + dz * t));
+  };
+  for (const d of TASLAK_DELIKLER) {
+    if (d.icMekan) continue;
+    const k = d.dunya.kutular;
+    const x0 = Math.min(...k.map((b) => b.cx - b.kap));
+    const x1 = Math.max(...k.map((b) => b.cx + b.kap));
+    const z0 = Math.min(...k.map((b) => b.cz - b.kap));
+    const z1 = Math.max(...k.map((b) => b.cz + b.kap));
+    const kamera = dunyaya(d, ...d.kamera);
+    const bakis = dunyaya(d, ...d.bakis);
+    const tur = (ad: 'kaya' | 'cali' | 'zeytin', sayi: number, olcek: [number, number], tohum: number) => {
+      let n = 0;
+      for (let i = 0; i < sayi * 25 && n < sayi; i++) {
+        const lx = x0 - CEVRE.halka + karma(i, tohum + d.no * 7) * (x1 - x0 + 2 * CEVRE.halka);
+        const lz = z0 - CEVRE.halka + karma(i, tohum + d.no * 7 + 1) * (z1 - z0 + 2 * CEVRE.halka);
+        const [x, , z] = dunyaya(d, lx, 0, lz);
+        if (Math.hypot(x, z) < 20) continue; // avlu ve fenerin çevresi
+        if (!bosMu(x, z, 1.0, ad === 'zeytin' ? 2.5 : 1.2)) continue;
+        if (seritUzakligi(x, z, kamera, bakis) < 2.4 || Math.hypot(x - kamera[0], z - kamera[2]) < 3) continue;
+        const y = yukseklik(x, z);
+        if (y < 0.4) continue; // su ve kıyı çizgisi
+        const o = olcek[0] + karma(i, tohum + 2) * (olcek[1] - olcek[0]);
+        sonuc[ad].push({ x, y: y - (ad === 'kaya' ? 0.12 * o : 0.05), z, olcek: o, aci: karma(i, tohum + 3) * Math.PI * 2, bas: ad === 'kaya' ? karma(i, tohum + 4) : 0 });
+        n++;
+      }
+    };
+    tur('kaya', CEVRE.kaya, [0.25, 0.8], 51);
+    tur('cali', CEVRE.cali, [0.25, 0.55], 53);
+    tur('zeytin', CEVRE.zeytin, [0.35, 0.55], 55);
+  }
+  return sonuc;
+}
 // taban: [yarıçap, pay] (ölçek 1'de, m). Eğimde nesne ortasındaki yüksekliğe konunca yokuş aşağı yanı havada kalıyordu (9 Aralık 2026,
 // mühendislik taraması: zeytin gövdesi 6 cm, maki 58 cm havada). Nesne, tabanının çevresindeki en alçak yere göre oturur: çevredeki
 // en alçak nokta ortadan pay'dan fazla aşağıdaysa nesne o kadar aşağı iner (pay: nesnenin zaten toprağa gömülü kısmı).
@@ -382,7 +426,9 @@ function BitkiVeKaya() {
       ...dagit(90, 37, (x, z, y) => y > -0.5 && y < 9 && kiyidanUzaklik(x, z) < 9 && kiyidanUzaklik(x, z) > -2 && bosMu(x, z, 5, 14), [1.8, 4.2], 4000),
       ...dagit(30, 35, (x, z) => Math.hypot(x - DENEME.tepe.x, z - DENEME.tepe.z) < 26 && Math.hypot(x - DENEME.tepe.x, z - DENEME.tepe.z) > 5 && bosMu(x, z, 3.5), [0.6, 1.6], undefined, TABAN.kaya),
     ];
-    return { maki, zeytin, kaya };
+    // Deliklerin çevresindeki küçük kaya, çalı ve zeytinler (yukarıda delikCevresi) aynı çizimlere eklenir.
+    const cevre = delikCevresi();
+    return { maki: [...maki, ...cevre.cali], zeytin: [...zeytin, ...cevre.zeytin], kaya: [...kaya, ...cevre.kaya] };
   }, []);
   const parca = useMemo(() => {
     // Zeytin: Zeytinyağı fabrikasındaki ağacın aynısı (eğri gövde, dört öbek taç; 14 Aralık 2026, ortak tarz). Eskisi kadar büyük
@@ -428,8 +474,9 @@ const LAMBA_ODADA = 0.3;
 // gibi görünüyordu. Krokideki gibi odanın ortasında bütün, yuvarlak bir lamba durur; parıltısı LAMBA_ODADA'ya kısılır.
 // Ortak tarz (14 Aralık 2026): modelin malzemeleri Zeytinyağı fabrikasının renklerine iner (src/fener/renkler.ts → MODEL_RENGI):
 // badanalar sıvalı krem, taşlar taş etek, kiremitler çatı, kepenk ve kapılar golf yeşili doğrama, avlu taş döşeme; hepsi mat.
-// Model dosyası değişmedi. Aynı renge inen, kulenin dışındaki parçalar tek çizimde birleşir (telefonda akıcılık).
-const MODEL_DOKUSU_FENER: Record<string, DokuAdi> = { badana: 'beton', badana2: 'beton', badana_kir: 'beton', beyaz: 'beton', zemin: 'tas', harc: 'tas', tas1: 'beton', tas2: 'beton', tas3: 'beton' };
+// Avlunun döşemesi (zemin) 14 Aralık'tan beri sade, büyük taş ya da düz badanalı zemin gibi (arnavut kaldırımı dokusu kalabalıktı; Kems'in
+// incelemesi). Model dosyası değişmedi. Aynı renge inen, kulenin dışındaki parçalar tek çizimde birleşir (telefonda akıcılık).
+const MODEL_DOKUSU_FENER: Record<string, DokuAdi> = { badana: 'beton', badana2: 'beton', badana_kir: 'beton', beyaz: 'beton', zemin: 'beton', harc: 'tas', tas1: 'beton', tas2: 'beton', tas3: 'beton' };
 const ORTAK_MALZEME: Record<string, string> = { badana_kir: 'badana', tas1: 'badana', tas2: 'badana', tas3: 'badana', kiremit2: 'kiremit1', kiremit3: 'kiremit1', kiremit4: 'kiremit1', kepenk2: 'kepenk', yesil_kepenk: 'kepenk', mavi_kapi: 'kepenk', zeytin2: 'zeytin1', zeytin3: 'zeytin1', kaya2: 'kaya', kaya3: 'kaya', servi2: 'servi' };
 // Evin duvarlarına badana: köşe renkleri sıvanın taşa oranı (dokulu malzemenin rengiyle çarpılır), kaide ve kule 1.
 const EV_SINIRI_X = -3.2;

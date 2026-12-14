@@ -7,6 +7,12 @@
 
 ## Fener: Zeytinyağı'nın tarzı, 18 delikte (14 Aralık 2026; öneri, `ajans/fener-yeni-tarz`)
 
+**İkinci tur (aynı gün, aynı dal; Kemal'in üç cevabı ve Kems'in incelemesi):** platform gibi duran 11 delikte (2, 3, 4, 5, 7, 8, 9, 10, 13, 17, 18)
+pistin üstü çim görünüşü, yanları toprak ya da kaya (zemin türü, topun hızı, fizik aynı); kenarlı yanlardan araziye eğimli dolgu (pist
+zemine oturmuş görünür); deliklerin çevresinde küçük kum-bej kayalar, seyrek çalı, küçük zeytinler (oynanmayan yerde, kameranın önüne düşmez);
+kıyı yarları köşeli kum-bej kaya yüzü; avlunun döşemesi sade; cırcır kısıldı, dalga ve rüzgâr öne çıktı. Krokilerde pist "çim görünüşü"
+lejantıyla. Görüntüler, krokiler, bölüm görüntüleri yeniden alındı. 7. bölümdeki üç soru kapandı. Açılış kameraları değişmedi.
+
 Kemal (14 Aralık): Zeytinyağı deneme deliğinin görünüşü "müthiş bir tarz", **aynısı Fener delikleri için**; aynı gün Antigravity'nin iki Fener
 tarz görselini onayladı. **Önce:** akşam ışığı, koyu kızıl toprak pistler, koyu lacivert deniz, kaba taş blok duvarlar, bütün burnu kaplayan tek
 bulanık gölge. **Oyunda (18 delik ve önizleme):** Stadyum ve Zeytinyağı'nın gün ışığı (gölge oynanan deliğin çevresinde, keskin); açık, sıcak

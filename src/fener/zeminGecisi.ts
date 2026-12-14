@@ -263,6 +263,7 @@ export function gecisliAraziMalzemesi(dokular: Dokular, renkler: Record<Yuzey, s
       uZgMaki: { value: carpan(R('maki'), O.kuruot) },
       uZgToprak: { value: carpan(R('toprak'), O.toprak) },
       uZgKaya: { value: carpan(R('kaya'), O.kaya) },
+      uZgKayaDokuOrt: { value: new Vector3(O.kaya[0], O.kaya[1], O.kaya[2]) },
       uZgKiyi: { value: carpan(kiyi, O.toprak) },
       uZgToprakOrt: { value: dogrusal(R('toprak')) },
       uZgYesilOrt: { value: dogrusal(R('maki')) },
@@ -281,7 +282,8 @@ export function gecisliAraziMalzemesi(dokular: Dokular, renkler: Record<Yuzey, s
       `varying vec4 vZgPay; varying float vZgKiyi; varying vec3 vZgDunya; varying vec3 vZgYon;
       uniform sampler2D uZgKuruDoku; uniform sampler2D uZgToprakDoku; uniform sampler2D uZgKayaDoku;
       uniform vec3 uZgKuru; uniform vec3 uZgMaki; uniform vec3 uZgToprak; uniform vec3 uZgKaya; uniform vec3 uZgKiyi;
-      uniform vec3 uZgToprakOrt; uniform vec3 uZgYesilOrt; uniform vec3 uZgKrem;
+      uniform vec3 uZgToprakOrt; uniform vec3 uZgYesilOrt; uniform vec3 uZgKrem; uniform vec3 uZgKayaDokuOrt;
+      float zgKayaPay = 0.0;
       ${GURULTU}
       ${BOYA}
       ` +
@@ -309,6 +311,10 @@ export function gecisliAraziMalzemesi(dokular: Dokular, renkler: Record<Yuzey, s
           vec3 kaya = (texture2D(uZgKayaDoku, vZgDunya.zy / ${sayi(B.kaya)}).rgb + texture2D(uZgKayaDoku, vZgDunya.zy / ${sayi(B.kaya * 2.7)} + 0.43).rgb) * 0.5 * yon.x
                     + (texture2D(uZgKayaDoku, p / ${sayi(B.kaya)}).rgb + texture2D(uZgKayaDoku, p / ${sayi(B.kaya * 2.7)} + 0.43).rgb) * 0.5 * yon.y
                     + (texture2D(uZgKayaDoku, vZgDunya.xy / ${sayi(B.kaya)}).rgb + texture2D(uZgKayaDoku, vZgDunya.xy / ${sayi(B.kaya * 2.7)} + 0.43).rgb) * 0.5 * yon.z;
+          // Kaya yüzü sade ve köşeli (14 Aralık 2026; onaylı Antigravity Fener görselleri: kum-bej low-poly kaya): dokunun koyu
+          // damarları yarıya iner (yarda tahta gibi çizgili görünmesin), yüzey aşağıda köşeli gölgelenir.
+          kaya = mix(kaya, uZgKayaDokuOrt, 0.55);
+          zgKayaPay = w.w;
           vec3 kiyi = texture2D(uZgToprakDoku, p / ${sayi(B.toprak * 0.6)} + 0.21).rgb;
           vec3 renk = kuru * uZgKuru * w.x + toprak * uZgToprak * w.y + maki * uZgMaki * w.z + kaya * uZgKaya * w.w + kiyi * uZgKiyi * wk;
           // Su kenarı: deniz seviyesinin (y = 0) hemen üstü ıslak; suyun değdiği yerde ince, titrek açık çizgi.
@@ -321,8 +327,16 @@ export function gecisliAraziMalzemesi(dokular: Dokular, renkler: Record<Yuzey, s
           renk = zgBoya(renk, p, w.x + w.z, uZgToprakOrt, uZgYesilOrt, w.y + wk);
           diffuseColor.rgb *= renk;
         }`,
+      ).replace(
+        '#include <normal_fragment_maps>',
+        `#include <normal_fragment_maps>
+        {
+          // Kayalık yerde yüzey köşeli: her üçgen düz gölgelenir (low-poly), geçiş kaya payıyla yumuşak.
+          vec3 zgDuz = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));
+          normal = normalize(mix(normal, zgDuz, smoothstep(0.3, 0.75, zgKayaPay)));
+        }`,
       );
   };
-  m.customProgramCacheKey = () => 'fener-zemin-gecis';
+  m.customProgramCacheKey = () => 'fener-zemin-gecis-2';
   return m;
 }

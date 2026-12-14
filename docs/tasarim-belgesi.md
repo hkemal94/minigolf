@@ -939,6 +939,24 @@ Aynı gün Antigravity'nin iki Fener tarz görselini onayladı ("müthiş, böyl
   (`node scripts/fener-kroki-renk.mjs`). Pist eskiden her krokide aynı yeşildi ("zemin: toprak" yazıyordu); artık oyundaki zeminin rengi.
   Eski krokiler `galeri/eski/fener-yeni-tarz-oncesi/`. Kroki, önce ve sonra yan yana: `ekranlar/fener-yeni-tarz/delik-NN-kroki-once-sonra.jpg`.
 
+**Yeni tarz, ikinci tur (14 Aralık 2026; aynı dal).** Kemal'in cevapları (7. bölümdeki üç soru, Kems iletti) ve Kems'in 18 delik incelemesi:
+- *Çim görünüşü* (Kemal: "Platform gibi görünenler yeşil olsun; her bölüm platform olmak zorunda değil"): 2, 3, 4, 5, 7, 8, 9, 10, 13, 17, 18'de
+  pistin üstü Zeytinyağı'nın çimi (`TARZ.cim`), yanları kendi zemini (toprak; 7 ve 18'de köşeli kum-bej kaya). **Zemin türü, topun hızı ve
+  sesi değişmedi** (toprak toprak, kaya kaya; yalnız görünüş). Kuru ot şeritleri kuru ot görünür. Avlu (1, 11, 12), yarın kenarı (6) ve
+  fenerin içi (14–16) kendi görünüşünde. Liste `src/fener/renkler.ts` → `CIM_GORUNUSLU`.
+- *Gömülü görünüş:* 2–10, 13, 17, 18'de kenarlı yanların dışına, kenarın dibinden araziye inen eğimli dolgu (0,7 m dışa, 0,6 m aşağı; 7'de kaya).
+  Pist kutu gibi havada durmuyor, zemine oturmuş görünüyor. Yalnız çizim; topun yolu ve yüksekliği aynı (`renkler.ts` → `GOMULU`).
+- *Kroki:* pist "pist" diye işaretli; çim görünüşlü delikte lejant "pist: çim görünüşü (zemin toprak / kaya)".
+- *Çevre:* deliklerin çevresine kum-bej köşeli küçük kayalar (12), seyrek çalı (9), küçük zeytinler (3); pistlerin 1,2 m yakınına, yollara,
+  avluya, suya ve açılış kamerasıyla pist arasına düşmez.
+- *Kıyı yarları:* arazinin kayalık yerleri köşeli (low-poly) gölgelenir, dokunun koyu damarları yarıya indi: düz kahverengi değil, kum-bej
+  köşeli kaya yüzü.
+- *Avlu döşemesi:* arnavut kaldırımı dokusu yerine sade, büyük taş ya da düz badanalı zemin gibi (aynı renk).
+- *Ses:* cırcır kısıldı (0,35 + 0,25 → 0,08 + 0,05), dalga (0,85 + 0,6 → 1,0 + 0,75) ve rüzgâr (0,5 + 0,38 → 0,65 + 0,5) öne çıktı. DENEME.
+- *Kamera:* açılış kameraları değişmedi. Açılış kareleri pistin arkasından aşağı bakıyor; fener ve bekçi evi hiçbirinde bütün görünmüyor
+  (1 ve 11'de kulenin taş kaidesi). İkisi önizlemede (`?fenerOnizleme=1`, Kule görünüşü) ve oyuncu kamerayı çevirince görünür; açılış
+  açısını değiştirmek ayrı karar.
+
 ### 3.5 Üçüncü tur: Merkez Meydanı ve çarşı (plan, taslak)
 
 Turun adı [Kemal]; belgede "Merkez turu" diye anılır (çalışma adı, ekrana yazılmaz). Ekranda yer adı ve İngilizcesi [Kemal]. Kod kimliği
@@ -2494,14 +2512,9 @@ duvarlar titriyor, "su kenarı" deliklerinde su yok. Tablo ve ölçüm: `plan/mu
 
 Kemal'in kararını bekleyenler.
 
-- **Fener'in yeni tarzı: üç soru** (14 Aralık 2026, `ajans/fener-yeni-tarz`; 3.4 "Yeni tarz"). Önerilen ilk sırada.
-  1. **Pistin rengi.** Onaylanan Antigravity görsellerinde pist yeşil (çim); oyunda Fener'in pistleri toprak, kaya, kuru ot ve taş (zemin türü
-     topun hızını belirler; toprak 1,0, çim 0,65). (a) zemin türleri kalsın, renkler bugünkü gibi (fizik aynı); (b) pistler çim olsun (top
-     daha çok gider, par ve zorluk yeniden denenir); (c) yalnız görünüş yeşil, fizik toprak (önerilmez: göründüğünden yavaş).
-  2. **Turun saati.** 6 Aralık kararı "tur akşam geçer"; 14 Aralık'ta istenen tarz gün ışığı. (a) gün ışığı kalsın, fenerin ışığı ve 18'in
-     geçidi aynı (bugünkü); (b) akşam kalsın (`?aksam=1`'deki gibi), renkler yeni; (c) gün batımı (ikisinin arası, yeni ayar).
-  3. **Ortam sesi.** Fener'in sesinde cırcır böceği var (akşam için seçilmişti). (a) gün ışığında cırcır kısılsın; (b) böyle kalsın.
-
+- ~~**Fener'in yeni tarzı: üç soru**~~ **Kapandı (Kemal, 14 Aralık; Kems iletti):** (1) pistin rengi: "Platform gibi görünenler yeşil olsun;
+  her bölüm platform olmak zorunda değil" (yalnız görünüş, zemin ve fizik aynı; 3.4 "Yeni tarz, ikinci tur"); (2) **gün ışığı kalır**
+  (`?aksam=1` yedek); (3) **cırcır kısılsın**, deniz ve rüzgâr öne çıksın.
 - ~~**Fener'in kilidi, tam tur olunca**~~ **Kapandı (Kemal, 10 Aralık): (a) şimdilik kilitsiz, kilit çıkıştan önce gelir.** (9 Aralık,
   `ajans/fener-tam-tur`.) Fener kartı bugün kilitsiz kalır; Stadyum'u bitirme ve 30 yıldız kilidi mağaza çıkışından önceki bir adımda gelir.
   Seçilmeyenler: (b) şimdi gelsin; (c) kilit hiç olmasın.

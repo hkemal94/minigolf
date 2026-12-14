@@ -14,6 +14,7 @@ export const TARZ = {
   cam: '#2F3A44',
   koyu: '#4A4238', // aralık, delik içi gibi koyu yerler
   avlu: '#D9C9A8', // avlu taş döşemesi
+  cim: '#6E9E4C', // pistin yeşili (çim)
   tasDoseme: '#B5A891', // pistin içindeki taş döşeme şeridi
   toprak: '#C9B386', // yapıların dışındaki kuru toprak
   zeytin: '#7D8758', // zeytin tacı

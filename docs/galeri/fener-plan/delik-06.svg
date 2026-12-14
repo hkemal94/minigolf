@@ -8,15 +8,17 @@
   <text x="570" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
   <g id="lejant" data-kaynak="src/fener/renkler.ts">
     <rect x="30" y="75" width="14" height="14" rx="2" fill="#C4AF8A" stroke="#0E1C4F" stroke-opacity="0.35"/>
-    <text x="49" y="86.5" font-size="11.5" fill="#0E1C4F">kaya</text>
-    <rect x="86.6" y="75" width="14" height="14" rx="2" fill="#CDBC8C" stroke="#0E1C4F" stroke-opacity="0.35"/>
-    <text x="105.6" y="86.5" font-size="11.5" fill="#0E1C4F">yamaç (kuru ot)</text>
-    <rect x="213.6" y="75" width="14" height="14" rx="2" fill="#2E86A6" stroke="#0E1C4F" stroke-opacity="0.35"/>
-    <text x="232.6" y="86.5" font-size="11.5" fill="#0E1C4F">deniz</text>
-    <rect x="276.6" y="75" width="14" height="14" rx="2" fill="#76824F" stroke="#0E1C4F" stroke-opacity="0.35"/>
-    <text x="295.6" y="86.5" font-size="11.5" fill="#0E1C4F">maki</text>
-    <rect x="333.2" y="80" width="14" height="4" fill="#F26B6F"/>
-    <text x="352.2" y="86.5" font-size="11.5" fill="#0E1C4F">kenar</text>
+    <text x="49" y="86.5" font-size="11.5" fill="#0E1C4F">pist: kaya</text>
+    <rect x="125" y="75" width="14" height="14" rx="2" fill="#C4AF8A" stroke="#0E1C4F" stroke-opacity="0.35"/>
+    <text x="144" y="86.5" font-size="11.5" fill="#0E1C4F">kaya</text>
+    <rect x="181.6" y="75" width="14" height="14" rx="2" fill="#CDBC8C" stroke="#0E1C4F" stroke-opacity="0.35"/>
+    <text x="200.6" y="86.5" font-size="11.5" fill="#0E1C4F">yamaç (kuru ot)</text>
+    <rect x="308.6" y="75" width="14" height="14" rx="2" fill="#2E86A6" stroke="#0E1C4F" stroke-opacity="0.35"/>
+    <text x="327.6" y="86.5" font-size="11.5" fill="#0E1C4F">deniz</text>
+    <rect x="371.6" y="75" width="14" height="14" rx="2" fill="#76824F" stroke="#0E1C4F" stroke-opacity="0.35"/>
+    <text x="390.6" y="86.5" font-size="11.5" fill="#0E1C4F">maki</text>
+    <rect x="428.2" y="80" width="14" height="4" fill="#F26B6F"/>
+    <text x="447.2" y="86.5" font-size="11.5" fill="#0E1C4F">kenar</text>
   </g>
 
   <!-- deniz (batı yanı), yar ve kara -->
@@ -28,7 +30,7 @@
   <text x="470" y="470" text-anchor="middle" font-size="14" fill="#0E1C4F" opacity="0.6">kara</text>
 
   <!-- kaya pist (krokinin kaya rengi; 10 Aralık 2026, Kemal); deniz yanı kenarsız, kara yanı ve iki ucu kenarlı -->
-  <rect x="289.4" y="130" width="81.2" height="650" fill="#C4AF8A" stroke="#0E1C4F" stroke-width="1.5" stroke-opacity="0.45" data-zemin="kaya"/>
+  <rect x="289.4" y="130" width="81.2" height="650" fill="#C4AF8A" stroke="#0E1C4F" stroke-width="1.5" stroke-opacity="0.45" data-zemin="pist"/>
   <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round">
     <line x1="370.6" y1="780" x2="370.6" y2="130"/>
     <line x1="289.4" y1="780" x2="370.6" y2="780"/>

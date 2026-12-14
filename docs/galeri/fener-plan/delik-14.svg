@@ -14,7 +14,7 @@
   </g>
 
   <!-- yeşil: galerinin döşemesi, fener odasının çevresinde halka -->
-  <path d="M90,470 a210,210 0 1,0 420,0 a210,210 0 1,0 -420,0 M169.8,470 a130.2,130.2 0 1,0 260.4,0 a130.2,130.2 0 1,0 -260.4,0" fill="#C9BCA2" fill-rule="evenodd" data-zemin="tas"/>
+  <path d="M90,470 a210,210 0 1,0 420,0 a210,210 0 1,0 -420,0 M169.8,470 a130.2,130.2 0 1,0 260.4,0 a130.2,130.2 0 1,0 -260.4,0" fill="#C9BCA2" fill-rule="evenodd" data-zemin="pist"/>
   <!-- korkuluk: dikmelerin arasından geçen top dışarı (+1) -->
   <circle cx="300" cy="470" r="210" fill="none" stroke="#0E1C4F" stroke-width="1.5" stroke-dasharray="3 5"/>
   <g fill="#0E1C4F">

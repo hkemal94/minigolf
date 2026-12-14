@@ -6,8 +6,9 @@
 //   node scripts/fener-kroki-renk.mjs          → docs/galeri/fener-plan/delik-01.svg … delik-18.svg (yerinde)
 //
 // İlk çalışmada eski renkler anlamlarına göre işaretlenir (data-zemin); sonraki çalışmalar yalnız işarete bakar (eski rengi aramaz).
-// Pistin rengi (krokide eskiden her delikte aynı yeşil, "zemin: toprak" yazıyordu) oyundaki zemin türünden: o deliğin pist
-// parçalarında en geniş yer kaplayan zemin (src/fener/deliklerTaslak.ts).
+// Pistin kendisi "pist" diye işaretlenir; rengi oyundaki görünüşünden: çim görünüşlü deliklerde (renkler.ts → CIM_GORUNUSLU; Kemal,
+// 14 Aralık 2026) çim, öbürlerinde o deliğin pist parçalarında en geniş yer kaplayan zemin (src/fener/deliklerTaslak.ts). Lejant
+// çim görünüşlü delikte zemin türünü de yazar (topun hızı zeminden).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,7 +19,7 @@ const KLASOR = join(KOK, 'docs/galeri/fener-plan');
 
 const sunucu = await createServer({ root: KOK, logLevel: 'error', server: { middlewareMode: true, hmr: false } });
 try {
-  const { PIST_RENGI, ARAZI_RENGI } = await sunucu.ssrLoadModule('/src/fener/renkler.ts');
+  const { PIST_RENGI, ARAZI_RENGI, CIM_GORUNUSLU } = await sunucu.ssrLoadModule('/src/fener/renkler.ts');
   const { TARZ } = await sunucu.ssrLoadModule('/src/sahne/tarz.ts');
   const { TASLAK_DELIKLER } = await sunucu.ssrLoadModule('/src/fener/deliklerTaslak.ts');
 
@@ -40,7 +41,7 @@ try {
   const PIST_ANLAMI = { toprak: 'toprak', kaya: 'kaya', kuruOt: 'kuruOt', tas: 'tas' };
 
   // Krokilerdeki eski boya → anlam (yalnız ilk çalışmada). '#9CBF86' pistin kendisi: anlamı deliğe göre.
-  const ESKI = { '#C9C1B5': 'kaya', '#D8C27C': 'kuruOt', '#B59A4A': 'kuruOtCizgi', '#8A6A48': 'tahta', '#D9CBA8': 'yamac', '#E8DFCF': 'avlu', '#CFCAC2': 'yol', '#8FB3CC': 'deniz', '#6E9B5A': 'maki', '#5E7F4A': 'zeytin' };
+  const ESKI = { '#9CBF86': 'pist', '#C9C1B5': 'kaya', '#D8C27C': 'kuruOt', '#B59A4A': 'kuruOtCizgi', '#8A6A48': 'tahta', '#D9CBA8': 'yamac', '#E8DFCF': 'avlu', '#CFCAC2': 'yol', '#8FB3CC': 'deniz', '#6E9B5A': 'maki', '#5E7F4A': 'zeytin' };
 
   function anaZemin(no) {
     const d = TASLAK_DELIKLER.find((t) => t.no === no);
@@ -61,12 +62,16 @@ try {
     svg = svg.replace(/<(rect|path|circle|line|polyline|polygon|ellipse)\b([^>]*?)(\/?)>/g, (tam, ad, ozellik, kapa) => {
       if (/data-zemin=/.test(ozellik)) return tam;
       const boya = (ozellik.match(/\b(?:fill|stroke)="(#[0-9A-Fa-f]{6})"/) ?? [])[1]?.toUpperCase();
-      const anlam = boya === '#9CBF86' ? pist : ESKI[boya];
+      // 6 ve 7'de pist krokinin kaya rengiyle çizilmişti (10 Aralık); çizgili (stroke-width 1.5) olan kaya yüzeyi pistin kendisi.
+      const anlam = boya === '#C9C1B5' && /stroke-width="1\.5"/.test(ozellik) ? 'pist' : ESKI[boya];
       if (!anlam) return tam;
       return `<${ad}${ozellik} data-zemin="${anlam}"${kapa}>`;
     });
     // 2. Boya: işaretli öğenin eski rengi (fill ya da stroke; hangisi eski boyaysa) anlamının rengi olur.
     const kullanilan = new Set();
+    const ZY = { toprak: 'toprak', kaya: 'kaya', kuruOt: 'kuru ot', tas: 'taş' };
+    const cimli = CIM_GORUNUSLU.includes(no);
+    ANLAM.pist = cimli ? { renk: PIST_RENGI.cim, yazi: `pist: çim görünüşü (zemin ${ZY[pist]})` } : { renk: ANLAM[pist].renk, yazi: `pist: ${ZY[pist]}` };
     svg = svg.replace(/<(rect|path|circle|line|polyline|polygon|ellipse)\b([^>]*?)data-zemin="(\w+)"([^>]*?)(\/?)>/g, (tam, ad, on, anlam, arka, kapa) => {
       const r = ANLAM[anlam];
       if (!r) return tam;
@@ -84,13 +89,19 @@ try {
     svg = svg.replace(/>zemin: [^<·]+?( ·|<)/, (_, son) => `>zemin: ${ZEMIN_YAZISI[pist]}${son}`);
     // 4. Lejant: başlığın altında tek satır (renk kutusu + yazı); kenar her zaman.
     svg = svg.replace(/\n?\s*<g id="lejant"[\s\S]*?<\/g>\n?/, '\n');
-    const sira = ['toprak', 'kaya', 'kuruOt', 'tas', 'tahta', 'yamac', 'avlu', 'yol', 'deniz', 'maki', 'zeytin'].filter((a) => kullanilan.has(a));
+    const sira = ['pist', 'toprak', 'kaya', 'kuruOt', 'tas', 'tahta', 'yamac', 'avlu', 'yol', 'deniz', 'maki', 'zeytin'].filter((a) => kullanilan.has(a));
     let x = 30;
     const parcalar = [];
+    let satir = 0; // lejant iki satıra kadar (başlıkla çizimin arası)
     const ekle = (renk, yazi, cizgi = false) => {
+      if (x + 19 + yazi.length * 6.4 > 572) {
+        satir++;
+        x = 30;
+      }
       x = Math.round(x * 10) / 10;
-      parcalar.push(cizgi ? `<rect x="${x}" y="80" width="14" height="4" fill="${renk}"/>` : `<rect x="${x}" y="75" width="14" height="14" rx="2" fill="${renk}" stroke="#0E1C4F" stroke-opacity="0.35"/>`);
-      parcalar.push(`<text x="${x + 19}" y="86.5" font-size="11.5" fill="#0E1C4F">${yazi}</text>`);
+      const y = 75 + satir * 17;
+      parcalar.push(cizgi ? `<rect x="${x}" y="${y + 5}" width="14" height="4" fill="${renk}"/>` : `<rect x="${x}" y="${y}" width="14" height="14" rx="2" fill="${renk}" stroke="#0E1C4F" stroke-opacity="0.35"/>`);
+      parcalar.push(`<text x="${x + 19}" y="${y + 11.5}" font-size="11.5" fill="#0E1C4F">${yazi}</text>`);
       x += 19 + yazi.length * 6.4 + 12;
     };
     for (const a of sira) ekle(ANLAM[a].renk, ANLAM[a].yazi);
@@ -98,7 +109,7 @@ try {
     const lejant = `  <g id="lejant" data-kaynak="src/fener/renkler.ts">\n    ${parcalar.join('\n    ')}\n  </g>\n`;
     svg = svg.replace(/(<text[^>]*>TASLAK · DENEME<\/text>\n)/, `$1${lejant}`);
     writeFileSync(yol, svg);
-    console.log(`delik-${String(no).padStart(2, '0')}.svg · pist: ${pist} · lejant: ${sira.join(', ')}`);
+    console.log(`delik-${String(no).padStart(2, '0')}.svg · pist: ${pist}${cimli ? ' (çim görünüşü)' : ''} · lejant: ${sira.join(', ')}`);
   }
 } finally {
   await sunucu.close();
