@@ -18,6 +18,18 @@ kuşbakışı; deneme botuyla fizik (baştan tam güçle 120 yön: dışarı 0, 
 parmakla vuruş, kare hızı; deliğin baştan sona elle oynanması. **Kemal'den:** telefonda açıp bakmak; belgenin 7. bölümündeki üç soru
 (hangi fabrika, yıkık görünüş, sonraki adım).
 
+## Gizlilik ve KVKK metinlerinde ödüllü reklam (14 Aralık 2026; öneri, `ajans/reklam-hukuki`)
+
+Kems'in işi; örnek DK Lite #109'daki reklamlı metin (kems.company/dk-lite/gizlilik), para modeli belge 6.3. **Oyunda:** Ayarlar → Hakkında →
+Gizlilik politikası ve KVKK aydınlatma metni (oyunda ve herkese açık `public/gizlilik.html`, `kvkk.html`; Türkçe ve İngilizce) artık web ve
+mağaza sürümünü birlikte anlatır: web'de reklam yok; mağaza sürümünde yalnız oyuncu isterse ödüllü reklam (AdMob; karşılığı delikte ikinci
+şans, cezasız geri al, pul ilerlemesini ikiye katlama), AdMob'un aldığı bilgiler, Avrupa'da Google'ın onay formu, yurt dışına aktarım,
+13 yaş ve üstü. KVKK'ya Hukuki sebep, Toplama yöntemi, Seçimleriniz geldi. Gizlilik 13, KVKK 9 bölüm; son güncelleme 14 Aralık. Hukuki
+boşluklar köşeli parantezle açık (hukuki sebep, Türkiye'de onay, yurt dışı aktarım dayanağı; `[Gizlilik seçenekleri]` düğmesi oyunda henüz
+yok). Uzun adresler artık kutudan taşmıyor. Kullanım koşulları ve Play formları değişmedi; oyunda reklam kodu yok. Metinler yine **TASLAK ·
+hukuki kontrol bekliyor**. Görüntüler `docs/ekran-goruntuleri/reklam-hukuki/`. **Denendi:** `npm run build` temiz; tarayıcıda 390 × 844,
+iki dilde. **Denenmedi:** gerçek telefonda. **Kemal'den:** hukuki kontrol.
+
 ## Veri sorumlusu yazıldı (14 Aralık 2026; öneri, `ajans/veri-sorumlusu`)
 
 Kemal (14 Aralık): veri sorumlusu **H. Kemal Gündoğdu (Kems Company) · contact@kems.company** (destek e-postası da aynı adres). **Önce:** gizlilik ve KVKK
@@ -1181,8 +1193,8 @@ oynanır"); gerçek telefonda denenmedi.
   Cards Club'dan sonra, aynı parçalarla: tek reklam kapısı (`src/reklam/`; web'de ödülü reklamsız verir), AdMob eklentisi (önce yalnız
   Google'ın deneme reklamları), Avrupa izin penceresi ve Ayarlar'da "Gizlilik seçenekleri", ödül düğmesinin yazısı ve "Hayır,
   teşekkürler", günlük sınır DENEME. Hesapları Kemal açar (belge 6.3).
-- **Mağaza sürümünde reklamlı hâli yazılacak (veri sorumlusu 14 Aralık'ta geldi: H. Kemal Gündoğdu, Kems Company):** gizlilik, KVKK, koşullar; Play'in veri güvenliği,
-  "Reklam içerir" ve hedef kitle formları. Bugünkü hukuki taslaklar (5.6) web sürümünü anlatır ("reklam, satın alma yok"); değişmedi.
+- **Mağaza sürümünde reklamlı hâli yazılacak (veri sorumlusu 14 Aralık'ta geldi: H. Kemal Gündoğdu, Kems Company):** ~~gizlilik, KVKK~~
+  (14 Aralık, `ajans/reklam-hukuki`: taslak, hukuki kontrol bekliyor), koşullar; Play'in veri güvenliği, "Reklam içerir" ve hedef kitle formları.
 - Yayından önce: mağaza paketi `npm run build:magaza` ile derlenir; gizli deneme girişi (Hakkında → Sürüm → "Deneme kodu", `DENEME_KODU`)
   o pakete girmez (14 Aralık 2026, `docs/deneme-girisi.md`).
 
