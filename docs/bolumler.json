@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncellendi": "2026-12-12",
+  "guncellendi": "2026-12-14",
   "turlar": [
     {
       "id": "stadyum",
@@ -407,6 +407,23 @@
           "kroki": "docs/galeri/fener-plan/delik-18.svg",
           "oyunda": "docs/bolumler/fener-18.jpg",
           "goruntuTarihi": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "zeytinyagi",
+      "ad": "Zeytinyağı fabrikası (taslak)",
+      "delikler": [
+        {
+          "no": 1,
+          "yer": "Deneme deliği",
+          "par": 3,
+          "zorluk": "orta",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/zeytinyagi/delik-01.svg",
+          "oyunda": "docs/bolumler/zeytinyagi-01.jpg",
+          "goruntuTarihi": "2026-12-14"
         }
       ]
     }

@@ -30,6 +30,10 @@
       "baslik": "Merkez turu (taslak plan)"
     },
     {
+      "id": "zeytinyagi",
+      "baslik": "Zeytinyağı fabrikası turu (taslak, tek deneme deliği)"
+    },
+    {
       "id": "eski",
       "baslik": "Eski sürümler"
     }
@@ -5849,6 +5853,24 @@
       "durum": "taslak",
       "yol": "docs/galeri/eski/fener-15-lamba-oncesi/fener-15-acilis.jpg",
       "not": "docs/bolumler/fener-15.jpg'nin lamba düzeltmesinden önceki hâli."
+    },
+    {
+      "bolum": "zeytinyagi",
+      "grup": "Zeytinyağı fabrikası · deneme deliği (14 Aralık; ?tur=zeytinyagi, öneri)",
+      "baslik": "Deneme deliği · kroki (kuşbakışı, lejantlı)",
+      "tarih": "2026-12-14",
+      "durum": "taslak",
+      "yol": "docs/galeri/zeytinyagi/delik-01.svg",
+      "not": "Oyunun kendi planından çizildi (src/zeytinyagi/plan.ts → scripts/zeytinyagi-kroki.mjs): çim, taş döşeme, tahta, kenar, engeller ve avlu oyundakiyle aynı yerde ve lejanttaki renkte. Ölçü, par (3), zorluk (orta) DENEME. Tur ve delik adı yok. Su yok. Fabrikanın içi künyede yok: avlu, duvar, eşya yalnız görünüş."
+    },
+    {
+      "bolum": "zeytinyagi",
+      "grup": "Zeytinyağı fabrikası · deneme deliği (14 Aralık; ?tur=zeytinyagi, öneri)",
+      "baslik": "Deneme deliği · kroki ve oyun yan yana (kuşbakışı ve açılış)",
+      "tarih": "2026-12-14",
+      "durum": "taslak",
+      "yol": "docs/galeri/zeytinyagi/kroki-ve-oyun.jpg",
+      "not": "Solda kroki, ortada oyun aynı açıdan (kuşbakışı, telefon boyu 390 × 844), sağda oyunun açılış görüntüsü (Antigravity'nin 11 Aralık 'his' görselleri gibi yukarıdan, köşeden). Görünüş, ışık, renkler DENEME."
     }
   ]
 }

@@ -5,6 +5,19 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Zeytinyağı fabrikası: tek deneme deliği (14 Aralık 2026; öneri, `ajans/zeytinyagi-deneme`)
+
+Kemal (13 Aralık soru turu): sıradaki tur **Zeytinyağı fabrikası**; oyun Antigravity'nin 11 Aralık "his" görsellerine yaklaşsın, **önce bir
+delik denenir**. **Oyunda:** yeni, ayrı bir TASLAK tur; yalnız adresle açılır: **`?tur=zeytinyagi`**. Ana ekranda kartı yok, Stadyum ve
+Fener değişmedi. Çatısız taş avluda S biçimli, kenarlı tek delik: çim, pistin içinde taş döşeme şeritleri, tahta kesim; engeller değirmen
+taşı, toprak küp, kesme taş; avluda değirmen taşları, küpler, sandık, yalak, dışarıda zeytinler. Kamera açılışta yukarıdan, köşeden.
+Ölçü, par (3), zorluk, renk, ışık DENEME; tur ve delik adı yok. Plan, kroki ve oyun tek kaynaktan (`src/zeytinyagi/plan.ts`): kroki
+`docs/galeri/zeytinyagi/delik-01.svg`, yan yana görüntü `docs/galeri/zeytinyagi/kroki-ve-oyun.jpg`; bölüm kartı `docs/bolumler.json`
+(taslak). Yeni model, doku, ses yok. Belge 3.6. **Denendi:** `npm run build` temiz; tarayıcıda telefon boyunda (390 × 844) açılış ve
+kuşbakışı; deneme botuyla fizik (baştan tam güçle 120 yön: dışarı 0, takılma 0; 1 m'den deliğe giriyor). **Denenmedi:** gerçek telefonda,
+parmakla vuruş, kare hızı; deliğin baştan sona elle oynanması. **Kemal'den:** telefonda açıp bakmak; belgenin 7. bölümündeki üç soru
+(hangi fabrika, yıkık görünüş, sonraki adım).
+
 ## Gizlilik ve KVKK metinlerinde ödüllü reklam (14 Aralık 2026; öneri, `ajans/reklam-hukuki`)
 
 Kems'in işi; örnek DK Lite #109'daki reklamlı metin (kems.company/dk-lite/gizlilik), para modeli belge 6.3. **Oyunda:** Ayarlar → Hakkında →

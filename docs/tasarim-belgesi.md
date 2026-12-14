@@ -983,6 +983,36 @@ hareketliler ve turun açılması. Pul serisi ayrı iş (İllüstratör). Açık
   (b) gelirse uzak silüetler için ayrı iş gerekir. Meydan görünüşünde caminin minaresi arkada görünür; karakol (bayraklı) Genel görünüşte meydanın güneybatı köşesinde.
 - Ekran görüntüleri `galeri/merkez-onizleme/` (galeride "Merkez turu"). Ölçüler, renkler, ışık DENEME.
 
+### 3.6 Sıradaki tur: Zeytinyağı fabrikası (TASLAK, tek deneme deliği; 14 Aralık 2026, öneri, `ajans/zeytinyagi-deneme`)
+
+Karar (Kemal, 13 Aralık 2026 soru turu, Kems-Ajans `docs/soru-cevap/genel-yon-2.md`): turun yeri **Zeytinyağı fabrikası**; Antigravity'nin
+11 Aralık "his" görselleri için "keşke böyle bölüm hazırlayabilsek" → **oyun bu görüntüye yaklaşsın, önce bir delik denenir.** Görseller:
+Kems-Ajans `gece-turu-gorseller` dalı `gorseller/2026-12-11/antigravity-is2-fabrika-1.jpg` ve `-2.jpg` (yapay zekâ taslağı; oyuna
+konmadı, yalnız yön). Turun adı, delik adı, ekranda yer adının kesin biçimi [Kemal]; bugün ekranda "Zeytinyağı fabrikası · Deneme deliği"
+yazar (yer, ad değil).
+
+- *Nasıl açılır:* yalnız adresle, **`?tur=zeytinyagi`** (ör. https://hkemal94.github.io/minigolf/?tur=zeytinyagi). Ana ekranda kartı yok,
+  `src/oyun/turlar.ts`'teki tur listesine girmedi; Stadyum ve Fener'e dokunulmadı. Kayıt, yıldız kaydı, pul, ortam sesi yok. Altta
+  Yeniden, Topa dön ve Ana ekran düğmeleri. Kod `src/zeytinyagi/` (ayrı yüklenir; `src/main.tsx`).
+- *Oynanış:* Fener'in taslak delik sahnesi (`src/fener/Oyna.tsx` → `OynaSahne`; bu iş için "delik" verilebilir oldu, Fener değişmedi):
+  aynı fizik, vuruş, vuruş göstergesi, topa dönüş, engel arkasında şeffaflık. Zeminlerin yavaşlaması tek tablodan (`src/oyun/zeminler.ts`:
+  çim, taş, tahta).
+- *Delik (DENEME):* S biçimli, her yanı kenarlı pist, en 0,9 m, yol ≈ 12,6 m; par 3, orta. Başlangıç düzlüğü (çim) → pistin içinde taş
+  döşeme şeridi → sağa dönüş (çeyrek daire) → tahta kesim → çim, iç kenara dayalı dik **değirmen taşı** (top dış yandan, ≈ 0,44 m aralıktan
+  geçer) → sola dönüş → taş şeridi → **toprak küp** (solda) ve **kesme taş** (sağda) sırayla, slalom → delik yuvarlak ucun önünde.
+  Su yok. Deneme botu: baştan tam güçle 120 yönde top dışarı çıkmıyor, takılmıyor; 1 m'den deliğe giriyor.
+- *Görünüş (DENEME):* çatısız taş avlu; arka, sol ve sağ duvar yüksek (pencereler koyu girinti, üstlerinde ahşap lento), sol duvarın
+  kameraya yakın yarısı ve ön duvar alçak (pisti örtmesin); arka duvarda üçgen alın, sağ duvarda kapı, avlunun içinde kemerli ara duvar.
+  Avluda yatık ve dik değirmen taşları, toprak küpler, sandıklar, taş yalak; duvarların dışında zeytin ağaçları. Sabah ışığı, gök krem →
+  açık mavi. Kamera açılışta sol önden, yukarıdan (görsellerdeki gibi köşeden). **Künyede fabrikanın içi tarif edilmiyor**: avlu, duvar,
+  eşya yalnız görünüştür, kanon değildir. Görsellerdeki yıkık duvarlar yapılmadı (iki fabrika da künyede sağlam: eskisi bugün Sade Meyhane,
+  kooperatifinki faaliyette); soru 7. bölümde.
+- *Kroki ile birebir:* deliğin tek kaynağı `src/zeytinyagi/plan.ts`; oyun da kroki de buradan çizilir. Kroki `node scripts/zeytinyagi-kroki.mjs`
+  ile üretilir (`galeri/zeytinyagi/delik-01.svg`, lejantlı); lejanttaki renk oyunda dokunun ortalama rengidir. Kroki ve oyun aynı açıdan
+  yan yana: `galeri/zeytinyagi/kroki-ve-oyun.jpg`. Bölüm kartı `docs/bolumler.json` → `zeytinyagi` (taslak), görüntüsü
+  `bolumler/zeytinyagi-01.jpg` (`npm run bolum-goruntuleri -- zeytinyagi:1`).
+- *Model ve doku:* yeni dosya yok; biçimler kodla, dokular Stadyum ve Fener'inkiler (`docs/lisanslar.md`).
+
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
 ### 4.1 Yer (künye)
@@ -2634,6 +2664,15 @@ Kemal'in kararını bekleyenler.
      çizilir); (b) binanın köşesiyle kenar arasında dar geçit, direk yok; (c) pazar binası turdan çıkar, 8 çarşının arka sokağına taşınır.
 - ~~**Merkez Adım 0: çeşme ve çınarın yeri**~~ **Kapandı (Kemal, 9 Aralık 2026):** (b) çınar KKM haritasındaki gibi meydanın ortasında;
   çeşme meydanın içinde, çınarın ≈ 13 m güneybatısında (yeri öneri), final 18 çınarın çevresinde (3.5).
+
+- **Zeytinyağı fabrikası deneme deliğinden** (14 Aralık; 3.6, `ajans/zeytinyagi-deneme`; önerilen ilk sırada):
+  1. **Tur hangi fabrikada geçsin?** (a) Çiftlik'teki kooperatifin fabrikası (1950, faaliyette; avlu ve zeytinlik); (b) İskele'deki eski
+     fabrikanın taş binası (bugün Sade Meyhane); (c) ikisi de değil, adsız bir fabrika avlusu (künyeye bağlanmaz).
+  2. **Görsellerdeki yıkık duvar görünüşü olsun mu?** (a) hayır, duvarlar sağlam kalsın (deneme böyle; künyede iki fabrika da sağlam);
+     (b) evet, yıkık ve çatısız (görsellere daha yakın; künyede böyle bir yer yok, Kemal'in kararı gerekir); (c) yarı: duvar sağlam, avluda
+     eski ekipman kalıntıları çok.
+  3. **Deneme deliği nasıl?** (a) bu dille kalan 17 delik planlansın; (b) önce görünüş düzeltilsin (not ile), sonra plan; (c) başka bir
+     delik biçimiyle ikinci deneme.
 
 ## 8. Ödül: pul koleksiyonu
 
