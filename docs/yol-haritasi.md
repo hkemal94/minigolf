@@ -7,7 +7,7 @@
 
 ## Veri sorumlusu yazıldı (14 Aralık 2026; öneri, `ajans/veri-sorumlusu`)
 
-Kemal (14 Aralık): veri sorumlusu **Kems Company · contact@kems.company** (destek e-postası da aynı adres). **Önce:** gizlilik ve KVKK
+Kemal (14 Aralık): veri sorumlusu **H. Kemal Gündoğdu (Kems Company) · contact@kems.company** (destek e-postası da aynı adres). **Önce:** gizlilik ve KVKK
 metinlerinde `[Kemal: veri sorumlusu]` yer tutucusu. **Oyunda:** Ayarlar → Hakkında → Gizlilik politikası (Kapsam) ve KVKK aydınlatma
 metni (Veri sorumlusu) bu satırı gösterir; herkese açık `public/gizlilik.html` ve `kvkk.html` Türkçe ve İngilizce aynı. Derleme denetimi
 artık yer tutucuyu değil bu satırı arar (`scripts/hukuki-sayfalar.mjs`). Belge 5.6 ve 7. bölüm (soru cevaplandı), çıkış tablosundaki iki
@@ -1168,7 +1168,7 @@ oynanır"); gerçek telefonda denenmedi.
   Cards Club'dan sonra, aynı parçalarla: tek reklam kapısı (`src/reklam/`; web'de ödülü reklamsız verir), AdMob eklentisi (önce yalnız
   Google'ın deneme reklamları), Avrupa izin penceresi ve Ayarlar'da "Gizlilik seçenekleri", ödül düğmesinin yazısı ve "Hayır,
   teşekkürler", günlük sınır DENEME. Hesapları Kemal açar (belge 6.3).
-- **Mağaza sürümünde reklamlı hâli yazılacak (veri sorumlusu 14 Aralık'ta geldi: Kems Company):** gizlilik, KVKK, koşullar; Play'in veri güvenliği,
+- **Mağaza sürümünde reklamlı hâli yazılacak (veri sorumlusu 14 Aralık'ta geldi: H. Kemal Gündoğdu, Kems Company):** gizlilik, KVKK, koşullar; Play'in veri güvenliği,
   "Reklam içerir" ve hedef kitle formları. Bugünkü hukuki taslaklar (5.6) web sürümünü anlatır ("reklam, satın alma yok"); değişmedi.
 - Yayından önce: mağaza paketi `npm run build:magaza` ile derlenir; gizli deneme girişi (Hakkında → Sürüm → "Deneme kodu", `DENEME_KODU`)
   o pakete girmez (14 Aralık 2026, `docs/deneme-girisi.md`).

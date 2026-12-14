@@ -1713,12 +1713,12 @@ Kapat". Mağaza derlemesinde Sürüm satırı hep düz yazı (Kararların geçmi
 Üç metin, hepsi **TASLAK · hukuki kontrol bekliyor**. İçerik yalnız oyunun gerçekten yaptığından (`docs/cikis-hazirlik.json` →
 `veriler`): hesap yok, kişisel veri istenmez; ayarlar ve ilerleme yalnız tarayıcının yerel kaydında; internete veri gönderilmez
 (analitik, reklam, satın alma yok; yazı tipi, model, doku oyunla gelir); okunan tek cihaz ayarı "hareketi azalt", titreşim kullanılır;
-GitHub Pages'in sunucu günlüğü notu. Veri sorumlusu **Kems Company · contact@kems.company** (Kemal, 14 Aralık 2026; önce `[Kemal: veri sorumlusu]` yer tutucusuydu); destek e-postası contact@kems.company (10 Aralık 2026).
+GitHub Pages'in sunucu günlüğü notu. Veri sorumlusu **H. Kemal Gündoğdu (Kems Company) · contact@kems.company** (Kemal, 14 Aralık 2026; önce `[Kemal: veri sorumlusu]` yer tutucusuydu); destek e-postası contact@kems.company (10 Aralık 2026).
 - **Tek kaynak:** yazılar `src/metinler/tr.json` ve `en.json`'da (`hukuk.*`, `lisans.*`; bölüm n: `hukuk.<sayfa>.<n>.b` / `.m`).
   Oyundaki Hakkında ve herkese açık sayfalar aynı yazıyı gösterir.
 - **Herkese açık sayfalar:** `public/gizlilik.html`, `kosullar.html`, `kvkk.html` (tek sayfa düz HTML, Türkçe ve İngilizce alt alta,
   marka renkleri; dış yazı tipi ya da istek yok). `npm run hukuk` üretir (`scripts/hukuki-sayfalar.mjs`); `npm run build` sayfalar
-  yazılarla aynı değilse, Türkçe ile İngilizcenin bölüm sayısı farklıysa, veri sorumlusu Kemal'in verdiği değilse (Kems Company · contact@kems.company) ya da destek
+  yazılarla aynı değilse, Türkçe ile İngilizcenin bölüm sayısı farklıysa, veri sorumlusu Kemal'in verdiği değilse (H. Kemal Gündoğdu (Kems Company) · contact@kems.company) ya da destek
   e-postasından başka bir e-posta yazılmışsa durur. Birleşince adres: https://hkemal94.github.io/minigolf/gizlilik.html (kosullar, kvkk aynı biçimde).
 - **Lisanslar ve emeği geçenler:** `docs/lisanslar.md`'den kısa liste (yapım, Poppins, kütüphaneler, dokular, modeller, kodla
   çizilenler, logo ve pullar "yapay zekâ ile üretildi"). Emeği geçenlerin adları `[Kemal: emeği geçenler]`. Yeni kaynak eklenince
@@ -1820,7 +1820,7 @@ Minigolf) **ücretsiz + yalnız isteğe bağlı ödüllü reklam**. 15 Kasım ka
 - **Reklam ağı:** AdMob (Google). **Hedef yaş:** 13 ve üstü (mağazadaki "Hedef kitle").
 - **Web sürümü:** reklam yok; ödül reklamsız verilir. Web yalnız deneme (`CLAUDE.md`).
 - **Sayılar:** günlük ödüllü reklam sınırı DENEME / [Kemal]. Gelir tahmini: veri yok.
-- Mağaza sürümünün gizlilik, KVKK ve koşullar metni reklamlı hâle göre ayrıca yazılacak (veri sorumlusu 14 Aralık'ta geldi: Kems Company; yol haritası).
+- Mağaza sürümünün gizlilik, KVKK ve koşullar metni reklamlı hâle göre ayrıca yazılacak (veri sorumlusu 14 Aralık'ta geldi: H. Kemal Gündoğdu, Kems Company; yol haritası).
   5.6'daki bugünkü taslaklar web sürümünü anlatır ("reklam, satın alma yok"), değişmedi.
 
 ~~**Karar (Kemal, 15 Kasım):** yalnız telefon uygulamasında; kart oyunu gibi: ipucu gibi yardımcılar
@@ -2560,7 +2560,7 @@ Kemal'in kararını bekleyenler.
   4. ~~Üç rozetin adı~~ **Tek Vuruş, Par Altı, Tertemiz.**
 - ~~Kilit kuralının yıldız sayısı~~ (1 Aralık; 3.1): **cevaplandı, Kemal 1 Aralık: 30** (öneri 36'ydı; seçenekler 36, 27, 45).
 - **Çıkışa hazırlık (8 Aralık; 5.4–5.6), Kemal'in kararını bekleyenler** (oyunda şimdilik yer tutucu ya da eski hâli):
-  1. ~~Veri sorumlusu (ad, adres, iletişim): `[Kemal: …]`.~~ **Cevaplandı (Kemal, 14 Aralık 2026): Kems Company · contact@kems.company**
+  1. ~~Veri sorumlusu (ad, adres, iletişim): `[Kemal: …]`.~~ **Cevaplandı (Kemal, 14 Aralık 2026): H. Kemal Gündoğdu (Kems Company) · contact@kems.company**
      (öneri, `ajans/veri-sorumlusu`; gizlilik, KVKK metinlerinde). (Destek e-postası cevaplandı: contact@kems.company, 10 Aralık 2026.)
      Kemal, 9 Aralık: DK Lite'a vereceği cevap Minigolf'e de geçer.
   2. Emeği geçenlerin adları (Lisanslar ve emeği geçenler → Yapım). **Kemal, 9 Aralık: DK Lite'ınkiyle aynı** (1 gibi; cevap bekleniyor).
