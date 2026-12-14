@@ -88,11 +88,12 @@ for (const s of SAYFALAR) {
     console.log(`yazıldı: public/${s}.html`);
   }
 }
-// Veri sorumlusu uydurulmasın: Kemal yer tutucusu kalmalı. Destek e-postası Kems Company'nin kurumsal adresi (10 Aralık 2026);
+// Veri sorumlusu Kemal'in verdiği: H. Kemal Gündoğdu (Kems Company) · contact@kems.company (14 Aralık 2026). Destek e-postası Kems Company'nin kurumsal adresi (10 Aralık 2026);
 // metinlerde ondan başka e-posta adresi olmamalı, Türkçe ile İngilizcede aynı olmalı.
+const VERI_SORUMLUSU = 'H. Kemal Gündoğdu (Kems Company) · contact@kems.company';
 if (TR['hakkinda.destekAdres'] !== EN['hakkinda.destekAdres']) farkli.push('destek e-postası Türkçe ile İngilizcede farklı');
 for (const d of [TR, EN]) {
-  if (!/^\[Kemal: /.test(d['hukuk.kvkk.1.m'])) farkli.push('veri sorumlusu Kemal yer tutucusu değil');
+  if (d['hukuk.kvkk.1.m'] !== VERI_SORUMLUSU) farkli.push('veri sorumlusu Kemal\'in verdiği değil (H. Kemal Gündoğdu (Kems Company) · contact@kems.company)');
   const adresler = new Set(JSON.stringify(d).match(/[a-z0-9._-]+@[a-z0-9-]+\.[a-z]+/gi) ?? []);
   adresler.delete(d['hakkinda.destekAdres']);
   if (adresler.size) farkli.push('metinlerde destek e-postasından başka e-posta adresi var (Kemal onaylamadan yazılmaz)');
