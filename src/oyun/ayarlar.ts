@@ -44,6 +44,10 @@ export const FIZIK = {
   darKarsi: -0.5,
   darAralik: 0.2,
   darSiki: 0.1,
+  // DENEME · 5. deliğin oval kenarı (11 Aralık 2026, titreme): kenar 96 kısa parçadan (≈ 9 cm); her parçanın fizik kutusu ucundan
+  // komşusunun arkasına bu kadar (m) uzar (önceden kenarın yarı eni, 3 cm). Ovalin sivri ucuna hızlı çarpan top kısa kutunun ucundaki
+  // köşeye de değip aynı çarpmada iki kez sekiyordu. Uzantı kenarın dışında kalır (oval dışbükey): görünmez, pist aynı.
+  ovalBindirme: 0.15,
   // Bir vuruş en çok bu kadar sürer (saniye); top bir yerde sıkışıp titrerse oyun kilitlenmesin diye durdurulur.
   enUzunVurus: 30,
   // Top bu hızın altında bu kadar süre kalırsa durmuş sayılır.
