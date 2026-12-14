@@ -206,7 +206,7 @@ export function gecisliAraziGeometrisi(): BufferGeometry {
 const sayi = (v: number) => v.toFixed(4);
 
 // Ortak gürültü (GLSL): değer gürültüsü, katmanlı gürültü.
-const GURULTU = /* glsl */ `
+export const GURULTU = /* glsl */ `
 float zgHash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float zgGurultu(vec2 p) {
   vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
