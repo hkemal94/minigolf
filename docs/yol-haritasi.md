@@ -15,6 +15,13 @@ derinliğe göre (sığ açık ve saydam, derin koyu), yüzeyde hafif kıpırtı
 `docs/ekranlar/fener7-su-kiyi/`; bölüm görüntüsü yenilendi. **Denendi:** `npm run build` temiz; tarayıcıda telefon boyunda (390 × 844) açılış,
 üstten, yandan ve Fener genel görünüşü. **Denenmedi:** gerçek telefonda, kare hızı. **Kemal'den:** yok.
 
+## Bölüm görüntüleri: Fener 1, 7, 12, 14 yeniden çekildi (11 Aralık 2026; öneri, `ajans/bolum-goruntuleri-fener`)
+
+KKM → Minigolf → Bölümler'deki dört Fener görüntüsü çoğu boş lacivert bir leke gibiydi. **Neden:** görüntü betiği top ve kamera hazır
+olunca 2,5 sn bekleyip çekiyordu; Fener'de arazi, pist, duvar ve fener (dokular, model) ayrıca yükleniyor, yavaş kalınca sahne gelmeden
+boş arka plan çekiliyordu. **Düzeltme:** `araclar/bolum-goruntuleri.mjs` dokular ve model inene dek bekliyor. Oyunun kodu değişmedi.
+**Denendi:** dört görüntü telefon boyunda (390 × 844) yeniden alındı ve bakıldı; `npm run build` temiz. **Kemal'den:** yok.
+
 ## Kalan titremeler: Stadyum 5 ve 7 bitti (11 Aralık 2026; öneri, `ajans/titreme-kalan`)
 
 #77 ve #78'den sonra 36 delikte kalan 17 titreyen atışın en çok olduğu delikler tek tek incelendi (Fener 15 hariç; ona ayrı bakılıyor).
