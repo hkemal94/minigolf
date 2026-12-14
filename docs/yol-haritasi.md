@@ -5,6 +5,24 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Fener 15: lambanın yerindeki beyaz dikdörtgen gitti (11 Aralık 2026; öneri, `ajans/fener15-lamba`)
+
+**Ne görünüyordu:** Fener 15'in açılışında (ve oynarken) odanın ortasında, lambanın yerinde düz beyaz bir dikdörtgen. **Sebep oyunun kendisi,
+görüntü betiği değil:** 15 oynanırken fener odasının kameraya bakan yarısı kesiliyor (kol görünsün diye); lamba da bu kesite giriyordu. Yarısı
+kesilen lambanın içi kameraya dönüyor; o yüz akşam için verilen parıltıyla (1,8) ve lambanın tam ortasındaki ışıkla rengi taşacak kadar
+aydınlanıyor, gölgesi kalmıyor: düz beyaz bir yüzey. Ayrı ayrı denendi: parıltı kapalıyken de, lambanın içindeki ışık kapalıyken de yine beyaz
+(ikisi de tek başına taşırıyor); lamba kesilmeyince bütün bir silindir olarak görünüyor. Tarayıcının iki ayrı çizim yoluyla (SwiftShader ve
+ANGLE) piksel piksel aynı çıktı; yani tarayıcıya özgü bir bozulma değil. **Oyunda:** yalnız 15'te lamba kesilmez, odanın ortasında bütün durur
+(krokideki gibi ortada yuvarlak lamba) ve parıltısı 0,3'e kısılır (`LAMBA_ODADA`, DENEME, yalnız görünüş): lamba 16 köşeli, gölgeli, sarımsı
+görünür, yine yanar. Öbür deliklerde lamba aynı (uzaktan yanan lamba); fizik, kol, kenar, pist, delik ve par aynı (fizik dosyasına dokunulmadı).
+Öbür fener deliklerine bakıldı: lamba yalnız 15'in görüntüsünde görünüyor (14'te fener odasının camı koyu, lamba seçilmiyor; 16'da kamera
+aşağıda). Yalnız Fener 15'in görüntüsü yeniden alındı.
+
+Görüntü `docs/ekranlar/fener15-lamba/kroki-once-sonra.jpg` (galeride: kroki, önce, sonra yan yana); eski açılış görüntüsü
+`docs/galeri/eski/fener-15-lamba-oncesi/`. **Denendi:** `npm run build` temiz; tarayıcıda telefon boyunda (390 × 844) açılış ve kol dönerken
+bir an. **Denenmedi:** gerçek telefonda; parmakla oynanması. **Kemal'den:** lambanın krokide lacivert bir daire olduğu; oyunda modelin sarımsı
+lambası kaldı (renk değişmedi). Krokideki gibi koyu olsun istenirse ayrı iş.
+
 ## Fener 15: cam köşesinde titreme bitti (11 Aralık 2026; öneri, `ajans/fener15-donen-kol`)
 
 Mühendislik taramasının son titreme işi; taramada "dönen kol" diye geçiyordu. **Neden titriyordu:** ölçümde titreyen 10 atışın 9'unda kol hiç
