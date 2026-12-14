@@ -1,9 +1,17 @@
 // GİZLİ DENEME ANAHTARI (Kemal, 5 Aralık 2026: "deneme sürecinde bana tüm bölümler açık olsun, ben olduğumu anla";
-// seçim "gizli deneme anahtarı", dört oyunda aynı). Ayarlar'daki Sürüm satırına 7 kez art arda dokununca kod penceresi
-// açılır; doğru kod girilince bu telefon "deneme" olur ve telefonda hatırlanır. Deneme modunda turların yıldız kilidi
-// açık; yıldız, tur sonucu, pul normal işler (kilit açmak ilerlemeyi doldurmaz). Delikleri henüz olmayan tur yine
-// oynanmaz. Kod: src/oyun/ayarlar.ts → DENEME_KODU. Mağaza sürümünden önce kalkar.
-import { DENEME_KODU } from './ayarlar';
+// seçim "gizli deneme anahtarı", dört oyunda aynı). İki aşamalı giriş (Kemal, 13 Aralık 2026: "7 kere falan basmak
+// istemiyorum; ayarlardan bir yere girelim, onun içinde bir butona basınca şifre alanı gelsin, orada da basit bir şifre
+// olsun"): Ayarlar → Hakkında → Sürüm satırı (açılır) → "Deneme kodu" düğmesi → kod alanı ve "Aç". Doğru kod girilince bu
+// telefon "deneme" olur ve telefonda hatırlanır; yanlış kodda alan sessizce kapanır. Deneme modunda turların yıldız kilidi
+// açık; yıldız, tur sonucu, pul normal işler (kilit açmak ilerlemeyi doldurmaz). Delikleri henüz olmayan tur yine oynanmaz.
+// Kod: src/oyun/ayarlar.ts → DENEME_KODU. Gerçek bir kilit değil: kod kaynakta ve web sürümünün dosyalarında okunabilir.
+//
+// Mağaza sürümünde giriş hiç yok (DK Lite'taki yöntem, docs/deneme-girisi.md): derleme ayarı VITE_DENEME_GIRISI=kapali
+// (.env.magaza, `npm run build:magaza`). O derlemede Sürüm satırı düz yazıdır, telefonda kayıtlı deneme modu açılmaz; kod
+// ve giriş paketten çıkar. Web deneme sürümünde (GitHub Pages, `npm run build`) giriş açık.
+
+// Derleme anında sabitlenir: mağaza derlemesinde false, girişin kodu pakete hiç girmez.
+export const DENEME_GIRISI: boolean = import.meta.env.VITE_DENEME_GIRISI !== 'kapali';
 
 const ANAHTAR = 'minigolf.denemeModu';
 
@@ -15,11 +23,12 @@ function oku(): boolean {
   }
 }
 
-let acik = typeof window !== 'undefined' ? oku() : false;
+let acik = DENEME_GIRISI && typeof window !== 'undefined' ? oku() : false;
 
-export const denemeAcikMi = (): boolean => acik;
+export const denemeAcikMi = (): boolean => DENEME_GIRISI && acik;
 
 export function denemeAyarla(ac: boolean): void {
+  if (!DENEME_GIRISI) return;
   acik = ac;
   try {
     if (ac) window.localStorage.setItem(ANAHTAR, '1');
@@ -29,22 +38,8 @@ export function denemeAyarla(ac: boolean): void {
   }
 }
 
-// Kod doğruysa deneme modunu açar.
-export function denemeKoduDene(kod: string): boolean {
-  if (kod.trim() !== DENEME_KODU) return false;
-  denemeAyarla(true);
-  return true;
-}
-
-// Sürüm satırına art arda dokunuş: dokunuşlar arası en çok 1,5 sn; yedincide true döner.
-const GEREKEN_DOKUNUS = 7;
-const DOKUNUS_ARASI = 1500;
-let sayac = 0;
-let son = 0;
-export function surumDokunusu(simdi = Date.now()): boolean {
-  sayac = simdi - son <= DOKUNUS_ARASI ? sayac + 1 : 1;
-  son = simdi;
-  if (sayac < GEREKEN_DOKUNUS) return false;
-  sayac = 0;
-  return true;
+// Girilen kod doğru mu: büyük-küçük harf ve baştaki, sondaki boşluk önemsiz. Kod, girişi çizen yerden verilir
+// (src/menu/Hakkinda.tsx); böylece mağaza derlemesinde kod pakete girmez.
+export function denemeKoduDogruMu(girilen: string, kod: string): boolean {
+  return DENEME_GIRISI && girilen.trim().toLocaleLowerCase('tr-TR') === kod.toLocaleLowerCase('tr-TR');
 }

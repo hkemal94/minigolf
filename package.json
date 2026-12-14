@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "node scripts/yer-tutucu-denetimi.mjs && node scripts/hukuki-sayfalar.mjs --denetle && tsc --noEmit && vite build",
+    "build:magaza": "npm run build -- --mode magaza && node araclar/deneme-denetimi.mjs",
     "preview": "vite preview --host",
     "denetim:yer-tutucu": "node scripts/yer-tutucu-denetimi.mjs",
     "hukuk": "node scripts/hukuki-sayfalar.mjs",

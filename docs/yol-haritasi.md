@@ -5,6 +5,20 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Gizli deneme girişi iki aşamalı (14 Aralık 2026; öneri, `ajans/deneme-kodu-iki-asama`)
+
+Kemal (13 Aralık): "7 kere falan basmak istemiyorum; ayarlardan bir yere girelim, onun içinde bir butona basınca şifre alanı gelsin,
+orada da basit bir şifre olsun." DK Lite'taki yöntemle (#108). **Önce:** Hakkında'daki Sürüm satırına 7 kez art arda dokununca kod
+penceresi. **Oyunda:** Ayarlar → Hakkında → **Sürüm** satırı (yanında ok, aynı sayfada açılır) → **Deneme kodu** düğmesi → kod alanı ve
+**Aç**. Doğru kodda "Deneme modu açık · Kapat" satırı gelir (telefonda hatırlanır); yanlış kodda alan sessizce kapanır, düğme geri gelir.
+Deneme modunda açılan aynı: turların yıldız kilidi. Kod `komuta` (DK Lite'ta Kemal'in seçtiği; anahtar dört oyunda aynı), tek yerde
+`src/oyun/ayarlar.ts` → `DENEME_KODU` (DENEME). Gerçek kilit değil: kod web sürümünün dosyalarında okunabilir. **Mağaza derlemesi:**
+`npm run build:magaza` girişi ve kodu pakete koymaz, sonunda denetler (`docs/deneme-girisi.md`). Görüntüler
+`docs/ekran-goruntuleri/deneme-girisi/`. **Denendi:** `npm run build` ve `npm run build:magaza` temiz; tarayıcıda telefon boyunda
+(390 × 844, 360 × 640) Sürüm satırı, düğme, yanlış kod, doğru kod (büyük harf ve boşlukla), yenilemeden sonra hatırlanma, Turlar'da
+"Deneme modu: delikleri henüz yok", Kapat. **Denenmedi:** gerçek telefonda (klavye açılınca görünüş). **Kemal'den:** Minigolf'ün kodu
+`komuta` kalsın mı, başka bir kod mu (seçerse tek satır değişir).
+
 ## Fener 7: su kenarı sığ kıyı (12 Aralık 2026; öneri, `ajans/fener7-su-kiyi`)
 
 Kemal'in 9 Aralık kuralı ("su kenarı sığ kıyı, renk geçişi, dalga ve köpükle; küvet yok"). **Önce:** deniz tek renk, neredeyse opak, düz;
@@ -1146,7 +1160,8 @@ oynanır"); gerçek telefonda denenmedi.
   teşekkürler", günlük sınır DENEME. Hesapları Kemal açar (belge 6.3).
 - **Mağaza sürümünde reklamlı hâli yazılacak (veri sorumlusu adı gelince):** gizlilik, KVKK, koşullar; Play'in veri güvenliği,
   "Reklam içerir" ve hedef kitle formları. Bugünkü hukuki taslaklar (5.6) web sürümünü anlatır ("reklam, satın alma yok"); değişmedi.
-- Yayından önce: gizli deneme anahtarı (Sürüm satırına 7 dokunuş, `DENEME_KODU`) mağaza sürümünden önce kalkar.
+- Yayından önce: mağaza paketi `npm run build:magaza` ile derlenir; gizli deneme girişi (Hakkında → Sürüm → "Deneme kodu", `DENEME_KODU`)
+  o pakete girmez (14 Aralık 2026, `docs/deneme-girisi.md`).
 
 ## Bitenler
 

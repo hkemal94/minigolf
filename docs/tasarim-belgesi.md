@@ -38,6 +38,18 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **13 Aralık (Kemal; öneri, `ajans/deneme-kodu-iki-asama`): gizli deneme girişi iki aşamalı.** "7 kere falan basmak istemiyorum.
+  Bulması 2 aşamalı olsun: ayarlardan bir yere girelim, onun içinde bir butona basınca şifre alanı gelsin, orada da basit bir şifre
+  olsun." DK Lite'taki yöntemle (orada birleşti, DK Lite #108). **Akış:** Ayarlar → Hakkında → **Sürüm** satırı (yanında ok; aynı sayfada
+  açılır, ikinci alt seviye yok, 5.5) → **Deneme kodu** düğmesi → kod alanı ve **Aç**. Doğru kodda alan kapanır, "Deneme modu açık · Kapat"
+  satırı görünür (telefonda hatırlanır). **Yanlış kodda alan sessizce kapanır**, düğme geri gelir; "Kod yanlış." yazısı ve kod penceresi
+  kalktı. Büyük-küçük harf önemsiz. 5 Aralık'taki 7 dokunuş kalktı; deneme modunda açılanlar aynı (turların yıldız kilidi). **Kod:**
+  `komuta`, DK Lite'ta Kemal'in 13 Aralık'ta seçtiği kod (anahtar dört oyunda aynı, 5 Aralık); Minigolf için Kemal başka kod seçerse
+  yalnız `src/oyun/ayarlar.ts` → `DENEME_KODU` değişir (DENEME). **Gerçek bir kilit değil:** kod kaynakta ve web sürümünün dosyalarında
+  okunabilir; yalnız yanlışlıkla açılmasın diye. **Mağaza derlemesinde giriş yok** (DK Lite'taki gibi; "mağaza sürümünden önce kalkar"ın
+  yolu): `npm run build:magaza` (`.env.magaza`: `VITE_DENEME_GIRISI=kapali`) Sürüm satırını düz yazı yapar, telefonda kayıtlı deneme modunu
+  açmaz, kodu ve girişi pakete koymaz; `araclar/deneme-denetimi.mjs` derlemenin sonunda denetler. Web deneme sürümü (`npm run build`)
+  girişi taşır. Ayrıntı `docs/deneme-girisi.md`.
 - **10 Aralık (Kemal; öneri, `ajans/duzada-yazim`):** tescil yerine önceki kullanım kanıtı için **tek tip yazım "Düzada"** (ü, D büyük;
   İngilizcede de). İmza satırı Kemal'in metni, harfiyen: TR "Düzada, bir Kems Company markasıdır." / EN "Düzada is a Kems Company brand."
   (`marka.imza`). Yalnız Düzada adının geçtiği yerde konur: Hakkında (logo "Düzada Minigolf Club"), herkese açık hukuki sayfalar
@@ -135,6 +147,7 @@ En yeni üstte.
   "Deneme modu: delikleri henüz yok" yazar. Yıldız, tur sonucu, pul normal işler (kilit açmak ilerlemeyi doldurmaz). Kod tek yerde:
   `src/oyun/ayarlar.ts` → `DENEME_KODU` (DENEME). Mağaza sürümünden önce kalkar. Öneri `ajans/deneme-anahtari`.
   8 Aralık: Sürüm satırı ve anahtar Ayarlar → Hakkında'ya taşındı (5.5); davranış aynı.
+  *13 Aralık'ta değişti: iki aşamalı giriş (Sürüm satırı → "Deneme kodu" düğmesi → kod alanı), kod `komuta`; yukarıda.*
 - **5 Aralık (Kemal; kesin): dil seçimi.** "Minigolf'e dil seçimi ekle." Ayarlar'da **Türkçe / English** seçimi; seçim telefonda
   hatırlanır, ilk açılış Türkçe. Seçince bütün ekranlar o dile geçer. Uygulama: öneri `ajans/dil-secimi` (6.4'teki Ayarlar ekranı).
 - **5 Aralık (Kemal; kesin): pul koleksiyonu.** (1) Pul, ayın turu baştan sona bitince o ayın pulu olarak gelir; geçen ayın
@@ -1691,7 +1704,9 @@ yakınlaştırması kapalı kaldı (oyunda iki parmak kamerayı yakınlaştırı
 Ayarlar → Hakkında (`src/menu/Hakkinda.tsx`; adresle `?ekran=hakkinda`): yazı logosu (oyunun adı), Kems Company, **Sürüm** satırı,
 **Destek e-postası** (contact@kems.company, Kems Company'nin kurumsal adresi, 10 Aralık 2026; dokununca e-posta açılır), sonra açılır kapanır dört satır: Gizlilik politikası, Kullanım koşulları, KVKK
 aydınlatma metni, Lisanslar ve emeği geçenler. İkinci alt seviye yok. **Gizli deneme anahtarı** (5 Aralık kararı) Ayarlar'ın altından
-buradaki Sürüm satırına taşındı; davranışı aynı (7 dokunuş, 4 haneli kod, "Deneme modu açık · Kapat").
+buradaki Sürüm satırına taşındı. 13 Aralık'tan beri iki aşamalı: Sürüm satırı aynı sayfada açılır, içinde **Deneme kodu** düğmesi;
+basınca kod alanı ve **Aç** (yanlış kodda alan sessizce kapanır). Deneme modu açıkken Sürüm satırı düz yazı, altında "Deneme modu açık ·
+Kapat". Mağaza derlemesinde Sürüm satırı hep düz yazı (Kararların geçmişi, 13 Aralık; `docs/deneme-girisi.md`).
 
 ### 5.6 Hukuki taslak metinler (8 Aralık 2026; öneri, `ajans/cikis-hazirligi`)
 
