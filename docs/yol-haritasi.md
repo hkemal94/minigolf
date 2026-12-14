@@ -5,6 +5,19 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Zeytinyağı fabrikası: deneme deliğinin görünüş cilası (14 Aralık 2026; öneri, `ajans/zeytinyagi-cila`)
+
+Kemal (14 Aralık): tur **kooperatifin fabrikasında** (Çiftlik; 1950, modern ve küçük, faaliyette), duvarlar **sağlam ve bakımlı**, sırada
+**önce deneme deliğinin görünüşü**, beğenince kalan 17 delik. **Önce:** mazgallı taş duvarlı çatısız avlu (kale gibi), koyu pencere girintileri.
+**Oyunda (`?tur=zeytinyagi`):** arka duvar fabrika binasının cephesi (kiremit çatı, yeşil doğramalı iki kanatlı kapı, üç pencere); duvarlar sıvalı
+krem, dipte taş etek, üstte düz taş harpusta; sağ duvarda kapalı kapı; avluda zeytin kasaları, yağ tenekeleri, bakımlı ezme düzeni; dışarıda sıra
+sıra zeytinlik. Işık Stadyum'un gün ışığıyla aynı; kare hızı düşükse gölgeler kapanır. Pist, engeller, delik, fizik, par, kamera **aynı**. Bir
+karede çizim sayısı 387 → 44 (telefonda akıcılık için). Kroki aynı plandan yeniden üretildi (bina, kasalar, zeytinlik lejantta); kroki ve oyun
+yan yana `docs/galeri/zeytinyagi/kroki-ve-oyun.jpg`, önce / sonra `docs/ekranlar/zeytinyagi-cila/`, eski hâli `docs/galeri/eski/zeytinyagi-cila-oncesi/`;
+bölüm görüntüsü yenilendi. Belge 3.6 ve 7. bölüm (üç soru cevaplandı). Yeni model, doku, ses yok; ad, tabela, logo yok. Değerler DENEME.
+**Denendi:** `npm run build` temiz; tarayıcıda telefon boyunda (390 × 844) açılış, kuşbakışı, alçaktan, arkadan. **Denenmedi:** gerçek telefonda,
+kare hızı (tarayıcı burada ekran kartsız çalışıyor), parmakla oynama. **Kemal'den:** telefonda bakmak; beğenirse kalan 17 deliğin planı.
+
 ## Zeytinyağı fabrikası: tek deneme deliği (14 Aralık 2026; öneri, `ajans/zeytinyagi-deneme`)
 
 Kemal (13 Aralık soru turu): sıradaki tur **Zeytinyağı fabrikası**; oyun Antigravity'nin 11 Aralık "his" görsellerine yaklaşsın, **önce bir

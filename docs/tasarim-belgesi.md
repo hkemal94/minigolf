@@ -1012,6 +1012,20 @@ yazar (yer, ad değil).
   yan yana: `galeri/zeytinyagi/kroki-ve-oyun.jpg`. Bölüm kartı `docs/bolumler.json` → `zeytinyagi` (taslak), görüntüsü
   `bolumler/zeytinyagi-01.jpg` (`npm run bolum-goruntuleri -- zeytinyagi:1`).
 - *Model ve doku:* yeni dosya yok; biçimler kodla, dokular Stadyum ve Fener'inkiler (`docs/lisanslar.md`).
+- *Görünüş cilası (14 Aralık 2026; öneri, `ajans/zeytinyagi-cila`):* Kemal'in cevapları (aynı gün): tur **kooperatifin fabrikasında**
+  geçer (Çiftlik; künye: Düzada Ziraat İşletmeleri Kurumu'nun 1950'de kurduğu modern, küçük zeytinyağı fabrikası, faaliyette; zeytin
+  hasadı ekim–kasım kooperatifin önünde); duvarlar **sağlam ve bakımlı**; önce bu deliğin cilası, Kemal beğenince kalan 17 delik.
+  **Oyunda:** avlunun arka duvarı fabrika binasının cephesi oldu: arkasında kiremit çatılı bina (sıvalı alınlar, mahya), cephede iki kanatlı
+  yeşil doğramalı kapı ve üç pencere (taş denizlik, haç kayıt). Bütün duvarlar sıvalı ve badanalı krem, dipte taş etek, üstte düz taş
+  harpusta (eski mazgallı taş sırası kalktı; kale gibi görünüyordu); sağ duvardaki aralık kapalı iki kanatlı kapı; ön girişin iki yanında
+  taş baba; kemerli ara duvarın kemeri taş çerçeveli. Avluda zeytin kasaları (tahta, en üsttekinin içi zeytin dolu), sol duvar dibinde yağ
+  tenekeleri (yazısız), yatık değirmen taşı yerine bakımlı ezme düzeni (taban taşı, dik taş, ahşap mil ve kol); küpler, sandık, yalak
+  yerinde. Dışarıda sıra sıra zeytinlik (yeri her açılışta aynı; `plan.ts` → `zeytinlik()`). Işık Stadyum'un gün ışığıyla aynı değerler
+  (`GORUNUS`: güneş yönü, rengi, gücü, gök ve yer dolgusu, gölge dokusu); kare hızı düşükse gölgeler kapanır (Stadyum gibi). Renkler planda
+  (`RENK`: sıva, harpusta, çatı, doğrama = paletin golf yeşili, zeytin, teneke); kroki aynı renklerle yeniden üretildi, binayı da gösterir.
+  **Değişmeyen:** pist, kenar, zemin bölgeleri, engeller, delik, fizik, par, kamera. **Akıcılık:** aynı malzemeli parçalar tek çizimde
+  birleşti, ağaçlar tek biçimin kopyası; bir karede çizim sayısı 387'den 44'e indi (tarayıcıda sayıldı). Künyede binanın biçimi yok:
+  bina, kapı, eşya yalnız görünüş, kanon değil; tabela, yazı, logo yok. Değerler DENEME.
 
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
@@ -2673,6 +2687,8 @@ Kemal'in kararını bekleyenler.
      eski ekipman kalıntıları çok.
   3. **Deneme deliği nasıl?** (a) bu dille kalan 17 delik planlansın; (b) önce görünüş düzeltilsin (not ile), sonra plan; (c) başka bir
      delik biçimiyle ikinci deneme.
+  **Cevaplandı (Kemal, 14 Aralık 2026):** 1 (a) kooperatifin fabrikası; 2 (a) duvarlar sağlam ve bakımlı; 3 (b) önce görünüş cilası
+  (`ajans/zeytinyagi-cila`, 3.6), Kemal beğenince kalan 17 delik.
 
 ## 8. Ödül: pul koleksiyonu
 
