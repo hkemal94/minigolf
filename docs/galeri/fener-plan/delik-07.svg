@@ -25,6 +25,11 @@
   <text x="170" y="640" text-anchor="middle" font-size="16" fill="#FAF8F5">deniz</text>
   <text x="505" y="500" text-anchor="middle" font-size="14" fill="#0E1C4F" opacity="0.6">kaya</text>
 
+  <!-- kıyı kayası (14 Aralık 2026, 2. tur): pistin deniz yanlarında sudan çıkan köşeli kaya blokları (≈ 0,4 m; yalnız görünüş, fiziğe girmez),
+       dışında köpüklü sığ su -->
+  <path d="M380,790 L436,790 L436,200 L120,200 L120,430 L250,430 L250,256 L380,256 Z" fill="none" stroke="#F3EFE8" stroke-width="62" stroke-linejoin="round" opacity="0.55"/>
+  <path d="M380,790 L436,790 L436,200 L120,200 L120,430 L250,430 L250,256 L380,256 Z" fill="none" stroke="#C4AF8A" stroke-width="48" stroke-linejoin="round" data-zemin="kaya"/>
+  <text x="70" y="470" font-size="12" fill="#FAF8F5">kıyı kayası, köpük</text>
   <!-- kaya pist (krokinin kaya rengi; 10 Aralık 2026, Kemal): kara yanında uzun yol, denize uzanan sekide delik; aradaki girinti deniz -->
   <path d="M380,790 L436,790 L436,200 L120,200 L120,430 L250,430 L250,256 L380,256 Z" fill="#6E9E4C" stroke="#0E1C4F" stroke-width="1.5" stroke-opacity="0.45" data-zemin="pist"/>
   <!-- kısa yol: girintinin ağzında dar tahta köprü (iki yanı deniz, korkuluksuz; 9 Aralık 2026, Kemal) -->

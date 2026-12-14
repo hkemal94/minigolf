@@ -38,8 +38,12 @@ export const ZEMIN_GECIS = {
   titremeBoyu: 2.6,
   titremeGuc: 1.25,
   // Su kenarı: kaya bu yüksekliğe (m) kadar ıslak, ıslaklığın koyuluğu; suyun değdiği çizginin kalınlığı (m) ve açıklığı. DENEME.
-  islakYukseklik: 0.9,
-  islakKoyu: 0.28,
+  // 14 Aralık 2026 (2. tur): ıslak bant 0,9 → 0,25 m, koyuluk 0,28 → 0,2. 7'nin kıyı sekisi (denizden 0,3 m) baştan sona ıslak, koyu
+  // kahverengi görünüyordu ("düz kahverengi yar"); şimdi yalnız suyun değdiği şerit koyu, gerisi kum-bej kaya.
+  islakYukseklik: 0.25,
+  // Güneşe arkası dönük kaya yüzünün yansıyan ışığı (renginin bu kadarı ışık gibi eklenir; 14 Aralık 2026, 2. tur). DENEME.
+  geriIsik: 0.38,
+  islakKoyu: 0.2,
   kopukKalinlik: 0.22,
   kopukAciklik: 0.35,
   // Büyük lekelerin boyu (m) ve saydamlığı (0 görünmez, 1 tam renk). DENEME.
@@ -264,6 +268,7 @@ export function gecisliAraziMalzemesi(dokular: Dokular, renkler: Record<Yuzey, s
       uZgToprak: { value: carpan(R('toprak'), O.toprak) },
       uZgKaya: { value: carpan(R('kaya'), O.kaya) },
       uZgKayaDokuOrt: { value: new Vector3(O.kaya[0], O.kaya[1], O.kaya[2]) },
+      uZgGunes: { value: new Vector3(...GORUNUS.gunesYon).normalize() },
       uZgKiyi: { value: carpan(kiyi, O.toprak) },
       uZgToprakOrt: { value: dogrusal(R('toprak')) },
       uZgYesilOrt: { value: dogrusal(R('maki')) },
@@ -282,8 +287,8 @@ export function gecisliAraziMalzemesi(dokular: Dokular, renkler: Record<Yuzey, s
       `varying vec4 vZgPay; varying float vZgKiyi; varying vec3 vZgDunya; varying vec3 vZgYon;
       uniform sampler2D uZgKuruDoku; uniform sampler2D uZgToprakDoku; uniform sampler2D uZgKayaDoku;
       uniform vec3 uZgKuru; uniform vec3 uZgMaki; uniform vec3 uZgToprak; uniform vec3 uZgKaya; uniform vec3 uZgKiyi;
-      uniform vec3 uZgToprakOrt; uniform vec3 uZgYesilOrt; uniform vec3 uZgKrem; uniform vec3 uZgKayaDokuOrt;
-      float zgKayaPay = 0.0;
+      uniform vec3 uZgToprakOrt; uniform vec3 uZgYesilOrt; uniform vec3 uZgKrem; uniform vec3 uZgKayaDokuOrt; uniform vec3 uZgGunes;
+      float zgKayaPay = 0.0; float zgGeriIsik = 0.0;
       ${GURULTU}
       ${BOYA}
       ` +
@@ -313,8 +318,12 @@ export function gecisliAraziMalzemesi(dokular: Dokular, renkler: Record<Yuzey, s
                     + (texture2D(uZgKayaDoku, vZgDunya.xy / ${sayi(B.kaya)}).rgb + texture2D(uZgKayaDoku, vZgDunya.xy / ${sayi(B.kaya * 2.7)} + 0.43).rgb) * 0.5 * yon.z;
           // Kaya yüzü sade ve köşeli (14 Aralık 2026; onaylı Antigravity Fener görselleri: kum-bej low-poly kaya): dokunun koyu
           // damarları yarıya iner (yarda tahta gibi çizgili görünmesin), yüzey aşağıda köşeli gölgelenir.
-          kaya = mix(kaya, uZgKayaDokuOrt, 0.55);
+          // 2. tur (14 Aralık 2026): dik yüzde (yar) doku daha da sade; dikey çizgiler kalmasın.
+          kaya = mix(kaya, uZgKayaDokuOrt, 0.55 + 0.3 * (1.0 - yon.y));
           zgKayaPay = w.w;
+          // Güneşe arkası dönük kaya yüzü (7'nin kara yanı, 6'nın yarı) gölgede koyu kahverengi görünüyordu ("düz kahverengi yar"):
+          // denizden ve açık kayadan yansıyan ışık gibi hafif aydınlanır, kum-bej kalır (yalnız görünüş; DENEME).
+          zgGeriIsik = ${sayi(Z.geriIsik)} * w.w * (1.0 - smoothstep(-0.1, 0.55, dot(normalize(vZgYon), uZgGunes)));
           vec3 kiyi = texture2D(uZgToprakDoku, p / ${sayi(B.toprak * 0.6)} + 0.21).rgb;
           vec3 renk = kuru * uZgKuru * w.x + toprak * uZgToprak * w.y + maki * uZgMaki * w.z + kaya * uZgKaya * w.w + kiyi * uZgKiyi * wk;
           // Su kenarı: deniz seviyesinin (y = 0) hemen üstü ıslak; suyun değdiği yerde ince, titrek açık çizgi.
@@ -328,6 +337,10 @@ export function gecisliAraziMalzemesi(dokular: Dokular, renkler: Record<Yuzey, s
           diffuseColor.rgb *= renk;
         }`,
       ).replace(
+        '#include <emissivemap_fragment>',
+        `#include <emissivemap_fragment>
+        totalEmissiveRadiance += diffuseColor.rgb * zgGeriIsik;`,
+      ).replace(
         '#include <normal_fragment_maps>',
         `#include <normal_fragment_maps>
         {
@@ -337,6 +350,6 @@ export function gecisliAraziMalzemesi(dokular: Dokular, renkler: Record<Yuzey, s
         }`,
       );
   };
-  m.customProgramCacheKey = () => 'fener-zemin-gecis-2';
+  m.customProgramCacheKey = () => 'fener-zemin-gecis-3';
   return m;
 }

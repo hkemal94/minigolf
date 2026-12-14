@@ -939,23 +939,32 @@ Aynı gün Antigravity'nin iki Fener tarz görselini onayladı ("müthiş, böyl
   (`node scripts/fener-kroki-renk.mjs`). Pist eskiden her krokide aynı yeşildi ("zemin: toprak" yazıyordu); artık oyundaki zeminin rengi.
   Eski krokiler `galeri/eski/fener-yeni-tarz-oncesi/`. Kroki, önce ve sonra yan yana: `ekranlar/fener-yeni-tarz/delik-NN-kroki-once-sonra.jpg`.
 
-**Yeni tarz, ikinci tur (14 Aralık 2026; aynı dal).** Kemal'in cevapları (7. bölümdeki üç soru, Kems iletti) ve Kems'in 18 delik incelemesi:
+**Yeni tarz, ikinci tur (14 Aralık 2026; `ajans/fener-yeni-tarz-2`, birinci turun devamı).** Kemal'in cevapları (7. bölümdeki üç soru, Kems iletti) ve Kems'in 18 delik incelemesi:
 - *Çim görünüşü* (Kemal: "Platform gibi görünenler yeşil olsun; her bölüm platform olmak zorunda değil"): 2, 3, 4, 5, 7, 8, 9, 10, 13, 17, 18'de
-  pistin üstü Zeytinyağı'nın çimi (`TARZ.cim`), yanları kendi zemini (toprak; 7 ve 18'de köşeli kum-bej kaya). **Zemin türü, topun hızı ve
+  pistin üstü Zeytinyağı'nın çimi (`TARZ.cim`), yanları toprak pistte arazinin renginde, kaya pistte (7, 18) köşeli kum-bej kaya. **Zemin türü, topun hızı ve
   sesi değişmedi** (toprak toprak, kaya kaya; yalnız görünüş). Kuru ot şeritleri kuru ot görünür. Avlu (1, 11, 12), yarın kenarı (6) ve
   fenerin içi (14–16) kendi görünüşünde. Liste `src/fener/renkler.ts` → `CIM_GORUNUSLU`.
-- *Gömülü görünüş:* 2–10, 13, 17, 18'de kenarlı yanların dışına, kenarın dibinden araziye inen eğimli dolgu (0,7 m dışa, 0,6 m aşağı; 7'de kaya).
+- *Gömülü görünüş:* 2–10, 13, 17, 18'de kenarlı yanların dışına, kenarın dibinden araziye inen eğimli dolgu (0,7 m dışa, 0,6 m aşağı; 7'de kaya;
+  rengi arazinin kuru otu ile kayası arası).
   Pist kutu gibi havada durmuyor, zemine oturmuş görünüyor. Yalnız çizim; topun yolu ve yüksekliği aynı (`renkler.ts` → `GOMULU`).
 - *Kroki:* pist "pist" diye işaretli; çim görünüşlü delikte lejant "pist: çim görünüşü (zemin toprak / kaya)".
 - *Çevre:* deliklerin çevresine kum-bej köşeli küçük kayalar (12), seyrek çalı (9), küçük zeytinler (3); pistlerin 1,2 m yakınına, yollara,
   avluya, suya ve açılış kamerasıyla pist arasına düşmez.
-- *Kıyı yarları:* arazinin kayalık yerleri köşeli (low-poly) gölgelenir, dokunun koyu damarları yarıya indi: düz kahverengi değil, kum-bej
-  köşeli kaya yüzü.
+- *Arazi oynarken de doğru boyada* (asıl düzeltme): şeffaflık eki (top bir engelin arkasında kalınca aradaki yüzeyin saydamlaşması,
+  `src/oyun/seffaflik.ts`) arazinin kendi boyasının yerine geçiyordu; delik oynanırken arazi yalnız ham kuru ot dokusuyla çiziliyordu (yarlar ve
+  kıyı koyu kahverengi, çizgili). Önizlemede doğruydu. Fener'de ikisi artık birlikte çalışır (`seffafYap(m, true)`); Stadyum aynı (değişmedi).
+- *Kıyı yarları:* arazinin kayalık yerleri köşeli (low-poly) gölgelenir, dokunun koyu damarları sadeleşti (dik yüzde daha çok); güneşe arkası
+  dönük kaya yüzü yansıyan ışıkla hafif aydınlanır (`zeminGecisi.ts` → `geriIsik`, DENEME); ıslak koyu bant suyun hemen üstüne indi (0,9 → 0,25 m).
+  Düz kahverengi değil, kum-bej köşeli kaya yüzü.
+- *Kıyı kayası (7):* sudan çıkan kaya pistin deniz yanlarına köşeli kum-bej kaya blokları dizildi (üstleri pistin yüzünden aşağıda; yalnız çizim,
+  düşen top yine suya); sığlık ve köpük blokların dışından başlar (`kiyiSuyu.ts` → `kayaEtegi`). Krokide de "kıyı kayası, köpük" şeridi.
 - *Avlu döşemesi:* arnavut kaldırımı dokusu yerine sade, büyük taş ya da düz badanalı zemin gibi (aynı renk).
 - *Ses:* cırcır kısıldı (0,35 + 0,25 → 0,08 + 0,05), dalga (0,85 + 0,6 → 1,0 + 0,75) ve rüzgâr (0,5 + 0,38 → 0,65 + 0,5) öne çıktı. DENEME.
 - *Kamera:* açılış kameraları değişmedi. Açılış kareleri pistin arkasından aşağı bakıyor; fener ve bekçi evi hiçbirinde bütün görünmüyor
   (1 ve 11'de kulenin taş kaidesi). İkisi önizlemede (`?fenerOnizleme=1`, Kule görünüşü) ve oyuncu kamerayı çevirince görünür; açılış
-  açısını değiştirmek ayrı karar.
+  açısını değiştirmek ayrı karar. Antigravity görseli 2 ile yan yana görüntü önizlemede burnun tepesinden alındı.
+- Görüntüler: kroki, önce (1. tur), sonra (2. tur) yan yana `ekranlar/fener-yeni-tarz-2/delik-NN-kroki-once-sonra.jpg`; Antigravity görselleri ve
+  oyun aynı klasörde. Birinci turun krokileri `galeri/eski/fener-yeni-tarz-2-oncesi/`.
 
 ### 3.5 Üçüncü tur: Merkez Meydanı ve çarşı (plan, taslak)
 

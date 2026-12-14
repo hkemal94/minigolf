@@ -21,6 +21,7 @@ import { FENER_ISIK, TASLAK_DELIKLER, dunyaya, taslakDelik, type Gorunus, type P
 import type { FenerDeligi } from './delikler';
 import { ARAZI_RENGI, CIM_GORUNUSLU, GOMULU, PIST_RENGI } from './renkler';
 import { TARZ } from '../sahne/tarz';
+import { gorunenYukseklik } from './zeminGecisi';
 
 // FENER TURU · taslak deliklerin çizimi ve oynanışı (yalnız ?fenerOnizleme=1). Fizik Stadyum'unki (src/oyun/fizik.ts);
 // vuruş Stadyum'daki gibi: topa dokun, geri çek, bırak (güç çekme boyundan; VURUS). Tur, kayıt, pul yok.
@@ -93,7 +94,7 @@ function birlestir(parcalar: Mesh[]): Mesh[] {
 }
 
 // Çim görünüşü (14 Aralık 2026; renkler.ts → CIM_GORUNUSLU): fizik kutusu üstü ve yanları ayrı malzemeyle iki parça çizilir. Üst yüz
-// çim (Zeytinyağı'nın çimi), yanlar kendi zemininin malzemesi (toprak ya da kaya). Kutunun yeri, ölçüsü, eğimi aynı; yalnız boya.
+// çim (Zeytinyağı'nın çimi), yanlar toprak pistte arazinin rengi (dolgu gibi), kaya pistte köşeli kum-bej kaya. Kutunun yeri, ölçüsü, eğimi aynı; yalnız boya.
 function ustuAyriKutu(p: Parca, ust: Material, ustBoy: number, yan: Material, yanBoy: number | null): Mesh[] {
   const m = kutuMesh(p, yan);
   const g = m.geometry;
@@ -163,6 +164,66 @@ function dolgu(p: Parca, zeminler: Parca[], malzeme: Material, dokuBoyu: number 
   return m;
 }
 
+// Kıyı kayası (14 Aralık 2026, 2. tur; Kems'in incelemesi ve onaylı Antigravity görseli 1: "düz kahverengi yarlar yerine köşeli bej kaya
+// yüzü; kıyıda köpüklü sığ su"). Sudan çıkan kaya pistin (bugün 7) düz yan yüzlerinin önüne, suyun içinden çıkan köşeli (low-poly) kum-bej
+// kaya blokları dizilir. Blokların üstü pistin yüzünden aşağıda kalır (oynanan yüzey, kenar, delik aynı); yalnız çizim, fiziğe girmez:
+// düşen top yine suya iner. Başka pist parçasına bitişik yanlara, köprünün çevresine ve arazinin pist boyunda olduğu yere konmaz. Sığlık ve
+// köpük blokların dışından başlar (kiyiSuyu.ts → kayaEtegi). Hepsi tek çizim. Ölçüler DENEME.
+const KIYI_KAYASI = { aralik: 0.4, disa: [0.04, 0.16], en: [0.26, 0.42], boy: [0.34, 0.52], derin: [0.22, 0.34], ustBosluk: 0.045, kopruPayi: 0.55 } as const;
+const kar = (i: number, t: number) => {
+  const v = Math.sin(i * 12.9898 + t * 78.233) * 43758.5453;
+  return v - Math.floor(v);
+};
+const arada = (a: readonly [number, number], t: number) => a[0] + (a[1] - a[0]) * t;
+function kutuIcinde(k: Parca['kutu'], x: number, z: number, pay: number): boolean {
+  const dx = x - k.cx;
+  const dz = z - k.cz;
+  if (k.silindir) return Math.hypot(dx, dz) <= k.hx + pay;
+  return Math.abs(dx * k.cos + dz * k.sin) <= k.hx + pay && Math.abs(-dx * k.sin + dz * k.cos) <= k.hz + pay;
+}
+function kiyiKayalari(d: TaslakDelik): BufferGeometry[] {
+  const B = KIYI_KAYASI;
+  const sonuc: BufferGeometry[] = [];
+  const zeminler = d.parcalar.filter((p) => !p.yalnizCizim && p.kutu.zemin !== undefined);
+  const kopruler = zeminler.filter((p) => p.gorunus === 'tahta');
+  const sudakiler = zeminler.filter((p) => p.gorunus === 'kaya' && !p.kutu.silindir && p.kutu.egim === undefined && d.konum[1] + p.kutu.y0 < -0.05 && d.konum[1] + p.kutu.y1 > 0);
+  const tas = new DodecahedronGeometry(1, 0);
+  const mat = new Matrix4();
+  const q = new Quaternion();
+  let sayac = 0;
+  sudakiler.forEach((p, pi) => {
+    const k = p.kutu;
+    const ex = [k.cos, k.sin]; // kutunun x ekseni (dünya-yerel)
+    const ez = [-k.sin, k.cos]; // kutunun z ekseni
+    for (const [eksen, yari, dik, dikYari] of [[ex, k.hx, ez, k.hz], [ez, k.hz, ex, k.hx]] as const)
+      for (const yon of [-1, 1]) {
+        const n = [dik[0] * yon, dik[1] * yon]; // yüzün dışa bakan yönü
+        const adet = Math.max(1, Math.round((yari * 2) / B.aralik));
+        for (let i = 0; i < adet; i++) {
+          sayac++;
+          const t = -yari + ((i + 0.5) / adet) * yari * 2 + (kar(sayac, pi + 1) - 0.5) * B.aralik * 0.4;
+          const yuzX = k.cx + eksen[0] * t + n[0] * dikYari;
+          const yuzZ = k.cz + eksen[1] * t + n[1] * dikYari;
+          // Dışarıdaki komşu pist parçası (bitişik yan), köprünün çevresi ya da pist boyundaki arazi: kaya yok.
+          if (zeminler.some((o) => o !== p && kutuIcinde(o.kutu, yuzX + n[0] * 0.2, yuzZ + n[1] * 0.2, 0.02))) continue;
+          if (kopruler.some((o) => kutuIcinde(o.kutu, yuzX, yuzZ, B.kopruPayi))) continue;
+          const [wx, , wz] = dunyaya(d, yuzX + n[0] * 0.3, 0, yuzZ + n[1] * 0.3);
+          if (gorunenYukseklik(wx, wz) > d.konum[1] + k.y1 - 0.2) continue;
+          const en = arada(B.en, kar(sayac, 11));
+          const boy = arada(B.boy, kar(sayac, 13));
+          const derin = arada(B.derin, kar(sayac, 17));
+          const disa = arada(B.disa, kar(sayac, 19));
+          const ust = k.y1 - B.ustBosluk - kar(sayac, 23) * 0.06;
+          q.setFromEuler(new Euler((kar(sayac, 29) - 0.5) * 0.5, -Math.atan2(n[1], n[0]) + (kar(sayac, 31) - 0.5) * 0.9, (kar(sayac, 37) - 0.5) * 0.5));
+          mat.compose(new Vector3(yuzX + n[0] * disa, ust - boy * 0.85, yuzZ + n[1] * disa), q, new Vector3(derin, boy, en));
+          sonuc.push(tas.clone().applyMatrix4(mat));
+        }
+      }
+  });
+  tas.dispose();
+  return sonuc;
+}
+
 // Taslak deliklerin pistleri, bayrakları (her zaman görünür; oynanmasa da yerleri belli olsun).
 export function TaslakPistler({ dokular }: { dokular: Dokular }) {
   const gruplar = useMemo(() => {
@@ -182,9 +243,15 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
     // kaya (low-poly, onaylı görsellerdeki gibi); dolgu arazinin kuru otu (7'de kaya).
     const cimM = dokuluMalzeme(dokular, 'cim', new Color(PIST_RENGI.cim), 0.95);
     const kayaYan = new MeshStandardMaterial({ color: PIST_RENGI.kaya, roughness: 1, flatShading: true });
-    const dolguOt = dokuluMalzeme(dokular, 'kuruot', new Color(ARAZI_RENGI.kuruOt).multiplyScalar(0.9), 1); // güneşe bakan eğimde arazinin önüne çıkmasın: bir ton koyu
+    // Arazi oynarken de geçişli boyasıyla (açık kum-bej) çizildiğinden beri (seffaflik.ts → oncekiniKoru) dolgu arazinin rengine yakın:
+    // kuru ot ile kaya arası; güneşe arkası dönük yanı koyu bir levha gibi durmasın diye rengin bir kısmı ışık gibi eklenir (DENEME).
+    const dolguRengi = new Color(ARAZI_RENGI.kuruOt).lerp(new Color(ARAZI_RENGI.kaya), 0.5);
+    const dolguOt = dokuluMalzeme(dokular, 'kuruot', dolguRengi, 1);
     dolguOt.side = DoubleSide;
-    const dolguKaya = new MeshStandardMaterial({ color: ARAZI_RENGI.kaya, roughness: 1, flatShading: true, side: DoubleSide });
+    dolguOt.emissive = dolguRengi.clone().multiplyScalar(0.22);
+    const dolguKaya = new MeshStandardMaterial({ color: ARAZI_RENGI.kaya, emissive: new Color(ARAZI_RENGI.kaya).multiplyScalar(0.22), roughness: 1, flatShading: true, side: DoubleSide });
+    // Kıyı kayası (yukarıda kiyiKayalari): köşeli kum-bej, mat; bütün bloklar tek çizim.
+    const kiyiKaya = new MeshStandardMaterial({ color: new Color(PIST_RENGI.kaya).lerp(new Color(renk.krem), 0.3), roughness: 1, flatShading: true }); // güneş arkadan: bir ton açık
     // Telefonda akıcılık (14 Aralık 2026): 18 deliğin pistleri eskiden delik delik çiziliyordu (her delikte malzeme başına bir çizim,
     // gölge geçişinde bir daha). Şimdi her parça yerine (dünyaya) konup bütün deliklerde aynı malzemeli parçalar tek çizim olur.
     // Bayrak, 18'in kanadı ve 15'in kolu deliğin kendi grubunda kalır (hareketli ya da tek).
@@ -207,7 +274,8 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
         } else if (cimli && (p.gorunus === 'toprak' || p.gorunus === 'kaya') && p.kutu.zemin !== undefined) {
           // Zemin türü olan (topun yuvarlandığı) parça; 9'daki gibi fizikte gizli kutunun çizimi de (yalnız çizim, zeminli).
           const kaya = p.gorunus === 'kaya';
-          parcalar.push(...ustuAyriKutu(p, cimM, GORUNUS.dokuBoyu.cim, kaya ? kayaYan : malzemeler.get('toprak')!, kaya ? null : GORUNUS.dokuBoyu.toprak));
+          // Toprak pistin yanları arazinin renginde (dolguyla aynı): çim, zemine serilmiş gibi durur; turuncu bir kutu yanı görünmez.
+          parcalar.push(...ustuAyriKutu(p, cimM, GORUNUS.dokuBoyu.cim, kaya ? kayaYan : dolguOt, kaya ? null : GORUNUS.dokuBoyu.kuruot));
         } else if (p.gorunus === 'kopuk') {
           const m = kutuMesh(p, kopuk);
           m.castShadow = false;
@@ -268,6 +336,18 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
         } else {
           const t = GORUNUS_DOKUSU[p.gorunus]!;
           parcalar.push(kutuMesh(p, malzemeler.get(p.gorunus)!, GORUNUS.dokuBoyu[t.doku]));
+        }
+      }
+      const kayalar = kiyiKayalari(d);
+      if (kayalar.length) {
+        const g = mergeGeometries(kayalar); // köşeli taşlar zaten sırasız (non-indexed)
+        kayalar.forEach((g) => g.dispose());
+        if (g) {
+          for (const ad of Object.keys(g.attributes)) if (ad !== 'position' && ad !== 'normal' && ad !== 'uv') g.deleteAttribute(ad);
+          const km: Mesh = new Mesh(g, kiyiKaya);
+          km.castShadow = true;
+          km.receiveShadow = true;
+          parcalar.push(km);
         }
       }
       const delikM = new Matrix4().compose(new Vector3(...d.konum), donus.setFromAxisAngle(new Vector3(0, 1, 0), d.aci), bir);
@@ -824,7 +904,7 @@ export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, de
       seffaf.tarama = 1;
       engel.current.traverse((o) => {
         if (!(o instanceof Mesh) || o.userData.engelDegil) return;
-        for (const mm of Array.isArray(o.material) ? o.material : [o.material]) seffafYap(mm as Material);
+        for (const mm of Array.isArray(o.material) ? o.material : [o.material]) seffafYap(mm as Material, true); // arazinin kendi eki korunur
       });
     }
     const topD = topDunya();

@@ -5,13 +5,22 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
-## Fener: Zeytinyağı'nın tarzı, 18 delikte (14 Aralık 2026; öneri, `ajans/fener-yeni-tarz`)
+## Fener: yeni tarz, ikinci tur (14 Aralık 2026; öneri, `ajans/fener-yeni-tarz-2`; birinci turun devamı)
 
-**İkinci tur (aynı gün, aynı dal; Kemal'in üç cevabı ve Kems'in incelemesi):** platform gibi duran 11 delikte (2, 3, 4, 5, 7, 8, 9, 10, 13, 17, 18)
-pistin üstü çim görünüşü, yanları toprak ya da kaya (zemin türü, topun hızı, fizik aynı); kenarlı yanlardan araziye eğimli dolgu (pist
-zemine oturmuş görünür); deliklerin çevresinde küçük kum-bej kayalar, seyrek çalı, küçük zeytinler (oynanmayan yerde, kameranın önüne düşmez);
-kıyı yarları köşeli kum-bej kaya yüzü; avlunun döşemesi sade; cırcır kısıldı, dalga ve rüzgâr öne çıktı. Krokilerde pist "çim görünüşü"
-lejantıyla. Görüntüler, krokiler, bölüm görüntüleri yeniden alındı. 7. bölümdeki üç soru kapandı. Açılış kameraları değişmedi.
+Kemal'in üç cevabı (pist "platform gibi görünenler yeşil, her bölüm platform olmak zorunda değil"; gün ışığı kalır; cırcır kısılsın) ve Kems'in
+18 delik incelemesi. **Oyunda:** platform gibi duran 11 delikte (2, 3, 4, 5, 7, 8, 9, 10, 13, 17, 18) pistin üstü çim görünüşü, yanları arazinin
+renginde ya da köşeli kum-bej kaya (zemin türü, topun hızı, fizik aynı); kenarlı yanlardan araziye eğimli dolgu (pist zemine oturmuş görünür);
+**arazi oynarken de önizlemedeki açık kum-bej boyasıyla** (eskiden şeffaflık eki boyayı siliyordu, yarlar ve kıyı koyu kahverengi çizgili
+görünüyordu); kıyı yarları köşeli kum-bej kaya yüzü; 7'nin deniz yanlarında sudan çıkan köşeli kayalar, dışında köpüklü sığ su; deliklerin
+çevresinde küçük kayalar, seyrek çalı, küçük zeytinler (oynanmayan yerde); avlunun döşemesi sade; cırcır kısıldı, dalga ve rüzgâr öne çıktı.
+Krokilerde pist "çim görünüşü" lejantıyla, 7'de kıyı kayası şeridi. Delik, pist, engel, fizik, par, kilit, pul, açılış kameraları **aynı**.
+Görüntüler `docs/ekranlar/fener-yeni-tarz-2/` (18 delik kroki, önce, sonra; Antigravity görselleri ve oyun), 18 bölüm görüntüsü yenilendi,
+birinci turun krokileri `docs/galeri/eski/fener-yeni-tarz-2-oncesi/`. Değerler DENEME.
+**Denendi:** `npm run build`, `npm run build:magaza` temiz; tarayıcıda telefon boyunda (390 × 844) 18 deliğin açılışı önce ve sonra, önizlemenin
+genel, kule ve üstten görünüşü. **Denenmedi:** gerçek telefonda, kare hızı (tarayıcı burada ekran kartsız), parmakla oynama, sesin yeni dengesi
+kulakla. **Açık kalan:** açılış karelerinde fener ve bekçi evi bütün görünmüyor (kamera değişmedi; ayrı karar). **Kemal'den:** telefonda bakmak.
+
+## Fener: Zeytinyağı'nın tarzı, 18 delikte (14 Aralık 2026; öneri, `ajans/fener-yeni-tarz`)
 
 Kemal (14 Aralık): Zeytinyağı deneme deliğinin görünüşü "müthiş bir tarz", **aynısı Fener delikleri için**; aynı gün Antigravity'nin iki Fener
 tarz görselini onayladı. **Önce:** akşam ışığı, koyu kızıl toprak pistler, koyu lacivert deniz, kaba taş blok duvarlar, bütün burnu kaplayan tek
@@ -27,7 +36,7 @@ engel, zemin türü, fizik, par, kilit, pul, kamera **aynı**. Bir karede çizim
 çizildiğini bekliyor (ağ durulunca sahne bazen daha kuruluyordu, görüntü boş çıkıyordu). Yeni model, doku, ses yok. Renkler DENEME.
 **Denendi:** `npm run build` temiz; tarayıcıda telefon boyunda (390 × 844) 18 deliğin açılışı önce ve sonra, önizlemenin genel ve kule
 görünüşü; çizim sayısı tarayıcıda. **Denenmedi:** gerçek telefonda, kare hızı (tarayıcı burada ekran kartsız), parmakla oynama.
-**Kemal'den:** telefonda bakmak; 7. bölümdeki üç soru.
+**Kemal'den:** telefonda bakmak. (7. bölümdeki üç soru 14 Aralık'ta kapandı; ikinci tur yukarıda.)
 
 ## Zeytinyağı fabrikası: deneme deliğinin görünüş cilası (14 Aralık 2026; öneri, `ajans/zeytinyagi-cila`)
 

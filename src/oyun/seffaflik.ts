@@ -1,4 +1,4 @@
-import { Raycaster, Vector3, type Material, type Object3D, type Intersection } from 'three';
+import { Material, Raycaster, Vector3, type Object3D, type Intersection } from 'three';
 import { SEFFAFLIK } from './ayarlar';
 
 // OYNANABİLİR PROTOTİP · engelin arkasında kalan top (Kemal, 19 Kasım 2026: "top bir duvarın, tribünün, binanın
@@ -79,13 +79,24 @@ function ek(shader: { uniforms: Record<string, unknown>; vertexShader: string; f
 // Bir engel malzemesini şeffaflaşabilir yapar (aynı malzeme ikinci kez işlenmez). Malzeme baştan "saydam" çizilir
 // (yoksa pencere açılınca telefon çizicisi yeniden kurulup takılırdı); pencere kapalıyken görünüş aynıdır.
 // Çift yüzlü malzeme tek geçişte çizilir (çizim sayısı artmasın).
-export function seffafYap(m: Material) {
+// oncekiniKoru (Fener, 14 Aralık 2026): malzemenin kendi eki varsa (Fener'in geçişli arazisi: renk geçişi, ıslak kıyı, köşeli kaya;
+// src/fener/zeminGecisi.ts) önce o, sonra şeffaflık eki çalışır. Eskiden şeffaflık eki onun yerine geçiyordu: oynarken arazi yalnız ham
+// kuru ot dokusuyla çiziliyordu (önizlemede doğruydu). Stadyum bugünkü gibi (oncekiniKoru yok; değişmedi).
+export function seffafYap(m: Material, oncekiniKoru = false) {
   if (isaretli.has(m)) return;
   isaretli.add(m);
   m.transparent = true;
   m.forceSinglePass = true;
-  m.onBeforeCompile = ek;
-  m.customProgramCacheKey = () => 'seffaf-engel';
+  const onceki = m.onBeforeCompile;
+  const oncekiAnahtar = m.customProgramCacheKey();
+  const kendiEki = oncekiniKoru && onceki !== Material.prototype.onBeforeCompile;
+  m.onBeforeCompile = kendiEki
+    ? (s, r) => {
+        onceki.call(m, s, r);
+        ek(s);
+      }
+    : ek;
+  m.customProgramCacheKey = kendiEki ? () => `${oncekiAnahtar}|seffaf-engel` : () => 'seffaf-engel';
   m.needsUpdate = true;
 }
 
