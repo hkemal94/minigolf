@@ -16,14 +16,14 @@ const CIKTI = join(KOK, 'docs/galeri/zeytinyagi/delik-01.svg');
 const sunucu = await createServer({ root: KOK, logLevel: 'error', server: { middlewareMode: true, hmr: false } });
 try {
   const P = await sunucu.ssrLoadModule('/src/zeytinyagi/plan.ts');
-  const { RENK, PIST, BOLGELER, DIS_CIZGI, ENGELLER, BASLANGIC, DELIK, PAR, AVLU, ARA_DUVAR, SUSLER } = P;
+  const { RENK, PIST, BOLGELER, DIS_CIZGI, ENGELLER, BASLANGIC, DELIK, PAR, AVLU, ARA_DUVAR, SUSLER, BINA, zeytinlik } = P;
 
   // Ölçek ve yerleşim: 1 m = O piksel; plan sol üstte, lejant sağda.
   const O = 52;
   const PAY = 30;
   const X0 = AVLU.x0 - AVLU.kalinlik - 1.4;
   const X1 = AVLU.x1 + AVLU.kalinlik + 1.4;
-  const Z0 = AVLU.z0 - AVLU.kalinlik - 1.8;
+  const Z0 = AVLU.z0 - BINA.derinlik - 1.2; // arkadaki fabrika binası da görünsün
   const Z1 = AVLU.z1 + AVLU.kalinlik + 1.4;
   const UST = 96; // başlık
   const px = (x) => +(PAY + (x - X0) * O).toFixed(1);
@@ -40,7 +40,7 @@ try {
 
   const s = [];
   s.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${EN} ${BOY}" width="${EN}" height="${BOY}" font-family="Poppins, sans-serif">`);
-  s.push(`  <!-- Zeytinyağı fabrikası turu (TASLAK) · deneme deliği. scripts/zeytinyagi-kroki.mjs ile src/zeytinyagi/plan.ts'ten üretildi; elle düzenlenmez. Ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 14-12-2026. -->`);
+  s.push(`  <!-- Zeytinyağı fabrikası turu (TASLAK) · deneme deliği. scripts/zeytinyagi-kroki.mjs ile src/zeytinyagi/plan.ts'ten üretildi; elle düzenlenmez. Ölçü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 14-12-2026 (cila: kooperatifin fabrikası, aynı gün). -->`);
   s.push(`  <rect width="${EN}" height="${BOY}" fill="#FAF8F5"/>`);
   s.push(`  <text x="${PAY}" y="50" font-size="28" font-weight="600" fill="#0E1C4F">Deneme deliği</text>`);
   s.push(`  <text x="${PAY}" y="76" font-size="14" fill="#0E1C4F" opacity="0.75">Zeytinyağı fabrikası turu · par ${PAR} (DENEME) · kuşbakışı, yukarı = pistin yönü</text>`);
@@ -51,8 +51,15 @@ try {
   s.push('    ' + kutu(X0, X1, Z0, Z1, RENK.toprak));
   s.push('    ' + kutu(AVLU.x0, AVLU.x1, AVLU.z0, AVLU.z1, RENK.avlu));
   const t = AVLU.kalinlik;
-  const duvar = (x0, x1, z0, z1, alcak = false) => s.push('    ' + kutu(x0, x1, z0, z1, RENK.duvar, `${cizgi}${alcak ? ' stroke-dasharray="4 3"' : ''}`));
-  duvar(AVLU.x0 - t, AVLU.x1 + t, AVLU.z0 - t, AVLU.z0);
+  const duvar = (x0, x1, z0, z1, alcak = false) => s.push('    ' + kutu(x0, x1, z0, z1, RENK.siva, `${cizgi}${alcak ? ' stroke-dasharray="4 3"' : ''}`));
+  duvar(AVLU.x0 - t, AVLU.x1 + t, AVLU.z0 - t, AVLU.z0); // binanın cephesi (çatının saçağı üstünü örter)
+  // Fabrika binası (kiremit çatı; mahya kesik çizgi), cephesi avlunun arka duvarı.
+  const zArka = AVLU.z0 - BINA.derinlik;
+  s.push('    ' + kutu(AVLU.x0 - t - 0.25, AVLU.x1 + t + 0.25, zArka - BINA.sacak, AVLU.z0 + BINA.sacak, RENK.cati, cizgi));
+  s.push(`    <line x1="${px(AVLU.x0 - t - 0.25)}" y1="${py((AVLU.z0 + zArka) / 2)}" x2="${px(AVLU.x1 + t + 0.25)}" y2="${py((AVLU.z0 + zArka) / 2)}" stroke="#0E1C4F" stroke-opacity="0.45" stroke-dasharray="6 4"/>`);
+  s.push(`    <text x="${px(2.0)}" y="${py((AVLU.z0 + zArka) / 2) - 8}" text-anchor="middle" font-size="12" fill="#FAF8F5">fabrika binası (kiremit çatı)</text>`);
+  s.push('    ' + kutu(BINA.kapi.x0, BINA.kapi.x1, AVLU.z0 - 0.04, AVLU.z0 + 0.1, RENK.dograma));
+  s.push(`    <text x="${px((BINA.kapi.x0 + BINA.kapi.x1) / 2)}" y="${py(AVLU.z0) + 22}" text-anchor="middle" font-size="11" fill="#0E1C4F" opacity="0.7">kapı</text>`);
   duvar(AVLU.x0 - t, AVLU.x0, AVLU.z0, -4.0);
   duvar(AVLU.x0 - t, AVLU.x0, -4.0, AVLU.z1, true);
   duvar(AVLU.x1, AVLU.x1 + t, AVLU.z0, -5.4);
@@ -63,6 +70,7 @@ try {
   duvar(a.x0, a.kapi.x0, a.z - a.kalinlik / 2, a.z + a.kalinlik / 2);
   duvar(a.kapi.x1, a.x1, a.z - a.kalinlik / 2, a.z + a.kalinlik / 2);
   s.push(`    <text x="${px((a.kapi.x0 + a.kapi.x1) / 2)}" y="${py(a.z) + 22}" text-anchor="middle" font-size="11" fill="#0E1C4F" opacity="0.7">kemer</text>`);
+  s.push('    ' + kutu(AVLU.x1 - 0.1, AVLU.x1 + 0.04, -5.4 + 0.12, -4.0 - 0.12, RENK.dograma));
   s.push(`    <text x="${px(AVLU.x1 + t / 2) + 4}" y="${py(-4.7)}" font-size="11" fill="#0E1C4F" opacity="0.7" transform="rotate(90 ${px(AVLU.x1 + t / 2) + 4} ${py(-4.7)})" text-anchor="middle">kapı</text>`);
   s.push(`    <text x="${px(2.2)}" y="${py(AVLU.z1 + t) + 16}" text-anchor="middle" font-size="11" fill="#0E1C4F" opacity="0.7">alçak duvar (kesik çizgi)</text>`);
   s.push(`  </g>`);
@@ -79,7 +87,9 @@ try {
   for (const k of SUSLER.kupler) s.push('    ' + daire(k.x, k.z, 0.2 * k.olcek, RENK.kup, cizgi));
   for (const k of SUSLER.sandiklar) s.push(`    <rect x="${px(k.x - k.boy / 2)}" y="${py(k.z - k.boy * 0.4)}" width="${+(k.boy * O).toFixed(1)}" height="${+(k.boy * 0.8 * O).toFixed(1)}" fill="${RENK.sandik}" ${cizgi} transform="rotate(${-k.aci} ${px(k.x)} ${py(k.z)})"/>`);
   for (const y of SUSLER.yalak) s.push('    ' + kutu(y.x - y.en / 2, y.x + y.en / 2, y.z - y.derin / 2, y.z + y.derin / 2, RENK.blok, cizgi) + kutu(y.x - y.en / 2 + 0.07, y.x + y.en / 2 - 0.07, y.z - y.derin / 2 + 0.07, y.z + y.derin / 2 - 0.07, '#4A4238'));
-  for (const z of SUSLER.zeytinler) if (z.x > X0 && z.x < X1 && z.z > Z0 && z.z < Z1) s.push('    ' + daire(z.x, z.z, 0.95, RENK.zeytin, 'opacity="0.9"'));
+  for (const k of SUSLER.kasalar) s.push(`    <g transform="rotate(${-k.aci} ${px(k.x)} ${py(k.z)})">${kutu(k.x - 0.25, k.x + 0.25, k.z - 0.175, k.z + 0.175, RENK.sandik, cizgi)}${kutu(k.x - 0.2, k.x + 0.2, k.z - 0.125, k.z + 0.125, RENK.zeytinTanesi)}</g>`);
+  for (const tn of SUSLER.tenekeler) for (let i = 0; i < tn.sira; i++) s.push('    ' + kutu(tn.x - 0.12, tn.x + 0.12, tn.z - i * 0.27 - 0.12, tn.z - i * 0.27 + 0.12, RENK.teneke, cizgi));
+  for (const z of [...SUSLER.zeytinler, ...zeytinlik()]) if (z.x > X0 && z.x < X1 && z.z > Z0 && z.z < Z1) s.push('    ' + daire(z.x, z.z, 0.95, RENK.zeytin, 'opacity="0.9"'));
   s.push(`  </g>`);
 
   // Pist: zemin bölgeleri, kenar, engeller, başlangıç, delik.
@@ -116,11 +126,15 @@ try {
     ['tahta', 'Tahta (pist)'],
     ['kenar', 'Kenar'],
     ['avlu', 'Avlu döşemesi (oynanmaz)'],
-    ['duvar', 'Taş duvar'],
+    ['siva', 'Sıvalı duvar (dipte taş etek)'],
+    ['cati', 'Fabrika binası, kiremit çatı'],
+    ['dograma', 'Kapı ve pencere'],
     ['degirmen', 'Değirmen taşı'],
     ['kup', 'Toprak küp'],
     ['blok', 'Kesme taş, yalak'],
-    ['sandik', 'Tahta sandık'],
+    ['sandik', 'Tahta sandık, zeytin kasası'],
+    ['zeytinTanesi', 'Kasadaki zeytin'],
+    ['teneke', 'Yağ tenekesi'],
     ['zeytin', 'Zeytin ağacı'],
     ['toprak', 'Avlunun dışı'],
   ];
@@ -137,7 +151,7 @@ try {
   s.push(`    <text x="${LEJ_X}" y="${ly + 96}" font-size="11" opacity="0.75">Engeller pistte, lacivert çizgili:</text>`);
   s.push(`    <text x="${LEJ_X}" y="${ly + 112}" font-size="11" opacity="0.75">değirmen taşı, küp, kesme taş.</text>`);
   s.push(`    <text x="${LEJ_X}" y="${ly + 136}" font-size="11" opacity="0.75">Fabrikanın içi künyede yok:</text>`);
-  s.push(`    <text x="${LEJ_X}" y="${ly + 152}" font-size="11" opacity="0.75">avlu ve eşya yalnız görünüş.</text>`);
+  s.push(`    <text x="${LEJ_X}" y="${ly + 152}" font-size="11" opacity="0.75">avlu, bina, eşya yalnız görünüş.</text>`);
   s.push(`  </g>`);
   s.push(`</svg>`);
 

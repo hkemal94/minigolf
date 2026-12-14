@@ -5861,7 +5861,7 @@
       "tarih": "2026-12-14",
       "durum": "taslak",
       "yol": "docs/galeri/zeytinyagi/delik-01.svg",
-      "not": "Oyunun kendi planından çizildi (src/zeytinyagi/plan.ts → scripts/zeytinyagi-kroki.mjs): çim, taş döşeme, tahta, kenar, engeller ve avlu oyundakiyle aynı yerde ve lejanttaki renkte. Ölçü, par (3), zorluk (orta) DENEME. Tur ve delik adı yok. Su yok. Fabrikanın içi künyede yok: avlu, duvar, eşya yalnız görünüş."
+      "not": "Oyunun kendi planından çizildi (src/zeytinyagi/plan.ts → scripts/zeytinyagi-kroki.mjs): çim, taş döşeme, tahta, kenar, engeller ve avlu oyundakiyle aynı yerde ve lejanttaki renkte. Ölçü, par (3), zorluk (orta) DENEME. Tur ve delik adı yok. Su yok. Fabrikanın içi künyede yok: avlu, duvar, eşya yalnız görünüş. 14 Aralık cilası: arkada fabrika binası (kiremit çatı), sıvalı duvarlar, kapı ve pencereler, zeytin kasaları, yağ tenekeleri, ezme düzeni, çevrede zeytinlik; pist aynı."
     },
     {
       "bolum": "zeytinyagi",
@@ -5870,7 +5870,61 @@
       "tarih": "2026-12-14",
       "durum": "taslak",
       "yol": "docs/galeri/zeytinyagi/kroki-ve-oyun.jpg",
-      "not": "Solda kroki, ortada oyun aynı açıdan (kuşbakışı, telefon boyu 390 × 844), sağda oyunun açılış görüntüsü (Antigravity'nin 11 Aralık 'his' görselleri gibi yukarıdan, köşeden). Görünüş, ışık, renkler DENEME."
+      "not": "Solda kroki, ortada oyun aynı açıdan (kuşbakışı, telefon boyu 390 × 844), sağda oyunun açılış görüntüsü. 14 Aralık cilasından sonra (kooperatifin fabrikası; pist, engeller, par aynı). Görünüş, ışık, renkler DENEME."
+    },
+    {
+      "bolum": "zeytinyagi",
+      "grup": "Zeytinyağı fabrikası · görünüş cilası: kooperatifin fabrikası (14 Aralık; öneri)",
+      "baslik": "Açılış · önce ve sonra",
+      "tarih": "2026-12-14",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/zeytinyagi-cila/acilis-once-sonra.jpg",
+      "not": "Telefon boyu (390 × 844), açılış açısı. Önce: mazgallı taş duvarlar (kale gibi), koyu pencere girintileri. Sonra: sıvalı ve bakımlı duvarlar (dipte taş etek, üstte taş harpusta), yeşil doğramalı kapı ve pencereler, zeytin kasaları, ezme düzeni; Stadyum'un gün ışığı. Pist aynı."
+    },
+    {
+      "bolum": "zeytinyagi",
+      "grup": "Zeytinyağı fabrikası · görünüş cilası: kooperatifin fabrikası (14 Aralık; öneri)",
+      "baslik": "Alçaktan · önce ve sonra",
+      "tarih": "2026-12-14",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/zeytinyagi-cila/alcak-once-sonra.jpg",
+      "not": "Telefon boyu, sol önden alçak bakış. Sonra: arka duvar fabrika binasının cephesi, kiremit çatı, iki kanatlı kapı, pencereler; kapı dibinde zeytin kasaları."
+    },
+    {
+      "bolum": "zeytinyagi",
+      "grup": "Zeytinyağı fabrikası · görünüş cilası: kooperatifin fabrikası (14 Aralık; öneri)",
+      "baslik": "Kuşbakışı · önce ve sonra",
+      "tarih": "2026-12-14",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/zeytinyagi-cila/kusbakisi-once-sonra.jpg",
+      "not": "Telefon boyu, krokiyle aynı açı. Pist, kenar, engeller ve delik yerinde ve renginde aynı; değişen yalnız avlu, duvar, eşya, bina."
+    },
+    {
+      "bolum": "zeytinyagi",
+      "grup": "Zeytinyağı fabrikası · görünüş cilası: kooperatifin fabrikası (14 Aralık; öneri)",
+      "baslik": "Arkadan · sonra",
+      "tarih": "2026-12-14",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/zeytinyagi-cila/sonra-arkadan.jpg",
+      "not": "Telefon boyu, binanın arkasından: kiremit çatı, sıvalı alın, çevrede sıra sıra zeytinlik."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Zeytinyağı fabrikası · deneme deliği, cila öncesi (14 Aralık)",
+      "baslik": "Deneme deliği · kroki (eski)",
+      "tarih": "2026-12-14",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/zeytinyagi-cila-oncesi/delik-01.svg",
+      "not": "İlk deneme: çatısız taş avlu, mazgallı duvarlar; bina ve zeytinlik yok. 14 Aralık'ta kooperatifin fabrikasına göre cilalandı (Kemal: duvarlar sağlam ve bakımlı)."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Zeytinyağı fabrikası · deneme deliği, cila öncesi (14 Aralık)",
+      "baslik": "Deneme deliği · kroki ve oyun yan yana (eski)",
+      "tarih": "2026-12-14",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/zeytinyagi-cila-oncesi/kroki-ve-oyun.jpg",
+      "not": "Cila öncesi kroki ve oyun."
     }
   ]
 }

@@ -20,14 +20,20 @@ export const RENK = {
   tahta: '#8A6A48', // pistin içindeki tahta (Fener 7'nin köprüsüyle aynı renk)
   kenar: '#F26B6F', // pistin kenarı (marka kiremidi)
   avlu: '#D9C9A8', // avlunun taş döşemesi (pistin dışı; oynanmaz)
-  duvar: '#E3D5B8', // avlunun taş duvarları
   degirmen: '#A8A194', // değirmen taşı (engel ve süs)
   kup: '#B8683F', // toprak küp (engel ve süs)
   blok: '#BFB29A', // kesme taş blok (engel)
   toprak: '#C9B386', // avlunun dışı (kuru toprak)
   zeytin: '#7D8758', // zeytin ağacının tacı (Fener'deki zeytinle aynı)
-  sandik: '#9A774F', // tahta sandık (süs)
+  sandik: '#9A774F', // tahta sandık ve zeytin kasası (süs)
   delik: '#141414',
+  // Cila (14 Aralık 2026, Kemal: tur kooperatifin fabrikasında; duvarlar sağlam ve bakımlı). DENEME.
+  siva: '#EFE7D6', // duvarların sıvası (badanalı, krem; marka kreminden bir ton koyu)
+  harpusta: '#C9BCA2', // duvarların üstündeki taş harpusta ve dipteki taş etek
+  cati: '#C25B3C', // fabrika binasının kiremit çatısı
+  dograma: '#16432A', // kapı ve pencere doğraması (paletin golf yeşili)
+  zeytinTanesi: '#4A4A2C', // kasalardaki zeytin
+  teneke: '#B9B8AE', // yağ tenekesi
 } as const;
 
 export const PIST = {
@@ -111,12 +117,27 @@ export const AVLU = { x0: -1.4, x1: 5.4, z0: -10.6, z1: 2.2, duvarYuksek: 2.4, d
 // Avlunun içinde ara duvar: sağ duvardan pistin ilk ayağına doğru, ortasında kemerli geçit (görseldeki iç duvarlar gibi; DENEME).
 export const ARA_DUVAR = { x0: 2.0, x1: 5.4, z: -1.6, kalinlik: 0.35, yukseklik: 2.0, kapi: { x0: 3.2, x1: 4.0, ust: 1.1 } } as const;
 
+// Fabrika binası (cila, 14 Aralık 2026): avlunun arka duvarı çalışan bir binanın cephesi; arkasında kiremit çatılı bina.
+// Künyede binanın biçimi yok: yalnız görünüş (kanon değil). DENEME.
+export const BINA = { derinlik: 3.2, mahyaYukseklik: 1.1, sacak: 0.35, kapi: { x0: 2.9, x1: 3.9, ust: 1.95 } } as const;
+
 // Süs eşyası (yalnız görünüş; pistin dışında, krokide de var).
 export const SUSLER = {
+  // Yatık olan: eski ezme düzeni (taban taşı ve üstünde dik taş), avluda bakımlı sergi gibi duruyor; dik olan duvara dayalı.
   degirmenTaslari: [
-    { x: 0.7, z: -7.3, cap: 0.9, yatik: true, aci: 0 },
+    { x: 0.7, z: -7.3, cap: 1.2, yatik: true, aci: 0 },
     { x: 4.9, z: -2.9, cap: 0.8, yatik: false, aci: 20 },
   ],
+  // Zeytin kasaları (tahta; içi zeytin dolu): yığınlar, kat sayısı ve açısı. Binanın kapısının iki yanında ve sağ duvar dibinde.
+  kasalar: [
+    { x: 0.85, z: -10.15, kat: 3, aci: 0 },
+    { x: 0.3, z: -10.15, kat: 2, aci: 0 },
+    { x: 1.1, z: -9.6, kat: 1, aci: 8 },
+    { x: 5.0, z: -6.9, kat: 2, aci: 90 },
+    { x: 5.0, z: -7.5, kat: 1, aci: 90 },
+  ],
+  // Yağ tenekeleri (kare, sıra hâlinde; etiket ve yazı yok).
+  tenekeler: [{ x: -1.0, z: -8.6, sira: 3 }],
   kupler: [
     { x: 4.95, z: -9.8, olcek: 1.3 },
     { x: 4.5, z: -10.1, olcek: 1.0 },
@@ -129,13 +150,33 @@ export const SUSLER = {
     { x: 0.5, z: -9.1, boy: 0.55, aci: -10 },
   ],
   yalak: [{ x: 2.0, z: -9.95, en: 1.2, derin: 0.55 }],
-  // Avlunun dışındaki zeytinler (gövde ve taç); arkadakilerin tacı duvarın üstünden görünür.
+  // Avlunun dışında, duvara yakın zeytinler (gövde ve taç); tacı duvarın üstünden görünür. Uzaktaki zeytinlik: zeytinlik().
   zeytinler: [
-    { x: 0.2, z: -11.9 },
-    { x: 4.3, z: -12.1 },
     { x: -2.4, z: 3.2 },
     { x: 6.5, z: 2.8 },
     { x: -2.6, z: -5.5 },
     { x: 6.6, z: -7.5 },
   ],
 } as const;
+
+// Çevredeki zeytinlik (cila, 14 Aralık 2026; künye: Çiftlik'te zeytinlikler, kooperatif üyeleri adanın zeytincileri): avlunun ve
+// binanın dışında sıra sıra ağaç. Yeri her açılışta aynı (rastgele değil). Avluya ve binaya çok yakın olanlar atlanır. DENEME.
+export function zeytinlik(): { x: number; z: number; olcek: number; aci: number }[] {
+  const sonuc: { x: number; z: number; olcek: number; aci: number }[] = [];
+  const pay = 2.2;
+  const x0 = AVLU.x0 - AVLU.kalinlik - pay;
+  const x1 = AVLU.x1 + AVLU.kalinlik + pay;
+  const z0 = AVLU.z0 - AVLU.kalinlik - BINA.derinlik - pay;
+  const z1 = AVLU.z1 + AVLU.kalinlik + pay;
+  let n = 0;
+  for (let i = -5; i <= 5; i++) {
+    for (let j = -6; j <= 4; j++) {
+      const x = 2 + i * 4.2 + (j % 2 ? 2.1 : 0) + Math.sin(i * 12.9 + j * 78.2) * 0.5;
+      const z = -4 + j * 4.2 + Math.cos(i * 39.3 + j * 11.7) * 0.5;
+      if (x > x0 && x < x1 && z > z0 && z < z1) continue;
+      n++;
+      sonuc.push({ x, z, olcek: 0.85 + ((n * 7) % 5) * 0.07, aci: (n * 1.7) % (Math.PI * 2) });
+    }
+  }
+  return sonuc;
+}
