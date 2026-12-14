@@ -537,5 +537,9 @@
   "oyna.sinirBaslik": "Delik {0} tamamlandı",
   "oyna.sinirNot": "Vuruş sınırı {0}: skor sınırda kalır, ceza yok.",
   "oyna.sinirIsaret": "sınır",
-  "oyna.sinirAciklama": "vuruş sınırına ({0}) gelip biten delik"
+  "oyna.sinirAciklama": "vuruş sınırına ({0}) gelip biten delik",
+  "zeytinyagi.yer": "Zeytinyağı fabrikası",
+  "zeytinyagi.rozet": "TASLAK TUR · tek deneme deliği · ölçü, par, zorluk DENEME",
+  "zeytinyagi.delik": "Deneme deliği",
+  "zeytinyagi.anaEkran": "Ana ekran"
 }

@@ -29,11 +29,18 @@ const FenerOnizleme = lazy(() => import('./fener/FenerOnizleme'));
 // ?merkezOnizleme=1 Merkez turu Adım 0: meydanın 3B önizlemesi (öneri, 9 Aralık 2026; delik yok, ana ekranda tur kartı yok, ayrı yüklenir).
 const merkezOnizleme = adres.has('merkezOnizleme');
 const MerkezOnizleme = lazy(() => import('./merkez/MerkezOnizleme'));
+// ?tur=zeytinyagi Zeytinyağı fabrikası TASLAK turu: tek deneme deliği (Kemal, 13 Aralık 2026 soru turu; ana ekranda kartı yok, ayrı yüklenir).
+const zeytinyagi = adres.get('tur') === 'zeytinyagi';
+const ZeytinyagiTuru = lazy(() => import('./zeytinyagi/ZeytinyagiTuru'));
 
 // Her açılış ana ekran (29 Kasım 2026; 8 Aralık: ?oyna=1 de, yalnız deneme botu ?oyna=1&bot=1 turu doğrudan açar).
 createRoot(document.getElementById('kok')!).render(
   <StrictMode>
-    {merkezOnizleme ? (
+    {zeytinyagi ? (
+      <Suspense fallback={null}>
+        <ZeytinyagiTuru />
+      </Suspense>
+    ) : merkezOnizleme ? (
       <Suspense fallback={null}>
         <MerkezOnizleme />
       </Suspense>

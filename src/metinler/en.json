@@ -537,5 +537,9 @@
   "oyna.sinirBaslik": "Hole {0} complete",
   "oyna.sinirNot": "Stroke limit {0}: the score stays at the limit, no penalty.",
   "oyna.sinirIsaret": "limit",
-  "oyna.sinirAciklama": "hole ended at the stroke limit ({0})"
+  "oyna.sinirAciklama": "hole ended at the stroke limit ({0})",
+  "zeytinyagi.yer": "Olive oil factory",
+  "zeytinyagi.rozet": "DRAFT COURSE · one test hole · sizes, par, difficulty are TEST VALUES",
+  "zeytinyagi.delik": "Test hole",
+  "zeytinyagi.anaEkran": "Main screen"
 }

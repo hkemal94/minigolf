@@ -18,6 +18,7 @@ Klasörler:
 - `src/menu/`: ana ekran, delik listesi, Turlar, Pullar, Ayarlar (adres doğrudan ana ekranı açar; `?ekran=delikler` gibi)
 - `src/oyun/`: oynanabilir prototip (18 deliğin hepsi; hareketli engeller bugün sabit; `?oyna=1` turu doğrudan açar; değerler DENEME); `scripts/` deneme botları (`delik-bot.mjs` ana ekran ve oynanabilir bütün delikler, `oyna-bot.mjs` kontroller)
 - `src/maket/`: ekran maketleri (öneri; adresin sonuna `?maket=ana-ekran` gibi yazınca açılır)
+- `src/zeytinyagi/`: Zeytinyağı fabrikası TASLAK turu, tek deneme deliği (`?tur=zeytinyagi`; ana ekranda kartı yok); kroki `node scripts/zeytinyagi-kroki.mjs`
 - `public/modeller/`: 3B modeller (Dirlik Stadı; lisansı Kemal'e soruldu)
 - `public/dokular/`: oynanabilir prototipin dokuları (Poly Haven ve ambientCG, CC0; `docs/lisanslar.md`); `scripts/dokulari-hazirla.py` ile hazırlanır
 - `docs/`: tasarım belgesi, yol haritası, lisanslar, ekran görüntüleri; `docs/plan/` delik şeması, `docs/ekranlar/` maket görüntüleri

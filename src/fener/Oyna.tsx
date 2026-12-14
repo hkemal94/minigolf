@@ -281,9 +281,10 @@ const yildizHesap = (par: number, vurus: number) => {
 
 // engel: burnun arazisi, duvarları, feneri, bitkileri ve pistleri (src/fener/FenerOnizleme.tsx); top bunların arkasında kalınca
 // aradaki yer topun çevresinde şeffaflaşır (src/oyun/seffaflik.ts, Stadyum'daki gibi). topaDon: "Topa dön" düğmesine her basışta artar.
-export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0 }: { no: number; kontrol: { current: OrbitControls | null }; bildir: (b: OyunBilgisi) => void; yeniden: number; engel?: { current: Group | null }; topaDon?: number }) {
+// delik: Fener dışındaki taslak delik (Zeytinyağı fabrikası deneme deliği, src/zeytinyagi/; 14 Aralık 2026). Verilmezse Fener'in no. deliği.
+export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, delik }: { no: number; kontrol: { current: OrbitControls | null }; bildir: (b: OyunBilgisi) => void; yeniden: number; engel?: { current: Group | null }; topaDon?: number; delik?: TaslakDelik }) {
   const { camera, gl, size } = useThree();
-  const d = taslakDelik(no)!;
+  const d = delik ?? taslakDelik(no)!;
   // Delik açılınca efekt dosyaları önden iner; kapanınca yuvarlanma sesi durur (9 Aralık 2026).
   useEffect(() => {
     efektleriOndenYukle();
