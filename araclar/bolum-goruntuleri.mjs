@@ -151,6 +151,11 @@ try {
           await sayfa.waitForFunction((no) => window.__minigolf && window.__minigolf.durum().hazir && window.__minigolf.durum().no === no, d.no, { timeout: 180000 });
         } else {
           await sayfa.waitForFunction(() => typeof window.__fenerOyun === 'function', null, { timeout: 180000 });
+          // Fener'de top ve kamera sahnenin geri kalanından (arazi, pistler, duvarlar, fener; dokular ve model) önce hazır
+          // olur: kanca gelince sahne daha yükleniyor olabilir. Yükleme bitmeden çekilen görüntü boş lacivert arka plan
+          // çıkıyordu (fener 1, 7, 12, 14; 11 Aralık 2026). Bu yüzden dokular ve model inene dek (ağ durulana dek) beklenir.
+          // Renge bakarak denetim konmadı: Fener 7 gibi kıyı deliklerinde deniz de lacivert.
+          await sayfa.waitForLoadState('networkidle', { timeout: 180000 });
           // 18 ve 15: hareketli parçalar başlangıç anında dursun (görüntü her seferinde aynı olsun).
           await sayfa.evaluate(() => window.__fenerSaat?.(0));
         }
