@@ -45,6 +45,9 @@ export const KIYI_SUYU = {
   dalgaBoyu: 1.6,
   dalgaHiz: 0.35,
   dalgaGuc: 0.22,
+  // Kaya eteği (14 Aralık 2026, 2. tur): sudaki kayanın düz yanlarının önündeki köşeli kaya blokları (Oyna.tsx → kiyiKayalari) bu kadar
+  // (m) dışarı taşar; sığlık ve köpük blokların dışından başlar (köpük kayaların dibinde görünür, kutunun dibinde değil).
+  kayaEtegi: 0.38,
 } as const;
 const K = KIYI_SUYU;
 
@@ -67,7 +70,7 @@ function kayayaUzaklik(x: number, z: number): number {
     const az = Math.abs(-rx * k.sin + rz * k.cos) - k.hz;
     u = Math.min(u, Math.hypot(Math.max(ax, 0), Math.max(az, 0)));
   }
-  return u;
+  return Math.max(0, u - K.kayaEtegi);
 }
 
 // Sığlığın yüksekliği (m; deniz yüzeyi 0). Arazi daha yukarıdaysa arazi.

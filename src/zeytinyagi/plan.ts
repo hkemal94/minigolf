@@ -18,7 +18,7 @@ export type ZeminTuru = 'cim' | 'tas' | 'tahta';
 // Renkler: kroki ve oyun aynı değeri kullanır (DENEME; Antigravity görsellerinden göz kararı, ölçülmedi). Fener'le paylaşılanlar
 // 14 Aralık 2026'dan beri ortak tarz dosyasında (src/sahne/tarz.ts; değerler aynı).
 export const RENK = {
-  cim: '#6E9E4C', // pistin yeşili (çim)
+  cim: TARZ.cim, // pistin yeşili (çim)
   tas: TARZ.tasDoseme, // pistin içindeki taş döşeme
   tahta: TARZ.tahta, // pistin içindeki tahta (Fener 7'nin köprüsüyle aynı renk)
   kenar: TARZ.kenar, // pistin kenarı (marka kiremidi)

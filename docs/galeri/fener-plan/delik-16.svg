@@ -16,7 +16,7 @@
   </g>
 
   <!-- yeşil: merdivenin basamakları ve iki sahanlık (kuşbakışı üst üste) -->
-  <path d="M105.3,470 a194.7,194.7 0 1,0 389.5,0 a194.7,194.7 0 1,0 -389.5,0 M271.5,470 a28.5,28.5 0 1,0 57,0 a28.5,28.5 0 1,0 -57,0" fill="#C9BCA2" fill-rule="evenodd" data-zemin="tas"/>
+  <path d="M105.3,470 a194.7,194.7 0 1,0 389.5,0 a194.7,194.7 0 1,0 -389.5,0 M271.5,470 a28.5,28.5 0 1,0 57,0 a28.5,28.5 0 1,0 -57,0" fill="#C9BCA2" fill-rule="evenodd" data-zemin="pist"/>
   <!-- basamakların alnı (12°de bir) -->
   <g stroke="#0E1C4F" stroke-width="1" opacity="0.35">
     <line x1="285.8" y1="494.7" x2="202.6" y2="638.7"/>

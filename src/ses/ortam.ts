@@ -51,16 +51,18 @@ export const KARISIMLAR: Record<OrtamTuru, Karisim> = {
       { tur: 'yaprak', aralik: [25, 80], kazanc: 0.5 },
     ],
   },
-  // Fener (akşam, Fener Burnu): kıyıya vuran dalga + açık alanda rüzgâr + cırcır; arada martı, kedi, köpek.
+  // Fener (Fener Burnu): kıyıya vuran dalga + açık alanda rüzgâr + çok hafif cırcır; arada martı, kedi, köpek.
   // Köpek burada daha seyrek (60–180 sn): burun ıssız, köpek uzaktan ve az duyulsun.
+  // 14 Aralık 2026 (Kemal; tur gün ışığında): "cırcır böceği kısılsın, deniz ve rüzgâr öne çıksın". Önce: dalga 0,85 + 0,6,
+  // rüzgâr 0,5 + 0,38, cırcır 0,35 + 0,25. Değerler DENEME.
   fener: {
     zemin: [
-      { dosya: 'dalga-kiyi-a', kazanc: 0.85 },
-      { dosya: 'dalga-kiyi-b', kazanc: 0.6 },
-      { dosya: 'ruzgar-acik-alan-a', kazanc: 0.5 },
-      { dosya: 'ruzgar-acik-alan-b', kazanc: 0.38 },
-      { dosya: 'circir-aksam-a', kazanc: 0.35 },
-      { dosya: 'circir-aksam-b', kazanc: 0.25 },
+      { dosya: 'dalga-kiyi-a', kazanc: 1.0 },
+      { dosya: 'dalga-kiyi-b', kazanc: 0.75 },
+      { dosya: 'ruzgar-acik-alan-a', kazanc: 0.65 },
+      { dosya: 'ruzgar-acik-alan-b', kazanc: 0.5 },
+      { dosya: 'circir-aksam-a', kazanc: 0.08 },
+      { dosya: 'circir-aksam-b', kazanc: 0.05 },
     ],
     seyrek: [
       { tur: 'marti', aralik: [20, 70], kazanc: 0.6 },

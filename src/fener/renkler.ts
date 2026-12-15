@@ -9,12 +9,22 @@ import { TARZ } from '../sahne/tarz';
 
 // Pistin zeminleri (oynanan yüzey). Türler aynı: toprak patika, kaya, kuru ot, taş; tahta köprü.
 export const PIST_RENGI = {
+  cim: TARZ.cim, // çim görünüşlü pistlerin üstü (CIM_GORUNUSLU)
   toprak: '#C29B6E', // sıkıştırılmış toprak patika (bakımlı; eskisinden açık, daha az kızıl)
   kaya: '#C4AF8A', // kıyı kayalığı ve tepe: kum-bej (Antigravity'nin 14 Aralık Fener tarz görseli; yön)
   kuruOt: '#CDB777', // kuru ot şeridi
   tas: TARZ.tasEtek, // fenerin içi: galeri, oda, merdiven (kesme taş)
   tahta: TARZ.tahta, // 7'nin köprüsü, 18'in kanadı
 } as const;
+
+// Çim görünüşlü pistler (Kemal, 14 Aralık 2026: "Platform gibi görünenler yeşil olsun; her bölüm platform olmak zorunda değil").
+// Yükseltilmiş kutu gibi duran pistlerin üstü Zeytinyağı'nın çimiyle (renk ve doku) çizilir; ZEMİN TÜRÜ DEĞİŞMEZ (topun hızı, sesi,
+// fizik aynı: toprak toprak, kaya kaya; src/oyun/zeminler.ts). Kuru ot şeritleri kuru ot görünür (yavaşlatan yer seçilsin). Krokide
+// lejant "pist: çim görünüşü". Avlu (1, 11, 12), yarın kenarı (6) ve fenerin içi (14–16) kendi görünüşünde.
+export const CIM_GORUNUSLU: readonly number[] = [2, 3, 4, 5, 7, 8, 9, 10, 13, 17, 18];
+// Pistin yan yüzleri araziye oturur (aynı gün, Kemal): kenarlı yanlardan dışarı, araziye doğru eğimli dolgu (yalnız görünüş; topun yolu
+// ve yüksekliği aynı). Arazinin üstündeki delikler; kıyıdaki 7'de dolgu kaya.
+export const GOMULU: readonly number[] = [2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 17, 18];
 
 // Arazi (oynanmaz): burnun yüzeyleri, yollar, bitki ve kaya.
 export const ARAZI_RENGI = {

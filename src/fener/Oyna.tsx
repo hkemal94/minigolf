@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { BoxGeometry, BufferGeometry, Color, CylinderGeometry, DodecahedronGeometry, DoubleSide, Euler, IcosahedronGeometry, Matrix4, Mesh, Quaternion, MeshStandardMaterial, Plane, Raycaster, Vector2, Vector3, type Group, type Material, type PerspectiveCamera } from 'three';
+import { BoxGeometry, BufferGeometry, Color, CylinderGeometry, DodecahedronGeometry, DoubleSide, Euler, Float32BufferAttribute, IcosahedronGeometry, Matrix4, Mesh, Quaternion, MeshStandardMaterial, Plane, Raycaster, Vector2, Vector3, type Group, type Material, type PerspectiveCamera } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { DENEME as OLCU, TOP_YARICAP } from '../maket/olculer';
@@ -19,8 +19,9 @@ import { renk } from '../sahne/renkler';
 import { DENEME as GD, yuvarlakNormal } from '../oyun/gorunumDenemesi';
 import { FENER_ISIK, TASLAK_DELIKLER, dunyaya, taslakDelik, type Gorunus, type Parca, type TaslakDelik } from './deliklerTaslak';
 import type { FenerDeligi } from './delikler';
-import { ARAZI_RENGI, PIST_RENGI } from './renkler';
+import { ARAZI_RENGI, CIM_GORUNUSLU, GOMULU, PIST_RENGI } from './renkler';
 import { TARZ } from '../sahne/tarz';
+import { gorunenYukseklik } from './zeminGecisi';
 
 // FENER TURU · taslak deliklerin çizimi ve oynanışı (yalnız ?fenerOnizleme=1). Fizik Stadyum'unki (src/oyun/fizik.ts);
 // vuruş Stadyum'daki gibi: topa dokun, geri çek, bırak (güç çekme boyundan; VURUS). Tur, kayıt, pul yok.
@@ -92,6 +93,137 @@ function birlestir(parcalar: Mesh[]): Mesh[] {
   return sonuc;
 }
 
+// Çim görünüşü (14 Aralık 2026; renkler.ts → CIM_GORUNUSLU): fizik kutusu üstü ve yanları ayrı malzemeyle iki parça çizilir. Üst yüz
+// çim (Zeytinyağı'nın çimi), yanlar toprak pistte arazinin rengi (dolgu gibi), kaya pistte köşeli kum-bej kaya. Kutunun yeri, ölçüsü, eğimi aynı; yalnız boya.
+function ustuAyriKutu(p: Parca, ust: Material, ustBoy: number, yan: Material, yanBoy: number | null): Mesh[] {
+  const m = kutuMesh(p, yan);
+  const g = m.geometry;
+  const ustGrup = p.kutu.silindir ? 1 : 2; // kutuda +y yüzü 2. grup, silindirde üst kapak 1. grup
+  const sonuc: Mesh[] = [];
+  g.groups.forEach((gr, i) => {
+    const parca = new BufferGeometry();
+    for (const ad of Object.keys(g.attributes)) parca.setAttribute(ad, g.getAttribute(ad));
+    parca.setIndex(Array.from(g.index!.array.slice(gr.start, gr.start + gr.count)));
+    const ustMu = i === ustGrup;
+    const boy = ustMu ? ustBoy : yanBoy;
+    const yeni: Mesh = new Mesh(boy ? dunyaYerlesimi(parca, m.matrix, boy) : parca.toNonIndexed(), ustMu ? ust : yan);
+    yeni.position.copy(m.position);
+    yeni.rotation.copy(m.rotation);
+    yeni.castShadow = true;
+    yeni.receiveShadow = true;
+    yeni.updateMatrix();
+    sonuc.push(yeni);
+  });
+  g.dispose();
+  return sonuc;
+}
+
+// Gömülü görünüş (14 Aralık 2026; renkler.ts → GOMULU): kenarlı yanın dışına, kenarın dibinden araziye doğru inen eğimli dolgu. Pistin
+// kutu gibi havada durmasını örter (zemine oturmuş görünür). Yalnız çizim: fiziğe girmez, topun yolu ve yüksekliği aynı. İç yan, deliğin
+// zemin kutularının hangi yanda kaldığına bakılarak bulunur; iki yanı da zemin (ya da hiçbiri) olan kenara dolgu konmaz. DENEME ölçüler.
+const DOLGU = { en: 0.7, inis: 0.6 };
+function zemindeMi(zeminler: Parca[], x: number, z: number): boolean {
+  return zeminler.some(({ kutu: k }) => {
+    const dx = x - k.cx;
+    const dz = z - k.cz;
+    const lx = dx * k.cos + dz * k.sin;
+    const lz = -dx * k.sin + dz * k.cos;
+    return k.silindir ? Math.hypot(dx, dz) <= k.hx : Math.abs(lx) <= k.hx + 0.01 && Math.abs(lz) <= k.hz + 0.01;
+  });
+}
+function dolgu(p: Parca, zeminler: Parca[], malzeme: Material, dokuBoyu: number | null): Mesh | null {
+  const k = p.kutu;
+  if (k.egim !== undefined || k.silindir) return null;
+  const nx = -k.sin;
+  const nz = k.cos;
+  const pay = k.hz + 0.15;
+  const arti = zemindeMi(zeminler, k.cx + nx * pay, k.cz + nz * pay);
+  const eksi = zemindeMi(zeminler, k.cx - nx * pay, k.cz - nz * pay);
+  if (arti === eksi) return null;
+  const y = arti ? -1 : 1; // dış yan (kutunun kendi z ekseninde)
+  const { en, inis } = DOLGU;
+  const ust = k.y0;
+  const alt = k.y0 - inis;
+  // Yerel: x kenar boyunca; z dışa doğru. Üst kenar kenarın dış yüzünde, alt kenar en kadar dışarıda ve iki ucta en kadar uzun (köşeler
+  // komşu dolguyla örtüşür, aralık kalmaz).
+  const a = [-k.hx, ust, y * k.hz];
+  const b = [k.hx, ust, y * k.hz];
+  const c = [k.hx + en, alt, y * (k.hz + en)];
+  const d2 = [-k.hx - en, alt, y * (k.hz + en)];
+  const konum = y > 0 ? [...a, ...d2, ...c, ...a, ...c, ...b] : [...a, ...b, ...c, ...a, ...c, ...d2];
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(konum, 3));
+  const m: Mesh = new Mesh(g, malzeme);
+  m.position.set(k.cx, 0, k.cz);
+  m.rotation.set(0, -Math.atan2(k.sin, k.cos), 0);
+  m.updateMatrix();
+  m.geometry = dokuBoyu ? dunyaYerlesimi(g, m.matrix, dokuBoyu) : g;
+  m.geometry.computeVertexNormals();
+  m.castShadow = false;
+  m.receiveShadow = true;
+  return m;
+}
+
+// Kıyı kayası (14 Aralık 2026, 2. tur; Kems'in incelemesi ve onaylı Antigravity görseli 1: "düz kahverengi yarlar yerine köşeli bej kaya
+// yüzü; kıyıda köpüklü sığ su"). Sudan çıkan kaya pistin (bugün 7) düz yan yüzlerinin önüne, suyun içinden çıkan köşeli (low-poly) kum-bej
+// kaya blokları dizilir. Blokların üstü pistin yüzünden aşağıda kalır (oynanan yüzey, kenar, delik aynı); yalnız çizim, fiziğe girmez:
+// düşen top yine suya iner. Başka pist parçasına bitişik yanlara, köprünün çevresine ve arazinin pist boyunda olduğu yere konmaz. Sığlık ve
+// köpük blokların dışından başlar (kiyiSuyu.ts → kayaEtegi). Hepsi tek çizim. Ölçüler DENEME.
+const KIYI_KAYASI = { aralik: 0.4, disa: [0.04, 0.16], en: [0.26, 0.42], boy: [0.34, 0.52], derin: [0.22, 0.34], ustBosluk: 0.045, kopruPayi: 0.55 } as const;
+const kar = (i: number, t: number) => {
+  const v = Math.sin(i * 12.9898 + t * 78.233) * 43758.5453;
+  return v - Math.floor(v);
+};
+const arada = (a: readonly [number, number], t: number) => a[0] + (a[1] - a[0]) * t;
+function kutuIcinde(k: Parca['kutu'], x: number, z: number, pay: number): boolean {
+  const dx = x - k.cx;
+  const dz = z - k.cz;
+  if (k.silindir) return Math.hypot(dx, dz) <= k.hx + pay;
+  return Math.abs(dx * k.cos + dz * k.sin) <= k.hx + pay && Math.abs(-dx * k.sin + dz * k.cos) <= k.hz + pay;
+}
+function kiyiKayalari(d: TaslakDelik): BufferGeometry[] {
+  const B = KIYI_KAYASI;
+  const sonuc: BufferGeometry[] = [];
+  const zeminler = d.parcalar.filter((p) => !p.yalnizCizim && p.kutu.zemin !== undefined);
+  const kopruler = zeminler.filter((p) => p.gorunus === 'tahta');
+  const sudakiler = zeminler.filter((p) => p.gorunus === 'kaya' && !p.kutu.silindir && p.kutu.egim === undefined && d.konum[1] + p.kutu.y0 < -0.05 && d.konum[1] + p.kutu.y1 > 0);
+  const tas = new DodecahedronGeometry(1, 0);
+  const mat = new Matrix4();
+  const q = new Quaternion();
+  let sayac = 0;
+  sudakiler.forEach((p, pi) => {
+    const k = p.kutu;
+    const ex = [k.cos, k.sin]; // kutunun x ekseni (dünya-yerel)
+    const ez = [-k.sin, k.cos]; // kutunun z ekseni
+    for (const [eksen, yari, dik, dikYari] of [[ex, k.hx, ez, k.hz], [ez, k.hz, ex, k.hx]] as const)
+      for (const yon of [-1, 1]) {
+        const n = [dik[0] * yon, dik[1] * yon]; // yüzün dışa bakan yönü
+        const adet = Math.max(1, Math.round((yari * 2) / B.aralik));
+        for (let i = 0; i < adet; i++) {
+          sayac++;
+          const t = -yari + ((i + 0.5) / adet) * yari * 2 + (kar(sayac, pi + 1) - 0.5) * B.aralik * 0.4;
+          const yuzX = k.cx + eksen[0] * t + n[0] * dikYari;
+          const yuzZ = k.cz + eksen[1] * t + n[1] * dikYari;
+          // Dışarıdaki komşu pist parçası (bitişik yan), köprünün çevresi ya da pist boyundaki arazi: kaya yok.
+          if (zeminler.some((o) => o !== p && kutuIcinde(o.kutu, yuzX + n[0] * 0.2, yuzZ + n[1] * 0.2, 0.02))) continue;
+          if (kopruler.some((o) => kutuIcinde(o.kutu, yuzX, yuzZ, B.kopruPayi))) continue;
+          const [wx, , wz] = dunyaya(d, yuzX + n[0] * 0.3, 0, yuzZ + n[1] * 0.3);
+          if (gorunenYukseklik(wx, wz) > d.konum[1] + k.y1 - 0.2) continue;
+          const en = arada(B.en, kar(sayac, 11));
+          const boy = arada(B.boy, kar(sayac, 13));
+          const derin = arada(B.derin, kar(sayac, 17));
+          const disa = arada(B.disa, kar(sayac, 19));
+          const ust = k.y1 - B.ustBosluk - kar(sayac, 23) * 0.06;
+          q.setFromEuler(new Euler((kar(sayac, 29) - 0.5) * 0.5, -Math.atan2(n[1], n[0]) + (kar(sayac, 31) - 0.5) * 0.9, (kar(sayac, 37) - 0.5) * 0.5));
+          mat.compose(new Vector3(yuzX + n[0] * disa, ust - boy * 0.85, yuzZ + n[1] * disa), q, new Vector3(derin, boy, en));
+          sonuc.push(tas.clone().applyMatrix4(mat));
+        }
+      }
+  });
+  tas.dispose();
+  return sonuc;
+}
+
 // Taslak deliklerin pistleri, bayrakları (her zaman görünür; oynanmasa da yerleri belli olsun).
 export function TaslakPistler({ dokular }: { dokular: Dokular }) {
   const gruplar = useMemo(() => {
@@ -107,6 +239,19 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
     const kopuk = new MeshStandardMaterial({ color: renk.krem, roughness: 0.9 });
     const malzemeler = new Map<Gorunus, Material>();
     for (const [g, t] of Object.entries(GORUNUS_DOKUSU)) malzemeler.set(g as Gorunus, dokuluMalzeme(dokular, t.doku, new Color(t.renk), 0.95));
+    // Çim görünüşü ve gömülü dolgu (14 Aralık 2026, Kemal). Çim Zeytinyağı'nınki; çim görünüşlü kaya pistin yanları düz, köşeli kum-bej
+    // kaya (low-poly, onaylı görsellerdeki gibi); dolgu arazinin kuru otu (7'de kaya).
+    const cimM = dokuluMalzeme(dokular, 'cim', new Color(PIST_RENGI.cim), 0.95);
+    const kayaYan = new MeshStandardMaterial({ color: PIST_RENGI.kaya, roughness: 1, flatShading: true });
+    // Arazi oynarken de geçişli boyasıyla (açık kum-bej) çizildiğinden beri (seffaflik.ts → oncekiniKoru) dolgu arazinin rengine yakın:
+    // kuru ot ile kaya arası; güneşe arkası dönük yanı koyu bir levha gibi durmasın diye rengin bir kısmı ışık gibi eklenir (DENEME).
+    const dolguRengi = new Color(ARAZI_RENGI.kuruOt).lerp(new Color(ARAZI_RENGI.kaya), 0.5);
+    const dolguOt = dokuluMalzeme(dokular, 'kuruot', dolguRengi, 1);
+    dolguOt.side = DoubleSide;
+    dolguOt.emissive = dolguRengi.clone().multiplyScalar(0.22);
+    const dolguKaya = new MeshStandardMaterial({ color: ARAZI_RENGI.kaya, emissive: new Color(ARAZI_RENGI.kaya).multiplyScalar(0.22), roughness: 1, flatShading: true, side: DoubleSide });
+    // Kıyı kayası (yukarıda kiyiKayalari): köşeli kum-bej, mat; bütün bloklar tek çizim.
+    const kiyiKaya = new MeshStandardMaterial({ color: new Color(PIST_RENGI.kaya).lerp(new Color(renk.krem), 0.3), roughness: 1, flatShading: true }); // güneş arkadan: bir ton açık
     // Telefonda akıcılık (14 Aralık 2026): 18 deliğin pistleri eskiden delik delik çiziliyordu (her delikte malzeme başına bir çizim,
     // gölge geçişinde bir daha). Şimdi her parça yerine (dünyaya) konup bütün deliklerde aynı malzemeli parçalar tek çizim olur.
     // Bayrak, 18'in kanadı ve 15'in kolu deliğin kendi grubunda kalır (hareketli ya da tek).
@@ -115,10 +260,23 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
     const bir = new Vector3(1, 1, 1);
     for (const d of TASLAK_DELIKLER) {
       const parcalar: Mesh[] = [];
+      const cimli = CIM_GORUNUSLU.includes(d.no);
+      const gomulu = GOMULU.includes(d.no);
+      const zeminler = d.parcalar.filter((p) => p.kutu.zemin !== undefined);
       for (const p of d.parcalar) {
         if (p.gorunus === 'gizli') continue;
-        if (p.gorunus === 'bordur') parcalar.push(kutuMesh(p, kiremit), ...kenarUclari(p, kiremit));
-        else if (p.gorunus === 'kopuk') {
+        if (p.gorunus === 'bordur') {
+          parcalar.push(kutuMesh(p, kiremit), ...kenarUclari(p, kiremit));
+          if (gomulu) {
+            const dm = d.no === 7 ? dolgu(p, zeminler, dolguKaya, null) : dolgu(p, zeminler, dolguOt, GORUNUS.dokuBoyu.kuruot);
+            if (dm) parcalar.push(dm);
+          }
+        } else if (cimli && (p.gorunus === 'toprak' || p.gorunus === 'kaya') && p.kutu.zemin !== undefined) {
+          // Zemin türü olan (topun yuvarlandığı) parça; 9'daki gibi fizikte gizli kutunun çizimi de (yalnız çizim, zeminli).
+          const kaya = p.gorunus === 'kaya';
+          // Toprak pistin yanları arazinin renginde (dolguyla aynı): çim, zemine serilmiş gibi durur; turuncu bir kutu yanı görünmez.
+          parcalar.push(...ustuAyriKutu(p, cimM, GORUNUS.dokuBoyu.cim, kaya ? kayaYan : dolguOt, kaya ? null : GORUNUS.dokuBoyu.kuruot));
+        } else if (p.gorunus === 'kopuk') {
           const m = kutuMesh(p, kopuk);
           m.castShadow = false;
           m.receiveShadow = false;
@@ -178,6 +336,18 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
         } else {
           const t = GORUNUS_DOKUSU[p.gorunus]!;
           parcalar.push(kutuMesh(p, malzemeler.get(p.gorunus)!, GORUNUS.dokuBoyu[t.doku]));
+        }
+      }
+      const kayalar = kiyiKayalari(d);
+      if (kayalar.length) {
+        const g = mergeGeometries(kayalar); // köşeli taşlar zaten sırasız (non-indexed)
+        kayalar.forEach((g) => g.dispose());
+        if (g) {
+          for (const ad of Object.keys(g.attributes)) if (ad !== 'position' && ad !== 'normal' && ad !== 'uv') g.deleteAttribute(ad);
+          const km: Mesh = new Mesh(g, kiyiKaya);
+          km.castShadow = true;
+          km.receiveShadow = true;
+          parcalar.push(km);
         }
       }
       const delikM = new Matrix4().compose(new Vector3(...d.konum), donus.setFromAxisAngle(new Vector3(0, 1, 0), d.aci), bir);
@@ -734,7 +904,7 @@ export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, de
       seffaf.tarama = 1;
       engel.current.traverse((o) => {
         if (!(o instanceof Mesh) || o.userData.engelDegil) return;
-        for (const mm of Array.isArray(o.material) ? o.material : [o.material]) seffafYap(mm as Material);
+        for (const mm of Array.isArray(o.material) ? o.material : [o.material]) seffafYap(mm as Material, true); // arazinin kendi eki korunur
       });
     }
     const topD = topDunya();

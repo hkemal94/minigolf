@@ -7,12 +7,12 @@
   <text x="30" y="58" font-size="34" font-weight="600" fill="#0E1C4F">Delik 5</text>
   <text x="570" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
   <g id="lejant" data-kaynak="src/fener/renkler.ts">
-    <rect x="30" y="75" width="14" height="14" rx="2" fill="#C29B6E" stroke="#0E1C4F" stroke-opacity="0.35"/>
-    <text x="49" y="86.5" font-size="11.5" fill="#0E1C4F">pist: toprak</text>
-    <rect x="137.8" y="75" width="14" height="14" rx="2" fill="#D9C9A8" stroke="#0E1C4F" stroke-opacity="0.35"/>
-    <text x="156.8" y="86.5" font-size="11.5" fill="#0E1C4F">avlu, set</text>
-    <rect x="226.4" y="80" width="14" height="4" fill="#F26B6F"/>
-    <text x="245.4" y="86.5" font-size="11.5" fill="#0E1C4F">kenar</text>
+    <rect x="30" y="75" width="14" height="14" rx="2" fill="#6E9E4C" stroke="#0E1C4F" stroke-opacity="0.35"/>
+    <text x="49" y="86.5" font-size="11.5" fill="#0E1C4F">pist: çim görünüşü (zemin toprak)</text>
+    <rect x="272.2" y="75" width="14" height="14" rx="2" fill="#D9C9A8" stroke="#0E1C4F" stroke-opacity="0.35"/>
+    <text x="291.2" y="86.5" font-size="11.5" fill="#0E1C4F">avlu, set</text>
+    <rect x="360.8" y="80" width="14" height="4" fill="#F26B6F"/>
+    <text x="379.8" y="86.5" font-size="11.5" fill="#0E1C4F">kenar</text>
   </g>
 
   <!-- alt taş set (düz) -->
@@ -20,7 +20,7 @@
   <text x="300" y="788" text-anchor="middle" font-size="14" fill="#0E1C4F" opacity="0.6">taş set</text>
 
   <!-- yeşil: kısa, düz -->
-  <rect x="258" y="445" width="84" height="315" fill="#C29B6E" stroke="#F26B6F" stroke-width="4" data-zemin="toprak"/>
+  <rect x="258" y="445" width="84" height="315" fill="#6E9E4C" stroke="#F26B6F" stroke-width="4" data-zemin="pist"/>
   <!-- setin kuru taş duvarı: arka kenar -->
   <rect x="230" y="431" width="140" height="16" rx="4" fill="#0E1C4F"/>
   <text x="300" y="420" text-anchor="middle" font-size="14" fill="#0E1C4F">kuru taş duvar</text>

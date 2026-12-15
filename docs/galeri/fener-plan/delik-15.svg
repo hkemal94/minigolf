@@ -14,7 +14,7 @@
   </g>
 
   <!-- yeşil: odanın döşemesi, lambanın çevresinde halka -->
-  <path d="M95,470 a205,205 0 1,0 410,0 a205,205 0 1,0 -410,0 M240,470 a60,60 0 1,0 120,0 a60,60 0 1,0 -120,0" fill="#C9BCA2" fill-rule="evenodd" data-zemin="tas"/>
+  <path d="M95,470 a205,205 0 1,0 410,0 a205,205 0 1,0 -410,0 M240,470 a60,60 0 1,0 120,0 a60,60 0 1,0 -120,0" fill="#C9BCA2" fill-rule="evenodd" data-zemin="pist"/>
   <!-- camlı duvar (dış kenar; top seker) -->
   <circle cx="300" cy="470" r="205" fill="none" stroke="#0E1C4F" stroke-width="5" opacity="0.8"/>
   <text x="300" y="250" text-anchor="middle" font-size="14" fill="#0E1C4F">cam</text>

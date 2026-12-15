@@ -8,14 +8,14 @@
   <text x="30" y="58" font-size="34" font-weight="600" fill="#0E1C4F">Delik 4</text>
   <text x="570" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
   <g id="lejant" data-kaynak="src/fener/renkler.ts">
-    <rect x="30" y="75" width="14" height="14" rx="2" fill="#C29B6E" stroke="#0E1C4F" stroke-opacity="0.35"/>
-    <text x="49" y="86.5" font-size="11.5" fill="#0E1C4F">pist: toprak</text>
-    <rect x="137.8" y="75" width="14" height="14" rx="2" fill="#CDB777" stroke="#0E1C4F" stroke-opacity="0.35"/>
-    <text x="156.8" y="86.5" font-size="11.5" fill="#0E1C4F">kuru ot</text>
-    <rect x="213.6" y="75" width="14" height="14" rx="2" fill="#7D8758" stroke="#0E1C4F" stroke-opacity="0.35"/>
-    <text x="232.6" y="86.5" font-size="11.5" fill="#0E1C4F">zeytin</text>
-    <rect x="283" y="80" width="14" height="4" fill="#F26B6F"/>
-    <text x="302" y="86.5" font-size="11.5" fill="#0E1C4F">kenar</text>
+    <rect x="30" y="75" width="14" height="14" rx="2" fill="#6E9E4C" stroke="#0E1C4F" stroke-opacity="0.35"/>
+    <text x="49" y="86.5" font-size="11.5" fill="#0E1C4F">pist: çim görünüşü (zemin toprak)</text>
+    <rect x="272.2" y="75" width="14" height="14" rx="2" fill="#CDB777" stroke="#0E1C4F" stroke-opacity="0.35"/>
+    <text x="291.2" y="86.5" font-size="11.5" fill="#0E1C4F">kuru ot</text>
+    <rect x="348" y="75" width="14" height="14" rx="2" fill="#7D8758" stroke="#0E1C4F" stroke-opacity="0.35"/>
+    <text x="367" y="86.5" font-size="11.5" fill="#0E1C4F">zeytin</text>
+    <rect x="417.4" y="80" width="14" height="4" fill="#F26B6F"/>
+    <text x="436.4" y="86.5" font-size="11.5" fill="#0E1C4F">kenar</text>
   </g>
 
   <!-- zeytinlerin taçları (yalnız görünüş, engel değil) -->
@@ -23,7 +23,7 @@
   <circle cx="320" cy="490" r="46" fill="#7D8758" opacity="0.15" data-zemin="zeytin"/>
 
   <!-- yeşil: uzun iniş, üstte sağa kıvrım -->
-  <path d="M269,790 L331,790 L331,462 L458,158 L400,134 L269,438 Z" fill="#C29B6E" stroke="#F26B6F" stroke-width="4" stroke-linejoin="round" data-zemin="toprak"/>
+  <path d="M269,790 L331,790 L331,462 L458,158 L400,134 L269,438 Z" fill="#6E9E4C" stroke="#F26B6F" stroke-width="4" stroke-linejoin="round" data-zemin="pist"/>
   <!-- kuru ot: kıvrımın dış kenarı -->
   <path d="M269,438 L339,275 L354,281 L284,444 Z" fill="url(#ot)"/>
   <text x="250" y="330" text-anchor="end" font-size="14" fill="#0E1C4F">kuru ot</text>
