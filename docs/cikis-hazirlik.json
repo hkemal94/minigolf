@@ -1,6 +1,119 @@
 {
  "oyun": "Düzada Minigolf Club",
  "denetim": "2026-12-08",
+ "yayin": {
+  "maddeler": {
+   "play-hesabi": {
+    "durum": "yapilmadi",
+    "not": "Geliştirici hesabı ortak; DK Lite'ta kimlik ve adres incelemesi sürüyor (15 Aralık)."
+   },
+   "tacir-beyani": {
+    "durum": "bilinmiyor",
+    "not": "Hesap düzeyinde; DK Lite'ta verildi (14 Aralık). Bu oyunun aynı hesapla çıkacağı depoda yazmıyor."
+   },
+   "reklam-hesabi": {
+    "durum": "yapilmadi",
+    "not": "AdMob'da bu oyunun uygulaması ve reklam birimleri açılmadı."
+   },
+   "reklam-odeme": {
+    "durum": "yapilmadi",
+    "not": "AdMob ödeme profili girilmedi (DK Lite'taki durum)."
+   },
+   "oyun-ici": {
+    "durum": "taslak",
+    "kanit": "docs/yol-haritasi.md",
+    "not": "Menü, duraklat, efekt ve ortam sesi, titreşim, yazı boyu, renk körlüğü, TR ve EN, yerel kayıt var; müzik dosyası ve bulut kayıt yok, sesler telefonda denenmedi. Mağaza paketinde deneme girişi yok.",
+    "tarih": "2026-12-14"
+   },
+   "reklam-oyunda": {
+    "durum": "yapilmadi",
+    "not": "Oyunda reklam kodu yok."
+   },
+   "reklam-onay-formu": {
+    "durum": "yapilmadi",
+    "not": "Avrupa onay formu kodu yok; gizlilik metni anlatıyor (#85)."
+   },
+   "hukuki-sayfalar": {
+    "durum": "taslak",
+    "kanit": "https://hkemal94.github.io/minigolf/gizlilik.html",
+    "not": "Gizlilik ve KVKK ödüllü reklamla yazıldı (#85), koşullar da yayında; TASLAK, hukuki kontrol yok. Oyundaki gizlilik seçenekleri düğmesi eksik.",
+    "tarih": "2026-12-14"
+   },
+   "lisanslar": {
+    "durum": "taslak",
+    "kanit": "docs/lisanslar.md",
+    "not": "Oyunda Hakkında'da lisanslar var; emeği geçenler boş [Kemal]."
+   },
+   "app-ads": {
+    "durum": "bilinmiyor",
+    "kanit": "https://kems.company/app-ads.txt",
+    "not": "kems.company/app-ads.txt yayında (DK Lite için); bu oyunun mağaza sayfasına hangi sitenin yazılacağı belli değil."
+   },
+   "magaza-metni": {
+    "durum": "yapilmadi",
+    "not": "Mağaza açıklaması yok (yol haritası, 10 Aralık)."
+   },
+   "ikon": {
+    "durum": "yapildi",
+    "kanit": "public/ikon/ikon-512.png",
+    "not": "Kemal onayladı (30 Kasım).",
+    "tarih": "2026-11-30"
+   },
+   "ekran-goruntuleri": {
+    "durum": "yapilmadi",
+    "kanit": "docs/ekranlar",
+    "not": "Çok sayıda oyun ekranı var ama mağaza boyutunda set yok."
+   },
+   "one-cikan-gorsel": {
+    "durum": "yapilmadi",
+    "not": "1024 × 500 öne çıkan görsel yok."
+   },
+   "kategori-iletisim": {
+    "durum": "yapilmadi",
+    "not": "Kategori ve etiket seçilmedi; destek e-postası contact@kems.company hazır."
+   },
+   "ad-aramasi": {
+    "durum": "yapilmadi",
+    "not": "Depodaki belgelere göre Play'de aynı ad aranmadı."
+   },
+   "veri-guvenligi": {
+    "durum": "yapilmadi",
+    "not": "Veri güvenliği formu taslağı yok."
+   },
+   "yas-derecelendirmesi": {
+    "durum": "yapilmadi",
+    "not": "Yaş derecelendirmesi taslağı yok."
+   },
+   "icerik-beyanlari": {
+    "durum": "yapilmadi",
+    "not": "Uygulama içeriği beyanları taslağı yok."
+   },
+   "android-paketi": {
+    "durum": "yapilmadi",
+    "kanit": "docs/deneme-girisi.md",
+    "not": "Telefon uygulaması paketi yok; yalnız mağaza için web derlemesi var."
+   },
+   "yukleme-anahtari": {
+    "durum": "yapilmadi",
+    "not": "Android paketi olmadığı için yükleme anahtarı ve sırlar yok."
+   },
+   "play-uygulama": {
+    "durum": "yapilmadi",
+    "not": "Play'de bu oyunun uygulaması yok; hesap onayı bekleniyor."
+   },
+   "kapali-test": {
+    "durum": "yapilmadi",
+    "not": "Kapalı test başlamadı; hazırlık belgesi de yok."
+   },
+   "acik-yayin": {
+    "durum": "yapilmadi"
+   },
+   "magaza-baglantisi": {
+    "durum": "yapilmadi",
+    "not": "Mağaza sayfası yok; app-ads doğrulaması sonra."
+   }
+  }
+ },
  "gruplar": [
   {
    "id": "menuler",

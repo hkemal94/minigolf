@@ -5,6 +5,10 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Yayın hazırlığı listesi (15 Aralık 2026; öneri, `ajans/yayin-hazirligi-listesi`)
+
+`docs/cikis-hazirlik.json`'a KKM'nin ortak listesi `yayin.maddeler` geldi: 25 maddenin durumu, kanıtı ve notu (1 yapıldı, 3 taslak, 19 yapılmadı, 2 bilinmiyor); KKM → Oyunlar → Yayın okur. Oyunda değişen yok.
+
 ## Fener: yeni tarz, ikinci tur (14 Aralık 2026; öneri, `ajans/fener-yeni-tarz-2`; birinci turun devamı)
 
 Kemal'in üç cevabı (pist "platform gibi görünenler yeşil, her bölüm platform olmak zorunda değil"; gün ışığı kalır; cırcır kısılsın) ve Kems'in
