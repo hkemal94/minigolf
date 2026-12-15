@@ -5,6 +5,11 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Tanıtım için telefon ekran görüntüsü (15 Aralık 2026; öneri, `ajans/tanitim-ekrani-2026-12-15`)
+
+15 Aralık: tanıtım dokümanı için telefon ekran görüntüsü (kod değişikliği yok). Dirlik Stadı, Delik 3, oyun içi:
+`docs/ekran-goruntuleri/tanitim-2026-12-15/dirlik-stadi-delik-03-oyun-ici.png` (galeriye de girdi). Oyunda değişen yok.
+
 ## Yayın hazırlığı listesi (15 Aralık 2026; öneri, `ajans/yayin-hazirligi-listesi`)
 
 `docs/cikis-hazirlik.json`'a KKM'nin ortak listesi `yayin.maddeler` geldi: 25 maddenin durumu, kanıtı ve notu (1 yapıldı, 3 taslak, 19 yapılmadı, 2 bilinmiyor); KKM → Oyunlar → Yayın okur. Oyunda değişen yok.

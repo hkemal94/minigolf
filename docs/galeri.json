@@ -41,6 +41,15 @@
   "gorseller": [
     {
       "bolum": "oyun",
+      "grup": "Tanıtım dokümanı için telefon ekran görüntüsü (15 Aralık; öneri)",
+      "baslik": "Dirlik Stadı · Delik 3 (Kale, A ucu) · oyun içi (telefon boyu)",
+      "tarih": "2026-12-15",
+      "durum": "taslak",
+      "yol": "docs/ekran-goruntuleri/tanitim-2026-12-15/dirlik-stadi-delik-03-oyun-ici.png",
+      "not": "Tanıtım dokümanı için. Deliğin başı: top, pist ve üstteki delik bilgisi (Delik 3, Par 3). 390 × 844, iki kat çözünürlük. Kod değişikliği yok."
+    },
+    {
+      "bolum": "oyun",
       "grup": "Kalan titremeler: Stadyum 5 ve 7 (11 Aralık; öneri)",
       "baslik": "Stadyum 5 ve 7 · topun izi, önce ve sonra (kuşbakışı)",
       "tarih": "2026-12-11",
