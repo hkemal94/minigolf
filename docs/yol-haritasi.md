@@ -5,6 +5,10 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Yayın listesi: ortak Play hesabı (16 Aralık 2026; öneri, `ajans/yayin-listesi-play-hesabi`)
+
+Kemal (15 Aralık): Minigolf DK Lite ile aynı Google Play geliştirici hesabından çıkar, app-ads.txt kems.company'den gelir. Yayın listesinde hesap düzeyindeki dört madde **yapıldı** oldu: Play geliştirici hesabı, tacir beyanı, app-ads.txt, reklam ödeme profili (aynı AdMob hesabı). KKM → Oyunlar → Yayın: 1/25 → 5/25 (5 yapıldı, 3 taslak, 17 yapılmadı). Oyunda değişen yok.
+
 ## Tanıtım için telefon ekran görüntüsü (15 Aralık 2026; öneri, `ajans/tanitim-ekrani-2026-12-15`)
 
 15 Aralık: tanıtım dokümanı için telefon ekran görüntüsü (kod değişikliği yok). Dirlik Stadı, Delik 3, oyun içi:
