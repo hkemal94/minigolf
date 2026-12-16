@@ -38,6 +38,17 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **16 Aralık (Kemal; Ajan Kolu iletti; öneri, `ajans/kemal-16-aralik-kararlari`): iki karar.**
+  1. **Stadyum'da yumuşak görünüm kalıcı.** 9 Aralık'taki görünüm denemesinin (`?gorunum=yeni`, 3.4 sonu "Görünüm denemesi") Stadyum'daki
+     kısmı, yani yumuşak gölge kenarı ve eğik bakışta net doku, adres olmadan her açılışta gelir (Fener'in zemini 9 Aralık'ta nasıl kalıcı
+     olduysa: adres kalktı). Değerler tek yerde (`src/oyun/gorunumDenemesi.ts` → `STADYUM_YUMUSAK`; DENEME). Fener, Zeytinyağı ve Merkez
+     önizlemesi değişmedi; onlarda yumuşak görünüm yine yalnız `?gorunum=yeni` ile. Stadyum'un delikleri, zemini, fiziği, renkleri aynı.
+  2. **Dördüncü tur: The Imperial Kemskoy** (Imperial 1; belki sonra 2. ve 3. Imperial turu). Alternatif fikir: taraftar birahanesi.
+     Zemin: 3.2'deki yüzey tablosu gibi (taş hızlı). İç mekân: 2–3 delik, üstten açık maket (çatı ve kesit yok). Merkez dördüncü tur olarak
+     seçilmedi; 9 Aralık'taki Merkez soruları (7. bölüm, "Merkez turu planından") geçersiz. Tur ve delik adları [Kemal]; turun delik sayısı,
+     ölçü, par yazılmadı (veri yok). Otelin planı The Imperial Kemskoy deposundan ve künyeden (otel 1954 yapımı); plan dışı yer uydurulmaz
+     (3.1). Sıradaki iş: Imperial turunun planı (Oyun Tasarımcısı). Kodda değişen yok.
+
 - **14 Aralık (gizlilik ve KVKK metinlerinde ödüllü reklam; Kems'in işi, DK Lite #109'daki metin; öneri `ajans/reklam-hukuki`):**
   oyundaki ve herkese açık gizlilik ve KVKK metinleri (TR, EN) web ve mağaza sürümünü birlikte anlatır: web'de reklam yok; mağaza
   sürümünde yalnız isteğe bağlı ödüllü reklam (AdMob; karşılığı 6.3'teki üçü), Avrupa'da Google'ın onay formu, 13 yaş ve üstü.
@@ -864,6 +875,7 @@ verecek): oyun fazla pikselli ve köşeli; Fener'de yerin altı görünüyor; to
   ızgara (ince ve kaba kareler arasında yarık kalmaz); gölge kenarı yumuşak (iki sahnede); eğik bakışta doku daha net (telefonun izin verdiği
   en çok 16). `?palet=1|2|3` → sahnenin renkleri (zemin, kaya, maki, deniz, gök, ışığın tonu; arayüz değil): 1 sıcak Ege, 2 serin sabah,
   3 doygun yaz; Stadyum'da yalnız gök ve ışık (zemini dokulu model). Adreste ikisi de yoksa oyun bugünküyle aynı.
+  **16 Aralık (Kemal):** Stadyum'da yumuşak gölge kenarı ve net doku adres olmadan her açılışta (Kararların geçmişi, 16 Aralık); öbür turlarda yine yalnız adresle.
 - *Normal oyunda da (hata düzeltmesi):* Fener'de kamera arazinin ve denizin 1,5 m altına inemez (döndürürken 7'de yerin altı, kayaların altı
   görünüyordu); Fener'in toprağı daha az kaygan: yavaşlama 0,65 → 1,0 m/s² (kaya 0,4 < çim 0,65 < toprak 1,0 < kuru ot 1,6 < kum 2,5;
   DENEME). Stadyum'un toprağı çimle aynı kaldı (Kemal, 6 Aralık). Fener'in delikleri (biçim, ölçü, engel) değişmedi; tur taslak kalıyor.
@@ -967,6 +979,9 @@ Aynı gün Antigravity'nin iki Fener tarz görselini onayladı ("müthiş, böyl
   oyun aynı klasörde. Birinci turun krokileri `galeri/eski/fener-yeni-tarz-2-oncesi/`.
 
 ### 3.5 Üçüncü tur: Merkez Meydanı ve çarşı (plan, taslak)
+
+> **16 Aralık (Kemal):** Merkez dördüncü tur olarak seçilmedi; dördüncü tur The Imperial Kemskoy (Kararların geçmişi). 9 Aralık'taki Merkez
+> soruları (7. bölüm) geçersiz. Plan ve önizleme olduğu gibi durur.
 
 Turun adı [Kemal]; belgede "Merkez turu" diye anılır (çalışma adı, ekrana yazılmaz). Ekranda yer adı ve İngilizcesi [Kemal]. Kod kimliği
 henüz yok. Plan: `plan/merkez-turu-plani.md` (Kems Ajans; taslağı Oyun Tasarımcısı 8 Aralık, oyun deposu biçimine çeviren Oyun Geliştiricisi
@@ -2637,7 +2652,13 @@ Kemal'in kararını bekleyenler.
   yavaş mı;~~ (cevaplandı, Kemal 6 Aralık: güç, çekme ve sekme tamam; çim biraz yavaşladı, 0,55 → 0,65, DENEME; yeni hâli telefonda denenir); ~~top dışarı çıkınca ek ceza olsun mu~~ (cevaplandı: +1, Kemal 19 Kasım); ~~tribünde tam güçte top koltukların üstünden aşabilsin mi~~ (**Kemal, 9 Aralık:
   evet, tam güçte aşsın**; oyunda, 5.8); ~~kamera başta bu kadar yandan mı baksın~~ (**Kemal, 9 Aralık: böyle kalsın**).
 - **Sonraki turların sırası** ve Imperial uzun turunun zamanı. Sıra 8 Aralık'ta: Merkez → Çiftlik → Liman. ~~Turların zorluk sırası.~~
-  **Kapandı (Kemal, 9 Aralık): testere** (3.3). Imperial'in zamanı açık.
+  **Kapandı (Kemal, 9 Aralık): testere** (3.3). ~~Imperial'in zamanı açık.~~ **Kemal, 16 Aralık: dördüncü tur The Imperial Kemskoy**
+  (Imperial 1; Merkez dördüncü tur olarak seçilmedi). Merkez'in ve Liman'ın sırası açık [Kemal].
+- **Dördüncü tur: The Imperial Kemskoy** (Kemal, 16 Aralık; Kararların geçmişi). Kararlar: Imperial 1, belki sonra 2. ve 3. Imperial turu;
+  alternatif fikir taraftar birahanesi; zemin yüzey tablosu gibi (3.2; taş hızlı); iç mekân 2–3 delik, üstten açık maket (çatı ve kesit yok).
+  Açık kalanlar (planla birlikte sorulur, Oyun Tasarımcısı): turun ve deliklerin adları [Kemal]; otelin hangi bölümleri (planın kaynağı The
+  Imperial Kemskoy deposu ve künye); iç mekân deliklerinin hangileri ve turda nerede; 2. ve 3. Imperial turunun olup olmayacağı; taraftar
+  birahanesinin yeri (dördüncü turun yerine mi, sonraki bir tur mu). Par, ölçü gibi sayılar: veri yok.
 - ~~**Öbür ayların turu:** Stadyum Ocak, Şubat, Mart 2027'nin (Kemal, 5 Aralık); Nisan 2027 ve sonrası [Kemal].~~ Cevaplandı
   (Kemal, 5 Aralık): Nisan, Mayıs, Haziran 2027 yalnız Fener turu (9. bölüm). Temmuz 2027 ve sonrası [Kemal].
 - ~~**2. tur hangi mekânda?**~~ Cevaplandı (Kemal, 5 Aralık): **Deniz Feneri ve Fener Burnu** (3.1). Seçilmeyenler: Merkez Meydanı ve
@@ -2732,7 +2753,8 @@ Kemal'in kararını bekleyenler.
   çoğu (9000'de 5919) yandan düşüyor. Planın notu: "yorucu gelirse en genişletilir". (a) böyle kalsın: 18'den önce ikinci zor delik, ölçülü
   vuruş ister; (b) sırt 0,2 m genişlesin (ortası ≈ 1,1 m; daha bağışlayıcı, denenmedi); (c) yalnız başlangıç düzlüğünün iki yanına kısa kenar
   konsun (geri yuvarlanan top yandan düşmesin; krokiden ayrılır, denenmedi).
-- **Merkez turu planından** (9 Aralık; 3.5, `plan/merkez-turu-plani.md`; önerilen ilk sırada):
+- ~~**Merkez turu planından**~~ **Geçersiz (Kemal, 16 Aralık): Merkez dördüncü tur olarak seçilmedi; bu üç soru beklemiyor.** Merkez yeniden
+  sıraya girerse sorular yeniden açılır. (9 Aralık; 3.5, `plan/merkez-turu-plani.md`; önerilen ilk sırada):
   1. **Uzak manzara: Kemal'in listesinden hangileri görünsün?** (a) karakol ve cami görünür; Dondurmacı Kızlar (≈ 4,8 km) ve Çiftlik'in hayvanları
      (≈ 2 km) görünmez, sabah pusu; (b) dördü de görünür: uzaktakiler ufukta küçük silüet, gerçek uzaklıklarından yakına çekilir (haritadan
      ayrılır); (c) yalnız karakol.

@@ -10,14 +10,14 @@ import { BOS_KOLTUK, MERDIVEN_X0, koltukX, koltukZ, siraOn, siraY } from '../mak
 import { BarajMankenleri, BayrakKolu, Birikinti, DusOdasi, FinalEngelleri, KAPALI_TRIBUN_KESIMI, KapaliKoltuklar, KOLTUK_BOLGELERI, KOPRU_KESIMI, KapaliSaydamCati, KapaliTribunBlok, KapiYeri, Kopru, Kum, ODALAR, SUNDURMA_KESIMI, SahaKenariBanklari, SaydamCatilar, SoyunmaOdasi, MiniKaleVeTopFilesi, TUNEL_KESIMI, Tunel, VurguKenar } from '../maket/OrnekDelik';
 import type { Kesim } from '../maket/StatSahnesi';
 import { FIZIK, GORUNTU, GORUNUS, GORUS, KAMERA, KUTLAMA, ORTAM, OYUNCU, RENK_KORLUGU, SEFFAFLIK, VURUS, type HalkaRengi } from './ayarlar';
-import { DENEME as GORUNUM_DENEMESI } from './gorunumDenemesi';
+import { STADYUM_YUMUSAK } from './gorunumDenemesi';
 import { engelArkasinda, seffafDegerler, seffafYap } from './seffaflik';
 import { hareketAzMi } from './gorunum';
 import { ArkaPlan } from './ArkaPlan';
 import { Ortam, RUZGAR, agacMalzemesi, cimeRuzgar, yeniOrtamDurumu, type OrtamDurumu } from './Ortam';
 import { carpma, efektleriOndenYukle } from '../ses/ses';
 import { yuvarlanma, yuvarlanmaDur, zeminSesi } from '../ses/yuvarlanma';
-import { DOKU_DOSYALARI, dokuBellegi, dokulariHazirla, dunyaYerlesimi, fileDokusu, fileGeometrisi, gokYansimasi, modelDokusu, modelMalzemesi, modelYerlesimi, topKabartisi, type Dokular } from './dokular';
+import { DOKU_ADLARI, DOKU_DOSYALARI, dokuBellegi, dokulariHazirla, dunyaYerlesimi, fileDokusu, fileGeometrisi, gokYansimasi, modelDokusu, modelMalzemesi, modelYerlesimi, topKabartisi, type Dokular } from './dokular';
 import { adimAt, hareketliItme, yeniTop, zamaniIlerlet, type Top } from './fizik';
 import { HareketliEngeller } from './HareketliEngeller';
 import type { HareketliDelik } from './hareketli';
@@ -479,7 +479,7 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
   const gl = useThree((s) => s.gl);
   // Dokular (Poly Haven, ambientCG; docs/lisanslar.md) ve kodla hesaplananlar (top gamzeleri, file, gök yansıması).
   const yuklenen = useLoader(TextureLoader, DOKU_DOSYALARI);
-  const dokular = useMemo(() => dokulariHazirla(yuklenen, gl), [yuklenen, gl]);
+  const dokular = useMemo(() => dokulariHazirla(yuklenen, gl, DOKU_ADLARI, STADYUM_YUMUSAK.dokuNetlik), [yuklenen, gl]);
   const gamze = useMemo(() => topKabartisi(), []);
   const gok = useMemo(() => gokYansimasi(gl), [gl]);
   const bayrakGeo = useMemo(() => bayrakGeometrisi(), []);
@@ -864,7 +864,7 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
         shadow-camera-far={GUNES_UZAKLIK + 25}
         shadow-bias={-0.0001}
         shadow-normalBias={0.008}
-        shadow-radius={GORUNUM_DENEMESI.yeni ? GORUNUM_DENEMESI.golgeYumusaklik : 1}
+        shadow-radius={STADYUM_YUMUSAK.golgeYumusaklik}
       />
       {/* Işığın baktığı yer sahnede durmalı; yoksa güneş deliğe değil stadın köşesine bakar (gölge kutusu kayar). */}
       <primitive object={isik.target} position={[ox, 0, oz]} />
