@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncellendi": "2026-12-14",
+  "guncellendi": "2026-12-16",
   "turlar": [
     {
       "id": "stadyum",
@@ -15,7 +15,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-1.png",
           "oyunda": "docs/bolumler/stadyum-01.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         },
         {
           "no": 2,
@@ -26,7 +26,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-2.png",
           "oyunda": "docs/bolumler/stadyum-02.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         },
         {
           "no": 3,
@@ -37,7 +37,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-3.png",
           "oyunda": "docs/bolumler/stadyum-03.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         },
         {
           "no": 4,
@@ -48,7 +48,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-4.png",
           "oyunda": "docs/bolumler/stadyum-04.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         },
         {
           "no": 5,
@@ -59,7 +59,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-5.png",
           "oyunda": "docs/bolumler/stadyum-05.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         },
         {
           "no": 6,
@@ -70,7 +70,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-6.png",
           "oyunda": "docs/bolumler/stadyum-06.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         },
         {
           "no": 7,
@@ -81,7 +81,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-7.png",
           "oyunda": "docs/bolumler/stadyum-07.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         },
         {
           "no": 8,
@@ -92,7 +92,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-8.png",
           "oyunda": "docs/bolumler/stadyum-08.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         },
         {
           "no": 9,
@@ -103,7 +103,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-9.png",
           "oyunda": "docs/bolumler/stadyum-09.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         },
         {
           "no": 10,
@@ -114,7 +114,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-10.png",
           "oyunda": "docs/bolumler/stadyum-10.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         },
         {
           "no": 11,
@@ -125,7 +125,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-11.png",
           "oyunda": "docs/bolumler/stadyum-11.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         },
         {
           "no": 12,
@@ -136,7 +136,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-12.png",
           "oyunda": "docs/bolumler/stadyum-12.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         },
         {
           "no": 13,
@@ -147,7 +147,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-13.png",
           "oyunda": "docs/bolumler/stadyum-13.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         },
         {
           "no": 14,
@@ -158,7 +158,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-14.png",
           "oyunda": "docs/bolumler/stadyum-14.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         },
         {
           "no": 15,
@@ -169,7 +169,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-15.png",
           "oyunda": "docs/bolumler/stadyum-15.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         },
         {
           "no": 16,
@@ -180,7 +180,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-16.png",
           "oyunda": "docs/bolumler/stadyum-16.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         },
         {
           "no": 17,
@@ -191,7 +191,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-17.png",
           "oyunda": "docs/bolumler/stadyum-17.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         },
         {
           "no": 18,
@@ -202,7 +202,7 @@
           "deneme": false,
           "kroki": "docs/plan/ornek-delik-18.png",
           "oyunda": "docs/bolumler/stadyum-18.jpg",
-          "goruntuTarihi": "2026-12-09"
+          "goruntuTarihi": "2026-12-16"
         }
       ]
     },

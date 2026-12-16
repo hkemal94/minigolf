@@ -41,8 +41,9 @@ export const DOKU_DOSYALARI = dokuDosyalari(DOKU_ADLARI);
 
 export type Dokular = Record<DokuAdi, { renk: Texture; normal: Texture }>;
 
-export function dokulariHazirla(yuklenen: Texture[], gl: WebGLRenderer, adlar: DokuAdi[] = DOKU_ADLARI): Dokular {
-  const netlik = Math.min(GORUNUS.netlik, gl.capabilities.getMaxAnisotropy());
+// enCokNetlik: eğik bakışta doku netliği; verilmezse GORUNUS.netlik (Stadyum her zaman yumuşak görünümün değerini verir, 16 Aralık).
+export function dokulariHazirla(yuklenen: Texture[], gl: WebGLRenderer, adlar: DokuAdi[] = DOKU_ADLARI, enCokNetlik: number = GORUNUS.netlik): Dokular {
+  const netlik = Math.min(enCokNetlik, gl.capabilities.getMaxAnisotropy());
   const d = {} as Dokular;
   adlar.forEach((ad, i) => {
     const r = yuklenen[i * 2];

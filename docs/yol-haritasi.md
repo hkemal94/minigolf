@@ -5,6 +5,25 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Kemal'in 16 Aralık kararları: Stadyum'da yumuşak görünüm kalıcı, dördüncü tur Imperial (16 Aralık 2026; öneri, `ajans/kemal-16-aralik-kararlari`)
+
+**Sıradaki:** **Imperial turunun planı** (Oyun Tasarımcısı): The Imperial Kemskoy deposundaki otel planından ve künyeden; tur ve delik adları
+[Kemal], sayılar veri yok. Merkez'in 9 Aralık soruları geçersiz (Merkez dördüncü tur seçilmedi).
+
+1. **Stadyum'da yumuşak görünüm her açılışta.** **Önce:** yumuşak gölge kenarı ve eğik bakışta net doku yalnız `?gorunum=yeni` adresiyle.
+   **Oyunda:** Stadyum adres olmadan böyle açılır (Fener'in zemininin 9 Aralık'ta kalıcı olduğu gibi; adres Stadyum için kalktı). Fener,
+   Zeytinyağı, Merkez önizlemesi değişmedi (onlarda yine yalnız adresle). Delik, zemin, fizik, renk, kamera aynı. Fark ince: gölge kenarı ve
+   uzaktaki çim dokusu. Değerler DENEME (`src/oyun/gorunumDenemesi.ts` → `STADYUM_YUMUSAK`). Önce ve sonra yan yana (Stadyum 1, 6, 8, 13)
+   `docs/ekranlar/stadyum-yumusak-gorunum/`, eski hâl `docs/galeri/eski/stadyum-yumusak-oncesi/`; 18 Stadyum bölüm görüntüsü yenilendi.
+2. **Dördüncü tur: The Imperial Kemskoy** (yalnız belge; belge "Kararların geçmişi" 16 Aralık ve 7. bölüm). Imperial 1, belki sonra 2. ve
+   3. Imperial turu; alternatif fikir taraftar birahanesi; zemin yüzey tablosu gibi (taş hızlı); iç mekân 2–3 delik, üstten açık maket (çatı ve
+   kesit yok). Merkez dördüncü tur seçilmedi.
+
+**Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844) Stadyum 1, 6, 8, 13 açılışı önce ve sonra (gölgeler açık).
+**Denenmedi:** gerçek telefonda (net doku ve yumuşak gölge telefonun ekran kartına bağlı; kare hızı ölçülmedi); bölüm görüntüleri betiği
+bilgisayarda gölgesiz çekebilir (ekran kartsız tarayıcıda kare hızı düşük olunca gölgeler kapanır), bu yüzden o görüntülerde fark az.
+**Kemal'den:** telefonda Stadyum'a bakmak.
+
 ## Yayın listesi: ortak Play hesabı (16 Aralık 2026; öneri, `ajans/yayin-listesi-play-hesabi`)
 
 Kemal (15 Aralık): Minigolf DK Lite ile aynı Google Play geliştirici hesabından çıkar, app-ads.txt kems.company'den gelir. Yayın listesinde hesap düzeyindeki dört madde **yapıldı** oldu: Play geliştirici hesabı, tacir beyanı, app-ads.txt, reklam ödeme profili (aynı AdMob hesabı). KKM → Oyunlar → Yayın: 1/25 → 5/25 (5 yapıldı, 3 taslak, 17 yapılmadı). Oyunda değişen yok.

@@ -4,7 +4,9 @@ import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
 //   ?gorunum=yeni  → yumuşak gölgelendirme (kaya, maki köşeli değil), yumuşak gölge kenarı, eğik bakışta daha net doku.
 // Fener'in geçişli zemini ve yumuşak rakımı (eskiden ?zemin=gecis) 9 Aralık'tan beri adres olmadan her açılışta (src/fener/zeminGecisi.ts).
 //   ?palet=1|2|3   → sahnenin renkleri (zemin, kaya, maki, deniz, gök, ışığın tonu) üç alternatiften biri; arayüz değişmez.
-// Palet 1 (sıcak Ege) 9 Aralık'tan beri kalıcı (Kemal). Yumuşak görünüm yalnız adresle; değerleri DENEME.
+// Palet 1 (sıcak Ege) 9 Aralık'tan beri kalıcı (Kemal). Yumuşak görünüm Fener'de, Zeytinyağı'nda ve Merkez önizlemesinde yalnız adresle.
+// Stadyum'da 16 Aralık'tan beri adres olmadan her açılışta (Kemal; Fener'in zemini gibi, adres kalktı): yumuşak gölge kenarı ve eğik bakışta
+// net doku (src/oyun/Sahne.tsx, STADYUM_YUMUSAK). Değerleri DENEME.
 // Paletler marka kitinin çerçevesinde (lacivert #0E1C4F, krem #F3EFE8, kiremit #F26B6F az): gök ve deniz lacivertin tonları, ufuk
 // kremin, güneş ışığı sıcak; kiremit sahnede yok (yalnız pist kenarı, o değişmez).
 
@@ -21,6 +23,12 @@ export const DENEME = {
   golgeYumusaklik: 3,
   // Eğik bakışta doku netliği (telefonun izin verdiği en çok değerle sınırlı; bugün 4).
   dokuNetlik: 16,
+} as const;
+
+// Stadyum (16 Aralık 2026, Kemal): yumuşak görünüm her açılışta, adressiz. Öbür turlar DENEME.yeni'ye bakar.
+export const STADYUM_YUMUSAK = {
+  golgeYumusaklik: DENEME.golgeYumusaklik,
+  dokuNetlik: DENEME.dokuNetlik,
 } as const;
 
 // Sahnenin renk adları. Fener: arazi, bitki, kaya, deniz, gök, ışık. Stadyum: gök, ışık (zemini dokulu modelden gelir).

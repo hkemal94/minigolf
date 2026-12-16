@@ -41,6 +41,78 @@
   "gorseller": [
     {
       "bolum": "oyun",
+      "grup": "Stadyum · yumuşak görünüm kalıcı (16 Aralık; Kemal)",
+      "baslik": "Stadyum 1 başlangıç · önce (solda) ve sonra (sağda)",
+      "tarih": "2026-12-16",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/stadyum-yumusak-gorunum/yan-yana-01.jpg",
+      "not": "Kemal'in 16 Aralık kararı: Stadyum'da yumuşak görünüm (yumuşak gölge kenarı, eğik bakışta net doku) adres olmadan her açılışta. Telefon boyunda (390 × 844) bilgisayarda çekildi (gölgeler açık, kalite=yuksek); gerçek telefonda denenmedi. Fark ince: gölge kenarı ve uzaktaki çim dokusu. Değerler DENEME."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Stadyum · yumuşak görünüm kalıcı (16 Aralık; Kemal)",
+      "baslik": "Stadyum 6 başlangıç · önce (solda) ve sonra (sağda)",
+      "tarih": "2026-12-16",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/stadyum-yumusak-gorunum/yan-yana-06.jpg",
+      "not": "Kemal'in 16 Aralık kararı: Stadyum'da yumuşak görünüm (yumuşak gölge kenarı, eğik bakışta net doku) adres olmadan her açılışta. Telefon boyunda (390 × 844) bilgisayarda çekildi (gölgeler açık, kalite=yuksek); gerçek telefonda denenmedi. Fark ince: gölge kenarı ve uzaktaki çim dokusu. Değerler DENEME."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Stadyum · yumuşak görünüm kalıcı (16 Aralık; Kemal)",
+      "baslik": "Stadyum 8 başlangıç · önce (solda) ve sonra (sağda)",
+      "tarih": "2026-12-16",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/stadyum-yumusak-gorunum/yan-yana-08.jpg",
+      "not": "Kemal'in 16 Aralık kararı: Stadyum'da yumuşak görünüm (yumuşak gölge kenarı, eğik bakışta net doku) adres olmadan her açılışta. Telefon boyunda (390 × 844) bilgisayarda çekildi (gölgeler açık, kalite=yuksek); gerçek telefonda denenmedi. Fark ince: gölge kenarı ve uzaktaki çim dokusu. Değerler DENEME."
+    },
+    {
+      "bolum": "oyun",
+      "grup": "Stadyum · yumuşak görünüm kalıcı (16 Aralık; Kemal)",
+      "baslik": "Stadyum 13 başlangıç · önce (solda) ve sonra (sağda)",
+      "tarih": "2026-12-16",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/stadyum-yumusak-gorunum/yan-yana-13.jpg",
+      "not": "Kemal'in 16 Aralık kararı: Stadyum'da yumuşak görünüm (yumuşak gölge kenarı, eğik bakışta net doku) adres olmadan her açılışta. Telefon boyunda (390 × 844) bilgisayarda çekildi (gölgeler açık, kalite=yuksek); gerçek telefonda denenmedi. Fark ince: gölge kenarı ve uzaktaki çim dokusu. Değerler DENEME."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum · yumuşak görünümden önce (16 Aralık)",
+      "baslik": "Stadyum 1 başlangıç · eski görünüm (telefon boyu)",
+      "tarih": "2026-12-16",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-yumusak-oncesi/stadyum-01.jpg",
+      "not": "Eski hâl: 16 Aralık'a kadar Stadyum'da gölge kenarı sert, doku netliği 4; yumuşak görünüm yalnız ?gorunum=yeni ile açılıyordu."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum · yumuşak görünümden önce (16 Aralık)",
+      "baslik": "Stadyum 6 başlangıç · eski görünüm (telefon boyu)",
+      "tarih": "2026-12-16",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-yumusak-oncesi/stadyum-06.jpg",
+      "not": "Eski hâl: 16 Aralık'a kadar Stadyum'da gölge kenarı sert, doku netliği 4; yumuşak görünüm yalnız ?gorunum=yeni ile açılıyordu."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum · yumuşak görünümden önce (16 Aralık)",
+      "baslik": "Stadyum 8 başlangıç · eski görünüm (telefon boyu)",
+      "tarih": "2026-12-16",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-yumusak-oncesi/stadyum-08.jpg",
+      "not": "Eski hâl: 16 Aralık'a kadar Stadyum'da gölge kenarı sert, doku netliği 4; yumuşak görünüm yalnız ?gorunum=yeni ile açılıyordu."
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum · yumuşak görünümden önce (16 Aralık)",
+      "baslik": "Stadyum 13 başlangıç · eski görünüm (telefon boyu)",
+      "tarih": "2026-12-16",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-yumusak-oncesi/stadyum-13.jpg",
+      "not": "Eski hâl: 16 Aralık'a kadar Stadyum'da gölge kenarı sert, doku netliği 4; yumuşak görünüm yalnız ?gorunum=yeni ile açılıyordu."
+    },
+    {
+      "bolum": "oyun",
       "grup": "Tanıtım dokümanı için telefon ekran görüntüsü (15 Aralık; öneri)",
       "baslik": "Dirlik Stadı · Delik 3 (Kale, A ucu) · oyun içi (telefon boyu)",
       "tarih": "2026-12-15",

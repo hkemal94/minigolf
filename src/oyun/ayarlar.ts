@@ -279,7 +279,7 @@ export const GORUNUS = {
   // DENEME · Kabartının (normal dokusu) gücü.
   kabarti: { cim: 0.7, toprak: 0.8, beton: 0.7, tas: 1.2, ahsap: 0.8, bordur: 0.5, kuruot: 0.8, kaya: 1.0 },
   // DENEME · Eğik bakışta dokunun netliği (telefonun izin verdiği kadar; en çok bu).
-  netlik: GORUNUM_DENEMESI.yeni ? GORUNUM_DENEMESI.dokuNetlik : 4, // ?gorunum=yeni: daha net (gorunumDenemesi.ts)
+  netlik: GORUNUM_DENEMESI.yeni ? GORUNUM_DENEMESI.dokuNetlik : 4, // ?gorunum=yeni: daha net (gorunumDenemesi.ts); Stadyum her zaman net (STADYUM_YUMUSAK)
   // DENEME · Güneş: yönü (hedefe göre; x, y, z), rengi, gücü. Sakin gün ışığı (maçsız gün).
   gunesYon: [22, 40, 26],
   gunesRenk: sahneRengi('stadGunes', '#FFF3DC'), // ?palet=1|2|3 (gorunumDenemesi.ts)
