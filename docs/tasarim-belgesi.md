@@ -38,6 +38,10 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **22 Aralık (Kemal; öneri, `ajans/imperial-yumusak-kose`): köşeler yumuşak.** "Stand köşeleri yumuşak olsun, köşeli halleri içime sinmedi."
+  Stand: kurulan pist. Imperial'in yedi deneme deliğinde pist köşeleri yaylı, kenar yuvarlak, pist zeminden biraz yüksek; sonraki
+  Imperial delikleri de böyle gelir (kural 5.2'de). Öbür turlar değişmedi; soru 7. bölümde.
+
 - **22 Aralık (Kemal; öneri, `ajans/imperial-13-15`): içerideki çatısız maket görünüşü kalır.** 14 için: "Çok güzel görünüyor", "Yap". Restoran (13)
   ve bankoların önü (15) aynı görünüşle yapıldı; 3.7'nin sonu.
 
@@ -1267,6 +1271,12 @@ delik seçici açılır liste oldu (delik sayısı arttıkça taşmasın); büt�
 - *Hesapla deneme:* 11.520 vuruşta top hiç takılmadı; 41'i (%1'den az) kenarı aşıp dışarı çıktı (25'i 1'de, tam güçte). Baştan 8400 denemede tek
   vuruşla 1'de 275, 2'de 58, 3'te 35 kez girdi. Örneklenen ilk vuruşların hepsinden, en iyi oyunla, ikincide deliğe girilebiliyor.
 
+**Yumuşak köşeler (22 Aralık; öneri, `ajans/imperial-yumusak-kose`).** Yedi deneme deliğinin pist köşeleri yaylı, kenarı yuvarlak, pisti biraz
+yüksek; kural ve ölçüler 5.2'de. Krokiler ve yan yana görüntüler yenilendi, eskileri `docs/galeri/eski/imperial-koseli/`.
+- *Hesapla deneme (eski ve yeni köşeler aynı vuruşlarla, yedi delikte 80.640 vuruş):* top hiç takılmadı; 160'ı (%0,2) kenarı aşıp dışarı çıktı
+  (eskide 80.280 vuruşta 99; artışın çoğu 1'de ve 3'te). 3'te köşeden sektirme korundu: baştan 2520 vuruşun 311'i köşenin ardına ya da deliğe
+  gitti (eskide 269).
+
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
 ### 4.1 Yer (künye)
@@ -1965,6 +1975,15 @@ düzeni değişmez. (1) *Koyu direkler:* 10'daki sundurma direkleri (lacivert) v
 (2) *Kenar uçları:* bütün deliklerde kenarın uçları ve köşeleri yuvarlak dikmeli (Fener'deki gibi); yalnız çizim, fizik aynı. (3) *Renkler:*
 çatı, dış kapı, badana, zeytin ağaçları `src/sahne/tarz.ts` değerlerinde; içerideki kapılar (12, 13, 15) ahşap (golf yeşili kapalı odada siyaha
 yakın göründü). Aynısı ana ekranın stat görüntüsünde ve şemalarda. Model dosyası aynı; boya yüklenirken (`src/sahne/statTarzi.ts`). Renkler DENEME.
+
+**Karar (Kemal, 22 Aralık): köşeler yumuşak** (`ajans/imperial-yumusak-kose`; şimdilik yalnız Imperial turu). "Stand köşeleri yumuşak olsun, köşeli
+halleri içime sinmedi." Kural ortak yerde durur (`src/imperial/yumusak.ts`), yeni delik de oradan geçer:
+- *Pist köşesi yayla döner.* Yay köşeden 45 cm önce başlar (1'in hunisinde 70 cm); açı genişledikçe yay büyür. Kroki, çizim ve topun çarptığı
+  kenar aynı yaydır. 3'te eğik kenarın ortası düz kalır, topu köşenin ardına sektirir.
+- *Kenar yuvarlak:* üstü yuvarlak kesit, altta pistin yanına sarkan yuvarlak dudak; köşelerde ek yeri yok.
+- *Pist kurulmuş bir stand gibi durur:* üstü çevresindeki zeminden 13 cm yukarıda (önce 6 cm).
+- *Eşyada küçük pah:* banko, bar tezgâhı, saksı, basamak, masa, koltuk.
+Bütün ölçüler DENEME. Önce ve sonra: `docs/ekranlar/imperial-yumusak-kose/once-sonra.jpg`.
 
 ### 5.3 Arayüz: marka kiti (1 Aralık 2026; öneri, `ajans/marka-arayuz`)
 
@@ -2849,6 +2868,10 @@ Kemal'in kararını bekleyenler.
   ~~Otelin hangi bölümleri; iç mekân deliklerinin hangileri ve turda nerede; ilk deneme deliği; avluda çeşme ve demir kapı.~~ **Cevaplandı
   (Kemal, 22 Aralık; 3.7):** ilk deneme 17; iç delikler restoran, lobby bar, bankoların önü; çeşme ve demir kapı olur (yalnız oyunda).
   Açık kalanlar: turun ve deliklerin adları [Kemal]; 2. ve 3. Imperial turunun olup olmayacağı.
+- **Yumuşak köşe öbür turlara da uygulansın mı?** (22 Aralık; Imperial'de yapıldı, 5.2.) Örnek: `docs/ekranlar/imperial-yumusak-kose/oteki-turlar-ornek.jpg`
+  (yalnız görüntü, oyunda değişen yok). Pist köşesi değişince topun sekişi de değişir; her deliğin yeniden denenmesi gerekir.
+  (a) Üçüne de, tur tur; önce Zeytinyağı (tek delik), sonra Fener, sonra Stadyum (öneri); (b) yalnız kenarın üstü yuvarlansın, köşeler ve oyun
+  aynı kalsın; (c) yalnız Imperial'de kalsın.
 - ~~**Imperial deneme deliği 17'den: Deneme deliği nasıl?**~~ **Cevaplandı (Kemal, 22 Aralık): (a)** "Çok güzel görünüyor"; sıradaki 14 yapıldı (3.7).
 - ~~**Imperial deneme deliği 14'ten: İçerideki maket görünüşü nasıl?**~~ **Cevaplandı (Kemal, 22 Aralık): (a)** "Çok güzel görünüyor", "Yap":
   çatısız maket görünüşü kalır, 13 (restoran) ve 15 (bankoların önü) de böyle yapıldı (3.7).

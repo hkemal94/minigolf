@@ -8,6 +8,15 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## The Imperial Kemsköy: köşeler yumuşak (22 Aralık 2026; öneri, `ajans/imperial-yumusak-kose`)
+
+Kemal: "Stand köşeleri yumuşak olsun, köşeli halleri içime sinmedi." **Oyunda** (yalnız önizlemede, `?imperialOnizleme=1`): yedi deneme deliğinde
+pistin köşeleri yayla döner, kiremit kenar yuvarlak, pist zeminden biraz yüksek, kurulmuş bir stand gibi; top da yaydan döner. Banko, bar, saksı ve
+masada küçük pah. Fener, Zeytinyağı ve Stadyum aynı; onlar için yalnız örnek görüntü var, soru belgenin 7. bölümünde. Önce ve sonra
+`docs/ekranlar/imperial-yumusak-kose/once-sonra.jpg`. Kural belge 5.2. Ölçüler DENEME.
+**Denendi:** `npm run build` ve mağaza paketi temiz; bilgisayarda telefon boyunda (390 × 844) yedi deliğin görüntüsü; 3 ve 17'de fareyle vuruş ve deliğe giriş; fizik hesabı (belge
+3.7). **Denenmedi:** gerçek telefonda, parmakla; KKM'nin kendi çerçevesinde; kare hızı. **Kemal'den:** telefonda bakmak, 7. bölümdeki soru.
+
 ## The Imperial Kemsköy: deneme delikleri 1, 2 ve 3 (22 Aralık 2026; öneri, `ajans/imperial-1-3`)
 
 Kemal iç delikleri beğendi; turun başı geldi, otelin girişinin çevresi. **Oyunda** (yalnız önizlemede, `?imperialOnizleme=1&delik=1`, `2`, `3`): **1**

@@ -6063,6 +6063,24 @@
     },
     {
       "bolum": "imperial",
+      "grup": "The Imperial Kemsköy · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Delik 17, 3, 15 ve 1 · önce ve sonra",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/imperial-yumusak-kose/once-sonra.jpg",
+      "not": "Pist köşeleri yaylı, kenar yuvarlak, pist zeminden biraz yüksek. Telefon boyu, bilgisayarda çekildi. Ölçüler DENEME."
+    },
+    {
+      "bolum": "imperial",
+      "grup": "The Imperial Kemsköy · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Öbür turlar için örnek: Zeytinyağı, Stadyum 4, Fener 6",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/imperial-yumusak-kose/oteki-turlar-ornek.jpg",
+      "not": "Yalnız örnek görüntü; bu turlarda oyunda değişen yok. Soru: tasarım belgesi 7. bölüm."
+    },
+    {
+      "bolum": "imperial",
       "grup": "The Imperial Kemsköy · deneme deliği 1, otelin girişinin önü (22 Aralık; ?imperialOnizleme=1&delik=1, öneri)",
       "baslik": "Delik 1 · kroki (kuşbakışı, lejantlı)",
       "tarih": "2026-12-22",
@@ -7000,6 +7018,110 @@
       "tarih": "2026-11-29",
       "durum": "taslak",
       "yol": "docs/galeri/eski/stadyum-uyum-oncesi/ornek-delik-16.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "The Imperial Kemsköy · köşeler keskinken (22 Aralık, yumuşak köşe öncesi)",
+      "baslik": "Delik 1 · kroki (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/imperial-koseli/delik-01.svg"
+    },
+    {
+      "bolum": "eski",
+      "grup": "The Imperial Kemsköy · köşeler keskinken (22 Aralık, yumuşak köşe öncesi)",
+      "baslik": "Delik 1 · kroki ve oyun yan yana (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/imperial-koseli/kroki-ve-oyun-01.jpg"
+    },
+    {
+      "bolum": "eski",
+      "grup": "The Imperial Kemsköy · köşeler keskinken (22 Aralık, yumuşak köşe öncesi)",
+      "baslik": "Delik 2 · kroki ve oyun yan yana (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/imperial-koseli/kroki-ve-oyun-02.jpg"
+    },
+    {
+      "bolum": "eski",
+      "grup": "The Imperial Kemsköy · köşeler keskinken (22 Aralık, yumuşak köşe öncesi)",
+      "baslik": "Delik 3 · kroki (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/imperial-koseli/delik-03.svg"
+    },
+    {
+      "bolum": "eski",
+      "grup": "The Imperial Kemsköy · köşeler keskinken (22 Aralık, yumuşak köşe öncesi)",
+      "baslik": "Delik 3 · kroki ve oyun yan yana (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/imperial-koseli/kroki-ve-oyun-03.jpg"
+    },
+    {
+      "bolum": "eski",
+      "grup": "The Imperial Kemsköy · köşeler keskinken (22 Aralık, yumuşak köşe öncesi)",
+      "baslik": "Delik 13 · kroki (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/imperial-koseli/delik-13.svg"
+    },
+    {
+      "bolum": "eski",
+      "grup": "The Imperial Kemsköy · köşeler keskinken (22 Aralık, yumuşak köşe öncesi)",
+      "baslik": "Delik 13 · kroki ve oyun yan yana (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/imperial-koseli/kroki-ve-oyun-13.jpg"
+    },
+    {
+      "bolum": "eski",
+      "grup": "The Imperial Kemsköy · köşeler keskinken (22 Aralık, yumuşak köşe öncesi)",
+      "baslik": "Delik 14 · kroki (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/imperial-koseli/delik-14.svg"
+    },
+    {
+      "bolum": "eski",
+      "grup": "The Imperial Kemsköy · köşeler keskinken (22 Aralık, yumuşak köşe öncesi)",
+      "baslik": "Delik 14 · kroki ve oyun yan yana (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/imperial-koseli/kroki-ve-oyun-14.jpg"
+    },
+    {
+      "bolum": "eski",
+      "grup": "The Imperial Kemsköy · köşeler keskinken (22 Aralık, yumuşak köşe öncesi)",
+      "baslik": "Delik 15 · kroki (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/imperial-koseli/delik-15.svg"
+    },
+    {
+      "bolum": "eski",
+      "grup": "The Imperial Kemsköy · köşeler keskinken (22 Aralık, yumuşak köşe öncesi)",
+      "baslik": "Delik 15 · kroki ve oyun yan yana (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/imperial-koseli/kroki-ve-oyun-15.jpg"
+    },
+    {
+      "bolum": "eski",
+      "grup": "The Imperial Kemsköy · köşeler keskinken (22 Aralık, yumuşak köşe öncesi)",
+      "baslik": "Delik 17 · kroki (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/imperial-koseli/delik-17.svg"
+    },
+    {
+      "bolum": "eski",
+      "grup": "The Imperial Kemsköy · köşeler keskinken (22 Aralık, yumuşak köşe öncesi)",
+      "baslik": "Delik 17 · kroki ve oyun yan yana (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/imperial-koseli/kroki-ve-oyun.jpg"
     }
   ]
 }
