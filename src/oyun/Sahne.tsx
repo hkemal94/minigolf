@@ -3,8 +3,9 @@ import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { meshoptBagla } from '../sahne/meshopt';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { BoxGeometry, BufferGeometry, Color, DirectionalLight, DoubleSide, Float32BufferAttribute, Mesh, MeshStandardMaterial, Object3D, Plane, Quaternion, TextureLoader, Vector3, type Group, type InstancedMesh, type Material, type OrthographicCamera } from 'three';
+import { BoxGeometry, BufferGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide, Float32BufferAttribute, Mesh, MeshStandardMaterial, Object3D, Plane, Quaternion, TextureLoader, Vector3, type Group, type InstancedMesh, type Material, type OrthographicCamera } from 'three';
 import { renk } from '../sahne/renkler';
+import { statTarziUygula } from '../sahne/statTarzi';
 import { DENEME, GOLF, MODEL, TOP_YARICAP, WMF } from '../maket/olculer';
 import { BOS_KOLTUK, MERDIVEN_X0, koltukX, koltukZ, siraOn, siraY } from '../maket/ornekDelikler';
 import { BarajMankenleri, BayrakKolu, Birikinti, DusOdasi, FinalEngelleri, KAPALI_TRIBUN_KESIMI, KapaliKoltuklar, KOLTUK_BOLGELERI, KOPRU_KESIMI, KapaliSaydamCati, KapaliTribunBlok, KapiYeri, Kopru, Kum, ODALAR, SUNDURMA_KESIMI, SahaKenariBanklari, SaydamCatilar, SoyunmaOdasi, MiniKaleVeTopFilesi, TUNEL_KESIMI, Tunel, VurguKenar } from '../maket/OrnekDelik';
@@ -166,6 +167,7 @@ function StatModeli({ no, dokular }: { no: number; dokular: Dokular }) {
   const gltf = useLoader(GLTFLoader, STAT_MODELI, meshoptBagla);
   const sahne = useMemo(() => {
     const kopya = gltf.scene.clone(true);
+    statTarziUygula(kopya); // ortak tarzın renkleri, ahşap direkler (22 Aralık 2026)
     // Malzemeye göre kesilecek bölge (bir malzemede en çok bir bölge).
     const duzlemler = new Map<string, Plane[]>();
     for (const k of kesimler(no)) {
@@ -311,7 +313,23 @@ function bordurKutulari(delik: OyunDeligi): KutuCizimi[] {
       const s = b.noktalar[i + 1];
       const dx = s[0] - a[0];
       const dz = s[1] - a[1];
-      return { x: (a[0] + s[0]) / 2, y: b.y + h / 2, z: (a[1] + s[1]) / 2, sx: Math.hypot(dx, dz) + e, sy: h, sz: e, aci: Math.atan2(-dz, dx), renk: renk.kiremit };
+      return { x: (a[0] + s[0]) / 2, y: b.y + h / 2, z: (a[1] + s[1]) / 2, sx: Math.hypot(dx, dz), sy: h, sz: e, aci: Math.atan2(-dz, dx), renk: renk.kiremit };
+    }),
+  );
+}
+
+// Kenarın köşelerinde ve uçlarında yuvarlak dikme (22 Aralık 2026, Kemal: keskin kenar uçları düzelsin; Fener ve Zeytinyağı'ndaki gibi).
+// Yalnız çizim: fizikteki kenarın yeri ve ölçüsü aynı (dunya.ts). Dikmenin payı DENEME.
+const DIKME_PAYI = 0.006;
+type Dikme = { x: number; y: number; z: number; pay: number };
+function kenarDikmeleri(delik: OyunDeligi): Dikme[] {
+  return delik.bordurler.flatMap((b) =>
+    b.noktalar.map(([x, z], i) => {
+      const once = b.noktalar[i - 1];
+      const sonra = b.noktalar[i + 1];
+      // Yayın ara noktalarında (yumuşak dönüş) dikme kenarla aynı kalınlıkta: yalnız aralığı doldurur, boncuk gibi görünmez.
+      const donus = once && sonra ? Math.abs(Math.sin(Math.atan2(sonra[1] - z, sonra[0] - x) - Math.atan2(z - once[1], x - once[0]))) : 1;
+      return { x, y: b.y, z, pay: donus > 0.4 ? DIKME_PAYI : 0 };
     }),
   );
 }
@@ -367,20 +385,25 @@ const halkaRenkKodu = (r: HalkaRengi, rk: boolean) => (rk && r === 'kiremit' ? R
 
 // Bordür: kiremit rengi korunur (düz renk); yüzeyi boyalı beton gibi hafif pürüzlü (beton kabartısı). Tek çizim.
 // Renk körlüğü modunda turuncu (rk).
-function Bordurler({ kutular, dokular, rk }: { kutular: KutuCizimi[]; dokular: Dokular; rk: boolean }) {
+function Bordurler({ kutular, dikmeler, dokular, rk }: { kutular: KutuCizimi[]; dikmeler: Dikme[]; dokular: Dokular; rk: boolean }) {
   const geo = useMemo(() => {
-    const parcalar = kutular.map((k) => {
+    const parcalar: BufferGeometry[] = kutular.map((k) => {
       const g = new BoxGeometry(k.sx, k.sy, k.sz);
       g.rotateY(k.aci ?? 0);
       g.translate(k.x, k.y, k.z);
       return g;
     });
+    for (const d of dikmeler) {
+      const r = DENEME.bordurEn / 2 + d.pay;
+      const boy = DENEME.bordurYukseklik + d.pay / 2;
+      parcalar.push(new CylinderGeometry(r, r, boy, 14).translate(d.x, d.y + boy / 2, d.z));
+    }
     const hepsi = mergeGeometries(parcalar);
     parcalar.forEach((g) => g.dispose());
     const sonuc = dunyaYerlesimi(hepsi, null, GORUNUS.dokuBoyu.beton);
     hepsi.dispose();
     return sonuc;
-  }, [kutular]);
+  }, [kutular, dikmeler]);
   const malzeme = useMemo(() => {
     const m = new MeshStandardMaterial({ color: vurguRengi(rk), roughness: 0.8, normalMap: dokular.beton.normal });
     m.normalScale.setScalar(GORUNUS.kabarti.bordur);
@@ -505,6 +528,7 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
     return o;
   }, []);
   const bordurler = useMemo(() => bordurKutulari(delik), [delik]);
+  const dikmeler = useMemo(() => kenarDikmeleri(delik), [delik]);
   const koltuklar = useMemo(() => koltukKutulari(delik.no), [delik]);
   // 13, 14, 15: soyunma odası, duşlar, soyunma odasının kapısı kapalı tribünün altında; odalar modelde yok, maketteki gibi
   // kodla çizilir (stat, arka plan, kuşlar çizilmez).
@@ -873,7 +897,7 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
         {!kapali && <StatModeli no={delik.no} dokular={dokular} />}
         {koltuklar.length > 0 && <KutuYigini kutular={koltuklar} />}
         {/* 13'te kenar yok (odanın duvarları ve dolaplar) */}
-        {bordurler.length > 0 && <Bordurler kutular={bordurler} dokular={dokular} rk={rk} />}
+        {bordurler.length > 0 && <Bordurler kutular={bordurler} dikmeler={dikmeler} dokular={dokular} rk={rk} />}
         <Huniler delik={delik} />
         <SeffafGrup>
           {delik.no === 2 && <MiniKaleVeTopFilesi />}

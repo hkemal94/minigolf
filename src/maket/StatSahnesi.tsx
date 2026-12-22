@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { meshoptBagla } from '../sahne/meshopt';
 import { Mesh, Plane, Vector3, type Material, type Object3D } from 'three';
 import { renk } from '../sahne/renkler';
+import { statTarziUygula } from '../sahne/statTarzi';
 
 // MAKET (öneri): yalnız ?maket=… ekranlarında kullanılır, oyunun kalıcı koduna girmez.
 // 3B Dirlik Stadı modeli Kems Ajans'ın Blender modeli (docs/lisanslar.md). Model metreyle çizilmiş.
@@ -23,6 +24,7 @@ function StatModeli({ kesimler }: { kesimler?: Kesim[] }) {
   const gltf = useLoader(GLTFLoader, STAT_MODELI, meshoptBagla);
   const sahne = useMemo(() => {
     const kopya = gltf.scene.clone(true);
+    statTarziUygula(kopya);
     const duzlemler = new Map<string, Plane[]>();
     for (const kesim of kesimler ?? []) {
       const d = [

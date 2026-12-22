@@ -1,6 +1,7 @@
 import { m, seciliDil, type MetinAnahtari } from '../metinler';
 import { ZORLUK } from '../oyun/ayarlar';
 import { renk } from '../sahne/renkler';
+import { TARZ } from '../sahne/tarz';
 import { metre } from './metre';
 import { DENEME, GOLF, IFAB, KARAR, MODEL, WMF } from './olculer';
 import { ORNEK_DELIKLER, KALAN_DELIK_SAYISI, YAY_BOYU, OVAL_BOY, ornekDelik, DUS_BOY, DUS_EN, MERDIVEN_X1, KORIDOR_EN, TUNEL, SOYUNMA_BOY, SOYUNMA_EN, KAPI_BOY, KAPI_EN, type Kaynak, type N2, type OrnekDelik } from './ornekDelikler';
@@ -23,15 +24,15 @@ const KUTU_RENGI: Partial<Record<OrnekDelik['kutular'][number]['tur'], string>> 
   topFilesi: renk.kiremit, // içi top dolu file
   bank: '#D9DCE0', // saha kenarı bankının oturağı (alüminyum)
   bankAyak: '#6E7379',
-  sundurmaDirek: renk.lacivert, // modeldeki direklerin rengi
+  sundurmaDirek: TARZ.tahta, // ahşap direk (22 Aralık 2026; önce lacivert)
   isikDirek: '#BDB6A6', // ışık direğinin beton gövdesi
-  bina: '#EDE6D8', // kulüp binasının badanası
-  kapi: '#3E6E8E', // binanın mavi kapısı
+  bina: TARZ.siva, // kulüp binasının badanası
+  kapi: TARZ.dograma, // binanın kapısı (22 Aralık 2026; önce mavi)
   tunelDuvar: '#D9D2C3', // tünelin ve odaların boyalı duvarı (DENEME)
   dolap: '#5E7389',
   soyunmaBank: '#A9845C',
-  kanat: '#3E6E8E',
-  catiDirek: '#3F3B36',
+  kanat: TARZ.tahta, // iç kapılar ahşap (12, 13, 15)
+  catiDirek: TARZ.tahta,
   blok: renk.lacivert,
   kol: renk.lacivert,
   bayrakDirek: '#3F3B36',
@@ -109,7 +110,7 @@ function Cizim({ delik, gen, yuk }: { delik: OrnekDelik; gen: number; yuk: numbe
         <circle key={i} cx={P(n.n)[0]} cy={P(n.n)[1]} r={n.r * olcek} fill="#FAF8F5" />
       ))}
       {delik.kutular.map((k, i) => (
-        <rect key={i} {...kutu(k)} rx={k.tur.startsWith('koltuk') ? 2 : 0} fill={KUTU_RENGI[k.tur] ?? '#FAF8F5'} stroke={renk.lacivert} strokeWidth={k.tur === 'koltuk' ? 0 : 0.8} strokeDasharray={k.tur === 'catiDirek' ? '2 2' : undefined} opacity={k.tur === 'catiDirek' ? 0.6 : 1} />
+        <rect key={i} {...kutu(k)} rx={k.tur.startsWith('koltuk') ? 2 : 0} fill={KUTU_RENGI[k.tur === 'kapi' && delik.no !== 10 ? 'kanat' : k.tur] ?? '#FAF8F5'} stroke={renk.lacivert} strokeWidth={k.tur === 'koltuk' ? 0 : 0.8} strokeDasharray={k.tur === 'catiDirek' ? '2 2' : undefined} opacity={k.tur === 'catiDirek' ? 0.6 : 1} />
       ))}
       {delik.bordurler.map((b, i) => (
         <path key={i} d={yol(b.noktalar)} stroke={renk.kiremit} strokeWidth="2.6" fill="none" strokeLinejoin="round" strokeLinecap="round" />

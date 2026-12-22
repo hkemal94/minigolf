@@ -60,7 +60,8 @@ export function dokulariHazirla(yuklenen: Texture[], gl: WebGLRenderer, adlar: D
 }
 
 // Modeldeki hangi malzeme hangi dokuyu alır (malzeme adı → doku, pürüz).
-const MODEL_DOKUSU: Record<string, { doku: DokuAdi; puruz: number }> = {
+// dik: damar yukarı doğru (direk; tahta dokusunun damarı yatay, çeyrek tur döner).
+const MODEL_DOKUSU: Record<string, { doku: DokuAdi; puruz: number; dik?: boolean }> = {
   cim: { doku: 'cim', puruz: 0.95 },
   cim2: { doku: 'cim', puruz: 0.95 },
   zemin: { doku: 'toprak', puruz: 1 },
@@ -73,6 +74,7 @@ const MODEL_DOKUSU: Record<string, { doku: DokuAdi; puruz: number }> = {
   tas4: { doku: 'tas', puruz: 0.95 },
   tas_koyu: { doku: 'tas', puruz: 0.95 },
   ahsap: { doku: 'ahsap', puruz: 0.8 },
+  direk: { doku: 'ahsap', puruz: 0.8, dik: true }, // sundurmanın ve tribün çatısının direkleri (src/sahne/statTarzi.ts)
   ahsap_koyu: { doku: 'ahsap', puruz: 0.8 },
 };
 
@@ -100,6 +102,17 @@ export function modelMalzemesi(dokular: Dokular, asil: Material): Material | nul
   let m = depo.get(asil.name);
   if (!m) {
     m = dokuluMalzeme(dokular, tarif.doku, (asil as MeshStandardMaterial).color, tarif.puruz);
+    if (tarif.dik) {
+      const dondur = (d: Texture) => {
+        const k = d.clone();
+        k.rotation = Math.PI / 2;
+        k.needsUpdate = true;
+        return k;
+      };
+      const s = m as MeshStandardMaterial;
+      s.map = dondur(dokular[tarif.doku].renk);
+      s.normalMap = dondur(dokular[tarif.doku].normal);
+    }
     m.name = asil.name;
     depo.set(asil.name, m);
   }

@@ -1,5 +1,8 @@
 # Stadyum turu, Fener'in yeni tarzına uyuyor mu · tespit (22 Aralık 2026)
 
+> **Güncelleme (aynı gün, Kemal):** listeden yalnız 4, 5 ve 7 yapıldı (`ajans/stadyum-uyum`); zemin, çim ve delik düzeni değişmez.
+> Öbür satırlar tespit olarak durur.
+>
 > Yalnız tespit; oyunda hiçbir şey değişmedi. Hangisinin yapılacağı Kemal'in kararı. Ölçü: Kemal'in 14 Aralık'ta Fener için
 > onayladığı ortak tarz (`src/sahne/tarz.ts`; tasarım belgesi 3.4 "Yeni tarz").
 
