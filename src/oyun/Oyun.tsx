@@ -19,6 +19,7 @@ import { OyunSahnesi, delikYonu, ekranNoktasi, yeniDurum, yerNoktasi, type Durum
 import { parDegeri, rozetler, yildizSayisi } from './puan';
 import { RozetSimgesi } from './RozetSimgesi';
 import { TURLAR, turAdi, turBittiYaz } from './turlar';
+import { WEB_DENEMESI } from './deneme';
 import { turBittiPul, type TurPulu } from '../pul/kazanma';
 import { Pul } from '../pul/Pul';
 import { useGeriTusu } from '../menu/geriTusu';
@@ -718,7 +719,11 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
             <div>{m('oyna.ipucu')}</div>
             <div>{m('oyna.ipucuKamera')}</div>
           </div>
-          <span className="oy-rozet">{m('oyna.deneme')}</span>
+          {WEB_DENEMESI && (
+            <span className="oy-rozet" data-deneme="web-deneme-yazisi">
+              {m('oyna.deneme')}
+            </span>
+          )}
           <button type="button" className="oy-dugme-simge" onClick={() => setAyarAcik((a) => !a)} aria-label={m('oyna.ayarlar')} data-deneme="ayarlar">
             <Simge ad="ayarlar" boy={19} kalinlik={1.6} />
           </button>
@@ -797,7 +802,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
             </div>
             <div className="oy-kart-ust">
               <Simge ad="kupa" boy={15} kalinlik={1.7} />
-              {m('oyna.turBitti')}
+              {m(WEB_DENEMESI ? 'oyna.turBitti' : 'oyna.turBitti.magaza')}
             </div>
             <div className="oy-kart-alt" data-deneme="tur-notu">
               {OYUN_SIRASI.length < turDelikSayisi ? m('oyna.turNotu', OYUN_SIRASI.length, turDelikSayisi) : m('oyna.turNotuTam', OYUN_SIRASI.length, turDelikSayisi)}
@@ -863,7 +868,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
             )}
             {/* Rozetlerin açıklaması: adlar Kemal'in (1 Aralık); simgeler deneme */}
             <div className="oy-rozet-aciklama" data-deneme="rozet-aciklama">
-              <span>{m('oyna.rozet.baslik')}</span>
+              <span>{m(WEB_DENEMESI ? 'oyna.rozet.baslik' : 'oyna.rozet.baslik.magaza')}</span>
               {PUAN.rozetler.map((r) => (
                 <span key={r}>
                   <RozetSimgesi tur={r} />
