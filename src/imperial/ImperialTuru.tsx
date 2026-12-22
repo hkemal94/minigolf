@@ -20,6 +20,8 @@ import { DIS_SAHNELER } from './OtelGirisi';
 import { Bankolar, Pist15 } from './Bankolar';
 import { Bayrak, LobiBar, Pist14 } from './LobiBar';
 import { Pist13, Restoran } from './Restoran';
+import { YUMUSAK } from './yumusak';
+import { kenarGeolari, yumusakKutuGeo } from './yumusakGeo';
 import type { TaslakDelik } from '../fener/deliklerTaslak';
 import '../oyun/oyun.css';
 import '../fener/fener.css';
@@ -43,21 +45,9 @@ function Pist() {
     const tas = dokuluMalzeme(dokular, 'tas', new Color(RENK.tas), 0.95);
     const cim = dokuluMalzeme(dokular, 'cim', new Color(RENK.cim), 0.95);
     for (const b of BOLGELER) liste.push(golgeli(new Mesh(levha(b.cokgen, 0, PIST.kalinlik, b.tur === 'tas' ? TAS_BOY * 0.8 : GORUNUS.dokuBoyu.cim), b.tur === 'tas' ? tas : cim), false));
-    // Kenar: fizikteki kutuların aynısı; uçlar ve köşeler yuvarlak.
+    // Kenar: fizikteki çizginin aynısı; üstü yuvarlak kesit (yumusakGeo.ts).
     const kiremit = new MeshStandardMaterial({ color: RENK.kenar, roughness: 0.6 });
-    for (const p of IMPERIAL_17.imperialParcalari) {
-      if (p.tur !== 'kenar') continue;
-      const k = p.kutu;
-      const o = new Mesh(new BoxGeometry(k.hx * 2 - PIST.kenarEn, PIST.kenarYukseklik, PIST.kenarEn), kiremit);
-      o.position.set(k.cx, PIST.kenarYukseklik / 2, k.cz);
-      o.rotation.y = -Math.atan2(k.sin, k.cos);
-      liste.push(golgeli(o));
-    }
-    for (const [x, z] of KENAR) {
-      const o = new Mesh(new CylinderGeometry(PIST.kenarEn / 2, PIST.kenarEn / 2, PIST.kenarYukseklik, 10), kiremit);
-      o.position.set(x, PIST.kenarYukseklik / 2, z);
-      liste.push(golgeli(o));
-    }
+    for (const g of kenarGeolari(KENAR)) liste.push(golgeli(new Mesh(g, kiremit)));
     return birlestir(liste);
   }, [dokular]);
   return (
@@ -87,6 +77,7 @@ function Otel() {
     const su = duz(RENK.su, 0.2);
     const icDoseme = duz(RENK.kesme);
     const kutu = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, malzeme: Material, golge = true, boy = 2) => L.push(golgeli(new Mesh(kutuGeo(x0, x1, y0, y1, z0, z1, boy), malzeme), golge));
+    const yumusak = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, malzeme: Material, r: number = YUMUSAK.buyuk, boy = 2) => L.push(golgeli(new Mesh(yumusakKutuGeo(x0, x1, y0, y1, z0, z1, boy, r), malzeme)));
     const silindir = (x: number, z: number, r0: number, r1: number, y0: number, y1: number, malzeme: Material, n = 16, golge = true) => {
       const g = new CylinderGeometry(r1, r0, y1 - y0, n);
       g.translate(x, (y0 + y1) / 2, z);
@@ -189,21 +180,21 @@ function Otel() {
     kutu(-A.orta, A.orta, Y, A.ust, 0, A.derin, kesme);
     kutu(A.x0 - 0.2, A.x1 + 0.2, A.ust, A.ust + 0.4, 0, A.derin + 0.2, silme, false);
 
-    // Saksı (engel): fizikteki kutunun aynısı; içinde budanmış çalı.
+    // Saksı (engel): fizikteki yuvarlak köşeli kütlenin aynısı; içinde budanmış çalı.
     const s = SAKSI;
-    kutu(s.x - s.yari, s.x + s.yari, 0, s.boy - 0.07, s.z - s.yari, s.z + s.yari, saksi, true, 0.9);
-    kutu(s.x - s.yari - 0.02, s.x + s.yari + 0.02, s.boy - 0.07, s.boy, s.z - s.yari - 0.02, s.z + s.yari + 0.02, silme);
-    kutu(s.x - s.yari * 0.8, s.x + s.yari * 0.8, s.boy, s.cali, s.z - s.yari * 0.8, s.z + s.yari * 0.8, cali);
+    yumusak(s.x - s.yari, s.x + s.yari, -0.055, s.boy - 0.01, s.z - s.yari, s.z + s.yari, saksi, YUMUSAK.buyuk, 0.9);
+    yumusak(s.x - s.yari - 0.02, s.x + s.yari + 0.02, s.boy - 0.07, s.boy, s.z - s.yari - 0.02, s.z + s.yari + 0.02, silme, YUMUSAK.kucuk);
+    yumusak(s.x - s.yari * 0.8, s.x + s.yari * 0.8, s.boy - 0.06, s.cali, s.z - s.yari * 0.8, s.z + s.yari * 0.8, cali, 0.09);
 
     // Cephenin önündeki saksılar ve alçak şimşir tarhları.
     for (const [x, z] of SAKSILAR) {
-      kutu(x - 0.4, x + 0.4, Y, 0.5, z - 0.4, z + 0.4, saksi, true, 0.9);
-      kutu(x - 0.44, x + 0.44, 0.5, 0.58, z - 0.44, z + 0.44, silme);
+      yumusak(x - 0.4, x + 0.4, Y - 0.06, 0.56, z - 0.4, z + 0.4, saksi, YUMUSAK.buyuk, 0.9);
+      yumusak(x - 0.44, x + 0.44, 0.5, 0.58, z - 0.44, z + 0.44, silme, YUMUSAK.kucuk);
       const g = new IcosahedronGeometry(0.48, 1);
       g.translate(x, 0.95, z);
       L.push(golgeli(new Mesh(g, cali)));
     }
-    for (const h of TARHLAR) kutu(h.x0, h.x1, Y, 0.42, h.z0, h.z1, cali);
+    for (const h of TARHLAR) yumusak(h.x0, h.x1, Y - 0.1, 0.42, h.z0, h.z1, cali, 0.1);
 
     // Çeşme (Kemal, 22 Aralık: olsun; yalnız oyunda), serviler, palmiye, banklar.
     const c = CESME;
@@ -227,14 +218,14 @@ function Otel() {
       L.push(golgeli(new Mesh(g, cali)));
     }
     for (const [x, z] of BANKLAR) {
-      kutu(x - 0.8, x + 0.8, 0.36, 0.44, z - 0.25, z + 0.25, ahsap);
-      kutu(x - 0.8, x + 0.8, 0.44, 0.9, z + 0.2, z + 0.27, ahsap);
+      yumusak(x - 0.8, x + 0.8, 0.36, 0.44, z - 0.25, z + 0.25, ahsap, YUMUSAK.kucuk);
+      yumusak(x - 0.8, x + 0.8, 0.42, 0.9, z + 0.2, z + 0.27, ahsap, YUMUSAK.kucuk);
       for (const dx of [-0.65, 0.65]) kutu(x + dx - 0.05, x + dx + 0.05, Y, 0.36, z - 0.2, z + 0.2, saksi);
     }
     // Avlunun açık ucu: alçak taş duvar ve demir kapı (kapalı; 18. deliğin yeri).
     for (const [a, b] of [[AVLU.x0, -KAPI.yari], [KAPI.yari, AVLU.x1]] as const) {
       kutu(a, b, Y, KAPI.duvarBoy, AVLU.z1 - 0.4, AVLU.z1, kesme);
-      kutu(a, b, KAPI.duvarBoy, KAPI.duvarBoy + HARPUSTA.boy, AVLU.z1 - 0.45, AVLU.z1 + 0.05, silme);
+      yumusak(a, b, KAPI.duvarBoy, KAPI.duvarBoy + HARPUSTA.boy, AVLU.z1 - 0.45, AVLU.z1 + 0.05, silme, YUMUSAK.kucuk);
     }
     for (let i = 0; i <= 16; i++) kutu(-KAPI.yari + i * 0.2 - 0.025, -KAPI.yari + i * 0.2 + 0.025, 0.05, KAPI.boy, AVLU.z1 - 0.22, AVLU.z1 - 0.17, demir);
     for (const y of [0.15, KAPI.boy - 0.2]) kutu(-KAPI.yari, KAPI.yari, y, y + 0.06, AVLU.z1 - 0.23, AVLU.z1 - 0.16, demir);

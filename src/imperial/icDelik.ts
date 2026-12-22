@@ -7,6 +7,7 @@ import type { TaslakDelik } from '../fener/deliklerTaslak';
 import { PIST, type Nokta } from './plan';
 import { AYAK, AYAKLAR, BASLANGIC13, DELIK13, DIS_YAY, DUZ13, IC_R, KENAR13, KULE13, PAR13, ZORLUK13 } from './plan13';
 import { ARALIKLAR, BANKO, BANKOLAR, BASLANGIC15, DELIK15, DUZ15, KENAR15, PAR15, ZORLUK15 } from './plan15';
+import { pistIcinde } from './yumusak';
 
 const R = TOP_YARICAP;
 // DENEME · Sekmeler (kaynak yok).
@@ -74,7 +75,7 @@ export const IMPERIAL_15 = kur({
   ],
   baslangic: BASLANGIC15,
   delik: DELIK15,
-  icerde: (x, z) => x > DUZ15.x0 - 0.5 && x < DUZ15.x1 + 0.5 && z > DUZ15.z0 - 0.5 && z < DUZ15.z1 + 0.5,
+  icerde: pistIcinde(KENAR15, 0.06),
   // Kamera: topun arkasından, sağdan ve yüksekten; bankoların renkli yüzü görünür, pisti örtmez. DENEME.
   kamera: [0.4, 15.5, 10.4],
   bakis: [-2.0, 0, -8.6],

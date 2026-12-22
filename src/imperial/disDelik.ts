@@ -3,24 +3,10 @@ import { FIZIK } from '../oyun/ayarlar';
 import { kutu, silindir, type Kutu } from '../oyun/fizik';
 import { zeminli, zeminSurtunme } from '../oyun/zeminler';
 import { kenarlar, kur } from './icDelik';
-import type { Nokta } from './plan';
 import { BABA, DIS_PLANLAR, SAKSI_DIS, type DisPlan } from './planDis';
+import { YUMUSAK, pistIcinde, yumusakEngel } from './yumusak';
 
 export const DIS_FIZIK = { duvarSekme: 0.6, tasSekme: 0.5 } as const; // DENEME (kaynak yok): otelin taş duvarı, taş baba ve saksı
-
-// Nokta pistin çizgisinin içinde mi (kenarın üstünde kalan top da içeride sayılır).
-const pistte = (c: Nokta[], pay: number) => (x: number, z: number) => {
-  let ic = false;
-  for (let i = 0, j = c.length - 1; i < c.length; j = i++) {
-    const [ax, az] = c[i];
-    const [bx, bz] = c[j];
-    if (az > z !== bz > z && x < ((bx - ax) * (z - az)) / (bz - az) + ax) ic = !ic;
-    const u2 = (bx - ax) ** 2 + (bz - az) ** 2;
-    const t = u2 ? Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / u2)) : 0;
-    if (Math.hypot(x - ax - t * (bx - ax), z - az - t * (bz - az)) < pay) return true;
-  }
-  return ic;
-};
 
 function delik(p: DisPlan) {
   const kutular: Kutu[] = p.zemin.map((z) => zeminli(z.tur, kutu(z.k.x0, z.k.x1, z.k.z0, z.k.z1, -0.3, 0, z.tur === 'cim' ? FIZIK.cimZeminSekme : FIZIK.betonZeminSekme, zeminSurtunme(z.tur), z.delikli === true)));
@@ -30,9 +16,9 @@ function delik(p: DisPlan) {
     // Otelin duvarı (x = 0'ın solu, köşeye kadar) ve köşedeki taş saksı.
     kutular.push(kutu(-1.5, 0, 0, 12, -0.3, 4, DIS_FIZIK.duvarSekme, FIZIK.duvarSurtunme));
     const s = SAKSI_DIS;
-    kutular.push(kutu(-s.yari, s.yari, -1.2 - s.yari, -1.2 + s.yari, -0.3, s.boy, DIS_FIZIK.tasSekme, FIZIK.duvarSurtunme));
+    kutular.push(...yumusakEngel(-s.yari, s.yari, -1.2 - s.yari, -1.2 + s.yari, -0.3, s.boy, YUMUSAK.buyuk, DIS_FIZIK.tasSekme, FIZIK.duvarSurtunme));
   }
-  return kur({ no: p.no, par: p.par, zorluk: p.zorluk, kutular, baslangic: p.baslangic, delik: p.delik, icerde: pistte(p.pist, 0.15), kamera: p.kamera, bakis: p.bakis });
+  return kur({ no: p.no, par: p.par, zorluk: p.zorluk, kutular, baslangic: p.baslangic, delik: p.delik, icerde: pistIcinde(p.pist, 0.06), kamera: p.kamera, bakis: p.bakis });
 }
 
 export const IMPERIAL_1 = delik(DIS_PLANLAR[1]);

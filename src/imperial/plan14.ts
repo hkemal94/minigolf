@@ -13,6 +13,7 @@
 //   x = -(plandaki y) - 8,5 ; z = 5 - (plandaki x). Deniz cephesi x = 3,5; oturma alanı z 0 … -15; kulenin merkezi (3,5, -19).
 import { TARZ } from '../sahne/tarz';
 import { OTEL, PIST, RENK, type Nokta } from './plan';
+import { YUMUSAK, yumusat } from './yumusak';
 
 export const RENK14 = {
   tahta: TARZ.tahta, // pistin ahşabı
@@ -57,6 +58,12 @@ export const AVLU_CAMI = { x: SOL_X, z0: -7, z1: ODA_Z } as const;
 
 // ---------- Bar (model): L biçimli tezgâh, arkada raf ----------
 export const BAR = { x0: -1.8, x1: -1.1, z0: -17.5, z1: -13.4, boy: 1.05, kolX0: -6.9, kolZ0: -14.1 } as const; // piste bakan yüz x1; kol sola uzanır
+// Tezgâhın üstten çizgisi, köşeleri yaylı (yumusak.ts). pay: arkada ve solda, on: önde ve sağda taşma (tezgâhın üstü).
+export const barCizgisi = (pay = 0, on = 0): Nokta[] => {
+  const B = BAR;
+  const k: Nokta[] = [[B.x0 - pay, B.z0 - pay], [B.x1 + on, B.z0 - pay], [B.x1 + on, B.z1 + on], [B.kolX0 - pay, B.z1 + on], [B.kolX0 - pay, B.kolZ0 - pay], [B.x0 - pay, B.kolZ0 - pay]];
+  return yumusat(k, k, YUMUSAK.tezgah);
+};
 export const RAF = { x0: -7.3, x1: -0.9, z0: -18.85, z1: -18.4, boy: 1.5 } as const;
 export const TABURELER: Nokta[] = [[-2.0, -12.9], [-3.1, -12.9], [-4.2, -12.9], [-5.3, -12.9], [-6.4, -12.9]];
 
@@ -79,14 +86,17 @@ const uc = yayi(UC, EN14 / 2, aciD, aciD + 180);
 const bas = yayi(BAS, EN14 / 2, 0, 180);
 
 // Kiremit kenar: tezgâhın arka ucundan başlar, kuleyi ve sağ yanı dolanır, tezgâhın ön ucunda biter. Arada duvar tezgâhın kendisi.
-export const KENAR14: Nokta[] = [[X0, DON_Z], ...uc, sagKose, ...bas, [X0, BAR.z1]];
+// Köşeler yayla döner (yumusak.ts): tezgâhın ucundaki dönüş ve sağdaki iç köşe. Tezgâhın önündeki yay tezgâhın yüzüne teğet başlar;
+// kenarın öbür ucu tezgâhın yuvarlak köşesini geçip yüzüne dayanır.
+const kapaliKenar: Nokta[] = yumusat([[X0, DON_Z], ...uc, sagKose, ...bas, [X0, BAR.z1 - YUMUSAK.tezgah]], [[X0, DON_Z], sagKose]);
+export const KENAR14: Nokta[] = kapaliKenar;
 export const PIST14: Nokta[] = KENAR14;
-export const BAR_YUZU: [Nokta, Nokta] = [[X0, DON_Z], [X0, BAR.z1]];
-export const DUZ_ZEMIN = { x0: X0, x1: X1, z0: sagKose[1] - 0.2, z1: BAS[1] + EN14 / 2 } as const;
+export const BAR_YUZU: [Nokta, Nokta] = [kapaliKenar[0], [X0, BAR.z1 - YUMUSAK.tezgah]];
+export const DUZ_ZEMIN = { x0: X0, x1: X1 + 0.2, z0: sagKose[1] - 0.2, z1: BAS[1] + EN14 / 2 } as const;
 export const EGIK_ZEMIN: [Nokta, Nokta] = [[X0 + (DIK[0] * EN14) / 2, DON_Z + (DIK[1] * EN14) / 2], UC];
 
 // Engeller: üç alçak paravan, sırayla sağdan, soldan, sağdan; topu bir sola bir sağa yönlendirir. Boy: top arkasında kaybolmasın diye alçak.
-export const PARAVAN = { boy: 0.42, kalinlik: 0.08 } as const;
+export const PARAVAN = { boy: 0.42, kalinlik: 0.08 } as const; // açıkta kalan ucu yuvarlak
 export const PARAVANLAR: { x0: number; x1: number; z: number }[] = [
   { x0: X0 + 0.78, x1: X1, z: -8.9 },
   { x0: X0, x1: X1 - 0.78, z: -10.8 },

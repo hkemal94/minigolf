@@ -56,7 +56,7 @@ try {
     const S = P.SAKSI_DIS;
     for (const s of P.SAKSILAR_DIS) {
       const [x, z] = cev(s);
-      a.kutu(x - S.yari, x + S.yari, z - S.yari, z + S.yari, R.saksi, 'stroke="#0E1C4F" stroke-width="1.2"');
+      a.kutu(x - S.yari, x + S.yari, z - S.yari, z + S.yari, R.saksi, 'rx="4" stroke="#0E1C4F" stroke-width="1.2"');
       a.daire(x, z, 0.36, R.cali);
     }
     for (const [x, z] of d.babalar) a.daire(x, z, P.BABA.r, R.baba, 'stroke="#0E1C4F" stroke-width="1.2"');

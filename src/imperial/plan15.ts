@@ -14,6 +14,7 @@
 import { TARZ } from '../sahne/tarz';
 import { type Nokta } from './plan';
 import { RENK14 } from './plan14';
+import { YUMUSAK, yumusat } from './yumusak';
 
 export const RENK15 = {
   tas: TARZ.tasDoseme, // pistin taşı (hızlı)
@@ -54,11 +55,13 @@ const X0 = BANKO.onX;
 const X1 = X0 + EN15;
 const BAS_Z = -0.9;
 const SON_Z = -18.6;
-export const KENAR15: Nokta[] = [[X0, SON_Z], [X1, SON_Z], [X1, 0], [X0, 0]]; // karşı uç, sağ kenar, başlangıcın arkası
-// Bankoların arasındaki aralıklarda pistin kenarı (kiremit); bankonun önünde duvar bankonun kendisi.
+// Karşı uç, sağ kenar, başlangıcın arkası; dört köşe de yayla döner (yumusak.ts), soldakiler bankonun yüzüne teğet.
+const UCLAR: Nokta[] = [[X0, SON_Z], [X1, SON_Z], [X1, 0], [X0, 0]];
+export const KENAR15: Nokta[] = yumusat(UCLAR, UCLAR);
+// Bankoların arasındaki aralıklarda pistin kenarı (kiremit); bankonun önünde duvar bankonun kendisi. Uçlar bankoların yuvarlak köşesini örter.
 export const ARALIKLAR: [Nokta, Nokta][] = [
-  [[X0, -5.1], [X0, -6.1]],
-  [[X0, -12.1], [X0, -13.1]],
+  [[X0, -5.1 + YUMUSAK.tezgah], [X0, -6.1 - YUMUSAK.tezgah]],
+  [[X0, -12.1 + YUMUSAK.tezgah], [X0, -13.1 - YUMUSAK.tezgah]],
 ];
 export const PIST15: Nokta[] = KENAR15;
 export const DUZ15 = { x0: X0, x1: X1, z0: SON_Z, z1: 0 } as const;

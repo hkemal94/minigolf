@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 945.1999999999999 1050" width="945.1999999999999" height="1050" font-family="Poppins, sans-serif">
+  <!-- The Imperial Kemsköy turu (TASLAK) · delik 14. scripts/imperial-14-kroki.mjs ile src/imperial/plan14.ts'ten üretildi; elle düzenlenmez. Pist ölçüsü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 22-12-2026. -->
+  <rect width="945.1999999999999" height="1050" fill="#FAF8F5"/>
+  <text x="30" y="50" font-size="26" font-weight="600" fill="#0E1C4F">Delik 14 · Lobby barın oturma alanı</text>
+  <text x="30" y="76" font-size="14" fill="#0E1C4F" opacity="0.75">The Imperial Kemsköy turu · par 3 (DENEME) · kuşbakışı, çatısız; yukarı = kule, sağ = deniz</text>
+  <text x="915.1999999999999" y="46" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
+  <g>
+    <rect x="30" y="96" width="605.2" height="884" fill="#D9C9A8" />
+    <path d="M475.4,980 L475.4,395.2 L499,393.1 L521.9,387 L543.4,377 L562.8,363.4 L579.6,346.6 L593.2,327.2 L603.2,305.7 L609.3,282.8 L611.4,259.2 L609.3,235.6 L603.2,212.7 L593.2,191.2 L579.6,171.8 L562.8,155 L543.4,141.4 L521.9,131.4 L499,125.3 L475.4,123.2 L451.8,125.3 L428.9,131.4 L407.4,141.4 L388,155 L371.2,171.8 L357.6,191.2 L347.6,212.7 L341.5,235.6 L339.4,259.2 L33.4,259.2 L33.4,667.2 L67.4,667.2 L67.4,980 Z" fill="#E2D8C4"/>
+    <path d="M482.2,980 L482.2,395.5 L500.2,399.8 L524.2,393.4 L546.8,382.9 L567.2,368.6 L584.8,351 L599.1,330.6 L609.6,308 L616,284 L618.2,259.2 L616,234.4 L609.6,210.4 L599.1,187.8 L584.8,167.4 L567.2,149.8 L546.8,135.5 L524.2,125 L500.2,118.6 L475.4,116.4 L450.6,118.6 L426.6,125 L404,135.5 L383.6,149.8 L366,167.4 L351.7,187.8 L341.2,210.4 L334.8,234.4 L338.9,252.4 L33.4,252.4" fill="none" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="15.600000000000001" stroke-linejoin="round"/>
+    <path d="M482.2,980 L482.2,395.5 L500.2,399.8 L524.2,393.4 L546.8,382.9 L567.2,368.6 L584.8,351 L599.1,330.6 L609.6,308 L616,284 L618.2,259.2 L616,234.4 L609.6,210.4 L599.1,187.8 L584.8,167.4 L567.2,149.8 L546.8,135.5 L524.2,125 L500.2,118.6 L475.4,116.4 L450.6,118.6 L426.6,125 L404,135.5 L383.6,149.8 L366,167.4 L351.7,187.8 L341.2,210.4 L334.8,234.4 L338.9,252.4 L33.4,252.4" fill="none" stroke="#EFE7D6" stroke-width="13.600000000000001" stroke-linejoin="round"/>
+    <rect x="479.5" y="825.3" width="5.4" height="51" fill="#9EC3C8" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="479.5" y="696.1" width="5.4" height="51" fill="#9EC3C8" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="479.5" y="566.9" width="5.4" height="51" fill="#9EC3C8" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="479.5" y="437.7" width="5.4" height="51" fill="#9EC3C8" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="64.7" y="667.2" width="5.4" height="312.8" fill="#9EC3C8" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="489" y="160.6" text-anchor="middle" font-size="12" fill="#0E1C4F" >sağ kule</text><text x="149" y="823.6" text-anchor="middle" font-size="12" fill="#0E1C4F" opacity="0.7">misafir alanı</text>
+  </g>
+  <g>
+    <rect x="397.2" y="711.4" width="62.9" height="88.4" fill="#C9A79A" />
+    <rect x="402.3" y="742" width="27.2" height="27.2" fill="#7A5C3A" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="438" y="742" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <rect x="402.3" y="777.7" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <rect x="402.3" y="706.3" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <rect x="397.2" y="555" width="62.9" height="88.4" fill="#C9A79A" />
+    <rect x="402.3" y="585.6" width="27.2" height="27.2" fill="#7A5C3A" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="438" y="585.6" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <rect x="402.3" y="621.3" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <rect x="402.3" y="549.9" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <rect x="397.2" y="405.4" width="62.9" height="88.4" fill="#C9A79A" />
+    <rect x="402.3" y="436" width="27.2" height="27.2" fill="#7A5C3A" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="438" y="436" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <rect x="402.3" y="471.7" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <rect x="402.3" y="400.3" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <rect x="242.5" y="704.6" width="62.9" height="88.4" fill="#C9A79A" />
+    <rect x="273.1" y="735.2" width="27.2" height="27.2" fill="#7A5C3A" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="273.1" y="770.9" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <rect x="237.4" y="735.2" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <rect x="273.1" y="699.5" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <rect x="242.5" y="548.2" width="62.9" height="88.4" fill="#C9A79A" />
+    <rect x="273.1" y="578.8" width="27.2" height="27.2" fill="#7A5C3A" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="273.1" y="614.5" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <rect x="237.4" y="578.8" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <rect x="273.1" y="543.1" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <rect x="517.9" y="245.6" width="62.9" height="88.4" fill="#C9A79A" />
+    <rect x="523" y="276.2" width="27.2" height="27.2" fill="#7A5C3A" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="558.7" y="276.2" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <rect x="523" y="311.9" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <rect x="523" y="240.5" width="27.2" height="27.2" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1" rx="3"/>
+    <path d="M468.6,905.2 L390.4,905.2" stroke="#C98F3F" stroke-width="4"/>
+    <path d="M322.4,905.2 L234,905.2" stroke="#C98F3F" stroke-width="4"/>
+    <path d="M234,905.2 L234,782.8" stroke="#C98F3F" stroke-width="4"/>
+    <path d="M234,701.2 L234,544.8" stroke="#C98F3F" stroke-width="4"/>
+    <rect x="108.2" y="264.3" width="217.6" height="15.3" fill="#7A5C3A" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="121.8" y="425.8" width="173.4" height="23.8" fill="#B5813F" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/><rect x="295.2" y="310.2" width="23.8" height="139.4" fill="#B5813F" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="124.5" y="428.5" width="191.1" height="17.7" fill="#F3EFE8" /><rect x="297.9" y="312.9" width="17.7" height="133.3" fill="#F3EFE8" />
+    <circle cx="288.4" cy="466.6" r="7.1" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <circle cx="251" cy="466.6" r="7.1" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <circle cx="213.6" cy="466.6" r="7.1" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <circle cx="176.2" cy="466.6" r="7.1" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <circle cx="138.8" cy="466.6" r="7.1" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="206.8" y="364.6" text-anchor="middle" font-size="12" fill="#0E1C4F" font-weight="600">bar tezgâhı</text>
+  </g>
+  <g>
+    <path d="M319,320.4 L444.3,205.5 L448.1,202.6 L452.3,200.4 L456.8,199 L461.5,198.4 L466.2,198.6 L470.8,199.6 L475.2,201.4 L479.2,203.9 L482.7,207.1 L485.6,210.9 L487.8,215.1 L489.2,219.6 L489.9,224.3 L489.6,229.1 L488.6,233.7 L486.8,238.1 L484.3,242.1 L481.1,245.6 L373.4,344.3 L373.4,680.8 L373,685.5 L371.8,690.1 L369.8,694.4 L367,698.3 L363.7,701.6 L359.8,704.4 L355.5,706.4 L350.9,707.6 L346.2,708 L341.5,707.6 L336.9,706.4 L332.6,704.4 L328.7,701.6 L325.4,698.3 L322.6,694.4 L320.6,690.1 L319.4,685.5 L319,680.8 L319,449.6 Z" fill="#8A6A48"/>
+    <path d="M319,320.4 L444.3,205.5 L448.1,202.6 L452.3,200.4 L456.8,199 L461.5,198.4 L466.2,198.6 L470.8,199.6 L475.2,201.4 L479.2,203.9 L482.7,207.1 L485.6,210.9 L487.8,215.1 L489.2,219.6 L489.9,224.3 L489.6,229.1 L488.6,233.7 L486.8,238.1 L484.3,242.1 L481.1,245.6 L373.4,344.3 L373.4,680.8 L373,685.5 L371.8,690.1 L369.8,694.4 L367,698.3 L363.7,701.6 L359.8,704.4 L355.5,706.4 L350.9,707.6 L346.2,708 L341.5,707.6 L336.9,706.4 L332.6,704.4 L328.7,701.6 L325.4,698.3 L322.6,694.4 L320.6,690.1 L319.4,685.5 L319,680.8 L319,449.6" fill="none" stroke="#F26B6F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M319,320.4 L319,449.6" stroke="#0E1C4F" stroke-width="2.5"/>
+    <rect x="345.5" y="599.9" width="27.9" height="5.4" fill="#F3EFE8" stroke="#C98F3F" stroke-width="2"/>
+    <rect x="319" y="535.3" width="27.9" height="5.4" fill="#F3EFE8" stroke="#C98F3F" stroke-width="2"/>
+    <rect x="345.5" y="470.7" width="27.9" height="5.4" fill="#F3EFE8" stroke="#C98F3F" stroke-width="2"/>
+    <path d="M346.2,677.4 L331.9,602.6 L360.5,538 L331.9,473.4 L334.3,340.8 L459.3,228.9" fill="none" stroke="#F3EFE8" stroke-width="2" stroke-dasharray="6 6" opacity="0.9"/>
+    <circle cx="346.2" cy="677.4" r="8.5" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/><text x="346.2" y="681.8" text-anchor="middle" font-size="12" fill="#0E1C4F" font-weight="600">B</text>
+    <circle cx="459.3" cy="228.9" r="4.4" fill="#141414" />
+    <path d="M459.3,228.9 v-28 l14,5 l-14,5" fill="#F26B6F" stroke="#0E1C4F" stroke-width="1.5"/>
+  </g>
+  <g font-size="12" fill="#0E1C4F"><line x1="30" y1="1010" x2="64" y2="1010" stroke="#0E1C4F" stroke-width="3"/><text x="72" y="1014">1 m</text><text x="114" y="1014" opacity="0.7">pist eni 1,6 m (DENEME) · duvar, kule ve barın yeri otelin planından</text></g>
+  <g font-size="13" fill="#0E1C4F">
+    <text x="665.1999999999999" y="104" font-size="15" font-weight="600">Lejant</text>
+    <rect x="665.1999999999999" y="113" width="26" height="18" rx="3" fill="#8A6A48" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="701.1999999999999" y="127">Ahşap (pist)</text>
+    <rect x="665.1999999999999" y="143" width="26" height="18" rx="3" fill="#F26B6F" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="701.1999999999999" y="157">Kenar</text>
+    <rect x="665.1999999999999" y="173" width="26" height="18" rx="3" fill="#F3EFE8" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="701.1999999999999" y="187">Alçak paravan (engel)</text>
+    <rect x="665.1999999999999" y="203" width="26" height="18" rx="3" fill="#B5813F" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="701.1999999999999" y="217">Bar tezgâhı (duvar gibi seker)</text>
+    <rect x="665.1999999999999" y="233" width="26" height="18" rx="3" fill="#F3EFE8" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="701.1999999999999" y="247">Tezgâhın üstü</text>
+    <rect x="665.1999999999999" y="263" width="26" height="18" rx="3" fill="#4D767C" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="701.1999999999999" y="277">Koltuk, tabure</text>
+    <rect x="665.1999999999999" y="293" width="26" height="18" rx="3" fill="#7A5C3A" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="701.1999999999999" y="307">Masa, barın rafı</text>
+    <rect x="665.1999999999999" y="323" width="26" height="18" rx="3" fill="#C9A79A" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="701.1999999999999" y="337">Halı</text>
+    <rect x="665.1999999999999" y="353" width="26" height="18" rx="3" fill="#C98F3F" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="701.1999999999999" y="367">Ayıran paravan</text>
+    <rect x="665.1999999999999" y="383" width="26" height="18" rx="3" fill="#E2D8C4" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="701.1999999999999" y="397">Döşeme (oynanmaz)</text>
+    <rect x="665.1999999999999" y="413" width="26" height="18" rx="3" fill="#EFE7D6" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="701.1999999999999" y="427">Duvar (kesik, çatı yok)</text>
+    <rect x="665.1999999999999" y="443" width="26" height="18" rx="3" fill="#9EC3C8" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="701.1999999999999" y="457">Pencere, boydan cam</text>
+    <rect x="665.1999999999999" y="473" width="26" height="18" rx="3" fill="#D9C9A8" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="701.1999999999999" y="487">Dışarısı</text>
+    <circle cx="678.1999999999999" cy="512" r="9" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/><text x="701.1999999999999" y="517">B: başlangıç</text>
+    <circle cx="678.1999999999999" cy="542" r="6" fill="#141414"/><text x="701.1999999999999" y="547">Delik ve bayrak</text>
+    <rect x="665.1999999999999" y="564" width="26" height="16" fill="#8A6A48"/><path d="M665.1999999999999,572 h26" stroke="#F3EFE8" stroke-width="2" stroke-dasharray="6 6"/><text x="701.1999999999999" y="577">Önerilen yol</text>
+    <text x="665.1999999999999" y="614" font-size="12" opacity="0.8">Paravanlar topu bir sola, bir sağa</text>
+    <text x="665.1999999999999" y="631" font-size="12" opacity="0.8">yönlendirir; barın önünden kuleye</text>
+    <text x="665.1999999999999" y="648" font-size="12" opacity="0.8">dönülür.</text>
+    <text x="665.1999999999999" y="665" font-size="12" opacity="0.8"></text>
+    <text x="665.1999999999999" y="682" font-size="12" opacity="0.8">Duvar, kule, barın yeri: Kemal’in</text>
+    <text x="665.1999999999999" y="699" font-size="12" opacity="0.8">giriş katı planı. Tezgâhın biçimi,</text>
+    <text x="665.1999999999999" y="716" font-size="12" opacity="0.8">koltuk ve paravan: ajansın 3B modeli.</text>
+    <text x="665.1999999999999" y="733" font-size="12" opacity="0.8">Pist ve eşyanın dizilişi öneri.</text>
+  </g>
+</svg>

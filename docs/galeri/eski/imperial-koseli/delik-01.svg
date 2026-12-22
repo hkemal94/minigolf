@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975.6 810" width="975.6" height="810" font-family="Poppins, sans-serif">
+  <!-- The Imperial Kemsköy turu (TASLAK) · delik 1. scripts/imperial-dis-kroki.mjs ile src/imperial/planDis.ts'ten üretildi; elle düzenlenmez. Pist ölçüsü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 22-12-2026. -->
+  <defs><clipPath id="alan"><rect x="30" y="96" width="625.6" height="644"/></clipPath></defs>
+  <rect width="975.6" height="810" fill="#FAF8F5"/>
+  <text x="30" y="50" font-size="26" font-weight="600" fill="#0E1C4F">Delik 1 · Otelin girişinin önü</text>
+  <text x="30" y="76" font-size="14" fill="#0E1C4F" opacity="0.75">The Imperial Kemsköy turu · par 2 (DENEME) · kuşbakışı; yukarı = otelin girişi</text>
+  <text x="945.6" y="46" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
+  <g clip-path="url(#alan)">
+    <rect x="30" y="96" width="625.6" height="644" fill="#A3B07C" />
+    <rect x="48.4" y="307.6" width="588.8" height="368" fill="#D9C9A8" />
+    <rect x="94.4" y="169.6" width="496.8" height="138" fill="#D9C9A8" />
+    <path d="M3102.8,933.2 L462.4,933.2 L456,932.6 L449.8,931 L444,928.3 L438.7,924.6 L434.2,920.1 L430.5,914.8 L427.8,909 L426.2,902.8 L425.6,896.4 L425.6,675.6 L250.8,675.6 L250.8,896.4 L254,933.1 L263.6,968.8 L279.1,1002.2 L300.3,1032.4 L326.4,1058.5 L356.6,1079.7 L390,1095.2 L425.7,1104.8 L462.4,1108 L3102.8,1108 Z" fill="#D9C9A8"/>
+    <rect x="66.8" y="96" width="552" height="73.6" fill="#DCCDAE" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="108.2" y="169.6" width="469.2" height="142.6" fill="#E6DAC0" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="99" y="169.6" width="487.6" height="110.4" fill="#E6DAC0" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="140.4" y="167.3" width="404.8" height="11.5" fill="#5E4A38" />
+    <path d="M365.8,422.6 L388.8,519.2 L388.8,615.8 L388.1,623.8 L386,631.5 L382.6,638.8 L378,645.4 L372.4,651 L365.8,655.6 L358.5,659 L350.8,661.1 L342.8,661.8 L334.8,661.1 L327.1,659 L319.8,655.6 L313.2,651 L307.6,645.4 L303,638.8 L299.6,631.5 L297.5,623.8 L296.8,615.8 L296.8,519.2 L319.8,422.6 L319.8,385.8 L320.1,381.8 L321.2,377.9 L322.9,374.3 L325.2,371 L328,368.2 L331.3,365.9 L334.9,364.2 L338.8,363.1 L342.8,362.8 L346.8,363.1 L350.7,364.2 L354.3,365.9 L357.6,368.2 L360.4,371 L362.7,374.3 L364.4,377.9 L365.5,381.8 L365.8,385.8 Z" fill="#B5A891"/>
+    <path d="M365.8,422.6 L388.8,519.2 L388.8,615.8 L388.1,623.8 L386,631.5 L382.6,638.8 L378,645.4 L372.4,651 L365.8,655.6 L358.5,659 L350.8,661.1 L342.8,661.8 L334.8,661.1 L327.1,659 L319.8,655.6 L313.2,651 L307.6,645.4 L303,638.8 L299.6,631.5 L297.5,623.8 L296.8,615.8 L296.8,519.2 L319.8,422.6 L319.8,385.8 L320.1,381.8 L321.2,377.9 L322.9,374.3 L325.2,371 L328,368.2 L331.3,365.9 L334.9,364.2 L338.8,363.1 L342.8,362.8 L346.8,363.1 L350.7,364.2 L354.3,365.9 L357.6,368.2 L360.4,371 L362.7,374.3 L364.4,377.9 L365.5,381.8 L365.8,385.8 L365.8,422.6" fill="none" stroke="#F26B6F" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="48.4" y="206.4" width="36.8" height="36.8" fill="#C9BCA2" stroke="#0E1C4F" stroke-width="1.2"/>
+    <circle cx="66.8" cy="224.8" r="16.6" fill="#5F7F4A" />
+    <rect x="600.4" y="206.4" width="36.8" height="36.8" fill="#C9BCA2" stroke="#0E1C4F" stroke-width="1.2"/>
+    <circle cx="618.8" cy="224.8" r="16.6" fill="#5F7F4A" />
+    <text x="342.8" y="142" text-anchor="middle" font-size="12" fill="#0E1C4F" font-weight="600">otelin girişi</text>
+    <path d="M342.8,620.4 L342.8,388.1" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.9"/>
+    <circle cx="342.8" cy="620.4" r="8.5" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/>
+    <text x="342.8" y="624.8" text-anchor="middle" font-size="12" fill="#0E1C4F" font-weight="600">B</text>
+    <circle cx="342.8" cy="388.1" r="4.5" fill="#141414" />
+    <path d="M342.8,388.1 v-28 l14,5 l-14,5" fill="#F26B6F" stroke="#0E1C4F" stroke-width="1.5"/>
+  </g>
+  <g font-size="12" fill="#0E1C4F"><line x1="30" y1="770" x2="76" y2="770" stroke="#0E1C4F" stroke-width="3"/><text x="84" y="774">1 m</text><text x="126" y="774" opacity="0.7">pistin ölçüsü DENEME · otelin ölçüsü plandan</text></g>
+  <g font-size="13" fill="#0E1C4F">
+    <text x="685.6" y="104" font-size="15" font-weight="600">Lejant</text>
+    <rect x="685.6" y="113" width="26" height="18" rx="3" fill="#B5A891" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="721.6" y="127">Taş (pist, hızlı)</text>
+    <rect x="685.6" y="143" width="26" height="18" rx="3" fill="#F26B6F" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="721.6" y="157">Kenar</text>
+    <rect x="685.6" y="173" width="26" height="18" rx="3" fill="#D9C9A8" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="721.6" y="187">Taş alan, yol (oynanmaz)</text>
+    <rect x="685.6" y="203" width="26" height="18" rx="3" fill="#A3B07C" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="721.6" y="217">Çim (oynanmaz)</text>
+    <rect x="685.6" y="233" width="26" height="18" rx="3" fill="#DCCDAE" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="721.6" y="247">Otel (kesme taş)</text>
+    <rect x="685.6" y="263" width="26" height="18" rx="3" fill="#E6DAC0" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="721.6" y="277">Sahanlık, basamak</text>
+    <rect x="685.6" y="293" width="26" height="18" rx="3" fill="#5E4A38" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="721.6" y="307">Kapı</text>
+    <rect x="685.6" y="323" width="26" height="18" rx="3" fill="#5F7F4A" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="721.6" y="337">Çalı</text>
+    <circle cx="698.6" cy="362" r="9" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/><text x="721.6" y="367">B: başlangıç</text>
+    <circle cx="698.6" cy="392" r="6" fill="#141414"/><text x="721.6" y="397">Delik ve bayrak</text>
+    <rect x="685.6" y="414" width="26" height="16" fill="#B5A891"/><path d="M685.6,422 h26" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6"/><text x="721.6" y="427">Önerilen yol</text>
+    <text x="685.6" y="464" font-size="12" opacity="0.8">Turun açılışı. Kenarlar deliğe</text>
+    <text x="685.6" y="481" font-size="12" opacity="0.8">doğru daralır, kaçan topu ortaya</text>
+    <text x="685.6" y="498" font-size="12" opacity="0.8">toplar.</text>
+    <text x="685.6" y="515" font-size="12" opacity="0.8"></text>
+    <text x="685.6" y="532" font-size="12" opacity="0.8">Otel: Kemal’in giriş katı planı</text>
+    <text x="685.6" y="549" font-size="12" opacity="0.8">ve yayındaki 3B model. Pist ve</text>
+    <text x="685.6" y="566" font-size="12" opacity="0.8">yol kenarındaki çalılar öneri.</text>
+  </g>
+</svg>
