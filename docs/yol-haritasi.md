@@ -8,6 +8,11 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Hukuki metinlerdeki iç notlar kalktı (22 Aralık 2026; öneri, `ajans/hukuki-ic-notlar`)
+
+Hakkında'daki gizlilik ve KVKK metinlerinde ve herkese açık sayfalarda köşeli hukukçu notları görünüyordu; çıktı. Sorular `docs/hukuki-kontrol.md`'de.
+Belli olmayan yerde metin "henüz belirlenmedi" der; TASLAK işareti durur. Köşeli not yeniden girerse derleme durur. Oyunda başka değişen yok.
+
 ## The Imperial Kemsköy: deneme deliği 17 (22 Aralık 2026; öneri, `ajans/imperial-17-deneme`)
 
 Kemal (22 Aralık): ilk deneme deliği 17, avlu, cam asansörün yanı. **Oyunda:** yalnız **`?imperialOnizleme=1`** adresiyle açılan taslak; ana ekranda

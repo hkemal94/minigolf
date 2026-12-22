@@ -91,6 +91,9 @@ for (const s of SAYFALAR) {
 // Veri sorumlusu Kemal'in verdiği: H. Kemal Gündoğdu (Kems Company) · contact@kems.company (14 Aralık 2026). Destek e-postası Kems Company'nin kurumsal adresi (10 Aralık 2026);
 // metinlerde ondan başka e-posta adresi olmamalı, Türkçe ile İngilizcede aynı olmalı.
 const VERI_SORUMLUSU = 'H. Kemal Gündoğdu (Kems Company) · contact@kems.company';
+// Köşeli iç not ("[hukuki kontrol: …]") oyuncuya görünmesin (22 Aralık 2026); sorular docs/hukuki-kontrol.md'de durur.
+for (const [dil, d] of [['tr', TR], ['en', EN]])
+  for (const [k, y] of Object.entries(d)) if (k.startsWith('hukuk.') && y.includes('[')) farkli.push(`${dil}.json ${k}: hukuki metinde köşeli not var (docs/hukuki-kontrol.md'ye taşıyın)`);
 if (TR['hakkinda.destekAdres'] !== EN['hakkinda.destekAdres']) farkli.push('destek e-postası Türkçe ile İngilizcede farklı');
 for (const d of [TR, EN]) {
   if (d['hukuk.kvkk.1.m'] !== VERI_SORUMLUSU) farkli.push('veri sorumlusu Kemal\'in verdiği değil (H. Kemal Gündoğdu (Kems Company) · contact@kems.company)');
