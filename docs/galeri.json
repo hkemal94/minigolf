@@ -40,6 +40,15 @@
   ],
   "gorseller": [
     {
+      "bolum": "plan",
+      "grup": "Stadyum tarz denetimi (22 Aralık)",
+      "baslik": "Stadyum (üstte) ve Fener (altta) yan yana",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/plan/stadyum-fener-yan-yana-22-12.jpg",
+      "not": "Yalnız tespit, oyunda değişen yok. Fark listesi docs/plan/stadyum-tarz-denetimi-22-12.md. Bilgisayarda telefon boyunda çekildi."
+    },
+    {
       "bolum": "oyun",
       "grup": "Stadyum · yumuşak görünüm kalıcı (16 Aralık; Kemal)",
       "baslik": "Stadyum 1 başlangıç · önce (solda) ve sonra (sağda)",
