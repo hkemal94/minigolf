@@ -1,12 +1,22 @@
 # Minigolf · Yol haritası
 
-**Kısaca:** Stadyum turu oynanıyor, Fener turu taslak; Imperial turunun yedi deneme deliği (1, 2, 3, 13, 14, 15, 17), Zeytinyağı turunun planı hazır.  
+**Kısaca:** Stadyum turu oynanıyor, Fener turu taslak; Imperial'in yedi, Zeytinyağı'nın dört deneme deliği var.  
 **Sırada:** Imperial'in yeni delikleri telefonda denenecek; sonra otelin ön yüzündeki delikler (sağ kule, ön teras, sütunlu bölüm) yapılacak.
 
 > **TASLAK · Kemal onaylamadı.** Sıra tasarım belgesindeki kararlardan
 > (`docs/tasarim-belgesi.md`). Tarih ve süre yazılmadı (veri yok). Her adım küçük, tek PR'la gelir;
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
+
+## Zeytinyağı fabrikası: deneme delikleri 3, 6 ve 10 (22 Aralık 2026; öneri, `ajans/zeytinyagi-3-6-10`)
+
+**Oyunda** (yalnız önizlemede, `?tur=zeytinyagi&delik=3`, `6`, `10`; oyuncuya kapalı): **3** pist avludaki duran ezme taşının çevresini döner; **6**
+zeytinlikte toprak pist, gövdeler sırayla solda ve sağda; **10** fabrikanın önünde iki sıra zeytin kasası iki dar geçit bırakır, arkada yükleme yeri,
+yağ depoları ve kamyonet. Pist köşeleri yaylı. Altta delik listesi geldi; 1. delik aynı. Kroki ve oyun yan yana
+`docs/galeri/zeytinyagi/kroki-ve-oyun-03.jpg`, `-06`, `-10`; bölüm kartları `docs/bolumler.json` (taslak). Belge 3.6. Ölçü, par, zorluk DENEME.
+**Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844) açılış, nişan, vuruş, delikler arasında geçiş; 320 piksel ende düğmeler tek
+satırda; fizik hesabı (belge 3.6). **Denenmedi:** gerçek telefonda, parmakla; kare hızı. **Kemal'den:** telefonda bakmak.
+**Sonra (öneri):** 11, 12 ve 13 (kamyonet, yükleme yeri) aynı cepheyle.
 
 ## The Imperial Kemsköy: deneme delikleri 1, 2 ve 3 (22 Aralık 2026; öneri, `ajans/imperial-1-3`)
 

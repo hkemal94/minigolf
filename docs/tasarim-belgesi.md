@@ -44,6 +44,9 @@ En yeni üstte.
 - **22 Aralık (Kemal; öneri, `ajans/imperial-14`): Imperial 17 beğenildi, sırada 14.** Kemal 17'nin taslağı için: "Çok güzel görünüyor."
   Önerilen sıradaki delik (14, lobby bar) yapıldı; 3.7'nin sonu.
 
+- **22 Aralık (öneri, `ajans/zeytinyagi-3-6-10`): Zeytinyağı'nın 3, 6 ve 10. deliği oynanabilir taslak.** 10'un arkasında yükleme yeri, yağ
+  depoları ve kamyonet durur (Kemal, 22 Aralık: olur); pistlerin köşeleri yayla döner (Kemal, 22 Aralık: köşeler yumuşak). 3.6'nın sonu.
+
 - **22 Aralık (Kemal; öneri, `ajans/zeytin-imperial-kararlari`): Zeytinyağı ve Imperial turlarının planı.** *Zeytinyağı (3.6):* "İçeri de
   girilsin içeride de bu stand gibi konan deliklerden olsun ekstradan": üç iç delik (yıkama; ezme ve sıkma; dolum) ve 18'lik turun dışında,
   fabrikanın içinde sergi standı gibi küçük ek delikler (sayısı [Kemal]); yağ depoları, yükleme yeri ve kamyonet olur (yalnız oyunda); 17'de
@@ -1166,7 +1169,22 @@ yazar (yer, ad değil).
   - *Kaç tane:* **karar yok** [Kemal]. Öneri: her iç mekânda bir stantla başlamak, biri beğenilince çoğaltmak.
   - *Sıra:* önce üç iç delik; stantlar onların mekânını kullanır.
 
-  **İlk yapılacaklar (öneri):** 3 (avlu, ezme taşı), 6 (zeytinlik), 10 (fabrikanın önü). Her delikten önce kroki, sonra yan yana karşılaştırma.
+  **İlk yapılacaklar:** 3 (avlu, ezme taşı), 6 (zeytinlik), 10 (fabrikanın önü); üçü de taslak olarak yapıldı (aşağıda). Her delikten önce kroki, sonra yan yana karşılaştırma.
+
+**Deneme delikleri 3, 6 ve 10 (22 Aralık; öneri, `ajans/zeytinyagi-3-6-10`).** Adres: **`?tur=zeytinyagi&delik=3`**, `6`, `10`; `?tur=zeytinyagi`
+yine 1'i açar, alttaki listeyle geçilir. Ana ekranda kartı yok. Hepsi par 3, orta; su ve hareketli engel yok. Bütün ölçüler DENEME.
+- *3, avlu:* pist (en 0,9 m; çim, dönüşte taş) duran ezme taşının çevresini döner; topu yaylı dış kenar çevirir. Avlu ve taş 1. deliğinkiyle aynı
+  yerde; 1'in pisti ve engelleri görünmez, pistin yerindeki bir sandık kalktı.
+- *6, zeytinlik:* toprak pist (en 1,5 m; Fener'in patikasıyla aynı yavaşlama), hafif S. Dört zeytin gövdesi sırayla solda ve sağda; gövdeler pistin
+  dışına yatar, taçları pisti örtmez. Zeytinlik künyede (Çiftlik); ağaçların yeri, hasat örtüsü, kasalar öneri.
+- *10, fabrikanın önü:* taş pist (en 2 m). İki sıra zeytin kasası, geçit önce sağda, sonra solda (≈ 0,45 m); top yan kenardan sektirilir. Hasadın
+  kooperatifin önünde olduğu künyede; kasaların dizilişi öneri. Arkada yükleme yeri, yanda iki yağ deposu ve duran kamyonet (Kemal, 22 Aralık; yalnız
+  oyunda, künyeye girmez); biçimleri ajansın 3B fabrika modelinden küçültüldü, çatı 1. delikteki gibi kiremit (modelde sac). 11, 12 ve 13 bu cephenin
+  üstüne kurulur.
+- *Kroki ile birebir:* tek kaynak `src/zeytinyagi/planYeni.ts`; `node scripts/zeytinyagi-yeni-kroki.mjs` → `galeri/zeytinyagi/delik-03.svg`, `-06`,
+  `-10`; yan yana `galeri/zeytinyagi/kroki-ve-oyun-03.jpg`, `-06`, `-10`. Kenar ve köşeler fizikte de aynı çizgi. Yeni model, doku, ses yok.
+- *Hesapla deneme:* her delikte baştan 2 derece arayla, altı güçte 1080 vuruş: takılan yok; dışarı çıkan 3'te 1, 6'da 2, 10'da 0. Baştan tek vuruşta
+  giren 3'te 6, 6'da 2, 10'da yok.
 
 ### 3.7 Dördüncü tur: The Imperial Kemsköy (plan, taslak; 22 Aralık 2026, öneri, `ajans/zeytin-imperial-kararlari`)
 

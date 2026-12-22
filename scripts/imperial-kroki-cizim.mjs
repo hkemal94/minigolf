@@ -8,7 +8,9 @@ const PAY = 30;
 const UST = 96;
 
 // Ortak çerçeve: başlık, ölçek, lejant. O: 1 metrenin pikseli; sinir: görünen yer.
-export function cizim({ no, dis = false, plan = `plan${no}`, baslik, alt, par, O, sinir: [X0, X1, Z0, Z1], olcek, lejant, renk, yolRenk, notlar }) {
+export function cizim({ no, dis = false, plan = `plan${no}`, baslik, alt, par, O, sinir: [X0, X1, Z0, Z1], olcek, lejant, renk, yolRenk, notlar, tur = {} }) {
+  // tur: başka turun krokisi de aynı çerçeveyi kullanır (Zeytinyağı: zeytinyagi-yeni-kroki.mjs).
+  const { turAdi = 'The Imperial Kemsköy', klasor = 'imperial', betik = dis ? 'imperial-dis-kroki' : 'imperial-ic-kroki', bakisNotu = dis ? '' : ', çatısız' } = tur;
   const px = (x) => +(PAY + (x - X0) * O).toFixed(1);
   const py = (z) => +(UST + (z - Z0) * O).toFixed(1);
   const LEJ_X = PAY + (X1 - X0) * O + 30;
@@ -50,11 +52,11 @@ export function cizim({ no, dis = false, plan = `plan${no}`, baslik, alt, par, O
     },
   };
   s.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${EN} ${BOY}" width="${EN}" height="${BOY}" font-family="Poppins, sans-serif">`);
-  s.push(`  <!-- The Imperial Kemsköy turu (TASLAK) · delik ${no}. scripts/${dis ? 'imperial-dis-kroki' : 'imperial-ic-kroki'}.mjs ile src/imperial/${plan}.ts'ten üretildi; elle düzenlenmez. Pist ölçüsü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 22-12-2026. -->`);
+  s.push(`  <!-- ${turAdi} turu (TASLAK) · delik ${no}. scripts/${betik}.mjs ile src/${klasor}/${plan}.ts'ten üretildi; elle düzenlenmez. Pist ölçüsü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 22-12-2026. -->`);
   s.push(`  <defs><clipPath id="alan"><rect x="${PAY}" y="${UST}" width="${(X1 - X0) * O}" height="${(Z1 - Z0) * O}"/></clipPath></defs>`);
   s.push(`  <rect width="${EN}" height="${BOY}" fill="#FAF8F5"/>`);
   s.push(`  <text x="${PAY}" y="50" font-size="26" font-weight="600" fill="#0E1C4F">Delik ${no} · ${baslik}</text>`);
-  s.push(`  <text x="${PAY}" y="76" font-size="14" fill="#0E1C4F" opacity="0.75">The Imperial Kemsköy turu · par ${par} (DENEME) · kuşbakışı${dis ? '' : ', çatısız'}; ${alt}</text>`);
+  s.push(`  <text x="${PAY}" y="76" font-size="14" fill="#0E1C4F" opacity="0.75">${turAdi} turu · par ${par} (DENEME) · kuşbakışı${bakisNotu}; ${alt}</text>`);
   s.push(`  <text x="${EN - PAY}" y="46" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>`);
   s.push('  <g clip-path="url(#alan)">');
   a.bitir = () => {
@@ -70,11 +72,11 @@ export function cizim({ no, dis = false, plan = `plan${no}`, baslik, alt, par, O
     const ly = UST + 30 + lejant.length * 30;
     s.push(`    <circle cx="${LEJ_X + 13}" cy="${ly - 4}" r="9" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/><text x="${LEJ_X + 36}" y="${ly + 1}">B: başlangıç</text>`);
     s.push(`    <circle cx="${LEJ_X + 13}" cy="${ly + 26}" r="6" fill="${renk.delik}"/><text x="${LEJ_X + 36}" y="${ly + 31}">Delik ve bayrak</text>`);
-    s.push(`    <rect x="${LEJ_X}" y="${ly + 48}" width="26" height="16" fill="${renk.tahta ?? renk.tas ?? renk.cim}"/><path d="M${LEJ_X},${ly + 56} h26" stroke="${yolRenk}" stroke-width="2" stroke-dasharray="6 6"/><text x="${LEJ_X + 36}" y="${ly + 61}">Önerilen yol</text>`);
+    s.push(`    <rect x="${LEJ_X}" y="${ly + 48}" width="26" height="16" fill="${tur.yolZemini ?? renk.tahta ?? renk.tas ?? renk.cim}"/><path d="M${LEJ_X},${ly + 56} h26" stroke="${yolRenk}" stroke-width="2" stroke-dasharray="6 6"/><text x="${LEJ_X + 36}" y="${ly + 61}">Önerilen yol</text>`);
     notlar.forEach((y, i) => s.push(`    <text x="${LEJ_X}" y="${ly + 98 + i * 17}" font-size="12" opacity="0.8">${y}</text>`));
     s.push(`  </g>`);
     s.push(`</svg>`);
-    const cikti = join(KOK, `docs/galeri/imperial/delik-${String(no).padStart(2, '0')}.svg`);
+    const cikti = join(KOK, `docs/galeri/${klasor}/delik-${String(no).padStart(2, '0')}.svg`);
     mkdirSync(dirname(cikti), { recursive: true });
     writeFileSync(cikti, s.join('\n') + '\n');
     console.log(`yazıldı: ${cikti.replace(KOK + '/', '')}`);
