@@ -1,12 +1,12 @@
 import { useEffect, useMemo } from 'react';
-import { BoxGeometry, BufferGeometry, Color, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute, IcosahedronGeometry, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, Quaternion, Shape, Vector2, Vector3, type Material } from 'three';
+import { BoxGeometry, Color, CylinderGeometry, ExtrudeGeometry, IcosahedronGeometry, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, Quaternion, Shape, Vector2, Vector3, type Material } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { BITKI_RENGI } from '../oyun/gorunumDenemesi';
 import { GORUNUS } from '../oyun/ayarlar';
 import { dokuluMalzeme, dunyaYerlesimi, type Dokular } from '../oyun/dokular';
 import { agacBicimi, birlestir } from '../sahne/GunIsigi';
 import { ETEK } from '../sahne/tarz';
-import { PIST, type Nokta } from './plan';
+import { PIST } from './plan';
 import {
   DEPOLAR,
   DEPO_BOY,
@@ -32,6 +32,7 @@ import {
   zeminRengi,
   type YeniZemin,
 } from './planYeni';
+import { kenarGeolari } from '../sahne/yumusakGeo';
 import { DelikBayragi, Parcalar, golgeli, kutuGeo, levha, useDokular } from './ZeytinyagiTuru';
 
 // 3, 6 ve 10. deliğin çizimi (plan: planYeni.ts; 3'ün avlusu 1. deliğinki, ZeytinyagiTuru.tsx). Biçimler kodla, dokular öbür turlarınki;
@@ -40,42 +41,6 @@ const Y = -PIST.kalinlik; // pistin dışındaki yerin üstü
 const DOKU: Record<YeniZemin, 'cim' | 'tas' | 'toprak'> = { cim: 'cim', tas: 'tas', toprak: 'toprak' };
 const duz = (renk: string, puruz = 0.9) => new MeshStandardMaterial({ color: renk, roughness: puruz });
 
-// Kiremit kenar: üstü yuvarlak kesit kapalı çizgi boyunca kesintisiz sürülür (fizikteki kutularla aynı çizgi, en ve yükseklik).
-function kenarGeo(c: readonly Nokta[]): BufferGeometry {
-  const n = c.filter((p, i) => Math.hypot(p[0] - c[(i + 1) % c.length][0], p[1] - c[(i + 1) % c.length][1]) > 1e-6);
-  const w = PIST.kenarEn / 2;
-  const H = PIST.kenarYukseklik;
-  const r = 0.024;
-  // Kesit: [yana, yukarı, normal yana, normal yukarı]; dıştan içe.
-  const yarim = [[w, -0.02, 1, 0], ...[0, 30, 60, 90].map((d) => [w - r + r * Math.cos((d * Math.PI) / 180), H - r + r * Math.sin((d * Math.PI) / 180), Math.cos((d * Math.PI) / 180), Math.sin((d * Math.PI) / 180)])];
-  const kesit = [...yarim, ...yarim.map(([x, y, a, b]) => [-x, y, -a, b]).reverse()];
-  const yer: number[] = [];
-  const normal: number[] = [];
-  const dizin: number[] = [];
-  const K = kesit.length;
-  n.forEach((p, i) => {
-    const a = n[(i - 1 + n.length) % n.length];
-    const b = n[(i + 1) % n.length];
-    const [d0, d1] = [Math.atan2(p[1] - a[1], p[0] - a[0]), Math.atan2(b[1] - p[1], b[0] - p[0])];
-    let fark = d1 - d0;
-    while (fark > Math.PI) fark -= 2 * Math.PI;
-    while (fark < -Math.PI) fark += 2 * Math.PI;
-    const [nx, nz] = [-Math.sin(d0 + fark / 2), Math.cos(d0 + fark / 2)];
-    const uz = 1 / Math.cos(fark / 2); // köşede kesit genişler, en aynı kalır
-    for (const [x, y, u, v] of kesit) {
-      yer.push(p[0] + nx * x * uz, y, p[1] + nz * x * uz);
-      normal.push(nx * u, v, nz * u);
-    }
-    const s = ((i + 1) % n.length) * K;
-    for (let k = 0; k + 1 < K; k++) dizin.push(i * K + k, s + k, i * K + k + 1, s + k, s + k + 1, i * K + k + 1);
-  });
-  const g = new BufferGeometry();
-  g.setAttribute('position', new Float32BufferAttribute(yer, 3));
-  g.setAttribute('normal', new Float32BufferAttribute(normal, 3));
-  g.setIndex(dizin);
-  return g;
-}
-
 // ---------- Pist: zemin bölgeleri, kiremit kenar, delik ----------
 export function YeniPist({ no }: { no: 3 | 6 | 10 }) {
   const dokular = useDokular();
@@ -83,7 +48,8 @@ export function YeniPist({ no }: { no: 3 | 6 | 10 }) {
   const parcalar = useMemo(() => {
     const L: Mesh[] = [];
     for (const b of p.bolgeler) L.push(golgeli(new Mesh(levha(b.cokgen, 0, PIST.kalinlik, b.tur === 'tas' ? 0.88 : GORUNUS.dokuBoyu[DOKU[b.tur]]), dokuluMalzeme(dokular, DOKU[b.tur], new Color(zeminRengi(b.tur)), 0.95)), false));
-    L.push(golgeli(new Mesh(kenarGeo(p.pist), duz(R.kenar, 0.6))));
+    const kiremit = duz(R.kenar, 0.6);
+    for (const g of kenarGeolari([...p.pist, p.pist[0]])) L.push(golgeli(new Mesh(g, kiremit)));
     return birlestir(L);
   }, [dokular, p]);
   return (

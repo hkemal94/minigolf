@@ -7,7 +7,7 @@ import { zeminli, zeminSurtunme } from '../oyun/zeminler';
 import type { TaslakDelik } from '../fener/deliklerTaslak';
 import { PIST } from './plan';
 import { BAR, BASLANGIC14, DELIK14, DUZ_ZEMIN, EGIK_ZEMIN, EN14, KENAR14, PAR14, PARAVAN, PARAVANLAR, ZORLUK14 } from './plan14';
-import { pistIcinde } from './yumusak';
+import { pistIcinde } from '../sahne/yumusak';
 
 // DENEME · Sekmeler (kaynak yok): tezgâhın ahşap yüzü kenardan biraz ölü, paravan daha yumuşak.
 export const FIZIK14 = { barSekme: 0.65, paravanSekme: 0.5 } as const;

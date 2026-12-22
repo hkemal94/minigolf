@@ -3,8 +3,8 @@ import { dokuluMalzeme, dunyaYerlesimi, type Dokular } from '../oyun/dokular';
 import { golgeli, kutuGeo } from '../zeytinyagi/ZeytinyagiTuru';
 import { PIST, RENK, type Nokta } from './plan';
 import { DUVAR, RENK14 } from './plan14';
-import { YUMUSAK } from './yumusak';
-import { kenarGeolari, yumusakGovdeGeo, yumusakKutuGeo, yumusakTablaGeo } from './yumusakGeo';
+import { YUMUSAK } from '../sahne/yumusak';
+import { kenarGeolari, yumusakGovdeGeo, yumusakKutuGeo, yumusakTablaGeo } from '../sahne/yumusakGeo';
 
 // İç deliklerin (13, 15) ortak çizim parçaları: kesik duvar, pencere, kenar, kutu, silindir. 14'ün (LobiBar.tsx) diliyle aynı.
 export const Y = -PIST.kalinlik; // odanın döşemesi

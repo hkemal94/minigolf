@@ -7,7 +7,7 @@ import type { TaslakDelik } from '../fener/deliklerTaslak';
 import { PIST, type Nokta } from './plan';
 import { AYAK, AYAKLAR, BASLANGIC13, DELIK13, DIS_YAY, DUZ13, IC_R, KENAR13, KULE13, PAR13, ZORLUK13 } from './plan13';
 import { ARALIKLAR, BANKO, BANKOLAR, BASLANGIC15, DELIK15, DUZ15, KENAR15, PAR15, ZORLUK15 } from './plan15';
-import { pistIcinde } from './yumusak';
+import { pistIcinde } from '../sahne/yumusak';
 
 const R = TOP_YARICAP;
 // DENEME · Sekmeler (kaynak yok).

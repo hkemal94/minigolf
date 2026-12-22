@@ -8,7 +8,7 @@ import { PIST, RENK } from './plan';
 import { ANAHTAR_DOLABI, ARALIKLAR, AVLU_SAKSI, AVLU_SERVI, ARKA_X, BANKO, BANKOLAR, BOLME, BOLMELER, DELIK15, KENAR15, KORIDOR, PERSONEL_X, PIST15, RENK15 } from './plan15';
 import { Bayrak } from './LobiBar';
 import { Y, duz, yapici } from './icYapi';
-import { YUMUSAK, yumusakDortgen } from './yumusak';
+import { YUMUSAK, yumusakDortgen } from '../sahne/yumusak';
 
 // 15. deliğin sahnesi: Reception, Concierge ve Bell team bankolarının önü; çatısız maket (14'ün dili). Kaynaklar plan15.ts'in başında.
 // Yazı, tabela yok. Görünüşteki her şey DENEME.

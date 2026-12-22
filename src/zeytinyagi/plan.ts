@@ -11,6 +11,7 @@
 // yalnız görünüş içindir, kanon değildir.
 
 import { TARZ } from '../sahne/tarz';
+import { YUMUSAK, yumusat } from '../sahne/yumusak';
 
 export type Nokta = [number, number]; // [x, z]
 export type ZeminTuru = 'cim' | 'tas' | 'tahta';
@@ -62,8 +63,11 @@ const DONUS1: Nokta = [h, -4.2]; // ilk dönüşün iç köşesi
 const DONUS2: Nokta = [3.4, -5.1]; // ikinci dönüşün iç köşesi
 const SON: Nokta = [3.85, -8.3]; // son ayağın yuvarlak ucunun merkezi
 
-// Pistin dış çizgisi (kenar bunun üstünde). Başlangıçta ve sonda yarım daire, dönüşlerin dış köşesi çeyrek daire.
-export const DIS_CIZGI: Nokta[] = [
+// Pistin dış çizgisi (kenar bunun üstünde). Başlangıçta ve sonda yarım daire, dönüşlerin dış köşesi çeyrek daire; iç köşeler de yaylı
+// (Kemal, 22 Aralık 2026: köşeler yumuşak; kural src/sahne/yumusak.ts). Kenar, zemin bölgeleri ve fizik aynı yayı kullanır.
+const T = YUMUSAK.pist;
+const icKose = (a: Nokta, k: Nokta, b: Nokta): Nokta[] => yumusat([a, k, b], [k], T, false).slice(1, -1);
+export const DIS_CIZGI: Nokta[] = yumusat([
   ...yay([0, 0], h, 0, 180), // başlangıcın arkası
   [-h, -4.2],
   ...yay(DONUS1, PIST.en, 180, 270).slice(1), // ilk dönüşün dış köşesi
@@ -73,15 +77,15 @@ export const DIS_CIZGI: Nokta[] = [
   [4.3, -5.1],
   ...yay(DONUS2, PIST.en, 0, 90).slice(1), // ikinci dönüşün dış köşesi
   [h, -4.2],
-];
+], [DONUS1, DONUS2]);
 
 // Pistin zemin bölgeleri (her biri tek renk; kroki ve oyun aynı). Yolun sırasıyla.
 export const BOLGELER: { tur: ZeminTuru; cokgen: Nokta[] }[] = [
   { tur: 'cim', cokgen: [...yay([0, 0], h, 0, 180), [-h, -2.6], [h, -2.6]] },
   { tur: 'tas', cokgen: [[h, -2.6], [-h, -2.6], [-h, -3.6], [h, -3.6]] },
-  { tur: 'cim', cokgen: [[h, -3.6], [-h, -3.6], [-h, -4.2], ...yay(DONUS1, PIST.en, 180, 270).slice(1), [h, -4.2]] },
+  { tur: 'cim', cokgen: [[h, -3.6], [-h, -3.6], [-h, -4.2], ...yay(DONUS1, PIST.en, 180, 270).slice(1), DONUS1, ...icKose([1.6, -4.2], DONUS1, [h, -3.6])] },
   { tur: 'tahta', cokgen: [[h, -4.2], [h, -5.1], [1.6, -5.1], [1.6, -4.2]] },
-  { tur: 'cim', cokgen: [[1.6, -4.2], [1.6, -5.1], [3.4, -5.1], [3.4, -5.8], [4.3, -5.8], ...yay(DONUS2, PIST.en, 0, 90)] },
+  { tur: 'cim', cokgen: [[1.6, -4.2], [1.6, -5.1], ...icKose([1.6, -5.1], DONUS2, [3.4, -5.8]), [3.4, -5.8], [4.3, -5.8], ...yay(DONUS2, PIST.en, 0, 90)] },
   { tur: 'tas', cokgen: [[3.4, -5.8], [3.4, -6.5], [4.3, -6.5], [4.3, -5.8]] },
   { tur: 'cim', cokgen: [[3.4, -6.5], [3.4, -8.3], ...yay(SON, h, 180, 360).slice(1), [4.3, -6.5]] },
 ];
@@ -91,8 +95,10 @@ export const ZEMIN_KUTULARI: { tur: ZeminTuru; x0: number; x1: number; z0: numbe
   { tur: 'cim', x0: -h, x1: h, z0: -2.6, z1: h },
   { tur: 'tas', x0: -h, x1: h, z0: -3.6, z1: -2.6 },
   { tur: 'cim', x0: -h, x1: h, z0: -5.1, z1: -3.6 },
+  { tur: 'cim', x0: h, x1: h + T, z0: -4.2, z1: -4.2 + T }, // ilk iç köşenin yayı
   { tur: 'tahta', x0: h, x1: 1.6, z0: -5.1, z1: -4.2 },
   { tur: 'cim', x0: 1.6, x1: 4.3, z0: -5.1, z1: -4.2 },
+  { tur: 'cim', x0: 3.4 - T, x1: 3.4, z0: -5.1 - T, z1: -5.1 }, // ikinci iç köşenin yayı
   { tur: 'cim', x0: 3.4, x1: 4.3, z0: -5.8, z1: -5.1 },
   { tur: 'tas', x0: 3.4, x1: 4.3, z0: -6.5, z1: -5.8 },
   { tur: 'cim', x0: 3.4, x1: 4.3, z0: -8.3 - h, z1: -6.5, delikli: true },

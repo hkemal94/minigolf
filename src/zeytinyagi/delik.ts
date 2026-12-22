@@ -7,6 +7,7 @@ import { TOP_YARICAP } from '../maket/olculer';
 import { FIZIK } from '../oyun/ayarlar';
 import { duvar, kutu, silindir, type Dunya, type Kutu } from '../oyun/fizik';
 import { zeminli, zeminSurtunme } from '../oyun/zeminler';
+import { pistIcinde } from '../sahne/yumusak';
 import type { TaslakDelik } from '../fener/deliklerTaslak';
 import { BASLANGIC, DELIK, DIS_CIZGI, ENGELLER, PAR, PIST, ZEMIN_KUTULARI, ZORLUK } from './plan';
 
@@ -42,20 +43,15 @@ export function zeytinDeligi(): TaslakDelik & { zeytinParcalari: ZeytinParca[] }
   const b = ENGELLER.blok;
   parcalar.push({ kutu: kutu(b.x - b.yari, b.x + b.yari, b.z - b.yari, b.z + b.yari, 0, b.boy, ZEYTIN_FIZIK.tasEngelSekme, FIZIK.duvarSurtunme), tur: 'blok' });
 
-  const xs = DIS_CIZGI.map((p) => p[0]);
-  const zs = DIS_CIZGI.map((p) => p[1]);
-  const x0 = Math.min(...xs);
-  const x1 = Math.max(...xs);
-  const z0 = Math.min(...zs);
-  const z1 = Math.max(...zs);
+  const icinde = pistIcinde(DIS_CIZGI, 0.06);
   const dunya: Dunya = {
     kutular: parcalar.map((p) => p.kutu),
     delik: { x: DELIK[0], y: 0, z: DELIK[1], yaricap: 0.054, derinlik: FIZIK.delikDerinlik },
     topYaricap: R,
     // Pistin her yanı kenarlı; kenarın üstünden aşan top avlunun döşemesine düşer: dışarı (+1, son vuruşun yerine).
     // Deliğin içine düşen top dışarı sayılmaz (22 Aralık 2026: sayılıyordu; delik bitmiyor, deliğe düşme sesi hiç çalmıyordu).
-    icerde: (x, y, z) => Math.hypot(x - DELIK[0], z - DELIK[1]) < 0.054 || (y > -PIST.kalinlik + R * 0.5 && x > x0 - 1 && x < x1 + 1 && z > z0 - 1 && z < z1 + 1),
-    pistte: (x, y, z) => y > -0.05 && x >= x0 - R && x <= x1 + R && z >= z0 - R && z <= z1 + R,
+    icerde: (x, y, z) => Math.hypot(x - DELIK[0], z - DELIK[1]) < 0.054 || (y > -PIST.kalinlik + R * 0.5 && icinde(x, z)),
+    pistte: (x, y, z) => y > -0.05 && icinde(x, z),
   };
   return {
     no: 1,

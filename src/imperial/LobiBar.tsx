@@ -8,8 +8,8 @@ import { dokuluMalzeme, dunyaYerlesimi } from '../oyun/dokular';
 import { Parcalar, golgeli, kutuGeo, levha, useDokular } from '../zeytinyagi/ZeytinyagiTuru';
 import { PIST, type Nokta } from './plan';
 import { AVLU_CAMI, AYIRICILAR, AYIRICI_BOY, BAR, barCizgisi, DELIK14, DENIZ_X, DUVAR, DUVAR_CIZGISI, GRUPLAR, KENAR14, KOLTUK, PARAVAN, PARAVANLAR, PENCERELER, PENCERE_EN, PIST14, RAF, RENK14, TABURELER, ZEMIN } from './plan14';
-import { YUMUSAK, yumusakDortgen } from './yumusak';
-import { kenarGeolari, yumusakGovdeGeo, yumusakKutuGeo, yumusakTablaGeo } from './yumusakGeo';
+import { YUMUSAK, yumusakDortgen } from '../sahne/yumusak';
+import { kenarGeolari, yumusakGovdeGeo, yumusakKutuGeo, yumusakTablaGeo } from '../sahne/yumusakGeo';
 
 // 14. deliğin sahnesi: lobby barın oturma alanı, çatısız maket gibi (Kemal, 16 Aralık). Duvarlar kesik; ışık öbür deliklerin gün ışığı.
 // Biçimler kodla; dokular öbür turlarınki (yeni doku, model yok). Eşyanın kaynağı plan14.ts'in başında. Görünüşteki her şey DENEME.

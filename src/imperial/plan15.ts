@@ -14,7 +14,7 @@
 import { TARZ } from '../sahne/tarz';
 import { type Nokta } from './plan';
 import { RENK14 } from './plan14';
-import { YUMUSAK, yumusat } from './yumusak';
+import { YUMUSAK, yumusat } from '../sahne/yumusak';
 
 export const RENK15 = {
   tas: TARZ.tasDoseme, // pistin taşı (hızlı)
