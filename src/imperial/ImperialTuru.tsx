@@ -321,7 +321,7 @@ export default function ImperialTuru() {
           </DokuluSahne>
         </Suspense>
         <Kontrol kontrolRef={kontrolRef} />
-        <OynaSahne key={`${no}-${yeniden}`} no={d.no} delik={d} kontrol={kontrolRef} bildir={setBilgi} yeniden={yeniden} engel={engelRef} topaDon={topaDon} />
+        <OynaSahne tur="imperial" key={`${no}-${yeniden}`} no={d.no} delik={d} kontrol={kontrolRef} bildir={setBilgi} yeniden={yeniden} engel={engelRef} topaDon={topaDon} />
       </Canvas>
       <div className="fo-ust-kutu">
         <header className="fo-ust">

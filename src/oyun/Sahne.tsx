@@ -16,7 +16,7 @@ import { engelArkasinda, seffafDegerler, seffafYap } from './seffaflik';
 import { hareketAzMi } from './gorunum';
 import { ArkaPlan } from './ArkaPlan';
 import { Ortam, RUZGAR, agacMalzemesi, cimeRuzgar, yeniOrtamDurumu, type OrtamDurumu } from './Ortam';
-import { carpma, efektleriOndenYukle } from '../ses/ses';
+import { carpma, efektleriOndenYukle, sesTuruAyarla } from '../ses/ses';
 import { yuvarlanma, yuvarlanmaDur, zeminSesi } from '../ses/yuvarlanma';
 import { DOKU_ADLARI, DOKU_DOSYALARI, dokuBellegi, dokulariHazirla, dunyaYerlesimi, fileDokusu, fileGeometrisi, gokYansimasi, modelDokusu, modelMalzemesi, modelYerlesimi, topKabartisi, type Dokular } from './dokular';
 import { adimAt, hareketliItme, yeniTop, zamaniIlerlet, type Top } from './fizik';
@@ -544,6 +544,7 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
 
   // Delik ekranı açılınca efekt dosyaları önden iner; kapanınca yuvarlanma sesi durur.
   useEffect(() => {
+    sesTuruAyarla('stadyum');
     efektleriOndenYukle();
     return () => yuvarlanmaDur();
   }, []);
