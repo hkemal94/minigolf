@@ -12,7 +12,7 @@ import { useGeriTusu } from './geriTusu';
 // aydınlatma metni, lisanslar ve emeği geçenler. Metinler aynı sayfanın içinde açılır kapanır (yeni sayfa açılmaz).
 // Hukuki metinler taslak (src/hukuk/metinler.ts). Gizli deneme girişi iki aşamalı (Kemal, 13 Aralık 2026; src/oyun/deneme.ts):
 // Sürüm satırı aynı sayfada açılır, içinde "Deneme kodu" düğmesi; ona basınca kod alanı ve "Aç" gelir. 5 Aralık'taki
-// 7 dokunuş kalktı. Mağaza derlemesinde (VITE_DENEME_GIRISI=kapali) Sürüm satırı düz yazıdır.
+// 7 dokunuş kalktı. Mağaza derlemesinde (VITE_DENEME_GIRISI=kapali) Sürüm satırı yok.
 
 type Acik = HukukiSayfa | 'lisanslar' | null;
 
@@ -46,7 +46,7 @@ export function HakkindaIcerik() {
 
       <div className="mn-kart mn-grup-kart">
         {/* Sürüm satırı. Web deneme sürümünde açılır: içinde "Deneme kodu" düğmesi (iki aşamalı giriş, 13 Aralık 2026).
-            Deneme modu açıkken ya da mağaza derlemesinde düz yazı. */}
+            Deneme modu açıkken düz yazı. Mağaza derlemesinde satır yok: gösterecek sürüm numarası belli değil (22 Aralık 2026). */}
         {DENEME_GIRISI && !deneme ? (
           <div className="mn-ac-oge" data-deneme="surum-kutu">
             <button
@@ -84,12 +84,12 @@ export function HakkindaIcerik() {
               </div>
             )}
           </div>
-        ) : (
+        ) : DENEME_GIRISI ? (
           <div className="mn-bilgi-satir" data-deneme="surum-satiri">
             <span>{m('menu.surum')}</span>
-            <b>{m('ust.surum')}</b>
+            <b data-deneme="web-deneme-yazisi">{m('ust.surum')}</b>
           </div>
-        )}
+        ) : null}
         {DENEME_GIRISI && deneme && (
           <div className="mn-bilgi-satir mn-deneme-satir" data-deneme="deneme-acik">
             <span>{m('deneme.acik')}</span>

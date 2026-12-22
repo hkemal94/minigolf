@@ -5,7 +5,7 @@ import { OYNANABILIR } from '../oyun/dunya';
 import { parDegeri } from '../oyun/puan';
 import { yarimTurOku, yarimTurSil, type YarimTur } from '../oyun/kayit';
 import { KILIT, TURLAR, kilitIlerlemesi, kosulTamam, turAcik, turAdi, turEnCokYildiz, turKaydiOku } from '../oyun/turlar';
-import { denemeAcikMi } from '../oyun/deneme';
+import { WEB_DENEMESI, denemeAcikMi } from '../oyun/deneme';
 import type { OyunModu } from '../oyun/Oyun';
 import { Logo } from '../marka/Logo';
 import duzadaGames from '../marka/duzada-games-yatay.svg';
@@ -193,7 +193,11 @@ function AnaEkran({ oyna, devam, bastan, git }: { oyna: () => void; devam: Yarim
           <div className="dg-imza">
             <img src={duzadaGames} alt={m('oyun.duzadaGames')} draggable={false} />
           </div>
-          <div className="mn-surum">{m('ust.surum')}</div>
+          {WEB_DENEMESI && (
+            <div className="mn-surum" data-deneme="web-deneme-yazisi">
+              {m('ust.surum')}
+            </div>
+          )}
         </div>
         <AltMenu secili="ana" git={git} />
       </div>

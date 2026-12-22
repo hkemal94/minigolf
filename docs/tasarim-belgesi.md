@@ -2083,7 +2083,7 @@ Ayarlar → Hakkında (`src/menu/Hakkinda.tsx`; adresle `?ekran=hakkinda`): yaz�
 aydınlatma metni, Lisanslar ve emeği geçenler. İkinci alt seviye yok. **Gizli deneme anahtarı** (5 Aralık kararı) Ayarlar'ın altından
 buradaki Sürüm satırına taşındı. 13 Aralık'tan beri iki aşamalı: Sürüm satırı aynı sayfada açılır, içinde **Deneme kodu** düğmesi;
 basınca kod alanı ve **Aç** (yanlış kodda alan sessizce kapanır). Deneme modu açıkken Sürüm satırı düz yazı, altında "Deneme modu açık ·
-Kapat". Mağaza derlemesinde Sürüm satırı hep düz yazı (Kararların geçmişi, 13 Aralık; `docs/deneme-girisi.md`).
+Kapat". Mağaza derlemesinde ~~Sürüm satırı hep düz yazı~~ Sürüm satırı ve "Deneme sürümü" yazıları yok (22 Aralık; `docs/deneme-girisi.md`).
 
 ### 5.6 Hukuki taslak metinler (8 Aralık 2026; öneri, `ajans/cikis-hazirligi`)
 
@@ -2959,7 +2959,8 @@ Kemal'in kararını bekleyenler.
   1. ~~Veri sorumlusu (ad, adres, iletişim): `[Kemal: …]`.~~ **Cevaplandı (Kemal, 14 Aralık 2026): H. Kemal Gündoğdu (Kems Company) · contact@kems.company**
      (öneri, `ajans/veri-sorumlusu`; gizlilik, KVKK metinlerinde). (Destek e-postası cevaplandı: contact@kems.company, 10 Aralık 2026.)
      Kemal, 9 Aralık: DK Lite'a vereceği cevap Minigolf'e de geçer.
-  2. Emeği geçenlerin adları (Lisanslar ve emeği geçenler → Yapım). **Kemal, 9 Aralık: DK Lite'ınkiyle aynı** (1 gibi; cevap bekleniyor).
+  2. Emeği geçenlerin adları (Lisanslar ve emeği geçenler → Yapım). **Kemal, 9 Aralık: DK Lite'ınkiyle aynı** (1 gibi; cevap bekleniyor). 22 Aralık'ta bakıldı: DK Lite'ta da
+     henüz ad yok, aynı yer tutucu duruyor (yayına yakın dolacak).
   3. ~~Hukuki metinlerin hukuki kontrolü (kim bakar).~~ **Kapandı (Kemal, 9 Aralık): Play'den önce bir hukukçu baksın.** Yol haritasında
      "Yayından önce".
   4. Seslerin kaynağı (efekt, müzik; lisanslar.md'ye girer). **Kemal, 9 Aralık: ajans ücretsiz ve ticari kullanıma açık (CC0) seslerden
