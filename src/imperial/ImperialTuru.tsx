@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useRef, useState } from 'react';
+import { Suspense, useMemo, useRef, useState, type ComponentType } from 'react';
 import { Canvas } from '@react-three/fiber';
 import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { BoxGeometry, Color, ConeGeometry, CylinderGeometry, DoubleSide, ExtrudeGeometry, IcosahedronGeometry, Mesh, MeshStandardMaterial, Shape, Vector2, type Group, type Material } from 'three';
@@ -14,12 +14,17 @@ import { DokuluSahne, Kontrol, Parcalar, golgeli, kutuGeo, levha, useDokular } f
 import { ASANSOR, AVLU, BANKLAR, BOLGELER, CESME, DELIK, IC_DERINLIK, KAPI, KENAR, OTEL, PALMIYE, PIST, RENK, SACAK, SAKSI, SAKSILAR, SERVILER, TARHLAR, YOLLAR } from './plan';
 import { IMPERIAL_17 } from './delik';
 import { IMPERIAL_14 } from './delik14';
+import { IMPERIAL_13, IMPERIAL_15 } from './icDelik';
+import { Bankolar, Pist15 } from './Bankolar';
 import { Bayrak, LobiBar, Pist14 } from './LobiBar';
+import { Pist13, Restoran } from './Restoran';
+import type { TaslakDelik } from '../fener/deliklerTaslak';
 import '../oyun/oyun.css';
 import '../fener/fener.css';
+import './imperial.css';
 
-// ?imperialOnizleme=1 · THE IMPERIAL KEMSKÖY · TASLAK TUR, iki deneme deliği (Kemal, 22 Aralık 2026): 17 (açılışta) ve
-// 14 (&delik=14; lobby bar, LobiBar.tsx). Alttaki düğmelerle birinden öbürüne geçilir; adres de değişir (KKM bu adresi çerçevede açar). Oyuncuya kapalı: ana ekranda kartı
+// ?imperialOnizleme=1 · THE IMPERIAL KEMSKÖY · TASLAK TUR, dört deneme deliği (Kemal, 22 Aralık 2026): 17 (açılışta),
+// içeride 13 (restoran), 14 (lobby bar), 15 (bankoların önü); &delik=13, 14, 15. Alttaki düğmelerle birinden öbürüne geçilir; adres de değişir (KKM bu adresi çerçevede açar). Oyuncuya kapalı: ana ekranda kartı
 // yok, yalnız bu adresle açılır (Fener ve Merkez önizlemesi gibi); kayıt, yıldız, pul yok. Oynanış Fener'in taslak delik sahnesi; görünüş
 // Zeytinyağı deneme deliğinin tarzında (gün ışığı, mat yüzey, kiremit kenar). Otelin biçimi plandan ve 3B modelden (plan.ts). Biçimler kodla
 // çizilir; dokular öbür turlarınki (yeni doku, model, ses yok). Görünüşteki her şey DENEME.
@@ -264,12 +269,17 @@ function Otel() {
 }
 
 // Önizlemedeki delikler: fizik, sahne, yer yazısı ve gölge kutusu.
-type Onizleme = { d: typeof IMPERIAL_17 | typeof IMPERIAL_14; yer: MetinAnahtari; isik: { hedef: readonly [number, number, number]; kutu: number; uzaklik: number; yakin: number; uzak: number } };
+type Onizleme = { d: TaslakDelik; Sahne: ComponentType; Pist: ComponentType; yer: MetinAnahtari; isik: { hedef: readonly [number, number, number]; kutu: number; uzaklik: number; yakin: number; uzak: number } };
 const DELIKLER: Onizleme[] = [
-  { d: IMPERIAL_14, yer: 'imperial.yer14', isik: { hedef: [0, 0, -10], kutu: 14, uzaklik: 28, yakin: 4, uzak: 54 } },
-  { d: IMPERIAL_17, yer: 'imperial.yer', isik: { hedef: [5.5, 0, 5.5], kutu: 13, uzaklik: 26, yakin: 4, uzak: 50 } },
+  { d: IMPERIAL_13, Sahne: Restoran, Pist: Pist13, yer: 'imperial.yer13', isik: { hedef: [-1, 0, -13], kutu: 14, uzaklik: 28, yakin: 4, uzak: 54 } },
+  { d: IMPERIAL_14, Sahne: LobiBar, Pist: Pist14, yer: 'imperial.yer14', isik: { hedef: [0, 0, -10], kutu: 14, uzaklik: 28, yakin: 4, uzak: 54 } },
+  { d: IMPERIAL_15, Sahne: Bankolar, Pist: Pist15, yer: 'imperial.yer15', isik: { hedef: [1.5, 0, -9], kutu: 15, uzaklik: 28, yakin: 4, uzak: 54 } },
+  { d: IMPERIAL_17, Sahne: Otel, Pist, yer: 'imperial.yer', isik: { hedef: [5.5, 0, 5.5], kutu: 13, uzaklik: 26, yakin: 4, uzak: 50 } },
 ];
-const ilkDelik = () => (new URLSearchParams(window.location.search).get('delik') === '14' ? 14 : 17);
+const ilkDelik = () => {
+  const istenen = Number(new URLSearchParams(window.location.search).get('delik'));
+  return DELIKLER.some((o) => o.d.no === istenen) ? istenen : 17;
+};
 
 export default function ImperialTuru() {
   const [yeniden, setYeniden] = useState(0);
@@ -279,7 +289,7 @@ export default function ImperialTuru() {
   const engelRef = useRef<Group>(null);
   const temiz = new URLSearchParams(window.location.search).has('temiz'); // ekran görüntüsü için düğmesiz (&temiz)
   const [no, setNo] = useState(ilkDelik);
-  const { d, yer, isik } = DELIKLER.find((o) => o.d.no === no)!;
+  const { d, yer, isik, Sahne, Pist: PistCizimi } = DELIKLER.find((o) => o.d.no === no)!;
   const sec = (yeniNo: number) => {
     if (yeniNo === no) return;
     const adres = new URL(window.location.href);
@@ -300,9 +310,9 @@ export default function ImperialTuru() {
         <Suspense fallback={null}>
           <DokuluSahne>
             <group ref={engelRef}>
-              {no === 14 ? <LobiBar /> : <Otel />}
+              <Sahne />
             </group>
-            {no === 14 ? <Pist14 /> : <Pist />}
+            <PistCizimi />
           </DokuluSahne>
         </Suspense>
         <Kontrol kontrolRef={kontrolRef} />
@@ -330,12 +340,15 @@ export default function ImperialTuru() {
         </header>
       </div>
       {!temiz && (
-        <nav className="fo-alt">
-          {DELIKLER.map((o) => (
-            <button key={o.d.no} className={o.d.no === no ? 'secili' : ''} aria-pressed={o.d.no === no} onClick={() => sec(o.d.no)}>
-              {m('oyna.delik', o.d.no)}
-            </button>
-          ))}
+        <nav className="fo-alt im-alt">
+          {/* Delik seçici: dar ekranda taşmasın diye tek parça, yalnız sayılar */}
+          <div className="im-secici" role="group">
+            {DELIKLER.map((o) => (
+              <button key={o.d.no} className={o.d.no === no ? 'secili' : ''} aria-pressed={o.d.no === no} aria-label={m('oyna.delik', o.d.no)} onClick={() => sec(o.d.no)}>
+                {o.d.no}
+              </button>
+            ))}
+          </div>
           <button onClick={() => setYeniden((n) => n + 1)}>{m('oyna.yeniden')}</button>
           <button className="fo-topa-don" onClick={() => setTopaDon((n) => n + 1)} aria-label={m('oyna.topaDon')} title={m('oyna.topaDon')}>
             <Simge ad="topaDon" boy={20} kalinlik={1.8} />
