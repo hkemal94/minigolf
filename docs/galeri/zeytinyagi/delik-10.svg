@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 883.6 952.6" width="883.6" height="952.6" font-family="Poppins, sans-serif">
+  <!-- Zeytinyağı fabrikası turu (TASLAK) · delik 10. scripts/zeytinyagi-yeni-kroki.mjs ile src/zeytinyagi/planYeni.ts'ten üretildi; elle düzenlenmez. Pist ölçüsü, par, zorluk DENEME. Ad yok. Kems Ajans Oyun Geliştiricisi, 22-12-2026. -->
+  <defs><clipPath id="alan"><rect x="30" y="96" width="533.6" height="786.6"/></clipPath></defs>
+  <rect width="883.6" height="952.6" fill="#FAF8F5"/>
+  <text x="30" y="50" font-size="26" font-weight="600" fill="#0E1C4F">Delik 10 · Fabrikanın önü, hasat alanı</text>
+  <text x="30" y="76" font-size="14" fill="#0E1C4F" opacity="0.75">Zeytinyağı fabrikası turu · par 3 (DENEME) · kuşbakışı; yukarı = pistin yönü</text>
+  <text x="853.6" y="46" text-anchor="end" font-size="14" font-weight="600" fill="#F26B6F" letter-spacing="1">TASLAK · DENEME</text>
+  <g clip-path="url(#alan)">
+    <rect x="30" y="96" width="533.6" height="786.6" fill="#C9B386" />
+    <rect x="53" y="358.2" width="391" height="524.4" fill="#D9C9A8" />
+    <rect x="421" y="319.1" width="27.6" height="36.8" fill="#CDBFA6" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="30" y="303" width="391" height="69" fill="#CDBFA6" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <circle cx="494.6" cy="247.8" r="52.9" fill="#CFCBBE" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <circle cx="494.6" cy="247.8" r="15.9" fill="#6E6A60" />
+    <circle cx="494.6" cy="123.6" r="52.9" fill="#CFCBBE" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <circle cx="494.6" cy="123.6" r="15.9" fill="#6E6A60" />
+    <rect x="30" y="96" width="402.5" height="223.1" fill="#C25B3C" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="30" y="317.3" width="75.9" height="5.5" fill="#16432A" />
+    <rect x="248.5" y="317.3" width="78.2" height="5.5" fill="#16432A" />
+    <rect x="105.9" y="457.1" width="69" height="170.2" fill="#5F8F84" rx="8" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="111.4" y="561.5" width="58" height="29" fill="#5F8F84" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="140.4" y="611.2" text-anchor="middle" font-size="12" fill="#0E1C4F" font-size="10" opacity="0.7">burun</text>
+    <g transform="rotate(0 126.6 477.8)">
+    <rect x="115.1" y="469.8" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="117.4" y="472.1" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <g transform="rotate(0 154.2 477.8)">
+    <rect x="142.7" y="469.8" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="145" y="472.1" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <g transform="rotate(0 126.6 498.5)">
+    <rect x="115.1" y="490.4" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="117.4" y="492.8" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <g transform="rotate(0 154.2 519.2)">
+    <rect x="142.7" y="511.2" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="145" y="513.5" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <g transform="rotate(0 177.2 321.4)">
+    <rect x="165.7" y="313.4" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="168" y="315.6" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <g transform="rotate(0 202.5 321.4)">
+    <rect x="191" y="313.4" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="193.3" y="315.6" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <g transform="rotate(-8 191 346.7)">
+    <rect x="179.5" y="338.6" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="181.8" y="341" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <g transform="rotate(0 365.8 321.4)">
+    <rect x="354.3" y="313.4" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="356.6" y="315.6" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <g transform="rotate(0 391.1 321.4)">
+    <rect x="379.6" y="313.4" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="381.9" y="315.6" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <g transform="rotate(-90 358.9 459.4)">
+    <rect x="347.4" y="451.4" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="349.7" y="453.7" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <g transform="rotate(-84 358.9 484.7)">
+    <rect x="347.4" y="476.7" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="349.7" y="478.9" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <g transform="rotate(-10 204.8 427.2)">
+    <rect x="193.3" y="419.2" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="195.6" y="421.4" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <circle cx="490" cy="680.2" r="43.7" fill="#7D8758" opacity="0.9"/>
+    <circle cx="508.4" cy="937.8" r="43.7" fill="#7D8758" opacity="0.9"/>
+    <circle cx="-25.2" cy="836.6" r="43.7" fill="#7D8758" opacity="0.9"/>
+    <circle cx="628" cy="441" r="43.7" fill="#7D8758" opacity="0.9"/>
+    <circle cx="-80.4" cy="588.2" r="43.7" fill="#7D8758" opacity="0.9"/>
+    <path d="M324.4,799.8 L324.3,802.2 L323.9,804.6 L323.3,806.9 L322.4,809.2 L321.3,811.3 L320,813.3 L318.5,815.2 L316.8,816.9 L314.9,818.4 L312.9,819.7 L310.8,820.8 L308.5,821.7 L306.2,822.3 L303.8,822.7 L301.4,822.8 L255.4,822.8 L253,822.7 L250.6,822.3 L248.3,821.7 L246,820.8 L243.9,819.7 L241.9,818.4 L240,816.9 L238.3,815.2 L236.8,813.3 L235.5,811.3 L234.4,809.2 L233.5,806.9 L232.9,804.6 L232.5,802.2 L232.4,799.8 L232.4,441 L232.5,438.6 L232.9,436.2 L233.5,433.9 L234.4,431.6 L235.5,429.5 L236.8,427.5 L238.3,425.6 L240,423.9 L241.9,422.4 L243.9,421.1 L246,420 L248.3,419.1 L250.6,418.5 L253,418.1 L255.4,418 L301.4,418 L303.8,418.1 L306.2,418.5 L308.5,419.1 L310.8,420 L312.9,421.1 L314.9,422.4 L316.8,423.9 L318.5,425.6 L320,427.5 L321.3,429.5 L322.4,431.6 L323.3,433.9 L323.9,436.2 L324.3,438.6 L324.4,441 Z" fill="#B5A891"/>
+    <path d="M324.4,799.8 L324.3,802.2 L323.9,804.6 L323.3,806.9 L322.4,809.2 L321.3,811.3 L320,813.3 L318.5,815.2 L316.8,816.9 L314.9,818.4 L312.9,819.7 L310.8,820.8 L308.5,821.7 L306.2,822.3 L303.8,822.7 L301.4,822.8 L255.4,822.8 L253,822.7 L250.6,822.3 L248.3,821.7 L246,820.8 L243.9,819.7 L241.9,818.4 L240,816.9 L238.3,815.2 L236.8,813.3 L235.5,811.3 L234.4,809.2 L233.5,806.9 L232.9,804.6 L232.5,802.2 L232.4,799.8 L232.4,441 L232.5,438.6 L232.9,436.2 L233.5,433.9 L234.4,431.6 L235.5,429.5 L236.8,427.5 L238.3,425.6 L240,423.9 L241.9,422.4 L243.9,421.1 L246,420 L248.3,419.1 L250.6,418.5 L253,418.1 L255.4,418 L301.4,418 L303.8,418.1 L306.2,418.5 L308.5,419.1 L310.8,420 L312.9,421.1 L314.9,422.4 L316.8,423.9 L318.5,425.6 L320,427.5 L321.3,429.5 L322.4,431.6 L323.3,433.9 L323.9,436.2 L324.3,438.6 L324.4,441 Z" fill="none" stroke="#F26B6F" stroke-width="3.8" stroke-linejoin="round"/>
+    <g transform="rotate(0 245.3 648)">
+    <rect x="233.8" y="640" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-width="1.4"/>
+    <rect x="236.1" y="642.3" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <g transform="rotate(0 268.3 648)">
+    <rect x="256.8" y="640" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-width="1.4"/>
+    <rect x="259.1" y="642.3" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <g transform="rotate(0 291.3 648)">
+    <rect x="279.8" y="640" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-width="1.4"/>
+    <rect x="282.1" y="642.3" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <g transform="rotate(0 311.5 537.6)">
+    <rect x="300" y="529.5" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-width="1.4"/>
+    <rect x="302.3" y="531.9" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <g transform="rotate(0 288.5 537.6)">
+    <rect x="277" y="529.5" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-width="1.4"/>
+    <rect x="279.3" y="531.9" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <g transform="rotate(0 265.5 537.6)">
+    <rect x="254" y="529.5" width="23" height="16.1" fill="#9A774F" stroke="#0E1C4F" stroke-width="1.4"/>
+    <rect x="256.3" y="531.9" width="18.4" height="11.5" fill="#4A4A2C" />
+    </g>
+    <path d="M253.1,790.6 L322.1,673.3 L312.9,648 L243.9,537.6 L234.7,519.2 L283,450.2" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.9"/>
+    <circle cx="253.1" cy="790.6" r="8.5" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/>
+    <text x="253.1" y="795" text-anchor="middle" font-size="12" fill="#0E1C4F" font-weight="600">B</text>
+    <circle cx="283" cy="450.2" r="4.5" fill="#141414" />
+    <path d="M283,450.2 v-28 l14,5 l-14,5" fill="#F26B6F" stroke="#0E1C4F" stroke-width="1.5"/>
+  </g>
+  <g font-size="12" fill="#0E1C4F"><line x1="30" y1="912.6" x2="76" y2="912.6" stroke="#0E1C4F" stroke-width="3"/><text x="84" y="916.6">1 m</text><text x="126" y="916.6" opacity="0.7">pist eni 2 m · yaklaşık 8 m yol (DENEME)</text></g>
+  <g font-size="13" fill="#0E1C4F">
+    <text x="593.6" y="104" font-size="15" font-weight="600">Lejant</text>
+    <rect x="593.6" y="113" width="26" height="18" rx="3" fill="#B5A891" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="629.6" y="127">Taş (pist, hızlı)</text>
+    <rect x="593.6" y="143" width="26" height="18" rx="3" fill="#F26B6F" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="629.6" y="157">Kenar</text>
+    <rect x="593.6" y="173" width="26" height="18" rx="3" fill="#9A774F" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="629.6" y="187">Zeytin kasası (pistte engel)</text>
+    <rect x="593.6" y="203" width="26" height="18" rx="3" fill="#D9C9A8" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="629.6" y="217">Taş döşeme (oynanmaz)</text>
+    <rect x="593.6" y="233" width="26" height="18" rx="3" fill="#C9B386" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="629.6" y="247">Kuru toprak (oynanmaz)</text>
+    <rect x="593.6" y="263" width="26" height="18" rx="3" fill="#CDBFA6" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="629.6" y="277">Yükleme yeri</text>
+    <rect x="593.6" y="293" width="26" height="18" rx="3" fill="#C25B3C" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="629.6" y="307">Fabrika binası, kiremit çatı</text>
+    <rect x="593.6" y="323" width="26" height="18" rx="3" fill="#16432A" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="629.6" y="337">Sürgülü kapı</text>
+    <rect x="593.6" y="353" width="26" height="18" rx="3" fill="#CFCBBE" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="629.6" y="367">Yağ deposu</text>
+    <rect x="593.6" y="383" width="26" height="18" rx="3" fill="#5F8F84" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="629.6" y="397">Kamyonet (duruyor)</text>
+    <rect x="593.6" y="413" width="26" height="18" rx="3" fill="#7D8758" stroke="#0E1C4F" stroke-opacity="0.35"/><text x="629.6" y="427">Zeytin ağacı</text>
+    <circle cx="606.6" cy="452" r="9" fill="#F3EFE8" stroke="#0E1C4F" stroke-width="2"/><text x="629.6" y="457">B: başlangıç</text>
+    <circle cx="606.6" cy="482" r="6" fill="#141414"/><text x="629.6" y="487">Delik ve bayrak</text>
+    <rect x="593.6" y="504" width="26" height="16" fill="#B5A891"/><path d="M593.6,512 h26" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6"/><text x="629.6" y="517">Önerilen yol</text>
+    <text x="593.6" y="554" font-size="12" opacity="0.8">İki kasa sırası iki dar geçit bırakır:</text>
+    <text x="593.6" y="571" font-size="12" opacity="0.8">önce sağda, sonra solda. Top yan</text>
+    <text x="593.6" y="588" font-size="12" opacity="0.8">kenardan sektirilir.</text>
+    <text x="593.6" y="605" font-size="12" opacity="0.8"></text>
+    <text x="593.6" y="622" font-size="12" opacity="0.8">Hasat kooperatifin önünde: künye.</text>
+    <text x="593.6" y="639" font-size="12" opacity="0.8">Yükleme yeri, depo, kamyonet:</text>
+    <text x="593.6" y="656" font-size="12" opacity="0.8">Kemal, yalnız oyunda. Biçimleri</text>
+    <text x="593.6" y="673" font-size="12" opacity="0.8">ajansın 3B modelinden; kasa</text>
+    <text x="593.6" y="690" font-size="12" opacity="0.8">dizilişi öneri.</text>
+  </g>
+</svg>

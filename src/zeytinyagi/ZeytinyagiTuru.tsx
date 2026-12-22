@@ -1,4 +1,4 @@
-import { Suspense, createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Suspense, createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
@@ -34,10 +34,16 @@ import { ETEK, HARPUSTA } from '../sahne/tarz';
 import { OynaSahne, type OyunBilgisi } from '../fener/Oyna';
 import { ARA_DUVAR, AVLU, BINA, BOLGELER, DELIK, ENGELLER, PIST, RENK, SUSLER, zeytinlik, type Nokta, type ZeminTuru } from './plan';
 import { ZEYTIN_DELIGI } from './delik';
+import { EZME_TASI } from './planYeni';
+import { ZEYTIN_10, ZEYTIN_3, ZEYTIN_6 } from './yeniDelik';
+import { FabrikaOnu, YeniPist, Zeytinlik } from './YeniDelikler';
+import type { TaslakDelik } from '../fener/deliklerTaslak';
 import '../oyun/oyun.css';
 import '../fener/fener.css';
+import '../imperial/imperial.css'; // alt satırdaki delik seçici (iki önizlemede ortak)
 
-// ?tur=zeytinyagi · ZEYTİNYAĞI FABRİKASI · TASLAK TUR, tek deneme deliği (Kemal, 13 Aralık 2026 soru turu: "Oyun bu görüntüye
+// ?tur=zeytinyagi · ZEYTİNYAĞI FABRİKASI · TASLAK TUR: 1 (deneme deliği, açılışta), 3, 6 ve 10 (22 Aralık 2026; &delik=N, alttaki listeyle
+// geçilir). İlk delik (Kemal, 13 Aralık 2026 soru turu: "Oyun bu görüntüye
 // yaklaşsın, önce bir delik denenir"; görüntü: Antigravity'nin 11 Aralık "his" görselleri, gece-turu-gorseller dalı
 // gorseller/2026-12-11/antigravity-is2-fabrika-1.jpg ve -2.jpg). Ana ekranda kartı yok; yalnız bu adresle açılır, öbür turlara
 // dokunmaz. Kayıt, yıldız, pul yok. Oynanış Fener'in taslak delik sahnesi (src/fener/Oyna.tsx); pist, avlu, duvar, eşya burada
@@ -118,9 +124,9 @@ function Pist() {
   );
 }
 
-function DelikBayragi() {
+export function DelikBayragi({ yer = DELIK }: { yer?: Nokta }) {
   return (
-    <group position={[DELIK[0], 0, DELIK[1]]}>
+    <group position={[yer[0], 0, yer[1]]}>
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.004, 0]}>
         <circleGeometry args={[0.054, 24]} />
         <meshBasicMaterial color={RENK.delik} />
@@ -191,10 +197,14 @@ const TABAN_KESITI = [
   [0.0, 0.72],
 ].map(([r, y]) => new Vector2(r, y));
 
+// 3. deliğin pisti ezme taşının çevresinden döner: oradaki sandık kalkar (planYeni.ts → EZME_TASI).
+export const EZME_YANI = (s: { x: number; z: number }) => Math.hypot(s.x - EZME_TASI.m[0], s.z - EZME_TASI.m[1]) < 2.1;
+
 const KASA = { en: 0.5, boy: 0.3, derin: 0.35 } as const; // zeytin kasası (m; DENEME)
 const TENEKE = { en: 0.24, boy: 0.34 } as const; // kare yağ tenekesi (m; DENEME)
 
-function Esyalar() {
+// pist1: 1. deliğin engelleri ve onun pistinin yerini tutan süsler (3. delikte pist başka yerden geçer; engeller çizilmez).
+export function Esyalar({ pist1 = true }: { pist1?: boolean }) {
   const dokular = useDokular();
   const parcalar = useMemo(() => {
     const sonuc: Mesh[] = [];
@@ -208,6 +218,7 @@ function Esyalar() {
     const ahsapM = dokuluMalzeme(dokular, 'ahsap', new Color('#7A5A3C'), 0.85);
 
     // Engel 1 · değirmen taşı (pistte, dik): yüzü yola bakar; altında taştan küçük bir yatak (top altından geçmesin).
+    if (pist1) {
     const g = ENGELLER.degirmen;
     for (const o of degirmenTasi(g.cap, g.kalinlik, tasM, koyu)) {
       o.rotation.z = Math.PI / 2;
@@ -221,6 +232,7 @@ function Esyalar() {
     // Engel 3 · kesme taş blok (pistte).
     const b = ENGELLER.blok;
     sonuc.push(golgeli(new Mesh(kutuGeo(b.x - b.yari, b.x + b.yari, 0, b.boy, b.z - b.yari, b.z + b.yari, 0.8), blokM)));
+    }
 
     // Süs (avluda; oynanmaz).
     for (const d of SUSLER.degirmenTaslari) {
@@ -254,6 +266,7 @@ function Esyalar() {
     }
     for (const s of SUSLER.kupler) yerlestir(sonuc, new Mesh(kupGeo(0.2 * s.olcek, 0.6 * s.olcek), kupM), s.x, Y_AVLU, s.z);
     for (const s of SUSLER.sandiklar) {
+      if (!pist1 && EZME_YANI(s)) continue;
       const o = new Mesh(new BoxGeometry(s.boy, s.boy * 0.75, s.boy * 0.8), sandikM);
       yerlestir(sonuc, o, s.x, Y_AVLU + s.boy * 0.375, s.z, (s.aci * Math.PI) / 180);
     }
@@ -285,7 +298,7 @@ function Esyalar() {
       sonuc.push(golgeli(ic, false));
     }
     return birlestir(sonuc);
-  }, [dokular]);
+  }, [dokular, pist1]);
   return <Parcalar parcalar={parcalar} />;
 }
 
@@ -295,7 +308,7 @@ function Esyalar() {
 // yeşil doğramalı kapı ve pencereler). Künyede binanın biçimi yok: yalnız görünüş, kanon değil. Tabela, yazı, logo yok. DENEME.
 // Taş eteğin ve harpustanın ölçüsü ortak tarzdan (src/sahne/tarz.ts → ETEK, HARPUSTA; Fener'in taş setleri de aynı).
 
-function Avlu() {
+export function Avlu() {
   const dokular = useDokular();
   const parcalar = useMemo(() => {
     const A = AVLU;
@@ -572,27 +585,39 @@ export function Kontrol({ kontrolRef }: { kontrolRef: { current: OrbitControls |
   return null;
 }
 
-// Fizikteki hareketsiz kutular bu sahnede tek: pistin zemini, kenar ve üç engel (src/zeytinyagi/delik.ts).
-export function ZeytinyagiSahnesi({ yeniden, bildir, kontrolRef, topaDon }: { yeniden: number; bildir: (b: OyunBilgisi) => void; kontrolRef: { current: OrbitControls | null }; topaDon: number }) {
+// Önizlemedeki delikler: fizik, sahne (engelin arkasında kalan top için saydamlaşır), pist, yer yazısı, gölge kutusu. 3, 6 ve 10: YeniDelikler.tsx.
+type Onizleme = { d: TaslakDelik; Sahne: ComponentType; Pist: ComponentType; yer: MetinAnahtari; isik: { hedef: readonly [number, number, number]; kutu: number; uzaklik: number; yakin: number; uzak: number } };
+const AVLU_ISIGI = { hedef: ISIK_HEDEF, kutu: 12, uzaklik: 22, yakin: 6, uzak: 40 };
+const DELIKLER: Onizleme[] = [
+  { d: ZEYTIN_DELIGI, Sahne: () => <><Avlu /><Esyalar /></>, Pist, yer: 'zeytinyagi.delik', isik: AVLU_ISIGI },
+  { d: ZEYTIN_3, Sahne: () => <><Avlu /><Esyalar pist1={false} /></>, Pist: () => <YeniPist no={3} />, yer: 'zeytinyagi.yer3', isik: AVLU_ISIGI },
+  { d: ZEYTIN_6, Sahne: Zeytinlik, Pist: () => <YeniPist no={6} />, yer: 'zeytinyagi.yer6', isik: { hedef: [0.85, 0, -4.7], kutu: 11, uzaklik: 22, yakin: 4, uzak: 42 } },
+  { d: ZEYTIN_10, Sahne: FabrikaOnu, Pist: () => <YeniPist no={10} />, yer: 'zeytinyagi.yer10', isik: { hedef: [0, 0, -5.5], kutu: 12, uzaklik: 24, yakin: 4, uzak: 46 } },
+];
+const ilkDelik = () => {
+  const istenen = Number(new URLSearchParams(window.location.search).get('delik'));
+  return DELIKLER.some((o) => o.d.no === istenen) ? istenen : 1;
+};
+
+export function ZeytinyagiSahnesi({ no, yeniden, bildir, kontrolRef, topaDon }: { no: number; yeniden: number; bildir: (b: OyunBilgisi) => void; kontrolRef: { current: OrbitControls | null }; topaDon: number }) {
   const engelRef = useRef<Group>(null);
-  const d = ZEYTIN_DELIGI;
+  const { d, isik, Sahne, Pist: PistCizimi } = DELIKLER.find((o) => o.d.no === no)!;
   return (
     <Canvas shadows dpr={[1, 2]} camera={{ fov: 40, near: 0.1, far: 800, position: d.kamera }} gl={{ preserveDrawingBuffer: true, antialias: true }}>
       <color attach="background" args={[renk.krem]} />
       <fog attach="fog" args={[renk.krem, 40, 120]} />
       <GunGogu />
-      <GunIsigi hedef={ISIK_HEDEF} kutu={12} uzaklik={22} yakin={6} uzak={40} />
+      <GunIsigi {...isik} />
       <Suspense fallback={null}>
         <DokuluSahne>
-          <group ref={engelRef}>
-            <Avlu />
-            <Esyalar />
+          <group ref={engelRef} key={no}>
+            <Sahne />
           </group>
-          <Pist />
+          <PistCizimi />
         </DokuluSahne>
       </Suspense>
       <Kontrol kontrolRef={kontrolRef} />
-      <OynaSahne tur="zeytinyagi" key={yeniden} no={d.no} delik={d} kontrol={kontrolRef} bildir={bildir} yeniden={yeniden} engel={engelRef} topaDon={topaDon} />
+      <OynaSahne tur="zeytinyagi" key={`${no}-${yeniden}`} no={d.no} delik={d} kontrol={kontrolRef} bildir={bildir} yeniden={yeniden} engel={engelRef} topaDon={topaDon} />
     </Canvas>
   );
 }
@@ -602,18 +627,29 @@ export default function ZeytinyagiTuru() {
   const [topaDon, setTopaDon] = useState(0);
   const [bilgi, setBilgi] = useState<OyunBilgisi | null>(null);
   const kontrolRef = useRef<OrbitControls | null>(null);
+  const [no, setNo] = useState(ilkDelik);
+  const { d, yer } = DELIKLER.find((o) => o.d.no === no)!;
+  const sec = (yeniNo: number) => {
+    const adres = new URL(window.location.href);
+    if (yeniNo === 1) adres.searchParams.delete('delik');
+    else adres.searchParams.set('delik', String(yeniNo));
+    window.history.replaceState(null, '', adres);
+    setBilgi(null);
+    setTopaDon(0);
+    setNo(yeniNo);
+  };
   const temiz = new URLSearchParams(window.location.search).has('temiz'); // ekran görüntüsü için düğmesiz (&temiz)
   const anaEkran = () => {
     window.location.href = import.meta.env.BASE_URL;
   };
   return (
     <div className="fo-sayfa">
-      <ZeytinyagiSahnesi yeniden={yeniden} bildir={setBilgi} kontrolRef={kontrolRef} topaDon={topaDon} />
+      <ZeytinyagiSahnesi no={no} yeniden={yeniden} bildir={setBilgi} kontrolRef={kontrolRef} topaDon={topaDon} />
       <div className="fo-ust-kutu">
         <header className="fo-ust">
           <span className="fo-rozet">{m('zeytinyagi.rozet')}</span>
           <strong>
-            {m('zeytinyagi.yer')} · {m('zeytinyagi.delik')}
+            {no === 1 ? m('zeytinyagi.yer') : m('oyna.delik', d.no)} · {m(yer)}
           </strong>
           {bilgi && <small>{m('fener.oyna.durum', bilgi.vurus, bilgi.par, m(ZORLUK[bilgi.zorluk]))}</small>}
           {bilgi?.guc != null ? (
@@ -631,12 +667,19 @@ export default function ZeytinyagiTuru() {
         </header>
       </div>
       {!temiz && (
-        <nav className="fo-alt">
+        <nav className="fo-alt im-alt">
+          <select className="im-secici" value={no} aria-label={m('imperial.delikSec')} onChange={(e) => sec(Number(e.target.value))}>
+            {DELIKLER.map((o) => (
+              <option key={o.d.no} value={o.d.no}>
+                {m('oyna.delik', o.d.no)}
+              </option>
+            ))}
+          </select>
           <button onClick={() => setYeniden((n) => n + 1)}>{m('oyna.yeniden')}</button>
           <button className="fo-topa-don" onClick={() => setTopaDon((n) => n + 1)} aria-label={m('oyna.topaDon')} title={m('oyna.topaDon')}>
             <Simge ad="topaDon" boy={20} kalinlik={1.8} />
           </button>
-          <button className="secili" onClick={anaEkran}>
+          <button onClick={anaEkran}>
             {m('zeytinyagi.anaEkran')}
           </button>
         </nav>

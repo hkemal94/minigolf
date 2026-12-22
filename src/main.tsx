@@ -29,7 +29,7 @@ const FenerOnizleme = lazy(() => import('./fener/FenerOnizleme'));
 // ?merkezOnizleme=1 Merkez turu Adım 0: meydanın 3B önizlemesi (öneri, 9 Aralık 2026; delik yok, ana ekranda tur kartı yok, ayrı yüklenir).
 const merkezOnizleme = adres.has('merkezOnizleme');
 const MerkezOnizleme = lazy(() => import('./merkez/MerkezOnizleme'));
-// ?tur=zeytinyagi Zeytinyağı fabrikası TASLAK turu: tek deneme deliği (Kemal, 13 Aralık 2026 soru turu; ana ekranda kartı yok, ayrı yüklenir).
+// ?tur=zeytinyagi Zeytinyağı fabrikası TASLAK turu: deneme delikleri 1, 3, 6, 10; &delik=N (Kemal, 13 Aralık 2026 soru turu; ana ekranda kartı yok, ayrı yüklenir).
 const zeytinyagi = adres.get('tur') === 'zeytinyagi';
 const ZeytinyagiTuru = lazy(() => import('./zeytinyagi/ZeytinyagiTuru'));
 // ?imperialOnizleme=1 The Imperial Kemsköy TASLAK turu: tek deneme deliği, 17 (Kemal, 22 Aralık 2026; ana ekranda kartı yok, ayrı yüklenir).
