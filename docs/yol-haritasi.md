@@ -1,12 +1,22 @@
 # Minigolf · Yol haritası
 
-**Kısaca:** Stadyum turu oynanıyor, Fener turu taslak; Zeytinyağı ve Imperial turlarının planı hazır.  
-**Sırada:** Stadyum'un görünümü biraz düzeltilecek, sonra Imperial turunun ilk deneme deliği yapılacak.
+**Kısaca:** Stadyum turu oynanıyor, Fener turu taslak; Imperial turunun iki deneme deliği (14 ve 17), Zeytinyağı turunun planı hazır.  
+**Sırada:** Imperial 14 (lobby bar) telefonda denenecek; beğenilirse öbür iki iç delik (restoran, bankoların önü) aynı tarzda yapılacak.
 
 > **TASLAK · Kemal onaylamadı.** Sıra tasarım belgesindeki kararlardan
 > (`docs/tasarim-belgesi.md`). Tarih ve süre yazılmadı (veri yok). Her adım küçük, tek PR'la gelir;
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
+
+## The Imperial Kemsköy: deneme deliği 14, lobby bar (22 Aralık 2026; öneri, `ajans/imperial-14`)
+
+Kemal 17 için "Çok güzel görünüyor" dedi; sıradaki delik 14. **Oyunda:** **`?imperialOnizleme=1&delik=14`** ile ya da önizlemedeki "Delik 14"
+düğmesiyle açılan taslak; `?imperialOnizleme=1` yine 17'yi açar, ana ekranda kartı yok, öbür turlar aynı. Çatısız maket gibi yukarıdan: ahşap
+pist üç alçak paravanın arasından bar tezgâhına gelir, tezgâhın yüzünden sekip kuleye döner. Kroki ve oyun yan yana
+`docs/galeri/imperial/kroki-ve-oyun-14.jpg`; bölüm kartı `docs/bolumler.json` (taslak). Belge 3.7. Ölçü, par (3), zorluk, renk DENEME.
+**Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844) açılış, vuruş, deliğe giriş, topun paravan arkasında ve barın dibinde
+görünmesi; 360 × 640 çerçeve içinde iki delik arasında geçiş; fizik hesabı (belge 3.7). **Denenmedi:** gerçek telefonda, parmakla; KKM'nin kendi
+çerçevesinde; kare hızı. **Kemal'den:** telefonda bakmak.
 
 ## Hukuki metinlerdeki iç notlar kalktı (22 Aralık 2026; öneri, `ajans/hukuki-ic-notlar`)
 

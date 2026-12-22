@@ -11,7 +11,7 @@
 //    docs/bolumler.json'u baştan yazar. Biçim KKM'yle sabit; değiştirilmez.
 // 3. Telefon boyutunda (390 × 844) her deliği oyunun deneme kancalarıyla açar ve başlangıç görüntüsünü alır:
 //    Stadyum ?oyna=1&bot=1&delik=N, Fener ?fenerOnizleme=1&oyna=N&bot=1&temiz, Zeytinyağı fabrikası (TASLAK tur, tek deneme deliği;
-//    14 Aralık 2026) ?tur=zeytinyagi&bot=1&temiz, The Imperial Kemsköy (TASLAK, 17) ?imperialOnizleme=1&bot=1&temiz. Görüntü her zaman aynı yola yazılır
+//    14 Aralık 2026) ?tur=zeytinyagi&bot=1&temiz, The Imperial Kemsköy (TASLAK, 14 ve 17) ?imperialOnizleme=1&delik=N&bot=1&temiz. Görüntü her zaman aynı yola yazılır
 //    (docs/bolumler/<tur>-<NN>.jpg); yol değişmediği için KKM'deki kart kendiliğinden yenilenir. JPEG, en çok ~120 KB.
 //
 // Oyunun içine müdahale etmez. Playwright depoya bağımlılık olarak eklenmedi (öbür deneme botları gibi): yerelde ya da
@@ -123,21 +123,23 @@ try {
       goruntuTarihi: eskiTarih('zeytinyagi', ZEYTIN_DELIGI.no),
     },
   ];
-  // The Imperial Kemsköy: TASLAK tur, yalnız ?imperialOnizleme=1 ile açılır (oyuncuya kapalı). Tek deneme deliği, 17 (Kemal, 22 Aralık 2026);
+  // The Imperial Kemsköy: TASLAK tur, yalnız ?imperialOnizleme=1 ile açılır (oyuncuya kapalı). Deneme delikleri 14 ve 17 (Kemal, 22 Aralık 2026);
   // ölçü, par, zorluk DENEME (src/imperial/plan.ts). Tur ve delik adı yok.
+  const { IMPERIAL_14 } = await sunucu.ssrLoadModule('/src/imperial/delik14.ts');
   const imperial = [
-    {
-      no: IMPERIAL_17.no,
-      yer: tr['imperial.yer'] ?? '',
-      par: IMPERIAL_17.par,
-      zorluk: zorlukDegeri(IMPERIAL_17.zorluk),
-      durum: 'taslak',
-      deneme: true,
-      kroki: kroki('docs/galeri/imperial/delik-17.svg'),
-      oyunda: `${KLASOR}/imperial-17.jpg`,
-      goruntuTarihi: eskiTarih('imperial', IMPERIAL_17.no),
-    },
-  ];
+    { d: IMPERIAL_14, yer: 'imperial.yer14' },
+    { d: IMPERIAL_17, yer: 'imperial.yer' },
+  ].map(({ d, yer }) => ({
+    no: d.no,
+    yer: tr[yer] ?? '',
+    par: d.par,
+    zorluk: zorlukDegeri(d.zorluk),
+    durum: 'taslak',
+    deneme: true,
+    kroki: kroki(`docs/galeri/imperial/delik-${iki(d.no)}.svg`),
+    oyunda: `${KLASOR}/imperial-${iki(d.no)}.jpg`,
+    goruntuTarihi: eskiTarih('imperial', d.no),
+  }));
   const veri = {
     surum: 1,
     guncellendi: bugun(),
@@ -174,7 +176,7 @@ try {
       ...stadyum.filter((d) => d.durum === 'oyunda').map((d) => ({ tur: 'stadyum', d, url: `${adres}?oyna=1&bot=1&delik=${d.no}` })),
       ...fener.filter((d) => d.oyunda).map((d) => ({ tur: 'fener', d, url: `${adres}?fenerOnizleme=1&oyna=${d.no}&bot=1&temiz&olc` })),
       ...zeytinyagi.map((d) => ({ tur: 'zeytinyagi', d, url: `${adres}?tur=zeytinyagi&bot=1&temiz` })),
-      ...imperial.map((d) => ({ tur: 'imperial', d, url: `${adres}?imperialOnizleme=1&bot=1&temiz` })),
+      ...imperial.map((d) => ({ tur: 'imperial', d, url: `${adres}?imperialOnizleme=1&delik=${d.no}&bot=1&temiz` })),
     ].filter((i) => secildiMi(i.tur, i.d.no));
 
     const hatalar = [];

@@ -7,17 +7,19 @@ import { renk } from '../sahne/renkler';
 import { GunGogu, GunIsigi, birlestir } from '../sahne/GunIsigi';
 import { HARPUSTA } from '../sahne/tarz';
 import { GORUNUS } from '../oyun/ayarlar';
-import { DENEME as OLCU } from '../maket/olculer';
 import { dokuluMalzeme, dunyaYerlesimi } from '../oyun/dokular';
 import { Simge } from '../marka/Simge';
 import { OynaSahne, type OyunBilgisi } from '../fener/Oyna';
 import { DokuluSahne, Kontrol, Parcalar, golgeli, kutuGeo, levha, useDokular } from '../zeytinyagi/ZeytinyagiTuru';
 import { ASANSOR, AVLU, BANKLAR, BOLGELER, CESME, DELIK, IC_DERINLIK, KAPI, KENAR, OTEL, PALMIYE, PIST, RENK, SACAK, SAKSI, SAKSILAR, SERVILER, TARHLAR, YOLLAR } from './plan';
 import { IMPERIAL_17 } from './delik';
+import { IMPERIAL_14 } from './delik14';
+import { Bayrak, LobiBar, Pist14 } from './LobiBar';
 import '../oyun/oyun.css';
 import '../fener/fener.css';
 
-// ?imperialOnizleme=1 · THE IMPERIAL KEMSKÖY · TASLAK TUR, tek deneme deliği: 17 (Kemal, 22 Aralık 2026). Oyuncuya kapalı: ana ekranda kartı
+// ?imperialOnizleme=1 · THE IMPERIAL KEMSKÖY · TASLAK TUR, iki deneme deliği (Kemal, 22 Aralık 2026): 17 (açılışta) ve
+// 14 (&delik=14; lobby bar, LobiBar.tsx). Alttaki düğmelerle birinden öbürüne geçilir; adres de değişir (KKM bu adresi çerçevede açar). Oyuncuya kapalı: ana ekranda kartı
 // yok, yalnız bu adresle açılır (Fener ve Merkez önizlemesi gibi); kayıt, yıldız, pul yok. Oynanış Fener'in taslak delik sahnesi; görünüş
 // Zeytinyağı deneme deliğinin tarzında (gün ışığı, mat yüzey, kiremit kenar). Otelin biçimi plandan ve 3B modelden (plan.ts). Biçimler kodla
 // çizilir; dokular öbür turlarınki (yeni doku, model, ses yok). Görünüşteki her şey DENEME.
@@ -54,20 +56,7 @@ function Pist() {
   return (
     <group>
       <Parcalar parcalar={parcalar} />
-      <group position={[DELIK[0], 0, DELIK[1]]}>
-        <mesh rotation-x={-Math.PI / 2} position={[0, 0.004, 0]}>
-          <circleGeometry args={[0.054, 24]} />
-          <meshBasicMaterial color={RENK.delik} />
-        </mesh>
-        <mesh position={[0, OLCU.bayrakBoy / 2, 0]}>
-          <cylinderGeometry args={[0.006, 0.006, OLCU.bayrakBoy, 6]} />
-          <meshStandardMaterial color={renk.krem} />
-        </mesh>
-        <mesh position={[0.11, OLCU.bayrakBoy - 0.07, 0]}>
-          <planeGeometry args={[0.22, 0.14]} />
-          <meshStandardMaterial color={renk.kiremit} side={DoubleSide} />
-        </mesh>
-      </group>
+      <Bayrak x={DELIK[0]} z={DELIK[1]} />
     </group>
   );
 }
@@ -274,7 +263,13 @@ function Otel() {
   );
 }
 
-const ISIK_HEDEF = [5.5, 0, 5.5] as const;
+// Önizlemedeki delikler: fizik, sahne, yer yazısı ve gölge kutusu.
+type Onizleme = { d: typeof IMPERIAL_17 | typeof IMPERIAL_14; yer: MetinAnahtari; isik: { hedef: readonly [number, number, number]; kutu: number; uzaklik: number; yakin: number; uzak: number } };
+const DELIKLER: Onizleme[] = [
+  { d: IMPERIAL_14, yer: 'imperial.yer14', isik: { hedef: [0, 0, -10], kutu: 14, uzaklik: 28, yakin: 4, uzak: 54 } },
+  { d: IMPERIAL_17, yer: 'imperial.yer', isik: { hedef: [5.5, 0, 5.5], kutu: 13, uzaklik: 26, yakin: 4, uzak: 50 } },
+];
+const ilkDelik = () => (new URLSearchParams(window.location.search).get('delik') === '14' ? 14 : 17);
 
 export default function ImperialTuru() {
   const [yeniden, setYeniden] = useState(0);
@@ -283,30 +278,41 @@ export default function ImperialTuru() {
   const kontrolRef = useRef<OrbitControls | null>(null);
   const engelRef = useRef<Group>(null);
   const temiz = new URLSearchParams(window.location.search).has('temiz'); // ekran görüntüsü için düğmesiz (&temiz)
-  const d = IMPERIAL_17;
+  const [no, setNo] = useState(ilkDelik);
+  const { d, yer, isik } = DELIKLER.find((o) => o.d.no === no)!;
+  const sec = (yeniNo: number) => {
+    if (yeniNo === no) return;
+    const adres = new URL(window.location.href);
+    if (yeniNo === 17) adres.searchParams.delete('delik');
+    else adres.searchParams.set('delik', String(yeniNo));
+    window.history.replaceState(null, '', adres);
+    setBilgi(null);
+    setTopaDon(0);
+    setNo(yeniNo);
+  };
   return (
     <div className="fo-sayfa">
       <Canvas shadows dpr={[1, 2]} camera={{ fov: 40, near: 0.1, far: 800, position: d.kamera }} gl={{ preserveDrawingBuffer: true, antialias: true }}>
         <color attach="background" args={[renk.krem]} />
         <fog attach="fog" args={[renk.krem, 45, 140]} />
         <GunGogu />
-        <GunIsigi hedef={ISIK_HEDEF} kutu={13} uzaklik={26} yakin={4} uzak={50} />
+        <GunIsigi {...isik} />
         <Suspense fallback={null}>
           <DokuluSahne>
             <group ref={engelRef}>
-              <Otel />
+              {no === 14 ? <LobiBar /> : <Otel />}
             </group>
-            <Pist />
+            {no === 14 ? <Pist14 /> : <Pist />}
           </DokuluSahne>
         </Suspense>
         <Kontrol kontrolRef={kontrolRef} />
-        <OynaSahne key={yeniden} no={d.no} delik={d} kontrol={kontrolRef} bildir={setBilgi} yeniden={yeniden} engel={engelRef} topaDon={topaDon} />
+        <OynaSahne key={`${no}-${yeniden}`} no={d.no} delik={d} kontrol={kontrolRef} bildir={setBilgi} yeniden={yeniden} engel={engelRef} topaDon={topaDon} />
       </Canvas>
       <div className="fo-ust-kutu">
         <header className="fo-ust">
           <span className="fo-rozet">{m('imperial.rozet')}</span>
           <strong>
-            {m('oyna.delik', d.no)} · {m('imperial.yer')}
+            {m('oyna.delik', d.no)} · {m(yer)}
           </strong>
           {bilgi && <small>{m('fener.oyna.durum', bilgi.vurus, bilgi.par, m(ZORLUK[bilgi.zorluk]))}</small>}
           {bilgi?.guc != null ? (
@@ -325,11 +331,16 @@ export default function ImperialTuru() {
       </div>
       {!temiz && (
         <nav className="fo-alt">
+          {DELIKLER.map((o) => (
+            <button key={o.d.no} className={o.d.no === no ? 'secili' : ''} aria-pressed={o.d.no === no} onClick={() => sec(o.d.no)}>
+              {m('oyna.delik', o.d.no)}
+            </button>
+          ))}
           <button onClick={() => setYeniden((n) => n + 1)}>{m('oyna.yeniden')}</button>
           <button className="fo-topa-don" onClick={() => setTopaDon((n) => n + 1)} aria-label={m('oyna.topaDon')} title={m('oyna.topaDon')}>
             <Simge ad="topaDon" boy={20} kalinlik={1.8} />
           </button>
-          <button className="secili" onClick={() => (window.location.href = import.meta.env.BASE_URL)}>
+          <button onClick={() => (window.location.href = import.meta.env.BASE_URL)}>
             {m('zeytinyagi.anaEkran')}
           </button>
         </nav>
