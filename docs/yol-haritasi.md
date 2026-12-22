@@ -5,6 +5,16 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Zeytinyağı ve Imperial turlarının planı (22 Aralık 2026; öneri, `ajans/zeytin-imperial-kararlari`)
+
+Oyunda değişen yok; yalnız belge. İki turun 18'er deliklik listesi tasarım belgesine girdi (Zeytinyağı 3.6, Imperial 3.7), Kemal'in 22 Aralık
+kararlarıyla: Zeytinyağı'nda üç iç delik, ek olarak sergi standı gibi küçük delikler, yağ depoları, yükleme yeri, kamyonet, 17'de kasa arabası,
+18'de dönen ezme taşı; Imperial'de ilk deneme 17, üç iç delik, avluda çeşme ve demir kapı. 7. bölümde bu sorular kapandı.
+
+**Sıradaki:** (1) Stadyum'un küçük tarz düzeltmesi (koyu direkler, kenar uçları, model renkleri); (2) Imperial 17 deneme deliği, oyuncuya
+kapalı; (3) Zeytinyağı 3, 6 ve 10 (öneri).
+**Kemal'den:** listelere bakmak. Tur ve delik adları, ek stant deliklerinin sayısı açık; acelesi yok.
+
 ## Toplu küçük işler: çıkış listesi güncel, iki karar, Stadyum tarz denetimi (22 Aralık 2026; öneri, `ajans/toplu-22-aralik`)
 
 Oyunda değişen yok; yalnız belge ve liste.
@@ -21,7 +31,7 @@ Oyunda değişen yok; yalnız belge ve liste.
 
 ## Kemal'in 16 Aralık kararları: Stadyum'da yumuşak görünüm kalıcı, dördüncü tur Imperial (16 Aralık 2026; öneri, `ajans/kemal-16-aralik-kararlari`)
 
-**Sıradaki:** **Imperial turunun planı** (Oyun Tasarımcısı): The Imperial Kemskoy deposundaki otel planından ve künyeden; tur ve delik adları
+**Sıradaki (22 Aralık: plan hazır, belge 3.7):** **Imperial turunun planı** (Oyun Tasarımcısı): The Imperial Kemskoy deposundaki otel planından ve künyeden; tur ve delik adları
 [Kemal], sayılar veri yok. Merkez'in 9 Aralık soruları geçersiz (Merkez dördüncü tur seçilmedi).
 
 1. **Stadyum'da yumuşak görünüm her açılışta.** **Önce:** yumuşak gölge kenarı ve eğik bakışta net doku yalnız `?gorunum=yeni` adresiyle.

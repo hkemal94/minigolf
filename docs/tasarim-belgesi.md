@@ -38,6 +38,13 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **22 Aralık (Kemal; öneri, `ajans/zeytin-imperial-kararlari`): Zeytinyağı ve Imperial turlarının planı.** *Zeytinyağı (3.6):* "İçeri de
+  girilsin içeride de bu stand gibi konan deliklerden olsun ekstradan": üç iç delik (yıkama; ezme ve sıkma; dolum) ve 18'lik turun dışında,
+  fabrikanın içinde sergi standı gibi küçük ek delikler (sayısı [Kemal]); yağ depoları, yükleme yeri ve kamyonet olur (yalnız oyunda); 17'de
+  kasa arabası, 18'de dönen ezme taşı. *Imperial (3.7):* ilk deneme deliği 17; iç delikler restoran, lobby bar, bankoların önü; avluda çeşme
+  ve demir kapı (yalnız oyunda). *Stadyum:* geride kalan koyu direkler, keskin kenar uçları ve model renkleri Fener'in tarzına gelir; zemin,
+  çim ve delik düzeni değişmez (ayrı iş, `docs/plan/stadyum-tarz-denetimi-22-12.md`). Bu adımda kodda değişen yok.
+
 - **22 Aralık (Kemal; öneri, `ajans/toplu-22-aralik`): iki karar.** (1) **Taraftar birahanesi sonraki bir tur** olur; dördüncü turun yerine
   geçmez, dördüncü tur The Imperial Kemskoy kalır. (2) **Google Play'e çıkış sırası: DK Lite → Cards Club → Minigolf** (Kemal yeniden
   onayladı). Kodda değişen yok.
@@ -1106,6 +1113,92 @@ yazar (yer, ad değil).
   **Değişmeyen:** pist, kenar, zemin bölgeleri, engeller, delik, fizik, par, kamera. **Akıcılık:** aynı malzemeli parçalar tek çizimde
   birleşti, ağaçlar tek biçimin kopyası; bir karede çizim sayısı 387'den 44'e indi (tarayıcıda sayıldı). Künyede binanın biçimi yok:
   bina, kapı, eşya yalnız görünüş, kanon değil; tabela, yazı, logo yok. Değerler DENEME.
+
+- **18 delik listesi (22 Aralık 2026; öneri, `ajans/zeytin-imperial-kararlari`):** Kemal deneme deliğinin görünüşünü beğendi, tur bu tarzda
+  sürer. Tur avludan başlar, zeytinlikten ve yağ depolarının yanından fabrikanın önüne, yükleme yerine geçer, içeride üç delik oynanır, aynı
+  avluda biter. Tur ve delik adları [Kemal]; aşağıdaki "yer" ad değildir. Sıra, engel, zemin ve zorluk **öneri**.
+
+  **Kemal'in kararları (22 Aralık):**
+  1. **İçeri girilir:** "İçeri de girilsin içeride de bu stand gibi konan deliklerden olsun ekstradan." Üç iç delik 18'in içinde: yıkama (14),
+     ezme ve sıkma (15), dolum (16); çatısız maket gibi yukarıdan bakılır.
+  2. **Ek olarak sergi standı gibi duran küçük delikler:** fabrikanın içinde, 18'lik turun dışında (aşağıda "Ek stant delikleri").
+  3. **Yağ depoları, yükleme yeri, kamyonet olur** (8, 11, 12, 13); yalnız oyunda, künyeye girmez.
+  4. **Hareketliler:** 17'de kasa arabası, 18'de dönen ezme taşı.
+
+| No | Fabrikanın neresi | Ana engel | Zemin | Zorluk | Dayanak |
+|---|---|---|---|---|---|
+| 1 | Avlu (**oyunda**) | Değirmen taşı, küp ve kesme taş yolu sırayla daraltır. | çim, taş, tahta | orta | Oyunda; fabrika künyede, avlu ve eşya öneri |
+| 2 | Avlu: kemerli ara duvar | Top kemerin altından düz geçirilir. | taş | kolay | Kemer 1. delikte var; öneri |
+| 3 | Avlu: eski ezme taşının çevresi | Pist duran taşın çevresini döner; top dış kenardan sektirilir. | taş, çim | orta | Ezme taşı 1. delikte var; öneri |
+| 4 | Avlu: sol duvarın dibi | Yağ tenekeleri düz yolu kapatır; top duvardan sektirilip arkalarına geçirilir. | taş | zor | Tenekeler 1. delikte var; öneri |
+| 5 | Avlunun ön girişi (nefes) | İki taş babanın arasından düz çıkılır. | taş | kolay | Giriş ve taş babalar 1. delikte var; öneri |
+| 6 | Zeytinlik: ağaç sıralarının arası | Zeytin gövdeleri sırayla solda ve sağda durur. | toprak | orta | Künye (Çiftlik'te zeytinlikler); ağaç düzeni öneri |
+| 7 | Zeytinlik: taş set | Top taş setten alt düzlüğe iner; fazla güç deliği geçirir. | toprak, kenarda uzun çim | zor | Zeytinlik künyede; set öneri |
+| 8 | Binanın yanı: iki büyük yağ deposu | Top yuvarlak deponun yüzünden sektirilip ikisinin arasına sokulur. | taş | orta | 3B model; Kemal, 22 Aralık (yalnız oyunda) |
+| 9 | Binanın köşesi, öne dönen yol (nefes) | Engel yok; tek, geniş bir dönüş. | toprak | kolay | Öneri |
+| 10 | Fabrikanın önü: hasat alanı | Zeytin kasası yığınları iki dar geçit bırakır. | taş | orta | Künye (hasat şenliği kooperatifin önünde); kasalar 1. delikte var, dizilişi öneri |
+| 11 | Fabrikanın önü: kamyonetin yanı | Top duran kamyonetin altından, tekerleklerin arasından geçirilir. | taş | orta | 3B model; Kemal, 22 Aralık (yalnız oyunda) |
+| 12 | Yükleme yeri: yukarı çıkış | Eğik tahtadan yukarı çıkılır; az güçte top geri iner. | tahta, taş | zor | Yükleme yeri 3B modelde; yükleme yeri Kemal, 22 Aralık (yalnız oyunda); eğik tahta öneri |
+| 13 | Yükleme yerinin üstü (nefes) | Engel yok; duvar boyunca uzun, düz vuruş. | taş | kolay | 3B model; Kemal, 22 Aralık (yalnız oyunda) |
+| 14 | **İç: zeytinin yıkandığı yer** | Dar köprüden geçilir; suya düşen top bir ceza vuruşu alır. | taş, tahta, su | orta | Kemal, 22 Aralık (iç delik); eşya öneri |
+| 15 | **İç: ezme ve sıkma salonu** | Makinelerin arasında iki yol: biri kısa ve dar, öbürü uzun ve geniş. | taş | zor | Kemal, 22 Aralık (iç delik); eşya öneri |
+| 16 | **İç: dolum yeri** (nefes) | Yağın tenekeye konduğu masanın altından düz geçilir. | taş | kolay | Kemal, 22 Aralık (iç delik); eşya öneri |
+| 17 | Avlu: binanın yeşil kapısının önü | Kasa yüklü küçük araba yavaşça gidip gelir; boş an beklenir. | taş, çim | orta | Kapı ve kasalar 1. delikte var; araba Kemal, 22 Aralık |
+| 18 | Avlu: ezme taşı (final) | 3. delikteki taş bu kez yavaşça döner; top o geçerken bekletilir. | taş, çim | zor (en zor) | Ezme taşı 1. delikte var; dönmesi Kemal, 22 Aralık |
+
+  "1. delikte var": oyundaki deneme deliğinde duran eşya. "3B model": ajansın fabrika modeli; künye değildir. Hedef vuruş 3.3'teki gibi
+  (kolay 2, orta 3, zor 4; DENEME). Dinlenme delikleri 5, 9, 13, 16. Hareketliler önce sabit hâliyle denenir. Aynı avludaki 1, 2, 3, 4,
+  17 ve 18'de yalnız oynanan deliğin pisti görünür (öneri).
+
+  **Ek stant delikleri (plan, öneri):**
+  - *Ne:* fabrikanın içinde, sergi standı gibi yerden yükseltilmiş, dört yanı kenarlı, tek ekranlık küçük pistler. Her biri tek fikir taşır;
+    konusu yanında durduğu makine ya da eşya (yıkama teknesi, ezme taşı, yağ tenekesi gibi).
+  - *Turu bozmaz:* 18'lik turun sayısına, vuruş toplamına, yıldızına ve puluna girmez. İçerideki 14, 15 ve 16 oynanırken arkada stant
+    olarak görünür, pisti kesmez.
+  - *Nasıl oynanır:* ayrı bir "ek delik" bölümünden, istenince; zorunlu değil. Ne zaman açılacağı (baştan mı, tur bitince mi) ve
+    karşılığı olup olmayacağı planla birlikte Kemal'e gelir.
+  - *Kaç tane:* **karar yok** [Kemal]. Öneri: her iç mekânda bir stantla başlamak, biri beğenilince çoğaltmak.
+  - *Sıra:* önce üç iç delik; stantlar onların mekânını kullanır.
+
+  **İlk yapılacaklar (öneri):** 3 (avlu, ezme taşı), 6 (zeytinlik), 10 (fabrikanın önü). Her delikten önce kroki, sonra yan yana karşılaştırma.
+
+### 3.7 Dördüncü tur: The Imperial Kemskoy (plan, taslak; 22 Aralık 2026, öneri, `ajans/zeytin-imperial-kararlari`)
+
+Kemal'in 16 Aralık kararı dördüncü turdu; 22 Aralık'ta planın üç sorusu cevaplandı. Tur otelin girişinden başlar, denize bakan öne geçer,
+Sahil Merdiveni'nden kum cebine ve tahta iskeleye iner, yukarı döner, içeride üç delik oynanır, avluda biter. Tur ve delik adları [Kemal];
+"yer" ad değildir. Sıra, engel ve zorluk **öneri**; zemin malzemesi künyede yazmaz.
+
+**Kemal'in kararları (22 Aralık):**
+1. **İlk deneme deliği 17:** avlu, cam asansörün yanı.
+2. **Üç iç delik:** restoran (13), lobby bar (14), bankoların önü (15); çatısı olmayan maket gibi yukarıdan (16 Aralık kararı).
+3. **Avluda çeşme (16) ve demir kapı (18) olur;** ikisi de yalnız oyunda, künyeye girmez.
+
+| No | Otelin neresi | Ana engel | Zemin | Zorluk | Dayanak |
+|---|---|---|---|---|---|
+| 1 | Dış: otelin girişinin önü | Engel yok; oyuncu taşın hızını öğrenir. | taş | kolay | Giriş katı planı (giriş, sağ kolun ucunda); taş zemin öneri |
+| 2 | Dış: Otel Yolu'nun otele vardığı yer | Kıvrımın içindeki taş baba düz vuruşu keser. | taş | orta | Künye (Otel Yolu otele çıkar); taş baba ve zemin öneri |
+| 3 | Dış: sağ kolun uzun duvarının yanı | Top taş duvardan sektirilerek köşenin ardına geçirilir. | çim | orta | Giriş katı planı, künye (kesme taş); çim 3B modelde |
+| 4 | Dış: sağ kulenin dibi | Yuvarlak kule deliği saklar; top kulenin duvarından doğru açıyla sekmeli. | taş, kenarda çim | zor | Künye ve plan (köşe kuleleri); zemin öneri |
+| 5 | Dış: denize bakan ön teras (nefes) | Engel yok; kısa ve düz. | taş | kolay | 3B modelde teras var; künyede yazmıyor |
+| 6 | Dış: ön cephedeki sütunlu, üstü kapalı bölüm | Top sütunların arasından geçirilir. | taş | orta | Plan ("revak"); sütunlar 3B modelde |
+| 7 | Dış: Sahil Merdiveni'nin üst kolu | Top basamaklardan iner; fazla güç topu kenardan düşürür. | taş | orta | Künye (Sahil Merdiveni, taş) |
+| 8 | Dış: merdivenin dönüşü ve alt kolu | Top sahanlıkta durdurulup dönülür, sonra yeniden basamaktan indirilir. | taş | zor | Künye; tek dönüş Kemal'in 25 Kasım sözü (harita) |
+| 9 | Dış: otelin kum cebi | Şezlongların arasından geçilir; kum topu çok yavaşlatır. | kum | orta | Künye (kum cebi); şezlonglar 3B modelde |
+| 10 | Dış: tahta iskele | Pist dar, iki yanı deniz; hızlı top suya düşer. | ahşap, deniz | zor | Künye (tahta iskele) |
+| 11 | Dış: kayalık yamacın dibi (nefes) | Tek bir kaya var, yanından düz geçilir. | taş, kenarda kum | kolay | Künye (kayalık yamaç); kayanın yeri öneri |
+| 12 | Dış: personel ve ürün girişinin önü (sol kolun ucu) | Kapının önündeki kasalar iki dar geçit bırakır. | taş | orta | Plan (personel ve ürün girişi); kasalar ve zemin öneri |
+| 13 | **İç: restoran** (sol kule dahil) | Masa ayaklarının arasından geçilir, top kulenin yuvarlak duvarından döner. | ahşap | zor | Künye ve plan (restoran sol kulede); masalar ve ahşap öneri |
+| 14 | **İç: lobby barın oturma alanı** (sağ kule dahil) | Paravanlar topu bir sağa bir sola yönlendirir. | ahşap | orta | Plan (paravanlı oturma alanı); ahşap öneri |
+| 15 | **İç: bankoların önü** (nefes) | Engel yok; banko boyunca uzun, düz vuruş. | taş | kolay | Plan (Reception, Concierge, Bell team yan yana); taş öneri |
+| 16 | Dış: iç avlunun ortası | Yuvarlak havuzlu çeşme yolu keser; suya düşen top ceza alır. | taş yol, çim, su | zor | Avlu künyede; çeşme Kemal, 22 Aralık (yalnız oyunda) |
+| 17 | Dış: avlunun asansör tarafı | Top cam asansörün yüzünden sektirilip köşeye sokulur. | taş yol, çim | orta | Plan (avluya bakan 2 cam asansör); yol ve çim 3B modelde |
+| 18 | Dış: avlunun açık ucu, girişin yanı (final) | Demir kapının iki kanadı sırayla açılıp kapanır; doğru an beklenir. | taş | zor (en zor) | Avlunun açık ucu planda; demir kapı Kemal, 22 Aralık (yalnız oyunda); hareketi öneri |
+
+"Plan": otelin giriş katı planı (Kemal'in 4 Kasım çizimi, taslak). "3B modelde": otelin ajanstaki modeli; künye değildir. Avlunun üstü açık,
+dış sayılır. Hedef vuruş 3.3'teki gibi (DENEME). Dinlenme delikleri 5, 11, 15. Hareketli engel yalnız 18'de; önce sabit denenir. Mutfak,
+ofisler, soyunma odaları ve oda katları bu turda yok.
+
+**Sıra (öneri):** 17 beğenilirse 14 (içerinin maket görünüşü), sonra kalanlar. Zemin yüzey tablosu gibi (3.2; taş hızlı).
 
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
@@ -2661,8 +2754,9 @@ Kemal'in kararını bekleyenler.
   (Imperial 1; Merkez dördüncü tur olarak seçilmedi). Merkez'in ve Liman'ın sırası açık [Kemal].
 - **Dördüncü tur: The Imperial Kemskoy** (Kemal, 16 Aralık; Kararların geçmişi). Kararlar: Imperial 1, belki sonra 2. ve 3. Imperial turu;
   taraftar birahanesi sonraki bir tur (Kemal, 22 Aralık); zemin yüzey tablosu gibi (3.2; taş hızlı); iç mekân 2–3 delik, üstten açık maket (çatı ve kesit yok).
-  Açık kalanlar (planla birlikte sorulur, Oyun Tasarımcısı): turun ve deliklerin adları [Kemal]; otelin hangi bölümleri (planın kaynağı The
-  Imperial Kemskoy deposu ve künye); iç mekân deliklerinin hangileri ve turda nerede; 2. ve 3. Imperial turunun olup olmayacağı.
+  ~~Otelin hangi bölümleri; iç mekân deliklerinin hangileri ve turda nerede; ilk deneme deliği; avluda çeşme ve demir kapı.~~ **Cevaplandı
+  (Kemal, 22 Aralık; 3.7):** ilk deneme 17; iç delikler restoran, lobby bar, bankoların önü; çeşme ve demir kapı olur (yalnız oyunda).
+  Açık kalanlar: turun ve deliklerin adları [Kemal]; 2. ve 3. Imperial turunun olup olmayacağı.
   ~~Taraftar birahanesinin yeri (dördüncü turun yerine mi, sonraki bir tur mu).~~ Kapandı (Kemal, 22 Aralık): sonraki bir tur. Par, ölçü gibi sayılar: veri yok.
 - ~~**Öbür ayların turu:** Stadyum Ocak, Şubat, Mart 2027'nin (Kemal, 5 Aralık); Nisan 2027 ve sonrası [Kemal].~~ Cevaplandı
   (Kemal, 5 Aralık): Nisan, Mayıs, Haziran 2027 yalnız Fener turu (9. bölüm). Temmuz 2027 ve sonrası [Kemal].
@@ -2780,6 +2874,10 @@ Kemal'in kararını bekleyenler.
      delik biçimiyle ikinci deneme.
   **Cevaplandı (Kemal, 14 Aralık 2026):** 1 (a) kooperatifin fabrikası; 2 (a) duvarlar sağlam ve bakımlı; 3 (b) önce görünüş cilası
   (`ajans/zeytinyagi-cila`, 3.6), Kemal beğenince kalan 17 delik.
+- **Zeytinyağı turunun planından** (22 Aralık; 3.6). ~~İçeri girilsin mi; depolar, yükleme yeri, kamyonet olsun mu; son iki delikte ne hareket
+  etsin.~~ **Cevaplandı (Kemal, 22 Aralık):** üç iç delik ve ek stant delikleri; üçü de olur; 17'de kasa arabası, 18'de dönen ezme taşı.
+  Açık kalanlar: turun ve deliklerin adları [Kemal]; ek stant deliklerinin sayısı, ne zaman açılacağı ve karşılığı [Kemal]
+  (stant planı hazırlanınca sorulur).
 
 ## 8. Ödül: pul koleksiyonu
 
