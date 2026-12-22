@@ -11,7 +11,7 @@
 //    docs/bolumler.json'u baştan yazar. Biçim KKM'yle sabit; değiştirilmez.
 // 3. Telefon boyutunda (390 × 844) her deliği oyunun deneme kancalarıyla açar ve başlangıç görüntüsünü alır:
 //    Stadyum ?oyna=1&bot=1&delik=N, Fener ?fenerOnizleme=1&oyna=N&bot=1&temiz, Zeytinyağı fabrikası (TASLAK tur, tek deneme deliği;
-//    14 Aralık 2026) ?tur=zeytinyagi&bot=1&temiz, The Imperial Kemsköy (TASLAK, 14 ve 17) ?imperialOnizleme=1&delik=N&bot=1&temiz. Görüntü her zaman aynı yola yazılır
+//    14 Aralık 2026) ?tur=zeytinyagi&bot=1&temiz, The Imperial Kemsköy (TASLAK, 13–15 ve 17) ?imperialOnizleme=1&delik=N&bot=1&temiz. Görüntü her zaman aynı yola yazılır
 //    (docs/bolumler/<tur>-<NN>.jpg); yol değişmediği için KKM'deki kart kendiliğinden yenilenir. JPEG, en çok ~120 KB.
 //
 // Oyunun içine müdahale etmez. Playwright depoya bağımlılık olarak eklenmedi (öbür deneme botları gibi): yerelde ya da
@@ -123,11 +123,14 @@ try {
       goruntuTarihi: eskiTarih('zeytinyagi', ZEYTIN_DELIGI.no),
     },
   ];
-  // The Imperial Kemsköy: TASLAK tur, yalnız ?imperialOnizleme=1 ile açılır (oyuncuya kapalı). Deneme delikleri 14 ve 17 (Kemal, 22 Aralık 2026);
+  // The Imperial Kemsköy: TASLAK tur, yalnız ?imperialOnizleme=1 ile açılır (oyuncuya kapalı). Deneme delikleri 13, 14, 15 ve 17 (Kemal, 22 Aralık 2026);
   // ölçü, par, zorluk DENEME (src/imperial/plan.ts). Tur ve delik adı yok.
+  const { IMPERIAL_13, IMPERIAL_15 } = await sunucu.ssrLoadModule('/src/imperial/icDelik.ts');
   const { IMPERIAL_14 } = await sunucu.ssrLoadModule('/src/imperial/delik14.ts');
   const imperial = [
+    { d: IMPERIAL_13, yer: 'imperial.yer13' },
     { d: IMPERIAL_14, yer: 'imperial.yer14' },
+    { d: IMPERIAL_15, yer: 'imperial.yer15' },
     { d: IMPERIAL_17, yer: 'imperial.yer' },
   ].map(({ d, yer }) => ({
     no: d.no,

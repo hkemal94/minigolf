@@ -1,12 +1,22 @@
 # Minigolf · Yol haritası
 
-**Kısaca:** Stadyum turu oynanıyor, Fener turu taslak; Imperial turunun iki deneme deliği (14 ve 17), Zeytinyağı turunun planı hazır.  
-**Sırada:** Imperial 14 (lobby bar) telefonda denenecek; beğenilirse öbür iki iç delik (restoran, bankoların önü) aynı tarzda yapılacak.
+**Kısaca:** Stadyum turu oynanıyor, Fener turu taslak; Imperial turunun dört deneme deliği (13, 14, 15, 17), Zeytinyağı turunun planı hazır.  
+**Sırada:** Imperial'in üç iç deliği (restoran, lobby bar, bankoların önü) telefonda denenecek; sonra otelin dışındaki deliklere geçilecek.
 
 > **TASLAK · Kemal onaylamadı.** Sıra tasarım belgesindeki kararlardan
 > (`docs/tasarim-belgesi.md`). Tarih ve süre yazılmadı (veri yok). Her adım küçük, tek PR'la gelir;
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
+
+## The Imperial Kemsköy: deneme delikleri 13 ve 15 (22 Aralık 2026; öneri, `ajans/imperial-13-15`)
+
+Kemal 14'ün çatısız maket görünüşü için "Çok güzel görünüyor", "Yap" dedi; öbür iki iç delik geldi. **Oyunda:** önizlemede (`?imperialOnizleme=1`)
+altta 13 · 14 · 15 · 17 seçicisi; açılışta yine 17, ana ekranda kartı yok. **13, restoran:** top masaların ayaklarının arasından geçer, sol
+kulenin yuvarlak duvarını izleyerek döner. **15, bankoların önü:** engelsiz, uzun, hızlı taş; iş gücü ayarlamak. Kroki ve oyun yan yana
+`docs/galeri/imperial/kroki-ve-oyun-13.jpg` ve `-15.jpg`; bölüm kartları `docs/bolumler.json` (taslak). Belge 3.7. Ölçü, par, zorluk DENEME.
+**Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844) açılış, vuruş, deliğe giriş; çerçeve içinde dört delik arasında geçiş ve
+300–390 piksel ende düğmelerin tek satırda kalması; fizik hesabı (belge 3.7). **Denenmedi:** gerçek telefonda, parmakla; KKM'nin kendi
+çerçevesinde; kare hızı. **Kemal'den:** telefonda bakmak.
 
 ## The Imperial Kemsköy: deneme deliği 14, lobby bar (22 Aralık 2026; öneri, `ajans/imperial-14`)
 
