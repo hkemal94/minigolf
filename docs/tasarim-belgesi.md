@@ -1162,7 +1162,7 @@ yazar (yer, ad değil).
 
   **İlk yapılacaklar (öneri):** 3 (avlu, ezme taşı), 6 (zeytinlik), 10 (fabrikanın önü). Her delikten önce kroki, sonra yan yana karşılaştırma.
 
-### 3.7 Dördüncü tur: The Imperial Kemskoy (plan, taslak; 22 Aralık 2026, öneri, `ajans/zeytin-imperial-kararlari`)
+### 3.7 Dördüncü tur: The Imperial Kemsköy (plan, taslak; 22 Aralık 2026, öneri, `ajans/zeytin-imperial-kararlari`)
 
 Kemal'in 16 Aralık kararı dördüncü turdu; 22 Aralık'ta planın üç sorusu cevaplandı. Tur otelin girişinden başlar, denize bakan öne geçer,
 Sahil Merdiveni'nden kum cebine ve tahta iskeleye iner, yukarı döner, içeride üç delik oynanır, avluda biter. Tur ve delik adları [Kemal];
