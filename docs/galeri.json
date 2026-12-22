@@ -35,7 +35,7 @@
     },
     {
       "id": "imperial",
-      "baslik": "The Imperial Kemsköy turu (taslak, deneme delikleri 13, 14, 15, 17)"
+      "baslik": "The Imperial Kemsköy turu (taslak, deneme delikleri 1, 2, 3, 13, 14, 15, 17)"
     },
     {
       "id": "eski",
@@ -6060,6 +6060,69 @@
       "durum": "taslak",
       "yol": "docs/ekranlar/zeytinyagi-cila/sonra-arkadan.jpg",
       "not": "Telefon boyu, binanın arkasından: kiremit çatı, sıvalı alın, çevrede sıra sıra zeytinlik."
+    },
+    {
+      "bolum": "imperial",
+      "grup": "The Imperial Kemsköy · deneme deliği 1, otelin girişinin önü (22 Aralık; ?imperialOnizleme=1&delik=1, öneri)",
+      "baslik": "Delik 1 · kroki (kuşbakışı, lejantlı)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/imperial/delik-01.svg",
+      "not": "Oyunun kendi planından çizildi (src/imperial/planDis.ts → scripts/imperial-dis-kroki.mjs). Pist ölçüsü, par (2), zorluk (kolay) DENEME. Otel giriş katı planından ve yayındaki 3B modelden; pist, taş babalar, yolun kıvrımı ve çalılar öneri. Tur ve delik adı yok."
+    },
+    {
+      "bolum": "imperial",
+      "grup": "The Imperial Kemsköy · deneme deliği 1, otelin girişinin önü (22 Aralık; ?imperialOnizleme=1&delik=1, öneri)",
+      "baslik": "Delik 1 · kroki ve oyun yan yana (kuşbakışı ve açılış)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/imperial/kroki-ve-oyun-01.jpg",
+      "not": "Solda kroki, ortada oyun aynı açıdan, sağda oyunun açılışı (telefon boyu 390 × 844, bilgisayarda çekildi). Görünüş, renk, ışık DENEME."
+    },
+    {
+      "bolum": "imperial",
+      "grup": "The Imperial Kemsköy · deneme deliği 2, Otel Yolu’nun son kıvrımı (22 Aralık; ?imperialOnizleme=1&delik=2, öneri)",
+      "baslik": "Delik 2 · kroki (kuşbakışı, lejantlı)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/imperial/delik-02.svg",
+      "not": "Oyunun kendi planından çizildi (src/imperial/planDis.ts → scripts/imperial-dis-kroki.mjs). Pist ölçüsü, par (3), zorluk (orta) DENEME. Otel giriş katı planından ve yayındaki 3B modelden; pist, taş babalar, yolun kıvrımı ve çalılar öneri. Tur ve delik adı yok."
+    },
+    {
+      "bolum": "imperial",
+      "grup": "The Imperial Kemsköy · deneme deliği 2, Otel Yolu’nun son kıvrımı (22 Aralık; ?imperialOnizleme=1&delik=2, öneri)",
+      "baslik": "Delik 2 · kroki ve oyun yan yana (kuşbakışı ve açılış)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/imperial/kroki-ve-oyun-02.jpg",
+      "not": "Solda kroki, ortada oyun aynı açıdan, sağda oyunun açılışı (telefon boyu 390 × 844, bilgisayarda çekildi). Görünüş, renk, ışık DENEME."
+    },
+    {
+      "bolum": "imperial",
+      "grup": "The Imperial Kemsköy · deneme deliği 3, sağ kolun duvarı, köşenin ardı (22 Aralık; ?imperialOnizleme=1&delik=3, öneri)",
+      "baslik": "Delik 3 · kroki (kuşbakışı, lejantlı)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/imperial/delik-03.svg",
+      "not": "Oyunun kendi planından çizildi (src/imperial/planDis.ts → scripts/imperial-dis-kroki.mjs). Pist ölçüsü, par (3), zorluk (orta) DENEME. Otel giriş katı planından ve yayındaki 3B modelden; pist, taş babalar, yolun kıvrımı ve çalılar öneri. Tur ve delik adı yok."
+    },
+    {
+      "bolum": "imperial",
+      "grup": "The Imperial Kemsköy · deneme deliği 3, sağ kolun duvarı, köşenin ardı (22 Aralık; ?imperialOnizleme=1&delik=3, öneri)",
+      "baslik": "Delik 3 · kroki ve oyun yan yana (kuşbakışı ve açılış)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/imperial/kroki-ve-oyun-03.jpg",
+      "not": "Solda kroki, ortada oyun aynı açıdan, sağda oyunun açılışı (telefon boyu 390 × 844, bilgisayarda çekildi). Görünüş, renk, ışık DENEME."
+    },
+    {
+      "bolum": "imperial",
+      "grup": "The Imperial Kemsköy · 1, 2 ve 3, yakından (22 Aralık; öneri)",
+      "baslik": "Delik 1, 2 ve 3 · alçaktan ve deliğe girince",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/imperial-1-3/bakislar.jpg",
+      "not": "Telefon boyu, bilgisayarda çekildi; gerçek telefonda denenmedi."
     },
     {
       "bolum": "imperial",

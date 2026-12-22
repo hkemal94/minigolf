@@ -12,10 +12,10 @@ const R = TOP_YARICAP;
 // DENEME · Sekmeler (kaynak yok).
 export const IC_FIZIK = { duvarSekme: 0.72, bankoSekme: 0.65, ayakSekme: 0.5 } as const;
 
-const kenarlar = (n: Nokta[]): Kutu[] => n.slice(0, -1).map((a, i) => duvar(a, n[i + 1], 0, PIST.kenarYukseklik, PIST.kenarEn, FIZIK.bordurSekme, FIZIK.duvarSurtunme));
+export const kenarlar = (n: Nokta[]): Kutu[] => n.slice(0, -1).map((a, i) => duvar(a, n[i + 1], 0, PIST.kenarYukseklik, PIST.kenarEn, FIZIK.bordurSekme, FIZIK.duvarSurtunme));
 
 type Tarif = { no: number; par: number; zorluk: TaslakDelik['zorluk']; kutular: Kutu[]; baslangic: Nokta; delik: Nokta; icerde: (x: number, z: number) => boolean; kamera: [number, number, number]; bakis: [number, number, number] };
-function kur(t: Tarif): TaslakDelik {
+export function kur(t: Tarif): TaslakDelik {
   const [dx, dz] = t.delik;
   const dunya: Dunya = {
     kutular: t.kutular,

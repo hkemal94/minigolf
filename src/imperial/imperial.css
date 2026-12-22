@@ -1,11 +1,12 @@
-/* Imperial önizlemesinin alt satırı: dört delik küçük, bitişik bir seçicide; bütün düğmeler tek satırda kalır (320 px'e kadar). */
-.im-alt { flex-wrap: nowrap; gap: 5px; }
-.im-alt button { white-space: nowrap; padding: 7px 9px; }
-.im-secici { display: flex; border: 1.5px solid var(--lacivert); border-radius: 999px; overflow: hidden; background: var(--krem); }
-.im-secici button { border: 0; border-radius: 0; padding: 7px 0; width: 30px; }
-.im-secici button + button { border-left: 1px solid var(--krem-koyu); }
+/* Imperial önizlemesinin alt satırı: delik seçici açılır liste; bütün düğmeler tek satırda kalır (300 px'e kadar). */
+.im-alt { flex-wrap: nowrap; gap: 6px; }
+.im-alt button { white-space: nowrap; padding: 7px 10px; }
+.im-secici {
+  font: 600 12px 'Poppins', system-ui, sans-serif; padding: 6px 8px; border-radius: 999px; border: 1.5px solid var(--lacivert);
+  background: var(--lacivert); color: var(--krem); cursor: pointer; max-width: 96px;
+}
 @media (max-width: 345px) {
-  .im-alt { gap: 3px; }
-  .im-alt button { font-size: 11px; padding: 7px 6px; }
-  .im-secici button { width: 26px; padding: 7px 0; }
+  .im-alt { gap: 4px; }
+  .im-alt button { font-size: 11px; padding: 7px 7px; }
+  .im-secici { font-size: 11px; max-width: 84px; }
 }

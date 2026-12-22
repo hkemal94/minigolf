@@ -1251,6 +1251,22 @@ dört deliğin küçük seçicisi (13 · 14 · 15 · 17); bütün düğmeler 300
 - *Hesapla deneme:* 13'te 5760, 15'te 4320 vuruşta top takılmadı; 6'sı ve 4'ü kenarı aşıp dışarı çıktı. Baştan tek vuruşla 13'te 8400 denemenin
   3'ü, 15'te 45'i girdi. Örneklenen 17'şer ilk vuruştan sonra en iyi oyunla 13'te en geç üçüncüde, 15'te ikincide deliğe girilebiliyor.
 
+**Deneme delikleri 1, 2 ve 3 (22 Aralık; öneri, `ajans/imperial-1-3`).** Otelin girişinin çevresi; `?imperialOnizleme=1&delik=1`, `2`, `3`. Önizlemedeki
+delik seçici açılır liste oldu (delik sayısı arttıkça taşmasın); bütün düğmeler 300 piksele kadar tek satırda.
+- *1 · otelin girişinin önü (DENEME; taş, par 2, kolay):* turun açılışı. Kısa pistin kenarları deliğe doğru daralır, kaçan topu ortaya toplar;
+  oyuncu taşın hızını öğrenir. Engel yok.
+- *2 · Otel Yolu'nun son kıvrımı (DENEME; taş, par 3, orta):* beş taş baba kıvrımı iki yola ayırır: içteki kısa ve dar, dıştaki uzun ve geniş.
+- *3 · sağ kolun duvarı, köşenin ardı (DENEME; çim, sonunda taş, par 3, orta):* solda kenar yok, duvar otelin kendisi. Girişin yanındaki taş saksı yolu
+  daraltır; köşedeki eğik kenar topu sola, köşenin ardındaki deliğe çevirir.
+- *Plandan ve Kemal'in 4 Kasım sözünden:* girişin sağ kolun ucunda olması, 8,8 m'lik tek açıklık, bir ucunun acil çıkış, gösterişsiz sundurma.
+  *Yayındaki 3B modelden (KKM haritası):* cam kanatlı kapı, düz saçak, sahanlık ve basamaklar, iki saksı, önündeki taş alan, pencerelerin yeri.
+  *Künyeden:* Otel Yolu'nun otele çıktığı. *Öneri:* pistler, taş babalar, yolun kıvrımı ve zemini, çalılar. Denize inen merdiven bu yanda değil,
+  çizilmedi (eski merdiven kalıntısı kalktı).
+- *Kroki ile birebir:* tek kaynak `src/imperial/planDis.ts`; `node scripts/imperial-dis-kroki.mjs` → `galeri/imperial/delik-01.svg`, `-02`, `-03`;
+  yan yana `galeri/imperial/kroki-ve-oyun-01.jpg`, `-02`, `-03`. Yeni model, doku, ses yok.
+- *Hesapla deneme:* 11.520 vuruşta top hiç takılmadı; 41'i (%1'den az) kenarı aşıp dışarı çıktı (25'i 1'de, tam güçte). Baştan 8400 denemede tek
+  vuruşla 1'de 275, 2'de 58, 3'te 35 kez girdi. Örneklenen ilk vuruşların hepsinden, en iyi oyunla, ikincide deliğe girilebiliyor.
+
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
 ### 4.1 Yer (künye)
@@ -2817,8 +2833,8 @@ Kemal'in kararını bekleyenler.
 - ~~**Imperial deneme deliği 17'den: Deneme deliği nasıl?**~~ **Cevaplandı (Kemal, 22 Aralık): (a)** "Çok güzel görünüyor"; sıradaki 14 yapıldı (3.7).
 - ~~**Imperial deneme deliği 14'ten: İçerideki maket görünüşü nasıl?**~~ **Cevaplandı (Kemal, 22 Aralık): (a)** "Çok güzel görünüyor", "Yap":
   çatısız maket görünüşü kalır, 13 (restoran) ve 15 (bankoların önü) de böyle yapıldı (3.7).
-- **Imperial deneme delikleri 13 ve 15'ten** (22 Aralık; 3.7, `ajans/imperial-13-15`; önerilen ilk sırada): **Sırada ne olsun?** (a) dışarıdaki
-  deliklere geçilsin, önce girişin önü (1, 2, 3); (b) önce avludaki final (16 çeşme, 18 demir kapı); (c) önce 13 ya da 15 düzeltilsin (not ile).
+- ~~**Imperial deneme delikleri 13 ve 15'ten: Sırada ne olsun?**~~ **Kapandı (22 Aralık): (a)** Kemal iç delikleri beğendi ("Çok güzel görünüyor",
+  "Yap"), turun kalanı ajansın önerdiği sırayla sürer; 1, 2 ve 3 yapıldı (3.7). Sıradaki öneri: 4 (sağ kule), 5 (ön teras), 6 (sütunlu bölüm).
   ~~Taraftar birahanesinin yeri (dördüncü turun yerine mi, sonraki bir tur mu).~~ Kapandı (Kemal, 22 Aralık): sonraki bir tur. Par, ölçü gibi sayılar: veri yok.
 - ~~**Öbür ayların turu:** Stadyum Ocak, Şubat, Mart 2027'nin (Kemal, 5 Aralık); Nisan 2027 ve sonrası [Kemal].~~ Cevaplandı
   (Kemal, 5 Aralık): Nisan, Mayıs, Haziran 2027 yalnız Fener turu (9. bölüm). Temmuz 2027 ve sonrası [Kemal].
