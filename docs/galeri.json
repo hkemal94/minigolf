@@ -6009,6 +6009,15 @@
     },
     {
       "bolum": "zeytinyagi",
+      "grup": "Zeytinyağı fabrikası · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Delik 1 · önce ve sonra",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/zeytinyagi-yumusak-kose/once-sonra.jpg",
+      "not": "İki iç köşe yaylı, kenarın üstü yuvarlak; zemin, engel, par aynı. Telefon boyu, bilgisayarda çekildi."
+    },
+    {
+      "bolum": "zeytinyagi",
       "grup": "Zeytinyağı fabrikası · deneme deliği (14 Aralık; ?tur=zeytinyagi, öneri)",
       "baslik": "Deneme deliği · kroki (kuşbakışı, lejantlı)",
       "tarih": "2026-12-14",
@@ -7185,6 +7194,22 @@
       "tarih": "2026-12-22",
       "durum": "taslak",
       "yol": "docs/galeri/eski/imperial-koseli/kroki-ve-oyun.jpg"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Zeytinyağı fabrikası · iç köşeler keskinken (22 Aralık öncesi)",
+      "baslik": "Deneme deliği · kroki (eski)",
+      "tarih": "2026-12-14",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/zeytinyagi-koseli/delik-01.svg"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Zeytinyağı fabrikası · iç köşeler keskinken (22 Aralık öncesi)",
+      "baslik": "Deneme deliği · kroki ve oyun yan yana (eski)",
+      "tarih": "2026-12-14",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/zeytinyagi-koseli/kroki-ve-oyun.jpg"
     }
   ]
 }

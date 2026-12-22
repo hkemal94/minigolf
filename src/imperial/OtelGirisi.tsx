@@ -9,7 +9,7 @@ import { yayi } from './plan14';
 import { ACIL, BABA, CALI_SIRALARI, DIS_PLANLAR, GIRIS, KIVRIM, RENK_DIS, SAKSILAR_DIS, SAKSI_DIS, TAS_ALAN, UC_ACIL_PENCERE, UC_PENCERE, YAN_PENCERE } from './planDis';
 import { Bayrak } from './LobiBar';
 import { Y, duz, yapici } from './icYapi';
-import { YUMUSAK } from './yumusak';
+import { YUMUSAK } from '../sahne/yumusak';
 
 // 1, 2 ve 3. deliğin sahnesi: otelin girişi, önündeki taş alan, Otel Yolu'nun ucu, sağ kolun dış duvarı. Kaynaklar planDis.ts'in başında.
 // Bina plan ekseninde kurulur (x = plandaki x, z = -plandaki y), sonra deliğin eksenine çevrilir. Görünüşteki her şey DENEME.

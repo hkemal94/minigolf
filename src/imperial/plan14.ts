@@ -13,7 +13,7 @@
 //   x = -(plandaki y) - 8,5 ; z = 5 - (plandaki x). Deniz cephesi x = 3,5; oturma alanı z 0 … -15; kulenin merkezi (3,5, -19).
 import { TARZ } from '../sahne/tarz';
 import { OTEL, PIST, RENK, type Nokta } from './plan';
-import { YUMUSAK, yumusat } from './yumusak';
+import { YUMUSAK, yumusat } from '../sahne/yumusak';
 
 export const RENK14 = {
   tahta: TARZ.tahta, // pistin ahşabı

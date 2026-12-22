@@ -4,7 +4,7 @@ import { kutu, silindir, type Kutu } from '../oyun/fizik';
 import { zeminli, zeminSurtunme } from '../oyun/zeminler';
 import { kenarlar, kur } from './icDelik';
 import { BABA, DIS_PLANLAR, SAKSI_DIS, type DisPlan } from './planDis';
-import { YUMUSAK, pistIcinde, yumusakEngel } from './yumusak';
+import { YUMUSAK, pistIcinde, yumusakEngel } from '../sahne/yumusak';
 
 export const DIS_FIZIK = { duvarSekme: 0.6, tasSekme: 0.5 } as const; // DENEME (kaynak yok): otelin taş duvarı, taş baba ve saksı
 

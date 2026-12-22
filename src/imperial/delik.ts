@@ -7,7 +7,7 @@ import { duvar, kutu, type Dunya, type Kutu } from '../oyun/fizik';
 import { zeminli, zeminSurtunme } from '../oyun/zeminler';
 import type { TaslakDelik } from '../fener/deliklerTaslak';
 import { ASANSOR, AVLU, BASLANGIC, CAM, DELIK, EGIK_AYAK, KENAR, PAR, PIST, SAKSI, ZEMIN_KUTULARI, ZORLUK } from './plan';
-import { YUMUSAK, pistIcinde, yumusakEngel } from './yumusak';
+import { YUMUSAK, pistIcinde, yumusakEngel } from '../sahne/yumusak';
 
 // DENEME · Sekmeler (kaynak yok): cam kenar kadar canlı, taş saksı Zeytinyağı'ndaki kesme taş gibi.
 export const IMPERIAL_FIZIK = { camSekme: 0.72, saksiSekme: 0.5, camKalinlik: 0.1 } as const;

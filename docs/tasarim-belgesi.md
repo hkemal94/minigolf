@@ -38,6 +38,9 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **22 Aralık (Kemal; öneri, `ajans/zeytinyagi-yumusak-kose`): yumuşak köşe öbür turlara da gelir, tur tur.** Imperial için "Güzel görünüyor"; ajansın
+  önerdiği (a): önce Zeytinyağı, sonra Fener, sonra Stadyum. Zeytinyağı 1'in iki iç köşesi yaylı, kenarı yuvarlak (3, 6 ve 10 zaten öyleydi); 5.2.
+
 - **22 Aralık (Kemal; öneri, `ajans/imperial-yumusak-kose`): köşeler yumuşak.** "Stand köşeleri yumuşak olsun, köşeli halleri içime sinmedi."
   Stand: kurulan pist. Imperial'in yedi deneme deliğinde pist köşeleri yaylı, kenar yuvarlak, pist zeminden biraz yüksek; sonraki
   Imperial delikleri de böyle gelir (kural 5.2'de). Öbür turlar değişmedi; soru 7. bölümde.
@@ -1111,6 +1114,8 @@ yazar (yer, ad değil).
   ile üretilir (`galeri/zeytinyagi/delik-01.svg`, lejantlı); lejanttaki renk oyunda dokunun ortalama rengidir. Kroki ve oyun aynı açıdan
   yan yana: `galeri/zeytinyagi/kroki-ve-oyun.jpg`. Bölüm kartı `docs/bolumler.json` → `zeytinyagi` (taslak), görüntüsü
   `bolumler/zeytinyagi-01.jpg` (`npm run bolum-goruntuleri -- zeytinyagi:1`).
+- *Yumuşak köşeler (22 Aralık; öneri, `ajans/zeytinyagi-yumusak-kose`):* iki dönüşün iç köşesi de yayla döner (yay köşeden 45 cm önce başlar), kenarın
+  üstü yuvarlak; zemin, engeller, par aynı. Kural 5.2. Hesapla 6840 vuruşta top takılmadı, dışarı çıkmadı (köşeliyken de öyleydi).
 - *Model ve doku:* yeni dosya yok; biçimler kodla, dokular Stadyum ve Fener'inkiler (`docs/lisanslar.md`).
 - *Görünüş cilası (14 Aralık 2026; öneri, `ajans/zeytinyagi-cila`):* Kemal'in cevapları (aynı gün): tur **kooperatifin fabrikasında**
   geçer (Çiftlik; künye: Düzada Ziraat İşletmeleri Kurumu'nun 1950'de kurduğu modern, küçük zeytinyağı fabrikası, faaliyette; zeytin
@@ -1994,8 +1999,8 @@ düzeni değişmez. (1) *Koyu direkler:* 10'daki sundurma direkleri (lacivert) v
 çatı, dış kapı, badana, zeytin ağaçları `src/sahne/tarz.ts` değerlerinde; içerideki kapılar (12, 13, 15) ahşap (golf yeşili kapalı odada siyaha
 yakın göründü). Aynısı ana ekranın stat görüntüsünde ve şemalarda. Model dosyası aynı; boya yüklenirken (`src/sahne/statTarzi.ts`). Renkler DENEME.
 
-**Karar (Kemal, 22 Aralık): köşeler yumuşak** (`ajans/imperial-yumusak-kose`; şimdilik yalnız Imperial turu). "Stand köşeleri yumuşak olsun, köşeli
-halleri içime sinmedi." Kural ortak yerde durur (`src/imperial/yumusak.ts`), yeni delik de oradan geçer:
+**Karar (Kemal, 22 Aralık): köşeler yumuşak** (`ajans/imperial-yumusak-kose`; önce Imperial, sonra Zeytinyağı; Fener ve Stadyum sırada). "Stand köşeleri yumuşak olsun, köşeli
+halleri içime sinmedi." Kural ortak yerde durur (`src/sahne/yumusak.ts`), yeni delik de oradan geçer:
 - *Pist köşesi yayla döner.* Yay köşeden 45 cm önce başlar (1'in hunisinde 70 cm); açı genişledikçe yay büyür. Kroki, çizim ve topun çarptığı
   kenar aynı yaydır. 3'te eğik kenarın ortası düz kalır, topu köşenin ardına sektirir.
 - *Kenar yuvarlak:* üstü yuvarlak kesit, altta pistin yanına sarkan yuvarlak dudak; köşelerde ek yeri yok.
@@ -2886,10 +2891,8 @@ Kemal'in kararını bekleyenler.
   ~~Otelin hangi bölümleri; iç mekân deliklerinin hangileri ve turda nerede; ilk deneme deliği; avluda çeşme ve demir kapı.~~ **Cevaplandı
   (Kemal, 22 Aralık; 3.7):** ilk deneme 17; iç delikler restoran, lobby bar, bankoların önü; çeşme ve demir kapı olur (yalnız oyunda).
   Açık kalanlar: turun ve deliklerin adları [Kemal]; 2. ve 3. Imperial turunun olup olmayacağı.
-- **Yumuşak köşe öbür turlara da uygulansın mı?** (22 Aralık; Imperial'de yapıldı, 5.2.) Örnek: `docs/ekranlar/imperial-yumusak-kose/oteki-turlar-ornek.jpg`
-  (yalnız görüntü, oyunda değişen yok). Pist köşesi değişince topun sekişi de değişir; her deliğin yeniden denenmesi gerekir.
-  (a) Üçüne de, tur tur; önce Zeytinyağı (3, 6 ve 10'un köşeleri zaten yaylı; 1 ve kenarlar kalıyor), sonra Fener, sonra Stadyum (öneri); (b) yalnız kenarın üstü yuvarlansın, köşeler ve oyun
-  aynı kalsın; (c) yalnız Imperial'de kalsın.
+- ~~**Yumuşak köşe öbür turlara da uygulansın mı?**~~ **Cevaplandı (Kemal, 22 Aralık): (a)** "Güzel görünüyor"; tur tur: Zeytinyağı yapıldı, sonra Fener,
+  en son Stadyum (yayındaki tur; par ve yıldızlar etkilenebilir, önce Fener görülür). Kural 5.2.
 - ~~**Imperial deneme deliği 17'den: Deneme deliği nasıl?**~~ **Cevaplandı (Kemal, 22 Aralık): (a)** "Çok güzel görünüyor"; sıradaki 14 yapıldı (3.7).
 - ~~**Imperial deneme deliği 14'ten: İçerideki maket görünüşü nasıl?**~~ **Cevaplandı (Kemal, 22 Aralık): (a)** "Çok güzel görünüyor", "Yap":
   çatısız maket görünüşü kalır, 13 (restoran) ve 15 (bankoların önü) de böyle yapıldı (3.7).

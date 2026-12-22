@@ -32,7 +32,8 @@ import { Simge } from '../marka/Simge';
 import { GunGogu, GunIsigi, agacBicimi, birlestir } from '../sahne/GunIsigi';
 import { ETEK, HARPUSTA } from '../sahne/tarz';
 import { OynaSahne, type OyunBilgisi } from '../fener/Oyna';
-import { ARA_DUVAR, AVLU, BINA, BOLGELER, DELIK, ENGELLER, PIST, RENK, SUSLER, zeytinlik, type Nokta, type ZeminTuru } from './plan';
+import { kenarGeolari } from '../sahne/yumusakGeo';
+import { ARA_DUVAR, AVLU, BINA, BOLGELER, DELIK, DIS_CIZGI, ENGELLER, PIST, RENK, SUSLER, zeytinlik, type Nokta, type ZeminTuru } from './plan';
 import { ZEYTIN_DELIGI } from './delik';
 import { EZME_TASI } from './planYeni';
 import { ZEYTIN_10, ZEYTIN_3, ZEYTIN_6 } from './yeniDelik';
@@ -98,20 +99,9 @@ function Pist() {
       const boy = b.tur === 'tas' ? DOSEME_DOKU_BOYU * 0.8 : GORUNUS.dokuBoyu[ZEMIN_DOKUSU[b.tur]];
       sonuc.push(golgeli(new Mesh(levha(b.cokgen, 0, PIST.kalinlik, boy), malzeme.get(b.tur)!), false));
     }
-    // Kenar: fizikteki kutuların aynısı; parça birleşimleri yuvarlak (küçük silindir), Antigravity görselindeki gibi kesintisiz.
+    // Kenar: fizikteki çizginin aynısı; üstü yuvarlak kesit (src/sahne/yumusakGeo.ts).
     const kiremit = new MeshStandardMaterial({ color: RENK.kenar, roughness: 0.6 });
-    for (const p of ZEYTIN_DELIGI.zeytinParcalari) {
-      if (p.tur !== 'kenar') continue;
-      const k = p.kutu;
-      const g = new BoxGeometry(k.hx * 2 - PIST.kenarEn, PIST.kenarYukseklik, PIST.kenarEn);
-      const mm = new Mesh(g, kiremit);
-      mm.position.set(k.cx, PIST.kenarYukseklik / 2, k.cz);
-      mm.rotation.y = -Math.atan2(k.sin, k.cos);
-      sonuc.push(golgeli(mm));
-      const uc = new Mesh(new CylinderGeometry(PIST.kenarEn / 2, PIST.kenarEn / 2, PIST.kenarYukseklik, 10), kiremit);
-      uc.position.set(k.cx + k.cos * (k.hx - PIST.kenarEn / 2), PIST.kenarYukseklik / 2, k.cz + k.sin * (k.hx - PIST.kenarEn / 2));
-      sonuc.push(golgeli(uc));
-    }
+    for (const g of kenarGeolari([...DIS_CIZGI, DIS_CIZGI[0]])) sonuc.push(golgeli(new Mesh(g, kiremit)));
     return birlestir(sonuc);
   }, [dokular]);
   return (

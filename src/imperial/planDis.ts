@@ -15,7 +15,7 @@
 //   3: duvar solda.      x = (plandaki x) - 24 ; z = 36 - (plandaki y). Duvar x = 0, otelin köşesi (0, 0).
 import { PIST, RENK, type Nokta } from './plan';
 import { yayi } from './plan14';
-import { yumusat } from './yumusak';
+import { yumusat } from '../sahne/yumusak';
 
 export const RENK_DIS = {
   tas: RENK.tas, // pistin taşı (hızlı)

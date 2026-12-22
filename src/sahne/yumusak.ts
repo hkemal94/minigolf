@@ -1,12 +1,15 @@
-// YUMUŞAK KÖŞELER · The Imperial Kemsköy'ün ortak kuralı (Kemal, 22 Aralık 2026: "Stand köşeleri yumuşak olsun, köşeli halleri içime sinmedi").
-// Yeni delik de buradan geçer: pistin köşesi yayla döner (yumusat), kenarın üstü yuvarlak kesitlidir (icYapi.ts → kenarParcalari), kütlelerin
-// (banko, bar, saksı, basamak, masa) kenarları pahlıdır (icYapi.ts → yumusakKutuGeo). Kroki, çizim ve fizik AYNI noktaları kullanır, bu
-// yüzden top da köşede yaydan döner. Değerler DENEME. Öbür turlar bu dosyayı kullanmaz.
+// YUMUŞAK KÖŞELER · turların ortak kuralı (Kemal, 22 Aralık 2026: "Stand köşeleri yumuşak olsun, köşeli halleri içime sinmedi").
+// Yeni delik de buradan geçer: pistin köşesi yayla döner (yumusat), kenarın üstü yuvarlak kesitlidir (yumusakGeo.ts → kenarGeolari), kütlelerin
+// (banko, bar, saksı, basamak, masa) kenarları pahlıdır (yumusakGeo.ts → yumusakKutuGeo, yumusakGovdeGeo). Kroki, çizim ve fizik AYNI noktaları kullanır, bu
+// yüzden top da köşede yaydan döner. Değerler DENEME. Önce Imperial'de; Kemal "Güzel görünüyor" dedi, öbür turlara tur tur gelir (22 Aralık).
 // Saf veri: three ve React yok (kroki betikleri Node'da okur).
 import type { Kutu } from '../oyun/fizik';
 import { kutu, silindir } from '../oyun/fizik';
 
 type Nokta = [number, number];
+
+// Kiremit kenarın eni ve boyu: bütün turlarda aynı (src/maket/olculer.ts → bordurEn, bordurYukseklik).
+export const KENAR_OLCUSU = { en: 0.06, boy: 0.08 } as const;
 
 export const YUMUSAK = {
   pist: 0.45, // yay köşeden bu kadar önce başlar (m); dik köşede yarıçap da bu, geniş açıda yay kendiliğinden büyür
@@ -67,15 +70,37 @@ export function yumusakEngel(x0: number, x1: number, z0: number, z1: number, y0:
 }
 
 // Nokta pistin çizgisinin içinde mi; pay: çizginin dışında hâlâ içeride sayılan uzaklık (kenarın üstündeki top).
-export const pistIcinde = (c: Nokta[], pay: number) => (x: number, z: number): boolean => {
-  let ic = false;
-  for (let i = 0, j = c.length - 1; i < c.length; j = i++) {
+// Fizik her adımda sorar: önce ucuz iç/dış sayımı, yalnız dışarıdaysa kenara uzaklık (kök ve bölme yok).
+export function pistIcinde(c: Nokta[], pay: number): (x: number, z: number) => boolean {
+  const n = c.length;
+  const pay2 = pay * pay;
+  // Parça başına: a noktası, fark, eğim (x / z), 1 / uzunluk².
+  const p = new Float64Array(n * 6);
+  let [x0, x1, z0, z1] = [Infinity, -Infinity, Infinity, -Infinity];
+  for (let i = 0, j = n - 1; i < n; j = i++) {
     const [ax, az] = c[i];
-    const [bx, bz] = c[j];
-    if (az > z !== bz > z && x < ((bx - ax) * (z - az)) / (bz - az) + ax) ic = !ic;
-    const u2 = (bx - ax) ** 2 + (bz - az) ** 2;
-    const t = u2 ? Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / u2)) : 0;
-    if (Math.hypot(x - ax - t * (bx - ax), z - az - t * (bz - az)) < pay) return true;
+    const [dx, dz] = [c[j][0] - ax, c[j][1] - az];
+    const u2 = dx * dx + dz * dz;
+    p.set([ax, az, dx, dz, dz ? dx / dz : 0, u2 ? 1 / u2 : 0], i * 6);
+    [x0, x1, z0, z1] = [Math.min(x0, ax), Math.max(x1, ax), Math.min(z0, az), Math.max(z1, az)];
   }
-  return ic;
-};
+  return (x, z) => {
+    if (x < x0 - pay || x > x1 + pay || z < z0 - pay || z > z1 + pay) return false;
+    let ic = false;
+    for (let i = 0; i < p.length; i += 6) {
+      const az = p[i + 1];
+      if (az > z !== az + p[i + 3] > z && x < p[i + 4] * (z - az) + p[i]) ic = !ic;
+    }
+    if (ic) return true;
+    for (let i = 0; i < p.length; i += 6) {
+      const ex = x - p[i];
+      const ez = z - p[i + 1];
+      let t = (ex * p[i + 2] + ez * p[i + 3]) * p[i + 5];
+      t = t < 0 ? 0 : t > 1 ? 1 : t;
+      const kx = ex - t * p[i + 2];
+      const kz = ez - t * p[i + 3];
+      if (kx * kx + kz * kz < pay2) return true;
+    }
+    return false;
+  };
+}

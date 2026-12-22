@@ -2,10 +2,11 @@ import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, LatheGeometry,
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { dunyaYerlesimi } from '../oyun/dokular';
-import { PIST, type Nokta } from './plan';
-import { YUMUSAK } from './yumusak';
+import { KENAR_OLCUSU, YUMUSAK } from './yumusak';
 
-// Yumuşak köşelerin çizimi (kural: yumusak.ts). Imperial'in bütün delikleri buradan alır.
+type Nokta = [number, number];
+
+// Yumuşak köşelerin çizimi (kural: yumusak.ts). Yumuşak köşeli bütün turlar buradan alır.
 
 // Kenarları yuvarlak kutu (dokulu). r: yuvarlaklık; küçük eşyada tek parça yeter.
 export function yumusakKutuGeo(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, dokuBoyu: number, r: number = YUMUSAK.buyuk): BufferGeometry {
@@ -34,8 +35,8 @@ export function yumusakTablaGeo(x: number, z: number, yari: number, y0: number, 
 
 // Kenarın yarım kesiti: altta pistin yanına sarkan yuvarlak dudak, dik yüz, üstte çeyrek yay, düz tepe. [ortadan uzaklık, yükseklik, normal yana, normal yukarı]
 function yarimKesit(): [number, number, number, number][] {
-  const w = PIST.kenarEn / 2;
-  const h = PIST.kenarYukseklik;
+  const w = KENAR_OLCUSU.en / 2;
+  const h = KENAR_OLCUSU.boy;
   const r = YUMUSAK.kenarUst;
   const s: [number, number, number, number][] = [];
   for (let i = 0; i <= 3; i++) {
@@ -84,7 +85,7 @@ export function kenarGeolari(n: readonly Nokta[]): BufferGeometry[] {
   g.setAttribute('normal', new Float32BufferAttribute(normal, 3));
   g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
   const uclar = kapali ? [] : [q[0], q[son]].map(([x, z]) => {
-    const l = new LatheGeometry([...yarim.map(([a, y]) => new Vector2(a, y)), new Vector2(0, PIST.kenarYukseklik)], 12);
+    const l = new LatheGeometry([...yarim.map(([a, y]) => new Vector2(a, y)), new Vector2(0, KENAR_OLCUSU.boy)], 12);
     l.translate(x, 0, z);
     return l;
   });

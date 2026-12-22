@@ -9,7 +9,7 @@ import { PENCERE_EN } from './plan14';
 import { AYAK, AYAKLAR, DELIK13, DUVARLAR13, KENAR13, MASA13, MASALAR13, MUTFAK_CAMI, PENCERELER13, PIST13, PIST_MASALARI, RENK13, ZEMIN13 } from './plan13';
 import { Bayrak } from './LobiBar';
 import { Y, duz, yapici } from './icYapi';
-import { YUMUSAK, yumusat } from './yumusak';
+import { YUMUSAK, yumusat } from '../sahne/yumusak';
 
 // Köşeleri yayla dönen ince tabla (ortası sıfırda).
 function tablaGeo(en: number, boy: number) {

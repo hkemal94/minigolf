@@ -13,7 +13,7 @@
 // yarım tur döndürülmüş: x = -(plandaki x). PİSTİN bütün ölçüleri, par ve zorluk DENEME (Kemal onaylamadı). Tur ve delik adı [Kemal].
 
 import { TARZ } from '../sahne/tarz';
-import { yumusat } from './yumusak';
+import { yumusat } from '../sahne/yumusak';
 
 export type Nokta = [number, number]; // [x, z]
 export type ZeminTuru = 'cim' | 'tas';

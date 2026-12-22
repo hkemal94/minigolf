@@ -8,6 +8,13 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Zeytinyağı fabrikası: köşeler yumuşak (22 Aralık 2026; öneri, `ajans/zeytinyagi-yumusak-kose`)
+
+Kemal Imperial'in yumuşak köşeleri için "Güzel görünüyor" dedi; öbür turlara tur tur geliyor. **Oyunda** (yalnız `?tur=zeytinyagi`, taslak): 1. deliğin iki
+iç köşesi yaylı, kiremit kenarı yuvarlak; 3, 6 ve 10 zaten öyleydi. Topun sekme hesabı hızlandı (yumuşak köşeli bütün deliklerde). Önce ve sonra
+`docs/ekranlar/zeytinyagi-yumusak-kose/once-sonra.jpg`. Belge 3.6 ve 5.2. **Denendi:** `npm run build` temiz; telefon boyunda bilgisayarda görüntü, fareyle
+vuruş ve deliğe giriş; fizik hesabı. **Denenmedi:** gerçek telefonda, parmakla; kare hızı. **Sonra:** Fener.
+
 ## The Imperial Kemsköy: köşeler yumuşak (22 Aralık 2026; öneri, `ajans/imperial-yumusak-kose`)
 
 Kemal: "Stand köşeleri yumuşak olsun, köşeli halleri içime sinmedi." **Oyunda** (yalnız önizlemede, `?imperialOnizleme=1`): yedi deneme deliğinde
