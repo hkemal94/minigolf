@@ -14,7 +14,7 @@
   </g>
 
   <!-- yeşil: düz başlangıç, yokuş aşağı, üstte hafif sağa kıvrım -->
-  <path d="M250,770 L316,770 L316,428 L386,145 L320,129 L250,420 Z" fill="#6E9E4C" stroke="#F26B6F" stroke-width="4" stroke-linejoin="round" data-zemin="pist"/>
+  <path d="M250,744.9 A25.1,25.1 0 0 0 275.1,770 L290.9,770 A25.1,25.1 0 0 0 316,744.9 L316,455 A221.6,221.6 0 0 1 322.5,401.8 L380,169.3 A25,25 0 0 0 361.6,139.1 L344.4,134.9 A25,25 0 0 0 314.1,153.4 L256.3,393.7 A227.7,227.7 0 0 0 250,447 Z" fill="#6E9E4C" stroke="#F26B6F" stroke-width="4" stroke-linejoin="round" data-zemin="pist"/>
   <!-- iniş bölümü (hafif koyu) -->
   <rect x="252" y="430" width="62" height="220" fill="#0E1C4F" opacity="0.07"/>
   <line x1="306" y1="610" x2="306" y2="480" stroke="#0E1C4F" stroke-width="1.6" marker-end="url(#ok)"/>

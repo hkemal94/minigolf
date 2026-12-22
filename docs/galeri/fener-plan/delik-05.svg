@@ -20,7 +20,7 @@
   <text x="300" y="788" text-anchor="middle" font-size="14" fill="#0E1C4F" opacity="0.6">taş set</text>
 
   <!-- yeşil: kısa, düz -->
-  <rect x="258" y="445" width="84" height="315" fill="#6E9E4C" stroke="#F26B6F" stroke-width="4" data-zemin="pist"/>
+  <path d="M258,728.5 A31.5,31.5 0 0 0 289.5,760 L310.5,760 A31.5,31.5 0 0 0 342,728.5 L342,445 L258,445 Z" fill="#6E9E4C" stroke="#F26B6F" stroke-width="4" data-zemin="pist"/>
   <!-- setin kuru taş duvarı: arka kenar -->
   <rect x="230" y="431" width="140" height="16" rx="4" fill="#0E1C4F"/>
   <text x="300" y="420" text-anchor="middle" font-size="14" fill="#0E1C4F">kuru taş duvar</text>

@@ -8,6 +8,14 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Fener: köşeler yumuşak (22 Aralık 2026; öneri, `ajans/fener-yumusak-kose`)
+
+Kemal: "Tüm deliklerdeki standların köşeleri eğer kırmızılı sınırsa yumuşak geçişli olsun." **Oyunda** (Fener taslağı): 14 delikte (1–13, 18) kiremit
+kenarların buluştuğu köşeler yaylı, kenar yuvarlak; yokuştaki kenar basamaksız. Kaya, yar, kıyı, taş duvar aynı; kısa yollar yerinde. 14 kroki yenilendi,
+eskileri `docs/galeri/eski/fener-koseli/`; yan yana `docs/galeri/fener-plan/yan-yana/`. Belge 3.4 ve 5.2. **Denendi:** `npm run build` temiz; telefon
+boyunda bilgisayarda 14 deliğin görüntüsü; 3'te fareyle vuruş, 3 ve 12'de deliğe giriş; fizik hesabı. **Denenmedi:** gerçek telefonda, parmakla; kare hızı.
+**Sonra:** Stadyum'un 18 deliği, ardından pist verisinin ekrandan ve motordan bağımsız dosyası.
+
 ## The Imperial Kemsköy: kenar 2 cm yükseldi (22 Aralık 2026; öneri, `ajans/imperial-kenar-duzeltme`)
 
 **Oyunda** (yalnız önizlemede): yedi deneme deliğinde kiremit kenar 8 yerine 10 cm; deliğin ağzına hızlı çarpıp zıplayan top daha az dışarı çıkar (1 ve

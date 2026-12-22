@@ -12,6 +12,8 @@
 // (başlangıç (0, 0, 0) yakını, pist -z yönünde), sonra arazinin üstüne taşınıp çevrilir. Ad yok.
 // BÜTÜN ölçüler, eğimler, yavaşlamalar, par ve zorluk DENEME (Kemal onaylamadı).
 
+import { YUMUSAK } from '../sahne/yumusak';
+import { koseBoyu, koseleriYumusat, type FenerKosesi } from './yumusakKose';
 import { DENEME as OLCU, TOP_YARICAP } from '../maket/olculer';
 import { FIZIK } from '../oyun/ayarlar';
 import { duvar, kutu, rampa, silindir, type Dunya, type Hareketli, type Kutu } from '../oyun/fizik';
@@ -76,7 +78,9 @@ const BE = OLCU.bordurEn;
 
 export type Gorunus = 'toprak' | 'kaya' | 'kuruOt' | 'tas' | 'bordur' | 'maki' | 'kayaEngel' | 'zeytin' | 'kopuk' | 'tahta' | 'gizli';
 // yalnizCizim: fiziğe girmez, yalnız çizilir (16'nın yuvarlak tabanı; fizikte kare döşeme).
-export type Parca = { kutu: Kutu; gorunus: Gorunus; yalnizCizim?: boolean };
+// kenarY: yokuştaki kenarın iki ucunda pistin yüzü (çizimde kenar eğimle yükselir; fizikte basamak basamak).
+// cokgen: çizimde kutunun üstten biçimi (yumuşak köşe; yumusakKose.ts), fizikteki kutu aynı kalır.
+export type Parca = { kutu: Kutu; gorunus: Gorunus; yalnizCizim?: boolean; cokgen?: [number, number][]; kenarY?: [number, number] };
 
 export type TaslakDelik = {
   no: number;
@@ -84,6 +88,7 @@ export type TaslakDelik = {
   zorluk: FenerDeligi['zorluk'];
   dunya: Dunya;
   parcalar: Parca[]; // çizim için (fizikteki kutuların kendisi)
+  koseler?: FenerKosesi[]; // yayla dönecek kiremit köşeler (yumusakKose.ts)
   baslangic: [number, number, number]; // topun merkezi (yerel)
   // Yerelden dünyaya: önce y ekseninde açı (radyan), sonra öteleme.
   konum: [number, number, number];
@@ -175,7 +180,7 @@ function delik6(): TaslakDelik {
   const kiyi = kiyiYonu(DUZLUKLER[3].z);
   const aci = yoneAci(kiyi.kuzey[0], kiyi.kuzey[1]);
   const yer = yerlestir(3, x0 - 0.45, -4.4, aci, 0.05);
-  return { no: 6, par: 3, zorluk: 'orta', dunya, parcalar, baslangic: [0.1, R, 0], ...yer, kamera: [0.9, 3.4, 4.4], bakis: [0, 0, -3] };
+  return { no: 6, par: 3, zorluk: 'orta', dunya, parcalar, koseler: koseler(en, [x1, z1], [x1, z0]), baslangic: [0.1, R, 0], ...yer, kamera: [0.9, 3.4, 4.4], bakis: [0, 0, -3] };
 }
 
 // ---------- 8 · Yamaç patikası, yokuş yukarı (zor, par 4; kuru ot) ----------
@@ -215,7 +220,7 @@ function delik8(): TaslakDelik {
     const zb = -(rampaBoy * (i + 1)) / parca;
     const y = (ust * i) / parca;
     for (const x of [-en / 2, en / 2]) {
-      parcalar.push({ kutu: duvar([x, za], [x, zb], y, (ust * (i + 1)) / parca + BY, BE, FIZIK.bordurSekme, FIZIK.duvarSurtunme), gorunus: 'bordur' });
+      parcalar.push({ kutu: duvar([x, za], [x, zb], y, (ust * (i + 1)) / parca + BY, BE, FIZIK.bordurSekme, FIZIK.duvarSurtunme), gorunus: 'bordur', kenarY: [y, (ust * (i + 1)) / parca] });
     }
   }
   parcalar.push(
@@ -235,7 +240,7 @@ function delik8(): TaslakDelik {
   };
   const aci = yoneAci(12, 5); // yokuş yamaçtan yukarı, fenere doğru (doğu)
   const yer = yerlestir(4, 2.4, -4.2, aci, 0.05);
-  return { no: 8, par: 4, zorluk: 'zor', dunya, parcalar, baslangic: [0, R, 0.5], ...yer, kamera: [-1.4, 3.6, 4.6], bakis: [0.6, 0.3, -2.0] };
+  return { no: 8, par: 4, zorluk: 'zor', dunya, parcalar, koseler: [...koseler(en, [-en / 2, 1], [en / 2, 1], [-en / 2, disKenar], [sonX, disKenar], [sonX, icKenar], [kivrimX, -rampaBoy]), { k: [en / 2, -rampaBoy], t: koseBoyu(en), yama: { yukseklik: (z) => (-ust * z) / rampaBoy } }, { k: [kivrimX, icKenar], t: koseBoyu(en), yama: { yukseklik: () => ust } }], baslangic: [0, R, 0.5], ...yer, kamera: [-1.4, 3.6, 4.6], bakis: [0.6, 0.3, -2.0] };
 }
 
 // ---------- 14 · Fenerin içi: korkuluklu galeri (zor, par 4) ----------
@@ -306,7 +311,7 @@ function delik1(): TaslakDelik {
   // Kapının basamağının dibinden (kulenin ekseninden ≈ 3,7 m) doğuya, avlunun açık yanına (yola) doğru. Kamera başta deliğin
   // ötesinden kapıya bakar (topun arkası kulenin duvarı; arkadan bakılamaz); parmakla çevrilir.
   const aci = yoneAci(4.45, 0.78);
-  return { no: 1, par: 2, zorluk: 'kolay', dunya, parcalar, baslangic: [0, R, 0], konum: [3.7, ARAZI.fenerY + 0.04, 0.12], aci, kamera: [1.4, 3.4, -7.6], bakis: [0, 0.3, -1.6] };
+  return { no: 1, par: 2, zorluk: 'kolay', dunya, parcalar, koseler: koseler(en, [x0, z1], [x1, z1], [x0, z0], [x1, z0]), baslangic: [0, R, 0], konum: [3.7, ARAZI.fenerY + 0.04, 0.12], aci, kamera: [1.4, 3.4, -7.6], bakis: [0, 0.3, -1.6] };
 }
 
 // ---------- 16 · Fenerin içi: dönen (helezon) merdiven, iniş (kolay, par 2; nefes) ----------
@@ -458,7 +463,7 @@ function delik18(): TaslakDelik {
     kenar([x1, yokusSon], [x1, z0], ust),
   ];
   // Yokuşun iki yanındaki kenar: yokuşla birlikte yükselir (tek parça, yokuşun üst ucunun yüksekliğinde).
-  for (const x of [x0, x1]) parcalar.push({ kutu: duvar([x, yokusBas], [x, yokusSon], 0, ust + BY, BE, FIZIK.bordurSekme, FIZIK.duvarSurtunme), gorunus: 'bordur' });
+  for (const x of [x0, x1]) parcalar.push({ kutu: duvar([x, yokusBas], [x, yokusSon], 0, ust + BY, BE, FIZIK.bordurSekme, FIZIK.duvarSurtunme), gorunus: 'bordur', kenarY: [0, ust] });
   // Ahşap kanat: menteşesi sağdaki kayanın geçide bakan yüzünde. Kapalıyken geçidin önüne enine uzanır (soldaki kayaya değer),
   // açıkken kayanın yüzü boyunca deliğe doğru yatar. Kanat dönerek açılıp kapandığı için topu kayaya sıkıştırmaz, önünden iter
   // (Stadyum 15'teki kapı gibi). Açı x ekseninden z'ye: açık -90° (deliğe doğru), kapalı -180° (geçidin önü).
@@ -507,7 +512,7 @@ function delik18(): TaslakDelik {
     pistte: (x, y, z) => y > -0.05 && x >= x0 - R && x <= x1 + R && z >= z0 && z <= z1,
     hareketli,
   };
-  return { no: 18, par: 4, zorluk: 'enZor', dunya, parcalar, baslangic: [0.15, R, 0], ...yer, kamera: [1.0, 3.6, 4.6], bakis: [0, 0, -3.4], kapak: durum };
+  return { no: 18, par: 4, zorluk: 'enZor', dunya, parcalar, koseler: koseler(en, [x0, z1], [x1, z1], [x0, z0], [x1, z0]), baslangic: [0.15, R, 0], ...yer, kamera: [1.0, 3.6, 4.6], bakis: [0, 0, -3.4], kapak: durum };
 }
 
 // ---------- Adım 3 (8 Aralık): üç nefes deliği 5, 9, 12 (Oyun Tasarımcısı'nın planı, docs/plan/fener-turu-plani.md) ----------
@@ -550,7 +555,7 @@ function delik5(): TaslakDelik {
   };
   const aci = yoneAci(-6, 5); // haritadaki kaba çizginin doğrultusu: denize doğru
   const yer = yerlestir(0, 0, (z0 + z1) / 2, aci, 0.05);
-  return { no: 5, par: 2, zorluk: 'kolay', dunya, parcalar, baslangic: [0, R, 0], ...yer, kamera: [0.9, 3.0, 3.8], bakis: [0, 0, -2.2] };
+  return { no: 5, par: 2, zorluk: 'kolay', dunya, parcalar, koseler: koseler(en, [x0, z1], [x1, z1]), baslangic: [0, R, 0], ...yer, kamera: [0.9, 3.0, 3.8], bakis: [0, 0, -2.2] };
 }
 
 // ---------- 9 · Yamaç: üst taş set (kolay, par 2; nefes) ----------
@@ -596,7 +601,7 @@ function delik9(): TaslakDelik {
   };
   const aci = yoneAci(-7, -7); // haritadaki kaba çizginin doğrultusu: denize doğru (kuzeybatı)
   const yer = yerlestir(1, 0, (zA - r + z1) / 2, aci, 0.05);
-  return { no: 9, par: 2, zorluk: 'kolay', dunya, parcalar, baslangic: [0, R, 0], ...yer, kamera: [0.9, 3.0, 3.8], bakis: [0, 0, -2.6] };
+  return { no: 9, par: 2, zorluk: 'kolay', dunya, parcalar, koseler: koseler(en, [x0, z1], [x1, z1]), baslangic: [0, R, 0], ...yer, kamera: [0.9, 3.0, 3.8], bakis: [0, 0, -2.6] };
 }
 
 // ---------- 12 · Avlu: bekçi evinin önü (kolay, par 2; nefes) ----------
@@ -629,7 +634,7 @@ function delik12(): TaslakDelik {
   // Başlangıç kulenin güneybatısında (2,5 m batı, 4,6 m güney), pist batıya. Kamera başta topun arkasında, biraz eve doğru
   // bakar (evin köşesi sağda görünür; dikey ekranda ev ve pist birlikte sığmıyor, parmakla çevrilir).
   const aci = yoneAci(-1, 0);
-  return { no: 12, par: 2, zorluk: 'kolay', dunya, parcalar, baslangic: [0, R, 0], konum: [-2.5, ARAZI.fenerY + 0.04, 4.6], aci, kamera: [0.2, 3.4, 4.0], bakis: [0.45, 0, -2.6] };
+  return { no: 12, par: 2, zorluk: 'kolay', dunya, parcalar, koseler: koseler(en, [x0, z1], [x1, z1], [x0, z0], [x1, z0]), baslangic: [0, R, 0], konum: [-2.5, ARAZI.fenerY + 0.04, 4.6], aci, kamera: [0.2, 3.4, 4.0], bakis: [0.45, 0, -2.6] };
 }
 
 // ---------- Adım 4 (8 Aralık gece): turun başı 2, 3, 4 (Oyun Tasarımcısı'nın planı, docs/plan/fener-turu-plani.md) ----------
@@ -674,7 +679,7 @@ function egikKenar(a: Nokta, b: Nokta, y: (p: Nokta) => number, adim = 0.8): Par
   return Array.from({ length: n }, (_, i) => {
     const ya = y(p(i / n));
     const yb = y(p((i + 1) / n));
-    return { kutu: duvar(p(i / n), p((i + 1) / n), Math.min(ya, yb), Math.max(ya, yb) + BY, BE, FIZIK.bordurSekme, FIZIK.duvarSurtunme), gorunus: 'bordur' as const };
+    return { kutu: duvar(p(i / n), p((i + 1) / n), Math.min(ya, yb), Math.max(ya, yb) + BY, BE, FIZIK.bordurSekme, FIZIK.duvarSurtunme), gorunus: 'bordur' as const, kenarY: [ya, yb] };
   });
 }
 // Nokta çokgenin içinde mi (pistte sayılır mı).
@@ -691,6 +696,14 @@ const arti = (a: Nokta, b: Nokta, k = 1): Nokta => [a[0] + b[0] * k, a[1] + b[1]
 // Yerel -z'ye göre sağa dönmüş birim yön (derece) ve onun sağı.
 const yon = (derece: number): Nokta => [Math.sin((derece * Math.PI) / 180), -Math.cos((derece * Math.PI) / 180)];
 const sagi = (u: Nokta): Nokta => [-u[1], u[0]];
+// Düz kolun x'teki kenarı, S'den u yönüne giden kolun eksenden yan kadar uzaktaki kenarıyla nerede birleşir.
+const bukumKosesi = (S: Nokta, u: Nokta, x: number, yan: number): Nokta => {
+  const b = arti(S, sagi(u), yan);
+  return arti(b, u, (x - b[0]) / u[0]);
+};
+// Yumuşak köşeler (yumusakKose.ts): pistin eninden yay boyu; bükümde yay, pistin büyüyen ucu kenarın altında kalacak kadar (en çok 3,5 cm).
+const koseler = (en: number, ...k: Nokta[]): FenerKosesi[] => k.map((n) => ({ k: n, t: koseBoyu(en) }));
+const bukum = (derece: number, ...k: Nokta[]): FenerKosesi[] => k.map((n) => ({ k: n, t: Math.min(YUMUSAK.pist, 0.035 / Math.tan((derece * Math.PI) / 720)) }));
 
 // DENEME · 2, 3, 4'ün ölçüleri (krokilerden; Kemal onaylamadı).
 export const BAS_DELIKLER = {
@@ -745,7 +758,7 @@ function delik2(): TaslakDelik {
   // Başlangıç avlunun açık yanında (kulenin ekseninden 7,18 m doğu, 3,03 m güney); ilk kol güneye. Kamera başta topun arkasında,
   // biraz doğudan; köşe ve duvarın ucu görünür.
   const aci = yoneAci(0, 1);
-  return { no: 2, par: 3, zorluk: 'orta', dunya, parcalar, baslangic: [0, R, 0], konum: [7.18, ARAZI.fenerY + B.yatak, 3.03], aci, kamera: [-1.8, 7.0, 5.0], bakis: [0.6, 0, -2.2] };
+  return { no: 2, par: 3, zorluk: 'orta', dunya, parcalar, koseler: koseler(B.en, [x0, z1], [x1, z1], [x0, z0], [sonX, z0]), baslangic: [0, R, 0], konum: [7.18, ARAZI.fenerY + B.yatak, 3.03], aci, kamera: [-1.8, 7.0, 5.0], bakis: [0.6, 0, -2.2] };
 }
 
 // 3'ün başlangıcı (dünyada; kulenin ekseninden x doğu, z güney). DENEME.
@@ -766,8 +779,9 @@ function delik3(): TaslakDelik {
   const u = yon(14);
   const r = sagi(u);
   const E = arti(S, u, 4.91); // yeşilin ucu
-  const sagBas = arti(S, r, B.en / 2);
-  const solBas = arti(S, r, -B.en / 2);
+  // Düz bölümün kenarları kıvrımın kenarlarıyla nerede birleşir (köşede aralık kalmasın; 10'daki gibi).
+  const sagBas = bukumKosesi(S, u, x1, B.en / 2);
+  const solBas = bukumKosesi(S, u, x0, -B.en / 2);
   const sagSon = arti(E, r, B.en / 2);
   const solSon = arti(E, r, -B.en / 2);
   const delik = { x: 1.12, y: 0, z: -8.92, yaricap: 0.054, derinlik: FIZIK.delikDerinlik }; // DENEME (krokideki yer)
@@ -800,7 +814,7 @@ function delik3(): TaslakDelik {
   // Avlunun güneybatısından yamaca doğru (güneybatı). Başlangıç avlunun dışındaki düzlükte; iniş ve yeşil yamaçta, arazi pistin
   // altında yeni bir düzlükle (DUZLUKLER[6]) pistin yüksekliğine getirilir.
   const aci = yoneAci(-8, 9);
-  return { no: 3, par: 3, zorluk: 'orta', dunya, parcalar, baslangic: [0, ust + R, 0], konum: [UC_BASI[0], ARAZI.fenerY - 0.08 + 0.07 - ust, UC_BASI[1]], aci, kamera: [-0.6, ust + 7.0, 5.4], bakis: [0.3, ust - 0.4, -2.6] };
+  return { no: 3, par: 3, zorluk: 'orta', dunya, parcalar, koseler: [...koseler(B.en, [x0, z1], [x1, z1], solSon, sagSon), ...bukum(14, solBas, sagBas)], baslangic: [0, ust + R, 0], konum: [UC_BASI[0], ARAZI.fenerY - 0.08 + 0.07 - ust, UC_BASI[1]], aci, kamera: [-0.6, ust + 7.0, 5.4], bakis: [0.3, ust - 0.4, -2.6] };
 }
 
 // ---------- 4 · Yamaç, zeytin ağaçları (zor, par 4) ----------
@@ -822,8 +836,9 @@ function delik4(): TaslakDelik {
   const t2 = 4.5; // ikinci inişin sonu, yeşilin başı
   const hKivrim = B.egim * (t2 - t1);
   const hBas = hKivrim + B.egim * -inis1Son;
-  const sagBas = arti(S, r, B.en / 2);
-  const solBas = arti(S, r, -B.en / 2);
+  // Düz bölümün kenarları kıvrımın kenarlarıyla nerede birleşir (köşede aralık kalmasın; 10'daki gibi).
+  const sagBas = bukumKosesi(S, u, x1, B.en / 2);
+  const solBas = bukumKosesi(S, u, x0, -B.en / 2);
   const sagSon = arti(E, r, B.en / 2);
   const solSon = arti(E, r, -B.en / 2);
   const delik = { x: 2.2, y: 0, z: -11.2, yaricap: 0.054, derinlik: FIZIK.delikDerinlik }; // DENEME (krokideki yer)
@@ -875,7 +890,7 @@ function delik4(): TaslakDelik {
   // Yamacın ortası, zeytinlerin arasında; ilk kol güneybatıya, kıvrımdan sonra batıya. Arazi pistin altında DUZLUKLER[7]'de düzlenir.
   const aci = yoneAci(-5, 4);
   const yer = yerlestir(7, 1.0, -5.9, aci, 0.05);
-  return { no: 4, par: 4, zorluk: 'zor', dunya, parcalar, baslangic: [0, hBas + R, 0.2], ...yer, kamera: [-1.2, hBas + 7.0, 5.4], bakis: [0.3, hBas - 0.4, -2.6] };
+  return { no: 4, par: 4, zorluk: 'zor', dunya, parcalar, koseler: [...koseler(B.en, [x0, z1], [x1, z1], solSon, sagSon), ...bukum(22.7, solBas, sagBas)], baslangic: [0, hBas + R, 0.2], ...yer, kamera: [-1.2, hBas + 7.0, 5.4], bakis: [0.3, hBas - 0.4, -2.6] };
 }
 
 // ---------- Adım 5 (8 Aralık gece): 7 ve 10 (Oyun Tasarımcısı'nın planı, docs/plan/fener-turu-plani.md) ----------
@@ -973,7 +988,7 @@ function delik7(): TaslakDelik {
   const kiyi = kiyiYonu(DUZLUKLER[2].z);
   const aci = yoneAci(kiyi.kuzey[0], kiyi.kuzey[1]);
   const yer = yerlestir(2, x0, (zUst + z1) / 2, aci, B.yatak - DUZLUKLER[2].y!);
-  return { no: 7, par: 4, zorluk: 'zor', dunya, parcalar, baslangic: [0, R, 0], ...yer, kamera: [1.8, 7.5, 7.5], bakis: [-1.5, 0, -2.6] };
+  return { no: 7, par: 4, zorluk: 'zor', dunya, parcalar, koseler: koseler(B.en, [x1, z1], [x1, zUst]), baslangic: [0, R, 0], ...yer, kamera: [1.8, 7.5, 7.5], bakis: [-1.5, 0, -2.6] };
 }
 
 // ---------- 10 · Avlunun dışındaki kayalar (orta, par 3; dar kapı) ----------
@@ -991,12 +1006,8 @@ function delik10(): TaslakDelik {
   const r = sagi(u);
   const E = arti(S, u, B.kivrimBoy); // yeşilin ucu (eksen)
   // Düz bölümün kenarları kıvrımın kenarlarıyla nerede birleşir (köşede aralık kalmasın).
-  const kose = (x: number, yan: number): Nokta => {
-    const b = arti(S, r, yan);
-    return arti(b, u, (x - b[0]) / u[0]);
-  };
-  const solKose = kose(x0, -B.en / 2);
-  const sagKose = kose(x1, B.en / 2);
+  const solKose = bukumKosesi(S, u, x0, -B.en / 2);
+  const sagKose = bukumKosesi(S, u, x1, B.en / 2);
   const solSon = arti(E, r, -B.en / 2);
   const sagSon = arti(E, r, B.en / 2);
   const kayaSagDis = x1 - B.yanGecit; // sağdaki kayanın yan geçide bakan yüzü
@@ -1037,7 +1048,7 @@ function delik10(): TaslakDelik {
   // Avlunun batı duvarının (dış yüzü kulenin ekseninden 11,03 m batıda, modelden) dışında, duvardan 2,5–3,6 m açıkta; güneyden kuzeye.
   // Modelin duvar dibindeki kayaları (x > -12,5) pistle duvarın arasında kalır.
   const aci = yoneAci(-0.325, -1);
-  return { no: 10, par: 3, zorluk: 'orta', dunya, parcalar, baslangic: [0, R, 0], konum: [-14.7, ARAZI.fenerY + 0.04, 9.4], aci, kamera: [-1.0, 6.4, 6.4], bakis: [0.4, 0, -3.6] };
+  return { no: 10, par: 3, zorluk: 'orta', dunya, parcalar, koseler: [...koseler(B.en, [x0, z1], [x1, z1], solSon, sagSon), ...bukum(B.bukum, solKose, sagKose)], baslangic: [0, R, 0], konum: [-14.7, ARAZI.fenerY + 0.04, 9.4], aci, kamera: [-1.0, 6.4, 6.4], bakis: [0.4, 0, -3.6] };
 }
 
 // ---------- Adım 6 (8 Aralık gece): 13 (Oyun Tasarımcısı'nın planı, docs/plan/fener-turu-plani.md) ----------
@@ -1073,12 +1084,8 @@ function delik13(): TaslakDelik {
   const r = sagi(u);
   const E = arti(S, u, B.kivrimBoy); // yeşilin ucu (eksen)
   // Düz bölümün kenarları kıvrımın kenarlarıyla nerede birleşir (köşede aralık kalmasın; 10'daki gibi).
-  const kose = (x: number, yan: number): Nokta => {
-    const b = arti(S, r, yan);
-    return arti(b, u, (x - b[0]) / u[0]);
-  };
-  const solKose = kose(x0, -B.en / 2);
-  const sagKose = kose(x1, B.en / 2);
+  const solKose = bukumKosesi(S, u, x0, -B.en / 2);
+  const sagKose = bukumKosesi(S, u, x1, B.en / 2);
   const solSon = arti(E, r, -B.en / 2);
   const sagSon = arti(E, r, B.en / 2);
   const delik = { x: B.delik[0], y: 0, z: B.delik[1], yaricap: 0.054, derinlik: FIZIK.delikDerinlik }; // DENEME (krokideki yer)
@@ -1106,7 +1113,7 @@ function delik13(): TaslakDelik {
   };
   // Avlunun doğusunda (duvarlar modelde kulenin ekseninden 7 m doğuda biter, doğu yanı açık): modelin çalı öbekleri (x ≈ 9,4–11,7)
   // pistin solunda kalır, pist onların doğusunda. Başlangıç kulenin ekseninden 13 m doğu, 3,6 m güney; kuzeye.
-  return { no: 13, par: 3, zorluk: 'orta', dunya, parcalar, baslangic: [0, R, 0], konum: [13.0, ARAZI.fenerY + 0.04, 3.6], aci: 0, kamera: [0.6, 7.4, 6.8], bakis: [-0.3, 0, -3.2] };
+  return { no: 13, par: 3, zorluk: 'orta', dunya, parcalar, koseler: [...koseler(B.en, [x0, z1], solSon), ...bukum(-B.bukum, solKose)], baslangic: [0, R, 0], konum: [13.0, ARAZI.fenerY + 0.04, 3.6], aci: 0, kamera: [0.6, 7.4, 6.8], bakis: [-0.3, 0, -3.2] };
 }
 
 // ---------- Adım 7 (9 Aralık): 11 (Oyun Tasarımcısı'nın planı, docs/plan/fener-turu-plani.md) ----------
@@ -1182,7 +1189,7 @@ function delik11(): TaslakDelik {
   for (const a of [B.bas, B.son]) {
     // Kaidenin yüzü bu açıda kuleden ne kadar uzakta (en yakın yüzün ortası 45°'nin katı).
     const yuz = (B.kaide * Math.cos(Math.PI / 8)) / Math.cos(derece(a - Math.round(a / 45) * 45));
-    parcalar.push({ kutu: duvar(kutupta(a, yuz - 0.05), kutupta(a, r1 + BE), 0, yuzey(yuz) + BY, BE, FIZIK.bordurSekme, FIZIK.duvarSurtunme), gorunus: 'bordur' });
+    parcalar.push({ kutu: duvar(kutupta(a, yuz - 0.05), kutupta(a, rk), 0, yuzey(yuz) + BY, BE, FIZIK.bordurSekme, FIZIK.duvarSurtunme), gorunus: 'bordur', kenarY: [yuzey(yuz), 0] });
   }
   const acida = (x: number, z: number) => {
     const a = (Math.atan2(z, x) * 180) / Math.PI;
@@ -1206,7 +1213,7 @@ function delik11(): TaslakDelik {
     par: 4,
     zorluk: 'zor',
     dunya,
-    parcalar,
+    parcalar, koseler: [{ k: kutupta(B.bas, rk), t: 0.3 }, { k: kutupta(B.son, rk), t: 0.3 }],
     baslangic: [bx, by, bz],
     konum: [0, ARAZI.fenerY + 0.04, 0],
     aci: 0,
@@ -1439,5 +1446,5 @@ function delik17(): TaslakDelik {
 
 // Fener deliklerinin tek listesi (oynanabilir taslaklar); düğmelerin sırası deliğin numarasıyla. 8 Aralık: 5, 9, 12; gece 2, 3, 4, sonra 7, 10 eklendi;
 // ardından 13; 9 Aralık 11, sonra 15, sonra 17 (18 deliğin hepsi).
-export const TASLAK_DELIKLER: TaslakDelik[] = [delik1(), delik2(), delik3(), delik4(), delik5(), delik6(), delik7(), delik8(), delik9(), delik10(), delik11(), delik12(), delik13(), delik14(), delik15(), delik16(), delik17(), delik18()];
+export const TASLAK_DELIKLER: TaslakDelik[] = [delik1(), delik2(), delik3(), delik4(), delik5(), delik6(), delik7(), delik8(), delik9(), delik10(), delik11(), delik12(), delik13(), delik14(), delik15(), delik16(), delik17(), delik18()].map(koseleriYumusat);
 export const taslakDelik = (no: number) => TASLAK_DELIKLER.find((d) => d.no === no);

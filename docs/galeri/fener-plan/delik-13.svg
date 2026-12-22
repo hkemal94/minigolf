@@ -23,9 +23,9 @@
   <text x="400" y="460" text-anchor="middle" font-size="14" fill="#0E1C4F" opacity="0.7">yol</text>
 
   <!-- yeşil: hafif sola kıvrım; sağ yanı (yola bakan) kenarsız -->
-  <path d="M260,790 L332,790 L332,511 L259,244 L190,263 L261,529 Z" fill="#6E9E4C" data-zemin="pist"/>
+  <path d="M260.1,763 A26.9,26.9 0 0 0 287,790 L332,790 L332,511 L259,244 L216,255.8 A27.2,27.2 0 0 0 197,289.1 L254,502.9 A202.8,202.8 0 0 1 260.9,556 Z" fill="#6E9E4C" data-zemin="pist"/>
   <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <polyline points="332,790 260,790 261,529 190,263 259,244"/>
+    <path d="M332,790 L287,790 A26.9,26.9 0 0 1 260.1,763 L260.9,556 A202.8,202.8 0 0 0 254,502.9 L197,289.1 A27.2,27.2 0 0 1 216,255.8 L259,244"/>
   </g>
   <text x="342" y="700" font-size="13" fill="#0E1C4F">açık</text>
 

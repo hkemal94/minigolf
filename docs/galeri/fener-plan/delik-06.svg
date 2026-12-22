@@ -30,11 +30,9 @@
   <text x="470" y="470" text-anchor="middle" font-size="14" fill="#0E1C4F" opacity="0.6">kara</text>
 
   <!-- kaya pist (krokinin kaya rengi; 10 Aralık 2026, Kemal); deniz yanı kenarsız, kara yanı ve iki ucu kenarlı -->
-  <rect x="289.4" y="130" width="81.2" height="650" fill="#C4AF8A" stroke="#0E1C4F" stroke-width="1.5" stroke-opacity="0.45" data-zemin="pist"/>
-  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round">
-    <line x1="370.6" y1="780" x2="370.6" y2="130"/>
-    <line x1="289.4" y1="780" x2="370.6" y2="780"/>
-    <line x1="289.4" y1="130" x2="370.6" y2="130"/>
+  <path d="M289.4,780 L341.3,780 A29.3,29.3 0 0 0 370.6,750.8 L370.6,159.3 A29.3,29.3 0 0 0 341.3,130 L289.4,130 Z" fill="#C4AF8A" stroke="#0E1C4F" stroke-width="1.5" stroke-opacity="0.45" data-zemin="pist"/>
+  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M289.4,780 L341.4,780 A29.3,29.3 0 0 0 370.6,750.8 L370.6,159.3 A29.3,29.3 0 0 0 341.4,130 L289.4,130"/>
   </g>
   <text x="281.4" y="598" text-anchor="end" font-size="13" fill="#0E1C4F">açık</text>
 

@@ -22,12 +22,9 @@
   <text x="300" y="738.6" text-anchor="middle" font-size="14" fill="#F3EFE8">kule · kapı</text>
 
   <!-- yeşil: düz, kısa pist; engel yok -->
-  <rect x="250.5" y="145" width="99" height="550" fill="#C29B6E" data-zemin="pist"/>
-  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round">
-    <line x1="250.5" y1="145" x2="349.5" y2="145"/>
-    <line x1="349.5" y1="145" x2="349.5" y2="695"/>
-    <line x1="349.5" y1="695" x2="250.5" y2="695"/>
-    <line x1="250.5" y1="695" x2="250.5" y2="145"/>
+  <path d="M250.5,657.4 A37.6,37.6 0 0 0 288.1,695 L311.9,695 A37.6,37.6 0 0 0 349.5,657.4 L349.5,182.6 A37.6,37.6 0 0 0 311.9,145 L288.1,145 A37.6,37.6 0 0 0 250.5,182.6 Z" fill="#C29B6E" data-zemin="pist"/>
+  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M250.5,182.6 A37.6,37.6 0 0 1 288.1,145 L311.9,145 A37.6,37.6 0 0 1 349.5,182.6 L349.5,657.4 A37.6,37.6 0 0 1 311.9,695 L288.1,695 A37.6,37.6 0 0 1 250.5,657.4 Z"/>
   </g>
 
   <path d="M300,640 L313.2,216.5" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>

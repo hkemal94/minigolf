@@ -24,7 +24,7 @@
   <text x="430" y="505" text-anchor="middle" font-size="14" fill="#F3EFE8">bekçi evi</text>
 
   <!-- yeşil: kısa, düz; evin önünden geçer -->
-  <rect x="265" y="420" width="70" height="350" fill="#C29B6E" stroke="#F26B6F" stroke-width="4" data-zemin="pist"/>
+  <path d="M265,743.4 A26.6,26.6 0 0 0 291.6,770 L308.4,770 A26.6,26.6 0 0 0 335,743.4 L335,446.6 A26.6,26.6 0 0 0 308.4,420 L291.6,420 A26.6,26.6 0 0 0 265,446.6 Z" fill="#C29B6E" stroke="#F26B6F" stroke-width="4" data-zemin="pist"/>
 
   <path d="M300,735 L300,470" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
 

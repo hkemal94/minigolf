@@ -23,9 +23,9 @@
   <circle cx="320" cy="490" r="46" fill="#7D8758" opacity="0.15" data-zemin="zeytin"/>
 
   <!-- yeşil: uzun iniş, üstte sağa kıvrım -->
-  <path d="M269,790 L331,790 L331,462 L458,158 L400,134 L269,438 Z" fill="#6E9E4C" stroke="#F26B6F" stroke-width="4" stroke-linejoin="round" data-zemin="pist"/>
+  <path d="M269,767.5 A22.5,22.5 0 0 0 291.5,790 L308.5,790 A22.5,22.5 0 0 0 331,767.5 L331,479.6 A87.9,87.9 0 0 1 337.8,445.7 L449.3,178.8 A22.4,22.4 0 0 0 437.2,149.4 L420.8,142.6 A22.8,22.8 0 0 0 391.1,154.7 L275.8,422.3 A83.1,83.1 0 0 0 269,455.1 Z" fill="#6E9E4C" stroke="#F26B6F" stroke-width="4" stroke-linejoin="round" data-zemin="pist"/>
   <!-- kuru ot: kıvrımın dış kenarı -->
-  <path d="M269,438 L339,275 L354,281 L284,444 Z" fill="url(#ot)"/>
+  <path d="M284.9,444.4 A83.1,83.1 0 0 1 275.8,422.2 L339,275 L354,281 L284,444 Z" fill="url(#ot)"/>
   <text x="250" y="330" text-anchor="end" font-size="14" fill="#0E1C4F">kuru ot</text>
 
   <!-- zeytin gövdeleri (engel) -->
