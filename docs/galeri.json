@@ -31,7 +31,7 @@
     },
     {
       "id": "zeytinyagi",
-      "baslik": "Zeytinyağı fabrikası turu (taslak, tek deneme deliği)"
+      "baslik": "Zeytinyağı fabrikası turu (taslak, deneme delikleri 1, 3, 6, 10)"
     },
     {
       "id": "imperial",
@@ -6060,6 +6060,69 @@
       "durum": "taslak",
       "yol": "docs/ekranlar/zeytinyagi-cila/sonra-arkadan.jpg",
       "not": "Telefon boyu, binanın arkasından: kiremit çatı, sıvalı alın, çevrede sıra sıra zeytinlik."
+    },
+    {
+      "bolum": "zeytinyagi",
+      "grup": "Zeytinyağı fabrikası · deneme deliği 3, avlu, eski ezme taşının çevresi (22 Aralık; ?tur=zeytinyagi&delik=3, öneri)",
+      "baslik": "Delik 3 · kroki (kuşbakışı, lejantlı)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/zeytinyagi/delik-03.svg",
+      "not": "Oyunun kendi planından çizildi (src/zeytinyagi/planYeni.ts → scripts/zeytinyagi-yeni-kroki.mjs). Ölçü, par (3), zorluk (orta) DENEME. Avlu ve taş 1. deliktekiyle aynı; taş duruyor. Tur ve delik adı yok."
+    },
+    {
+      "bolum": "zeytinyagi",
+      "grup": "Zeytinyağı fabrikası · deneme deliği 3, avlu, eski ezme taşının çevresi (22 Aralık; ?tur=zeytinyagi&delik=3, öneri)",
+      "baslik": "Delik 3 · kroki ve oyun yan yana (kuşbakışı ve açılış)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/zeytinyagi/kroki-ve-oyun-03.jpg",
+      "not": "Solda kroki, ortada oyun aynı açıdan, sağda oyunun açılışı (telefon boyu 390 × 844, bilgisayarda çekildi). Görünüş, renk, ışık DENEME."
+    },
+    {
+      "bolum": "zeytinyagi",
+      "grup": "Zeytinyağı fabrikası · deneme deliği 6, zeytinlik, ağaç sıralarının arası (22 Aralık; ?tur=zeytinyagi&delik=6, öneri)",
+      "baslik": "Delik 6 · kroki (kuşbakışı, lejantlı)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/zeytinyagi/delik-06.svg",
+      "not": "Oyunun kendi planından çizildi (src/zeytinyagi/planYeni.ts → scripts/zeytinyagi-yeni-kroki.mjs). Ölçü, par (3), zorluk (orta) DENEME. Zeytinlik künyede; ağaçların yeri, hasat örtüsü ve kasalar öneri. Tur ve delik adı yok."
+    },
+    {
+      "bolum": "zeytinyagi",
+      "grup": "Zeytinyağı fabrikası · deneme deliği 6, zeytinlik, ağaç sıralarının arası (22 Aralık; ?tur=zeytinyagi&delik=6, öneri)",
+      "baslik": "Delik 6 · kroki ve oyun yan yana (kuşbakışı ve açılış)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/zeytinyagi/kroki-ve-oyun-06.jpg",
+      "not": "Solda kroki, ortada oyun aynı açıdan, sağda oyunun açılışı (telefon boyu 390 × 844, bilgisayarda çekildi). Görünüş, renk, ışık DENEME."
+    },
+    {
+      "bolum": "zeytinyagi",
+      "grup": "Zeytinyağı fabrikası · deneme deliği 10, fabrikanın önü, hasat alanı (22 Aralık; ?tur=zeytinyagi&delik=10, öneri)",
+      "baslik": "Delik 10 · kroki (kuşbakışı, lejantlı)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/zeytinyagi/delik-10.svg",
+      "not": "Oyunun kendi planından çizildi (src/zeytinyagi/planYeni.ts → scripts/zeytinyagi-yeni-kroki.mjs). Ölçü, par (3), zorluk (orta) DENEME. Yükleme yeri, yağ depoları ve kamyonet Kemal'in kararı (22 Aralık; yalnız oyunda), biçimleri ajansın 3B modelinden; kasaların dizilişi öneri. Tur ve delik adı yok."
+    },
+    {
+      "bolum": "zeytinyagi",
+      "grup": "Zeytinyağı fabrikası · deneme deliği 10, fabrikanın önü, hasat alanı (22 Aralık; ?tur=zeytinyagi&delik=10, öneri)",
+      "baslik": "Delik 10 · kroki ve oyun yan yana (kuşbakışı ve açılış)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/zeytinyagi/kroki-ve-oyun-10.jpg",
+      "not": "Solda kroki, ortada oyun aynı açıdan, sağda oyunun açılışı (telefon boyu 390 × 844, bilgisayarda çekildi). Görünüş, renk, ışık DENEME."
+    },
+    {
+      "bolum": "zeytinyagi",
+      "grup": "Zeytinyağı fabrikası · deneme delikleri 3, 6 ve 10 (22 Aralık; öneri)",
+      "baslik": "Alçaktan bakış · 3, 6 ve 10",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/zeytinyagi-3-6-10/bakislar.jpg",
+      "not": "Telefon boyu (390 × 844), bilgisayarda çekildi. Görünüşteki her şey DENEME."
     },
     {
       "bolum": "imperial",

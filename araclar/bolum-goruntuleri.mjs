@@ -10,8 +10,8 @@
 // 2. Delik bilgisini oyunun kendi kodundan okur (par, zorluk, oynanabilir mi) ve yer adını src/metinler/tr.json'dan alır;
 //    docs/bolumler.json'u baştan yazar. Biçim KKM'yle sabit; değiştirilmez.
 // 3. Telefon boyutunda (390 × 844) her deliği oyunun deneme kancalarıyla açar ve başlangıç görüntüsünü alır:
-//    Stadyum ?oyna=1&bot=1&delik=N, Fener ?fenerOnizleme=1&oyna=N&bot=1&temiz, Zeytinyağı fabrikası (TASLAK tur, tek deneme deliği;
-//    14 Aralık 2026) ?tur=zeytinyagi&bot=1&temiz, The Imperial Kemsköy (TASLAK, 1–3, 13–15 ve 17) ?imperialOnizleme=1&delik=N&bot=1&temiz. Görüntü her zaman aynı yola yazılır
+//    Stadyum ?oyna=1&bot=1&delik=N, Fener ?fenerOnizleme=1&oyna=N&bot=1&temiz, Zeytinyağı fabrikası (TASLAK tur, 1, 3, 6 ve 10)
+//    ?tur=zeytinyagi&delik=N&bot=1&temiz, The Imperial Kemsköy (TASLAK, 1–3, 13–15 ve 17) ?imperialOnizleme=1&delik=N&bot=1&temiz. Görüntü her zaman aynı yola yazılır
 //    (docs/bolumler/<tur>-<NN>.jpg); yol değişmediği için KKM'deki kart kendiliğinden yenilenir. JPEG, en çok ~120 KB.
 //
 // Oyunun içine müdahale etmez. Playwright depoya bağımlılık olarak eklenmedi (öbür deneme botları gibi): yerelde ya da
@@ -66,6 +66,7 @@ try {
   const { FENER_DELIKLERI } = await sunucu.ssrLoadModule('/src/fener/delikler.ts');
   const { TASLAK_DELIKLER } = await sunucu.ssrLoadModule('/src/fener/deliklerTaslak.ts');
   const { ZEYTIN_DELIGI } = await sunucu.ssrLoadModule('/src/zeytinyagi/delik.ts');
+  const { ZEYTIN_3, ZEYTIN_6, ZEYTIN_10 } = await sunucu.ssrLoadModule('/src/zeytinyagi/yeniDelik.ts');
   const { IMPERIAL_17 } = await sunucu.ssrLoadModule('/src/imperial/delik.ts');
   const turAdi = (kimlik) => {
     const t = TURLAR.find((x) => x.kimlik === kimlik);
@@ -109,20 +110,23 @@ try {
     goruntuTarihi: eskiTarih('fener', d.no),
   }));
   // Zeytinyağı fabrikası: TASLAK tur, yalnız ?tur=zeytinyagi ile açılır (ana ekranda kartı yok; src/oyun/turlar.ts'te değil).
-  // Tek deneme deliği; ölçü, par, zorluk DENEME (src/zeytinyagi/plan.ts). Tur ve delik adı yok.
+  // Deneme delikleri 1, 3, 6 ve 10; ölçü, par, zorluk DENEME (src/zeytinyagi/plan.ts, planYeni.ts). Tur ve delik adı yok.
   const zeytinyagi = [
-    {
-      no: ZEYTIN_DELIGI.no,
-      yer: tr['zeytinyagi.delik'] ?? '',
-      par: ZEYTIN_DELIGI.par,
-      zorluk: zorlukDegeri(ZEYTIN_DELIGI.zorluk),
-      durum: 'taslak',
-      deneme: true,
-      kroki: kroki('docs/galeri/zeytinyagi/delik-01.svg'),
-      oyunda: `${KLASOR}/zeytinyagi-01.jpg`,
-      goruntuTarihi: eskiTarih('zeytinyagi', ZEYTIN_DELIGI.no),
-    },
-  ];
+    { d: ZEYTIN_DELIGI, yer: 'zeytinyagi.delik' },
+    { d: ZEYTIN_3, yer: 'zeytinyagi.yer3' },
+    { d: ZEYTIN_6, yer: 'zeytinyagi.yer6' },
+    { d: ZEYTIN_10, yer: 'zeytinyagi.yer10' },
+  ].map(({ d, yer }) => ({
+    no: d.no,
+    yer: tr[yer] ?? '',
+    par: d.par,
+    zorluk: zorlukDegeri(d.zorluk),
+    durum: 'taslak',
+    deneme: true,
+    kroki: kroki(`docs/galeri/zeytinyagi/delik-${iki(d.no)}.svg`),
+    oyunda: `${KLASOR}/zeytinyagi-${iki(d.no)}.jpg`,
+    goruntuTarihi: eskiTarih('zeytinyagi', d.no),
+  }));
   // The Imperial Kemsköy: TASLAK tur, yalnız ?imperialOnizleme=1 ile açılır (oyuncuya kapalı). Deneme delikleri 1, 2, 3, 13, 14, 15 ve 17 (Kemal, 22 Aralık 2026);
   // ölçü, par, zorluk DENEME (src/imperial/plan.ts). Tur ve delik adı yok.
   const { IMPERIAL_1, IMPERIAL_2, IMPERIAL_3 } = await sunucu.ssrLoadModule('/src/imperial/disDelik.ts');
@@ -182,7 +186,7 @@ try {
     const isler = [
       ...stadyum.filter((d) => d.durum === 'oyunda').map((d) => ({ tur: 'stadyum', d, url: `${adres}?oyna=1&bot=1&delik=${d.no}` })),
       ...fener.filter((d) => d.oyunda).map((d) => ({ tur: 'fener', d, url: `${adres}?fenerOnizleme=1&oyna=${d.no}&bot=1&temiz&olc` })),
-      ...zeytinyagi.map((d) => ({ tur: 'zeytinyagi', d, url: `${adres}?tur=zeytinyagi&bot=1&temiz` })),
+      ...zeytinyagi.map((d) => ({ tur: 'zeytinyagi', d, url: `${adres}?tur=zeytinyagi&delik=${d.no}&bot=1&temiz` })),
       ...imperial.map((d) => ({ tur: 'imperial', d, url: `${adres}?imperialOnizleme=1&delik=${d.no}&bot=1&temiz` })),
     ].filter((i) => secildiMi(i.tur, i.d.no));
 
