@@ -1,6 +1,6 @@
 {
  "oyun": "Düzada Minigolf Club",
- "denetim": "2026-12-08",
+ "denetim": "2026-12-22",
  "yayin": {
   "maddeler": {
    "play-hesabi": {
@@ -106,7 +106,8 @@
    },
    "play-uygulama": {
     "durum": "yapilmadi",
-    "not": "Play'de bu oyunun uygulaması yok; hesap onayı bekleniyor."
+    "not": "Play hesabı onaylı (DK Lite ile aynı); bu oyunun uygulaması henüz oluşturulmadı. Sıra: DK Lite → Cards Club → Minigolf (Kemal, 22 Aralık).",
+    "tarih": "2026-12-22"
    },
    "kapali-test": {
     "durum": "yapilmadi",
@@ -136,19 +137,19 @@
      "id": "geriTusu",
      "ad": "Geri tuşu",
      "durum": "var",
-     "not": "src/menu/geriTusu.ts (8 Aralık, Kemal'in kuralı): geri oyunu kapatmaz. Açık pencere/metin kapanır; delik → ana ekran (ilerleme korunur, ceza yok); Ayarlar, Turlar, Pullar, Delik seç → ana ekran; Hakkında → Ayarlar; ana ekranda \"Çıkmak istiyor musun?\" (Evet tarayıcıya bırakır). Tarayıcıda denendi (art arda hızlı geri dahil); gerçek telefonda denenmedi"
+     "not": "src/menu/geriTusu.ts (Kemal'in kuralı, 8 Aralık): geri oyunu kapatmaz. Açık pencere ya da metin kapanır; Stadyum'da delikte duraklat açılır, duraklatta oyun sürer (9 Aralık); Fener'de delikten ana ekrana döner; Ayarlar, Turlar, Pullar, Delik seç → ana ekran; Hakkında → Ayarlar; ana ekranda \"Çıkmak istiyor musun?\". Gerçek telefonda denenmedi"
     },
     {
      "id": "ayarlar",
      "ad": "Ayarlar",
      "durum": "var",
-     "not": "AnaMenu.tsx Ayarlar gruplu (8 Aralık): Oynanış (kolay mod, halka rengi) · Ses (Müzik, Efektler, Ses seviyesi) · Titreşim · Görünüm (Yazı boyu, Animasyonları azalt) · Dil · Yardım (Nasıl oynanır, Yıldız ve rozet; aynı sayfada açılır kapanır) · Hakkında (tek alt sayfa). Sığmazsa yalnız ayar alanı kayar, alt menü yerinde. Oyun içi küçük ayar menüsü (kolay mod, halka rengi) değişmedi"
+     "not": "src/menu/AyarlarPaneli.tsx, gruplu: Oynanış (kolay mod, halka rengi) · Ses (Müzik, Efektler, Ses seviyesi, Ortam sesi ve seviyesi) · Titreşim · Görünüm (Yazı boyu, Animasyonları azalt, Renk körlüğü modu) · Dil · Yardım · Hakkında. Aynı panel Stadyum'daki duraklat ekranından da açılır"
     },
     {
      "id": "duraklat",
      "ad": "Duraklat",
-     "durum": "yarim",
-     "not": "Değişmedi (Kemal kararı bekliyor, bu işte bilerek eklenmedi): ayrı duraklat ekranı yok; oyun içi küçük ayar menüsü ve \"Deliği yeniden\" var; yarım tur cihazda saklanıyor (minigolf.yarimTur)"
+     "durum": "var",
+     "not": "src/oyun/Duraklat.tsx (9 Aralık, Kemal: ayrı ekran olsun): Devam, Deliği baştan, Ayarlar, Turdan çık (sorar); açıkken top ve hareketli engeller durur. Yalnız Stadyum'da; Fener turunun ekranında duraklat yok (belge 5.8: istenirse ayrı küçük iş)"
     },
     {
      "id": "nasilOynanir",
@@ -160,7 +161,7 @@
      "id": "hakkinda",
      "ad": "Hakkında / künye",
      "durum": "var",
-     "not": "src/menu/Hakkinda.tsx: Ayarlar'dan açılan tek alt sayfa: logo (oyunun adı), Kems Company, Sürüm (gizli deneme anahtarı buraya taşındı), Destek e-postası (contact@kems.company, 10 Aralık 2026; dokununca e-posta açılır), Gizlilik / Kullanım koşulları / KVKK / Lisanslar ve emeği geçenler aynı sayfada açılır kapanır. Adres: ?ekran=hakkinda"
+     "not": "src/menu/Hakkinda.tsx: Ayarlar'dan açılan tek alt sayfa: logo, Kems Company, Sürüm (web sürümünde içinde iki aşamalı deneme girişi, 13 Aralık; mağaza paketinde yok), Destek e-postası, Gizlilik, Kullanım koşulları, KVKK, Lisanslar ve emeği geçenler aynı sayfada açılır kapanır"
     }
    ]
   },
@@ -171,32 +172,32 @@
     {
      "id": "muzik",
      "ad": "Müzik",
-     "durum": "yarim",
-     "not": "Altyapı var (src/ses/ses.ts müzik kanalı, döngü, seviye; Ayarlar → Ses → Müzik) ama müzik dosyası yok (MUZIK_DOSYALARI boş, DENEME). Ortam sesi var (müzik değil; 8 Aralık, src/ses/ortam.ts: Stadyum ve Fener karışımları, ayrı anahtar ve seviye). Müzik kaynağı Kemal'in kararı"
+     "durum": "yok",
+     "not": "Karar (Kemal, 9 Aralık): delikte müzik yok, yalnız ortam sesi ve efektler; müzik dosyası eklenmez (src/ses/ses.ts). Eksik değil, karar. Ayarlar'daki Müzik anahtarı duruyor ama açıp kapatacağı bir ses yok"
     },
     {
      "id": "dokunmaSesi",
      "ad": "Dokunma / kart sesi",
-     "durum": "yarim",
-     "not": "Olaylar bağlı (src/ses/ses.ts efekt: vuruş, çarpma); ses dosyası yok (SES_DOSYALARI boş, DENEME); oyun sessiz"
+     "durum": "var",
+     "not": "Vuruş, çarpma (3 çeşit), suya düşme, topun zemine göre yuvarlanması (çim, kum, tahta, taş) ve menü tıkı (9 Aralık; public/sesler/efekt/, kaynaklar docs/lisanslar.md). Kulakla ve gerçek telefonda denenmedi"
     },
     {
      "id": "kazanmaSesi",
      "ad": "Kazanma / ödül sesi",
-     "durum": "yarim",
-     "not": "Olay bağlı (top deliğe girince 'delik'; kutlamanın akışı aynı); ses dosyası yok (DENEME); oyun sessiz"
+     "durum": "var",
+     "not": "Deliğe düşme (2 çeşit), par altı biten delik ve tur sonu sesi (9 Aralık; public/sesler/efekt/). Kulakla ve gerçek telefonda denenmedi"
     },
     {
      "id": "ayarMuzikEfektAyri",
      "ad": "Müzik ve efekt ayrı aç-kapa",
      "durum": "var",
-     "not": "Ayarlar → Ses: Müzik, Efektler ve Ortam sesi ayrı anahtar, modüle bağlı; kapalı kanal hiçbir şey çalmaz. Ortam sesinin kendi seviyesi var (varsayılan %35). Telefonda hatırlanır (minigolf.ses). Efekt ve müzik dosyası yokken \"Efekt sesleri ve müzik yakında; şimdilik yalnız ortam sesi var\" notu görünür"
+     "not": "Ayarlar → Ses: Müzik, Efektler ve Ortam sesi ayrı anahtar; kapalı kanal hiçbir şey çalmaz. Ortam sesinin kendi seviyesi var (ilk açılışta %20, DENEME). Telefonda hatırlanır (minigolf.ses)"
     },
     {
      "id": "sesSeviyesi",
      "ad": "Ses seviyesi",
      "durum": "var",
-     "not": "Ayarlar → Ses → Ses seviyesi (0-100, bütün kanallara ortak; varsayılan en yüksek); 0'da ya da bütün kanallar kapalıyken hiçbir şey çalmaz. Ortam sesinde duyulur (ortak seviye × ortam seviyesi)"
+     "not": "Ayarlar → Ses → Ses seviyesi (0-100, bütün kanallara ortak; ilk açılışta orta, 50; Kemal, 9 Aralık); 0'da ya da bütün kanallar kapalıyken hiçbir şey çalmaz"
     }
    ]
   },
@@ -243,8 +244,8 @@
     {
      "id": "renkKorlugu",
      "ad": "Renk körlüğüne uygun",
-     "durum": "yarim",
-     "not": "Değişmedi (biçimi Kemal'in kararı): halka rengi seçimi (Krem/Lacivert/Kiremit), yıldız/rozetler simgeli; renk körü için genel mod yok"
+     "durum": "var",
+     "not": "Ayarlar → Görünüm → Renk körlüğü modu (9 Aralık, Kemal; belge 5.8): pist kenarı, bayrak, nişan oku ve küçük plan turuncu; \"top dışarı\" işareti mavi halka ve çarpı; menülerdeki kiremit de turuncu. Fener turunun sahnesinde etkisi yok. Gerçek kullanıcıyla denenmedi"
     },
     {
      "id": "animasyonAzalt",
@@ -262,7 +263,7 @@
      "id": "yerel",
      "ad": "Yerel kayıt",
      "durum": "var",
-     "not": "localStorage minigolf.* (turlar, yarimTur, kolayMod, halkaRengi, dil, pul, turPullari, pulAcilislari, denemeModu)"
+     "not": "localStorage minigolf.* (turlar, yarimTur, fenerTaslakTur, kolayMod, halkaRengi, dil, ses, yaziBoyu, animasyon, renkKorlugu, turPullari, pulAcilislari, pul (eski), denemeModu)"
     },
     {
      "id": "bulut",
@@ -298,25 +299,25 @@
      "id": "gizlilikPolitikasi",
      "ad": "Gizlilik politikası",
      "durum": "yarim",
-     "not": "Taslak hazır: Ayarlar → Hakkında → Gizlilik politikası ve herkese açık public/gizlilik.html (TR+EN; birleşince https://hkemal94.github.io/minigolf/gizlilik.html). İçerik veriler listesinden; veri sorumlusu H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026), destek e-postası contact@kems.company (10 Aralık 2026); TASLAK · hukuki kontrol bekliyor"
+     "not": "Taslak: Ayarlar → Hakkında → Gizlilik politikası ve https://hkemal94.github.io/minigolf/gizlilik.html (TR ve EN). 14 Aralık'tan beri mağaza sürümünün isteğe bağlı ödüllü reklamını (AdMob) da anlatır. Veri sorumlusu H. Kemal Gündoğdu (Kems Company) · contact@kems.company. Hukuki kontrol bekliyor"
     },
     {
      "id": "kvkk",
      "ad": "KVKK aydınlatma metni",
      "durum": "yarim",
-     "not": "Taslak: Hakkında → KVKK aydınlatma metni ve public/kvkk.html (TR+EN). Veri sorumlusu H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026); hukuki kontrol bekliyor"
+     "not": "Taslak: Hakkında → KVKK aydınlatma metni ve public/kvkk.html (TR ve EN); 14 Aralık'tan beri ödüllü reklamı da anlatır. Hukuki kontrol bekliyor"
     },
     {
      "id": "kullanimKosullari",
      "ad": "Kullanım koşulları",
      "durum": "yarim",
-     "not": "Taslak: Hakkında → Kullanım koşulları ve public/kosullar.html (TR+EN). Hukuki kontrol bekliyor"
+     "not": "Taslak: Hakkında → Kullanım koşulları ve public/kosullar.html (TR ve EN); yalnız web sürümünü anlatır, ödüllü reklamlı hâli yazılmadı. Hukuki kontrol bekliyor"
     },
     {
      "id": "lisanslarEmegiGecenler",
      "ad": "Lisanslar ve emeği geçenler",
      "durum": "yarim",
-     "not": "Oyun içinde Hakkında → Lisanslar ve emeği geçenler (docs/lisanslar.md'den: Poppins OFL, React/Three.js/R3F MIT, Vite MIT, TypeScript Apache 2.0, Poly Haven/ambientCG CC0, Kems Company modelleri, logo ve pullar 'yapay zekâ ile üretildi'). Emeği geçenlerin adları [Kemal] yer tutucu"
+     "not": "Oyun içinde Hakkında → Lisanslar ve emeği geçenler (docs/lisanslar.md'den: yazı tipi, yazılım, doku ve ses kaynakları, Kems Company modelleri, logo ve pullar). Emeği geçenlerin adları [Kemal] yer tutucu"
     }
    ]
   },
@@ -328,19 +329,19 @@
      "id": "veriGuvenligiFormu",
      "ad": "Veri güvenliği formu / gizlilik etiketleri",
      "durum": "yok",
-     "not": "Yok"
+     "not": "Yok. Ödüllü reklama göre yazılacak; örnek Cards Club ve DK Lite'ın docs/magaza/ belgeleri. Sıra DK Lite → Cards Club → Minigolf"
     },
     {
      "id": "yasDerecelendirme",
      "ad": "Yaş derecelendirmesi",
      "durum": "yok",
-     "not": "Yok"
+     "not": "Yok. Hedef yaş 13 ve üstü (Kemal, 9 Aralık). Veri güvenliği formuyla birlikte yazılacak"
     },
     {
      "id": "magazaGorselleri",
      "ad": "Mağaza görselleri",
      "durum": "yarim",
-     "not": "docs/ekranlar ve docs/galeri.json altında çok sayıda ekran görüntüsü ve çizim var; mağaza öne çıkan görseli ve mağaza boyutlu set yok"
+     "not": "docs/ekranlar, docs/bolumler (37 deliğin görüntüsü) ve tanıtım ekranları var; mağaza boyutunda set ve 1024 × 500 öne çıkan görsel yok"
     },
     {
      "id": "aciklama",
@@ -364,10 +365,10 @@
   }
  ],
  "veriler": [
-  "localStorage (cihazda): minigolf.turlar (tur sonuçları, yıldızlar), minigolf.yarimTur (yarım kalan tur), minigolf.kolayMod, minigolf.halkaRengi, minigolf.dil, minigolf.pul (eski), minigolf.turPullari, minigolf.pulAcilislari, minigolf.denemeModu (gizli deneme), minigolf.ses (müzik, efekt, seviye, titreşim), minigolf.yaziBoyu, minigolf.animasyon (8 Aralık). Kanıt: src/oyun/kayit.ts, src/ses/ses.ts, src/oyun/gorunum.ts, oyuncuAyarlari.ts, deneme.ts, metinler/index.ts, pul/*.ts",
-  "Ağ isteği yok: kodda fetch/XHR yok; kaynak kodundaki https adresleri yalnız ölçü kaynağı yorumları (maket/olculer.ts); yazı tipi @fontsource/poppins paketten; modeller ve dokular public/ altında yerel",
+  "localStorage (cihazda): minigolf.turlar (tur sonuçları, yıldızlar), minigolf.yarimTur ve minigolf.fenerTaslakTur (yarım kalan tur), minigolf.kolayMod, minigolf.halkaRengi, minigolf.dil, minigolf.ses (müzik, efekt, ortam, seviyeler, titreşim), minigolf.yaziBoyu, minigolf.animasyon, minigolf.renkKorlugu, minigolf.turPullari, minigolf.pulAcilislari, minigolf.pul (eski), minigolf.denemeModu (gizli deneme). Kanıt: src/oyun/*.ts, src/fener/turKaydi.ts, src/ses/ses.ts, src/metinler/index.ts, src/pul/*.ts",
+  "Dış ağ isteği yok: kodda yalnız oyunun kendi ses dosyalarını yükleyen bir fetch var (src/ses/ortam.ts); yazı tipi @fontsource/poppins paketten; modeller, dokular ve sesler public/ altında yerel",
   "Analitik, reklam SDK'sı, Firebase, hesap, satın alma: yok. Bağımlılıklar: three, @react-three/fiber, react, @fontsource/poppins",
-  "Cihaz: dokunma/fare, localStorage, \"hareketi azalt\" ayarı (matchMedia, saklanmaz) ve titreşim (navigator.vibrate, ayardan kapanır); kamera, mikrofon, konum yok; ses dosyası yok",
+  "Cihaz: dokunma/fare, localStorage, \"hareketi azalt\" ayarı (matchMedia, saklanmaz) ve titreşim (navigator.vibrate, ayardan kapanır); kamera, mikrofon, konum yok; ses kaydedilmez, yalnız çalınır",
   "Dolaylı: GitHub Pages barındırması IP/tarayıcı bilgisini sunucu günlüğüne düşürür"
  ]
 }
