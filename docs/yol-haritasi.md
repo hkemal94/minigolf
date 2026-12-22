@@ -1,5 +1,8 @@
 # Minigolf · Yol haritası
 
+**Kısaca:** Stadyum turu oynanıyor, Fener turu taslak; Zeytinyağı ve Imperial turlarının planı hazır.  
+**Sırada:** Stadyum'un görünümü biraz düzeltilecek, sonra Imperial turunun ilk deneme deliği yapılacak.
+
 > **TASLAK · Kemal onaylamadı.** Sıra tasarım belgesindeki kararlardan
 > (`docs/tasarim-belgesi.md`). Tarih ve süre yazılmadı (veri yok). Her adım küçük, tek PR'la gelir;
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
