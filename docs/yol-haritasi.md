@@ -1,12 +1,22 @@
 # Minigolf · Yol haritası
 
-**Kısaca:** Stadyum turu oynanıyor, Fener turu taslak; Imperial turunun dört deneme deliği (13, 14, 15, 17), Zeytinyağı turunun planı hazır.  
-**Sırada:** Imperial'in üç iç deliği (restoran, lobby bar, bankoların önü) telefonda denenecek; sonra otelin dışındaki deliklere geçilecek.
+**Kısaca:** Stadyum turu oynanıyor, Fener turu taslak; Imperial turunun yedi deneme deliği (1, 2, 3, 13, 14, 15, 17), Zeytinyağı turunun planı hazır.  
+**Sırada:** Imperial'in yeni delikleri telefonda denenecek; sonra otelin ön yüzündeki delikler (sağ kule, ön teras, sütunlu bölüm) yapılacak.
 
 > **TASLAK · Kemal onaylamadı.** Sıra tasarım belgesindeki kararlardan
 > (`docs/tasarim-belgesi.md`). Tarih ve süre yazılmadı (veri yok). Her adım küçük, tek PR'la gelir;
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
+
+## The Imperial Kemsköy: deneme delikleri 1, 2 ve 3 (22 Aralık 2026; öneri, `ajans/imperial-1-3`)
+
+Kemal iç delikleri beğendi; turun başı geldi, otelin girişinin çevresi. **Oyunda** (yalnız önizlemede, `?imperialOnizleme=1&delik=1`, `2`, `3`): **1**
+kısa ve kolay açılış, kenarlar deliğe doğru daralır; **2** Otel Yolu'nun kıvrımında taş babalar biri kısa ve dar, biri uzun ve geniş iki yol
+ayırır; **3** top otelin duvarı boyunca gider, köşedeki eğik kenardan sekip köşenin ardına döner. Delik seçici açılır liste oldu. Kroki ve oyun
+yan yana `docs/galeri/imperial/kroki-ve-oyun-01.jpg`, `-02`, `-03`; bölüm kartları `docs/bolumler.json` (taslak). Belge 3.7. Ölçü, par DENEME.
+**Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844) açılış, vuruş, deliğe giriş; çerçeve içinde delikler arasında geçiş,
+300–390 piksel ende düğmelerin tek satırda kalması; fizik hesabı (belge 3.7). **Denenmedi:** gerçek telefonda, parmakla; KKM'nin kendi
+çerçevesinde; kare hızı. **Kemal'den:** telefonda bakmak.
 
 ## The Imperial Kemsköy: deneme delikleri 13 ve 15 (22 Aralık 2026; öneri, `ajans/imperial-13-15`)
 

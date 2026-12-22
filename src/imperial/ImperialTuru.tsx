@@ -14,7 +14,9 @@ import { DokuluSahne, Kontrol, Parcalar, golgeli, kutuGeo, levha, useDokular } f
 import { ASANSOR, AVLU, BANKLAR, BOLGELER, CESME, DELIK, IC_DERINLIK, KAPI, KENAR, OTEL, PALMIYE, PIST, RENK, SACAK, SAKSI, SAKSILAR, SERVILER, TARHLAR, YOLLAR } from './plan';
 import { IMPERIAL_17 } from './delik';
 import { IMPERIAL_14 } from './delik14';
+import { IMPERIAL_1, IMPERIAL_2, IMPERIAL_3 } from './disDelik';
 import { IMPERIAL_13, IMPERIAL_15 } from './icDelik';
+import { DIS_SAHNELER } from './OtelGirisi';
 import { Bankolar, Pist15 } from './Bankolar';
 import { Bayrak, LobiBar, Pist14 } from './LobiBar';
 import { Pist13, Restoran } from './Restoran';
@@ -23,8 +25,8 @@ import '../oyun/oyun.css';
 import '../fener/fener.css';
 import './imperial.css';
 
-// ?imperialOnizleme=1 · THE IMPERIAL KEMSKÖY · TASLAK TUR, dört deneme deliği (Kemal, 22 Aralık 2026): 17 (açılışta),
-// içeride 13 (restoran), 14 (lobby bar), 15 (bankoların önü); &delik=13, 14, 15. Alttaki düğmelerle birinden öbürüne geçilir; adres de değişir (KKM bu adresi çerçevede açar). Oyuncuya kapalı: ana ekranda kartı
+// ?imperialOnizleme=1 · THE IMPERIAL KEMSKÖY · TASLAK TUR, deneme delikleri (Kemal, 22 Aralık 2026): 17 (açılışta),
+// girişin çevresinde 1, 2, 3, içeride 13 (restoran), 14 (lobby bar), 15 (bankoların önü); &delik=N. Alttaki listeyle birinden öbürüne geçilir; adres de değişir (KKM bu adresi çerçevede açar). Oyuncuya kapalı: ana ekranda kartı
 // yok, yalnız bu adresle açılır (Fener ve Merkez önizlemesi gibi); kayıt, yıldız, pul yok. Oynanış Fener'in taslak delik sahnesi; görünüş
 // Zeytinyağı deneme deliğinin tarzında (gün ışığı, mat yüzey, kiremit kenar). Otelin biçimi plandan ve 3B modelden (plan.ts). Biçimler kodla
 // çizilir; dokular öbür turlarınki (yeni doku, model, ses yok). Görünüşteki her şey DENEME.
@@ -271,6 +273,9 @@ function Otel() {
 // Önizlemedeki delikler: fizik, sahne, yer yazısı ve gölge kutusu.
 type Onizleme = { d: TaslakDelik; Sahne: ComponentType; Pist: ComponentType; yer: MetinAnahtari; isik: { hedef: readonly [number, number, number]; kutu: number; uzaklik: number; yakin: number; uzak: number } };
 const DELIKLER: Onizleme[] = [
+  { d: IMPERIAL_1, ...DIS_SAHNELER[1], yer: 'imperial.yer1', isik: { hedef: [0, 0, 5], kutu: 14, uzaklik: 40, yakin: 4, uzak: 80 } },
+  { d: IMPERIAL_2, ...DIS_SAHNELER[2], yer: 'imperial.yer2', isik: { hedef: [2, 0, 14], kutu: 14, uzaklik: 40, yakin: 4, uzak: 80 } },
+  { d: IMPERIAL_3, ...DIS_SAHNELER[3], yer: 'imperial.yer3', isik: { hedef: [0, 0, 0], kutu: 14, uzaklik: 40, yakin: 4, uzak: 80 } },
   { d: IMPERIAL_13, Sahne: Restoran, Pist: Pist13, yer: 'imperial.yer13', isik: { hedef: [-1, 0, -13], kutu: 14, uzaklik: 28, yakin: 4, uzak: 54 } },
   { d: IMPERIAL_14, Sahne: LobiBar, Pist: Pist14, yer: 'imperial.yer14', isik: { hedef: [0, 0, -10], kutu: 14, uzaklik: 28, yakin: 4, uzak: 54 } },
   { d: IMPERIAL_15, Sahne: Bankolar, Pist: Pist15, yer: 'imperial.yer15', isik: { hedef: [1.5, 0, -9], kutu: 15, uzaklik: 28, yakin: 4, uzak: 54 } },
@@ -341,14 +346,14 @@ export default function ImperialTuru() {
       </div>
       {!temiz && (
         <nav className="fo-alt im-alt">
-          {/* Delik seçici: dar ekranda taşmasın diye tek parça, yalnız sayılar */}
-          <div className="im-secici" role="group">
+          {/* Delik seçici: delik sayısı arttıkça taşmasın diye açılır liste */}
+          <select className="im-secici" value={no} aria-label={m('imperial.delikSec')} onChange={(e) => sec(Number(e.target.value))}>
             {DELIKLER.map((o) => (
-              <button key={o.d.no} className={o.d.no === no ? 'secili' : ''} aria-pressed={o.d.no === no} aria-label={m('oyna.delik', o.d.no)} onClick={() => sec(o.d.no)}>
-                {o.d.no}
-              </button>
+              <option key={o.d.no} value={o.d.no}>
+                {m('oyna.delik', o.d.no)}
+              </option>
             ))}
-          </div>
+          </select>
           <button onClick={() => setYeniden((n) => n + 1)}>{m('oyna.yeniden')}</button>
           <button className="fo-topa-don" onClick={() => setTopaDon((n) => n + 1)} aria-label={m('oyna.topaDon')} title={m('oyna.topaDon')}>
             <Simge ad="topaDon" boy={20} kalinlik={1.8} />
