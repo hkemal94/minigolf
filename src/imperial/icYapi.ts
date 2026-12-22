@@ -62,7 +62,7 @@ export function yapici(dokular: Dokular) {
   };
   const kiremit = new MeshStandardMaterial({ color: RENK.kenar, roughness: 0.6 });
   const kenar = (n: Nokta[]) => {
-    for (const g of kenarGeolari(n)) L.push(golgeli(new Mesh(g, kiremit)));
+    for (const g of kenarGeolari(n, PIST.kenarYukseklik)) L.push(golgeli(new Mesh(g, kiremit)));
   };
   return { L, duvarM, silme, cam, kutu, yumusak, govde, tabla, silindir, boydan, duvarCizgisi, pencereliCephe, kenar };
 }

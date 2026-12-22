@@ -8,12 +8,12 @@ import { kutu, silindir } from '../oyun/fizik';
 
 type Nokta = [number, number];
 
-// Kiremit kenarın eni ve boyu: bütün turlarda aynı (src/maket/olculer.ts → bordurEn, bordurYukseklik).
+// Kiremit kenarın eni ve boyu (src/maket/olculer.ts → bordurEn, bordurYukseklik). Imperial'de boy 0,10 (plan.ts → PIST).
 export const KENAR_OLCUSU = { en: 0.06, boy: 0.08 } as const;
 
 export const YUMUSAK = {
   pist: 0.45, // yay köşeden bu kadar önce başlar (m); dik köşede yarıçap da bu, geniş açıda yay kendiliğinden büyür
-  adim: 6, // yayın parçaları (derece)
+  adim: 9, // yayın parçaları (derece); 45 cm'lik yayda gerçek daireden 1,5 mm'den az sapar, her parça fizikte bir kutu
   kenarUst: 0.024, // kiremit kenarın üstündeki yuvarlaklık (m; kenarın yarı eni 0,03)
   tezgah: 0.14, // banko ve bar tezgâhının köşeleri (üstten bakınca)
   dudak: 0.035, // kenarın pistin yanından aşağı sarkan yuvarlak dudağı (m); pist kurulmuş bir stand gibi durur
@@ -48,7 +48,7 @@ export function yumusat(n: Nokta[], koseler: Nokta[], t: number = YUMUSAK.pist, 
     let fark = Math.atan2(p[1] + db[1] * t - m[1], p[0] + db[0] * t - m[0]) - a0;
     while (fark > Math.PI) fark -= 2 * Math.PI;
     while (fark < -Math.PI) fark += 2 * Math.PI;
-    const adet = Math.max(5, Math.ceil(((Math.abs(fark) * 180) / Math.PI) / YUMUSAK.adim));
+    const adet = Math.max(4, Math.ceil(((Math.abs(fark) * 180) / Math.PI) / YUMUSAK.adim));
     for (let k = 0; k <= adet; k++) sonuc.push([m[0] + r * Math.cos(a0 + (fark * k) / adet), m[1] + r * Math.sin(a0 + (fark * k) / adet)]);
   });
   return sonuc;

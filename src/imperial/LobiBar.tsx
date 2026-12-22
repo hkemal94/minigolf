@@ -41,7 +41,7 @@ export function Pist14() {
     const L: Mesh[] = [];
     L.push(golgeli(new Mesh(levha(PIST14, 0, PIST.kalinlik, GORUNUS.dokuBoyu.ahsap), dokuluMalzeme(dokular, 'ahsap', new Color(RENK14.tahta), 0.9)), false));
     const kiremit = new MeshStandardMaterial({ color: RENK14.kenar, roughness: 0.6 });
-    for (const g of kenarGeolari(KENAR14)) L.push(golgeli(new Mesh(g, kiremit)));
+    for (const g of kenarGeolari(KENAR14, PIST.kenarYukseklik)) L.push(golgeli(new Mesh(g, kiremit)));
     return birlestir(L);
   }, [dokular]);
   return (

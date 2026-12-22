@@ -38,7 +38,8 @@ export const RENK = {
   delik: '#141414',
 } as const;
 
-export const PIST = { en: 1.0, kenarYukseklik: 0.08, kenarEn: 0.06, kalinlik: 0.13 } as const; // en ve kalınlık (standın yüksekliği) DENEME; kenarın boyu, eni öbür turlardaki gibi
+export const PIST = { en: 1.0, kenarYukseklik: 0.1, kenarEn: 0.06, kalinlik: 0.13 } as const; // en ve kalınlık (standın yüksekliği) DENEME; kenarın eni öbür turlardaki
+// gibi, boyu 2 cm fazla (DENEME): deliğin ağzına hızlı çarpıp zıplayan top arkadaki kenarı daha az aşar
 
 // ---------- Otel (yalnız görünüş; asansörün pistin yanındaki camı fiziğe girer) ----------
 export const AVLU = { x0: -12, x1: 12, z0: 0, z1: 36 } as const;

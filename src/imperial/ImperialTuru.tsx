@@ -47,7 +47,7 @@ function Pist() {
     for (const b of BOLGELER) liste.push(golgeli(new Mesh(levha(b.cokgen, 0, PIST.kalinlik, b.tur === 'tas' ? TAS_BOY * 0.8 : GORUNUS.dokuBoyu.cim), b.tur === 'tas' ? tas : cim), false));
     // Kenar: fizikteki çizginin aynısı; üstü yuvarlak kesit (yumusakGeo.ts).
     const kiremit = new MeshStandardMaterial({ color: RENK.kenar, roughness: 0.6 });
-    for (const g of kenarGeolari(KENAR)) liste.push(golgeli(new Mesh(g, kiremit)));
+    for (const g of kenarGeolari(KENAR, PIST.kenarYukseklik)) liste.push(golgeli(new Mesh(g, kiremit)));
     return birlestir(liste);
   }, [dokular]);
   return (

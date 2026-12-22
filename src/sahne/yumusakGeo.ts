@@ -34,9 +34,8 @@ export function yumusakTablaGeo(x: number, z: number, yari: number, y0: number, 
 }
 
 // Kenarın yarım kesiti: altta pistin yanına sarkan yuvarlak dudak, dik yüz, üstte çeyrek yay, düz tepe. [ortadan uzaklık, yükseklik, normal yana, normal yukarı]
-function yarimKesit(): [number, number, number, number][] {
+function yarimKesit(h: number): [number, number, number, number][] {
   const w = KENAR_OLCUSU.en / 2;
-  const h = KENAR_OLCUSU.boy;
   const r = YUMUSAK.kenarUst;
   const s: [number, number, number, number][] = [];
   for (let i = 0; i <= 3; i++) {
@@ -51,10 +50,10 @@ function yarimKesit(): [number, number, number, number][] {
 }
 
 // Kiremit kenar: üstü yuvarlak kesit çizgi boyunca kesintisiz sürülür; açık uçlar yarım kubbe gibi biter.
-export function kenarGeolari(n: readonly Nokta[]): BufferGeometry[] {
+export function kenarGeolari(n: readonly Nokta[], boy: number = KENAR_OLCUSU.boy): BufferGeometry[] {
   const q = n.filter((p, i) => i === 0 || Math.hypot(p[0] - n[i - 1][0], p[1] - n[i - 1][1]) > 1e-6);
   const kapali = Math.hypot(q[0][0] - q[q.length - 1][0], q[0][1] - q[q.length - 1][1]) < 1e-6;
-  const yarim = yarimKesit();
+  const yarim = yarimKesit(boy);
   const kesit = [...yarim, ...[...yarim].reverse().map(([a, b, c, d]) => [-a, b, -c, d] as [number, number, number, number])];
   const yon = (a: Nokta, b: Nokta): Nokta => {
     const u = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -85,7 +84,7 @@ export function kenarGeolari(n: readonly Nokta[]): BufferGeometry[] {
   g.setAttribute('normal', new Float32BufferAttribute(normal, 3));
   g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
   const uclar = kapali ? [] : [q[0], q[son]].map(([x, z]) => {
-    const l = new LatheGeometry([...yarim.map(([a, y]) => new Vector2(a, y)), new Vector2(0, KENAR_OLCUSU.boy)], 12);
+    const l = new LatheGeometry([...yarim.map(([a, y]) => new Vector2(a, y)), new Vector2(0, boy)], 12);
     l.translate(x, 0, z);
     return l;
   });

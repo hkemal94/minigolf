@@ -8,6 +8,12 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## The Imperial Kemsköy: kenar 2 cm yükseldi (22 Aralık 2026; öneri, `ajans/imperial-kenar-duzeltme`)
+
+**Oyunda** (yalnız önizlemede): yedi deneme deliğinde kiremit kenar 8 yerine 10 cm; deliğin ağzına hızlı çarpıp zıplayan top daha az dışarı çıkar (1 ve
+3'te köşeli hâlinden de az). Topun hareket hesabı 14, 15 ve 17'de hafifledi. Belge 3.7. **Denendi:** `npm run build` temiz; bilgisayarda görüntü; fizik
+hesabı. **Denenmedi:** gerçek telefonda; kare hızı.
+
 ## Zeytinyağı fabrikası: köşeler yumuşak (22 Aralık 2026; öneri, `ajans/zeytinyagi-yumusak-kose`)
 
 Kemal Imperial'in yumuşak köşeleri için "Güzel görünüyor" dedi; öbür turlara tur tur geliyor. **Oyunda** (yalnız `?tur=zeytinyagi`, taslak): 1. deliğin iki

@@ -1299,6 +1299,9 @@ yüksek; kural ve ölçüler 5.2'de. Krokiler ve yan yana görüntüler yenilend
 - *Hesapla deneme (eski ve yeni köşeler aynı vuruşlarla, yedi delikte 80.640 vuruş):* top hiç takılmadı; 160'ı (%0,2) kenarı aşıp dışarı çıktı
   (eskide 80.280 vuruşta 99; artışın çoğu 1'de ve 3'te). 3'te köşeden sektirme korundu: baştan 2520 vuruşun 311'i köşenin ardına ya da deliğe
   gitti (eskide 269).
+- *Kenar 10 cm (22 Aralık; öneri, `ajans/imperial-kenar-duzeltme`; DENEME):* aynı yerlerden aynı vuruşlarla denenince köşenin yaylanması dışarı çıkmayı
+  çok az artırmış (1'de 6480 vuruşta 54 → 57, 3'te 7920 vuruşta 30 → 32); asıl neden deliğin ağzına hızlı çarpan topun zıplayıp arkadaki kenarı
+  aşması. Turun kenarı 8 yerine 10 cm: 1'de 45, 3'te 24; deliğe giren vuruş azalmadı. Çarpışma hesabı 14, 15 ve 17'de yaklaşık yarıya indi.
 
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
@@ -2004,6 +2007,7 @@ halleri içime sinmedi." Kural ortak yerde durur (`src/sahne/yumusak.ts`), yeni 
 - *Pist köşesi yayla döner.* Yay köşeden 45 cm önce başlar (1'in hunisinde 70 cm); açı genişledikçe yay büyür. Kroki, çizim ve topun çarptığı
   kenar aynı yaydır. 3'te eğik kenarın ortası düz kalır, topu köşenin ardına sektirir.
 - *Kenar yuvarlak:* üstü yuvarlak kesit, altta pistin yanına sarkan yuvarlak dudak; köşelerde ek yeri yok.
+- *Kenarın boyu* Imperial'de 10 cm, öbür turlarda 8 cm.
 - *Pist kurulmuş bir stand gibi durur:* üstü çevresindeki zeminden 13 cm yukarıda (önce 6 cm).
 - *Eşyada küçük pah:* banko, bar tezgâhı, saksı, basamak, masa, koltuk.
 Bütün ölçüler DENEME. Önce ve sonra: `docs/ekranlar/imperial-yumusak-kose/once-sonra.jpg`.
