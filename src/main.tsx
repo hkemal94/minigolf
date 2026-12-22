@@ -32,11 +32,18 @@ const MerkezOnizleme = lazy(() => import('./merkez/MerkezOnizleme'));
 // ?tur=zeytinyagi Zeytinyağı fabrikası TASLAK turu: tek deneme deliği (Kemal, 13 Aralık 2026 soru turu; ana ekranda kartı yok, ayrı yüklenir).
 const zeytinyagi = adres.get('tur') === 'zeytinyagi';
 const ZeytinyagiTuru = lazy(() => import('./zeytinyagi/ZeytinyagiTuru'));
+// ?imperialOnizleme=1 The Imperial Kemsköy TASLAK turu: tek deneme deliği, 17 (Kemal, 22 Aralık 2026; ana ekranda kartı yok, ayrı yüklenir).
+const imperialOnizleme = adres.has('imperialOnizleme');
+const ImperialTuru = lazy(() => import('./imperial/ImperialTuru'));
 
 // Her açılış ana ekran (29 Kasım 2026; 8 Aralık: ?oyna=1 de, yalnız deneme botu ?oyna=1&bot=1 turu doğrudan açar).
 createRoot(document.getElementById('kok')!).render(
   <StrictMode>
-    {zeytinyagi ? (
+    {imperialOnizleme ? (
+      <Suspense fallback={null}>
+        <ImperialTuru />
+      </Suspense>
+    ) : zeytinyagi ? (
       <Suspense fallback={null}>
         <ZeytinyagiTuru />
       </Suspense>

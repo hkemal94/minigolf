@@ -8,6 +8,15 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## The Imperial Kemsköy: deneme deliği 17 (22 Aralık 2026; öneri, `ajans/imperial-17-deneme`)
+
+Kemal (22 Aralık): ilk deneme deliği 17, avlu, cam asansörün yanı. **Oyunda:** yalnız **`?imperialOnizleme=1`** adresiyle açılan taslak; ana ekranda
+kartı yok, öbür turlar aynı. Taş yol avludan asansöre gelir; saksı düz yolu kapatır, top asansörün camından sekip arkadaki çim köşeye
+girer. Otel giriş katı planı ve 3B modelden. Kroki ve oyun yan yana `docs/galeri/imperial/kroki-ve-oyun.jpg`; bölüm kartı `docs/bolumler.json`
+(taslak). Belge 3.7. Ölçü, par (3), zorluk, renk DENEME.
+**Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844) açılış, nişan, vuruş ve deliğe giriş; fizik hesabı (belge 3.7).
+**Denenmedi:** gerçek telefonda, parmakla; kare hızı. **Kemal'den:** telefonda açıp bakmak; beğenirse sırada 14 (lobby bar).
+
 ## Zeytinyağı ve Imperial turlarının planı (22 Aralık 2026; öneri, `ajans/zeytin-imperial-kararlari`)
 
 Oyunda değişen yok; yalnız belge. İki turun 18'er deliklik listesi tasarım belgesine girdi (Zeytinyağı 3.6, Imperial 3.7), Kemal'in 22 Aralık

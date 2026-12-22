@@ -51,8 +51,8 @@ const DOSEME_DOKU_BOYU = 1.1;
 const Y_AVLU = -PIST.kalinlik; // avlu döşemesinin üstü
 
 const DokuBaglami = createContext<Dokular | null>(null);
-const useDokular = () => useContext(DokuBaglami)!;
-function DokuluSahne({ children }: { children: ReactNode }) {
+export const useDokular = () => useContext(DokuBaglami)!;
+export function DokuluSahne({ children }: { children: ReactNode }) {
   const gl = useThree((s) => s.gl);
   const yuklenen = useLoader(TextureLoader, dokuDosyalari(DOKULAR));
   const dokular = useMemo(() => dokulariHazirla(yuklenen, gl, DOKULAR), [yuklenen, gl]);
@@ -60,7 +60,7 @@ function DokuluSahne({ children }: { children: ReactNode }) {
 }
 
 // Plandaki çokgen (x, z) yatay bir levha olur: üstü yUst, kalınlığı kalinlik. Doku dünyaya göre yerleşir.
-function levha(cokgen: readonly Nokta[], yUst: number, kalinlik: number, dokuBoyu: number): BufferGeometry {
+export function levha(cokgen: readonly Nokta[], yUst: number, kalinlik: number, dokuBoyu: number): BufferGeometry {
   const sekil = new Shape(cokgen.map(([x, z]) => new Vector2(x, -z)));
   const g = new ExtrudeGeometry(sekil, { depth: kalinlik, bevelEnabled: false, curveSegments: 1 });
   g.rotateX(-Math.PI / 2);
@@ -70,12 +70,12 @@ function levha(cokgen: readonly Nokta[], yUst: number, kalinlik: number, dokuBoy
   return sonuc;
 }
 // Eksenlere paralel kutu (dokulu).
-function kutuGeo(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, dokuBoyu: number): BufferGeometry {
+export function kutuGeo(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, dokuBoyu: number): BufferGeometry {
   const g = new BoxGeometry(x1 - x0, y1 - y0, z1 - z0);
   g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
   return dunyaYerlesimi(g, null, dokuBoyu);
 }
-const golgeli = (o: Mesh, at = true) => {
+export const golgeli = (o: Mesh, at = true) => {
   o.castShadow = at;
   o.receiveShadow = true;
   return o;
@@ -137,7 +137,7 @@ function DelikBayragi() {
   );
 }
 
-function Parcalar({ parcalar }: { parcalar: Mesh[] }) {
+export function Parcalar({ parcalar }: { parcalar: Mesh[] }) {
   useEffect(() => () => parcalar.forEach((o) => o.geometry.dispose()), [parcalar]);
   return (
     <group>
@@ -545,7 +545,7 @@ function Zeytinler() {
 // açık mavi. Işık: Stadyum'un gün ışığıyla aynı değerler; gölge kutusu avluyu ve binayı kaplar; kare hızı düşükse gölgeler kapanır.
 const ISIK_HEDEF = [2, 0, -4.6] as const;
 
-function Kontrol({ kontrolRef }: { kontrolRef: { current: OrbitControls | null } }) {
+export function Kontrol({ kontrolRef }: { kontrolRef: { current: OrbitControls | null } }) {
   const { camera, gl } = useThree();
   const kontrol = useMemo(() => {
     const k = new OrbitControls(camera, gl.domElement);
