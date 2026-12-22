@@ -6,21 +6,25 @@
 // Titreşim telefonda navigator.vibrate varsa çalışır (web'de
 // iPhone Safari desteklemez; desenler aşağıda TITRESIM, Kemal 8 Aralık). Ayarlar telefonda hatırlanır (minigolf.ses). Ekrandan ve 3B koddan ayrı.
 
+import type { Zemin } from '../oyun/zeminler';
+import { turunDosyalari, turunSesi, type SesTuru, type TurOlayi } from './turSesleri';
 import { calanBaglam, ortamDuzeyiAyarla, ortamKis, sesBaglami, sesDosyasiYukle } from './ortam';
 
 export type SesOlayi = 'vurus' | 'carpma' | 'delik' | 'su' | 'basari' | 'turSonu' | 'menu';
 
-// Efekt dosyaları (public/sesler/efekt/<ad>.ogg|mp3; 9 Aralık 2026). Birden çoksa sırayla değişir. Kemal dinleyip değiştirebilir.
-// Vuruş ve deliğe düşme Freesound'un herkese açık önizleme kayıtlarından (Kemal, 9 Aralık; docs/lisanslar.md).
-export const SES_DOSYALARI: Record<SesOlayi, string[]> = {
-  vurus: ['vurus'], // sopa topa vuruyor (Freesound önizleme kaydı)
-  carpma: ['carpma-1', 'carpma-2', 'carpma-3'], // kenara, engele çarpma (tahta vuruşu)
-  delik: ['delik-1', 'delik-2'], // top deliğe düşüyor (Freesound önizleme kaydı; iki kesit)
-  su: ['su-1', 'su-2'], // suya düşme (14'teki birikinti; Fener'de deniz)
+// Tura göre değişen dört ses (vuruş, çarpma, delik, su): eşleme src/ses/turSesleri.ts (Kemal, 22 Aralık 2026). Çalan tur delik ekranı açılınca
+// seçilir (sesTuruAyarla). Bütün turlarda aynı kalanlar burada (public/sesler/efekt/<ad>.ogg|mp3; 9 Aralık 2026).
+type OrtakOlay = Exclude<SesOlayi, TurOlayi>;
+export const ORTAK_SESLER: Record<OrtakOlay, string[]> = {
   basari: ['basari'], // delik par altında bitti (deliğe giriş sesinden hemen sonra)
-  turSonu: ['tur-sonu'], // turun son deliği bitip tur sonu açılınca
+  turSonu: ['tur-sonu'], // turun son deliği bitip tur sonu açılınca; bütün turlarda tek ses (Kemal, 22 Aralık 2026)
   menu: [], // menü tık dosya değil, kodla üretilir (menuTiki, aşağıda; Kemal 9 Aralık)
 };
+let sesTuru: SesTuru = 'stadyum';
+export const sesTuruAyarla = (t: SesTuru): void => {
+  sesTuru = t;
+};
+const dosyalar = (o: SesOlayi, zemin: Zemin | null): string[] => (o in ORTAK_SESLER ? ORTAK_SESLER[o as OrtakOlay] : turunSesi(sesTuru, o as TurOlayi, zemin));
 const EFEKT_KLASORU = `${import.meta.env.BASE_URL}sesler/efekt/`;
 // Karar (Kemal, 9 Aralık 2026): delikte müzik yok; yalnız ortam sesi ve efektler. Müzik dosyası eklenmez.
 export const MUZIK_DOSYALARI: string[] = [];
@@ -93,17 +97,18 @@ export function titret(desen: number | number[]): void {
 // Efektlerin kendi seviyeleri (1 = dosyanın seviyesi); sonra Ayarlar'daki seviyeyle çarpılır. DENEME (kulakla denenmedi).
 export const EFEKT_SEVIYESI: Record<SesOlayi, number> = { vurus: 1, carpma: 0.7, delik: 1, su: 0.8, basari: 0.6, turSonu: 0.6, menu: 0.5 };
 
-let hazirlandi = false;
-// Bütün efekt dosyalarını önden indirir (ilk çarpma gecikmesin). Ses bağlamı açıldıktan sonra bir kez.
+const hazirlanan = new Set<SesTuru>();
+// Çalan turun efekt dosyalarını önden indirir (ilk çarpma gecikmesin); her tur için bir kez.
 function efektleriHazirla(b: AudioContext): void {
-  if (hazirlandi) return;
-  hazirlandi = true;
-  for (const liste of Object.values(SES_DOSYALARI)) for (const ad of liste) void sesDosyasiYukle(b, EFEKT_KLASORU, ad);
+  if (hazirlanan.has(sesTuru)) return;
+  hazirlanan.add(sesTuru);
+  for (const ad of [...turunDosyalari(sesTuru), ...Object.values(ORTAK_SESLER).flat()]) void sesDosyasiYukle(b, EFEKT_KLASORU, ad);
 }
 
 // Oyun olayının efekt sesi (dosya yoksa sessiz). kat: bu çalışın seviyesi (çarpmada hıza göre; 0-1).
-export function efekt(o: SesOlayi, kat = 1): void {
-  const liste = SES_DOSYALARI[o];
+// zemin: vuruşta topun durduğu zemin (turSesleri.ts).
+export function efekt(o: SesOlayi, kat = 1, zemin: Zemin | null = null): void {
+  const liste = dosyalar(o, zemin);
   const duzey = kanalDuzeyi(ayar, 'efekt') * EFEKT_SEVIYESI[o] * kat;
   if (duzey <= 0 || liste.length === 0) return;
   const b = calanBaglam();
@@ -205,7 +210,7 @@ export const BASARI_GECIKME = 0.35;
 export const suyaDustu = (): void => efekt('su');
 
 // Efekt ya da müzik dosyası var mı (Ayarlar'daki "efekt sesleri ve müzik yakında" notu bunu okur; ortam sesi sayılmaz)
-export const sesDosyasiVar = () => MUZIK_DOSYALARI.length > 0 || Object.values(SES_DOSYALARI).some((l) => l.length > 0);
+export const sesDosyasiVar = () => MUZIK_DOSYALARI.length > 0 || turunDosyalari(sesTuru).length > 0;
 
 // MENÜ TIKI (Kemal, 9 Aralık 2026): dosya yok, kodla üretilir. Kısa, yumuşak "tahta blok" tıkı: tahta tınısında kısa bir ton
 // ve çok kısa bir gürültü vuruşu, birkaç milisaniyede söner. Efekt sesi ayarına uyar. Değerler DENEME (kulakla denenmedi).

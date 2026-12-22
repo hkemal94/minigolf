@@ -10,6 +10,7 @@ import { FenerSahnesi, ZORLUK } from './FenerOnizleme';
 import { TASLAK_DELIKLER, taslakDelik } from './deliklerTaslak';
 import { FENER_DELIK_SAYISI, FENER_HAZIR, fenerKaydiSil, fenerKaydiYaz, type FenerKaydi } from './turKaydi';
 import type { OyunBilgisi } from './Oyna';
+import { efekt } from '../ses/ses';
 import { TURLAR, turAdi, turBittiYaz } from '../oyun/turlar';
 import { turBittiPul, type TurPulu } from '../pul/kazanma';
 import { Pul } from '../pul/Pul';
@@ -102,6 +103,7 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
     pulIslendi.current = true;
     turBittiYaz(KIMLIK, toplamYildiz);
     setTurPulu(turBittiPul(KIMLIK) ?? 'tamam');
+    efekt('turSonu'); // bütün turlarda tek tur sonu sesi (Kemal, 22 Aralık 2026)
   }, [turSonu, toplamYildiz]);
 
   return (

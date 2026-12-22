@@ -53,7 +53,8 @@ export function zeytinDeligi(): TaslakDelik & { zeytinParcalari: ZeytinParca[] }
     delik: { x: DELIK[0], y: 0, z: DELIK[1], yaricap: 0.054, derinlik: FIZIK.delikDerinlik },
     topYaricap: R,
     // Pistin her yanı kenarlı; kenarın üstünden aşan top avlunun döşemesine düşer: dışarı (+1, son vuruşun yerine).
-    icerde: (x, y, z) => y > -PIST.kalinlik + R * 0.5 && x > x0 - 1 && x < x1 + 1 && z > z0 - 1 && z < z1 + 1,
+    // Deliğin içine düşen top dışarı sayılmaz (22 Aralık 2026: sayılıyordu; delik bitmiyor, deliğe düşme sesi hiç çalmıyordu).
+    icerde: (x, y, z) => Math.hypot(x - DELIK[0], z - DELIK[1]) < 0.054 || (y > -PIST.kalinlik + R * 0.5 && x > x0 - 1 && x < x1 + 1 && z > z0 - 1 && z < z1 + 1),
     pistte: (x, y, z) => y > -0.05 && x >= x0 - R && x <= x1 + R && z >= z0 - R && z <= z1 + R,
   };
   return {

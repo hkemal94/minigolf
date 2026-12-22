@@ -7,12 +7,13 @@ import { DENEME as OLCU, TOP_YARICAP } from '../maket/olculer';
 import { FIZIK, GORUNUS, GORUS, PUAN, SEFFAFLIK, VURUS } from '../oyun/ayarlar';
 import { engelArkasinda, seffafDegerler, seffafYap } from '../oyun/seffaflik';
 import { hareketAzMi, renkKorluguOku } from '../oyun/gorunum';
-import { adimAt, hareketliItme, vur, yeniTop, zamaniIlerlet, type Top } from '../oyun/fizik';
+import { adimAt, alttakiZemin, hareketliItme, vur, yeniTop, zamaniIlerlet, type Top } from '../oyun/fizik';
 import { vurusHizi } from '../oyun/tahmin';
 import { VurusGostergesi, gostergeYazisiYeri, type GostergeDurumu } from '../oyun/VurusGostergesi';
 import { metre } from '../maket/metre';
 import { m } from '../metinler';
-import { carpma, deligeGirdi, efekt, efektleriOndenYukle, suyaDustu } from '../ses/ses';
+import { carpma, deligeGirdi, efekt, efektleriOndenYukle, sesTuruAyarla, suyaDustu } from '../ses/ses';
+import type { SesTuru } from '../ses/turSesleri';
 import { yuvarlanma, yuvarlanmaDur, zeminSesi } from '../ses/yuvarlanma';
 import { dokuluMalzeme, dunyaYerlesimi, type DokuAdi, type Dokular } from '../oyun/dokular';
 import { renk } from '../sahne/renkler';
@@ -482,15 +483,17 @@ const yildizHesap = (par: number, vurus: number) => {
 
 // engel: burnun arazisi, duvarları, feneri, bitkileri ve pistleri (src/fener/FenerOnizleme.tsx); top bunların arkasında kalınca
 // aradaki yer topun çevresinde şeffaflaşır (src/oyun/seffaflik.ts, Stadyum'daki gibi). topaDon: "Topa dön" düğmesine her basışta artar.
+// tur: hangi turun sesleri çalar (src/ses/turSesleri.ts; verilmezse Fener).
 // delik: Fener dışındaki taslak delik (Zeytinyağı fabrikası deneme deliği, src/zeytinyagi/; 14 Aralık 2026). Verilmezse Fener'in no. deliği.
-export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, delik }: { no: number; kontrol: { current: OrbitControls | null }; bildir: (b: OyunBilgisi) => void; yeniden: number; engel?: { current: Group | null }; topaDon?: number; delik?: TaslakDelik }) {
+export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, delik, tur = 'fener' }: { no: number; kontrol: { current: OrbitControls | null }; bildir: (b: OyunBilgisi) => void; yeniden: number; engel?: { current: Group | null }; topaDon?: number; delik?: TaslakDelik; tur?: SesTuru }) {
   const { camera, gl, size } = useThree();
   const d = delik ?? taslakDelik(no)!;
   // Delik açılınca efekt dosyaları önden iner; kapanınca yuvarlanma sesi durur (9 Aralık 2026).
   useEffect(() => {
+    sesTuruAyarla(tur);
     efektleriOndenYukle();
     return () => yuvarlanmaDur();
-  }, []);
+  }, [tur]);
   const durum = useMemo<Durum>(
     () => {
       // Hareketli engelin zamanı her açılışta baştan (önizlemede ışık kendi döner; oyun başlayınca saat oyunun).
@@ -726,7 +729,7 @@ export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, de
         const t = durum.top;
         durum.onceki = [t.x, t.y, t.z];
         vur(t, n.yonX, n.yonZ, vurusHizi(n.guc));
-        efekt('vurus'); // vuruş sesi (9 Aralık 2026)
+        efekt('vurus', 1, alttakiZemin(d.dunya, durum.onceki[0], durum.onceki[2])); // vuruş sesi: tura ve zemine göre (22 Aralık 2026)
         durum.vurus += 1;
       }
       bilgi({ guc: null });
