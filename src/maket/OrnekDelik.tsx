@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react';
 import { CanvasTexture, Color, DoubleSide, Object3D, RepeatWrapping, Shape, SRGBColorSpace, type InstancedMesh } from 'three';
 
 import { renk } from '../sahne/renkler';
+import { TARZ } from '../sahne/tarz';
 import { StatSahnesi, EkranKonumu, type Kesim } from './StatSahnesi';
 import { Bordur, Baslangic, Top, BayrakliDelik, KesikNisan, KalinCizgi, GucHalkasi } from './Pist';
 import { DENEME, ESYA, MODEL, TOP_YARICAP } from './olculer';
@@ -633,7 +634,7 @@ export const SUNDURMA_KESIMI: Kesim = {
   y1: MODEL.binaYukseklik + 0.2,
   malzemeler: ['kiremit1'],
 };
-const SAYDAM_CATI = { color: '#C8613F', transparent: true, opacity: 0.22, depthWrite: false, roughness: 1 } as const;
+const SAYDAM_CATI = { color: TARZ.cati, transparent: true, opacity: 0.22, depthWrite: false, roughness: 1 } as const;
 export function SaydamCatilar() {
   const derin = MODEL.binaOnX - MODEL.sundurmaCatiX;
   const egim = MODEL.sundurmaCatiAltDuvar - MODEL.sundurmaCatiAltDis;
@@ -686,7 +687,7 @@ export const ODALAR = [13, 14, 15];
 
 const BETON = '#C9C1B0';
 const DUVAR_BOYA = '#D9D2C3'; // tünelin ve odaların boyalı duvarı (DENEME)
-const KAPI_MAVI = '#3E6E8E'; // modeldeki mavi kapının rengi (kulüp binası)
+const KAPI_RENGI = TARZ.tahta; // iç kapılar ahşap (22 Aralık 2026; önce mavi). Doğramanın koyu yeşili kapalı odada neredeyse siyah görünüyordu
 const AHSAP = '#8A6A4A';
 const AHSAP_ACIK = '#A9845C';
 const DOLAP = '#5E7389';
@@ -734,7 +735,7 @@ export function Tunel() {
       {/* Tünelin ucu: duvar (üstü bir üst basamağın hizasında) */}
       <Kutu k={{ x0: TUNEL.x0 - td, x1: TUNEL.x1 + td, z0: TUNEL.z1, z1: zSon }} y0={0} y1={kapaliSiraY(9)} renkKodu={DUVAR_BOYA} />
       {/* Soyunma odasının kapısı: batı duvarında (15. delik bu kapıdır; burada kapalı) */}
-      <Kutu k={{ x0: TUNEL.x0 - 0.01, x1: TUNEL.x0 + 0.015, z0: DENEME.tunelKapiZ0, z1: DENEME.tunelKapiZ1 }} y0={0} y1={kapiY} renkKodu={KAPI_MAVI} golge={false} />
+      <Kutu k={{ x0: TUNEL.x0 - 0.01, x1: TUNEL.x0 + 0.015, z0: DENEME.tunelKapiZ0, z1: DENEME.tunelKapiZ1 }} y0={0} y1={kapiY} renkKodu={KAPI_RENGI} golge={false} />
     </group>
   );
 }
@@ -799,7 +800,7 @@ export function SoyunmaOdasi() {
       <OdaDuvari k={{ x0: -d, x1: 0, z0: 0, z1: SOYUNMA_KAPI[0] }} uzak={false} />
       <OdaDuvari k={{ x0: -d, x1: 0, z0: SOYUNMA_KAPI[1], z1: SOYUNMA_EN }} uzak={false} />
       {/* Kapı (tünelden; kapalı): alçak çizilir */}
-      <Kutu k={{ x0: -d, x1: 0, z0: SOYUNMA_KAPI[0], z1: SOYUNMA_KAPI[1] }} y0={0} y1={0.16} renkKodu={KAPI_MAVI} golge={false} />
+      <Kutu k={{ x0: -d, x1: 0, z0: SOYUNMA_KAPI[0], z1: SOYUNMA_KAPI[1] }} y0={0} y1={0.16} renkKodu={KAPI_RENGI} golge={false} />
       {/* Duşlara geçit: uzak uçta koyu bir açıklık (yalnız görüntü; top geçmez) */}
       <mesh position={[SOYUNMA_BOY - 0.005, 0.5, SOYUNMA_EN / 2]}>
         <boxGeometry args={[0.01, 0.98, 0.9]} />
@@ -858,7 +859,7 @@ export function KapiYeri({ kanat = true }: { kanat?: boolean } = {}) {
         receiveShadow
       >
         <boxGeometry args={[Math.hypot(KAPI_KANAT.b[0] - KAPI_KANAT.a[0], KAPI_KANAT.b[1] - KAPI_KANAT.a[1]) + DENEME.kapiKanatKalinlik, h - 0.01, DENEME.kapiKanatKalinlik]} />
-        <meshStandardMaterial color={KAPI_MAVI} roughness={0.8} />
+        <meshStandardMaterial color={KAPI_RENGI} roughness={0.8} />
       </mesh>
       )}
       <mesh position={[KAPI_KANAT.a[0], h / 2, KAPI_KANAT.a[1]]}>
@@ -878,7 +879,7 @@ export function KapiKanadi() {
   return (
     <mesh position={[boy / 2, (0.01 + h) / 2, 0]} castShadow receiveShadow>
       <boxGeometry args={[boy + t, h - 0.01, t]} />
-      <meshStandardMaterial color={KAPI_MAVI} roughness={0.8} />
+      <meshStandardMaterial color={KAPI_RENGI} roughness={0.8} />
     </mesh>
   );
 }
@@ -988,7 +989,7 @@ export function KapaliSaydamCati() {
       {/* Yarı saydam çatı: eğimli üst (önde 7,9, arkada 9,1) ve düz alt (7,82) */}
       <mesh position={[(x0 + x1) / 2, (MODEL.kapaliCatiOnUst + MODEL.kapaliCatiArkaUst) / 2 - 0.05, (MODEL.kapaliCatiZ0 + MODEL.kapaliCatiZ1) / 2]} rotation={[aci, 0, 0]}>
         <boxGeometry args={[x1 - x0, 0.1, Math.hypot(derin, egim)]} />
-        <meshStandardMaterial color="#C8613F" transparent opacity={0.22} depthWrite={false} roughness={1} />
+        <meshStandardMaterial color={TARZ.cati} transparent opacity={0.22} depthWrite={false} roughness={1} />
       </mesh>
     </group>
   );
@@ -1032,11 +1033,18 @@ export function VurguKenar({ a, b, y }: { a: [number, number]; b: [number, numbe
   return (
     <group position={[(a[0] + b[0]) / 2, y, (a[1] + b[1]) / 2]} rotation={[0, Math.atan2(-dz, dx), 0]}>
       <mesh position={[0, yuk / 2, 0]} castShadow receiveShadow>
-        <boxGeometry args={[boy + en, yuk, en]} />
+        <boxGeometry args={[boy, yuk, en]} />
         <meshStandardMaterial color={renk.kiremit} roughness={1} />
       </mesh>
+      {/* Uçlar yuvarlak (22 Aralık 2026; öbür kenarlardaki gibi) */}
+      {[-boy / 2, boy / 2].map((x) => (
+        <mesh key={x} position={[x, (yuk + 0.012) / 2, 0]} castShadow receiveShadow>
+          <cylinderGeometry args={[en / 2 + 0.006, en / 2 + 0.006, yuk + 0.012, 16]} />
+          <meshStandardMaterial color={renk.kiremit} roughness={1} />
+        </mesh>
+      ))}
       <mesh position={[0, yuk + 0.006, 0]}>
-        <boxGeometry args={[boy + en, 0.012, en]} />
+        <boxGeometry args={[boy, 0.012, en]} />
         <meshStandardMaterial color={renk.krem} roughness={1} />
       </mesh>
     </group>

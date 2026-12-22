@@ -19,6 +19,16 @@ Oyunda değişen yok; yalnız belge ve liste.
 **Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844) 5 Stadyum ve 5 Fener deliğinin açılışı; 6 Stadyum deliğine 16 Aralık'ın bölüm görüntülerinden bakıldı. **Denenmedi:** gerçek telefonda.
 **Kemal'den:** tarz listesindeki sıraya bakmak.
 
+## Stadyum: koyu direkler, kenar uçları, renkler (22 Aralık 2026; öneri, `ajans/stadyum-uyum`)
+
+Kemal (22 Aralık): yalnız geride kalan koyu direkler, keskin kenar uçları ve renkler düzelir; zemin, çim ve delik düzeni değişmez.
+**Oyunda:** 10'daki lacivert direkler ve 16'daki neredeyse siyah çatı direği ahşap; bütün deliklerde kenarın uçları ve köşeleri yuvarlak; çatı,
+kapı, badana ve zeytin ağaçları Fener ve Zeytinyağı'nın renklerinde (ana ekranın stat görüntüsünde de). **Aynı kalan:** zemin, çim, duvar
+taşları, koltuklar, pist, engellerin yeri, fizik, par, kamera. Önce ve sonra yan yana `docs/ekranlar/stadyum-uyum/`; 18 bölüm görüntüsü ve 5
+şema (10, 12, 13, 15, 16) yenilendi. Belge 5.2. Yeni model, doku yok; renkler DENEME.
+**Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844) 18 deliğin açılışı önce ve sonra. **Denenmedi:** gerçek telefonda,
+kare hızı. **Kemal'den:** telefonda 10 ve 16'ya bakmak.
+
 ## Kemal'in 16 Aralık kararları: Stadyum'da yumuşak görünüm kalıcı, dördüncü tur Imperial (16 Aralık 2026; öneri, `ajans/kemal-16-aralik-kararlari`)
 
 **Sıradaki:** **Imperial turunun planı** (Oyun Tasarımcısı): The Imperial Kemskoy deposundaki otel planından ve künyeden; tur ve delik adları

@@ -1781,6 +1781,12 @@ Stadyum'da: döngü kısa, kuşlar hep aynı çalıyor, "baş ağrıtır". Müzi
 gamzeli golf topu; gerçek ağ. Low-poly önerisinin yerine geçer. Doku kaynağı: Poly Haven ve ambientCG (CC0).
 Oynanabilir prototipteki uygulaması: 6.4 "Görünüş". İllüstratör denemesi kararı (yukarıda) geçmiş olarak durur.
 
+**Karar (Kemal, 22 Aralık): Stadyum'un ortak tarza küçük uyumu** (`ajans/stadyum-uyum`). Yalnız geride kalan üç şey düzelir; zemin, çim ve delik
+düzeni değişmez. (1) *Koyu direkler:* 10'daki sundurma direkleri (lacivert) ve kapalı tribünün çatı direkleri (neredeyse siyah; 16) ahşap.
+(2) *Kenar uçları:* bütün deliklerde kenarın uçları ve köşeleri yuvarlak dikmeli (Fener'deki gibi); yalnız çizim, fizik aynı. (3) *Renkler:*
+çatı, dış kapı, badana, zeytin ağaçları `src/sahne/tarz.ts` değerlerinde; içerideki kapılar (12, 13, 15) ahşap (golf yeşili kapalı odada siyaha
+yakın göründü). Aynısı ana ekranın stat görüntüsünde ve şemalarda. Model dosyası aynı; boya yüklenirken (`src/sahne/statTarzi.ts`). Renkler DENEME.
+
 ### 5.3 Arayüz: marka kiti (1 Aralık 2026; öneri, `ajans/marka-arayuz`)
 
 Karar (Kemal, 1 Aralık): kit (`docs/marka/`) arayüze uygulanır; yalnız görünüm. **Yazı tipi: Poppins (Kemal, 1 Aralık)**;
