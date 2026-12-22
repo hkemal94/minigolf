@@ -8,6 +8,7 @@ import { KILIT, TURLAR, kilitIlerlemesi, kosulTamam, turAcik, turAdi, turEnCokYi
 import { denemeAcikMi } from '../oyun/deneme';
 import type { OyunModu } from '../oyun/Oyun';
 import { Logo } from '../marka/Logo';
+import duzadaGames from '../marka/duzada-games-yatay.svg';
 import { Simge } from '../marka/Simge';
 import { FlamaSekme, Kurdele, useFlamaYazisiSigdir } from '../marka/Parcalar';
 import { KoleksiyonSayfasi, type PulYazilari, type SeriTuru } from '../pul/KoleksiyonSayfasi';
@@ -187,7 +188,13 @@ function AnaEkran({ oyna, devam, bastan, git }: { oyna: () => void; devam: Yarim
             </div>
           </button>
         </div>
-        <div className="mn-surum">{m('ust.surum')}</div>
+        {/* "Düzada Games" imzası (Kemal, 22 Aralık 2026): solda; sağda sürüm yazısı. Satırın boyu eskisiyle aynı. */}
+        <div className="mn-imza-satir">
+          <div className="dg-imza">
+            <img src={duzadaGames} alt={m('oyun.duzadaGames')} draggable={false} />
+          </div>
+          <div className="mn-surum">{m('ust.surum')}</div>
+        </div>
         <AltMenu secili="ana" git={git} />
       </div>
       {cikis && <CikisSorusu hayir={() => setCikis(false)} />}
