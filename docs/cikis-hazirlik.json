@@ -28,7 +28,7 @@
    "oyun-ici": {
     "durum": "taslak",
     "kanit": "docs/yol-haritasi.md",
-    "not": "Menü, duraklat, efekt ve ortam sesi, titreşim, yazı boyu, renk körlüğü, TR ve EN, yerel kayıt var; müzik dosyası ve bulut kayıt yok, sesler telefonda denenmedi. Mağaza paketinde deneme girişi yok.",
+    "not": "Menü, duraklat, efekt ve ortam sesi, titreşim, yazı boyu, renk körlüğü, TR ve EN, yerel kayıt var; müzik dosyası ve bulut kayıt yok, sesler telefonda denenmedi. Mağaza paketinde deneme girişi ve 'Deneme sürümü' yazıları yok.",
     "tarih": "2026-12-14"
    },
    "reklam-oyunda": {
@@ -48,7 +48,7 @@
    "lisanslar": {
     "durum": "taslak",
     "kanit": "docs/lisanslar.md",
-    "not": "Oyunda Hakkında'da lisanslar var; emeği geçenler boş [Kemal]."
+    "not": "Oyunda Hakkında'da lisanslar var; emeği geçenler boş [Kemal]. DK Lite'ınkiyle aynı olacak (Kemal, 9 Aralık); orada da henüz yazılmadı."
    },
    "app-ads": {
     "durum": "yapildi",
@@ -161,7 +161,7 @@
      "id": "hakkinda",
      "ad": "Hakkında / künye",
      "durum": "var",
-     "not": "src/menu/Hakkinda.tsx: Ayarlar'dan açılan tek alt sayfa: logo, Kems Company, Sürüm (web sürümünde içinde iki aşamalı deneme girişi, 13 Aralık; mağaza paketinde yok), Destek e-postası, Gizlilik, Kullanım koşulları, KVKK, Lisanslar ve emeği geçenler aynı sayfada açılır kapanır"
+     "not": "src/menu/Hakkinda.tsx: Ayarlar'dan açılan tek alt sayfa: logo, Kems Company, Sürüm (yalnız web sürümünde; içinde iki aşamalı deneme girişi, 13 Aralık; mağaza paketinde satır yok, sürüm numarası belli olunca gelir), Destek e-postası, Gizlilik, Kullanım koşulları, KVKK, Lisanslar ve emeği geçenler aynı sayfada açılır kapanır"
     }
    ]
   },

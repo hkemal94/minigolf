@@ -15,8 +15,8 @@ if (!kod) {
   console.error(`deneme-denetimi: ${KOD_DOSYASI} içinde DENEME_KODU bulunamadı`);
   process.exit(1);
 }
-// Pakette bulunmaması gerekenler: kodun kendisi ve girişin ekrandaki parçalarının kimlikleri (src/menu/Hakkinda.tsx).
-const ARANANLAR = [`"${kod}"`, `'${kod}'`, `\`${kod}\``, 'deneme-kodu-dugme', 'deneme-kodu-ac', 'deneme-kodu-giris', 'surum-kutu'];
+// Pakette bulunmaması gerekenler: kodun kendisi, "Deneme sürümü" yazısını çizen yerler (web-deneme-yazisi) ve girişin ekrandaki parçalarının kimlikleri (src/menu/Hakkinda.tsx).
+const ARANANLAR = [`"${kod}"`, `'${kod}'`, `\`${kod}\``, 'deneme-kodu-dugme', 'deneme-kodu-ac', 'deneme-kodu-giris', 'surum-kutu', 'web-deneme-yazisi'];
 
 function dosyalar(klasor) {
   const liste = [];
@@ -34,7 +34,7 @@ for (const yol of dosyalar(DIST)) {
   for (const a of ARANANLAR) if (ic.includes(a)) bulunan.push(`${yol.slice(KOK.length + 1)}: ${a}`);
 }
 if (bulunan.length) {
-  console.error('deneme-denetimi: mağaza paketinde gizli deneme girişi kalmış:\n  ' + bulunan.join('\n  '));
+  console.error('deneme-denetimi: mağaza paketinde deneme girişi ya da deneme yazısı kalmış:\n  ' + bulunan.join('\n  '));
   process.exit(1);
 }
-console.log('Mağaza paketinde deneme girişi yok');
+console.log('Mağaza paketinde deneme girişi ve deneme yazısı yok');

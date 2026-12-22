@@ -36,7 +36,8 @@ dosyasından okur (`vite build --mode magaza`).
 
 Mağaza derlemesinde:
 
-- Hakkında'daki Sürüm satırı düz yazıdır, açılmaz.
+- Hakkında'da Sürüm satırı yok (22 Aralık 2026; sürüm numarası belli olunca düz yazıyla geri gelir).
+- "Deneme sürümü" yazısı (ana ekran, oyun) yok; tur sonunda "Tur bitti" ve "Rozetler" yazar (`src/oyun/deneme.ts` → `WEB_DENEMESI`).
 - Telefonda eskiden kalmış "deneme modu açık" kaydı olsa bile deneme modu açılmaz.
 - Kod ve girişin parçaları pakete hiç girmez.
 - Derlemenin sonunda `araclar/deneme-denetimi.mjs` paketi tarar: kod ya da girişin parçaları kalmışsa derleme

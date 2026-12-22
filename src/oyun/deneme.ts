@@ -7,11 +7,15 @@
 // Kod: src/oyun/ayarlar.ts → DENEME_KODU. Gerçek bir kilit değil: kod kaynakta ve web sürümünün dosyalarında okunabilir.
 //
 // Mağaza sürümünde giriş hiç yok (DK Lite'taki yöntem, docs/deneme-girisi.md): derleme ayarı VITE_DENEME_GIRISI=kapali
-// (.env.magaza, `npm run build:magaza`). O derlemede Sürüm satırı düz yazıdır, telefonda kayıtlı deneme modu açılmaz; kod
+// (.env.magaza, `npm run build:magaza`). O derlemede Sürüm satırı yok, telefonda kayıtlı deneme modu açılmaz; kod
 // ve giriş paketten çıkar. Web deneme sürümünde (GitHub Pages, `npm run build`) giriş açık.
 
 // Derleme anında sabitlenir: mağaza derlemesinde false, girişin kodu pakete hiç girmez.
 export const DENEME_GIRISI: boolean = import.meta.env.VITE_DENEME_GIRISI !== 'kapali';
+
+// Web'de görünen "Deneme sürümü", "Deneme turu bitti", "Rozetler (deneme)" yazıları mağaza derlemesinde yok (22 Aralık 2026): ekranlar bunu sorar.
+// Yazıları çizen yerlerde data-deneme="web-deneme-yazisi" durur; araclar/deneme-denetimi.mjs mağaza paketinde kalmadığını denetler.
+export const WEB_DENEMESI: boolean = DENEME_GIRISI;
 
 const ANAHTAR = 'minigolf.denemeModu';
 

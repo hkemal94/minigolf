@@ -40,6 +40,14 @@ yağ depoları ve kamyonet. Pist köşeleri yaylı. Altta delik listesi geldi; 1
 satırda; fizik hesabı (belge 3.6). **Denenmedi:** gerçek telefonda, parmakla; kare hızı. **Kemal'den:** telefonda bakmak.
 **Sonra (öneri):** 11, 12 ve 13 (kamyonet, yükleme yeri) aynı cepheyle.
 
+## Yayın öncesi küçükler (22 Aralık 2026; öneri, `ajans/yayin-oncesi-kucukler`)
+
+**Oyunda:** gizlilik metninin "Cihazında saklananlar" bölümüne renk körlüğü modu girdi (oyunda ve herkese açık sayfada, TR ve EN). **Yalnız mağaza paketinde**
+"Deneme sürümü" yazıları ve Hakkında'daki Sürüm satırı yok; tur sonunda "Tur bitti" ve "Rozetler" yazar. Web sürümünde bu yazılar aynı. Önce ve sonra
+`docs/ekranlar/yayin-oncesi-kucukler/once-sonra.jpg`. **Değişmeyen:** Ayarlar'daki Müzik anahtarı (Kemal, 9 Aralık: kalır); Lisanslar'daki emeği geçenler
+(DK Lite'ınkiyle aynı olacak, orada da henüz ad yok). **Denendi:** `npm run build` ve mağaza paketi temiz; bilgisayarda 390 × 844. **Denenmedi:** gerçek
+telefonda. **Kemal'den:** emeği geçenler, mağaza sürümünün numarası (yayına yakın).
+
 ## The Imperial Kemsköy: deneme delikleri 1, 2 ve 3 (22 Aralık 2026; öneri, `ajans/imperial-1-3`)
 
 Kemal iç delikleri beğendi; turun başı geldi, otelin girişinin çevresi. **Oyunda** (yalnız önizlemede, `?imperialOnizleme=1&delik=1`, `2`, `3`): **1**
