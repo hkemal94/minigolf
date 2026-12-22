@@ -24,6 +24,12 @@
 bilgisayarda gölgesiz çekebilir (ekran kartsız tarayıcıda kare hızı düşük olunca gölgeler kapanır), bu yüzden o görüntülerde fark az.
 **Kemal'den:** telefonda Stadyum'a bakmak.
 
+## "Düzada Games" imzası (22 Aralık 2026; öneri, `ajans/duzada-games-imzasi`)
+
+Kemal (22 Aralık): "muhakkak olmalı". Ana ekranın altında, alt menünün hemen üstünde marka kitindeki yatay "Düzada Games" logosu:
+küçük, solda; "Deneme sürümü" yazısı aynı satırın sağına geçti. Düğmelerin yeri değişmedi. Görüntü: `docs/ekranlar/duzada-games-imzasi/`.
+**Denenmedi:** gerçek telefonda.
+
 ## Yayın listesi: ortak Play hesabı (16 Aralık 2026; öneri, `ajans/yayin-listesi-play-hesabi`)
 
 Kemal (15 Aralık): Minigolf DK Lite ile aynı Google Play geliştirici hesabından çıkar, app-ads.txt kems.company'den gelir. Yayın listesinde hesap düzeyindeki dört madde **yapıldı** oldu: Play geliştirici hesabı, tacir beyanı, app-ads.txt, reklam ödeme profili (aynı AdMob hesabı). KKM → Oyunlar → Yayın: 1/25 → 5/25 (5 yapıldı, 3 taslak, 17 yapılmadı). Oyunda değişen yok.
