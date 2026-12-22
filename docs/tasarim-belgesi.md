@@ -1200,6 +1200,21 @@ ofisler, soyunma odaları ve oda katları bu turda yok.
 
 **Sıra (öneri):** 17 beğenilirse 14 (içerinin maket görünüşü), sonra kalanlar. Zemin yüzey tablosu gibi (3.2; taş hızlı).
 
+**Deneme deliği 17 (22 Aralık; öneri, `ajans/imperial-17-deneme`).** Yalnız adresle açılır: **`?imperialOnizleme=1`** (ana ekranda kartı yok; kayıt,
+yıldız, pul yok). Kod `src/imperial/`, oynanış Fener'in taslak delik sahnesi.
+- *Delik (DENEME):* çim başlangıç → taş yol (hızlı) → eğik ayak asansörün köşesine → deliğin olduğu çim köşe (asansörün yan camı ile ana bloğun
+  cephesi arası). Düz yolu taş saksı kapatır: top asansörün camından sektirilir ya da camın dibine yatırılıp içeri sokulur. Asansörün
+  yanında kiremit kenar yok; duvar camın kendisi. Pist eni 1 m, par 3, orta. Su ve hareketli engel yok.
+- *Otel:* avlu 24 × 36 m ve iki cam asansör giriş katı planından; kat yükseklikleri, silmeler, pencereler, çatı, kuleler, çeşme, demir kapı,
+  servi ve palmiye 3B modelden. Giriş katı avluya **boydan cam, dikmeli** (Kemal, 30 Kasım, The Imperial Kemskoy `docs/maket-sorulari.md` D3).
+  Ana blok ekranda yukarıda, yani plan yarım tur döner. Saksı ve tarhların yeri öneri.
+- *Görünüş:* Zeytinyağı deneme deliğinin tarzı (gün ışığı, mat yüzey, kiremit kenar). Üst katlar avluya gölge düşürmez (yoksa delik gölgede
+  kalıyordu; DENEME).
+- *Kroki ile birebir:* tek kaynak `src/imperial/plan.ts`; kroki `node scripts/imperial-kroki.mjs` → `galeri/imperial/delik-17.svg`, yan yana
+  `galeri/imperial/kroki-ve-oyun.jpg`. Yeni model, doku, ses yok.
+- *Hesapla deneme:* baştan 1 derece arayla, iki güçte 720 vuruşta top takılmadı, dışarı çıkmadı; dört ayrı yerden tam güçte 5760 vuruşun %1'inden
+  azında kenarı aşıp dışarı çıktı (en çok deliğin dibinden tam güçle).
+
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
 ### 4.1 Yer (künye)
@@ -2757,6 +2772,8 @@ Kemal'in kararını bekleyenler.
   ~~Otelin hangi bölümleri; iç mekân deliklerinin hangileri ve turda nerede; ilk deneme deliği; avluda çeşme ve demir kapı.~~ **Cevaplandı
   (Kemal, 22 Aralık; 3.7):** ilk deneme 17; iç delikler restoran, lobby bar, bankoların önü; çeşme ve demir kapı olur (yalnız oyunda).
   Açık kalanlar: turun ve deliklerin adları [Kemal]; 2. ve 3. Imperial turunun olup olmayacağı.
+- **Imperial deneme deliği 17'den** (22 Aralık; 3.7, `ajans/imperial-17-deneme`; önerilen ilk sırada): **Deneme deliği nasıl?** (a) beğendim,
+  sırada içeriden 14 (lobby bar) gelsin; (b) önce 17'nin görünüşü düzeltilsin (not ile); (c) delik aynı yerde başka biçimde yeniden denensin.
   ~~Taraftar birahanesinin yeri (dördüncü turun yerine mi, sonraki bir tur mu).~~ Kapandı (Kemal, 22 Aralık): sonraki bir tur. Par, ölçü gibi sayılar: veri yok.
 - ~~**Öbür ayların turu:** Stadyum Ocak, Şubat, Mart 2027'nin (Kemal, 5 Aralık); Nisan 2027 ve sonrası [Kemal].~~ Cevaplandı
   (Kemal, 5 Aralık): Nisan, Mayıs, Haziran 2027 yalnız Fener turu (9. bölüm). Temmuz 2027 ve sonrası [Kemal].
