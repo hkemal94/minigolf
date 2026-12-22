@@ -1824,7 +1824,7 @@ deliklere göre yeniden yazılır. Eski 4.5 1 Aralık'ta kalktı (Kemal); geçer
 - **Karar (Kemal, 19 Kasım):** sesler sonra. Dokunmatik titreşim de olur; seslerle birlikte, sonra gelir.
 - **Altyapı (çıkışa hazırlık, 8 Aralık 2026; öneri, `ajans/cikis-hazirligi`):** tek modül `src/ses/ses.ts`: müzik ve efekt iki ayrı kanal,
   ortak ses seviyesi, titreşim. Kanal kapalıysa ya da seviye 0'sa hiçbir şey çalmaz. Olaylar bağlı (vuruş, çarpma, deliğe giriş); ses
-  dosyası listeleri boş (DENEME), bu yüzden oyun hâlâ sessiz. Gerçek sesler gelince yalnız `SES_DOSYALARI` / `MUZIK_DOSYALARI` dolar;
+  dosyası listeleri boş (DENEME), bu yüzden oyun hâlâ sessiz. Gerçek sesler gelince yalnız ses listeleri (22 Aralık'tan beri `src/ses/turSesleri.ts` ve `ORTAK_SESLER`) dolar;
   kaynak Kemal'e sorulur, `docs/lisanslar.md`'ye girer. Ayarlar 5.4'te. Ortam sesi 8 Aralık'tan beri ayrı kanal (5.1.1).
 - **Karar (Kemal, 8 Aralık 2026): titreşim desenleri** (onaylı, DENEME değil; değerler tek yerde: `src/ses/ses.ts` → `TITRESIM`):
   - **Çarpma** (top duvara, engele, kenara çarpınca): şiddete göre hafif **8 ms** ya da orta **18 ms** (çarpma hızı 2,5 m/sn ve
@@ -1857,6 +1857,25 @@ deliklere göre yeniden yazılır. Eski 4.5 1 Aralık'ta kalktı (Kemal); geçer
     menü düğmelerinde çalar (oyun alanı hariç), efekt sesi ayarına uyar.
   - **Ayarlar'daki Müzik anahtarı kalır** (Kemal, 9 Aralık: ileride müzik gelebilir). **Fener taslak turundaki sesler kalır.**
 - Efektler ortam sesiyle aynı yoldan (Web Audio) çalar: iPhone'da da seviyeye uyar; ilk dokunuştan önce çalmaz.
+
+#### 5.1.3 Sesler tura göre (22 Aralık 2026; öneri, `ajans/sesler-tura-gore`)
+
+**Karar (Kemal, 22 Aralık; ses adaylarını dinledikten sonra):** "Bunların hepsi farklı lokasyonlara uyabilir, neden hepsini lokasyona göre
+kullanmıyoruz ki. Tur sonu sadece tek olabilir, ona da bakarız ama 3 berbat, onu kaldır direkt."
+
+| | Vuruş | Sekme (kenar, engel) | Deliğe düşme | Suya düşme |
+|---|---|---|---|---|
+| **Stadyum** | bugünkü: çimde gerçek golf vuruşu | bugünkü üç tahta vuruşu: sert kenar, koltuk | bugünkü iki tok düşüş | bugünkü kısa sıçrama: duşlardaki sığ birikinti |
+| **Fener** | golf vuruşu, en boğuğu: toprak | balsa tahta: açık hava, hafif | vuruşla aynı kaydın devamı | uzun, parlak sıçrama: deniz |
+| **Zeytinyağı** | gerçek minigolf vuruşu: kenarlı küçük pist | tok tahta blok: zeytin kasaları | vuruşla aynı kaydın devamı | uzun damla: yıkama teknesi (sulu delik henüz yok) |
+| **Imperial** | yumuşak tahta blok: sessiz iç mekân | ahşap masaya vuruş: masa, banko | misket kaba düşer: sert zemin | tek damla: avludaki çeşme (sulu delik henüz yok) |
+
+- **Zemin turdan önce gelir, yalnız vuruşta (öneri):** top tahtada dururken Fener ve Zeytinyağı'nda da tahta vuruş; Imperial'in avlusunda (taş, çim)
+  tahta değil minigolf vuruşu. Sekmede ve delikte zemin değil çarpılan şey duyulur, onlar tura göre kalır.
+- **Tur sonu bütün turlarda tek ses** (bugünkü; Fener turu da artık çalar). Adaylar oyuna girmedi; aday 3 kaldırıldı (Kemal).
+- **Değişmeyen (9 Aralık kararları):** delikte müzik yok, ses seviyesi orta, yuvarlanma zemine göre, başarı ezgisi, menü tıkı, ortam sesleri.
+- **Eşleme tek dosyada:** `src/ses/turSesleri.ts`; bir sesi değiştirmek için dosya adını değiştirmek yeter. Dağılım kayıt adına, süreye ve ölçülen
+  tizliğe göre yapıldı; **kulakla denenmedi** (DENEME). Seviyeler bugünkü seslerle eşitlendi.
 
 #### 5.1.1 Ortam sesi (8 Aralık 2026; öneri, `ajans/ortam-sesi`)
 

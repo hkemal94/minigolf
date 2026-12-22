@@ -114,7 +114,29 @@ Freesound indirmesi giriş istiyor.
 **Menü tık** dosya değil: **kodla üretildi** (`src/ses/ses.ts` → `menuTiki`; kısa ton + çok kısa gürültü, "tahta blok"; Kemal, 9 Aralık).
 Dış kaynak yok, lisans gerekmez. (Adaylar indirilemedi: Kenney sitesi bu ortamdan erişime kapalı, 403.)
 
-28 dosya, toplam 0,46 MB; en büyüğü 46 KB.
+### Turlara göre sesler (22 Aralık 2026, öneri `ajans/sesler-tura-gore`)
+
+Kemal ses adaylarını dinledi: hepsi farklı yerlere uyabilir, tura göre kullanılsın; tur sonu tek ses. Hangi turda hangisinin çaldığı tek dosyada:
+`src/ses/turSesleri.ts`. Hepsi Freesound'un herkese açık önizleme kayıtları, **CC0 1.0** (lisans her kaydın kendi sayfasından 22 Aralık 2026'da
+okundu). Oyundaki hâli: kısaltıldı, tek kanal (32 kHz), seviyesi bugünkü seslerle eşitlendi (telefon hoparlörünün duyurduğu 300 Hz üstünde).
+`carpma-masa`nın kaydı çok pesti (telefonda neredeyse duyulmuyordu): pesi kısıldı, üst sesleri açıldı. Tur sonu adayları oyuna girmedi.
+
+| Dosya (oyunda, `.ogg` / `.mp3`) | Ne | Kaynak | Yazar | Lisans | Nerede |
+|---|---|---|---|---|---|
+| `vurus-minigolf`, `delik-minigolf` | minigolf topuna vuruş; aynı kayıttan top deliğe giriyor | Minigolf putt, right into the hole, [freesound.org/s/512505](https://freesound.org/s/512505/) (önizleme kaydı) | pfranzen | CC0 1.0 | Zeytinyağı (vuruş ve delik), Imperial (taş ve çimde vuruş) |
+| `vurus-putt`, `delik-putt` | golf topuna vuruş; aynı kayıttan top deliğe giriyor | golf_putting, [freesound.org/s/21878](https://freesound.org/s/21878/) (önizleme kaydı) | inbeeld | CC0 1.0 | Fener |
+| `vurus-tahta` | yumuşak tahta blok | Woodblock-soft, [freesound.org/s/692828](https://freesound.org/s/692828/) (önizleme kaydı) | hollandm | CC0 1.0 | Imperial; bütün taslak turlarda tahta zeminde vuruş |
+| `carpma-tahta-blok` | tahta bloğa vuruş | wood block, [freesound.org/s/218461](https://freesound.org/s/218461/) (önizleme kaydı) | thomasjaunism | CC0 1.0 | Zeytinyağı |
+| `carpma-balsa` | balsa tahtaya vuruş | Balsa hit 5, [freesound.org/s/186405](https://freesound.org/s/186405/) (önizleme kaydı) | LloydEvans09 | CC0 1.0 | Fener |
+| `carpma-masa` | ahşap masaya vuruş | Wooden Desk Hit, [freesound.org/s/485238](https://freesound.org/s/485238/) (önizleme kaydı) | Joao_Janz | CC0 1.0 | Imperial |
+| `delik-misket` | misket plastik kaba düşüyor | Marble in plastic cup, [freesound.org/s/759548](https://freesound.org/s/759548/) (önizleme kaydı) | Valerie-Viveg | CC0 1.0 | Imperial |
+| `su-damla` | su damlası | water drop, [freesound.org/s/683102](https://freesound.org/s/683102/) (önizleme kaydı) | florianreichelt | CC0 1.0 | Zeytinyağı (sulu delik gelince çalar) |
+| `su-cesme` | tek damla sıçraması | Slow Single Water Drop Splash, [freesound.org/s/792932](https://freesound.org/s/792932/) (önizleme kaydı) | qubodup | CC0 1.0 | Imperial (sulu delik gelince çalar) |
+| `su-sicrama` | su sıçraması | Water drop (splash), [freesound.org/s/451126](https://freesound.org/s/451126/) (önizleme kaydı) | bolkmar | CC0 1.0 | Fener |
+
+Stadyum'un sesleri ve bütün turlarda ortak olanlar (tur sonu, başarı, menü, yuvarlanma) yukarıdaki tabloda.
+
+52 dosya, toplam 0,61 MB; en büyüğü 46 KB.
 
 ## Model sıkıştırma (8 Aralık 2026, Kemal onayladı)
 

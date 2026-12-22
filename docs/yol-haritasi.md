@@ -18,6 +18,15 @@ pist üç alçak paravanın arasından bar tezgâhına gelir, tezgâhın yüzün
 görünmesi; 360 × 640 çerçeve içinde iki delik arasında geçiş; fizik hesabı (belge 3.7). **Denenmedi:** gerçek telefonda, parmakla; KKM'nin kendi
 çerçevesinde; kare hızı. **Kemal'den:** telefonda bakmak.
 
+## Sesler tura göre (22 Aralık 2026; öneri, `ajans/sesler-tura-gore`)
+
+Kemal ses adaylarını dinledi: hepsi farklı yerlere uyabilir, tura göre kullanılsın; tur sonu tek ses. **Oyunda:** Stadyum'un sesi aynı; Fener,
+Zeytinyağı ve Imperial'in kendi vuruş, sekme, delik ve su sesi var; vuruşta topun durduğu zemin (tahta, taş) turdan önce gelir. Fener turu
+bitince de tur sonu ezgisi çalar. Eşleme tek dosyada (`src/ses/turSesleri.ts`), gerekçeler belge 5.1.3'te, kaynaklar `docs/lisanslar.md`'de.
+**Düzeltilen hata:** Zeytinyağı deneme deliğinde top deliğe girse de dışarı sayılıyordu, delik bitmiyordu; düzeldi.
+**Denendi:** `npm run build` temiz; dört turdan birer vuruşta hangi sesin, ne zaman, hangi seviyede çaldığı tarayıcıdan okundu. **Denenmedi:**
+kulakla dinlenmedi; gerçek telefon ve hoparlör; su sesi (Zeytinyağı ve Imperial'de sulu delik yok). **Kemal'den:** telefonda dinlemek.
+
 ## Hukuki metinlerdeki iç notlar kalktı (22 Aralık 2026; öneri, `ajans/hukuki-ic-notlar`)
 
 Hakkında'daki gizlilik ve KVKK metinlerinde ve herkese açık sayfalarda köşeli hukukçu notları görünüyordu; çıktı. Sorular `docs/hukuki-kontrol.md`'de.

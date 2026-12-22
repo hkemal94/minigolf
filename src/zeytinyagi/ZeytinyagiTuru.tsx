@@ -592,7 +592,7 @@ export function ZeytinyagiSahnesi({ yeniden, bildir, kontrolRef, topaDon }: { ye
         </DokuluSahne>
       </Suspense>
       <Kontrol kontrolRef={kontrolRef} />
-      <OynaSahne key={yeniden} no={d.no} delik={d} kontrol={kontrolRef} bildir={bildir} yeniden={yeniden} engel={engelRef} topaDon={topaDon} />
+      <OynaSahne tur="zeytinyagi" key={yeniden} no={d.no} delik={d} kontrol={kontrolRef} bildir={bildir} yeniden={yeniden} engel={engelRef} topaDon={topaDon} />
     </Canvas>
   );
 }

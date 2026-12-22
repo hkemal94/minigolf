@@ -117,6 +117,21 @@ export function silindir(x: number, z: number, r: number, y0: number, y1: number
   return { cx: x, cz: z, hx: r, hz: r, cos: 1, sin: 0, y0, y1, sekme, surtunme, kap: r * Math.SQRT2, silindir: true };
 }
 
+// Bir noktanın altındaki en üst zeminin türü (vuruş sesi zemine göre seçilir; duran topun son değdiği tür başlangıçta boştur).
+export function alttakiZemin(d: Dunya, x: number, z: number): Zemin | null {
+  let enUst = -Infinity;
+  let tur: Zemin | null = null;
+  for (const k of d.kutular) {
+    if (!k.zemin || k.y1 <= enUst) continue;
+    const dx = x - k.cx;
+    const dz = z - k.cz;
+    if (Math.abs(dx * k.cos + dz * k.sin) > k.hx || Math.abs(-dx * k.sin + dz * k.cos) > k.hz) continue;
+    enUst = k.y1;
+    tur = k.zemin;
+  }
+  return tur;
+}
+
 // Eksenlere paralel, z boyunca eğik üst yüzlü döşeme: z0'da üst yüz yA, z1'de yB. Kalınlık aşağıya doğru.
 export function rampa(x0: number, x1: number, z0: number, z1: number, yA: number, yB: number, kalinlik: number, sekme: number, surtunme: number, delikli = false): Kutu {
   const hx = (x1 - x0) / 2;
