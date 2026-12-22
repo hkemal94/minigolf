@@ -15,7 +15,7 @@ const sunucu = await createServer({ root: KOK, logLevel: 'error', server: { midd
 try {
   const P = await sunucu.ssrLoadModule('/src/imperial/plan14.ts');
   const { PIST } = await sunucu.ssrLoadModule('/src/imperial/plan.ts');
-  const { RENK14: R, ZEMIN, DUVAR_CIZGISI, DUVAR, PENCERELER, PENCERE_EN, DENIZ_X, AVLU_CAMI, BAR, RAF, TABURELER, PIST14, KENAR14, BAR_YUZU, PARAVAN, PARAVANLAR, AYIRICILAR, GRUPLAR, KOLTUK, YOL14, BASLANGIC14, DELIK14, PAR14, EN14, KULE } = P;
+  const { RENK14: R, ZEMIN, DUVAR_CIZGISI, DUVAR, PENCERELER, PENCERE_EN, DENIZ_X, AVLU_CAMI, barCizgisi, RAF, TABURELER, PIST14, KENAR14, BAR_YUZU, PARAVAN, PARAVANLAR, AYIRICILAR, GRUPLAR, KOLTUK, YOL14, BASLANGIC14, DELIK14, PAR14, EN14, KULE } = P;
   const O = 34;
   const PAY = 30;
   const X0 = -9.6;
@@ -64,7 +64,7 @@ try {
   const YON = [[1, 0], [0, 1], [-1, 0], [0, -1]];
   for (const g of GRUPLAR) {
     s.push('    ' + kutu(g.x - (g.koltuk.includes(2) ? 1.3 : 0.55), g.x + (g.koltuk.includes(0) ? 1.3 : 0.55), g.z - 1.3, g.z + 1.3, R.hali));
-    s.push('    ' + kutu(g.x - KOLTUK.masa, g.x + KOLTUK.masa, g.z - KOLTUK.masa, g.z + KOLTUK.masa, R.raf, cizgi));
+    s.push('    ' + kutu(g.x - KOLTUK.masa, g.x + KOLTUK.masa, g.z - KOLTUK.masa, g.z + KOLTUK.masa, R.raf, cizgi + ' rx="4"'));
     for (const i of g.koltuk) {
       const [cx, cz] = [g.x + YON[i][0] * KOLTUK.uzak, g.z + YON[i][1] * KOLTUK.uzak];
       s.push('    ' + kutu(cx - KOLTUK.yari, cx + KOLTUK.yari, cz - KOLTUK.yari, cz + KOLTUK.yari, R.koltuk, cizgi + ' rx="3"'));
@@ -72,8 +72,7 @@ try {
   }
   for (const v of AYIRICILAR) s.push(`    <path d="${yol([v.a, v.b])}" stroke="${R.cerceve}" stroke-width="4"/>`);
   s.push('    ' + kutu(RAF.x0, RAF.x1, RAF.z0, RAF.z1, R.raf, cizgi));
-  s.push('    ' + kutu(BAR.kolX0, BAR.x0, BAR.kolZ0, BAR.z1, R.bar, cizgi) + kutu(BAR.x0, BAR.x1, BAR.z0, BAR.z1, R.bar, cizgi));
-  s.push('    ' + kutu(BAR.kolX0 + 0.08, BAR.x1 - 0.1, BAR.kolZ0 + 0.08, BAR.z1 - 0.1, R.barUst) + kutu(BAR.x0 + 0.08, BAR.x1 - 0.1, BAR.z0 + 0.08, BAR.z1 - 0.1, R.barUst));
+  s.push(`    <path d="${yol(barCizgisi())} Z" fill="${R.bar}" ${cizgi}/><path d="${yol(barCizgisi(-0.08, -0.1))} Z" fill="${R.barUst}"/>`);
   for (const [x, z] of TABURELER) s.push('    ' + daire(x, z, 0.21, R.koltuk, cizgi));
   s.push('    ' + yazi(-4.4, -15.9, 'bar tezgâhı', 'font-weight="600"'));
   s.push('  </g>');

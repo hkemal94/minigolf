@@ -4,11 +4,19 @@ import { birlestir } from '../sahne/GunIsigi';
 import { GORUNUS } from '../oyun/ayarlar';
 import { dokuluMalzeme } from '../oyun/dokular';
 import { Parcalar, golgeli, kutuGeo, levha, useDokular } from '../zeytinyagi/ZeytinyagiTuru';
-import { PIST } from './plan';
+import { PIST, type Nokta } from './plan';
 import { PENCERE_EN } from './plan14';
 import { AYAK, AYAKLAR, DELIK13, DUVARLAR13, KENAR13, MASA13, MASALAR13, MUTFAK_CAMI, PENCERELER13, PIST13, PIST_MASALARI, RENK13, ZEMIN13 } from './plan13';
 import { Bayrak } from './LobiBar';
 import { Y, duz, yapici } from './icYapi';
+import { YUMUSAK, yumusat } from './yumusak';
+
+// Köşeleri yayla dönen ince tabla (ortası sıfırda).
+function tablaGeo(en: number, boy: number) {
+  const [x, z] = [en / 2, boy / 2];
+  const kose: Nokta[] = [[-x, -z], [x, -z], [x, z], [-x, z]];
+  return levha(yumusat(kose, kose, 0.12), 0.02, 0.04, 2);
+}
 
 // 13. deliğin sahnesi: restoran, sol kule dahil; çatısız maket (14'ün dili). Kaynaklar plan13.ts'in başında. Görünüşteki her şey DENEME.
 export function Restoran() {
@@ -36,14 +44,14 @@ export function Restoran() {
     const M = MASA13;
     for (const [x, z] of MASALAR13) {
       y.silindir(x, z, 0.22, 0.05, Y, 0.1, govde);
-      y.silindir(x, z, 0.05, 0.05, 0.1, M.boy, govde, 8);
-      y.silindir(x, z, M.r, M.r, M.boy - 0.05, M.boy, ortu, 24);
+      y.silindir(x, z, 0.05, 0.05, 0.1, M.boy - 0.03, govde, 8);
+      y.tabla(x, z, M.r, M.boy - 0.05, M.boy, ortu);
       for (const [ux, uz] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
         const [cx, cz] = [x + ux * M.uzak, z + uz * M.uzak];
-        y.kutu(cx - M.yari, cx + M.yari, 0.34, 0.41, cz - M.yari, cz + M.yari, sandalye);
+        y.yumusak(cx - M.yari, cx + M.yari, 0.34, 0.41, cz - M.yari, cz + M.yari, sandalye, YUMUSAK.kucuk);
         for (const i of [-1, 1]) for (const k of [-1, 1]) y.kutu(cx + i * M.yari, cx + i * (M.yari - 0.04), Y, 0.34, cz + k * M.yari, cz + k * (M.yari - 0.04), sandalye);
-        if (ux) y.kutu(cx + ux * M.yari, cx + ux * (M.yari - 0.05), 0.41, 0.86, cz - M.yari, cz + M.yari, sandalye);
-        else y.kutu(cx - M.yari, cx + M.yari, 0.41, 0.86, cz + uz * M.yari, cz + uz * (M.yari - 0.05), sandalye);
+        if (ux) y.yumusak(cx + ux * M.yari, cx + ux * (M.yari - 0.05), 0.38, 0.86, cz - M.yari, cz + M.yari, sandalye, YUMUSAK.kucuk);
+        else y.yumusak(cx - M.yari, cx + M.yari, 0.38, 0.86, cz + uz * M.yari, cz + uz * (M.yari - 0.05), sandalye, YUMUSAK.kucuk);
       }
     }
     // Pistteki masalar: ayaklar (engel) ve ayakların çevresindeki ince kuşak; tabla aşağıda, yarı saydam.
@@ -58,14 +66,16 @@ export function Restoran() {
     for (const o of zeminler) o.userData.engelDegil = true;
     return { parcalar: birlestir(y.L), zemin: zeminler };
   }, [dokular]);
+  // Pistteki masaların tablası: dört köşesi yuvarlak.
+  const tablalar = useMemo(() => PIST_MASALARI.map((m) => tablaGeo(m.en + 0.16, m.boy + 0.16)), []);
   const [a, b] = MUTFAK_CAMI;
   return (
     <group>
       <Parcalar parcalar={zemin} />
       <Parcalar parcalar={parcalar} />
-      {PIST_MASALARI.map((m) => (
+      {PIST_MASALARI.map((m, i) => (
         <mesh key={m.z} position={[m.x, AYAK.boy + 0.02, m.z]} renderOrder={2} userData={{ engelDegil: true }}>
-          <boxGeometry args={[m.en + 0.16, 0.04, m.boy + 0.16]} />
+          <primitive object={tablalar[i]} attach="geometry" />
           <meshStandardMaterial color={RENK13.ortu} roughness={0.8} transparent opacity={0.38} depthWrite={false} />
         </mesh>
       ))}

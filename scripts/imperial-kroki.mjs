@@ -60,8 +60,8 @@ try {
   s.push('    ' + kutu(ASANSOR.orta, ASANSOR.x1, 0, ASANSOR.derin, RENK.cam, `stroke="${RENK.demir}" stroke-width="3"`) + kutu(0, ASANSOR.orta, 0, ASANSOR.derin, RENK.kesme, cizgi));
   s.push(`    <path d="${yol([[ASANSOR.orta, 0], [ASANSOR.x1, ASANSOR.derin]])} ${yol([[ASANSOR.x1, 0], [ASANSOR.orta, ASANSOR.derin]])}" stroke="${RENK.demir}" stroke-opacity="0.45"/>`);
   s.push('    ' + yazi((ASANSOR.orta + ASANSOR.x1) / 2, 1.4, 'cam asansör', 'font-weight="600"'));
-  for (const h of TARHLAR) s.push('    ' + kutu(h.x0, h.x1, h.z0, h.z1, RENK.cali, cizgi));
-  for (const [x, z] of SAKSILAR) if (x > X0) s.push('    ' + kutu(x - 0.4, x + 0.4, z - 0.4, z + 0.4, RENK.saksi, cizgi) + daire(x, z, 0.36, RENK.cali));
+  for (const h of TARHLAR) s.push('    ' + kutu(h.x0, h.x1, h.z0, h.z1, RENK.cali, cizgi + ' rx="5"'));
+  for (const [x, z] of SAKSILAR) if (x > X0) s.push('    ' + kutu(x - 0.4, x + 0.4, z - 0.4, z + 0.4, RENK.saksi, cizgi + ' rx="4"') + daire(x, z, 0.36, RENK.cali));
   for (const [x, z] of SERVILER) if (x > X0 && z < Z1) s.push('    ' + daire(x, z, 0.75, RENK.cali, 'opacity="0.9"'));
   s.push('  </g>');
 
@@ -70,7 +70,7 @@ try {
   for (const b of BOLGELER) s.push(`    <path d="${yol(b.cokgen)} Z" fill="${RENK[b.tur]}"/>`);
   s.push(`    <path d="${yol(KENAR)}" fill="none" stroke="${RENK.kenar}" stroke-width="${+(PIST.kenarEn * O).toFixed(1)}" stroke-linejoin="round" stroke-linecap="round"/>`);
   s.push(`    <path d="${yol(CAM)}" stroke="#0E1C4F" stroke-width="2.5"/>`);
-  s.push('    ' + kutu(SAKSI.x - SAKSI.yari, SAKSI.x + SAKSI.yari, SAKSI.z - SAKSI.yari, SAKSI.z + SAKSI.yari, RENK.saksi, 'stroke="#0E1C4F" stroke-width="1.2"') + kutu(SAKSI.x - SAKSI.yari * 0.8, SAKSI.x + SAKSI.yari * 0.8, SAKSI.z - SAKSI.yari * 0.8, SAKSI.z + SAKSI.yari * 0.8, RENK.cali));
+  s.push('    ' + kutu(SAKSI.x - SAKSI.yari, SAKSI.x + SAKSI.yari, SAKSI.z - SAKSI.yari, SAKSI.z + SAKSI.yari, RENK.saksi, 'rx="4" stroke="#0E1C4F" stroke-width="1.2"') + kutu(SAKSI.x - SAKSI.yari * 0.8, SAKSI.x + SAKSI.yari * 0.8, SAKSI.z - SAKSI.yari * 0.8, SAKSI.z + SAKSI.yari * 0.8, RENK.cali, 'rx="4"'));
   s.push(`    <path d="${yol(YOL)}" fill="none" stroke="#0E1C4F" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>`);
   s.push('    ' + daire(BASLANGIC[0], BASLANGIC[1], 0.19, '#F3EFE8', 'stroke="#0E1C4F" stroke-width="2"') + yazi(BASLANGIC[0], BASLANGIC[1] + 0.1, 'B', 'font-weight="600"'));
   s.push('    ' + daire(DELIK[0], DELIK[1], 0.11, RENK.delik));

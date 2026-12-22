@@ -8,6 +8,7 @@ import { PIST, RENK } from './plan';
 import { ANAHTAR_DOLABI, ARALIKLAR, AVLU_SAKSI, AVLU_SERVI, ARKA_X, BANKO, BANKOLAR, BOLME, BOLMELER, DELIK15, KENAR15, KORIDOR, PERSONEL_X, PIST15, RENK15 } from './plan15';
 import { Bayrak } from './LobiBar';
 import { Y, duz, yapici } from './icYapi';
+import { YUMUSAK, yumusakDortgen } from './yumusak';
 
 // 15. deliğin sahnesi: Reception, Concierge ve Bell team bankolarının önü; çatısız maket (14'ün dili). Kaynaklar plan15.ts'in başında.
 // Yazı, tabela yok. Görünüşteki her şey DENEME.
@@ -39,21 +40,22 @@ export function Bankolar() {
     const B = BANKO;
     for (const b of BANKOLAR) {
       const m = duz(RENK15[b.renk], 0.8);
-      y.kutu(B.onX - B.onEn, B.onX, Y, B.boy - 0.06, b.z0, b.z1, m);
-      y.kutu(B.onX - B.onEn - 0.04, B.onX + 0.04, B.boy - 0.06, B.boy, b.z0 - 0.03, b.z1 + 0.03, ust);
-      y.kutu(B.onX - B.onEn - B.masaEn, B.onX - B.onEn, Y, B.masaBoy - 0.05, b.z0 + 0.1, b.z1 - 0.1, m);
-      y.kutu(B.onX - B.onEn - B.masaEn - 0.03, B.onX - B.onEn, B.masaBoy - 0.05, B.masaBoy, b.z0 + 0.07, b.z1 - 0.07, ust);
+      const t = YUMUSAK.tezgah;
+      y.govde(yumusakDortgen(B.onX - B.onEn, B.onX, b.z0, b.z1, t), Y - 0.05, B.boy - 0.02, m);
+      y.govde(yumusakDortgen(B.onX - B.onEn - 0.04, B.onX + 0.04, b.z0 - 0.03, b.z1 + 0.03, t), B.boy - 0.06, B.boy, ust);
+      y.govde(yumusakDortgen(B.onX - B.onEn - B.masaEn, B.onX - B.onEn + 0.1, b.z0 + 0.1, b.z1 - 0.1, 0.1), Y - 0.05, B.masaBoy - 0.02, m);
+      y.govde(yumusakDortgen(B.onX - B.onEn - B.masaEn - 0.03, B.onX - B.onEn + 0.1, b.z0 + 0.07, b.z1 - 0.07, 0.1), B.masaBoy - 0.05, B.masaBoy, ust);
       // Yüzdeki ince panolar (aynı renk, bir ton açık çizgi).
       const adet = Math.round((b.z1 - b.z0) / 1.1);
       for (let i = 1; i < adet; i++) y.kutu(B.onX, B.onX + 0.008, 0.1, B.boy - 0.14, b.z0 + ((b.z1 - b.z0) * i) / adet - 0.012, b.z0 + ((b.z1 - b.z0) * i) / adet + 0.012, ust, false);
       const orta = (b.z0 + b.z1) / 2;
-      y.kutu(ARKA_X + 0.05, ARKA_X + 0.4, Y, 1.0, b.z0 + 0.3, orta - 0.8, dolap);
-      y.kutu(ARKA_X + 0.05, ARKA_X + 0.4, Y, 1.0, orta + 0.8, b.z1 - 0.3, dolap);
+      y.yumusak(ARKA_X + 0.05, ARKA_X + 0.4, Y - 0.05, 1.0, b.z0 + 0.3, orta - 0.8, dolap);
+      y.yumusak(ARKA_X + 0.05, ARKA_X + 0.4, Y - 0.05, 1.0, orta + 0.8, b.z1 - 0.3, dolap);
     }
-    for (const z of BOLMELER) y.kutu(BOLME.x0, BOLME.x1, Y, BOLME.boy, z - BOLME.kalinlik / 2, z + BOLME.kalinlik / 2, y.duvarM);
+    for (const z of BOLMELER) y.yumusak(BOLME.x0, BOLME.x1, Y - 0.05, BOLME.boy, z - BOLME.kalinlik / 2, z + BOLME.kalinlik / 2, y.duvarM);
     // Anahtar dolabı (Kemal, 30 Kasım, B2): 4 × 5 kanca; numara yazılmaz.
     const A = ANAHTAR_DOLABI;
-    y.kutu(A.x0, A.x1, Y, A.boy, A.z0, A.z1, dolap);
+    y.yumusak(A.x0, A.x1, Y - 0.05, A.boy, A.z0, A.z1, dolap, YUMUSAK.kucuk);
     const pirinc = duz(RENK15.anahtar, 0.4);
     for (let i = 0; i < 5; i++) for (let k = 0; k < 4; k++) y.kutu(A.x0 + 0.24 + i * 0.28 - 0.025, A.x0 + 0.24 + i * 0.28 + 0.025, 0.85 + k * 0.25, 0.97 + k * 0.25, A.z1, A.z1 + 0.02, pirinc, false);
     // Avludaki servi ve saksı (17'deki yerinde).
@@ -62,7 +64,7 @@ export function Bankolar() {
     servi.translate(AVLU_SERVI[0], 3.0, AVLU_SERVI[1]);
     y.L.push(golgeli(new Mesh(servi, cali)));
     const [sx, sz] = AVLU_SAKSI;
-    y.kutu(sx - 0.4, sx + 0.4, Y - 0.1, 0.5, sz - 0.4, sz + 0.4, duz(RENK.saksi));
+    y.yumusak(sx - 0.4, sx + 0.4, Y - 0.15, 0.5, sz - 0.4, sz + 0.4, duz(RENK.saksi));
     const top = new IcosahedronGeometry(0.48, 1);
     top.translate(sx, 0.9, sz);
     y.L.push(golgeli(new Mesh(top, cali)));

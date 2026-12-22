@@ -32,13 +32,13 @@ try {
     a.yazi(-3.5, -20.0 + 0.6, 'sol kule', 'opacity="0.8"');
     const M = P.MASA13;
     for (const [x, z] of P.MASALAR13) {
-      for (const [ux, uz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) a.kutu(x + ux * M.uzak - M.yari, x + ux * M.uzak + M.yari, z + uz * M.uzak - M.yari, z + uz * M.uzak + M.yari, R.sandalye, a.cizgi);
+      for (const [ux, uz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) a.kutu(x + ux * M.uzak - M.yari, x + ux * M.uzak + M.yari, z + uz * M.uzak - M.yari, z + uz * M.uzak + M.yari, R.sandalye, a.cizgi + ' rx="2"');
       a.daire(x, z, M.r, R.ortu, a.cizgi);
     }
     a.s.push(`    <path d="${a.yol(P.PIST13)} Z" fill="${R.tahta}"/>`);
     a.s.push(`    <path d="${a.yol(P.KENAR13)}" fill="none" stroke="${R.kenar}" stroke-width="${+(PIST.kenarEn * a.O + 1).toFixed(1)}" stroke-linejoin="round" stroke-linecap="round"/>`);
     a.s.push(`    <path d="${a.yol(P.DIS_YAY)}" fill="none" stroke="#0E1C4F" stroke-width="2.5"/>`);
-    for (const m of P.PIST_MASALARI) a.kutu(m.x - m.en / 2 - 0.08, m.x + m.en / 2 + 0.08, m.z - m.boy / 2 - 0.08, m.z + m.boy / 2 + 0.08, R.ortu, `fill-opacity="0.38" stroke="${R.ayak}" stroke-width="1.5"`);
+    for (const m of P.PIST_MASALARI) a.kutu(m.x - m.en / 2 - 0.08, m.x + m.en / 2 + 0.08, m.z - m.boy / 2 - 0.08, m.z + m.boy / 2 + 0.08, R.ortu, `rx="5" fill-opacity="0.38" stroke="${R.ayak}" stroke-width="1.5"`);
     for (const [x, z] of P.AYAKLAR) a.daire(x, z, 0.075, R.ayak, 'stroke="#0E1C4F" stroke-width="1"');
     a.isaretler(P.YOL13, P.BASLANGIC13, P.DELIK13);
     a.bitir();
@@ -66,17 +66,17 @@ try {
     a.yazi(4.4, -8, 'avlu', 'opacity="0.7"');
     const B = P.BANKO;
     for (const b of P.BANKOLAR) {
-      a.kutu(B.onX - B.onEn - B.masaEn, B.onX - B.onEn, b.z0 + 0.1, b.z1 - 0.1, R.ust, a.cizgi);
-      a.kutu(B.onX - B.onEn, B.onX, b.z0, b.z1, R[b.renk], a.cizgi);
-      a.kutu(B.onX - B.onEn + 0.05, B.onX - 0.09, b.z0 + 0.06, b.z1 - 0.06, R.ust);
+      a.kutu(B.onX - B.onEn - B.masaEn, B.onX - B.onEn, b.z0 + 0.1, b.z1 - 0.1, R.ust, a.cizgi + ' rx="3"');
+      a.kutu(B.onX - B.onEn, B.onX, b.z0, b.z1, R[b.renk], a.cizgi + ' rx="5"');
+      a.kutu(B.onX - B.onEn + 0.05, B.onX - 0.09, b.z0 + 0.06, b.z1 - 0.06, R.ust, 'rx="4"');
       const orta = (b.z0 + b.z1) / 2;
-      a.kutu(P.ARKA_X + 0.05, P.ARKA_X + 0.4, b.z0 + 0.3, orta - 0.8, R.dolap, a.cizgi);
-      a.kutu(P.ARKA_X + 0.05, P.ARKA_X + 0.4, orta + 0.8, b.z1 - 0.3, R.dolap, a.cizgi);
+      a.kutu(P.ARKA_X + 0.05, P.ARKA_X + 0.4, b.z0 + 0.3, orta - 0.8, R.dolap, a.cizgi + ' rx="2"');
+      a.kutu(P.ARKA_X + 0.05, P.ARKA_X + 0.4, orta + 0.8, b.z1 - 0.3, R.dolap, a.cizgi + ' rx="2"');
       a.yazi(-4.9, orta, { reception: 'Reception', concierge: 'Concierge', bell: 'Bell team' }[b.renk]);
     }
     for (const z of P.BOLMELER) a.kutu(P.BOLME.x0, P.BOLME.x1, z - P.BOLME.kalinlik / 2, z + P.BOLME.kalinlik / 2, R.duvar, a.cizgi);
     const A = P.ANAHTAR_DOLABI;
-    a.kutu(A.x0, A.x1, A.z0, A.z1, R.dolap, a.cizgi);
+    a.kutu(A.x0, A.x1, A.z0, A.z1, R.dolap, a.cizgi + ' rx="2"');
     a.s.push(`    <path d="${a.yol(P.PIST15)} Z" fill="${R.tas}"/>`);
     for (const n of [P.KENAR15, ...P.ARALIKLAR]) a.s.push(`    <path d="${a.yol(n)}" fill="none" stroke="${R.kenar}" stroke-width="${+(PIST.kenarEn * a.O + 1).toFixed(1)}" stroke-linejoin="round" stroke-linecap="round"/>`);
     a.isaretler(P.YOL15, P.BASLANGIC15, P.DELIK15);

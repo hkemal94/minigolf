@@ -7,8 +7,9 @@ import { DENEME as OLCU } from '../maket/olculer';
 import { dokuluMalzeme, dunyaYerlesimi } from '../oyun/dokular';
 import { Parcalar, golgeli, kutuGeo, levha, useDokular } from '../zeytinyagi/ZeytinyagiTuru';
 import { PIST, type Nokta } from './plan';
-import { AVLU_CAMI, AYIRICILAR, AYIRICI_BOY, BAR, DELIK14, DENIZ_X, DUVAR, DUVAR_CIZGISI, GRUPLAR, KENAR14, KOLTUK, PARAVAN, PARAVANLAR, PENCERELER, PENCERE_EN, PIST14, RAF, RENK14, TABURELER, ZEMIN } from './plan14';
-import { IMPERIAL_14 } from './delik14';
+import { AVLU_CAMI, AYIRICILAR, AYIRICI_BOY, BAR, barCizgisi, DELIK14, DENIZ_X, DUVAR, DUVAR_CIZGISI, GRUPLAR, KENAR14, KOLTUK, PARAVAN, PARAVANLAR, PENCERELER, PENCERE_EN, PIST14, RAF, RENK14, TABURELER, ZEMIN } from './plan14';
+import { YUMUSAK, yumusakDortgen } from './yumusak';
+import { kenarGeolari, yumusakGovdeGeo, yumusakKutuGeo, yumusakTablaGeo } from './yumusakGeo';
 
 // 14. deliğin sahnesi: lobby barın oturma alanı, çatısız maket gibi (Kemal, 16 Aralık). Duvarlar kesik; ışık öbür deliklerin gün ışığı.
 // Biçimler kodla; dokular öbür turlarınki (yeni doku, model yok). Eşyanın kaynağı plan14.ts'in başında. Görünüşteki her şey DENEME.
@@ -40,19 +41,7 @@ export function Pist14() {
     const L: Mesh[] = [];
     L.push(golgeli(new Mesh(levha(PIST14, 0, PIST.kalinlik, GORUNUS.dokuBoyu.ahsap), dokuluMalzeme(dokular, 'ahsap', new Color(RENK14.tahta), 0.9)), false));
     const kiremit = new MeshStandardMaterial({ color: RENK14.kenar, roughness: 0.6 });
-    for (const p of IMPERIAL_14.parcalar14) {
-      if (p.tur !== 'kenar') continue;
-      const k = p.kutu;
-      const o = new Mesh(new BoxGeometry(k.hx * 2 - PIST.kenarEn, PIST.kenarYukseklik, PIST.kenarEn), kiremit);
-      o.position.set(k.cx, PIST.kenarYukseklik / 2, k.cz);
-      o.rotation.y = -Math.atan2(k.sin, k.cos);
-      L.push(golgeli(o));
-    }
-    for (const [x, z] of KENAR14) {
-      const o = new Mesh(new CylinderGeometry(PIST.kenarEn / 2, PIST.kenarEn / 2, PIST.kenarYukseklik, 10), kiremit);
-      o.position.set(x, PIST.kenarYukseklik / 2, z);
-      L.push(golgeli(o));
-    }
+    for (const g of kenarGeolari(KENAR14)) L.push(golgeli(new Mesh(g, kiremit)));
     return birlestir(L);
   }, [dokular]);
   return (
@@ -82,6 +71,8 @@ export function LobiBar() {
     const cam = duz(RENK14.cam, 0.35);
     const hali = duz(RENK14.hali, 1);
     const kutu = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, m: Material, golge = true, boy = 1.5) => L.push(golgeli(new Mesh(kutuGeo(Math.min(x0, x1), Math.max(x0, x1), y0, y1, Math.min(z0, z1), Math.max(z0, z1), boy), m), golge));
+    // Kenarları yuvarlak kütle (yumusak.ts).
+    const yumusak = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, m: Material, r: number = YUMUSAK.kucuk, boy = 1.5) => L.push(golgeli(new Mesh(yumusakKutuGeo(x0, x1, y0, y1, z0, z1, boy, r), m)));
     // İki nokta arasında duvar; kalınlık dışarıya (yönün sağına) doğru.
     const boydan = (a: Nokta, b: Nokta, y0: number, y1: number, kal: number, m: Material, kay = 0, uz = 0) => {
       const dx = b[0] - a[0];
@@ -131,33 +122,32 @@ export function LobiBar() {
 
     // Bar: L tezgâh (piste bakan yüzü fizikteki duvar), açık renk üst, yüzünde açık panolar; arkada raf.
     const B = BAR;
-    kutu(B.x0, B.x1, Y, B.boy - 0.07, B.z0, B.z1, barM);
-    kutu(B.kolX0, B.x0, Y, B.boy - 0.07, B.kolZ0, B.z1, barM);
-    kutu(B.x0 - 0.05, B.x1 + 0.06, B.boy - 0.07, B.boy, B.z0 - 0.05, B.z1 + 0.06, barUst);
-    kutu(B.kolX0 - 0.05, B.x0 - 0.05, B.boy - 0.07, B.boy, B.kolZ0 - 0.05, B.z1 + 0.06, barUst);
+    L.push(golgeli(new Mesh(yumusakGovdeGeo(barCizgisi(0, 0), Y - 0.05, B.boy - 0.02, 1.5), barM)));
+    L.push(golgeli(new Mesh(yumusakGovdeGeo(barCizgisi(0.05, 0.06), B.boy - 0.07, B.boy, 1.5), barUst)));
     for (let z = B.z0 + 0.35; z < B.z1; z += 0.68) kutu(B.x1, B.x1 + 0.012, 0.16, B.boy - 0.16, z - 0.27, z + 0.27, cerceve, false); // yüzdeki panolar
-    kutu(RAF.x0, RAF.x1, Y, RAF.boy, RAF.z0, RAF.z1, raf);
+    yumusak(RAF.x0, RAF.x1, Y - 0.05, RAF.boy, RAF.z0, RAF.z1, raf, YUMUSAK.buyuk);
     for (const y of [0.7, 1.1]) kutu(RAF.x0 + 0.08, RAF.x1 - 0.08, y, y + 0.05, RAF.z1, RAF.z1 + 0.12, barUst, false);
     for (const [x, z] of TABURELER) {
       const ayak = new CylinderGeometry(0.04, 0.14, 0.62, 8);
       ayak.translate(x, Y + 0.31, z);
       L.push(golgeli(new Mesh(dunyaYerlesimi(ayak, null, 1), raf)));
-      const otur = new CylinderGeometry(0.21, 0.21, 0.1, 14);
-      otur.translate(x, Y + 0.67, z);
-      L.push(golgeli(new Mesh(otur, koltuk)));
+      L.push(golgeli(new Mesh(yumusakTablaGeo(x, z, 0.21, Y + 0.62, Y + 0.72, 14), koltuk)));
     }
 
     // Paravan: kumaş yüz, ahşap çerçeve.
     const paravan = (a: Nokta, b: Nokta, alt: number, ust: number, kal: number) => {
       const u = Math.hypot(b[0] - a[0], b[1] - a[1]);
       const n = Math.max(1, Math.round(u / 0.9));
-      boydan(a, b, alt + 0.05, ust - 0.05, kal * 0.6, kumas);
-      boydan(a, b, ust - 0.06, ust, kal, cerceve);
-      boydan(a, b, alt, alt + 0.06, kal, cerceve);
+      boydan(a, b, alt + 0.05, ust - 0.05, kal * 0.6, kumas, 0, -kal);
+      boydan(a, b, ust - 0.06, ust - 0.002, kal, cerceve, 0, -kal);
+      boydan(a, b, alt, alt + 0.06, kal, cerceve, 0, -kal);
       for (let i = 0; i <= n; i++) {
-        const t = Math.min(1 - 0.03 / u, Math.max(0.03 / u, i / n));
+        const uc = kal / 2 / u;
+        const t = Math.min(1 - uc, Math.max(uc, i / n));
         const [x, z] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-        kutu(x - kal / 2, x + kal / 2, alt, ust, z - kal / 2, z + kal / 2, cerceve);
+        const dikme = new CylinderGeometry(kal / 2, kal / 2, ust - alt, 12); // yuvarlak dikme: ucu köşesiz
+        dikme.translate(x, (alt + ust) / 2, z);
+        L.push(golgeli(new Mesh(dikme, cerceve)));
       }
     };
     for (const v of PARAVANLAR) paravan([v.x0, v.z], [v.x1, v.z], 0, PARAVAN.boy, PARAVAN.kalinlik);
@@ -165,26 +155,27 @@ export function LobiBar() {
 
     // Koltuk grupları: halı, masa, koltuklar.
     const K = KOLTUK;
+    const Kr = 0.06; // koltuk: yumuşak döşeme
     const YON = [[1, 0], [0, 1], [-1, 0], [0, -1]] as const;
     for (const g of GRUPLAR) {
       const dx0 = g.koltuk.includes(2) ? -1.3 : -0.55;
       const dx1 = g.koltuk.includes(0) ? 1.3 : 0.55;
       Z.push(golgeli(new Mesh(kutuGeo(g.x + dx0, g.x + dx1, Y, Y + 0.015, g.z - 1.3, g.z + 1.3, 2), hali), false));
-      kutu(g.x - K.masa, g.x + K.masa, Y + K.masaBoy - 0.06, Y + K.masaBoy, g.z - K.masa, g.z + K.masa, raf);
+      L.push(golgeli(new Mesh(yumusakGovdeGeo(yumusakDortgen(g.x - K.masa, g.x + K.masa, g.z - K.masa, g.z + K.masa, 0.12), Y + K.masaBoy - 0.06, Y + K.masaBoy, 1.5), raf)));
       kutu(g.x - K.masa * 0.55, g.x + K.masa * 0.55, Y, Y + K.masaBoy - 0.06, g.z - K.masa * 0.55, g.z + K.masa * 0.55, raf);
       for (const i of g.koltuk) {
         const [ux, uz] = YON[i];
         const [cx, cz] = [g.x + ux * K.uzak, g.z + uz * K.uzak];
-        kutu(cx - K.yari, cx + K.yari, Y + 0.06, Y + K.boy, cz - K.yari, cz + K.yari, koltuk);
+        yumusak(cx - K.yari, cx + K.yari, Y + 0.06, Y + K.boy, cz - K.yari, cz + K.yari, koltuk, Kr);
         // Sırt masadan uzak yanda; kollar iki yanda.
         const sirt = 0.14;
         const kol = 0.12;
         if (ux) {
-          kutu(cx + ux * K.yari, cx + ux * (K.yari - sirt), Y + 0.06, Y + K.sirt, cz - K.yari, cz + K.yari, koltuk);
-          for (const s of [-1, 1]) kutu(cx - K.yari, cx + K.yari, Y + 0.06, Y + 0.55, cz + s * K.yari, cz + s * (K.yari - kol), koltuk);
+          yumusak(cx + ux * K.yari, cx + ux * (K.yari - sirt), Y + 0.06, Y + K.sirt, cz - K.yari, cz + K.yari, koltuk, Kr);
+          for (const s of [-1, 1]) yumusak(cx - K.yari, cx + K.yari, Y + 0.06, Y + 0.55, cz + s * K.yari, cz + s * (K.yari - kol), koltuk, Kr);
         } else {
-          kutu(cx - K.yari, cx + K.yari, Y + 0.06, Y + K.sirt, cz + uz * K.yari, cz + uz * (K.yari - sirt), koltuk);
-          for (const s of [-1, 1]) kutu(cx + s * K.yari, cx + s * (K.yari - kol), Y + 0.06, Y + 0.55, cz - K.yari, cz + K.yari, koltuk);
+          yumusak(cx - K.yari, cx + K.yari, Y + 0.06, Y + K.sirt, cz + uz * K.yari, cz + uz * (K.yari - sirt), koltuk, Kr);
+          for (const s of [-1, 1]) yumusak(cx + s * K.yari, cx + s * (K.yari - kol), Y + 0.06, Y + 0.55, cz - K.yari, cz + K.yari, koltuk, Kr);
         }
       }
     }

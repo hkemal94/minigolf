@@ -15,6 +15,7 @@
 //   3: duvar solda.      x = (plandaki x) - 24 ; z = 36 - (plandaki y). Duvar x = 0, otelin köşesi (0, 0).
 import { PIST, RENK, type Nokta } from './plan';
 import { yayi } from './plan14';
+import { yumusat } from './yumusak';
 
 export const RENK_DIS = {
   tas: RENK.tas, // pistin taşı (hızlı)
@@ -56,7 +57,8 @@ export type DisPlan = {
 // ---------- 1 · girişin önü: kısa huni ----------
 const Y1 = 1.0; // başlangıçta yarı en
 const D1 = 0.5; // deliğin çevresinde yarı en
-const huni: Nokta[] = [[D1, 5.5], [Y1, 7.6], ...yayi([0, 9.7], Y1, 0, 180), [-Y1, 7.6], [-D1, 5.5], ...yayi([0, 4.7], D1, 180, 360)];
+const huniKose: Nokta[] = [[D1, 5.5], [Y1, 7.6], [-Y1, 7.6], [-D1, 5.5]];
+const huni: Nokta[] = yumusat([[D1, 5.5], [Y1, 7.6], ...yayi([0, 9.7], Y1, 0, 180), [-Y1, 7.6], [-D1, 5.5], ...yayi([0, 4.7], D1, 180, 360)], huniKose, 0.7);
 const PLAN1: DisPlan = {
   no: 1,
   par: 2, // DENEME (3.3'teki kural: kolay 2)
@@ -110,21 +112,23 @@ const IC_Z = -3.5; // köşeden sonraki ayağın otel yanındaki kenarı
 const DIS_Z = IC_Z - EN3;
 const UC3: Nokta = [-2.0, (IC_Z + DIS_Z) / 2];
 const BAS3: Nokta = [EN3 / 2, 6.6];
-const kosePist: Nokta[] = [
+// Köşeler yayla döner (yumusak.ts); eğik kenarın ortası düz kalır, topu yine köşenin ardına çevirir.
+const KOSE3: Nokta[] = [[0, IC_Z], [EN3 - 1.5, DIS_Z], [EN3, DIS_Z + 1.5]];
+const kosePist: Nokta[] = yumusat([
   [0, 0], // otelin köşesi
   [0, IC_Z],
   ...yayi(UC3, EN3 / 2, 90, 270), // deliğin yuvarlak ucu (solda)
   [EN3 - 1.5, DIS_Z], // eğik kenar: topu sola, köşenin ardına çevirir
   [EN3, DIS_Z + 1.5],
   ...yayi(BAS3, EN3 / 2, 0, 180),
-];
+], KOSE3);
 const PLAN3: DisPlan = {
   no: 3,
   par: 3, // DENEME (orta 3)
   zorluk: 'orta',
   bolgeler: [
     { tur: 'cim', cokgen: [[0, TAS_Z], [EN3, TAS_Z], ...yayi(BAS3, EN3 / 2, 0, 180)] },
-    { tur: 'tas', cokgen: [[0, TAS_Z], [0, IC_Z], ...yayi(UC3, EN3 / 2, 90, 270), [EN3 - 1.5, DIS_Z], [EN3, DIS_Z + 1.5], [EN3, TAS_Z]] },
+    { tur: 'tas', cokgen: yumusat([[0, TAS_Z], [0, IC_Z], ...yayi(UC3, EN3 / 2, 90, 270), [EN3 - 1.5, DIS_Z], [EN3, DIS_Z + 1.5], [EN3, TAS_Z]], KOSE3) },
   ],
   pist: kosePist,
   // Duvarın önünde kenar yok: orada duvar otelin kendisi (z 0'dan başlangıca kadar).

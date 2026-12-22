@@ -13,6 +13,7 @@
 // yarım tur döndürülmüş: x = -(plandaki x). PİSTİN bütün ölçüleri, par ve zorluk DENEME (Kemal onaylamadı). Tur ve delik adı [Kemal].
 
 import { TARZ } from '../sahne/tarz';
+import { yumusat } from './yumusak';
 
 export type Nokta = [number, number]; // [x, z]
 export type ZeminTuru = 'cim' | 'tas';
@@ -37,7 +38,7 @@ export const RENK = {
   delik: '#141414',
 } as const;
 
-export const PIST = { en: 1.0, kenarYukseklik: 0.08, kenarEn: 0.06, kalinlik: 0.06 } as const; // en DENEME; kenar öbür turlardaki gibi
+export const PIST = { en: 1.0, kenarYukseklik: 0.08, kenarEn: 0.06, kalinlik: 0.13 } as const; // en ve kalınlık (standın yüksekliği) DENEME; kenarın boyu, eni öbür turlardaki gibi
 
 // ---------- Otel (yalnız görünüş; asansörün pistin yanındaki camı fiziğe girer) ----------
 export const AVLU = { x0: -12, x1: 12, z0: 0, z1: 36 } as const;
@@ -60,8 +61,12 @@ const sagda = (x: number): Nokta => [x, sagBas[1] + ((x - sagBas[0]) / EGIM[0]) 
 
 const yarimDaire = (m: Nokta, r: number, adim = 10): Nokta[] => Array.from({ length: 180 / adim + 1 }, (_, i) => [m[0] - r * Math.cos((i * adim * Math.PI) / 180), m[1] + r * Math.sin((i * adim * Math.PI) / 180)] as Nokta);
 
+// Pistin köşeleri yayla döner (yumusak.ts); kenar, zemin bölgeleri ve fizik aynı yayı kullanır.
+const KOSELER: Nokta[] = [solBukum, sagda(AYAK[1]), sagda(KOSE_X), [KOSE_X, KOSE_Z]];
+const yum = (n: Nokta[], kapali = true) => yumusat(n, KOSELER, undefined, kapali);
+
 // Kiremit kenar: asansörün köşesinden başlar, pisti dolanır, camın arka ucunda biter. Arada kenar yok: orada duvar camın kendisi.
-export const KENAR: Nokta[] = [
+export const KENAR: Nokta[] = yum([
   [X_SOL, ASANSOR.derin],
   solBukum,
   ...yarimDaire([(AYAK[0] + AYAK[1]) / 2, BAS_Z], PIST.en / 2),
@@ -69,7 +74,7 @@ export const KENAR: Nokta[] = [
   sagda(KOSE_X),
   [KOSE_X, KOSE_Z],
   [X_SOL, KOSE_Z],
-];
+], false);
 // Topun sekeceği cam (asansörün yan yüzü).
 export const CAM: [Nokta, Nokta] = [
   [X_SOL, KOSE_Z],
@@ -80,15 +85,15 @@ const CIM_BASI = 10.0; // başlangıçtaki çim
 const CIM_KOSE = 1.45; // köşedeki (deliğin çevresindeki) çim
 export const BOLGELER: { tur: ZeminTuru; cokgen: Nokta[] }[] = [
   { tur: 'cim', cokgen: [[AYAK[0], CIM_BASI], ...yarimDaire([(AYAK[0] + AYAK[1]) / 2, BAS_Z], PIST.en / 2), [AYAK[1], CIM_BASI]] },
-  { tur: 'tas', cokgen: [[AYAK[1], CIM_BASI], sagda(AYAK[1]), sagda(KOSE_X), [KOSE_X, CIM_KOSE], [X_SOL, CIM_KOSE], [X_SOL, ASANSOR.derin], solBukum, [AYAK[0], CIM_BASI]] },
-  { tur: 'cim', cokgen: [[X_SOL, KOSE_Z], [X_SOL, CIM_KOSE], [KOSE_X, CIM_KOSE], [KOSE_X, KOSE_Z]] },
+  { tur: 'tas', cokgen: yum([[AYAK[1], CIM_BASI], sagda(AYAK[1]), sagda(KOSE_X), [KOSE_X, CIM_KOSE], [X_SOL, CIM_KOSE], [X_SOL, ASANSOR.derin], solBukum, [AYAK[0], CIM_BASI]]) },
+  { tur: 'cim', cokgen: yum([[X_SOL, KOSE_Z], [X_SOL, CIM_KOSE], [KOSE_X, CIM_KOSE], [KOSE_X, KOSE_Z]]) },
 ];
 
 // Fizikteki zemin kutuları: dikdörtgenler ve eğik ayak (orta çizgisi iki nokta arasında, eni pistin eninden).
 export const ZEMIN_KUTULARI: { tur: ZeminTuru; x0: number; x1: number; z0: number; z1: number; delikli?: boolean }[] = [
   { tur: 'cim', x0: AYAK[0], x1: AYAK[1], z0: CIM_BASI, z1: BAS_Z + PIST.en / 2 },
-  { tur: 'tas', x0: AYAK[0], x1: AYAK[1], z0: 6.8, z1: CIM_BASI },
-  { tur: 'tas', x0: X_SOL, x1: KOSE_X, z0: CIM_KOSE, z1: 4.0 },
+  { tur: 'tas', x0: AYAK[0] - 0.2, x1: AYAK[1], z0: 6.8, z1: CIM_BASI },
+  { tur: 'tas', x0: X_SOL, x1: KOSE_X + 0.2, z0: CIM_KOSE, z1: 4.2 },
   { tur: 'cim', x0: X_SOL, x1: KOSE_X, z0: KOSE_Z, z1: CIM_KOSE, delikli: true },
 ];
 export const EGIK_AYAK: [Nokta, Nokta] = [

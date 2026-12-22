@@ -3,6 +3,8 @@ import { dokuluMalzeme, dunyaYerlesimi, type Dokular } from '../oyun/dokular';
 import { golgeli, kutuGeo } from '../zeytinyagi/ZeytinyagiTuru';
 import { PIST, RENK, type Nokta } from './plan';
 import { DUVAR, RENK14 } from './plan14';
+import { YUMUSAK } from './yumusak';
+import { kenarGeolari, yumusakGovdeGeo, yumusakKutuGeo, yumusakTablaGeo } from './yumusakGeo';
 
 // İç deliklerin (13, 15) ortak çizim parçaları: kesik duvar, pencere, kenar, kutu, silindir. 14'ün (LobiBar.tsx) diliyle aynı.
 export const Y = -PIST.kalinlik; // odanın döşemesi
@@ -14,6 +16,10 @@ export function yapici(dokular: Dokular) {
   const silme = duz(RENK14.silme);
   const cam = duz(RENK.cam, 0.35);
   const kutu = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, m: Material, golge = true, boy = 1.5) => L.push(golgeli(new Mesh(kutuGeo(Math.min(x0, x1), Math.max(x0, x1), y0, y1, Math.min(z0, z1), Math.max(z0, z1), boy), m), golge));
+  // Kenarları yuvarlak kütle (yumusak.ts): banko, bar, dolap, saksı, basamak, masa, koltuk.
+  const yumusak = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, m: Material, r: number = YUMUSAK.buyuk, boy = 1.5) => L.push(golgeli(new Mesh(yumusakKutuGeo(x0, x1, y0, y1, z0, z1, boy, r), m)));
+  const govde = (c: readonly Nokta[], y0: number, y1: number, m: Material, boy = 1.5) => L.push(golgeli(new Mesh(yumusakGovdeGeo(c, y0, y1, boy), m)));
+  const tabla = (x: number, z: number, r: number, y0: number, y1: number, m: Material, n = 24) => L.push(golgeli(new Mesh(yumusakTablaGeo(x, z, r, y0, y1, n), m)));
   const silindir = (x: number, z: number, r0: number, r1: number, y0: number, y1: number, m: Material, n = 14, golge = true) => {
     const g = new CylinderGeometry(r1, r0, y1 - y0, n);
     g.translate(x, (y0 + y1) / 2, z);
@@ -56,8 +62,7 @@ export function yapici(dokular: Dokular) {
   };
   const kiremit = new MeshStandardMaterial({ color: RENK.kenar, roughness: 0.6 });
   const kenar = (n: Nokta[]) => {
-    for (let i = 0; i + 1 < n.length; i++) boydan(n[i], n[i + 1], 0, PIST.kenarYukseklik, PIST.kenarEn, kiremit);
-    for (const [x, z] of n) silindir(x, z, PIST.kenarEn / 2, PIST.kenarEn / 2, 0, PIST.kenarYukseklik, kiremit, 10);
+    for (const g of kenarGeolari(n)) L.push(golgeli(new Mesh(g, kiremit)));
   };
-  return { L, duvarM, silme, cam, kutu, silindir, boydan, duvarCizgisi, pencereliCephe, kenar };
+  return { L, duvarM, silme, cam, kutu, yumusak, govde, tabla, silindir, boydan, duvarCizgisi, pencereliCephe, kenar };
 }

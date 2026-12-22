@@ -9,6 +9,7 @@ import { yayi } from './plan14';
 import { ACIL, BABA, CALI_SIRALARI, DIS_PLANLAR, GIRIS, KIVRIM, RENK_DIS, SAKSILAR_DIS, SAKSI_DIS, TAS_ALAN, UC_ACIL_PENCERE, UC_PENCERE, YAN_PENCERE } from './planDis';
 import { Bayrak } from './LobiBar';
 import { Y, duz, yapici } from './icYapi';
+import { YUMUSAK } from './yumusak';
 
 // 1, 2 ve 3. deliğin sahnesi: otelin girişi, önündeki taş alan, Otel Yolu'nun ucu, sağ kolun dış duvarı. Kaynaklar planDis.ts'in başında.
 // Bina plan ekseninde kurulur (x = plandaki x, z = -plandaki y), sonra deliğin eksenine çevrilir. Görünüşteki her şey DENEME.
@@ -31,6 +32,9 @@ function Bina() {
     const cali = duz(R.cali, 1);
     // Plan ekseninde kutu: py yukarı doğru artar, sahnede z = -py.
     const k = (x0: number, x1: number, py0: number, py1: number, y0: number, y1: number, m: Parameters<typeof y.kutu>[6], golge = true, boy = 2) => y.kutu(x0, x1, y0, y1, -py1, -py0, m, golge, boy);
+
+    // Aynısı, kenarları yuvarlak (yumusak.ts).
+    const ky = (x0: number, x1: number, py0: number, py1: number, y0: number, y1: number, m: Parameters<typeof y.kutu>[6], r: number = YUMUSAK.buyuk, boy = 2) => y.yumusak(x0, x1, y0, y1, -py1, -py0, m, r, boy);
 
     // Yer: çim, girişin önündeki taş alan, Otel Yolu'nun son kıvrımı (biçimi öneri).
     Z.push(golgeli(new Mesh(kutuGeo(-90, 110, Y - 0.3, Y - 0.03, -120, 60, GORUNUS.dokuBoyu.cim * 1.6), cimen), false));
@@ -87,6 +91,7 @@ function Bina() {
     // İki kolun ucu: sağda otelin girişi, solda personel ve ürün girişi (aynı biçim, plan). Üst katlarda birer pencere ve acil merdivenin küçük camı.
     for (const s of [1, -1]) {
       const f: Kon = (u0, u1, a, b, d0, d1, m) => k(Math.min(s * u0, s * u1), Math.max(s * u0, s * u1), 36 + d0, 36 + d1, a, b, m);
+      const fy = (u0: number, u1: number, a: number, b: number, d0: number, d1: number, m: Parameters<typeof y.kutu>[6], r?: number) => ky(Math.min(s * u0, s * u1), Math.max(s * u0, s * u1), 36 + d0, 36 + d1, a, b, m, r);
       const G = GIRIS;
       katSilmeleri(f, 12, 24.2);
       for (let i = 1; i <= OTEL.ustKat; i++) {
@@ -95,9 +100,9 @@ function Bina() {
         f(UC_ACIL_PENCERE - 0.45, UC_ACIL_PENCERE + 0.45, katY(i) + 0.92, katY(i) + 2.08, 0, 0.1, camUst);
       }
       // Sahanlık, iki basamak, yalın taş söve, ahşap doğrama, camlı kanatlar, acil çıkış bölmesinin kaydı, düz saçak, duvar fenerleri.
-      f(G.x0 - 0.9, G.x1 + 0.9, Y, 0.3, 0, G.sahanlik, y.silme);
-      f(G.x0 - 0.7, G.x1 + 0.7, Y, 0.2, G.sahanlik, G.sahanlik + G.basamak, y.silme);
-      f(G.x0 - 0.7, G.x1 + 0.7, Y, 0.08, G.sahanlik + G.basamak, G.sahanlik + 2 * G.basamak, y.silme);
+      fy(G.x0 - 0.9, G.x1 + 0.9, Y - 0.06, 0.3, -0.1, G.sahanlik, y.silme, 0.04);
+      fy(G.x0 - 0.7, G.x1 + 0.7, Y - 0.06, 0.2, G.sahanlik - 0.1, G.sahanlik + G.basamak, y.silme, 0.04);
+      fy(G.x0 - 0.7, G.x1 + 0.7, Y - 0.06, 0.08, G.sahanlik + G.basamak - 0.1, G.sahanlik + 2 * G.basamak, y.silme, 0.04);
       f(G.x0 - 0.3, G.x1 + 0.3, 0.3, 3.75, 0, 0.14, y.silme);
       f(G.x0, G.x1, 0.3, 3.5, 0, 0.18, kapi);
       const n = 8;
@@ -107,28 +112,28 @@ function Bina() {
       }
       f(G.x0 + 0.1, G.x1 - 0.1, 2.98, 3.42, 0.16, 0.2, cam);
       f(ACIL - 0.07, ACIL + 0.07, 0.3, 3.5, 0.14, 0.24, kapi);
-      f(G.x0 - 0.6, G.x1 + 0.6, 3.75, 3.95, 0, G.sacak, y.silme);
+      fy(G.x0 - 0.6, G.x1 + 0.6, 3.75, 3.95, -0.1, G.sacak, y.silme);
       f(G.x0 - 0.6, G.x1 + 0.6, 3.69, 3.75, G.sacak - 0.1, G.sacak, demir);
-      for (const u of [G.x0 - 1, G.x1 + 1]) f(u - 0.15, u + 0.15, 2.4, 2.9, 0, 0.3, fener);
+      for (const u of [G.x0 - 1, G.x1 + 1]) fy(u - 0.15, u + 0.15, 2.4, 2.9, -0.05, 0.3, fener);
     }
 
     // Avlunun açık ucu: alçak taş duvar ve demir kapı (kapalı; 18. deliğin yeri).
     for (const [a, b] of [[-12, -KAPI.yari], [KAPI.yari, 12]] as const) {
       k(a, b, 35.6, 36, Y, KAPI.duvarBoy, kesme);
-      k(a, b, 35.55, 36.05, KAPI.duvarBoy, KAPI.duvarBoy + 0.1, y.silme);
+      ky(a, b, 35.55, 36.05, KAPI.duvarBoy, KAPI.duvarBoy + 0.1, y.silme, YUMUSAK.kucuk);
     }
     for (let i = 0; i <= 16; i++) k(-KAPI.yari + i * 0.2 - 0.025, -KAPI.yari + i * 0.2 + 0.025, 35.78, 35.83, 0.05, KAPI.boy, demir);
 
     // Girişin iki yanındaki taş saksılar (modeldeki yer) ve yol kenarındaki alçak çalılar (öneri).
     const S = SAKSI_DIS;
     for (const [x, py] of SAKSILAR_DIS) {
-      k(x - S.yari, x + S.yari, py - S.yari, py + S.yari, Y, S.boy - 0.08, saksi, true, 0.9);
-      k(x - S.yari - 0.03, x + S.yari + 0.03, py - S.yari - 0.03, py + S.yari + 0.03, S.boy - 0.08, S.boy, y.silme);
+      ky(x - S.yari, x + S.yari, py - S.yari, py + S.yari, Y - 0.06, S.boy - 0.01, saksi, YUMUSAK.buyuk, 0.9);
+      ky(x - S.yari - 0.03, x + S.yari + 0.03, py - S.yari - 0.03, py + S.yari + 0.03, S.boy - 0.08, S.boy, y.silme, YUMUSAK.kucuk);
       const g = new IcosahedronGeometry(0.46, 1);
       g.translate(x, S.boy + 0.34, -py);
       y.L.push(golgeli(new Mesh(g, cali)));
     }
-    for (const h of CALI_SIRALARI) k(h.x0, h.x1, h.y0, h.y1, Y, 0.42, cali);
+    for (const h of CALI_SIRALARI) ky(h.x0, h.x1, h.y0, h.y1, Y - 0.1, 0.42, cali, 0.1);
 
     const zeminler = birlestir(Z);
     for (const o of zeminler) o.userData.engelDegil = true;
