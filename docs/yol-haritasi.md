@@ -5,6 +5,20 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Toplu küçük işler: çıkış listesi güncel, iki karar, Stadyum tarz denetimi (22 Aralık 2026; öneri, `ajans/toplu-22-aralik`)
+
+Oyunda değişen yok; yalnız belge ve liste.
+
+1. **Çıkışa hazırlık listesi bugünkü oyuna göre** (`docs/cikis-hazirlik.json` → `gruplar`; 8 Aralık'ta kalmıştı): duraklat ekranı, efekt ve
+   kazanma sesleri, renk körlüğü modu artık **var**; müzik **yok, çünkü karar** (Kemal, 9 Aralık: delikte müzik yok); gizlilik ve KVKK ödüllü
+   reklamı anlatıyor, koşullar yalnız web'i. Kayıt anahtarları ve veri listesi koda göre yazıldı.
+2. **Kemal'in kararları:** taraftar birahanesi sonraki bir tur; Google Play'e çıkış sırası DK Lite → Cards Club → Minigolf.
+3. **Stadyum'un Fener'in yeni tarzına uyumu, yalnız tespit** (sahne değişmedi): `docs/plan/stadyum-tarz-denetimi-22-12.md`, yan yana görüntü
+   `docs/plan/stadyum-fener-yan-yana-22-12.jpg`. Hangisinin yapılacağı Kemal'in kararı.
+
+**Denendi:** `npm run build` temiz; bilgisayarda telefon boyunda (390 × 844) 5 Stadyum ve 5 Fener deliğinin açılışı; 6 Stadyum deliğine 16 Aralık'ın bölüm görüntülerinden bakıldı. **Denenmedi:** gerçek telefonda.
+**Kemal'den:** tarz listesindeki sıraya bakmak.
+
 ## Kemal'in 16 Aralık kararları: Stadyum'da yumuşak görünüm kalıcı, dördüncü tur Imperial (16 Aralık 2026; öneri, `ajans/kemal-16-aralik-kararlari`)
 
 **Sıradaki:** **Imperial turunun planı** (Oyun Tasarımcısı): The Imperial Kemskoy deposundaki otel planından ve künyeden; tur ve delik adları

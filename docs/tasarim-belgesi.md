@@ -38,12 +38,16 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **22 Aralık (Kemal; öneri, `ajans/toplu-22-aralik`): iki karar.** (1) **Taraftar birahanesi sonraki bir tur** olur; dördüncü turun yerine
+  geçmez, dördüncü tur The Imperial Kemskoy kalır. (2) **Google Play'e çıkış sırası: DK Lite → Cards Club → Minigolf** (Kemal yeniden
+  onayladı). Kodda değişen yok.
+
 - **16 Aralık (Kemal; Ajan Kolu iletti; öneri, `ajans/kemal-16-aralik-kararlari`): iki karar.**
   1. **Stadyum'da yumuşak görünüm kalıcı.** 9 Aralık'taki görünüm denemesinin (`?gorunum=yeni`, 3.4 sonu "Görünüm denemesi") Stadyum'daki
      kısmı, yani yumuşak gölge kenarı ve eğik bakışta net doku, adres olmadan her açılışta gelir (Fener'in zemini 9 Aralık'ta nasıl kalıcı
      olduysa: adres kalktı). Değerler tek yerde (`src/oyun/gorunumDenemesi.ts` → `STADYUM_YUMUSAK`; DENEME). Fener, Zeytinyağı ve Merkez
      önizlemesi değişmedi; onlarda yumuşak görünüm yine yalnız `?gorunum=yeni` ile. Stadyum'un delikleri, zemini, fiziği, renkleri aynı.
-  2. **Dördüncü tur: The Imperial Kemskoy** (Imperial 1; belki sonra 2. ve 3. Imperial turu). Alternatif fikir: taraftar birahanesi.
+  2. **Dördüncü tur: The Imperial Kemskoy** (Imperial 1; belki sonra 2. ve 3. Imperial turu). Alternatif fikir: taraftar birahanesi (22 Aralık: sonraki bir tur).
      Zemin: 3.2'deki yüzey tablosu gibi (taş hızlı). İç mekân: 2–3 delik, üstten açık maket (çatı ve kesit yok). Merkez dördüncü tur olarak
      seçilmedi; 9 Aralık'taki Merkez soruları (7. bölüm, "Merkez turu planından") geçersiz. Tur ve delik adları [Kemal]; turun delik sayısı,
      ölçü, par yazılmadı (veri yok). Otelin planı The Imperial Kemskoy deposundan ve künyeden (otel 1954 yapımı); plan dışı yer uydurulmaz
@@ -1945,6 +1949,7 @@ Minigolf) **ücretsiz + yalnız isteğe bağlı ödüllü reklam**. 15 Kasım ka
   Hangisinin hangi ekranda ve ne zaman çıkacağı, günde ve delikte kaç kez verileceği DENEME / [Kemal]; koda girince `DENEME` diye
   işaretlenir. Ortak listedeki "ek ipucu" minigolfte yok (oyunda ipucu yok).
 - **Reklam ağı:** AdMob (Google). **Hedef yaş:** 13 ve üstü (mağazadaki "Hedef kitle").
+- **Google Play'e çıkış sırası** (Kemal, 22 Aralık): DK Lite → Cards Club → Minigolf; üçü aynı geliştirici hesabından.
 - **Web sürümü:** reklam yok; ödül reklamsız verilir. Web yalnız deneme (`CLAUDE.md`).
 - **Sayılar:** günlük ödüllü reklam sınırı DENEME / [Kemal]. Gelir tahmini: veri yok.
 - Mağaza sürümünün gizlilik ve KVKK metni 14 Aralık'ta reklamlı hâle göre yazıldı (taslak; Kararların geçmişi); koşullar metni ve
@@ -2655,10 +2660,10 @@ Kemal'in kararını bekleyenler.
   **Kapandı (Kemal, 9 Aralık): testere** (3.3). ~~Imperial'in zamanı açık.~~ **Kemal, 16 Aralık: dördüncü tur The Imperial Kemskoy**
   (Imperial 1; Merkez dördüncü tur olarak seçilmedi). Merkez'in ve Liman'ın sırası açık [Kemal].
 - **Dördüncü tur: The Imperial Kemskoy** (Kemal, 16 Aralık; Kararların geçmişi). Kararlar: Imperial 1, belki sonra 2. ve 3. Imperial turu;
-  alternatif fikir taraftar birahanesi; zemin yüzey tablosu gibi (3.2; taş hızlı); iç mekân 2–3 delik, üstten açık maket (çatı ve kesit yok).
+  taraftar birahanesi sonraki bir tur (Kemal, 22 Aralık); zemin yüzey tablosu gibi (3.2; taş hızlı); iç mekân 2–3 delik, üstten açık maket (çatı ve kesit yok).
   Açık kalanlar (planla birlikte sorulur, Oyun Tasarımcısı): turun ve deliklerin adları [Kemal]; otelin hangi bölümleri (planın kaynağı The
-  Imperial Kemskoy deposu ve künye); iç mekân deliklerinin hangileri ve turda nerede; 2. ve 3. Imperial turunun olup olmayacağı; taraftar
-  birahanesinin yeri (dördüncü turun yerine mi, sonraki bir tur mu). Par, ölçü gibi sayılar: veri yok.
+  Imperial Kemskoy deposu ve künye); iç mekân deliklerinin hangileri ve turda nerede; 2. ve 3. Imperial turunun olup olmayacağı.
+  ~~Taraftar birahanesinin yeri (dördüncü turun yerine mi, sonraki bir tur mu).~~ Kapandı (Kemal, 22 Aralık): sonraki bir tur. Par, ölçü gibi sayılar: veri yok.
 - ~~**Öbür ayların turu:** Stadyum Ocak, Şubat, Mart 2027'nin (Kemal, 5 Aralık); Nisan 2027 ve sonrası [Kemal].~~ Cevaplandı
   (Kemal, 5 Aralık): Nisan, Mayıs, Haziran 2027 yalnız Fener turu (9. bölüm). Temmuz 2027 ve sonrası [Kemal].
 - ~~**2. tur hangi mekânda?**~~ Cevaplandı (Kemal, 5 Aralık): **Deniz Feneri ve Fener Burnu** (3.1). Seçilmeyenler: Merkez Meydanı ve
