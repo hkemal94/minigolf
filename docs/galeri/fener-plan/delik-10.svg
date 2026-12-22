@@ -17,7 +17,7 @@
   </g>
 
   <!-- yeşil: geniş pist, üstte sağa kıvrım -->
-  <path d="M245,790 L355,790 L355,456 L478,213 L380,161 L245,404 Z" fill="#6E9E4C" stroke="#F26B6F" stroke-width="4" stroke-linejoin="round" data-zemin="pist"/>
+  <path d="M245,765.3 A24.8,24.8 0 0 0 269.8,790 L330.3,790 A24.8,24.8 0 0 0 355,765.3 L355,472.4 A68.5,68.5 0 0 1 362.4,441.4 L466.8,235.1 A25.2,25.2 0 0 0 456.1,201.4 L401.9,172.6 A25.2,25.2 0 0 0 368,182.6 L252.3,390.8 A58.3,58.3 0 0 0 245,419.1 Z" fill="#6E9E4C" stroke="#F26B6F" stroke-width="4" stroke-linejoin="round" data-zemin="pist"/>
 
   <!-- iki kaya: ortada dar kapı (18'deki geçidin sabit eşi); sağda yan geçit kuru ota çıkar -->
   <path d="M245,548 L268,540 L286,552 L284,584 L262,592 L245,586 Z" fill="#0E1C4F"/>

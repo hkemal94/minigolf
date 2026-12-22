@@ -20,12 +20,9 @@
   <text x="200" y="620" text-anchor="middle" font-size="14" fill="#0E1C4F" opacity="0.6">tepe</text>
 
   <!-- yeşil: kaya pist; geçitten sonra kısa yokuş, delik tepede -->
-  <rect x="258.4" y="132.2" width="83.2" height="652.8" fill="#6E9E4C" data-zemin="pist"/>
-  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round">
-    <line x1="258.4" y1="132.2" x2="341.6" y2="132.2"/>
-    <line x1="341.6" y1="132.2" x2="341.6" y2="785"/>
-    <line x1="341.6" y1="785" x2="258.4" y2="785"/>
-    <line x1="258.4" y1="785" x2="258.4" y2="132.2"/>
+  <path d="M258.4,756.2 A28.8,28.8 0 0 0 287.2,785 L312.8,785 A28.8,28.8 0 0 0 341.6,756.2 L341.6,161 A28.8,28.8 0 0 0 312.8,132.2 L287.2,132.2 A28.8,28.8 0 0 0 258.4,161 Z" fill="#6E9E4C" data-zemin="pist"/>
+  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M258.4,161 A28.8,28.8 0 0 1 287.2,132.2 L312.8,132.2 A28.8,28.8 0 0 1 341.6,161 L341.6,756.2 A28.8,28.8 0 0 1 312.8,785 L287.2,785 A28.8,28.8 0 0 1 258.4,756.2 Z"/>
   </g>
 
   <!-- iki kaya, aralarında dar geçit -->

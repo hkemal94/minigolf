@@ -31,7 +31,7 @@
   <path d="M380,790 L436,790 L436,200 L120,200 L120,430 L250,430 L250,256 L380,256 Z" fill="none" stroke="#C4AF8A" stroke-width="48" stroke-linejoin="round" data-zemin="kaya"/>
   <text x="70" y="470" font-size="12" fill="#FAF8F5">kıyı kayası, köpük</text>
   <!-- kaya pist (krokinin kaya rengi; 10 Aralık 2026, Kemal): kara yanında uzun yol, denize uzanan sekide delik; aradaki girinti deniz -->
-  <path d="M380,790 L436,790 L436,200 L120,200 L120,430 L250,430 L250,256 L380,256 Z" fill="#6E9E4C" stroke="#0E1C4F" stroke-width="1.5" stroke-opacity="0.45" data-zemin="pist"/>
+  <path d="M380,790 L413.8,790 A22.2,22.2 0 0 0 436,767.8 L436,222.2 A22.2,22.2 0 0 0 413.8,200 L120,200 L120,430 L250,430 L250,256 L380,256 Z" fill="#6E9E4C" stroke="#0E1C4F" stroke-width="1.5" stroke-opacity="0.45" data-zemin="pist"/>
   <!-- kısa yol: girintinin ağzında dar tahta köprü (iki yanı deniz, korkuluksuz; 9 Aralık 2026, Kemal) -->
   <path d="M385,518 L243,422 L233,438 L375,534 Z" fill="#8A6A48" data-zemin="tahta"/>
   <g stroke="#5E4630" stroke-width="1.2" opacity="0.8">
@@ -39,10 +39,8 @@
     <line x1="309" y1="466" x2="299" y2="482"/><line x1="290" y1="454" x2="280" y2="470"/><line x1="271" y1="441" x2="261" y2="457"/>
   </g>
   <!-- kenar yalnız kara yanında ve arkada; deniz yanları açık -->
-  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round">
-    <line x1="436" y1="200" x2="436" y2="790"/>
-    <line x1="380" y1="790" x2="436" y2="790"/>
-    <line x1="120" y1="200" x2="436" y2="200"/>
+  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M120,200 L413.8,200 A22.2,22.2 0 0 1 436,222.2 L436,767.8 A22.2,22.2 0 0 1 413.8,790 L380,790"/>
   </g>
 
   <!-- uzun yol ve kısa yol -->

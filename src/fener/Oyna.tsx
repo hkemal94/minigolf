@@ -1,6 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { BoxGeometry, BufferGeometry, Color, CylinderGeometry, DodecahedronGeometry, DoubleSide, Euler, Float32BufferAttribute, IcosahedronGeometry, Matrix4, Mesh, Quaternion, MeshStandardMaterial, Plane, Raycaster, Vector2, Vector3, type Group, type Material, type PerspectiveCamera } from 'three';
+import { ExtrudeGeometry, Shape, BoxGeometry, BufferGeometry, Color, CylinderGeometry, DodecahedronGeometry, DoubleSide, Euler, Float32BufferAttribute, IcosahedronGeometry, Matrix4, Mesh, Quaternion, MeshStandardMaterial, Plane, Raycaster, Vector2, Vector3, type Group, type Material, type PerspectiveCamera } from 'three';
+import { pistIcinde } from '../sahne/yumusak';
+import { kenarGeolari } from '../sahne/yumusakGeo';
+import { kenarZincirleri, type KenarZinciri } from './yumusakKose';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { DENEME as OLCU, TOP_YARICAP } from '../maket/olculer';
@@ -36,19 +39,25 @@ const GORUNUS_DOKUSU: Partial<Record<Gorunus, { doku: DokuAdi; renk: string }>> 
   kuruOt: { doku: 'kuruot', renk: PIST_RENGI.kuruOt },
   tas: { doku: 'tas', renk: PIST_RENGI.tas },
 };
-// Kenarın iki ucunda yuvarlak dikme (Zeytinyağı'ndaki gibi kesintisiz, köşesiz kenar; yalnız çizim).
-function kenarUclari(p: Parca, malzeme: Material): Mesh[] {
+// Köşesi yaylı zemin (yumusakKose.ts): üstten biçimi çokgen; eğik zeminde üst ve alt aynı eğimle iner. Grup 0 üst ve alt, 1 yanlar.
+function cokgenMesh(p: Parca, malzeme: Material, dokuBoyu?: number): Mesh {
   const k = p.kutu;
-  if (k.egim !== undefined || k.silindir) return [];
-  const r = Math.min(k.hz, 0.05);
-  return [1, -1].map((y) => {
-    const m: Mesh = new Mesh(new CylinderGeometry(r, r, k.y1 - k.y0, 10), malzeme);
-    m.position.set(k.cx + y * k.cos * k.hx, (k.y0 + k.y1) / 2, k.cz + y * k.sin * k.hx);
-    m.castShadow = true;
-    m.receiveShadow = true;
-    m.updateMatrix();
-    return m;
-  });
+  const kalin = k.egim !== undefined ? 0.3 : k.y1 - k.y0;
+  const g = new ExtrudeGeometry(new Shape(p.cokgen!.map(([x, z]) => new Vector2(x - k.cx, k.cz - z))), { depth: kalin, bevelEnabled: false, curveSegments: 1 });
+  g.rotateX(-Math.PI / 2);
+  g.translate(0, k.y1 - kalin, 0);
+  if (k.egim) {
+    const y = g.getAttribute('position');
+    for (let i = 0; i < y.count; i++) y.setY(i, y.getY(i) + k.egim * (-y.getX(i) * k.sin + y.getZ(i) * k.cos));
+    g.computeVertexNormals();
+  }
+  const m: Mesh = new Mesh(g, malzeme);
+  m.position.set(k.cx, 0, k.cz);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  m.updateMatrix();
+  if (dokuBoyu) m.geometry = dunyaYerlesimi(g, m.matrix, dokuBoyu);
+  return m;
 }
 
 // Bir fizik kutusunu çizer (eğik üst yüzlü kutu yokuşta eğilir).
@@ -56,6 +65,7 @@ function kutuMesh(p: Parca, malzeme: Material, dokuBoyu?: number): Mesh {
   const k = p.kutu;
   const yukseklik = k.y1 - k.y0;
   const egik = k.egim !== undefined;
+  if (p.cokgen) return cokgenMesh(p, malzeme, dokuBoyu);
   const geo = k.silindir ? new CylinderGeometry(k.hx, k.hx, yukseklik, 14) : new BoxGeometry(k.hx * 2, egik ? 0.3 : yukseklik, egik ? Math.hypot(k.hz * 2, k.hz * 2 * k.egim!) : k.hz * 2);
   const m: Mesh = new Mesh(geo, malzeme);
   m.position.set(k.cx, egik ? k.y1 - 0.15 : (k.y0 + k.y1) / 2, k.cz);
@@ -99,12 +109,12 @@ function birlestir(parcalar: Mesh[]): Mesh[] {
 function ustuAyriKutu(p: Parca, ust: Material, ustBoy: number, yan: Material, yanBoy: number | null): Mesh[] {
   const m = kutuMesh(p, yan);
   const g = m.geometry;
-  const ustGrup = p.kutu.silindir ? 1 : 2; // kutuda +y yüzü 2. grup, silindirde üst kapak 1. grup
+  const ustGrup = p.cokgen ? 0 : p.kutu.silindir ? 1 : 2; // kutuda +y yüzü 2. grup, silindirde üst kapak 1. grup, çokgende 0
   const sonuc: Mesh[] = [];
   g.groups.forEach((gr, i) => {
     const parca = new BufferGeometry();
     for (const ad of Object.keys(g.attributes)) parca.setAttribute(ad, g.getAttribute(ad));
-    parca.setIndex(Array.from(g.index!.array.slice(gr.start, gr.start + gr.count)));
+    parca.setIndex(g.index ? Array.from(g.index.array.slice(gr.start, gr.start + gr.count)) : Array.from({ length: gr.count }, (_, n) => gr.start + n));
     const ustMu = i === ustGrup;
     const boy = ustMu ? ustBoy : yanBoy;
     const yeni: Mesh = new Mesh(boy ? dunyaYerlesimi(parca, m.matrix, boy) : parca.toNonIndexed(), ustMu ? ust : yan);
@@ -124,7 +134,8 @@ function ustuAyriKutu(p: Parca, ust: Material, ustBoy: number, yan: Material, ya
 // zemin kutularının hangi yanda kaldığına bakılarak bulunur; iki yanı da zemin (ya da hiçbiri) olan kenara dolgu konmaz. DENEME ölçüler.
 const DOLGU = { en: 0.7, inis: 0.6 };
 function zemindeMi(zeminler: Parca[], x: number, z: number): boolean {
-  return zeminler.some(({ kutu: k }) => {
+  return zeminler.some(({ kutu: k, cokgen }) => {
+    if (cokgen) return pistIcinde(cokgen, 0.01)(x, z);
     const dx = x - k.cx;
     const dz = z - k.cz;
     const lx = dx * k.cos + dz * k.sin;
@@ -132,33 +143,52 @@ function zemindeMi(zeminler: Parca[], x: number, z: number): boolean {
     return k.silindir ? Math.hypot(dx, dz) <= k.hx : Math.abs(lx) <= k.hx + 0.01 && Math.abs(lz) <= k.hz + 0.01;
   });
 }
-function dolgu(p: Parca, zeminler: Parca[], malzeme: Material, dokuBoyu: number | null): Mesh | null {
-  const k = p.kutu;
-  if (k.egim !== undefined || k.silindir) return null;
-  const nx = -k.sin;
-  const nz = k.cos;
-  const pay = k.hz + 0.15;
-  const arti = zemindeMi(zeminler, k.cx + nx * pay, k.cz + nz * pay);
-  const eksi = zemindeMi(zeminler, k.cx - nx * pay, k.cz - nz * pay);
-  if (arti === eksi) return null;
-  const y = arti ? -1 : 1; // dış yan (kutunun kendi z ekseninde)
+// Zincir boyunca tek şerit (22 Aralık 2026, yumuşak köşe; önce parça parçaydı): yayda da kesintisiz. İçe bakan yayda etek yayın merkezini
+// geçmez; açık uçta eskisi gibi en kadar uzar (komşu dolguyla örtüşür).
+function dolgu(z: KenarZinciri, zeminler: Parca[], malzeme: Material, dokuBoyu: number | null): Mesh | null {
+  const { n, y, kapali } = z;
   const { en, inis } = DOLGU;
-  const ust = k.y0;
-  const alt = k.y0 - inis;
-  // Yerel: x kenar boyunca; z dışa doğru. Üst kenar kenarın dış yüzünde, alt kenar en kadar dışarıda ve iki ucta en kadar uzun (köşeler
-  // komşu dolguyla örtüşür, aralık kalmaz).
-  const a = [-k.hx, ust, y * k.hz];
-  const b = [k.hx, ust, y * k.hz];
-  const c = [k.hx + en, alt, y * (k.hz + en)];
-  const d2 = [-k.hx - en, alt, y * (k.hz + en)];
-  const konum = y > 0 ? [...a, ...d2, ...c, ...a, ...c, ...b] : [...a, ...b, ...c, ...a, ...c, ...d2];
+  const e = OLCU.bordurEn / 2;
+  const son = n.length - 1;
+  const yon = n.slice(1).map((b, i) => {
+    const [dx, dz] = [b[0] - n[i][0], b[1] - n[i][1]];
+    const boy = Math.hypot(dx, dz);
+    return { d: [dx / boy, dz / boy], boy };
+  });
+  // Dış yan (yönün soluna +1, sağına -1): zemin hangi yanda değilse; iki yanı aynıysa o parçaya dolgu yok.
+  const yan = yon.map(({ d }, i) => {
+    const [mx, mz] = [(n[i][0] + n[i + 1][0]) / 2, (n[i][1] + n[i + 1][1]) / 2];
+    const arti = zemindeMi(zeminler, mx - d[1] * (e + 0.15), mz + d[0] * (e + 0.15));
+    const eksi = zemindeMi(zeminler, mx + d[1] * (e + 0.15), mz - d[0] * (e + 0.15));
+    return arti === eksi ? 0 : arti ? -1 : 1;
+  });
+  const disi = yan.find((s) => s !== 0);
+  if (!disi) return null;
+  const nokta = n.map((p, i) => {
+    const a = i > 0 ? yon[i - 1] : kapali ? yon[son - 1] : yon[0];
+    const b = i < son ? yon[i] : kapali ? yon[0] : yon[son - 1];
+    const t = [a.d[0] + b.d[0], a.d[1] + b.d[1]];
+    const u = Math.hypot(t[0], t[1]);
+    const dis = [(-t[1] / u) * disi, (t[0] / u) * disi];
+    const donus = Math.asin(Math.max(-1, Math.min(1, (a.d[0] * b.d[1] - a.d[1] * b.d[0]) * disi))); // artı: dış yana döner (içe bakan yay)
+    const r = donus > 1e-3 ? Math.min(a.boy, b.boy) / donus : Infinity;
+    const g = Math.min(en, r * 0.95);
+    const uzat = kapali ? 0 : i === 0 ? -en : i === son ? en : 0;
+    return {
+      ust: [p[0] + dis[0] * e, y[i], p[1] + dis[1] * e],
+      alt: [p[0] + dis[0] * (e + g) + b.d[0] * uzat, y[i] - (inis * g) / en, p[1] + dis[1] * (e + g) + b.d[1] * uzat],
+    };
+  });
+  const konum: number[] = [];
+  yan.forEach((s, i) => {
+    if (s !== disi) return;
+    const [A, B] = [nokta[i], nokta[i + 1]];
+    if (disi > 0) konum.push(...A.ust, ...A.alt, ...B.alt, ...A.ust, ...B.alt, ...B.ust);
+    else konum.push(...A.ust, ...B.alt, ...A.alt, ...A.ust, ...B.ust, ...B.alt);
+  });
   const g = new BufferGeometry();
   g.setAttribute('position', new Float32BufferAttribute(konum, 3));
-  const m: Mesh = new Mesh(g, malzeme);
-  m.position.set(k.cx, 0, k.cz);
-  m.rotation.set(0, -Math.atan2(k.sin, k.cos), 0);
-  m.updateMatrix();
-  m.geometry = dokuBoyu ? dunyaYerlesimi(g, m.matrix, dokuBoyu) : g;
+  const m: Mesh = new Mesh(dokuBoyu ? dunyaYerlesimi(g, null, dokuBoyu) : g, malzeme);
   m.geometry.computeVertexNormals();
   m.castShadow = false;
   m.receiveShadow = true;
@@ -264,15 +294,25 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
       const cimli = CIM_GORUNUSLU.includes(d.no);
       const gomulu = GOMULU.includes(d.no);
       const zeminler = d.parcalar.filter((p) => p.kutu.zemin !== undefined);
+      // Kiremit kenar: uç uca değen parçalar tek, üstü yuvarlak çizgi (src/sahne/yumusakGeo.ts).
+      const zincirler = kenarZincirleri(d.parcalar);
+      if (gomulu) {
+        for (const z of zincirler) {
+          const dm = d.no === 7 ? dolgu(z, zeminler, dolguKaya, null) : dolgu(z, zeminler, dolguOt, GORUNUS.dokuBoyu.kuruot);
+          if (dm) parcalar.push(dm);
+        }
+      }
+      for (const z of zincirler)
+        for (const g of kenarGeolari(z.n, OLCU.bordurYukseklik, z.y)) {
+          const m: Mesh = new Mesh(g, kiremit);
+          m.castShadow = true;
+          m.receiveShadow = true;
+          parcalar.push(m);
+        }
       for (const p of d.parcalar) {
         if (p.gorunus === 'gizli') continue;
-        if (p.gorunus === 'bordur') {
-          parcalar.push(kutuMesh(p, kiremit), ...kenarUclari(p, kiremit));
-          if (gomulu) {
-            const dm = d.no === 7 ? dolgu(p, zeminler, dolguKaya, null) : dolgu(p, zeminler, dolguOt, GORUNUS.dokuBoyu.kuruot);
-            if (dm) parcalar.push(dm);
-          }
-        } else if (cimli && (p.gorunus === 'toprak' || p.gorunus === 'kaya') && p.kutu.zemin !== undefined) {
+        if (p.gorunus === 'bordur') continue; // yukarıda, zincir olarak
+        if (cimli && (p.gorunus === 'toprak' || p.gorunus === 'kaya') && p.kutu.zemin !== undefined) {
           // Zemin türü olan (topun yuvarlandığı) parça; 9'daki gibi fizikte gizli kutunun çizimi de (yalnız çizim, zeminli).
           const kaya = p.gorunus === 'kaya';
           // Toprak pistin yanları arazinin renginde (dolguyla aynı): çim, zemine serilmiş gibi durur; turuncu bir kutu yanı görünmez.

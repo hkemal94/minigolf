@@ -50,7 +50,8 @@ function yarimKesit(h: number): [number, number, number, number][] {
 }
 
 // Kiremit kenar: üstü yuvarlak kesit çizgi boyunca kesintisiz sürülür; açık uçlar yarım kubbe gibi biter.
-export function kenarGeolari(n: readonly Nokta[], boy: number = KENAR_OLCUSU.boy): BufferGeometry[] {
+// yukseklik: her noktada pistin yüzü (yokuşta kenar onunla kesintisiz yükselir; çakışan nokta verilmez).
+export function kenarGeolari(n: readonly Nokta[], boy: number = KENAR_OLCUSU.boy, yukseklik?: readonly number[]): BufferGeometry[] {
   const q = n.filter((p, i) => i === 0 || Math.hypot(p[0] - n[i - 1][0], p[1] - n[i - 1][1]) > 1e-6);
   const kapali = Math.hypot(q[0][0] - q[q.length - 1][0], q[0][1] - q[q.length - 1][1]) < 1e-6;
   const yarim = yarimKesit(boy);
@@ -67,7 +68,7 @@ export function kenarGeolari(n: readonly Nokta[], boy: number = KENAR_OLCUSU.boy
     const u = Math.hypot(t[0], t[1]) || 1;
     t = [t[0] / u, t[1] / u];
     const genis = 1 / Math.max(0.5, t[0] * once[0] + t[1] * once[1]); // köşede en aynı kalsın
-    return kesit.map(([a, y, na, ny]) => ({ k: [p[0] - t[1] * a * genis, y, p[1] + t[0] * a * genis], n: [-t[1] * na, ny, t[0] * na] }));
+    return kesit.map(([a, y, na, ny]) => ({ k: [p[0] - t[1] * a * genis, y + (yukseklik?.[i] ?? 0), p[1] + t[0] * a * genis], n: [-t[1] * na, ny, t[0] * na] }));
   });
   const konum: number[] = [];
   const normal: number[] = [];
@@ -83,9 +84,10 @@ export function kenarGeolari(n: readonly Nokta[], boy: number = KENAR_OLCUSU.boy
   g.setAttribute('position', new Float32BufferAttribute(konum, 3));
   g.setAttribute('normal', new Float32BufferAttribute(normal, 3));
   g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
-  const uclar = kapali ? [] : [q[0], q[son]].map(([x, z]) => {
+  const uclar = kapali ? [] : [0, son].map((i) => {
+    const [x, z] = q[i];
     const l = new LatheGeometry([...yarim.map(([a, y]) => new Vector2(a, y)), new Vector2(0, boy)], 12);
-    l.translate(x, 0, z);
+    l.translate(x, yukseklik?.[i] ?? 0, z);
     return l;
   });
   return [g, ...uclar];

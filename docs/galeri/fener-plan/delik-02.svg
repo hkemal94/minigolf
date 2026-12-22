@@ -20,13 +20,9 @@
   <text x="350" y="600" text-anchor="middle" font-size="16" fill="#0E1C4F" opacity="0.55">avlu</text>
 
   <!-- yeşil: L biçimli pist, köşede sağa döner -->
-  <path d="M90,720 L167,720 L167,407 L512,407 L512,330 L90,330 Z" fill="#6E9E4C" data-zemin="pist"/>
-  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round">
-    <line x1="90" y1="330" x2="90" y2="720"/>
-    <line x1="90" y1="720" x2="167" y2="720"/>
-    <line x1="167" y1="421" x2="167" y2="720"/>
-    <line x1="90" y1="330" x2="512" y2="330"/>
-    <line x1="512" y1="330" x2="512" y2="407"/>
+  <path d="M90,690.7 A29.3,29.3 0 0 0 119.3,720 L137.7,720 A29.3,29.3 0 0 0 167,690.7 L167,407 L512,407 L512,359.3 A29.3,29.3 0 0 0 482.7,330 L119.3,330 A29.3,29.3 0 0 0 90,359.3 Z" fill="#6E9E4C" data-zemin="pist"/>
+  <g stroke="#F26B6F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M512,407 L512,359.3 A29.3,29.3 0 0 0 482.7,330 L119.3,330 A29.3,29.3 0 0 0 90,359.3 L90,690.7 A29.3,29.3 0 0 0 119.3,720 L137.7,720 A29.3,29.3 0 0 0 167,690.7 L167,421"/>
   </g>
 
   <!-- avlu duvarı: iç kenarı duvar; duvarın ucu köşede pistin içine taşar -->

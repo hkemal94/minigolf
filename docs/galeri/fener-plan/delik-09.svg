@@ -20,7 +20,7 @@
   <text x="300" y="798" text-anchor="middle" font-size="14" fill="#0E1C4F" opacity="0.6">taş set</text>
 
   <!-- yeşil: kısa, ucu yarım daire (geri dönen arka kenar) -->
-  <path d="M255,760 L346,760 L346,410 A45.5,45.5 0 0 0 255,410 Z" fill="#6E9E4C" stroke="#F26B6F" stroke-width="4" stroke-linejoin="round" data-zemin="pist"/>
+  <path d="M255,728.5 A31.5,31.5 0 0 0 286.5,760 L314.5,760 A31.5,31.5 0 0 0 346,728.5 L346,410 A45.5,45.5 0 0 0 255,410 Z" fill="#6E9E4C" stroke="#F26B6F" stroke-width="4" stroke-linejoin="round" data-zemin="pist"/>
   <!-- setin kuru taş duvarı, yay biçiminde -->
   <path d="M243,410 A57.5,57.5 0 0 1 358,410" fill="none" stroke="#0E1C4F" stroke-width="12" stroke-linecap="round"/>
   <text x="300" y="336" text-anchor="middle" font-size="14" fill="#0E1C4F">kuru taş duvar</text>
