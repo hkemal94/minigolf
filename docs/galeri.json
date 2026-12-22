@@ -35,7 +35,7 @@
     },
     {
       "id": "imperial",
-      "baslik": "The Imperial Kemsköy turu (taslak, tek deneme deliği)"
+      "baslik": "The Imperial Kemsköy turu (taslak, deneme delikleri 14 ve 17)"
     },
     {
       "id": "eski",
@@ -6060,6 +6060,42 @@
       "durum": "taslak",
       "yol": "docs/ekranlar/zeytinyagi-cila/sonra-arkadan.jpg",
       "not": "Telefon boyu, binanın arkasından: kiremit çatı, sıvalı alın, çevrede sıra sıra zeytinlik."
+    },
+    {
+      "bolum": "imperial",
+      "grup": "The Imperial Kemsköy · deneme deliği 14 (22 Aralık; ?imperialOnizleme=1&delik=14, öneri)",
+      "baslik": "Delik 14 · kroki (kuşbakışı, lejantlı)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/imperial/delik-14.svg",
+      "not": "Oyunun kendi planından çizildi (src/imperial/plan14.ts → scripts/imperial-14-kroki.mjs). Pist ölçüsü, par (3), zorluk (orta) DENEME. Duvar, kule, barın yeri otelin giriş katı planından; tezgâh, koltuk ve paravan ajansın 3B modelinden, dizilişi öneri. Tur ve delik adı yok."
+    },
+    {
+      "bolum": "imperial",
+      "grup": "The Imperial Kemsköy · deneme deliği 14 (22 Aralık; ?imperialOnizleme=1&delik=14, öneri)",
+      "baslik": "Delik 14 · kroki ve oyun yan yana (kuşbakışı ve açılış)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/imperial/kroki-ve-oyun-14.jpg",
+      "not": "Solda kroki, ortada oyun aynı açıdan, sağda oyunun açılışı (telefon boyu 390 × 844, bilgisayarda çekildi). Görünüş, renk, ışık DENEME."
+    },
+    {
+      "bolum": "imperial",
+      "grup": "The Imperial Kemsköy · deneme deliği 14 (22 Aralık; ?imperialOnizleme=1&delik=14, öneri)",
+      "baslik": "Delik 14 · açılış",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/imperial-14/acilis-390x844.png",
+      "not": "Telefon boyu, bilgisayarda çekildi; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "imperial",
+      "grup": "The Imperial Kemsköy · deneme deliği 14 (22 Aralık; ?imperialOnizleme=1&delik=14, öneri)",
+      "baslik": "Delik 14 · paravanlar, bar, deliğe giriş",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/imperial-14/bakislar.jpg",
+      "not": "Telefon boyu, bilgisayarda çekildi. Top paravanın arkasında ve barın dibinde de görünür."
     },
     {
       "bolum": "imperial",
