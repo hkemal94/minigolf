@@ -1,0 +1,12 @@
+/* Imperial önizlemesinin alt satırı: delik seçici açılır liste; bütün düğmeler tek satırda kalır (300 px'e kadar). */
+.im-alt { flex-wrap: nowrap; gap: 6px; }
+.im-alt button { white-space: nowrap; padding: 7px 10px; }
+.im-secici {
+  font: 600 12px 'Poppins', system-ui, sans-serif; padding: 6px 8px; border-radius: 999px; border: 1.5px solid var(--lacivert);
+  background: var(--lacivert); color: var(--krem); cursor: pointer; max-width: 96px;
+}
+@media (max-width: 345px) {
+  .im-alt { gap: 4px; }
+  .im-alt button { font-size: 11px; padding: 7px 7px; }
+  .im-secici { font-size: 11px; max-width: 84px; }
+}

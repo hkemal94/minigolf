@@ -432,6 +432,50 @@
       "ad": "The Imperial Kemsköy (taslak)",
       "delikler": [
         {
+          "no": 1,
+          "yer": "Otelin girişinin önü",
+          "par": 2,
+          "zorluk": "kolay",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/imperial/delik-01.svg",
+          "oyunda": "docs/bolumler/imperial-01.jpg",
+          "goruntuTarihi": "2026-12-22"
+        },
+        {
+          "no": 2,
+          "yer": "Otel Yolu'nun son kıvrımı",
+          "par": 3,
+          "zorluk": "orta",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/imperial/delik-02.svg",
+          "oyunda": "docs/bolumler/imperial-02.jpg",
+          "goruntuTarihi": "2026-12-22"
+        },
+        {
+          "no": 3,
+          "yer": "Sağ kolun duvarı, köşenin ardı",
+          "par": 3,
+          "zorluk": "orta",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/imperial/delik-03.svg",
+          "oyunda": "docs/bolumler/imperial-03.jpg",
+          "goruntuTarihi": "2026-12-22"
+        },
+        {
+          "no": 13,
+          "yer": "Restoran",
+          "par": 4,
+          "zorluk": "zor",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/imperial/delik-13.svg",
+          "oyunda": "docs/bolumler/imperial-13.jpg",
+          "goruntuTarihi": "2026-12-22"
+        },
+        {
           "no": 14,
           "yer": "Lobby barın oturma alanı",
           "par": 3,
@@ -440,6 +484,17 @@
           "deneme": true,
           "kroki": "docs/galeri/imperial/delik-14.svg",
           "oyunda": "docs/bolumler/imperial-14.jpg",
+          "goruntuTarihi": "2026-12-22"
+        },
+        {
+          "no": 15,
+          "yer": "Bankoların önü",
+          "par": 2,
+          "zorluk": "kolay",
+          "durum": "taslak",
+          "deneme": true,
+          "kroki": "docs/galeri/imperial/delik-15.svg",
+          "oyunda": "docs/bolumler/imperial-15.jpg",
           "goruntuTarihi": "2026-12-22"
         },
         {

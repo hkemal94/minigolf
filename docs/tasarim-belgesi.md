@@ -38,6 +38,9 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 
 En yeni üstte.
 
+- **22 Aralık (Kemal; öneri, `ajans/imperial-13-15`): içerideki çatısız maket görünüşü kalır.** 14 için: "Çok güzel görünüyor", "Yap". Restoran (13)
+  ve bankoların önü (15) aynı görünüşle yapıldı; 3.7'nin sonu.
+
 - **22 Aralık (Kemal; öneri, `ajans/imperial-14`): Imperial 17 beğenildi, sırada 14.** Kemal 17'nin taslağı için: "Çok güzel görünüyor."
   Önerilen sıradaki delik (14, lobby bar) yapıldı; 3.7'nin sonu.
 
@@ -1231,6 +1234,38 @@ yıldız, pul yok). Kod `src/imperial/`, oynanış Fener'in taslak delik sahnesi
   `galeri/imperial/kroki-ve-oyun-14.jpg`. Yeni model, doku, ses yok.
 - *Hesapla deneme:* beş ayrı yerden 7200 vuruşta top takılmadı; 48'i (%1'den az) kenarı aşıp dışarı çıktı. Baştan tek vuruşta giren yok; örneklenen
   15 ilk vuruşun 4'ünden ikincide, 14'ünden en geç üçüncüde deliğe girilebiliyor.
+
+**Deneme delikleri 13 ve 15 (22 Aralık; öneri, `ajans/imperial-13-15`).** Adres: `?imperialOnizleme=1&delik=13` ve `&delik=15`. Önizlemenin altında
+dört deliğin küçük seçicisi (13 · 14 · 15 · 17); bütün düğmeler 300 piksele kadar tek satırda kalır. Görünüş 14'ün çatısız maketi.
+- *Üç iç delik, üç ayrı fikir:* 13 masaların altından geçip yuvarlak duvarı izlemek, 14 paravanların arasından zikzak, 15 engelsiz, yalnız güç ayarı.
+- *13 · restoran (DENEME; ahşap, eni 1,6 m, par 4, zor):* pistte iki masa durur, top dört ayağın arasından geçer (tablalar yarı saydam); sonra sol
+  kulenin yuvarlak duvarına yaslanıp döner, delik kuşağın ucunda. Kuşağın iç kenarını aşan top dışarı.
+  Plandan (Kemal, 4 Kasım): duvarlar, sol kule, kapı, mutfağın yarım duvarı ve camı. Ajansın 3B modelinden (yer tutucu): masa ve sandalyeler.
+  Öneri: pist, pistteki iki masa, dizilişler, pencerelerin yeri.
+- *15 · bankoların önü (DENEME; taş, hızlı, eni 1,4 m, par 2, kolay):* nefes deliği; engel yok, uzun ve düz tek vuruş. Delik pistin sonunda değil:
+  fazla güç deliği geçer, sondaki kenardan geri sektirir. Soldaki duvar bankoların yüzü.
+  Plandan: Bell team, Concierge, Reception sırası, koridor, arkadaki duvar. Kemal'in 30 Kasım cevaplarından: iki kademeli banko ve alçak bölme
+  (A1), bar tarafındaki anahtar dolabı (B2), avluya boydan cam (D3). Ajansın 3B modelinden: banko renkleri, arka dolaplar. Yazı, tabela yok.
+- *Kroki ile birebir:* tek kaynak `src/imperial/plan13.ts`, `plan15.ts`; `node scripts/imperial-ic-kroki.mjs` → `galeri/imperial/delik-13.svg`,
+  `delik-15.svg`; yan yana `galeri/imperial/kroki-ve-oyun-13.jpg`, `-15.jpg`. Yeni model, doku, ses yok.
+- *Hesapla deneme:* 13'te 5760, 15'te 4320 vuruşta top takılmadı; 6'sı ve 4'ü kenarı aşıp dışarı çıktı. Baştan tek vuruşla 13'te 8400 denemenin
+  3'ü, 15'te 45'i girdi. Örneklenen 17'şer ilk vuruştan sonra en iyi oyunla 13'te en geç üçüncüde, 15'te ikincide deliğe girilebiliyor.
+
+**Deneme delikleri 1, 2 ve 3 (22 Aralık; öneri, `ajans/imperial-1-3`).** Otelin girişinin çevresi; `?imperialOnizleme=1&delik=1`, `2`, `3`. Önizlemedeki
+delik seçici açılır liste oldu (delik sayısı arttıkça taşmasın); bütün düğmeler 300 piksele kadar tek satırda.
+- *1 · otelin girişinin önü (DENEME; taş, par 2, kolay):* turun açılışı. Kısa pistin kenarları deliğe doğru daralır, kaçan topu ortaya toplar;
+  oyuncu taşın hızını öğrenir. Engel yok.
+- *2 · Otel Yolu'nun son kıvrımı (DENEME; taş, par 3, orta):* beş taş baba kıvrımı iki yola ayırır: içteki kısa ve dar, dıştaki uzun ve geniş.
+- *3 · sağ kolun duvarı, köşenin ardı (DENEME; çim, sonunda taş, par 3, orta):* solda kenar yok, duvar otelin kendisi. Girişin yanındaki taş saksı yolu
+  daraltır; köşedeki eğik kenar topu sola, köşenin ardındaki deliğe çevirir.
+- *Plandan ve Kemal'in 4 Kasım sözünden:* girişin sağ kolun ucunda olması, 8,8 m'lik tek açıklık, bir ucunun acil çıkış, gösterişsiz sundurma.
+  *Yayındaki 3B modelden (KKM haritası):* cam kanatlı kapı, düz saçak, sahanlık ve basamaklar, iki saksı, önündeki taş alan, pencerelerin yeri.
+  *Künyeden:* Otel Yolu'nun otele çıktığı. *Öneri:* pistler, taş babalar, yolun kıvrımı ve zemini, çalılar. Denize inen merdiven bu yanda değil,
+  çizilmedi (eski merdiven kalıntısı kalktı).
+- *Kroki ile birebir:* tek kaynak `src/imperial/planDis.ts`; `node scripts/imperial-dis-kroki.mjs` → `galeri/imperial/delik-01.svg`, `-02`, `-03`;
+  yan yana `galeri/imperial/kroki-ve-oyun-01.jpg`, `-02`, `-03`. Yeni model, doku, ses yok.
+- *Hesapla deneme:* 11.520 vuruşta top hiç takılmadı; 41'i (%1'den az) kenarı aşıp dışarı çıktı (25'i 1'de, tam güçte). Baştan 8400 denemede tek
+  vuruşla 1'de 275, 2'de 58, 3'te 35 kez girdi. Örneklenen ilk vuruşların hepsinden, en iyi oyunla, ikincide deliğe girilebiliyor.
 
 ## 4. Stadyum turu (Dirlik Stadı, 18 delik)
 
@@ -2815,8 +2850,10 @@ Kemal'in kararını bekleyenler.
   (Kemal, 22 Aralık; 3.7):** ilk deneme 17; iç delikler restoran, lobby bar, bankoların önü; çeşme ve demir kapı olur (yalnız oyunda).
   Açık kalanlar: turun ve deliklerin adları [Kemal]; 2. ve 3. Imperial turunun olup olmayacağı.
 - ~~**Imperial deneme deliği 17'den: Deneme deliği nasıl?**~~ **Cevaplandı (Kemal, 22 Aralık): (a)** "Çok güzel görünüyor"; sıradaki 14 yapıldı (3.7).
-- **Imperial deneme deliği 14'ten** (22 Aralık; 3.7, `ajans/imperial-14`; önerilen ilk sırada): **İçerideki maket görünüşü nasıl?** (a) beğendim,
-  öbür iki iç delik (13 restoran, 15 bankoların önü) de böyle olsun; (b) önce 14'ün görünüşü düzeltilsin (not ile); (c) duvarlar daha yüksek olsun.
+- ~~**Imperial deneme deliği 14'ten: İçerideki maket görünüşü nasıl?**~~ **Cevaplandı (Kemal, 22 Aralık): (a)** "Çok güzel görünüyor", "Yap":
+  çatısız maket görünüşü kalır, 13 (restoran) ve 15 (bankoların önü) de böyle yapıldı (3.7).
+- ~~**Imperial deneme delikleri 13 ve 15'ten: Sırada ne olsun?**~~ **Kapandı (22 Aralık): (a)** Kemal iç delikleri beğendi ("Çok güzel görünüyor",
+  "Yap"), turun kalanı ajansın önerdiği sırayla sürer; 1, 2 ve 3 yapıldı (3.7). Sıradaki öneri: 4 (sağ kule), 5 (ön teras), 6 (sütunlu bölüm).
   ~~Taraftar birahanesinin yeri (dördüncü turun yerine mi, sonraki bir tur mu).~~ Kapandı (Kemal, 22 Aralık): sonraki bir tur. Par, ölçü gibi sayılar: veri yok.
 - ~~**Öbür ayların turu:** Stadyum Ocak, Şubat, Mart 2027'nin (Kemal, 5 Aralık); Nisan 2027 ve sonrası [Kemal].~~ Cevaplandı
   (Kemal, 5 Aralık): Nisan, Mayıs, Haziran 2027 yalnız Fener turu (9. bölüm). Temmuz 2027 ve sonrası [Kemal].
