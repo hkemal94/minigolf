@@ -18,6 +18,7 @@ import { kazanilanPullar } from '../pul/kazanma';
 import { SERI_BOYU, kazanilanSayisi, type PulDurumu } from '../pul/seri';
 import { HakkindaIcerik } from './Hakkinda';
 import { AyarlarPaneli } from './AyarlarPaneli';
+import { HataSiniri, YuklenemediEkrani } from './HataSiniri';
 import { tarayiciyaBirak, useGeriTusu } from './geriTusu';
 import { FENER_DELIK_SAYISI, FENER_HAZIR, fenerKaydiOku, type FenerKaydi } from '../fener/turKaydi';
 import './menu.css';
@@ -117,7 +118,9 @@ function AnaEkran({ oyna, devam, bastan, git }: { oyna: () => void; devam: Yarim
         </header>
         <div className="mn-vitrin">
           <Suspense fallback={<div className="mn-yukleniyor">{m('maket.yukleniyor')}</div>}>
-            <Vitrin zoom={3.05} />
+            <HataSiniri yedek={null}>
+              <Vitrin zoom={3.05} />
+            </HataSiniri>
           </Suspense>
         </div>
         {/* Tur kartı: dokununca Turlar (tur seçimi: Stadyum Turu, Fener turu; 8 Aralık 2026) */}
@@ -301,10 +304,13 @@ function Turlar({ oyna, devam, fenerOyna, git }: { oyna: () => void; devam: Yari
     <div className="mn-ekran" data-deneme="turlar">
       <div className="mn-cerceve cift-cerceve">
         <BaslikSerit baslik={m('maket.turlar.baslik')} alt={m('maket.turlar.alt')} geri={() => git('ana')} />
+        <div className="mn-tur-alan">
         <div className="mn-tur-buyuk">
           <div className="mn-tur-resim">
             <Suspense fallback={<div className="mn-yukleniyor koyu">{m('maket.yukleniyor')}</div>}>
-              <Vitrin zoom={2.45} />
+              <HataSiniri yedek={null}>
+                <Vitrin zoom={2.45} />
+              </HataSiniri>
             </Suspense>
             {/* Turun pul serisi (5 Aralık 2026 akşam; "Ayın turu: Ocak 2027" yerine) */}
             <span className="mn-etiket mn-etiket-ust" data-deneme="tur-pul">
@@ -352,7 +358,7 @@ function Turlar({ oyna, devam, fenerOyna, git }: { oyna: () => void; devam: Yari
           <div className="mn-tur-satir koyu">
             <span>{m('menu.oynanabilir', FENER_HAZIR.length, FENER_DELIK_SAYISI)}</span>
             <span data-deneme="fener-en-iyi">
-              {fenerDevam ? m('menu.kaldiginYer', FENER_HAZIR[fenerDevam.sira]) : fenerKayit.bitti ? m('menu.enIyiTur', fenerKayit.enIyiYildiz, turEnCokYildiz(fener)) : m('menu.enIyiTurYok')}
+              {fenerDevam ? (fenerDevam.sira < FENER_HAZIR.length ? m('menu.kaldiginYer', FENER_HAZIR[fenerDevam.sira]) : m('menu.kaldiginYerSonu')) : fenerKayit.bitti ? m('menu.enIyiTur', fenerKayit.enIyiYildiz, turEnCokYildiz(fener)) : m('menu.enIyiTurYok')}
             </span>
           </div>
           {fenerAcik ? (
@@ -402,6 +408,7 @@ function Turlar({ oyna, devam, fenerOyna, git }: { oyna: () => void; devam: Yari
               </div>
             ),
           )}
+        </div>
         </div>
         <AltMenu secili="turlar" git={git} />
       </div>
@@ -470,12 +477,13 @@ function Pullar({ git }: { git: (s: Sekme) => void }) {
 
 // e) Ayarlar ekranı: başlık, ayar paneli (src/menu/AyarlarPaneli.tsx; gruplu, 8 Aralık 2026), alt menü.
 function Ayarlar({ git }: { git: (s: Sekme) => void }) {
+  const [, yenile] = useState(0); // dil değişince başlık ve alt menü de yeni dilde çizilir
   useGeriTusu(() => git('ana'));
   return (
     <div className="mn-ekran" data-deneme="ayarlar">
       <div className="mn-cerceve cift-cerceve">
         <BaslikSerit baslik={m('maket.menu.ayarlar')} alt={m('menu.ayarlarAlt')} geri={() => git('ana')} />
-        <AyarlarPaneli hakkindaAc={() => git('hakkinda')} />
+        <AyarlarPaneli hakkindaAc={() => git('hakkinda')} dilDegisti={() => yenile((n) => n + 1)} />
         <AltMenu secili="ayarlar" git={git} />
       </div>
     </div>
@@ -532,13 +540,16 @@ export function AnaMenu() {
 
   if (oyunda?.mod === 'fener') {
     return (
-      <Suspense fallback={<div className="mn-ekran mn-ortala">{m('fener.tur.yukleniyor')}</div>}>
-        <FenerTuru key={oyunNo} anaEkran={anaya} devam={oyunda.fenerDevam} />
-      </Suspense>
+      <HataSiniri key={oyunNo} yedek={<YuklenemediEkrani anaEkran={anaya} />}>
+        <Suspense fallback={<div className="mn-ekran mn-ortala">{m('fener.tur.yukleniyor')}</div>}>
+          <FenerTuru key={oyunNo} anaEkran={anaya} devam={oyunda.fenerDevam} />
+        </Suspense>
+      </HataSiniri>
     );
   }
   if (oyunda) {
     return (
+      <HataSiniri key={oyunNo} yedek={<YuklenemediEkrani anaEkran={anaya} />}>
       <Suspense fallback={<div className="mn-ekran mn-ortala">{m('oyna.yukleniyor')}</div>}>
         <Oyun
           key={oyunNo}
@@ -554,6 +565,7 @@ export function AnaMenu() {
           }}
         />
       </Suspense>
+      </HataSiniri>
     );
   }
   if (sekme === 'delikler') return <DelikListesi sec={tekDelik} git={setSekme} />;

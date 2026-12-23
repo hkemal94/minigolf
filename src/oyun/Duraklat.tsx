@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { m } from '../metinler';
 import { Simge } from '../marka/Simge';
 import { Logo } from '../marka/Logo';
@@ -25,6 +26,7 @@ type Ozellik = {
 };
 
 export function Duraklat({ gorunum, git, tur, bilgi, delikBastan, cik }: Ozellik) {
+  const [, yenile] = useState(0); // dil değişince başlık da yeni dilde çizilir
   // Geri tuşu: alt görünümden duraklatın ana sayfasına, oradan oyuna.
   useGeriTusu(() => git(gorunum === 'ana' ? null : 'ana'));
 
@@ -40,7 +42,7 @@ export function Duraklat({ gorunum, git, tur, bilgi, delikBastan, cik }: Ozellik
             <Logo ad="dmc" boy={30} className="mn-baslik-dmc" />
             <div className="mn-alt-baslik">{m('duraklat.ayarlarAlt')}</div>
           </header>
-          <AyarlarPaneli />
+          <AyarlarPaneli dilDegisti={() => yenile((n) => n + 1)} />
           <button type="button" className="hap" onClick={() => git(null)} data-deneme="duraklat-ayarlar-devam">
             <Simge ad="oyna" boy={15} kalinlik={1.9} />
             {m('duraklat.devam')}

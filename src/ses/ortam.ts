@@ -132,12 +132,17 @@ function baglamKur(): AudioContext | null {
   return baglam;
 }
 
+// Ses bir kez açıldı mı: arka plandan dönünce yeniden açılır (23 Aralık 2026: eskiden yalnız ortam sesi çalarken açılıyordu; menüdeyken
+// ya da ortam sesi kapalıyken başka uygulamaya gidip dönünce oyun kapatılana kadar bütünüyle sessiz kalıyordu).
+let acilmisti = false;
+
+// Her dokunuşta bakılır: ses duraklamışsa (telefon görüşmesi, arka plan) açılır; çalışıyorsa bir şey yapmaz.
 function kilidiAc() {
   const b = baglamKur();
   if (!b) return;
   const acildi = () => {
     if (b.state !== 'running') return;
-    for (const o of ['pointerdown', 'touchend', 'keydown']) window.removeEventListener(o, kilidiAc, true);
+    acilmisti = true;
     if (istenen && duzey > 0 && !oturum) oturumAc(istenen);
   };
   if (b.state !== 'running' && !document.hidden) void b.resume().then(acildi, () => {});
@@ -150,8 +155,8 @@ if (typeof window !== 'undefined') {
     if (document.hidden) {
       void baglam.suspend().catch(() => {});
       yaz({ olay: 'arka-plan' });
-    } else if (oturum) {
-      void baglam.resume().catch(() => {});
+    } else if (acilmisti) {
+      kilidiAc();
       yaz({ olay: 'on-plan' });
     }
   });
@@ -186,7 +191,10 @@ export function sesDosyasiYukle(b: AudioContext, klasor: string, ad: string): Pr
     const u = uzantiSec();
     p = coz(b, `${klasor}${ad}.${u}`)
       .catch(() => (u === 'ogg' ? coz(b, `${klasor}${ad}.mp3`) : Promise.reject(new Error(ad))))
-      .catch(() => null); // dosya yoksa o ses çalmaz
+      .catch(() => {
+        tampon.delete(klasor + ad); // inemedi (internet yok): o an sessiz, bir sonraki çalışta yeniden denenir
+        return null;
+      });
     tampon.set(klasor + ad, p);
   }
   return p;

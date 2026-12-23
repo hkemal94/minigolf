@@ -8,6 +8,18 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Hata avı (23 Aralık 2026; öneri, `ajans/hata-avi-23-12`)
+
+Yeni özellik yok; delik, par, yıldız, kilit aynı. **Düzelen (her biri önce eski sürümde görüldü):** (1) menüdeyken ya da ortam sesi kapalıyken
+başka uygulamaya gidip dönünce oyun sessiz kalıyordu; (2) delik ağzından zıplayıp kiremit kenarı aşan top dışarıda kalıyor, dışarı sayılmıyordu
+(Stadyum); (3) tur sonunda geri tuşu biten turu yeniden açıyor, aynı turdan ikinci pul alınabiliyordu; (4) Fener'in son deliği bitip kart açıkken
+çıkılınca turun tamamı ve pulu kayboluyordu; (5) nişan alırken duraklatınca kalkan parmak topa vuruyordu; (6) eski kayıtta pistin dışında kalan top
+orada açılıyordu; (7) internet yokken Oyna boş ekran veriyordu, şimdi "Oyun yüklenemedi"; (8) kısa telefonda (360 × 640) tur sonu kartının başı
+görünmüyor, büyük yazıda Turlar'daki Başla öbür kartın altında kalıyordu; "Delik 18 tamamlandı" kesiliyordu; (9) dil değişince başlık ve alt menü eski
+dilde kalıyordu. **Denetim:** `npm run denetim:kenar` (derlemede de çalışır), `npm run denetim:hata`. Önce ve sonra
+`docs/ekranlar/hata-avi-23-12/once-sonra.jpg`. **Denenmedi:** gerçek telefon, kulakla ses, gerçek kare hızı.
+**Kemal'den:** "Oyun yüklenemedi" yazısına bakmak.
+
 ## Pist verisi motordan bağımsız (22 Aralık 2026; öneri, `ajans/pist-verisi`)
 
 Kemal: motor değişse bile her şey net olarak hazır olsun. **Oyunda** değişen yok. 47 deliğin (Stadyum 18, Fener 18, Zeytinyağı 4, Imperial 7) kenar

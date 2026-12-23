@@ -79,7 +79,10 @@
 
 /* Turlar */
 .mn-tur-buyuk { border: 1.5px solid var(--lacivert); border-radius: 16px; padding: 8px; display: flex; flex-direction: column; gap: 7px; flex: 1; min-height: 0; background: var(--kagit); }
-.mn-tur-resim { position: relative; flex: 1; min-height: 0; border-radius: 10px; overflow: hidden; }
+/* Kısa ekranda kartlar üst üste binmesin (23 Aralık 2026): sığmazsa yalnız bu alan kayar, alt menü yerinde kalır. */
+.mn-tur-alan { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; touch-action: pan-y; }
+.mn-tur-alan > .mn-tur-buyuk { flex: 1 0 auto; }
+.mn-tur-resim { position: relative; flex: 1 0 38px; border-radius: 10px; overflow: hidden; }
 .mn-tur-bilgi { padding: 0 4px; }
 .mn-tur-satir.koyu { padding: 0 4px; }
 .mn-cubuk.koyu { padding: 0 4px; }
@@ -227,3 +230,14 @@ html[data-hareket='az'] .oy-anahtar::after { transition: none; }
 .dg-imza img { position: absolute; left: -8.75px; top: -12px; width: 140px; height: 38.5px; max-width: none; }
 .mn-imza-satir { flex: none; display: flex; align-items: center; justify-content: space-between; margin: -3px 2px -2px; }
 .mn-imza-satir .mn-surum { margin: 0; }
+
+/* Delik listesinin baş satırı "Büyük" yazıda büyümez (başlıklar birbirine giriyordu); dar telefonda yer adına yer açılır. */
+html[data-yazi='buyuk'] .mn-ekran .mn-liste-bas { font-size: 10px; letter-spacing: 0.03em; }
+@media (max-width: 379px) {
+  .mn-ekran .mn-liste-satir { grid-template-columns: 36px 1fr 52px 28px 16px; }
+  .mn-ekran .mn-liste-bas, html[data-yazi='buyuk'] .mn-ekran .mn-liste-bas { font-size: 8.5px; letter-spacing: 0; }
+}
+
+/* 3B parça yüklenemeyince (src/menu/HataSiniri.tsx) */
+.mn-yuklenemedi { width: min(320px, 100%); text-align: center; font-size: 12.5px; line-height: 1.4; }
+.mn-yuklenemedi b { font-size: 15px; }
