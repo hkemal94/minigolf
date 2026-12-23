@@ -40,6 +40,7 @@ import { FIZIK, GORUNTU, ZORLUK } from './ayarlar';
 import { duvar, kutu, rampa, silindir, type Dunya, type Kutu } from './fizik';
 import { hareketliKur, hareketliMi } from './hareketli';
 import { zeminli, zeminSurtunme } from './zeminler';
+import { pistIcinde } from '../sahne/yumusak';
 
 // OYNANABİLİR PROTOTİP · deliklerin fizik dünyası. Deliklerin yeri ve ölçüsü yeniden yazılmaz:
 // maketin verisinden (src/maket/ornekDelikler.ts) okunur; burada yalnız o veriden çarpılacak
@@ -609,6 +610,31 @@ function bayrakDeligi(): OyunDeligi {
   return duzDelik(17, kutular);
 }
 
+// Kenarın dışında duran top pistte sayılmaz (hata düzeltmesi, 23 Aralık 2026): delik ağzına hızlı çarpan top zıplayıp kiremit kenarı
+// aşabiliyor; kenarın hemen dışında durunca (alan 30 cm pay bırakır) dışarı sayılmıyor, oyuncu kenarın arkasında kalıyordu. Duran topa
+// bakılır: çevresi kapalı kenarda kenarın çizgisinin, öbürlerinde pistin çerçevesinin dışındaysa dışarı. Kenarın üstü (KENAR_PAYI) içeridir.
+const KENAR_PAYI = 0.06;
+// Köşeli iki delikte (6, 17) kenar duvara dayanıp biter; çizgi duvarın içinden kapatılır (verilen noktalar kenarın son ucundan sonra gelir).
+const DUVARDAN_KAPANIS: Record<number, (ilk: N2, son: N2) => N2[]> = {
+  6: (ilk, son) => [[son[0], son[1] - 0.1], [ilk[0], ilk[1] - 0.1]],
+  17: (ilk, son) => [[son[0], MODEL.tasDuvarKapaliIcZ + 0.1], [ilk[0], MODEL.tasDuvarKapaliIcZ + 0.1]],
+};
+function kenarDisiDuramaz(o: OyunDeligi): OyunDeligi {
+  const { pistte, delik } = o.dunya;
+  const kapanis = DUVARDAN_KAPANIS[o.no];
+  const kapali = o.bordurler
+    .map((b): N2[] => (kapanis ? [...b.noktalar, ...kapanis(b.noktalar[0], b.noktalar[b.noktalar.length - 1]), b.noktalar[0]] : b.noktalar))
+    .filter((n) => n.length > 3 && Math.hypot(n[0][0] - n[n.length - 1][0], n[0][1] - n[n.length - 1][1]) < 1e-3)
+    .map((n) => ({ ic: pistIcinde(n.slice(0, -1), 0), genis: pistIcinde(n.slice(0, -1), KENAR_PAYI) }))
+    .find((k) => k.ic(delik.x, delik.z) && k.ic(o.baslangic[0], o.baslangic[2]));
+  // Çerçeve kenarın çizgisinden 0,25 m geniştir (sinir(…, 0.25)).
+  const pay = 0.25 - KENAR_PAYI;
+  const c = o.cerceve;
+  const cercevede = (x: number, z: number) => x > c.x0 + pay && x < c.x1 - pay && z > c.z0 + pay && z < c.z1 - pay;
+  o.dunya.pistte = (x, y, z) => pistte(x, y, z) && (kapali ? kapali.genis(x, z) : cercevede(x, z));
+  return o;
+}
+
 // Oynanabilir delikler (Kemal, 29 Kasım 2026: "ben sadece 3 delikte oynayabiliyorum"): yeni dille çizimi biten
 // bütün delikler, turun delik sırasıyla. 10 ve 11 adım 3'te; 12, 13, 15 adım 4'te, 16, 17, 18 adım 5'te çizildi
 // (29 Kasım 2026): 18 deliğin hepsi oynanır. Hareketli engeller 5 Aralık 2026'dan beri hareketli (src/oyun/hareketli.ts;
@@ -617,7 +643,9 @@ export const OYNANABILIR = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 1
 // Turun sırası (Stadyum turu, 18 delik): oynanabilir delikler delik numarasıyla.
 export const OYUN_SIRASI = OYNANABILIR;
 
-export function oyunDeligi(no: number): OyunDeligi {
+export const oyunDeligi = (no: number): OyunDeligi => kenarDisiDuramaz(deligiKur(no));
+
+function deligiKur(no: number): OyunDeligi {
   if (no === 6) return tribunOnuDeligi();
   if (no === 7) return tribunDeligi();
   if (no === 8) return kopruDeligi();

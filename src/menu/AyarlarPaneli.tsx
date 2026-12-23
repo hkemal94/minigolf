@@ -66,7 +66,8 @@ function Anahtar({ baslik, not, acik, degis, deneme }: { baslik: MetinAnahtari; 
 }
 
 // hakkindaAc verilmezse Hakkında satırı görünmez (oyundaki duraklat ekranı; src/oyun/Duraklat.tsx, 9 Aralık 2026).
-export function AyarlarPaneli({ hakkindaAc }: { hakkindaAc?: () => void }) {
+// dilDegisti: paneli açan ekran kendi yazılarını (başlık, alt menü) yeni dilde çizsin diye çağrılır.
+export function AyarlarPaneli({ hakkindaAc, dilDegisti }: { hakkindaAc?: () => void; dilDegisti?: () => void }) {
   const [kolay, setKolay] = useState(kolayOku);
   const [halkaRengi, setHalkaRengi] = useState(halkaOku);
   useEffect(() => kolayYaz(kolay), [kolay]);
@@ -88,6 +89,7 @@ export function AyarlarPaneli({ hakkindaAc }: { hakkindaAc?: () => void }) {
   const dilDegistir = (d: Dil) => {
     dilSec(d);
     setDil(d);
+    dilDegisti?.();
   };
   const tarif: MetinAnahtari[] = ['oyna.ipucu', 'oyna.ipucuKamera', 'menu.tarifIkiParmak', 'oyna.iptalIpucu', 'menu.tarifDisari'];
   if (CILA.geriAl) tarif.push(KURAL.geriAlEk > 0 ? 'menu.tarifGeriAlEk' : 'menu.tarifGeriAl');

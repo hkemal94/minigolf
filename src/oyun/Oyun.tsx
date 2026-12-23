@@ -131,8 +131,10 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
   };
   // Telefonun geri tuşu (Kemal, 8 Aralık 2026; 9 Aralık 2026'dan beri): delikte duraklat ekranını açar (oyunu kapatmaz);
   // küçük ayar menüsü açıksa önce o kapanır. Duraklattaki geri tuşu Duraklat.tsx'te.
+  // Tur sonunda (delik bitmiş, kayıt silinmiş) geri tuşu ana ekrana döner: duraklattaki "Deliği baştan" biten turu yeniden açıyordu.
   useGeriTusu(() => {
-    nisanBirak();
+    if (asama === 'turSonu') return anaEkran();
+    parmaklariBirak();
     setDuraklat('ana');
   }, duraklat === null);
   useGeriTusu(() => setAyarAcik(false), ayarAcik && duraklat === null);
@@ -146,7 +148,8 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
     const d = yeniDurum(oyunDeligi(no));
     // Kaldığı yerden devam: kayıttaki delikte top durduğu yerden başlar (deliği baştan alınca deliğin başından).
     const kayitliTop = acilis && sira === acilis.sira && tekrar === 0 ? acilis.top : null;
-    if (kayitliTop) {
+    // Kayıttaki yer bugünkü pistin dışındaysa (kayıttan sonra deliğin kenarı değiştiyse, kayıt bozulduysa) delik baştan açılır.
+    if (kayitliTop && d.delik.dunya.pistte(...kayitliTop)) {
       const [x, y, z] = kayitliTop;
       d.top = yeniTop(x, y, z);
       d.onceki = [x, y, z];
@@ -408,6 +411,13 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
     gucGoster(null);
   };
 
+  // Duraklat açılınca basılı parmak unutulur; yoksa duraklat ekranı açıkken kalkan parmak topa vuruyordu.
+  const parmaklariBirak = () => {
+    nisanBirak();
+    parmaklar.current.clear();
+    hareket.current = { tur: 'yok' };
+  };
+
   const basildi = (e: ReactPointerEvent) => {
     if (asama !== 'oyun') return;
     const p = yer(e);
@@ -620,7 +630,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
           type="button"
           className="oy-ev"
           onClick={() => {
-            nisanBirak();
+            parmaklariBirak();
             setAyarAcik(false);
             setDuraklat('ana');
           }}
@@ -758,7 +768,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
       {asama === 'delikSonu' && (
         <div className="oy-perde">
           <div className="oy-kart cift-cerceve" data-deneme="delik-sonu">
-            <Kurdele className="oy-kurdele">{sinirda[sira] ? m('oyna.sinirBaslik', no) : m('oyna.delikBitti', no)}</Kurdele>
+            <Kurdele className={`oy-kurdele${sinirda[sira] ? ' oy-kurdele-genis' : ''}`}>{sinirda[sira] ? m('oyna.sinirBaslik', no) : m('oyna.delikBitti', no)}</Kurdele>
             <div className="oy-kart-sayi">{vuruslar[sira]}</div>
             <div className="oy-kart-alt">
               {m('oyna.vurus')} · <span data-deneme="delik-par">{m('oyna.par', parDegeri(no))}</span>

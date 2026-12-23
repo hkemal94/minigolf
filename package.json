@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "node scripts/yer-tutucu-denetimi.mjs && node scripts/hukuki-sayfalar.mjs --denetle && tsc --noEmit && vite build",
+    "build": "node scripts/yer-tutucu-denetimi.mjs && node scripts/hukuki-sayfalar.mjs --denetle && node scripts/kenar-denetimi.mjs && tsc --noEmit && vite build",
     "build:magaza": "npm run build -- --mode magaza && node araclar/deneme-denetimi.mjs",
     "preview": "vite preview --host",
     "denetim:yer-tutucu": "node scripts/yer-tutucu-denetimi.mjs",
+    "denetim:kenar": "node scripts/kenar-denetimi.mjs",
+    "denetim:hata": "node araclar/hata-denetimi.mjs",
     "hukuk": "node scripts/hukuki-sayfalar.mjs",
     "bolum-goruntuleri": "node araclar/bolum-goruntuleri.mjs",
     "pist-verisi": "node scripts/pist-verisi.mjs"

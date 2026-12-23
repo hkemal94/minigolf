@@ -39,8 +39,11 @@
 .oy-dugme-ince { padding: 8px 12px; background: transparent; color: inherit; font-size: 11px; font-weight: 600; border: 1px solid currentColor; opacity: 0.85; white-space: nowrap; }
 
 /* Delik sonu ve tur sonu kartı: ekranın alt yarısında, başparmağın altında */
-.oy-perde { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0 14px calc(18px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(14, 28, 79, 0) 35%, rgba(14, 28, 79, 0.45)); }
+.oy-perde { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding: calc(8px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(14, 28, 79, 0) 35%, rgba(14, 28, 79, 0.45)); }
 .oy-kart { width: 100%; max-width: 360px; padding: 16px 16px 14px; border-radius: 20px; background: var(--krem); color: var(--lacivert); text-align: center; box-shadow: 0 8px 30px rgba(14, 28, 79, 0.3); display: flex; flex-direction: column; gap: 8px; }
+/* Kart kısa ekrana sığmazsa içi kayar (23 Aralık 2026: 360 × 640'ta tur sonu kartının başı ekranın üstünde kalıyor, görülemiyordu). */
+.oy-perde > .oy-kart { max-height: 100%; overflow-y: auto; touch-action: pan-y; }
+.oy-perde > .oy-kart > * { flex-shrink: 0; }
 .oy-kart-ust { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; }
 .oy-kart-sayi { font-size: 44px; font-weight: 600; line-height: 1; color: var(--kiremit); }
 .oy-kart-alt { font-size: 11px; opacity: 0.7; margin-top: -4px; margin-bottom: 4px; }
@@ -140,6 +143,7 @@
 /* Delik sonu ve tur sonu kartı: çift çizgili çerçeve, kurdele başlık, hap düğmeler */
 .oy-kart.cift-cerceve { border-radius: 22px; padding: 14px 16px 14px; box-shadow: inset 0 0 0 3px var(--krem), inset 0 0 0 4.5px var(--yesil), 0 8px 30px rgba(14, 28, 79, 0.3); }
 .oy-kurdele { width: 210px; height: 46px; margin-bottom: -2px; }
+.oy-kurdele.oy-kurdele-genis { width: 264px; } /* "Delik 18 tamamlandı" sığsın */
 .oy-kart-sayi { color: var(--lacivert); }
 .oy-kart .hap { flex: none; }
 .oy-kart-satir .hap { flex: 1; }
@@ -165,13 +169,19 @@
 .oy-skor .oy-tablo-toplam td { border-top: 1.5px solid var(--lacivert); text-transform: uppercase; letter-spacing: 0.04em; }
 .oy-skor .oy-tablo-toplam .oy-tablo-sayi { color: var(--lacivert); }
 .oy-yildiz-toplam { display: inline-block; vertical-align: -2px; margin-right: 3px; }
-.oy-skor-dugmeler { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.oy-skor-dugmeler { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: sticky; bottom: 0; z-index: 1; background: var(--krem); box-shadow: 0 7.5px 0 var(--krem), 0 9px 0 var(--yesil), 0 12px 0 var(--krem), 0 -6px 0 var(--krem); } /* kart kayarken düğmeler görünür kalır */
 .oy-skor-dugmeler .hap { font-size: 13.5px; min-height: 40px; padding: 6px 10px; }
 .oy-skor .oy-tablo { table-layout: auto; }
 .oy-skor .oy-tablo-cok-sik .oy-tablo-yer { max-width: 64px; }
 .oy-skor .oy-tablo-cok-sik td { padding: 2px 4px; }
 .oy-skor .oy-tablo td.oy-tablo-sag { width: 1%; }
 .oy-skor .oy-tablo-toplam .oy-tablo-sag { white-space: nowrap; font-size: 11px; }
+
+/* Dar telefon (360): tablo kartın çerçevesinden taşmasın */
+@media (max-width: 379px) {
+  .oy-skor .oy-tablo-cok-sik .oy-tablo-yer { max-width: 46px; }
+  .oy-skor .oy-tablo-cok-sik td { padding: 2px 3px; }
+}
 
 /* Tur sonunda kazanılan pul (Kemal, 5 Aralık 2026; src/pul/kazanma.ts): küçük pul, ayı; çeyrek tamamsa büyük pul da */
 .oy-pul-kazanildi { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1.5px solid var(--lacivert); border-radius: 12px; background: var(--kagit); }

@@ -1,0 +1,207 @@
+// HATA DENETİMİ (23 Aralık 2026): oyuncunun yaşadığı, düzeltilmiş hatalar geri gelmesin diye derlenmiş oyunu telefon boyunda tarayıcıda dener.
+// Bakılanlar: arka plandan dönünce ses; tur sonunda geri tuşu; nişan alırken duraklat; pist dışında kalmış eski kayıt, bozuk kayıt; Fener'in son
+// deliğinden sonra çıkıp dönmek; dil değişince başlık ve menü; internet yokken 3B parça; kısa ve dar ekranda, büyük yazıda kartlar (TR, EN).
+// Gerçek telefonun yerine geçmez. Kenarı aşan top ayrı: scripts/kenar-denetimi.mjs (derlemede çalışır).
+//
+// Kullanım (Playwright ayrıca kurulu olmalı; depoya bağımlılık olarak eklenmedi):
+//   npm run build && npx vite preview --port 4175 &
+//   NODE_PATH=$(npm root -g) npm run denetim:hata          (ADRES=… başka adres, CIKTI=klasör: görüntüleri kaydeder)
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+
+const ADRES = process.env.ADRES || 'http://localhost:4175/';
+const CIKTI = process.env.CIKTI;
+const TUR = Array.from({ length: 18 }, (_, i) => i + 1);
+const s = (ad) => `[data-deneme="${ad}"]`;
+const hatalar = [];
+const dogrula = (kosul, ne) => {
+  console.log(`${kosul ? '  TAMAM' : '  HATA '} · ${ne}`);
+  if (!kosul) hatalar.push(ne);
+};
+// Stadyum'da yarım tur kaydı: ilk `sira` delik bitmiş.
+const yarimTur = (sira, ek = {}) =>
+  JSON.stringify({ surum: 1, turKimlik: 'stadyum', delikler: TUR, sira, vuruslar: TUR.map((_, i) => (i < sira ? 3 : 0)), cezalar: TUR.map(() => 0), top: null, ...ek });
+
+// Sayfada, oyundan önce çalışır: kayıt konur (bir kez), ses bağlamı izlenir, arka plana gitme taklit edilir.
+function hazirlik(kayit) {
+  if (!sessionStorage.getItem('denetim')) {
+    sessionStorage.setItem('denetim', '1');
+    for (const [a, d] of Object.entries(kayit)) localStorage.setItem(a, d);
+  }
+  const Asil = window.AudioContext;
+  window.AudioContext = class extends Asil {
+    constructor() {
+      super();
+      window.sesBaglami = this;
+    }
+  };
+  let gizli = false;
+  Object.defineProperty(document, 'hidden', { get: () => gizli });
+  Object.defineProperty(document, 'visibilityState', { get: () => (gizli ? 'hidden' : 'visible') });
+  window.arkaPlan = (b) => {
+    gizli = b;
+    document.dispatchEvent(new Event('visibilitychange'));
+  };
+}
+
+const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+async function dene(ad, { boy = [390, 844], kayit = {}, soru = '?bot=1' }, is) {
+  console.log(ad);
+  const c = await b.newContext({ viewport: { width: boy[0], height: boy[1] }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, locale: 'tr-TR' });
+  await c.addInitScript(hazirlik, kayit);
+  const p = await c.newPage();
+  p.setDefaultTimeout(60000);
+  const sayfaHatasi = [];
+  p.on('pageerror', (e) => sayfaHatasi.push(e.message.slice(0, 160)));
+  try {
+    await p.goto(ADRES + soru);
+    await p.waitForTimeout(600);
+    await is(p, c);
+    dogrula(sayfaHatasi.length === 0, `sayfa hatası yok${sayfaHatasi.length ? ` (${sayfaHatasi[0]})` : ''}`);
+  } catch (e) {
+    dogrula(false, `${ad}: yarıda kaldı (${e.message.split('\n')[0]})`);
+  }
+  await c.close();
+}
+const cek = (p, ad) => (CIKTI ? p.screenshot({ path: `${CIKTI}/${ad}.png` }) : null);
+const hazir = (p) => p.waitForFunction(() => window.__minigolf?.durum().hazir);
+const durum = (p) => p.evaluate(() => window.__minigolf.durum());
+const ses = (p) => p.evaluate(() => window.sesBaglami?.state);
+const oku = (p, a) => p.evaluate((x) => localStorage.getItem(x), a);
+async function gitGel(p) {
+  await p.evaluate(() => window.arkaPlan(true));
+  await p.waitForTimeout(400);
+  const arkada = await ses(p);
+  await p.evaluate(() => window.arkaPlan(false));
+  await p.waitForTimeout(600);
+  return arkada;
+}
+
+await dene('Ses · menüdeyken arka plan', {}, async (p) => {
+  await p.tap(s('delik-sec'));
+  await p.waitForTimeout(400);
+  dogrula((await gitGel(p)) === 'suspended', 'arka planda ses susuyor');
+  dogrula((await ses(p)) === 'running', 'dönünce ses açık');
+});
+await dene('Ses · ortam sesi kapalı, delikte arka plan', { kayit: { 'minigolf.ses': '{"ortam":false}', 'minigolf.yarimTur': yarimTur(2) } }, async (p) => {
+  await p.tap(s('oyna'));
+  await hazir(p);
+  await p.touchscreen.tap(200, 300);
+  await p.waitForTimeout(400);
+  await gitGel(p);
+  dogrula((await ses(p)) === 'running', 'dönünce ses açık');
+});
+await dene('Tur sonunda geri tuşu', { kayit: { 'minigolf.yarimTur': yarimTur(18) } }, async (p) => {
+  await p.tap(s('oyna'));
+  await p.waitForSelector(s('tur-sonu-pul'));
+  await p.goBack();
+  await p.waitForSelector(s('ana'), { timeout: 3000 }).catch(() => {});
+  dogrula(await p.isVisible(s('ana')), 'ana ekrana dönüyor (biten tur yeniden açılamıyor)');
+  dogrula((await oku(p, 'minigolf.yarimTur')) === null, 'yarım tur kaydı yok');
+  dogrula((await oku(p, 'minigolf.turPullari')) === '["stadyum-1"]', 'bir bitiş bir pul verdi');
+});
+await dene('Nişan alırken geri tuşu', { kayit: { 'minigolf.yarimTur': yarimTur(2) } }, async (p, c) => {
+  await p.tap(s('oyna'));
+  await hazir(p);
+  await p.waitForTimeout(800);
+  const [x, y] = (await durum(p)).topEkran;
+  const cdp = await c.newCDPSession(p);
+  const parmak = (type, n) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: n });
+  await parmak('touchStart', [{ x, y }]);
+  await parmak('touchMove', [{ x, y: y + 40 }]);
+  await p.evaluate(() => window.history.back());
+  await p.waitForTimeout(500);
+  await parmak('touchMove', [{ x, y: y + 80 }]);
+  await parmak('touchEnd', []);
+  await p.waitForTimeout(300);
+  const d = await durum(p);
+  dogrula(d.duraklat === 'ana', 'duraklat açıldı');
+  dogrula(d.vuruslar[2] === 0 && d.top.duruyor, 'parmak kalkınca topa vurulmuyor, vuruş sayılmıyor');
+});
+await dene('Eski kayıt: top bugünkü pistin dışında', { kayit: { 'minigolf.yarimTur': yarimTur(4, { top: [10.45, 0.021335, -30.4] }) } }, async (p) => {
+  await p.tap(s('oyna'));
+  await hazir(p);
+  await p.waitForTimeout(400);
+  const d = await durum(p);
+  dogrula(d.no === 5 && Math.hypot(d.top.x - 16.5, d.top.z + 29) < 0.01, 'delik baştan açılıyor');
+  await cek(p, 'eski-kayit');
+});
+await dene('Eski kayıt: top pistin içinde', { kayit: { 'minigolf.yarimTur': yarimTur(4, { top: [13, 0.021335, -29] }) } }, async (p) => {
+  await p.tap(s('oyna'));
+  await hazir(p);
+  const d = await durum(p);
+  dogrula(Math.hypot(d.top.x - 13, d.top.z + 29) < 0.01, 'kaldığı yerden sürüyor');
+});
+await dene('Bozuk kayıtlar', { kayit: { 'minigolf.yarimTur': '{bozuk', 'minigolf.turlar': '[]', 'minigolf.turPullari': '7', 'minigolf.ses': 'x', 'minigolf.dil': 'zz', 'minigolf.fenerTaslakTur': '{"sira":"a"}' } }, async (p) => {
+  dogrula(await p.isVisible(s('oyna')), 'ana ekran açılıyor');
+  await p.tap('[data-sekme="turlar"]');
+  dogrula(await p.isVisible(s('tur-basla')), 'Turlar açılıyor');
+});
+await dene("Fener'in son deliği bitti, kart açıkken çıkıldı", { soru: '?bot=1&ekran=turlar', kayit: { 'minigolf.fenerTaslakTur': JSON.stringify({ sira: 18, vuruslar: TUR.map(() => 3), yildizlar: TUR.map(() => 2), delikler: TUR }) } }, async (p) => {
+  dogrula(/tur sonu/.test(await p.textContent(s('fener-en-iyi'))), 'kartta "Kaldığın yer: tur sonu"');
+  if (!(await p.isVisible(s('fener-basla')))) return; // kilitliyse açılmaz (turlar.ts → KILIT.fenerKilidi)
+  await p.tap(s('fener-basla'));
+  await p.waitForSelector(s('tur-sonu'), { timeout: 20000 }).catch(() => {});
+  dogrula(await p.isVisible(s('tur-sonu')), 'tur sonu geliyor');
+  dogrula((await oku(p, 'minigolf.turPullari')) === '["fener-1"]', 'turun pulu geliyor');
+});
+await dene('Dil değişince', { soru: '?bot=1&ekran=ayarlar' }, async (p) => {
+  await p.tap('[data-dil="en"]');
+  await p.waitForTimeout(200);
+  dogrula((await p.innerText('.mn-kurdele')) === 'Settings', 'başlık yeni dilde');
+  dogrula(/Play/.test(await p.innerText(s('alt-menu'))), 'alt menü yeni dilde');
+});
+await dene('Menü açıkken internet gitti', {}, async (p, c) => {
+  await p.waitForTimeout(1500);
+  await c.setOffline(true);
+  await p.tap(s('oyna'));
+  await p.waitForTimeout(1500);
+  dogrula(await p.isVisible(s('yuklenemedi')), 'boş ekran yerine "Oyun yüklenemedi"');
+  await cek(p, 'yuklenemedi');
+  if (!(await p.isVisible(s('yuklenemedi-ana')))) return;
+  await p.tap(s('yuklenemedi-ana'));
+  dogrula(await p.isVisible(s('ana')), 'ana ekrana dönülüyor');
+  await p.tap(s('oyna'));
+  await c.setOffline(false);
+  await p.tap(s('yeniden-yukle'));
+  await p.waitForSelector(s('ana'));
+  await p.tap(s('oyna'));
+  await hazir(p);
+  dogrula(true, 'internet gelince oyun açılıyor');
+});
+
+// Kısa ve dar ekranlar
+const kutu = (p, secici) => p.locator(secici).first().boundingBox();
+for (const boy of [[360, 640], [390, 844], [412, 915]])
+  for (const dil of ['tr', 'en'])
+    for (const yazi of ['normal', 'buyuk']) {
+      const kod = `${boy[0]}x${boy[1]}-${dil}-${yazi}`;
+      const kayit = { 'minigolf.dil': dil, 'minigolf.yaziBoyu': yazi };
+      await dene(`Ekran ${kod}`, { boy, soru: '?bot=1&ekran=turlar', kayit: { ...kayit, 'minigolf.turPullari': '["stadyum-1","stadyum-2"]', 'minigolf.yarimTur': yarimTur(17, { vuruslar: TUR.map((n) => (n === 18 ? 10 : 3)), sinirda: TUR.map((n) => n % 5 === 1) }) } }, async (p) => {
+        const dugme = await kutu(p, s('tur-basla'));
+        const altKart = await kutu(p, s('fener-tur'));
+        dogrula(dugme.y + dugme.height <= altKart.y, 'Turlar: Başla düğmesi alttaki kartın altında kalmıyor');
+        await cek(p, `turlar-${kod}`);
+        await p.tap(s('tur-basla'));
+        await p.waitForSelector(s('delik-sonu'));
+        const tasan = await p.evaluate(() => {
+          const y = document.querySelector('[data-deneme="delik-sonu"] .kurdele-yazi');
+          return y.scrollWidth - y.clientWidth;
+        });
+        dogrula(tasan <= 0, 'delik sonu başlığı kesilmiyor');
+        await p.tap(s('sonraki'));
+        await p.waitForSelector(s('tur-sonu-pul'));
+        const kart = await kutu(p, s('tur-sonu'));
+        dogrula(kart.y >= 0 && kart.y + kart.height <= boy[1], 'tur sonu kartı ekrana sığıyor (gerekirse içi kayıyor)');
+        const ana = await kutu(p, s('tur-sonu-ana'));
+        dogrula(ana.y + ana.height <= boy[1], 'tur sonunda düğmeler görünüyor');
+        const tablo = await kutu(p, '.oy-tablo');
+        dogrula(tablo.x + tablo.width <= kart.x + kart.width - 8, 'tablo karttan taşmıyor');
+        await cek(p, `tur-sonu-${kod}`);
+      });
+    }
+
+await b.close();
+console.log(hatalar.length ? `\nHATA: ${hatalar.length}\n- ${[...new Set(hatalar)].join('\n- ')}` : '\nHepsi tamam.');
+process.exit(hatalar.length ? 1 : 0);

@@ -190,10 +190,10 @@ for (const s of ['turlar', 'pullar', 'ayarlar']) {
   await goruntu(`menu-${s === 'turlar' ? 3 : s === 'pullar' ? 4 : 5}-${s}`);
 }
 // Ayarlar ana ekrandan da değişir ve oyunla aynı yere yazılır.
-await sayfa.locator('[data-deneme="ayarlar"] label.oy-ayar-satir').tap();
+await sayfa.locator('[data-deneme="ayarlar"] label.oy-ayar-satir').first().tap();
 await bekle(200);
 dogrula((await sayfa.evaluate(() => window.localStorage.getItem('minigolf.kolayMod'))) === '1', 'Ayarlar: kolay mod açıldı ve hatırlandı');
-await sayfa.locator('[data-deneme="ayarlar"] label.oy-ayar-satir').tap();
+await sayfa.locator('[data-deneme="ayarlar"] label.oy-ayar-satir').first().tap();
 await bekle(200);
 dogrula((await sayfa.evaluate(() => window.localStorage.getItem('minigolf.kolayMod'))) === '0', 'Ayarlar: kolay mod kapandı');
 await sayfa.tap('[data-deneme="alt-menu"] [data-sekme="oyna"]');
