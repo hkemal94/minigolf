@@ -54,6 +54,65 @@ export function yumusat(n: Nokta[], koseler: Nokta[], t: number = YUMUSAK.pist, 
   return sonuc;
 }
 
+// Bütün çizginin köşelerini kendiliğinden bulup yaylandırır (Stadyum). Köşe: çizginin 15 dereceden çok döndüğü nokta; yayla çizilmiş
+// parçaların küçük dönüşleri köşe sayılmaz. Yay en çok t (ya da köşenin açısına göre t), iki köşe arasındaki boyun en çok %38'i: arada düz kenar kalır, sektirme çalışır.
+export type YayliKose = { k: Nokta; yay: Nokta[] };
+export function cizgiyiYumusat(n: Nokta[], t: number | ((donus: number) => number) = YUMUSAK.pist): { n: Nokta[]; koseler: YayliKose[] } {
+  const kapali = n.length > 3 && ayni(n[0], n[n.length - 1]);
+  let c = kapali ? n.slice(0, -1) : n;
+  const adet = c.length;
+  // Çizginin bu noktada döndüğü açı (radyan).
+  const donus = (i: number) => {
+    const a = kapali ? c[(i - 1 + adet) % adet] : c[i - 1];
+    const b = kapali ? c[(i + 1) % adet] : c[i + 1];
+    if (!a || !b) return 0;
+    const [ux, uz, vx, vz] = [c[i][0] - a[0], c[i][1] - a[1], b[0] - c[i][0], b[1] - c[i][1]];
+    return Math.abs(Math.atan2(ux * vz - uz * vx, ux * vx + uz * vz));
+  };
+  let koseler = c.map((_, i) => i).filter((i) => donus(i) > Math.PI / 12);
+  if (!koseler.length) return { n, koseler: [] };
+  const acilar = koseler.map(donus);
+  if (kapali) {
+    c = [...c.slice(koseler[0]), ...c.slice(0, koseler[0]), c[koseler[0]]]; // bir köşeden başlasın, aynı köşede bitsin
+    koseler = [...koseler.map((i) => i - koseler[0]), c.length - 1];
+  }
+  // Köşeler arasındaki parçalar; her birinin iki ucu yayın başına kadar kısalır.
+  const sinir = kapali ? koseler : [0, ...koseler, c.length - 1];
+  const kollar = sinir.slice(1).map((b, i) => c.slice(sinir[i], b + 1));
+  const boy = (p: Nokta[]) => p.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - p[i][0], q[1] - p[i][1]), 0);
+  const kes = (p: Nokta[], m: number): Nokta[] => {
+    for (let i = 0; i + 1 < p.length; i++) {
+      const u = Math.hypot(p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]);
+      if (m < u) return [[p[i][0] + ((p[i + 1][0] - p[i][0]) * m) / u, p[i][1] + ((p[i + 1][1] - p[i][1]) * m) / u], ...p.slice(i + 1)];
+      m -= u;
+    }
+    return p.slice(-1);
+  };
+  const sayi = kollar.length;
+  const koseNo = kollar.map((_, i) => i).filter((i) => kapali || i + 1 < sayi); // i. kol ile sonrakinin arasındaki köşe
+  // i. kolun sonundaki köşe: kapalı çizgide kollar ilk köşeden başlar (sıra bir kayar), açıkta ilk kol uçtan başlar.
+  const pay = koseNo.map((i) => Math.min(typeof t === 'number' ? t : t(acilar[kapali ? (i + 1) % sayi : i]), 0.38 * Math.min(boy(kollar[i]), boy(kollar[(i + 1) % sayi]))));
+  const kisa = kollar.map((p, i) => {
+    const bas = kapali ? pay[(i - 1 + sayi) % sayi] : i > 0 ? pay[i - 1] : 0;
+    const son = kapali || i + 1 < sayi ? pay[i] : 0;
+    return kes(kes(p, bas).reverse(), son).reverse();
+  });
+  const yaylar = koseNo.map((i): YayliKose => {
+    const k = kollar[i][kollar[i].length - 1];
+    const a = kisa[i][kisa[i].length - 1];
+    const b = kisa[(i + 1) % sayi][0];
+    return { k, yay: yumusat([a, k, b], [k], Math.min(Math.hypot(a[0] - k[0], a[1] - k[1]), Math.hypot(b[0] - k[0], b[1] - k[1])), false) };
+  });
+  const sonuc: Nokta[] = [];
+  const ekle = (p: Nokta) => { if (!sonuc.length || Math.hypot(p[0] - sonuc[sonuc.length - 1][0], p[1] - sonuc[sonuc.length - 1][1]) > 1e-4) sonuc.push(p); };
+  kisa.forEach((p, i) => {
+    p.forEach(ekle);
+    yaylar[i]?.yay.forEach(ekle);
+  });
+  if (kapali) sonuc[sonuc.length - 1] = sonuc[0];
+  return { n: sonuc, koseler: yaylar };
+}
+
 // Dört köşesi yaylı dikdörtgen (banko, tezgâh üstü, masa; üstten).
 export function yumusakDortgen(x0: number, x1: number, z0: number, z1: number, t: number): Nokta[] {
   const k: Nokta[] = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];

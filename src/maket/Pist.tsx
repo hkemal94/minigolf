@@ -1,3 +1,5 @@
+import { useEffect, useMemo } from 'react';
+import { kenarGeolari } from '../sahne/yumusakGeo';
 import { renk } from '../sahne/renkler';
 import { DENEME, GOLF, TOP_YARICAP, WMF } from './olculer';
 import type { N2, N3 } from './ornekDelikler';
@@ -8,21 +10,15 @@ import type { N2, N3 } from './ornekDelikler';
 
 // İnce, yükseltilmiş bordür: verilen noktaları sırayla birleştirir. Renk kiremit (Kemal, 18 Kasım 2026).
 export function Bordur({ noktalar, y }: { noktalar: N2[]; y: number }) {
-  const h = DENEME.bordurYukseklik;
-  const e = DENEME.bordurEn;
+  const parcalar = useMemo(() => kenarGeolari(noktalar), [noktalar]);
+  useEffect(() => () => parcalar.forEach((g) => g.dispose()), [parcalar]);
   return (
-    <group>
-      {noktalar.slice(0, -1).map((a, i) => {
-        const b = noktalar[i + 1];
-        const dx = b[0] - a[0];
-        const dz = b[1] - a[1];
-        return (
-          <mesh key={i} position={[(a[0] + b[0]) / 2, y + h / 2, (a[1] + b[1]) / 2]} rotation={[0, Math.atan2(-dz, dx), 0]} castShadow receiveShadow>
-            <boxGeometry args={[Math.hypot(dx, dz) + e, h, e]} />
-            <meshStandardMaterial color={renk.kiremit} roughness={1} />
-          </mesh>
-        );
-      })}
+    <group position-y={y}>
+      {parcalar.map((g, i) => (
+        <mesh key={i} geometry={g} castShadow receiveShadow>
+          <meshStandardMaterial color={renk.kiremit} roughness={1} />
+        </mesh>
+      ))}
     </group>
   );
 }

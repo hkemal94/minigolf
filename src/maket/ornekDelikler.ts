@@ -1,3 +1,4 @@
+import { cizgiyiYumusat, type YayliKose } from '../sahne/yumusak';
 import type { MetinAnahtari } from '../metinler';
 import { IFAB, WMF, MODEL, DENEME, KARAR, TOP_YARICAP } from './olculer';
 import { ZORLUK } from '../oyun/ayarlar';
@@ -1349,7 +1350,7 @@ const final: OrnekDelik = {
 };
 
 // Tur sırasıyla. 18 deliğin hepsi yeni dille (29 Kasım 2026: adım 4 ve 5).
-export const ORNEK_DELIKLER: OrnekDelik[] = [
+const KOSELI_DELIKLER: OrnekDelik[] = [
   ortaYuvarlak,
   kenarCizgisi,
   kale,
@@ -1369,5 +1370,46 @@ export const ORNEK_DELIKLER: OrnekDelik[] = [
   bayrakDiregi,
   final,
 ];
+// Yumuşak köşeler (Kemal, 22 Aralık 2026: "kırmızı sınırlı bütün köşeler yumuşak geçişli olsun"; kural src/sahne/yumusak.ts). Yukarıdaki
+// planlar köşeli yazılır; kiremit kenarın her köşesi burada, tek yerde yaya döner. Oyun, fizik, şema ve küçük plan aynı çizgiyi okur.
+// Taş duvar, tribün, bina gibi yerin kendi köşeleri değişmez. Bir delikte yay oyunu belirgin değiştirirse boyu burada kısalır (m):
+// 3, 4, 9, 11 ve 17'de kuralın boyu (en çok 45 cm) deliği belirgin kolaylaştırıyor ya da zorlaştırıyordu; bunlar eski zorluğa en yakın kalan
+// boylar (ölçüm: tasarım belgesi 4.4). egik: 60 dereceden az dönen köşe (eğik sektirme kenarının uçları). Par değişmedi. DENEME.
+const KOSE_YAYI: Record<number, { dik: number; egik: number }> = {
+  3: { dik: 0.2, egik: 0.2 },
+  4: { dik: 0.3, egik: 0.05 },
+  9: { dik: 0.3, egik: 0.3 },
+  11: { dik: 0.2, egik: 0.2 },
+  17: { dik: 0.3, egik: 0.05 },
+};
+function yumusakKoseli(d: OrnekDelik): OrnekDelik {
+  const kose: YayliKose[] = [];
+  const bordurler = d.bordurler.map((b) => {
+    const boy = KOSE_YAYI[d.no];
+    const s = cizgiyiYumusat(b.noktalar, boy && ((donus) => (donus < Math.PI / 3 ? boy.egik : boy.dik)));
+    kose.push(...s.koseler);
+    return { ...b, noktalar: s.n };
+  });
+  if (!kose.length) return d;
+  const bul = (p: N2) => kose.find((q) => Math.hypot(q.k[0] - p[0], q.k[1] - p[1]) < 1e-6);
+  // Dış çizgi (yerleşim şeması): aynı köşeler aynı yayla.
+  const dis = d.dis?.flatMap((p, i, n): N2[] => {
+    const q = bul(p);
+    const once = n[i - 1] ?? n[n.length - 1];
+    if (!q) return [p];
+    return Math.hypot(q.yay[0][0] - once[0], q.yay[0][1] - once[1]) < Math.hypot(q.yay[q.yay.length - 1][0] - once[0], q.yay[q.yay.length - 1][1] - once[1]) ? q.yay : [...q.yay].reverse();
+  });
+  // Öne çıkan kenar: yayların arasında kalan düz parça.
+  const uc = (p: N2, o: N2): N2 => {
+    const y = bul(p)?.yay;
+    if (!y) return p;
+    const [a, b] = [y[0], y[y.length - 1]];
+    return Math.hypot(a[0] - o[0], a[1] - o[1]) < Math.hypot(b[0] - o[0], b[1] - o[1]) ? a : b;
+  };
+  const vurguKenar: [N2, N2] | undefined = d.vurguKenar && [uc(d.vurguKenar[0], d.vurguKenar[1]), uc(d.vurguKenar[1], d.vurguKenar[0])];
+  return { ...d, bordurler, ...(dis && { dis }), ...(vurguKenar && { vurguKenar }) };
+}
+
+export const ORNEK_DELIKLER: OrnekDelik[] = KOSELI_DELIKLER.map(yumusakKoseli);
 export const KALAN_DELIK_SAYISI = 18 - ORNEK_DELIKLER.length;
 export const ornekDelik = (no: number): OrnekDelik => ORNEK_DELIKLER.find((d) => d.no === no) ?? kale;
