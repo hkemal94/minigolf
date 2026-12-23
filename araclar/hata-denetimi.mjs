@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
-const ADRES = process.env.ADRES || 'http://localhost:4175/minigolf/';
+const ADRES = process.env.ADRES || 'http://localhost:4175/';
 const CIKTI = process.env.CIKTI;
 const TUR = Array.from({ length: 18 }, (_, i) => i + 1);
 const s = (ad) => `[data-deneme="${ad}"]`;
