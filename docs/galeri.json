@@ -2803,6 +2803,127 @@
     },
     {
       "bolum": "delik",
+      "grup": "Stadyum · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Delik 1, 4, 6, 11 ve 14 · önce ve sonra",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/stadyum-yumusak-kose/once-sonra.jpg",
+      "not": "Kiremit köşeler yaylı; par, engeller aynı. Telefon boyu, bilgisayarda çekildi."
+    },
+    {
+      "bolum": "delik",
+      "grup": "Stadyum · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Delik 1 · şema ve oyun yan yana",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/stadyum-yan-yana/delik-01.jpg"
+    },
+    {
+      "bolum": "delik",
+      "grup": "Stadyum · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Delik 2 · şema ve oyun yan yana",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/stadyum-yan-yana/delik-02.jpg"
+    },
+    {
+      "bolum": "delik",
+      "grup": "Stadyum · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Delik 3 · şema ve oyun yan yana",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/stadyum-yan-yana/delik-03.jpg"
+    },
+    {
+      "bolum": "delik",
+      "grup": "Stadyum · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Delik 4 · şema ve oyun yan yana",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/stadyum-yan-yana/delik-04.jpg"
+    },
+    {
+      "bolum": "delik",
+      "grup": "Stadyum · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Delik 6 · şema ve oyun yan yana",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/stadyum-yan-yana/delik-06.jpg"
+    },
+    {
+      "bolum": "delik",
+      "grup": "Stadyum · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Delik 8 · şema ve oyun yan yana",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/stadyum-yan-yana/delik-08.jpg"
+    },
+    {
+      "bolum": "delik",
+      "grup": "Stadyum · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Delik 9 · şema ve oyun yan yana",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/stadyum-yan-yana/delik-09.jpg"
+    },
+    {
+      "bolum": "delik",
+      "grup": "Stadyum · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Delik 10 · şema ve oyun yan yana",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/stadyum-yan-yana/delik-10.jpg"
+    },
+    {
+      "bolum": "delik",
+      "grup": "Stadyum · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Delik 11 · şema ve oyun yan yana",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/stadyum-yan-yana/delik-11.jpg"
+    },
+    {
+      "bolum": "delik",
+      "grup": "Stadyum · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Delik 12 · şema ve oyun yan yana",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/stadyum-yan-yana/delik-12.jpg"
+    },
+    {
+      "bolum": "delik",
+      "grup": "Stadyum · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Delik 14 · şema ve oyun yan yana",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/stadyum-yan-yana/delik-14.jpg"
+    },
+    {
+      "bolum": "delik",
+      "grup": "Stadyum · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Delik 16 · şema ve oyun yan yana",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/stadyum-yan-yana/delik-16.jpg"
+    },
+    {
+      "bolum": "delik",
+      "grup": "Stadyum · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Delik 17 · şema ve oyun yan yana",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/stadyum-yan-yana/delik-17.jpg"
+    },
+    {
+      "bolum": "delik",
+      "grup": "Stadyum · köşeler yumuşak (22 Aralık; öneri)",
+      "baslik": "Delik 18 · şema ve oyun yan yana",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/stadyum-yan-yana/delik-18.jpg"
+    },
+    {
+      "bolum": "delik",
       "delik": 1,
       "tur": "delik",
       "baslik": "Delik 1 · orta yuvarlak · delik ekranı",
@@ -2826,7 +2947,7 @@
       "delik": 1,
       "tur": "sema",
       "baslik": "Delik 1 · orta yuvarlak · ölçülü şema",
-      "tarih": "2026-12-05",
+      "tarih": "2026-12-22",
       "durum": "taslak",
       "yol": "docs/plan/ornek-delik-1.png",
       "not": "Zorluk ince ayarı (5 Aralık): huni kapısı 0,40 m; öneri, ajans/stadyum-cila."
@@ -2856,7 +2977,7 @@
       "delik": 2,
       "tur": "sema",
       "baslik": "Delik 2 · kenar çizgisi · mini kale · ölçülü şema",
-      "tarih": "2026-12-05",
+      "tarih": "2026-12-22",
       "durum": "taslak",
       "yol": "docs/plan/ornek-delik-2.png",
       "not": "5 Aralık gece (Kemal): sulama başlıkları yerine mini kale ve top filesi; ölçüler DENEME. Öneri, ajans/minigolf-ayar-05-12."
@@ -2886,7 +3007,7 @@
       "delik": 3,
       "tur": "sema",
       "baslik": "Delik 3 · kale · ölçülü şema",
-      "tarih": "2026-11-19",
+      "tarih": "2026-12-22",
       "durum": "taslak",
       "pr": 6,
       "yol": "docs/plan/ornek-delik-3.png"
@@ -2916,7 +3037,7 @@
       "delik": 4,
       "tur": "sema",
       "baslik": "Delik 4 · köşe bayrağı · ölçülü şema",
-      "tarih": "2026-11-19",
+      "tarih": "2026-12-22",
       "durum": "taslak",
       "pr": 6,
       "yol": "docs/plan/ornek-delik-4.png"
@@ -2976,7 +3097,7 @@
       "delik": 6,
       "tur": "sema",
       "baslik": "Delik 6 · açık tribünün önü · ölçülü şema",
-      "tarih": "2026-11-19",
+      "tarih": "2026-12-22",
       "durum": "taslak",
       "pr": 6,
       "yol": "docs/plan/ornek-delik-6.png"
@@ -3036,7 +3157,7 @@
       "delik": 8,
       "tur": "sema",
       "baslik": "Delik 8 · koridor köprüsü · ölçülü şema",
-      "tarih": "2026-12-05",
+      "tarih": "2026-12-22",
       "durum": "taslak",
       "yol": "docs/plan/ornek-delik-8.png",
       "not": "Zorluk ince ayarı (5 Aralık): sahanlığın arka kenarı yok; öneri, ajans/stadyum-cila."
@@ -3066,7 +3187,7 @@
       "delik": 9,
       "tur": "sema",
       "baslik": "Delik 9 · duvar içi koridor · ölçülü şema",
-      "tarih": "2026-12-05",
+      "tarih": "2026-12-22",
       "durum": "taslak",
       "yol": "docs/plan/ornek-delik-9.png",
       "not": "5 Aralık gece (Kemal: \"kolaylaşsın\"): delik cepte kenara yaklaştı (DENEME). Öneri, ajans/minigolf-ayar-05-12."
@@ -3127,7 +3248,7 @@
       "delik": 11,
       "tur": "sema",
       "baslik": "Delik 11 · ışık direği, kum · ölçülü şema",
-      "tarih": "2026-11-30",
+      "tarih": "2026-12-22",
       "durum": "taslak",
       "pr": 25,
       "yol": "docs/plan/ornek-delik-11.png",
@@ -3158,7 +3279,7 @@
       "delik": 14,
       "tur": "sema",
       "baslik": "Delik 14 · duşlar · ölçülü şema",
-      "tarih": "2026-11-19",
+      "tarih": "2026-12-22",
       "durum": "taslak",
       "pr": 6,
       "yol": "docs/plan/ornek-delik-14.png"
@@ -4496,7 +4617,7 @@
       "bolum": "delik",
       "baslik": "Delik 17 · bayrak direği (kol sabit) · ölçülü şema",
       "yol": "docs/plan/ornek-delik-17.png",
-      "tarih": "2026-11-29",
+      "tarih": "2026-12-22",
       "durum": "taslak",
       "pr": 19
     },
@@ -4520,7 +4641,7 @@
       "bolum": "delik",
       "baslik": "Delik 18 · final, orta yuvarlak (kol ve blok sabit) · ölçülü şema",
       "yol": "docs/plan/ornek-delik-18.png",
-      "tarih": "2026-11-29",
+      "tarih": "2026-12-22",
       "durum": "taslak",
       "pr": 19
     },
@@ -7452,6 +7573,126 @@
       "tarih": "2026-12-14",
       "durum": "taslak",
       "yol": "docs/galeri/eski/fener-koseli/delik-18.svg"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum şemaları · köşeler keskinken (22 Aralık öncesi)",
+      "baslik": "Delik 1 · ölçülü şema (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-koseli/ornek-delik-1.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum şemaları · köşeler keskinken (22 Aralık öncesi)",
+      "baslik": "Delik 2 · ölçülü şema (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-koseli/ornek-delik-2.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum şemaları · köşeler keskinken (22 Aralık öncesi)",
+      "baslik": "Delik 3 · ölçülü şema (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-koseli/ornek-delik-3.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum şemaları · köşeler keskinken (22 Aralık öncesi)",
+      "baslik": "Delik 4 · ölçülü şema (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-koseli/ornek-delik-4.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum şemaları · köşeler keskinken (22 Aralık öncesi)",
+      "baslik": "Delik 6 · ölçülü şema (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-koseli/ornek-delik-6.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum şemaları · köşeler keskinken (22 Aralık öncesi)",
+      "baslik": "Delik 8 · ölçülü şema (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-koseli/ornek-delik-8.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum şemaları · köşeler keskinken (22 Aralık öncesi)",
+      "baslik": "Delik 9 · ölçülü şema (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-koseli/ornek-delik-9.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum şemaları · köşeler keskinken (22 Aralık öncesi)",
+      "baslik": "Delik 10 · ölçülü şema (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-koseli/ornek-delik-10.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum şemaları · köşeler keskinken (22 Aralık öncesi)",
+      "baslik": "Delik 11 · ölçülü şema (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-koseli/ornek-delik-11.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum şemaları · köşeler keskinken (22 Aralık öncesi)",
+      "baslik": "Delik 12 · ölçülü şema (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-koseli/ornek-delik-12.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum şemaları · köşeler keskinken (22 Aralık öncesi)",
+      "baslik": "Delik 14 · ölçülü şema (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-koseli/ornek-delik-14.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum şemaları · köşeler keskinken (22 Aralık öncesi)",
+      "baslik": "Delik 16 · ölçülü şema (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-koseli/ornek-delik-16.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum şemaları · köşeler keskinken (22 Aralık öncesi)",
+      "baslik": "Delik 17 · ölçülü şema (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-koseli/ornek-delik-17.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum şemaları · köşeler keskinken (22 Aralık öncesi)",
+      "baslik": "Delik 18 · ölçülü şema (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-koseli/ornek-delik-18.png"
+    },
+    {
+      "bolum": "eski",
+      "grup": "Stadyum şemaları · köşeler keskinken (22 Aralık öncesi)",
+      "baslik": "Deliklerin stattaki yeri (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/stadyum-koseli/ornek-delikler-yerlesim.png"
     }
   ]
 }

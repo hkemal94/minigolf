@@ -39,8 +39,8 @@ modelinden (Kems Ajans `assetler/3b/binalar/dirlik-stadi.glb`, önizleme `dirlik
 En yeni üstte.
 
 - **22 Aralık (Kemal): kırmızı sınırlı bütün köşeler yumuşak geçişli olur, bütün turlarda.** "Tüm deliklerdeki standların köşeleri eğer kırmızılı sınırsa
-  yumuşak geçişli olsun." Motor değişse de her şey net hazır olsun diye. Fener'in 14 deliği yapıldı (`ajans/fener-yumusak-kose`; 3.4), sırada
-  Stadyum'un 18 deliği, sonra pist verisinin ekrandan bağımsız dosyası.
+  yumuşak geçişli olsun." Motor değişse de her şey net hazır olsun diye. Fener'in 14 deliği yapıldı (`ajans/fener-yumusak-kose`; 3.4), ardından
+  Stadyum (`ajans/stadyum-yumusak-kose`; köşesi olan 14 delik, 4.4). Sırada pist verisinin ekrandan bağımsız dosyası.
 
 - **22 Aralık (Kemal; öneri, `ajans/zeytinyagi-yumusak-kose`): yumuşak köşe öbür turlara da gelir, tur tur.** Imperial için "Güzel görünüyor"; ajansın
   önerdiği (a): önce Zeytinyağı, sonra Fener, sonra Stadyum. Zeytinyağı 1'in iki iç köşesi yaylı, kenarı yuvarlak (3, 6 ve 10 zaten öyleydi); 5.2.
@@ -1430,6 +1430,32 @@ Kullanılmayan parça: B ucundaki ceza sahası ve kale (yedek; Kemal isterse bir
   kapalı bölüm (10), kum (11), tünel (12), dağınık engel (13), su (14), hareketli: kapı (15),
   kayan blok (16), dönen kol (17).
 
+**Yumuşak köşeler ve par (22 Aralık 2026; öneri, `ajans/stadyum-yumusak-kose`).** Kiremit kenarın bütün köşeleri yaylı (14 delik; 5 zaten oval, 7,
+13 ve 15'te iki kiremit kenar birleşmiyor). Taş duvar, tribün, bina, kapı kendi köşesinde. Kod tek yerde: `src/maket/ornekDelikler.ts` →
+`yumusakKoseli`; oyun, topun çarptığı kenar, şema ve küçük plan aynı çizgiyi okur. **Par değişmedi.** Kural boyu (en çok 45 cm) 3, 4, 9, 11 ve 17'yi
+belirgin kolaylaştırıyor ya da zorlaştırıyordu; bunlarda yay kısaldı (DENEME). En duyarlısı eğik sektirme kenarının uçları (4 ve 17).
+
+| Delik | Par | Yay | İlk vuruşta girme (usta el) | (acemi el) | Ortalama yıldız (usta) | (acemi) |
+|---|---|---|---|---|---|---|
+| 1 | 2 | kural | 0,22 → 0,28 | 0,04 → 0,06 | 2,73 → 2,75 | 2,10 → 2,25 |
+| 2 | 3 | kural | 0,30 → 0,30 | 0,12 → 0,12 | 3,00 → 3,00 | 2,63 → 2,60 |
+| 3 | 3 | 20 cm | 0,22 → 0,22 | 0,04 → 0,04 | 2,97 → 2,97 | 2,83 → 2,83 |
+| 4 | 4 | 30 cm; eğik kenarda 5 cm | 0,30 → 0,30 | 0,09 → 0,10 | 2,98 → 3,00 | 2,72 → 2,90 |
+| 6 | 3 | kural | 0,34 → 0,34 | 0,13 → 0,13 | 2,98 → 3,00 | 2,70 → 2,83 |
+| 8 | 4 | kural | 0,76 → 0,76 | 0,28 → 0,28 | 3,00 → 3,00 | 2,73 → 2,73 |
+| 9 | 2 | 30 cm | 0,42 → 0,42 | 0,18 → 0,18 | 2,92 → 2,87 | 2,20 → 2,30 |
+| 10 | 3 | kural | 0,35 → 0,43 | 0,10 → 0,15 | 3,00 → 3,00 | 2,75 → 2,52 |
+| 11 | 3 | 20 cm | 0,27 → 0,33 | 0,07 → 0,08 | 2,90 → 2,97 | 2,63 → 2,67 |
+| 12 | 2 | kural | 0,30 → 0,31 | 0,12 → 0,13 | 2,92 → 2,98 | 2,27 → 2,63 |
+| 14 | 4 | kural | 0,00 → 0,00 | 0,00 → 0,00 | 3,00 → 3,00 | 2,63 → 2,63 |
+| 16 | 4 | kural | 0,25 → 0,25 | 0,08 → 0,09 | 3,00 → 3,00 | 2,90 → 2,85 |
+| 17 | 3 | 30 cm; eğik kenarda 5 cm | 0,49 → 0,49 | 0,15 → 0,16 | 3,00 → 3,00 | 2,87 → 2,87 |
+| 18 | 4 | kural | 0,26 → 0,26 | 0,08 → 0,08 | 3,00 → 2,98 | 2,80 → 2,77 |
+
+Nasıl ölçüldü: *ilk vuruşta girme*, başlangıçtan bütün yön ve güçler denenip el titremesiyle ortalanan en iyi nişanın olasılığı (usta: 2°, acemi: 5°
+titreme). *Yıldız*, hesap oyuncusunun 40–60 oyununun ortalaması; oyuncu şanslı bir vuruş bulunca oynar, birkaç onda bir fark ölçüm payıdır. Gerçek
+oyuncuyla denenmedi. En belirgin kalan: 4'te hesap oyuncusu eskisinden yarım–bir vuruş az atıyor (ikisinde de çoğunlukla 3 yıldız).
+
 ### 4.5 (kalktı)
 
 Eski delik tarifi ve kartlı şema 1 Aralık 2026'da kalktı (Kemal: "4.5 kalksın, geçerli tarif 4.8"); eski hâli git geçmişinde.
@@ -2018,7 +2044,7 @@ düzeni değişmez. (1) *Koyu direkler:* 10'daki sundurma direkleri (lacivert) v
 çatı, dış kapı, badana, zeytin ağaçları `src/sahne/tarz.ts` değerlerinde; içerideki kapılar (12, 13, 15) ahşap (golf yeşili kapalı odada siyaha
 yakın göründü). Aynısı ana ekranın stat görüntüsünde ve şemalarda. Model dosyası aynı; boya yüklenirken (`src/sahne/statTarzi.ts`). Renkler DENEME.
 
-**Karar (Kemal, 22 Aralık): köşeler yumuşak** (`ajans/imperial-yumusak-kose`; Imperial, Zeytinyağı, Fener; Stadyum sırada). "Stand köşeleri yumuşak olsun, köşeli
+**Karar (Kemal, 22 Aralık): köşeler yumuşak** (`ajans/imperial-yumusak-kose`; Imperial, Zeytinyağı, Fener, Stadyum). "Stand köşeleri yumuşak olsun, köşeli
 halleri içime sinmedi." Kural ortak yerde durur (`src/sahne/yumusak.ts`), yeni delik de oradan geçer:
 - *Pist köşesi yayla döner.* Yay köşeden 45 cm önce başlar (1'in hunisinde 70 cm); açı genişledikçe yay büyür. Kroki, çizim ve topun çarptığı
   kenar aynı yaydır. 3'te eğik kenarın ortası düz kalır, topu köşenin ardına sektirir.
@@ -2911,8 +2937,8 @@ Kemal'in kararını bekleyenler.
   ~~Otelin hangi bölümleri; iç mekân deliklerinin hangileri ve turda nerede; ilk deneme deliği; avluda çeşme ve demir kapı.~~ **Cevaplandı
   (Kemal, 22 Aralık; 3.7):** ilk deneme 17; iç delikler restoran, lobby bar, bankoların önü; çeşme ve demir kapı olur (yalnız oyunda).
   Açık kalanlar: turun ve deliklerin adları [Kemal]; 2. ve 3. Imperial turunun olup olmayacağı.
-- ~~**Yumuşak köşe öbür turlara da uygulansın mı?**~~ **Cevaplandı (Kemal, 22 Aralık): (a)** "Güzel görünüyor"; tur tur: Zeytinyağı ve Fener yapıldı,
-  en son Stadyum (yayındaki tur; par ve yıldız etkisi delik delik bakılır). Kural 5.2.
+- ~~**Yumuşak köşe öbür turlara da uygulansın mı?**~~ **Cevaplandı (Kemal, 22 Aralık): (a)** "Güzel görünüyor"; tur tur: Zeytinyağı, Fener ve Stadyum yapıldı.
+  Kural 5.2.
 - ~~**Imperial deneme deliği 17'den: Deneme deliği nasıl?**~~ **Cevaplandı (Kemal, 22 Aralık): (a)** "Çok güzel görünüyor"; sıradaki 14 yapıldı (3.7).
 - ~~**Imperial deneme deliği 14'ten: İçerideki maket görünüşü nasıl?**~~ **Cevaplandı (Kemal, 22 Aralık): (a)** "Çok güzel görünüyor", "Yap":
   çatısız maket görünüşü kalır, 13 (restoran) ve 15 (bankoların önü) de böyle yapıldı (3.7).
