@@ -8,6 +8,12 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Pist verisi motordan bağımsız (22 Aralık 2026; öneri, `ajans/pist-verisi`)
+
+Kemal: motor değişse bile her şey net olarak hazır olsun. **Oyunda** değişen yok. 47 deliğin (Stadyum 18, Fener 18, Zeytinyağı 4, Imperial 7) kenar
+çizgisi, yüksekliği, zemini, engeli, başlangıcı ve deliği `docs/pist-verisi/` altında düz dosya; açıklaması aynı klasörde. `npm run pist-verisi` ile
+yazılır. **Denendi:** dosyadan kurulan pistte vuruşların %95'i oyundakiyle aynı yere gitti. **Denenmedi:** başka bir motorda kurmak.
+
 ## Stadyum: köşeler yumuşak (22 Aralık 2026; öneri, `ajans/stadyum-yumusak-kose`)
 
 Kemal: kırmızı sınırlı bütün köşeler yumuşak geçişli olsun. **Oyunda** (yayındaki ana tur): köşesi olan 14 delikte kiremit kenar yayla döner, üstü
@@ -15,7 +21,6 @@ yuvarlak; küçük plan ve şemalar aynı. Par, yıldız kuralı, engeller aynı
 etki tablosu belge 4.4'te. Şemalar `docs/plan/ornek-delik-*.png`, eskileri `docs/galeri/eski/stadyum-koseli/`; yan yana `docs/galeri/stadyum-yan-yana/`.
 **Denendi:** `npm run build` ve mağaza paketi temiz; deneme botu turun ilk 17 deliğini telefon boyunda dokunarak oynadı, hepsinde top deliğe düştü; oyundaki
 sonuç hareketli engeli olan 15 ve 16 dışında hesapla birebir; delik delik fizik ölçümü. **Denenmedi:** gerçek telefonda, gerçek oyuncuyla; kare hızı. **Kemal'den:** telefonda 4 ve 11'i oynamak.
-**Sonra:** pist verisinin ekrandan ve motordan bağımsız dosyası.
 
 ## Fener: köşeler yumuşak (22 Aralık 2026; öneri, `ajans/fener-yumusak-kose`)
 

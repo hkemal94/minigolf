@@ -40,7 +40,8 @@ En yeni üstte.
 
 - **22 Aralık (Kemal): kırmızı sınırlı bütün köşeler yumuşak geçişli olur, bütün turlarda.** "Tüm deliklerdeki standların köşeleri eğer kırmızılı sınırsa
   yumuşak geçişli olsun." Motor değişse de her şey net hazır olsun diye. Fener'in 14 deliği yapıldı (`ajans/fener-yumusak-kose`; 3.4), ardından
-  Stadyum (`ajans/stadyum-yumusak-kose`; köşesi olan 14 delik, 4.4). Sırada pist verisinin ekrandan bağımsız dosyası.
+  Stadyum (`ajans/stadyum-yumusak-kose`; köşesi olan 14 delik, 4.4). Pist verisinin ekrandan bağımsız dosyası da hazır
+  (`ajans/pist-verisi`; 6.1).
 
 - **22 Aralık (Kemal; öneri, `ajans/zeytinyagi-yumusak-kose`): yumuşak köşe öbür turlara da gelir, tur tur.** Imperial için "Güzel görünüyor"; ajansın
   önerdiği (a): önce Zeytinyağı, sonra Fener, sonra Stadyum. Zeytinyağı 1'in iki iç köşesi yaylı, kenarı yuvarlak (3, 6 ve 10 zaten öyleydi); 5.2.
@@ -2197,6 +2198,11 @@ başka hiçbir yeri değişmedi.
 - Telefonda akıcılık önce: az çokgen, az ışık, ölçülü gölge.
 - Telefon uygulaması sonra; paketleme öbür oyunlardaki gibi Capacitor.
 - Başka minigolf oyununun görseli, adı, sahası, deliği kopyalanmaz; yalnız tür örnektir.
+
+**Pist verisi motordan bağımsız (Kemal, 22 Aralık 2026; öneri, `ajans/pist-verisi`).** Bütün deliklerin kenar çizgisi (yaylar dahil), yükseklikleri,
+zeminleri, engelleri, başlangıcı ve deliği düz veri olarak `docs/pist-verisi/` altında (4 tur, 47 delik; açıklaması aynı klasörde). Oyunun kodundan
+`npm run pist-verisi` ile yazılır; **delik değişen her PR'da yeniden çalıştırılır.** Denetim: pist yalnız dosyadan kurulup aynı vuruşlar denendi, 5076
+vuruşun 4803'ü (%95) oyundakiyle aynı sonucu verdi; kalanlar çok seken, en küçük farkta yön değiştiren vuruşlar.
 
 ### 6.2 İlk oynanabilir sürüm
 
