@@ -8,6 +8,13 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Oyun her adreste açılır (23 Aralık 2026; öneri, `ajans/her-adreste-acilir`)
+
+**Oyunda** değişen yok; bugünkü bağlantı aynı. Aynı derleme artık yalnız `/minigolf/` klasöründe değil, kendi adresinin kökünde de açılır (ileride
+taşınırsa hazır; bugün taşınan bir şey yok, yeni adres seçilmedi). Görüntü: `docs/ekranlar/her-adreste-acilir/alt-klasor-ve-kok.jpg`. **Denendi:**
+`npm run build` ve mağaza paketi temiz; bilgisayarda 390 × 844, alt klasörde ve kökte açılış, menüler, turlar, ses, model, yazı tipi, ana ekrana ekleme
+dosyası, hukuki sayfalar, yenileme; bulunamayan dosya yok. **Denenmedi:** gerçek telefonda; Cloudflare'da.
+
 ## Pist verisi motordan bağımsız (22 Aralık 2026; öneri, `ajans/pist-verisi`)
 
 Kemal: motor değişse bile her şey net olarak hazır olsun. **Oyunda** değişen yok. 47 deliğin (Stadyum 18, Fener 18, Zeytinyağı 4, Imperial 7) kenar
