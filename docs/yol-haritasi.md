@@ -8,6 +8,8 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+**Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Bu oyunun Android paketi henüz yok; deneme iş akışı paket işi başlarken ilk adım olarak kurulur.
+
 ## Yayın listesinde sıra kimde yazıyor (24 Aralık 2026; öneri, `ajans/yayin-listesi-24-aralik`; yalnız belge, oyunda değişen yok)
 
 ## Yayın listesi bugüne getirildi (24 Aralık 2026; öneri, `ajans/durum-24-aralik`)

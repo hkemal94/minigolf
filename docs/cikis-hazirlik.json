@@ -116,6 +116,12 @@
     "kanit": "docs/deneme-girisi.md",
     "not": "Telefon uygulaması paketi yok; yalnız mağaza için web derlemesi var."
    },
+   "acilis-denemesi": {
+    "durum": "yapilmadi",
+    "sira": "sonra",
+    "not": "Android paketi henüz yok. Paket yapılınca imzadan önce simülatörde açılış denemesinden geçer (Kemal, 24 Aralık).",
+    "tarih": "2026-12-24"
+   },
    "yukleme-anahtari": {
     "durum": "yapilmadi",
     "sira": "sonra",
