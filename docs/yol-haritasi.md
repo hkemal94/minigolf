@@ -10,6 +10,13 @@
 
 **Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Bu oyunun Android paketi henüz yok; deneme iş akışı paket işi başlarken ilk adım olarak kurulur.
 
+## Üst paneldeki uzaklık yazısı taşmıyor (24 Aralık 2026; öneri, `ajans/uzaklik-yazisi`)
+
+**Oyunda:** vuruş, par ve deliğe uzaklık satırı panelin dışına taşıyordu: İngilizcede 320, 360 ve 390 enli telefonda, Türkçede 320'de ve 360'ta
+10 vuruşta. İngilizce yazı kısaldı ("10.5 m to go"); 360'ta aralar biraz sıkılaştı, satır tek kaldı; 320'de uzaklık kendi satırında. Sığmayan parça
+artık kesilmez, alta iner. Türkçe yazı aynı. **Denetim:** `npm run denetim:hata` → "Panel" (320, 360, 390, 412, 430; iki dil; 18 deliğin adı, 10 vuruş,
+10.5 m; alt düğmeler). Görüntü: `docs/ekranlar/uzaklik-yazisi/`. **Denenmedi:** gerçek telefon.
+
 ## Yayın listesinde sıra kimde yazıyor (24 Aralık 2026; öneri, `ajans/yayin-listesi-24-aralik`; yalnız belge, oyunda değişen yok)
 
 ## Yayın listesi bugüne getirildi (24 Aralık 2026; öneri, `ajans/durum-24-aralik`)
