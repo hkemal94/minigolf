@@ -1,11 +1,14 @@
 // HATA DENETİMİ (23 Aralık 2026): oyuncunun yaşadığı, düzeltilmiş hatalar geri gelmesin diye derlenmiş oyunu telefon boyunda tarayıcıda dener.
 // Bakılanlar: arka plandan dönünce ses; tur sonunda geri tuşu; nişan alırken duraklat; pist dışında kalmış eski kayıt, bozuk kayıt; Fener'in son
-// deliğinden sonra çıkıp dönmek; dil değişince başlık ve menü; internet yokken 3B parça; kısa ve dar ekranda, büyük yazıda kartlar (TR, EN).
+// deliğinden sonra çıkıp dönmek; dil değişince başlık ve menü; internet yokken 3B parça; kısa ve dar ekranda, büyük yazıda kartlar (TR, EN);
+// oyunun üst panelinde ve alt düğmelerinde yazının taşması (TR, EN; 320–430).
 // Gerçek telefonun yerine geçmez. Kenarı aşan top ayrı: scripts/kenar-denetimi.mjs (derlemede çalışır).
 //
 // Kullanım (Playwright ayrıca kurulu olmalı; depoya bağımlılık olarak eklenmedi):
 //   npm run build && npx vite preview --port 4175 &
-//   NODE_PATH=$(npm root -g) npm run denetim:hata          (ADRES=… başka adres, CIKTI=klasör: görüntüleri kaydeder)
+//   NODE_PATH=$(npm root -g) npm run denetim:hata          (ADRES=… başka adres, CIKTI=klasör: görüntüleri kaydeder,
+//                                                          YALNIZ=Panel: yalnız adı böyle başlayan denemeler)
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -47,6 +50,7 @@ function hazirlik(kayit) {
 
 const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 async function dene(ad, { boy = [390, 844], kayit = {}, soru = '?bot=1' }, is) {
+  if (process.env.YALNIZ && !ad.startsWith(process.env.YALNIZ)) return;
   console.log(ad);
   const c = await b.newContext({ viewport: { width: boy[0], height: boy[1] }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, locale: 'tr-TR' });
   await c.addInitScript(hazirlik, kayit);
@@ -201,6 +205,75 @@ for (const boy of [[360, 640], [390, 844], [412, 915]])
         await cek(p, `tur-sonu-${kod}`);
       });
     }
+
+// Oyunun üst paneli ve alt düğmeleri (24 Aralık 2026: İngilizcede "0.9 m to the hole" panelden taşıyordu). Yazının kendisi ölçülür, kutusu değil.
+// Oyunda gerçek kayıtla açılır (9 vuruş); sonra 18 deliğin adı, 10 vuruş ve 10.5 m aynı kutulara yazılıp yeniden ölçülür.
+const SOZLUK = Object.fromEntries(['tr', 'en'].map((d) => [d, JSON.parse(readFileSync(new URL(`../src/metinler/${d}.json`, import.meta.url), 'utf8'))]));
+const EN_KUCUK_YAZI = 11;
+function panelTasmalari({ yerler, uzak, enKucuk }) {
+  const $ = (q) => document.querySelector(q);
+  const yaziKutulari = (kok) => {
+    const l = [];
+    const w = document.createTreeWalker(kok, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim()) continue;
+      const r = document.createRange();
+      r.selectNodeContents(w.currentNode);
+      l.push({ yazi: w.currentNode.data, k: r.getBoundingClientRect(), satir: r.getClientRects().length, ust: w.currentNode.parentElement });
+    }
+    return l;
+  };
+  const sorun = new Set();
+  const icinde = (yazilar, kutu, pay, ne) => {
+    for (const { yazi, k } of yazilar)
+      if (k.left < kutu.left + pay - 0.5 || k.right > kutu.right - pay + 0.5 || k.top < kutu.top - 0.5 || k.bottom > kutu.bottom + 0.5) sorun.add(`${ne}: "${yazi}" ${Math.round(Math.max(k.right - kutu.right + pay, kutu.left + pay - k.left))} px taşıyor`);
+  };
+  const kunye = $('.oy-kunye');
+  const panel = (hal) => {
+    const kutu = kunye.getBoundingClientRect();
+    const yazilar = yaziKutulari(kunye);
+    icinde(yazilar, kutu, 8, `üst panel (${hal})`);
+    if (kutu.right > $('.oy-plan').getBoundingClientRect().left - 4) sorun.add(`üst panel küçük plana değiyor (${hal})`);
+    for (const { yazi, satir, ust } of yazilar) {
+      if (satir > 1) sorun.add(`üst panel (${hal}): "${yazi}" bölünüyor`);
+      if (parseFloat(getComputedStyle(ust).fontSize) < enKucuk) sorun.add(`üst panel: "${yazi}" ${enKucuk} pikselden küçük`);
+      if (getComputedStyle(ust).textOverflow === 'ellipsis') sorun.add(`üst panel: "${yazi}" kesilebilir`);
+    }
+  };
+  panel('oyundaki hâli');
+  for (const d of document.querySelectorAll('.oy-arac button, .oy-alt-satir button')) if (d.textContent.trim()) icinde(yaziKutulari(d), d.getBoundingClientRect(), 4, 'düğme');
+  const alt = $('.oy-alt').getBoundingClientRect();
+  for (const q of ['.oy-arac', '.oy-alt-satir']) {
+    const satir = [...$(q).children].map((e) => e.getBoundingClientRect());
+    if (satir.some((k) => k.left < alt.left - 0.5 || k.right > alt.right + 0.5)) sorun.add(`${q} ekrandan taşıyor`);
+    if (satir.some((k, i) => i > 0 && k.left < satir[i - 1].right - 0.5)) sorun.add(`${q} içindekiler üst üste`);
+    for (const e of $(q).children) if (e.scrollWidth > e.clientWidth + 1) sorun.add(`${q}: "${e.textContent}" kutusundan taşıyor`);
+  }
+  // En uzun hâller
+  const ilkBoy = kunye.offsetHeight;
+  $('[data-deneme="delik-no"]').textContent = $('[data-deneme="delik-no"]').textContent.replace(/\d+/, '18');
+  $('[data-deneme="sira"]').textContent = '18 / 18';
+  $('[data-deneme="vurus"]').textContent = '10';
+  const u = $('[data-deneme="uzaklik"]');
+  u.textContent = uzak;
+  for (const y of yerler) {
+    $('.oy-yer').firstChild.data = y;
+    panel(`10 vuruş, ${uzak}, ${y}`);
+  }
+  if (kunye.offsetHeight !== ilkBoy) sorun.add('üst panelin boyu yazı uzayınca değişiyor (oyunda zıplar)');
+  return [...sorun];
+}
+for (const boy of [[320, 568], [360, 640], [390, 844], [412, 915], [430, 932]])
+  for (const dil of ['tr', 'en'])
+    await dene(`Panel ${boy[0]} ${dil}`, { boy, kayit: { 'minigolf.dil': dil, 'minigolf.yarimTur': yarimTur(14, { vuruslar: TUR.map((n) => (n <= 14 ? 3 : n === 15 ? 9 : 0)) }) } }, async (p) => {
+      await p.tap(s('oyna'));
+      await hazir(p);
+      await p.waitForTimeout(500);
+      await cek(p, `panel-${boy[0]}-${dil}`);
+      const sorun = await p.evaluate(panelTasmalari, { yerler: TUR.map((n) => SOZLUK[dil][`maket.yer.${n}`]), uzak: SOZLUK[dil]['oyna.uzaklik'].replace('{0}', dil === 'tr' ? '10,5 m' : '10.5 m'), enKucuk: EN_KUCUK_YAZI });
+      await cek(p, `panel-${boy[0]}-${dil}-uzun`);
+      dogrula(sorun.length === 0, `Panel ${boy[0]} ${dil}: yazılar sığıyor${sorun.length ? ` · ${sorun.length} sorun\n      ${sorun.slice(0, 12).join('\n      ')}` : ''}`);
+    });
 
 await b.close();
 console.log(hatalar.length ? `\nHATA: ${hatalar.length}\n- ${[...new Set(hatalar)].join('\n- ')}` : '\nHepsi tamam.');

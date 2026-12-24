@@ -126,9 +126,20 @@
 .oy-tablo-cok-sik .oy-tablo-toplam td:first-child { display: table-cell; }
 .oy-sayilar { gap: 9px; }
 .oy-sayilar > span { white-space: nowrap; }
+/* Uzaklık yazısı panelden taşmasın (24 Aralık 2026): sığmayan parça alta iner, kesilmez. Denetim: araclar/hata-denetimi.mjs → "Panel". */
+.oy-sayilar { flex-wrap: wrap; row-gap: 0; }
 
 /* ---- MARKA KİTİ (1 Aralık 2026): göstergeler, delik sonu, tur sonu skor kartı. Yalnız görünüm. ---- */
 .oy-kunye { padding: 8px 13px 9px; box-shadow: inset 0 0 0 3px var(--lacivert), inset 0 0 0 4px rgba(243, 239, 232, 0.55), 0 2px 10px rgba(14, 28, 79, 0.18); }
+/* Dar telefonda (360) satır tek kalsın diye aralar biraz sıkı; daha darda (320) uzaklık hep kendi satırında (top yuvarlanırken panel boyu oynamaz). */
+@media (max-width: 379px) {
+  .oy-ust { gap: 5px; }
+  .oy-kunye { padding-left: 10px; padding-right: 10px; }
+  .oy-sayilar { column-gap: 5px; }
+}
+@media (max-width: 359px) {
+  .oy-sayilar > [data-deneme='uzaklik'] { flex-basis: 100%; }
+}
 .oy-ev { box-shadow: inset 0 0 0 3px var(--lacivert), inset 0 0 0 4px rgba(243, 239, 232, 0.55), 0 2px 10px rgba(14, 28, 79, 0.18); }
 .oy-vurus { display: inline-flex; align-items: center; gap: 4px; }
 .oy-vurus b { color: var(--krem); }
