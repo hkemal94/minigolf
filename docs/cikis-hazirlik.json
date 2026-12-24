@@ -133,11 +133,40 @@
     "not": "Play hesabı onaylı (DK Lite ile aynı); bu oyunun uygulaması henüz oluşturulmadı. Sıra: DK Lite → Cards Club → Minigolf (Kemal, 22 Aralık).",
     "tarih": "2026-12-22"
    },
+   "admob-test-modu": {
+    "durum": "yapilmadi",
+    "sira": "sonra",
+    "kanit": "docs/magaza/kapali-test.md",
+    "not": "Android paketi yok; önce Cards Club çıkar. AdMob'da bu oyunun kaydı açılmadı.",
+    "tarih": "2026-12-24"
+   },
+   "testci-listesi": {
+    "durum": "yapilmadi",
+    "sira": "sonra",
+    "kanit": "docs/magaza/kapali-test.md",
+    "not": "Android paketi yok; önce Cards Club çıkar. Play'de uygulama ve test kanalı yok.",
+    "tarih": "2026-12-24"
+   },
+   "testci-siparisi": {
+    "durum": "yapilmadi",
+    "sira": "sonra",
+    "kanit": "docs/magaza/kapali-test.md",
+    "not": "Ücretli; sipariş verilmedi. Kanal hazır olunca ödeme anında Kemal'e sorulur.",
+    "tarih": "2026-12-24"
+   },
+   "kemal-telefonu": {
+    "durum": "yapilmadi",
+    "sira": "sonra",
+    "kanit": "docs/magaza/kapali-test.md",
+    "not": "Android paketi yok. Paket çıkınca dahili uygulama paylaşımıyla Kemal'in telefonunda açılır.",
+    "tarih": "2026-12-24"
+   },
    "kapali-test": {
     "durum": "yapilmadi",
     "sira": "sonra",
-    "not": "Başlamadı; hazırlık belgesi de yok. Her yeni oyun için en az 12 testçi, 14 gün kesintisiz gerekir.",
-    "tarih": "2026-12-24"
+    "not": "Başlamadı; teste gitmeden dört hazırlık yazıldı, tam adımlar Android paketiyle yazılır. Her yeni oyun için en az 12 testçi, 14 gün kesintisiz gerekir.",
+    "tarih": "2026-12-24",
+    "kanit": "docs/magaza/kapali-test.md"
    },
    "acik-yayin": {
     "durum": "yapilmadi",

@@ -17,6 +17,11 @@
 artık kesilmez, alta iner. Türkçe yazı aynı. **Denetim:** `npm run denetim:hata` → "Panel" (320, 360, 390, 412, 430; iki dil; 18 deliğin adı, 10 vuruş,
 10.5 m; alt düğmeler). Görüntü: `docs/ekranlar/uzaklik-yazisi/`. **Denenmedi:** gerçek telefon.
 
+## Teste gitmeden dört hazırlık (24 Aralık 2026; öneri, `ajans/test-oncesi-dort-hazirlik`; yalnız belge, oyunda değişen yok)
+
+Kemal'in kuralı, her oyunda aynı: AdMob kaydı ve test modu, testçi listesi, Testers Community siparişi, paketin Kemal'in telefonunda açılması.
+Yayın listesine ve yeni `docs/magaza/kapali-test.md` dosyasına yazıldı. Bu oyunda dördü de yapılmadı.
+
 ## Yayın listesinde sıra kimde yazıyor (24 Aralık 2026; öneri, `ajans/yayin-listesi-24-aralik`; yalnız belge, oyunda değişen yok)
 
 ## Yayın listesi bugüne getirildi (24 Aralık 2026; öneri, `ajans/durum-24-aralik`)
