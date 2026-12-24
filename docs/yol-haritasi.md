@@ -8,6 +8,11 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Yayın listesi bugüne getirildi (24 Aralık 2026; öneri, `ajans/durum-24-aralik`)
+
+**Oyunda** değişen yok, yalnız `docs/cikis-hazirlik.json`: emeği geçenler kararı DK Lite'ta geldi (yalnız Kems Company, 23 Aralık), bu oyuna
+işlenmesi bekliyor; bölüm görüntüsü sayısı 47; bağlantılar eklendi.
+
 ## Hata avı (23 Aralık 2026; öneri, `ajans/hata-avi-23-12`)
 
 Yeni özellik yok; delik, par, yıldız, kilit aynı. **Düzelen (her biri önce eski sürümde görüldü):** (1) menüdeyken ya da ortam sesi kapalıyken

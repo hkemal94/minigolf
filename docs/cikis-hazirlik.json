@@ -1,6 +1,6 @@
 {
  "oyun": "Düzada Minigolf Club",
- "denetim": "2026-12-22",
+ "denetim": "2026-12-24",
  "yayin": {
   "maddeler": {
    "play-hesabi": {
@@ -28,8 +28,8 @@
    "oyun-ici": {
     "durum": "taslak",
     "kanit": "docs/yol-haritasi.md",
-    "not": "Menü, duraklat, efekt ve ortam sesi, titreşim, yazı boyu, renk körlüğü, TR ve EN, yerel kayıt var; müzik dosyası ve bulut kayıt yok, sesler telefonda denenmedi. Mağaza paketinde deneme girişi ve 'Deneme sürümü' yazıları yok.",
-    "tarih": "2026-12-14"
+    "not": "Menü, duraklat, efekt ve ortam sesi, titreşim, yazı boyu, renk körlüğü, TR ve EN, yerel kayıt var; delikte müzik yok (Kemal'in kararı). Eksik: bulut kaydı yok, sesler telefonda denenmedi, yalnız Stadyum turu bitmiş (Fener taslak).",
+    "tarih": "2026-12-24"
    },
    "reklam-oyunda": {
     "durum": "yapilmadi",
@@ -48,7 +48,8 @@
    "lisanslar": {
     "durum": "taslak",
     "kanit": "docs/lisanslar.md",
-    "not": "Oyunda Hakkında'da lisanslar var; emeği geçenler boş [Kemal]. DK Lite'ınkiyle aynı olacak (Kemal, 9 Aralık); orada da henüz yazılmadı."
+    "not": "Oyunda Hakkında'da lisanslar var; emeği geçenler satırı ekranda hâlâ boş yer tutucu. DK Lite'ta \"yalnız Kems Company\" kararı 23 Aralık'ta geldi (Kemal: ikisi aynı olsun); oyuna işlenmedi.",
+    "tarih": "2026-12-24"
    },
    "app-ads": {
     "durum": "yapildi",
@@ -111,15 +112,23 @@
    },
    "kapali-test": {
     "durum": "yapilmadi",
-    "not": "Kapalı test başlamadı; hazırlık belgesi de yok."
+    "not": "Başlamadı; hazırlık belgesi de yok. Her yeni oyun için en az 12 testçi, 14 gün kesintisiz gerekir.",
+    "tarih": "2026-12-24"
    },
    "acik-yayin": {
-    "durum": "yapilmadi"
+    "durum": "yapilmadi",
+    "not": "Kapalı testten sonra.",
+    "tarih": "2026-12-24"
    },
    "magaza-baglantisi": {
     "durum": "yapilmadi",
     "not": "Mağaza sayfası yok; app-ads doğrulaması sonra."
    }
+  },
+  "baglantilar": {
+   "oyun": "https://hkemal94.github.io/minigolf/",
+   "gizlilik": "https://hkemal94.github.io/minigolf/gizlilik.html",
+   "appAds": "https://kems.company/app-ads.txt"
   }
  },
  "gruplar": [
@@ -317,7 +326,7 @@
      "id": "lisanslarEmegiGecenler",
      "ad": "Lisanslar ve emeği geçenler",
      "durum": "yarim",
-     "not": "Oyun içinde Hakkında → Lisanslar ve emeği geçenler (docs/lisanslar.md'den: yazı tipi, yazılım, doku ve ses kaynakları, Kems Company modelleri, logo ve pullar). Emeği geçenlerin adları [Kemal] yer tutucu"
+     "not": "Oyun içinde Hakkında → Lisanslar ve emeği geçenler (docs/lisanslar.md'den: yazı tipi, yazılım, doku ve ses kaynakları, Kems Company modelleri, logo ve pullar). Emeği geçenler satırı yer tutucu; DK Lite'taki gibi \"yalnız Kems Company\" yazılacak"
     }
    ]
   },
@@ -341,7 +350,7 @@
      "id": "magazaGorselleri",
      "ad": "Mağaza görselleri",
      "durum": "yarim",
-     "not": "docs/ekranlar, docs/bolumler (37 deliğin görüntüsü) ve tanıtım ekranları var; mağaza boyutunda set ve 1024 × 500 öne çıkan görsel yok"
+     "not": "docs/ekranlar, docs/bolumler (47 deliğin görüntüsü) ve tanıtım ekranları var; mağaza boyutunda set ve 1024 × 500 öne çıkan görsel yok"
     },
     {
      "id": "aciklama",
