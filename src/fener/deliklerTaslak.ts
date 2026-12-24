@@ -1338,8 +1338,8 @@ function delik15(): TaslakDelik {
     delik,
     topYaricap: R,
     icerde: (x, y, z) => y > -0.3 && r(x, z) < B.camKose + 0.1,
-    pistte: (x, y, z) => y > -0.05 && r(x, z) < B.camKose,
-
+    // Kolun göbeği pist değil: üstüne sıçrayıp lambanın altında duran top dışarı sayılır (hata düzeltmesi, 24 Aralık 2026).
+    pistte: (x, y, z) => y > -0.05 && r(x, z) < B.camKose && !(r(x, z) < B.gobek && y > B.gobekYukseklik),
     hareketli,
   };
   const [bx, bz] = kutupta(B.baslangic[0], B.baslangic[1]);
