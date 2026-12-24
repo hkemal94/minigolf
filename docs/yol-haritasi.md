@@ -8,6 +8,8 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
+## Yayın listesinde sıra kimde yazıyor (24 Aralık 2026; öneri, `ajans/yayin-listesi-24-aralik`; yalnız belge, oyunda değişen yok)
+
 ## Yayın listesi bugüne getirildi (24 Aralık 2026; öneri, `ajans/durum-24-aralik`)
 
 **Oyunda** değişen yok, yalnız `docs/cikis-hazirlik.json`: emeği geçenler kararı DK Lite'ta geldi (yalnız Kems Company, 23 Aralık), bu oyuna

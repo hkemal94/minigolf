@@ -17,6 +17,7 @@
    },
    "reklam-hesabi": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "not": "AdMob'da bu oyunun uygulaması ve reklam birimleri açılmadı."
    },
    "reklam-odeme": {
@@ -27,26 +28,31 @@
    },
    "oyun-ici": {
     "durum": "taslak",
+    "sira": "Ajans",
     "kanit": "docs/yol-haritasi.md",
     "not": "Menü, duraklat, efekt ve ortam sesi, titreşim, yazı boyu, renk körlüğü, TR ve EN, yerel kayıt var; delikte müzik yok (Kemal'in kararı). Eksik: bulut kaydı yok, sesler telefonda denenmedi, yalnız Stadyum turu bitmiş (Fener taslak).",
     "tarih": "2026-12-24"
    },
    "reklam-oyunda": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "not": "Oyunda reklam kodu yok."
    },
    "reklam-onay-formu": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "not": "Avrupa onay formu kodu yok; gizlilik metni anlatıyor (#85)."
    },
    "hukuki-sayfalar": {
     "durum": "taslak",
+    "sira": "sonra",
     "kanit": "https://hkemal94.github.io/minigolf/gizlilik.html",
     "not": "Gizlilik ve KVKK ödüllü reklamla yazıldı (#85), koşullar da yayında; TASLAK, hukuki kontrol yok. Oyundaki gizlilik seçenekleri düğmesi eksik.",
     "tarih": "2026-12-14"
    },
    "lisanslar": {
     "durum": "taslak",
+    "sira": "Ajans",
     "kanit": "docs/lisanslar.md",
     "not": "Oyunda Hakkında'da lisanslar var; emeği geçenler satırı ekranda hâlâ boş yer tutucu. DK Lite'ta \"yalnız Kems Company\" kararı 23 Aralık'ta geldi (Kemal: ikisi aynı olsun); oyuna işlenmedi.",
     "tarih": "2026-12-24"
@@ -59,6 +65,7 @@
    },
    "magaza-metni": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "not": "Mağaza açıklaması yok (yol haritası, 10 Aralık)."
    },
    "ikon": {
@@ -69,59 +76,72 @@
    },
    "ekran-goruntuleri": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "kanit": "docs/ekranlar",
     "not": "Çok sayıda oyun ekranı var ama mağaza boyutunda set yok."
    },
    "one-cikan-gorsel": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "not": "1024 × 500 öne çıkan görsel yok."
    },
    "kategori-iletisim": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "not": "Kategori ve etiket seçilmedi; destek e-postası contact@kems.company hazır."
    },
    "ad-aramasi": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "not": "Depodaki belgelere göre Play'de aynı ad aranmadı."
    },
    "veri-guvenligi": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "not": "Veri güvenliği formu taslağı yok."
    },
    "yas-derecelendirmesi": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "not": "Yaş derecelendirmesi taslağı yok."
    },
    "icerik-beyanlari": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "not": "Uygulama içeriği beyanları taslağı yok."
    },
    "android-paketi": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "kanit": "docs/deneme-girisi.md",
     "not": "Telefon uygulaması paketi yok; yalnız mağaza için web derlemesi var."
    },
    "yukleme-anahtari": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "not": "Android paketi olmadığı için yükleme anahtarı ve sırlar yok."
    },
    "play-uygulama": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "not": "Play hesabı onaylı (DK Lite ile aynı); bu oyunun uygulaması henüz oluşturulmadı. Sıra: DK Lite → Cards Club → Minigolf (Kemal, 22 Aralık).",
     "tarih": "2026-12-22"
    },
    "kapali-test": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "not": "Başlamadı; hazırlık belgesi de yok. Her yeni oyun için en az 12 testçi, 14 gün kesintisiz gerekir.",
     "tarih": "2026-12-24"
    },
    "acik-yayin": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "not": "Kapalı testten sonra.",
     "tarih": "2026-12-24"
    },
    "magaza-baglantisi": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "not": "Mağaza sayfası yok; app-ads doğrulaması sonra."
    }
   },
