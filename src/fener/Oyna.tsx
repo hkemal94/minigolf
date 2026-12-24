@@ -21,6 +21,7 @@ import { yuvarlanma, yuvarlanmaDur, zeminSesi } from '../ses/yuvarlanma';
 import { dokuluMalzeme, dunyaYerlesimi, type DokuAdi, type Dokular } from '../oyun/dokular';
 import { renk } from '../sahne/renkler';
 import { DENEME as GD, yuvarlakNormal } from '../oyun/gorunumDenemesi';
+import type { YarimDelik } from './turKaydi';
 import { FENER_ISIK, TASLAK_DELIKLER, dunyaya, taslakDelik, type Gorunus, type Parca, type TaslakDelik } from './deliklerTaslak';
 import type { FenerDeligi } from './delikler';
 import { ARAZI_RENGI, CIM_GORUNUSLU, GOMULU, PIST_RENGI } from './renkler';
@@ -495,6 +496,7 @@ export type OyunBilgisi = {
   guc: number | null; // nişan alınırken 0–1, değilse null
   durum: 'oyun' | 'disari' | 'delikte';
   yildiz: number;
+  kayit: YarimDelik; // telefona yazılacak hâli (turKaydi.ts): top yoldaysa ya da dışarıdaysa son vuruşun yeri, bekleyen ceza sayılmış
 };
 
 type Durum = {
@@ -524,8 +526,9 @@ const yildizHesap = (par: number, vurus: number) => {
 // engel: burnun arazisi, duvarları, feneri, bitkileri ve pistleri (src/fener/FenerOnizleme.tsx); top bunların arkasında kalınca
 // aradaki yer topun çevresinde şeffaflaşır (src/oyun/seffaflik.ts, Stadyum'daki gibi). topaDon: "Topa dön" düğmesine her basışta artar.
 // tur: hangi turun sesleri çalar (src/ses/turSesleri.ts; verilmezse Fener).
+// acilis: yarıda kalan deliğin kaydı; kayıttaki yer pistte değilse top deliğin başına konur, vuruş yine sayılı kalır.
 // delik: Fener dışındaki taslak delik (Zeytinyağı fabrikası deneme deliği, src/zeytinyagi/; 14 Aralık 2026). Verilmezse Fener'in no. deliği.
-export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, delik, tur = 'fener' }: { no: number; kontrol: { current: OrbitControls | null }; bildir: (b: OyunBilgisi) => void; yeniden: number; engel?: { current: Group | null }; topaDon?: number; delik?: TaslakDelik; tur?: SesTuru }) {
+export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, delik, tur = 'fener', acilis }: { no: number; kontrol: { current: OrbitControls | null }; bildir: (b: OyunBilgisi) => void; yeniden: number; engel?: { current: Group | null }; topaDon?: number; delik?: TaslakDelik; tur?: SesTuru ; acilis?: YarimDelik | null }) {
   const { camera, gl, size } = useThree();
   const d = delik ?? taslakDelik(no)!;
   // Delik açılınca efekt dosyaları önden iner; kapanınca yuvarlanma sesi durur (9 Aralık 2026).
@@ -542,11 +545,12 @@ export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, de
         h.zaman = 0;
         h.kur(0);
       }
+      const yer = acilis && d.dunya.pistte(...acilis.top) ? acilis.top : d.baslangic;
       return {
       d,
-      top: yeniTop(...d.baslangic),
-      onceki: [...d.baslangic],
-      vurus: 0,
+      top: yeniTop(...yer),
+      onceki: [...yer],
+      vurus: acilis?.vurus ?? 0,
       birikim: 0,
       bekle: 0,
       nisan: { aktif: false, yonX: 0, yonZ: -1, guc: 0, basX: 0, basY: 0, kimlik: -1 },
@@ -603,14 +607,27 @@ export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, de
   const siluetHalkaRef = useRef<Mesh>(null);
   // Engelin arkasında kalan top (Stadyum'daki gibi; SEFFAFLIK): ışının zamanlayıcısı, sonucu, şeffaflığın gücü.
   const seffaf = useMemo(() => ({ bekle: 0, tarama: 0, arkada: false, guc: 0, yon: new Vector3(), sonTop: new Vector3(1e9, 0, 0), sonKam: new Vector3(1e9, 0, 0) }), []);
+  const kayit = (): YarimDelik => {
+    const t = durum.top;
+    return { vurus: durum.vurus + (durum.bekle > 0 ? 1 : 0), top: t.duruyor && !t.disarida ? [t.x, t.y, t.z] : [...durum.onceki] };
+  };
   const bilgi = (degisen: Partial<OyunBilgisi> = {}) =>
-    bildir({ no, vurus: durum.vurus, par: d.par, zorluk: d.zorluk, guc: durum.nisan.aktif ? durum.nisan.guc : null, durum: durum.bitti ? 'delikte' : 'oyun', yildiz: durum.bitti ? yildizHesap(d.par, durum.vurus) : 0, ...degisen });
+    bildir({ no, vurus: durum.vurus, par: d.par, zorluk: d.zorluk, guc: durum.nisan.aktif ? durum.nisan.guc : null, durum: durum.bitti ? 'delikte' : 'oyun', yildiz: durum.bitti ? yildizHesap(d.par, durum.vurus) : 0, kayit: kayit(), ...degisen });
 
   // Kamera deliğin başına (topun arkası); kontrol yakına izin verir.
   useLayoutEffect(() => {
     const k = kontrol.current;
+    let hedef = dunyaya(d, ...d.bakis);
     camera.position.set(...dunyaya(d, ...d.kamera));
-    const hedef = dunyaya(d, ...d.bakis);
+    // Kaldığı yerden açılan delikte kamera başta değil, topun yanında başlar.
+    const t = durum.top;
+    if (t.x !== d.baslangic[0] || t.z !== d.baslangic[2]) {
+      const fark = camera.position.clone().sub(new Vector3(...hedef));
+      const yeniHedef = d.kuleKamerasi ? kuleHedefi() : topDunya();
+      hedef = [yeniHedef.x, yeniHedef.y, yeniHedef.z];
+      if (d.kuleKamerasi) camera.position.copy(kuleKonumu());
+      else camera.position.copy(yeniHedef).add(fark);
+    }
     if (k) {
       k.minDistance = 0.6;
       k.target.set(...hedef);
@@ -670,6 +687,7 @@ export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, de
       durum.onceki = [t.x, t.y, t.z];
       vur(t, Math.cos((aci * Math.PI) / 180), Math.sin((aci * Math.PI) / 180), vurusHizi(guc));
       durum.vurus += 1;
+      bilgi();
     };
     // Deneme: zamanı hızlı ilerletir (yavaş tarayıcıda ekran görüntüsü için; fizik aynı adımlarla, kamera topla kayar).
     (window as unknown as Record<string, unknown>).__fenerIleri = (sn: number) => {
@@ -796,11 +814,14 @@ export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, de
     const f = 1 - (d.kuleKamerasi?.merkeze ?? 0);
     return new Vector3(...dunyaya(d, t.x * f, t.y - 0.6, t.z * f));
   };
-  const kuleKamerasi = (k: OrbitControls, dt: number) => {
+  const kuleKonumu = () => {
     const t = durum.top;
     const kk = d.kuleKamerasi!;
     const a = Math.atan2(t.z, t.x) + kk.onde;
-    const hedefKamera = new Vector3(...dunyaya(d, kk.uzaklik * Math.cos(a), t.y + kk.yukari, kk.uzaklik * Math.sin(a)));
+    return new Vector3(...dunyaya(d, kk.uzaklik * Math.cos(a), t.y + kk.yukari, kk.uzaklik * Math.sin(a)));
+  };
+  const kuleKamerasi = (k: OrbitControls, dt: number) => {
+    const hedefKamera = kuleKonumu();
     const oran = 1 - Math.exp(-3 * Math.min(dt, 0.1));
     camera.position.lerp(hedefKamera, oran);
     k.target.lerp(kuleHedefi(), oran);

@@ -1,6 +1,6 @@
 // HATA DENETİMİ (23 Aralık 2026): oyuncunun yaşadığı, düzeltilmiş hatalar geri gelmesin diye derlenmiş oyunu telefon boyunda tarayıcıda dener.
 // Bakılanlar: arka plandan dönünce ses; tur sonunda geri tuşu; nişan alırken duraklat; pist dışında kalmış eski kayıt, bozuk kayıt; Fener'in son
-// deliğinden sonra çıkıp dönmek; dil değişince başlık ve menü; internet yokken 3B parça; kısa ve dar ekranda, büyük yazıda kartlar (TR, EN);
+// deliğinden sonra çıkıp dönmek; Fener açılırken "yükleniyor" yazısı, 15'te göbeğe sıçrayan top, yenileyince vuruş ve ceza; dil değişince başlık ve menü; internet yokken 3B parça; kısa ve dar ekranda, büyük yazıda kartlar (TR, EN);
 // oyunun üst panelinde ve alt düğmelerinde yazının taşması (TR, EN; 320–430).
 // Gerçek telefonun yerine geçmez. Kenarı aşan top ayrı: scripts/kenar-denetimi.mjs (derlemede çalışır).
 //
@@ -149,6 +149,101 @@ await dene("Fener'in son deliği bitti, kart açıkken çıkıldı", { soru: '?b
   await p.waitForSelector(s('tur-sonu'), { timeout: 20000 }).catch(() => {});
   dogrula(await p.isVisible(s('tur-sonu')), 'tur sonu geliyor');
   dogrula((await oku(p, 'minigolf.turPullari')) === '["fener-1"]', 'turun pulu geliyor');
+});
+// Fener'in üç küçük kusuru (24 Aralık 2026). Kart kilitliyse (turlar.ts → KILIT.fenerKilidi) bu denemeler açılmaz, atlanır.
+const FENER_KAYIT = 'minigolf.fenerTaslakTur';
+const fenerKaydi = (sira, yarim) => ({ [FENER_KAYIT]: JSON.stringify({ sira, vuruslar: TUR.map((_, i) => (i < sira ? 3 : 0)), yildizlar: TUR.map((_, i) => (i < sira ? 2 : 0)), delikler: TUR, yarim }) });
+const fenerAc = async (p) => {
+  await p.waitForSelector(s('fener-en-iyi'));
+  if (!(await p.isVisible(s('fener-basla')))) return false;
+  await p.tap(s('fener-basla'));
+  return true;
+};
+const fenerHazir = async (p) => {
+  await p.waitForFunction(() => window.__fenerOyun);
+  await p.waitForSelector(s('fener-yukleniyor'), { state: 'detached' });
+  await p.waitForTimeout(300);
+};
+const fenerOyun = (p) => p.evaluate(() => window.__fenerOyun());
+for (const [dil, yazi] of [['tr', 'Fener burnu yükleniyor'], ['en', 'Loading Fener Point']])
+  await dene(`Fener açılırken yükleniyor yazısı (${dil})`, { soru: '?bot=1&ekran=turlar', kayit: { 'minigolf.dil': dil } }, async (p) => {
+    // Yavaş internet: fenerin modeli bekletilir, gerisi iner.
+    let birak;
+    const bekle = new Promise((r) => (birak = r));
+    await p.route('**/deniz-feneri*.glb', async (r) => (await bekle, r.continue()));
+    if (!(await fenerAc(p))) return;
+    await p.waitForSelector(s('fener-delik'));
+    await p.waitForTimeout(2500);
+    await cek(p, `fener-yukleniyor-${dil}`);
+    dogrula((await p.innerText('body')).includes(yazi), `sahne gelmeden "${yazi}" yazıyor`);
+    const renkler = await p.evaluate(() => {
+      const e = document.querySelector('[data-deneme="fener-yukleniyor"]');
+      return e && [getComputedStyle(e).color, getComputedStyle(e).backgroundColor];
+    });
+    dogrula(renkler?.[0] === 'rgb(14, 28, 79)' && renkler[1] !== renkler[0], 'yazı okunuyor (lacivert, krem üstünde)');
+    birak();
+    await p.waitForFunction((y) => !document.body.innerText.includes(y), yazi, { timeout: 30000 });
+    await p.waitForTimeout(500);
+    await cek(p, `fener-yuklendi-${dil}`);
+    dogrula(await p.isVisible(s('fener-delik')), 'sahne gelince yazı kalkıyor');
+  });
+await dene('Fener 15: kolun göbeğine sıçrayan top', { soru: '?bot=1&ekran=turlar', kayit: fenerKaydi(14, { vurus: 1, top: [-0.204, 0.021335, 0.659] }) }, async (p) => {
+  if (!(await fenerAc(p))) return;
+  await fenerHazir(p);
+  const once = await fenerOyun(p);
+  // Deliğin ağzına sert vuruş: top zıplar, lambanın altındaki göbeğin üstünde durur (deneme kancasıyla, kolun saati 6. saniyede).
+  await p.evaluate(() => (window.__fenerSaat(6), window.__fenerVur(91, 0.85), window.__fenerIleri(25)));
+  await cek(p, 'fener-15-gobek');
+  await p.waitForFunction((v) => window.__fenerOyun().vurus === v + 2 && window.__fenerOyun().duruyor, once.vurus, { timeout: 15000 }).catch(() => {});
+  const son = await fenerOyun(p);
+  await cek(p, 'fener-15-gobek-sonra');
+  dogrula(once.yer[1] < 0.05 && Math.hypot(son.yer[0] - once.yer[0], son.yer[2] - once.yer[2]) < 0.001, 'top göbekte kalmıyor, son vuruşun yerine dönüyor');
+  dogrula(son.vurus === once.vurus + 2, 'dışarı sayılıyor (vuruş ve +1)');
+});
+const fenerYenile = async (p) => (await p.reload(), await fenerAc(p), await fenerHazir(p), fenerOyun(p));
+await dene('Fener: sayfa yenilenince ceza silinmiyor', { soru: '?bot=1&ekran=turlar', kayit: fenerKaydi(5) }, async (p) => {
+  if (!(await fenerAc(p))) return;
+  await fenerHazir(p);
+  await p.evaluate(() => window.__fenerVur(180, 1)); // 6: denize doğru
+  await p.waitForFunction(() => /penalty|ceza/.test(document.querySelector('.fo-ust').textContent), null, { timeout: 30000 });
+  await cek(p, 'fener-ceza');
+  const bekleyen = await fenerYenile(p);
+  await cek(p, 'fener-ceza-yenilenince');
+  dogrula(bekleyen.vurus === 2, `ceza yazısı ekrandayken yenileyince 2 vuruş (${bekleyen.vurus})`);
+  await p.evaluate(() => window.__fenerVur(-90, 0.4));
+  await p.evaluate(() => window.__fenerIleri(20)); // yavaş tarayıcıda beklememek için
+  await p.waitForTimeout(500);
+  const once = await fenerOyun(p);
+  const sonra = await fenerYenile(p);
+  dogrula(sonra.vurus === once.vurus && Math.hypot(...sonra.yer.map((n, i) => n - once.yer[i])) < 0.001, `top durunca yenileyince aynı vuruş, aynı yer (${once.vurus} → ${sonra.vurus})`);
+  await p.tap(s('ana-ekran'));
+  await p.tap('[data-sekme="turlar"]');
+  await fenerAc(p);
+  await fenerHazir(p);
+  dogrula((await fenerOyun(p)).vurus === once.vurus, 'ana ekrana çıkıp dönünce de aynı');
+  await p.tap(s('yeniden'));
+  await p.waitForTimeout(400);
+  dogrula((await fenerOyun(p)).vurus === 0, '"Yeniden" deliği baştan açıyor');
+});
+await dene('Fener: ilk delikte yenileme', { soru: '?bot=1&ekran=turlar' }, async (p) => {
+  if (!(await fenerAc(p))) return;
+  await fenerHazir(p);
+  await p.evaluate(() => window.__fenerVur(-90, 0.3));
+  await p.waitForTimeout(300);
+  const son = await fenerYenile(p); // top yoldayken
+  dogrula(son.vurus === 1 && son.duruyor, 'yoldaki vuruş sayılı, top vuruşun yerinde');
+});
+await dene('Fener: eski ve bozuk yarım delik kaydı', { soru: '?bot=1&ekran=turlar', kayit: fenerKaydi(6, { vurus: 2, top: [500, 0, 500] }) }, async (p) => {
+  if (!(await fenerAc(p))) return;
+  await fenerHazir(p);
+  const d = await fenerOyun(p);
+  dogrula(d.vurus === 2 && Math.hypot(d.yer[0], d.yer[2]) < 100, 'pist dışındaki yer yerine deliğin başı, vuruş sayılı');
+  await p.evaluate((a) => {
+    const k = JSON.parse(localStorage.getItem(a));
+    k.yarim = 'x';
+    localStorage.setItem(a, JSON.stringify(k));
+  }, FENER_KAYIT);
+  dogrula((await fenerYenile(p)).vurus === 0, 'bozuk ya da eski kayıtta delik baştan açılıyor');
 });
 await dene('Dil değişince', { soru: '?bot=1&ekran=ayarlar' }, async (p) => {
   await p.tap('[data-dil="en"]');

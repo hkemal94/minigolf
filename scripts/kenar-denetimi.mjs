@@ -1,7 +1,7 @@
 // KENAR DENETİMİ (23 Aralık 2026; derlemenin başında çalışır). Delik ağzına hızlı çarpan top zıplayıp kiremit kenarı aşabilir. Eskiden kenarın
 // hemen dışında durunca dışarı sayılmıyor, oyuncu kenarın arkasında kalıyordu (src/oyun/dunya.ts → kenarDisiDuramaz).
 // Bakılanlar: (1) eskiden dışarıda kalan kayıtlı vuruşlar (aşağıda) dışarı sayılıyor; bir vuruş artık başka yere gidiyorsa ve içeride duruyorsa
-// sorun değil, dışarıda duruyorsa hata; (2) 18 deliğin başlangıcı ve delikten uzak vuruşlarda duran top pistte sayılıyor (haksız dışarı yok).
+// sorun değil, dışarıda duruyorsa hata; Fener 15'te kolun göbeğinin üstünde duran top da dışarı sayılır (24 Aralık 2026); (2) 18 deliğin başlangıcı ve delikten uzak vuruşlarda duran top pistte sayılıyor (haksız dışarı yok).
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -71,6 +71,26 @@ for (const no of F.OYNANABILIR) {
       hatalar.push(`delik ${no}: kenarın içinde duran top dışarı sayıldı (${t.x.toFixed(2)}, ${t.z.toFixed(2)})`);
     }
   }
+}
+// Fener 15: delik ağzından sıçrayıp lambanın altındaki göbeğe çıkan kayıtlı vuruşlar [kolun saati, topun yeri, açı (derece), güç].
+const FENER_15 = [
+  [6, [-0.204, 0.021335, 0.659], 91, 0.85],
+  [5, [-0.218, 0.021335, 0.73], 90, 0.86],
+  [1, [-0.19, 0.021335, 1.063], 101, 0.84],
+];
+{
+  const { dunya, baslangic } = F.TASLAK_DELIKLER.find((d) => d.no === 15);
+  let gobekte = 0;
+  for (const [saat, yer, aci, guc] of FENER_15) {
+    dunya.hareketli.zaman = saat;
+    dunya.hareketli.kur(saat);
+    const t = F.yeniTop(...yer);
+    F.vur(t, Math.cos((aci * Math.PI) / 180), Math.sin((aci * Math.PI) / 180), F.vurusHizi(guc));
+    F.durana(t, dunya, 40);
+    if (t.y > baslangic[1] + 0.05) gobekte++;
+    if (t.duruyor && !t.disarida && t.y > baslangic[1] + 0.05) hatalar.push(`Fener 15: top kolun göbeğinin üstünde duruyor (${t.x.toFixed(2)}, ${t.z.toFixed(2)}), dışarı sayılmadı`);
+  }
+  if (gobekte === 0) hatalar.push('Fener 15: kayıtlı vuruşların hiçbiri artık göbeğe çıkmıyor, örnekleri yenile');
 }
 if (hatalar.length) {
   console.error('kenar-denetimi:\n  ' + hatalar.join('\n  '));

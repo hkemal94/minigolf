@@ -10,6 +10,15 @@
 
 **Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Bu oyunun Android paketi henüz yok; deneme iş akışı paket işi başlarken ilk adım olarak kurulur.
 
+## Fener'in üç küçük kusuru (24 Aralık 2026; öneri, `ajans/fener-kucukler`)
+
+Her biri önce eski sürümde görüldü. **Oyunda:** (1) Fener açılırken sahne gelene kadar boş gök ve deniz görünüyordu, artık "Fener burnu yükleniyor"
+yazar ve görünmeyen topa vurulamaz; (2) 15'te delik ağzından sıçrayıp lambanın altındaki göbeğin üstünde duran top orada kalıyordu, artık dışarı
+sayılır (var olan kural: +1, son vuruşun yerine); (3) sayfa yenilenince ya da ana ekrana çıkıp dönünce delik sıfır vuruşla açılıyor, ceza siliniyordu;
+artık Stadyum'daki gibi aynı vuruşla aynı yerden sürer. "Yeniden" iki turda da eskisi gibi deliği sıfırdan açar. Saha, delik yeri, par, kilit aynı.
+**Denetim:** `npm run denetim:hata` → "Fener…", `npm run denetim:kenar` (15). Görüntü: `docs/ekranlar/fener-kucukler/`. **Denenmedi:** gerçek telefon.
+**Açık soru:** 15'te sert vuruş kısa yolu kapatan kenarın üstünden atlayıp top pistin başlangıç yanında durabiliyor; oyun sürüyor, dokunulmadı.
+
 ## Üst paneldeki uzaklık yazısı taşmıyor (24 Aralık 2026; öneri, `ajans/uzaklik-yazisi`)
 
 **Oyunda:** vuruş, par ve deliğe uzaklık satırı panelin dışına taşıyordu: İngilizcede 320, 360 ve 390 enli telefonda, Türkçede 320'de ve 360'ta

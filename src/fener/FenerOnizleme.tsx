@@ -43,6 +43,7 @@ import { kiyiSuyuMalzemesi, sigGeometrisi, suyuIlerlet } from './kiyiSuyu';
 import { hareketAzMi } from '../oyun/gorunum';
 import { FENER_DELIKLERI, TOPLAM_PAR, type FenerDeligi } from './delikler';
 import { OynaSahne, TaslakPistler, type OyunBilgisi } from './Oyna';
+import type { YarimDelik } from './turKaydi';
 import { DELIK_15, TASLAK_DELIKLER, dunyaya, taslakDelik, yerele } from './deliklerTaslak';
 import { ARAZI_RENGI as FENER_ARAZI, MODEL_RENGI } from './renkler';
 import { GunGogu, GunIsigi, agacBicimi, birlestir } from '../sahne/GunIsigi';
@@ -968,10 +969,21 @@ export const ZORLUK: Record<FenerDeligi['zorluk'], MetinAnahtari> = {
   enZor: 'fener.onizleme.enZor',
 };
 
+// Dokular ve modeller inince çizilir; sahnenin ilk karesinde haber verir (Fener turunun "yükleniyor" yazısı kalkar).
+function Yuklendi({ bildir }: { bildir: () => void }) {
+  const oldu = useRef(false);
+  useFrame(() => {
+    if (oldu.current) return;
+    oldu.current = true;
+    bildir();
+  });
+  return null;
+}
+
 // Burnun 3B sahnesi: önizleme ve Fener turu (ana ekrandan, src/fener/FenerTuru.tsx) aynı sahneyi kullanır.
 // oyna: oynanan taslak delik (null: önizleme, işaretler görünür).
 // topaDon: "Topa dön" düğmesine her basışta artar (Fener turu; 9 Aralık 2026).
-export function FenerSahnesi({ gorunus, sayac, oyna, yeniden, bildir, kontrolRef, topaDon = 0 }: { gorunus: Gorunus; sayac: number; oyna: number | null; yeniden: number; bildir: (b: OyunBilgisi) => void; kontrolRef: { current: OrbitControls | null }; topaDon?: number }) {
+export function FenerSahnesi({ gorunus, sayac, oyna, yeniden, bildir, kontrolRef, topaDon = 0, acilis, yuklendi }: { gorunus: Gorunus; sayac: number; oyna: number | null; yeniden: number; bildir: (b: OyunBilgisi) => void; kontrolRef: { current: OrbitControls | null }; topaDon?: number ; acilis?: YarimDelik | null; yuklendi?: () => void }) {
   const [uzak, setUzak] = useState(true);
   // Topun önünde kalınca şeffaflaşabilen her şey (arazi, yollar, bitki ve kaya, duvarlar, fener, pistler; src/fener/Oyna.tsx).
   const engelRef = useRef<Group>(null);
@@ -994,13 +1006,14 @@ export function FenerSahnesi({ gorunus, sayac, oyna, yeniden, bildir, kontrolRef
           <Pistler />
           </group>
           <Siglik />
+          {yuklendi && <Yuklendi bildir={yuklendi} />}
         </DokuluSahne>
       </Suspense>
       <Deniz />
       {oyna === null && !ISARETSIZ && <Isaretler uzakGrup={uzak} />}
       <Kontrol gorunus={gorunus} sayac={sayac} kontrolRef={kontrolRef} uzaklikBildir={setUzak} />
       {OLCUM && <Olcum />}
-      {oyna !== null && <OynaSahne key={`${oyna}-${yeniden}`} no={oyna} kontrol={kontrolRef} bildir={bildir} yeniden={yeniden} engel={engelRef} topaDon={topaDon} />}
+      {oyna !== null && <OynaSahne key={`${oyna}-${yeniden}`} no={oyna} kontrol={kontrolRef} bildir={bildir} yeniden={yeniden} engel={engelRef} topaDon={topaDon} acilis={acilis} />}
     </Canvas>
   );
 }

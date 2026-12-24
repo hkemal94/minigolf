@@ -1,6 +1,7 @@
 /* ?fenerOnizleme=1 · Fener turu arazi önizlemesi (öneri). Renkler marka jetonlarından (src/marka/tema.ts). */
 .fo-sayfa { position: fixed; inset: 0; background: var(--krem); overflow: hidden; touch-action: none; }
 .fo-sayfa canvas { display: block; }
+.fo-yukleniyor { pointer-events: auto; color: var(--lacivert); } /* sahne gelmeden görünmeyen topa vurulmasın */
 .fo-ust-kutu {
   position: absolute; top: 10px; left: 10px; right: 10px; bottom: 100px; display: flex; flex-direction: column; gap: 8px;
   align-items: flex-start; pointer-events: none;

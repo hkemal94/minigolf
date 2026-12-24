@@ -19,7 +19,7 @@ import './fener.css';
 
 // FENER TURU (Kemal, 8 Aralık 2026: "Stadyum Turu ve Fener Turu aynı ekrandan seçilsin"). Ana ekran → Turlar → Deniz Feneri ve
 // Fener Burnu → Başla. 18 delik sırayla oynanır; sahne ve oynanış ?fenerOnizleme=1'inki (Oyna.tsx), fizik ve vuruş Stadyum'unki.
-// Par, ölçü, zorluk DENEME (src/fener/deliklerTaslak.ts). Kaldığı delik telefonda hatırlanır (turKaydi.ts).
+// Par, ölçü, zorluk DENEME (src/fener/deliklerTaslak.ts). Kaldığı delik, o deliğin vuruşu ve topun yeri telefonda hatırlanır (turKaydi.ts).
 // 9 Aralık 2026 (Kemal): Fener de tam tur. Tur bitince Stadyum'daki gibi turun bitişi ve en iyi yıldızı (src/oyun/turlar.ts) ve
 // turun sıradaki pulu (src/pul/kazanma.ts; seri "fener") kaydedilir. Geri tuşu ve ana ekran düğmesi ana ekrana döner; ceza yok.
 
@@ -43,26 +43,40 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
   const [topaDon, setTopaDon] = useState(0);
   const [bilgi, setBilgi] = useState<OyunBilgisi | null>(null);
   const [delikSonu, setDelikSonu] = useState(false);
+  // Burnun sahnesi (dokular, fener modeli) gelene kadar "yükleniyor" yazar (24 Aralık 2026; eskiden boş gök ve deniz görünüyordu).
+  const [yuklendi, setYuklendi] = useState(false);
   const kontrolRef = useRef<OrbitControls | null>(null);
   const turSonu = sira >= FENER_HAZIR.length;
   const no = turSonu ? null : FENER_HAZIR[sira];
   const d = no === null ? null : taslakDelik(no)!;
+  // Yarıda kalan delik yalnız turun açılışında kaldığı yerden sürer.
+  const acilis = devam?.yarim && sira === devam.sira && yeniden === 0 ? devam.yarim : null;
 
   // Geri tuşu: delik ya da tur sonu → ana ekran (kaldığı delik kayıtlı).
   useGeriTusu(anaEkran);
   // Ortam sesi (8 Aralık 2026; src/ses/ortam.ts): Fener karışımı bütün tur boyunca (her delikte) çalar, ana ekranda susar.
   useOrtamSesi('fener');
 
+  // Sahneden gelen haber. Vuruş, ceza ya da topun yeri değişince o anda telefona yazılır (sayfa hemen yenilense de kaybolmasın);
+  // top deliğe girdiyse kayıt sıradaki delikten sürer. Nişan alırken yazılmaz.
+  const sonYazilan = useRef('');
+  const sahneBildir = (b: OyunBilgisi) => {
+    setBilgi(b);
+    if (b.no !== no) return;
+    const yeni = JSON.stringify([b.no, b.durum === 'delikte', b.kayit]);
+    if (yeni === sonYazilan.current) return;
+    sonYazilan.current = yeni;
+    if (b.durum === 'delikte') fenerKaydiYaz({ sira: sira + 1, vuruslar: vuruslar.map((x, i) => (i === sira ? b.vurus : x)), yildizlar: yildiz.map((x, i) => (i === sira ? b.yildiz : x)) });
+    else fenerKaydiYaz({ sira, vuruslar, yildizlar: yildiz, yarim: b.kayit });
+  };
+
   // Top deliğe girince kısa bir an sonra delik sonu kartı (top delikte görünsün).
   useEffect(() => {
     if (bilgi?.durum !== 'delikte' || delikSonu || turSonu || bilgi.no !== no) return;
     const z = window.setTimeout(() => {
-      const v = vuruslar.map((x, i) => (i === sira ? bilgi.vurus : x));
-      const y = yildiz.map((x, i) => (i === sira ? bilgi.yildiz : x));
-      setVuruslar(v);
-      setYildiz(y);
+      setVuruslar(vuruslar.map((x, i) => (i === sira ? bilgi.vurus : x)));
+      setYildiz(yildiz.map((x, i) => (i === sira ? bilgi.yildiz : x)));
       setDelikSonu(true);
-      fenerKaydiYaz({ sira: sira + 1, vuruslar: v, yildizlar: y });
     }, 900);
     return () => window.clearTimeout(z);
   }, [bilgi, delikSonu, turSonu, no, sira, vuruslar, yildiz]);
@@ -108,7 +122,12 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
 
   return (
     <div className="fo-sayfa" data-deneme="fener-turu">
-      <FenerSahnesi gorunus="fener" sayac={0} oyna={no} yeniden={yeniden} bildir={setBilgi} kontrolRef={kontrolRef} topaDon={topaDon} />
+      <FenerSahnesi gorunus="fener" sayac={0} oyna={no} yeniden={yeniden} bildir={sahneBildir} kontrolRef={kontrolRef} topaDon={topaDon} acilis={acilis} yuklendi={() => setYuklendi(true)} />
+      {!yuklendi && (
+        <div className="oy-yukleniyor fo-yukleniyor" data-deneme="fener-yukleniyor">
+          {m('fener.tur.yukleniyor')}
+        </div>
+      )}
       {d && no !== null && (
         <div className="fo-ust-kutu">
           <header className="fo-ust">
