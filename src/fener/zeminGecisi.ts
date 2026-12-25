@@ -1,7 +1,7 @@
 import { BufferGeometry, Color, Float32BufferAttribute, MeshStandardMaterial, Uint32BufferAttribute, Vector2, Vector3 } from 'three';
 import { GORUNUS } from '../oyun/ayarlar';
 import type { Dokular } from '../oyun/dokular';
-import { DENEME as ARAZI, DUZLUKLER, kiyiSekisiAlani, kiyidanUzaklik, puruz, yukseklik, type Yuzey } from './arazi';
+import { DENEME as ARAZI, DUZLUKLER, kiyiSekisiAlani, kiyidanUzaklik, puruz, yarKenariX, yukseklik, type Yuzey } from './arazi';
 import { TASLAK_DELIKLER, dunyaya } from './deliklerTaslak';
 
 // FENER · GEÇİŞLİ ZEMİN VE YUMUŞAK RAKIM (9 Aralık 2026). İlk önce ?zemin=gecis adresiyle denendi (#67); Kemal 9 Aralık'ta onayladı
@@ -158,22 +158,66 @@ function cizgiler(bas: number, son: number, araliklar: [number, number][]): numb
 }
 
 // Arazinin çizilen ızgarası (bir kez hesaplanır): çizgiler ve köşelerin yüksekliği.
-let izgaraHazir: { xs: number[]; zs: number[]; h: Float32Array } | null = null;
-function araziIzgarasi() {
+// Yar (6): deniz yanı dik iner. Kareler yarı çaprazlama kesince kenar testere dişi gibi basamaklanıyordu; şimdi her satırda bir köşe tam
+// yarın kenarına oturur, denize doğru sonraki ikisi yarın yüzüne ve dibine kayar, karelerin köşegeni de kenar boyunca gider (25 Aralık
+// 2026). Köşe sayısı aynı. xs, zs: ızgaranın düz çizgileri; kx: köşelerin gerçek x'i. Yalnız çizim; aşağıdaki sayılar DENEME.
+// Yüz: kenardan uzaklık (m) ve yüksekliğin kaçta kaçında; dip: kenardan uzaklık (m). Satırdan satıra değişir, köşeli kaya yüzü olur.
+const YAR = { yuz: [0.5, 0.95], yuzBoy: [0.82, 0.92], dip: [1.1, 1.7], enAz: 0.08 } as const;
+type Izgara = { xs: number[]; zs: number[]; kx: Float64Array; h: Float32Array; yarli: Uint8Array };
+let izgaraHazir: Izgara | null = null;
+function araziIzgarasi(): Izgara {
   if (izgaraHazir) return izgaraHazir;
   const D = ARAZI;
   const alanlar = kiyiSekisiAlani();
   const xs = cizgiler(D.xMin, D.xMax, alanlar.map((k) => [k[0], k[1]]));
   const zs = cizgiler(D.zMin, D.zMax, alanlar.map((k) => [k[2], k[3]]));
-  const h = new Float32Array(xs.length * zs.length);
-  xs.forEach((x, i) => zs.forEach((z, j) => (h[i * zs.length + j] = gorunenYukseklik(x, z))));
-  return (izgaraHazir = { xs, zs, h });
+  const s = zs.length;
+  const kx = new Float64Array(xs.length * s);
+  xs.forEach((x, i) => kx.fill(x, i * s, (i + 1) * s));
+  const yarli = new Uint8Array(s);
+  const arada = (a: readonly [number, number], x: number, z: number) => a[0] + (a[1] - a[0]) * (0.5 + 0.5 * puruz(x, z, 1.2));
+  const ust: number[] = []; // her satırda kenara oturan çizgi
+  let onceki = -1;
+  zs.forEach((z, j) => {
+    const kenar = yarKenariX(z);
+    if (kenar === null) return;
+    yarli[j] = 1;
+    let i = 2;
+    while (xs[i + 1] - kenar < kenar - xs[i]) i++;
+    // Komşu satırda en çok bir çizgi kayar: kenar köşegenle kesintisiz sürer.
+    if (onceki >= 0) i = Math.max(onceki - 1, Math.min(onceki + 1, i));
+    ust[j] = onceki = i;
+    kx[i * s + j] = kenar + 0.001; // kenarın kara yanı: sekinin üstü
+    kx[(i - 1) * s + j] = kenar - arada(YAR.yuz, z, 3);
+    kx[(i - 2) * s + j] = kenar - arada(YAR.dip, z, 7);
+    // Öbür çizgiler sırada kalsın.
+    for (let k = i - 3; k >= 0; k--) kx[k * s + j] = Math.min(kx[k * s + j], kx[(k + 1) * s + j] - YAR.enAz);
+    for (let k = i + 1; k < xs.length; k++) kx[k * s + j] = Math.max(kx[k * s + j], kx[(k - 1) * s + j] + YAR.enAz);
+  });
+  const h = new Float32Array(xs.length * s);
+  xs.forEach((_, i) => zs.forEach((z, j) => (h[i * s + j] = gorunenYukseklik(kx[i * s + j], z))));
+  ust.forEach((i, j) => {
+    const [y, dip] = [h[i * s + j], h[(i - 2) * s + j]];
+    h[(i - 1) * s + j] = dip + (y - dip) * arada(YAR.yuzBoy, zs[j], 11);
+  });
+  return (izgaraHazir = { xs, zs, kx, h, yarli });
+}
+
+// Karenin köşegeni (0,0)-(1,1) mi: sırayla değişir (düz ızgara görünmesin); yar satırlarında yükseklik farkı az olan köşegen.
+function duzKosegen({ zs, h, yarli }: Izgara, i: number, j: number): boolean {
+  const s = zs.length;
+  if (yarli[j] && yarli[j + 1]) {
+    const fark = Math.abs(h[i * s + j] - h[(i + 1) * s + j + 1]) - Math.abs(h[i * s + j + 1] - h[(i + 1) * s + j]);
+    if (Math.abs(fark) > 0.3) return fark < 0;
+  }
+  return (i + j) % 2 === 0;
 }
 
 // Çizilen üçgenlerin bu noktadaki yüksekliği (m). gorunenYukseklik köşelerin arasında bundan ayrılır: kıyıda su onu okuyunca arazinin
 // bittiği yerle suyun başladığı yer tutmuyor, arada geniş beyaz köpük lekeleri kalıyordu (25 Aralık 2026; kiyiSuyu.ts bunu okur).
 export function cizilenYukseklik(x: number, z: number): number {
-  const { xs, zs, h } = araziIzgarasi();
+  const izgara = araziIzgarasi();
+  const { xs, zs, kx, h } = izgara;
   const hucre = (c: number[], v: number) => {
     let [a, b] = [0, c.length - 1];
     while (b - a > 1) {
@@ -183,15 +227,23 @@ export function cizilenYukseklik(x: number, z: number): number {
     }
     return a;
   };
-  const i = hucre(xs, x);
-  const j = hucre(zs, z);
-  const u = Math.min(1, Math.max(0, (x - xs[i]) / (xs[i + 1] - xs[i])));
-  const v = Math.min(1, Math.max(0, (z - zs[j]) / (zs[j + 1] - zs[j])));
   const s = zs.length;
-  const [a, b, c, d] = [h[i * s + j], h[i * s + j + 1], h[(i + 1) * s + j + 1], h[(i + 1) * s + j]]; // (0,0) (0,1) (1,1) (1,0)
-  // Köşegen aşağıdaki geometridekiyle aynı.
-  if ((i + j) % 2 === 0) return v > u ? a + (b - a) * v + (c - b) * u : a + (d - a) * u + (c - d) * v;
-  return u + v <= 1 ? a + (d - a) * u + (b - a) * v : c + (b - c) * (1 - u) + (d - c) * (1 - v);
+  const j = hucre(zs, z);
+  const v = Math.min(1, Math.max(0, (z - zs[j]) / (zs[j + 1] - zs[j])));
+  const cizgi = (i: number) => kx[i * s + j] * (1 - v) + kx[i * s + j + 1] * v; // i. çizginin bu z'deki x'i
+  let i = hucre(xs, x);
+  while (i > 0 && x < cizgi(i)) i--;
+  while (i < xs.length - 2 && x >= cizgi(i + 1)) i++;
+  const sol = cizgi(i);
+  const u = Math.min(1, Math.max(0, (x - sol) / (cizgi(i + 1) - sol))) * (cizgi(i + 1) - sol) + sol; // ızgaranın dışı kenarda kalır
+  const n = [i * s + j, i * s + j + 1, (i + 1) * s + j + 1, (i + 1) * s + j]; // (0,0) (0,1) (1,1) (1,0)
+  const [a, b, c, d] = n.map((k) => h[k]);
+  // Üçgenler geometridekiyle aynı. Üçgenin düzleminde: v satırında köşegenin x'i ve yüksekliği, sonra o yanda doğrusal.
+  const [e0, e1, kX, kY] = duzKosegen(izgara, i, j)
+    ? [a + (b - a) * v, d + (c - d) * v, kx[n[0]] * (1 - v) + kx[n[2]] * v, a + (c - a) * v]
+    : [a + (b - a) * v, d + (c - d) * v, kx[n[3]] * (1 - v) + kx[n[1]] * v, d + (b - d) * v];
+  if (u <= kX) return kX - sol < 1e-9 ? kY : e0 + ((kY - e0) * (u - sol)) / (kX - sol);
+  return kY + ((e1 - kY) * (u - kX)) / (cizgi(i + 1) - kX);
 }
 
 // Üç parça: arazi (sudan yukarısı), kiyi (suya değen ve sığdaki kareler; aynı boya, sudan önce çizilir), dip.
@@ -199,11 +251,12 @@ export function cizilenYukseklik(x: number, z: number): number {
 // görünmez. dip: yalnız konum; tek renk çizilir (FenerOnizleme.tsx → Arazi).
 export const DIP_Y = -0.7;
 export function gecisliAraziGeometrisi(): { arazi: BufferGeometry; kiyi: BufferGeometry; dip: BufferGeometry } {
-  const { xs, zs, h } = araziIzgarasi();
+  const izgara = araziIzgarasi();
+  const { xs, zs, kx, h } = izgara;
   const nx = xs.length - 1;
   const nz = zs.length - 1;
   const H = (i: number, j: number) => h[Math.min(nx, Math.max(0, i)) * (nz + 1) + Math.min(nz, Math.max(0, j))];
-  const X = (i: number) => xs[Math.min(nx, Math.max(0, i))];
+  const X = (i: number, j: number) => kx[Math.min(nx, Math.max(0, i)) * (nz + 1) + j];
   const Zc = (j: number) => zs[Math.min(nz, Math.max(0, j))];
   const konum: number[] = [];
   const uv: number[] = [];
@@ -212,10 +265,10 @@ export function gecisliAraziGeometrisi(): { arazi: BufferGeometry; kiyi: BufferG
   const dokuBoyu = GORUNUS.dokuBoyu.kuruot;
   for (let i = 0; i <= nx; i++) {
     for (let j = 0; j <= nz; j++) {
-      const x = xs[i];
+      const x = X(i, j);
       const z = zs[j];
       const y = H(i, j);
-      const egim = Math.hypot((H(i + 1, j) - H(i - 1, j)) / (X(i + 1) - X(i - 1) || 1), (H(i, j + 1) - H(i, j - 1)) / (Zc(j + 1) - Zc(j - 1) || 1));
+      const egim = Math.hypot((H(i + 1, j) - H(i - 1, j)) / (X(i + 1, j) - X(i - 1, j) || 1), (H(i, j + 1) - H(i, j - 1)) / (Zc(j + 1) - Zc(j - 1) || 1));
       const [k, t, m, ky, ki] = paylar(x, z, y, egim);
       konum.push(x, y, z);
       uv.push(x / dokuBoyu, z / dokuBoyu);
@@ -231,8 +284,8 @@ export function gecisliAraziGeometrisi(): { arazi: BufferGeometry; kiyi: BufferG
     for (let j = 0; j < nz; j++) {
       const dortY = [H(i, j), H(i, j + 1), H(i + 1, j), H(i + 1, j + 1)];
       const sira = Math.max(...dortY) < DIP_Y ? dipSira : Math.min(...dortY) < 0 ? kiyiSira : araziSira;
-      // Köşegen yönü sırayla değişir (düz ızgara görünmesin); yüzler yukarı bakar.
-      if ((i + j) % 2 === 0) sira.push(no(i, j), no(i, j + 1), no(i + 1, j + 1), no(i, j), no(i + 1, j + 1), no(i + 1, j));
+      // Yüzler yukarı bakar.
+      if (duzKosegen(izgara, i, j)) sira.push(no(i, j), no(i, j + 1), no(i + 1, j + 1), no(i, j), no(i + 1, j + 1), no(i + 1, j));
       else sira.push(no(i, j), no(i, j + 1), no(i + 1, j), no(i + 1, j), no(i, j + 1), no(i + 1, j + 1));
     }
   }
@@ -354,15 +407,23 @@ export function gecisliAraziMalzemesi(dokular: Dokular, renkler: Record<Yuzey, s
           float top = max(w.x + w.y + w.z + w.w + wk, 1e-6);
           w /= top; wk /= top;
           // Dokular dünyadaki yerinden; kaya dik yerde (yar) yandan da okunur, uzamasın.
-          vec3 kuru = texture2D(uZgKuruDoku, p / ${sayi(B.kuruot)}).rgb;
-          vec3 maki = texture2D(uZgKuruDoku, p / ${sayi(B.kuruot)} + 0.37).rgb;
-          vec3 toprak = texture2D(uZgToprakDoku, p / ${sayi(B.toprak)}).rgb;
+          // Payı görünmeyecek kadar küçük olan tür ve yön okunmaz (kare süresi, 25 Aralık 2026). Yerler daldan önce hesaplanır.
+          vec2 uKuru = p / ${sayi(B.kuruot)}; vec2 uToprak = p / ${sayi(B.toprak)}; vec2 uKiyi = p / ${sayi(B.toprak * 0.6)} + 0.21;
+          vec2 uX = vZgDunya.zy / ${sayi(B.kaya)}; vec2 uX2 = vZgDunya.zy / ${sayi(B.kaya * 2.7)} + 0.43;
+          vec2 uY = p / ${sayi(B.kaya)}; vec2 uY2 = p / ${sayi(B.kaya * 2.7)} + 0.43;
+          vec2 uZ = vZgDunya.xy / ${sayi(B.kaya)}; vec2 uZ2 = vZgDunya.xy / ${sayi(B.kaya * 2.7)} + 0.43;
+          vec3 kuru = w.x > 0.003 ? texture2D(uZgKuruDoku, uKuru).rgb : vec3(0.0);
+          vec3 maki = w.z > 0.003 ? texture2D(uZgKuruDoku, uKuru + 0.37).rgb : vec3(0.0);
+          vec3 toprak = w.y > 0.003 ? texture2D(uZgToprakDoku, uToprak).rgb : vec3(0.0);
           vec3 yon = abs(normalize(vZgYon));
           yon = pow(yon, vec3(4.0)); yon /= (yon.x + yon.y + yon.z);
           // İki ölçek karışır: aynı kaya dokusu yarda sıra sıra tekrar görünmesin.
-          vec3 kaya = (texture2D(uZgKayaDoku, vZgDunya.zy / ${sayi(B.kaya)}).rgb + texture2D(uZgKayaDoku, vZgDunya.zy / ${sayi(B.kaya * 2.7)} + 0.43).rgb) * 0.5 * yon.x
-                    + (texture2D(uZgKayaDoku, p / ${sayi(B.kaya)}).rgb + texture2D(uZgKayaDoku, p / ${sayi(B.kaya * 2.7)} + 0.43).rgb) * 0.5 * yon.y
-                    + (texture2D(uZgKayaDoku, vZgDunya.xy / ${sayi(B.kaya)}).rgb + texture2D(uZgKayaDoku, vZgDunya.xy / ${sayi(B.kaya * 2.7)} + 0.43).rgb) * 0.5 * yon.z;
+          vec3 kaya = vec3(0.0);
+          if (w.w > 0.003) {
+            if (yon.x > 0.003) kaya += (texture2D(uZgKayaDoku, uX).rgb + texture2D(uZgKayaDoku, uX2).rgb) * 0.5 * yon.x;
+            if (yon.y > 0.003) kaya += (texture2D(uZgKayaDoku, uY).rgb + texture2D(uZgKayaDoku, uY2).rgb) * 0.5 * yon.y;
+            if (yon.z > 0.003) kaya += (texture2D(uZgKayaDoku, uZ).rgb + texture2D(uZgKayaDoku, uZ2).rgb) * 0.5 * yon.z;
+          }
           // Kaya yüzü sade ve köşeli (14 Aralık 2026; onaylı Antigravity Fener görselleri: kum-bej low-poly kaya): dokunun koyu
           // damarları yarıya iner (yarda tahta gibi çizgili görünmesin), yüzey aşağıda köşeli gölgelenir.
           // 2. tur (14 Aralık 2026): dik yüzde (yar) doku daha da sade; dikey çizgiler kalmasın.
@@ -371,7 +432,7 @@ export function gecisliAraziMalzemesi(dokular: Dokular, renkler: Record<Yuzey, s
           // Güneşe arkası dönük kaya yüzü (7'nin kara yanı, 6'nın yarı) gölgede koyu kahverengi görünüyordu ("düz kahverengi yar"):
           // denizden ve açık kayadan yansıyan ışık gibi hafif aydınlanır, kum-bej kalır (yalnız görünüş; DENEME).
           zgGeriIsik = ${sayi(Z.geriIsik)} * w.w * (1.0 - smoothstep(-0.1, 0.55, dot(normalize(vZgYon), uZgGunes)));
-          vec3 kiyi = texture2D(uZgToprakDoku, p / ${sayi(B.toprak * 0.6)} + 0.21).rgb;
+          vec3 kiyi = wk > 0.003 ? texture2D(uZgToprakDoku, uKiyi).rgb : vec3(0.0);
           vec3 renk = kuru * uZgKuru * w.x + toprak * uZgToprak * w.y + maki * uZgMaki * w.z + kaya * uZgKaya * w.w + kiyi * uZgKiyi * wk;
           // Su kenarı: deniz seviyesinin (y = 0) hemen üstü ıslak; suyun değdiği yerde ince, titrek açık çizgi.
           float y = vZgDunya.y;
@@ -397,6 +458,6 @@ export function gecisliAraziMalzemesi(dokular: Dokular, renkler: Record<Yuzey, s
         }`,
       );
   };
-  m.customProgramCacheKey = () => 'fener-zemin-gecis-3';
+  m.customProgramCacheKey = () => 'fener-zemin-gecis-4';
   return m;
 }

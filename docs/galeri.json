@@ -144,6 +144,15 @@
     },
     {
       "bolum": "eski",
+      "grup": "Fener 6 · yarın kenarı basamaklıyken (25 Aralık öncesi)",
+      "baslik": "Fener 6 · açılış (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/fener-06-yar-oncesi/fener-06-acilis.jpg",
+      "not": "Yarın kenarı testere dişi gibi basamaklıydı; 25 Aralık'ta düzeldi."
+    },
+    {
+      "bolum": "eski",
       "grup": "Fener 7 · kıyının kenarı yarımken (25 Aralık öncesi)",
       "baslik": "Fener 7 · açılış (eski)",
       "tarih": "2026-12-22",
@@ -285,6 +294,33 @@
       "durum": "taslak",
       "yol": "docs/ekranlar/dar-aralik-titreme/fener-13-sonra-390x844.jpg",
       "not": "Telefon boyu (390 × 844). Alttaki çalı ile sol kenar arasında top bir kez sekip duruyor."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener 6 · yarın kenarı basamaksız (25 Aralık; öneri)",
+      "baslik": "Fener 6 · üstten: kroki, önce, sonra",
+      "tarih": "2026-12-25",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener-6-yar-kenari/1-kroki-ustten-once-sonra.jpg",
+      "not": "Pist, delik, maki, yarın yüksekliği aynı; yarın yüzünün eğimi DENEME. Bilgisayarda telefon boyunda; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener 6 · yarın kenarı basamaksız (25 Aralık; öneri)",
+      "baslik": "Fener 6 · açılış: önce, sonra",
+      "tarih": "2026-12-25",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener-6-yar-kenari/2-acilis-once-sonra.jpg",
+      "not": "Pist, delik, maki, yarın yüksekliği aynı; yarın yüzünün eğimi DENEME. Bilgisayarda telefon boyunda; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener 6 · yarın kenarı basamaksız (25 Aralık; öneri)",
+      "baslik": "Fener 6 · yandan ve arkadan: önce, sonra",
+      "tarih": "2026-12-25",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/fener-6-yar-kenari/3-yandan-once-sonra.jpg",
+      "not": "Pist, delik, maki, yarın yüksekliği aynı; yarın yüzünün eğimi DENEME. Bilgisayarda telefon boyunda; gerçek telefonda denenmedi."
     },
     {
       "bolum": "fener",

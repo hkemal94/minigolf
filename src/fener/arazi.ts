@@ -162,6 +162,17 @@ function kiyiSekisi(h: number, x: number, z: number, s: Duzluk): number {
   else hedef = sekiY + (Math.max(h, sekiY) - sekiY) * ss(k.sekiDuz, k.sekiDuz + K.gecis, yan);
   return h + (hedef - h) * w;
 }
+// Yüksek sekinin (6) yar kenarının z satırındaki x'i; bu satırda yar yoksa null. Çizilen arazinin köşeleri bu çizgiye oturur
+// (zeminGecisi.ts → araziIzgarasi; 25 Aralık 2026).
+export function yarKenariX(z: number): number | null {
+  for (const s of DUZLUKLER) {
+    if (!s.kiyi || (s.y ?? 0) < 1) continue;
+    const { kuzey } = kiyiYonu(s.z);
+    const boy = (z - s.z) / kuzey[1];
+    if (boy <= s.kiyi.kuzey + KIYI_SEKISI.uclar && boy >= -s.kiyi.guney - KIYI_SEKISI.uclar) return s.x + kuzey[0] * boy;
+  }
+  return null;
+}
 // Kıyı sekisinin kapladığı dikdörtgen (dünyada; geçişli arazinin ızgarası orada daha sık: zeminGecisi.ts → kiyiAralik).
 export function kiyiSekisiAlani(): [number, number, number, number][] {
   return DUZLUKLER.filter((s) => s.kiyi).map((s) => {

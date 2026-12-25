@@ -10,13 +10,20 @@
 
 **Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Bu oyunda deneme iş akışı kuruldu (25 Aralık; `docs/magaza/android-paketi.md`).
 
+## Fener 6'nın yarı basamaksız (25 Aralık 2026; öneri, `ajans/fener-6-yar-kenari`)
+
+**Oyunda:** 6. deliğin deniz yanındaki yar kenarı testere dişi gibi basamaklı görünüyordu; şimdi krokideki gibi kesintisiz bir kenar, altında denize dik inen
+köşeli kaya yüzü. Yarın yüksekliği (4 m) aynı; pist, delik, maki, par, zorluk, topun yolu aynı (`npm run pist-verisi` birebir). Arazinin çizimi hafifledi
+(görünmeyen dokular okunmuyor): Fener'de kare süresi kısaldı, öbür deliklerin görüntüsü aynı. Yarın yüzünün eğimi DENEME. Görüntü:
+`docs/ekranlar/fener-6-yar-kenari/`. **Denenmedi:** gerçek telefon.
+
 ## Mağaza görüntülerinde görülen kusurlar (25 Aralık 2026; öneri, `ajans/goruntu-kusurlari`)
 
 **Oyunda:** (1) Fener 7'nin kıyısı kesintisiz: beyaz boş lekeler, testere dişi kenar ve suyun üstünde kalan sivri levha kalktı, sığ yerde dip görünür;
 (2) Fener 18'in çimindeki ince ek yeri çizgisi kalktı (sebep bütün Fener yokuşlarında aynıydı, hepsinde düzeldi); (3) ana ekranda sol üst ışık direğinin
 tepesi kesilmez: kısa telefonda stat biraz aşağı iner, çok kısa telefonda küçülüp bütün görünür; (4) "Oyna" altındaki yazıya değmez; (5) İngilizcede tek
 vuruşta "Stroke". Top, delik, par, zorluk, sınırlar aynı. **Denetim:** `npm run denetim:hata` → "Tekil çoğul", "Ana ekran kadrajı". Görüntü:
-`docs/ekranlar/goruntu-kusurlari/`. **Denenmedi:** gerçek telefon. **Kaldı:** Fener 6'nın yar kenarı köşeli (eskiden de öyle).
+`docs/ekranlar/goruntu-kusurlari/`. **Denenmedi:** gerçek telefon. ~~**Kaldı:** Fener 6'nın yar kenarı köşeli (eskiden de öyle).~~ Geldi (yukarıda).
 
 ## Sahne ekranı dondurmadan açılıyor (25 Aralık 2026; öneri, `ajans/paket-oncesi-eksikler`)
 
