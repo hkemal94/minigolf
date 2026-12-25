@@ -2174,8 +2174,9 @@ palet; DENEME). Açıkken:
 gelen vuruştan sonra top durunca (delikte değilse) delik **ceza olmadan biter**: delik sonu kartında "Delik N tamamlandı", sayı = sınır,
 altında küçük not "Vuruş sınırı 10: skor sınırda kalır, ceza yok." Ceza vuruşları (dışarı, geri al) sayıyı sınırın üstüne çıkarsa da skor
 sınırda kalır. Oyun sürer (Sonraki delik). Tur sonu skor kartında o deliğin vuruşunun yanında küçük **"SINIR"** işareti, tablonun altında
-açıklaması; o delikte rozet yok (yıldız kuralla 1). Kaldığı yerden devam işareti de saklar. Fener taslak turunda sınır yok (o turun
-oynanışı ayrı dosyada; istenirse ayrı küçük iş).
+açıklaması; o delikte rozet yok (yıldız kuralla 1). Kaldığı yerden devam işareti de saklar. ~~Fener taslak turunda sınır yok (o turun
+oynanışı ayrı dosyada; istenirse ayrı küçük iş).~~ **Fener'de de var** (25 Aralık 2026; öneri, `ajans/test-oncesi-duzeltme`): aynı kural, aynı
+değer (`KURAL.vurusSiniri`), aynı not ve işaret. Sınırı önceden geçmiş yarım Fener kaydı açılınca delik sınırda biter.
 
 **Küçük ayarlar:** ses seviyesi ilk açılışta orta (50), ortam sesi %20 (DENEME); kayıtlı seçimi olan oyuncununki korunur. Nişan okunun
 sekmesi yalnız kolay modda (2. bölüm). **Tribün koltukları** (Stadyum 7 ve 8): koltuğa (oturak ya da sırtlık) 7,8 m/s'den hızlı çarpan top

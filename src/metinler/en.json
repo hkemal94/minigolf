@@ -536,6 +536,8 @@
   "menu.cikisSoru": "Do you want to leave?",
   "menu.yuklenemedi": "The game could not load",
   "menu.yuklenemediNot": "Check your internet connection and try again. Your place is saved.",
+  "menu.cizimAcilamadi": "3D could not start",
+  "menu.cizimAcilamadiNot": "This phone or browser could not open the 3D course. Try restarting the phone or using another browser. Your place is saved.",
   "menu.yenidenDene": "Try again",
   "menu.evet": "Yes",
   "menu.hayir": "No",

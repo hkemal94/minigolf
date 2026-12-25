@@ -536,6 +536,8 @@
   "menu.cikisSoru": "Çıkmak istiyor musun?",
   "menu.yuklenemedi": "Oyun yüklenemedi",
   "menu.yuklenemediNot": "İnternet bağlantını kontrol edip yeniden dene. Kaldığın yer kayıtlı.",
+  "menu.cizimAcilamadi": "3B çizim açılamadı",
+  "menu.cizimAcilamadiNot": "Bu telefon ya da tarayıcı oyunun 3B sahnesini açamadı. Telefonu yeniden başlatmayı ya da başka bir tarayıcıyı dene. Kaldığın yer kayıtlı.",
   "menu.yenidenDene": "Yeniden dene",
   "menu.evet": "Evet",
   "menu.hayir": "Hayır",

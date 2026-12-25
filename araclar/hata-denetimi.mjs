@@ -1,6 +1,7 @@
 // HATA DENETİMİ (23 Aralık 2026): oyuncunun yaşadığı, düzeltilmiş hatalar geri gelmesin diye derlenmiş oyunu telefon boyunda tarayıcıda dener.
 // Bakılanlar: arka plandan dönünce ses; tur sonunda geri tuşu; nişan alırken duraklat; pist dışında kalmış eski kayıt, bozuk kayıt; Fener'in son
-// deliğinden sonra çıkıp dönmek; Fener açılırken "yükleniyor" yazısı, 15'te göbeğe sıçrayan top, yenileyince vuruş ve ceza; dil değişince başlık ve menü; internet yokken 3B parça; kısa ve dar ekranda, büyük yazıda kartlar (TR, EN);
+// deliğinden sonra çıkıp dönmek; Fener açılırken "yükleniyor" yazısı, 15'te göbeğe sıçrayan top, yenileyince vuruş ve ceza; Fener'de vuruş sınırı ve baştan başla; 3B açılamayan telefonun yazısı;
+// dil değişince başlık ve menü; internet yokken 3B parça; kısa ve dar ekranda, büyük yazıda kartlar (TR, EN);
 // oyunun üst panelinde ve alt düğmelerinde yazının taşması (TR, EN; 320–430).
 // Gerçek telefonun yerine geçmez. Kenarı aşan top ayrı: scripts/kenar-denetimi.mjs (derlemede çalışır).
 //
@@ -245,6 +246,77 @@ await dene('Fener: eski ve bozuk yarım delik kaydı', { soru: '?bot=1&ekran=tur
   }, FENER_KAYIT);
   dogrula((await fenerYenile(p)).vurus === 0, 'bozuk ya da eski kayıtta delik baştan açılıyor');
 });
+// Fener'de vuruş sınırı ve "Baştan başla" (25 Aralık 2026). Sınırın değeri src/oyun/ayarlar.ts → KURAL.vurusSiniri.
+const SINIR = Number(readFileSync(new URL('../src/oyun/ayarlar.ts', import.meta.url), 'utf8').match(/^\s*vurusSiniri: (\d+)/m)[1]);
+const kisaBekle = (p, secici, ms = 8000) => p.waitForSelector(secici, { timeout: ms }).then(() => true, () => false);
+await dene('Fener sınır: sınıra gelen vuruş delikte değilse delik biter', { soru: '?bot=1&ekran=turlar', kayit: fenerKaydi(0, { vurus: SINIR - 1, top: [500, 0, 500] }) }, async (p) => {
+  if (!(await fenerAc(p))) return;
+  await fenerHazir(p);
+  dogrula((await fenerOyun(p)).vurus === SINIR - 1 && !(await p.isVisible(s('delik-sonu'))), `${SINIR - 1} vuruşta delik sürüyor`);
+  await p.evaluate(() => (window.__fenerVur(-90, 0.2), window.__fenerIleri(20)));
+  const bitti = await kisaBekle(p, s('vurus-siniri'), 30000);
+  await cek(p, 'fener-sinir');
+  dogrula(bitti, `${SINIR}. vuruştan sonra delik bitiyor, kartta sınır notu var`);
+  if (!bitti) return console.log(`        (vuruş ${(await fenerOyun(p)).vurus}, kart yok)`);
+  dogrula((await p.textContent('.oy-kart-sayi')) === String(SINIR), `skor ${SINIR}`);
+  dogrula((await p.getAttribute(s('yildiz'), 'data-adet')) === '1', 'yıldız Stadyum kuralıyla 1');
+  await p.reload();
+  dogrula(/2$/.test(await p.textContent(s('fener-en-iyi'))), 'kart açıkken yenileyince sıradaki delikten sürüyor');
+  const k = JSON.parse(await oku(p, FENER_KAYIT));
+  dogrula(k.vuruslar[0] === SINIR && k.yildizlar[0] === 1 && k.sinirda?.[0] === true, 'kayıtta vuruş, yıldız ve sınır işareti');
+});
+await dene('Fener sınır: ceza sınırı aşınca', { soru: '?bot=1&ekran=turlar', kayit: fenerKaydi(5, { vurus: SINIR - 1, top: [500, 0, 500] }) }, async (p) => {
+  if (!(await fenerAc(p))) return;
+  await fenerHazir(p);
+  await p.evaluate(() => window.__fenerVur(180, 1)); // 6: denize doğru
+  dogrula((await kisaBekle(p, s('vurus-siniri'), 40000)) && (await p.textContent('.oy-kart-sayi')) === String(SINIR), `dışarı çıkan top: skor ${SINIR}, cezayla aşılmıyor`);
+});
+await dene('Fener sınır: sınırı geçmiş eski kayıt', { soru: '?bot=1&ekran=turlar', kayit: fenerKaydi(17, { vurus: SINIR + 4, top: [500, 0, 500] }) }, async (p) => {
+  if (!(await fenerAc(p))) return;
+  const bitti = await kisaBekle(p, s('vurus-siniri'), 30000);
+  dogrula(bitti, 'açılınca delik sınırda bitiyor');
+  if (!bitti) return;
+  await p.tap(s('sonraki'));
+  await p.waitForSelector(s('tur-sonu'));
+  await p.waitForSelector(s('tur-sonu-pul'));
+  await cek(p, 'fener-sinir-tur-sonu');
+  dogrula((await p.textContent(s('toplam'))).trim() === String(17 * 3 + SINIR), 'tur sonu toplamı sınırlı skorla');
+  dogrula((await p.locator(s('sinir-isaret')).count()) === 1 && (await p.isVisible(s('sinir-aciklama'))), 'yalnız o delikte SINIR işareti, altında açıklaması');
+});
+await dene('Fener baştan başla', { boy: [320, 568], soru: '?bot=1&ekran=turlar', kayit: { ...fenerKaydi(6, { vurus: 2, top: [500, 0, 500] }), 'minigolf.dil': 'en' } }, async (p) => {
+  const var_ = await kisaBekle(p, s('fener-bastan'), 3000);
+  dogrula(var_, 'yarım turda "Baştan başla" düğmesi var');
+  if (!var_) return;
+  await p.locator(s('fener-bastan')).scrollIntoViewIfNeeded();
+  await cek(p, 'fener-bastan-320-en');
+  dogrula(await p.evaluate(() => [...document.querySelectorAll('[data-deneme="fener-tur"] button')].every((d) => d.scrollWidth <= d.clientWidth && d.clientHeight < 60)), 'düğmelerin yazısı sığıyor');
+  await p.tap(s('fener-bastan'));
+  await fenerHazir(p);
+  dogrula((await p.getAttribute(s('fener-delik'), 'data-no')) === '1' && (await fenerOyun(p)).vurus === 0, '1. delik, 0 vuruş');
+  await p.tap(s('ana-ekran'));
+  await p.tap('[data-sekme="turlar"]');
+  dogrula(!(await p.isVisible(s('fener-bastan'))) && (await p.isVisible(s('fener-basla'))), 'yarım tur yokken yalnız "Başla"');
+});
+for (const [dil, boy] of [['tr', [390, 844]], ['en', [320, 568]]])
+  await dene(`3B açılamayan telefon (${dil})`, { boy, soru: '?bot=1&ekran=turlar', kayit: { 'minigolf.dil': dil } }, async (p, c) => {
+    await c.addInitScript(() => {
+      const asil = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (tur, ...x) {
+        return /webgl/.test(tur) ? null : asil.call(this, tur, ...x);
+      };
+    });
+    await p.reload();
+    for (const dugme of ['tur-basla', 'fener-basla']) {
+      await p.tap(s(dugme));
+      const dogru = await kisaBekle(p, s('cizim-acilamadi'), 15000);
+      await cek(p, `cizim-acilamadi-${dil}`);
+      dogrula(dogru && !/internet/i.test(await p.innerText('body')), `${dugme}: 3B yazısı geliyor, internet demiyor`);
+      if (!dogru) return;
+      await p.tap(s('cizim-ana'));
+      dogrula(await p.isVisible(s('ana')), 'ana ekrana dönülüyor');
+      await p.tap('[data-sekme="turlar"]');
+    }
+  });
 await dene('Dil değişince', { soru: '?bot=1&ekran=ayarlar' }, async (p) => {
   await p.tap('[data-dil="en"]');
   await p.waitForTimeout(200);

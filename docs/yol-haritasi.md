@@ -10,6 +10,15 @@
 
 **Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Bu oyunun Android paketi henüz yok; deneme iş akışı paket işi başlarken ilk adım olarak kurulur.
 
+## Kapalı testten önce dört düzeltme (25 Aralık 2026; öneri, `ajans/test-oncesi-duzeltme`)
+
+**Oyunda:** (1) Fener'de de delik başına vuruş sınırı 10 (Kemal'in 9 Aralık kararı, Stadyum'daki kural): delik cezasız biter, skor 10, kartta not, tur
+sonunda "SINIR" işareti; eskiden sayaç sınırsız artıyor, oyuncu delikte kalabiliyordu. (2) Turlar → Fener kartında yarım tur varsa "Devam et"in yanında
+"Baştan başla". (3) Telefon ya da tarayıcı 3B'yi açamazsa "internet bağlantını kontrol et" yerine "3B çizim açılamadı" yazar, ana ekrana dönülür.
+(4) Mağaza paketinde taslak turlar (Imperial, Zeytinyağı), Merkez ve Fener önizlemeleri, maketler ve onların modelleri yok; web'deki deneme adresleri
+çalışıyor. Paket 10,9 → 7,0 MB. Saha, par, fizik, 30 yıldız kilidi aynı. **Denetim:** `npm run denetim:hata` → "Fener sınır", "Fener baştan", "3B";
+`npm run build:magaza` pakette taslak kalırsa hata verir. Görüntü: `docs/ekranlar/test-oncesi-duzeltme/`. **Denenmedi:** gerçek telefon, Android paketi.
+
 ## Fener'in üç küçük kusuru (24 Aralık 2026; öneri, `ajans/fener-kucukler`)
 
 Her biri önce eski sürümde görüldü. **Oyunda:** (1) Fener açılırken sahne gelene kadar boş gök ve deniz görünüyordu, artık "Fener burnu yükleniyor"
@@ -651,7 +660,7 @@ Görüntüler `docs/ekranlar/ayar-*.png` (galeride "Oynanabilir prototip"). **De
 ve skor kartı açılıp bakıldı; koltuk aşma fizikle ölçüldü (tam güçte her yöne 180 vuruştan 7'de 77'si, 8'de 79'u aşıyor; %90 güçte hiçbiri).
 **Denenmedi:** gerçek telefonda; renk körlüğü modunun renk körü bir oyuncuyla denenmesi; oyun botları (`scripts/oyna-bot.mjs`,
 `delik-bot.mjs`) baştan sona koşturulmadı. **Kemal'den:** ~~vuruş sınırının değeri~~ (10, onaylandı); renk körlüğü paletinin uygunluğu.
-**Sona kalan:** Fener taslak turunda duraklat ve vuruş sınırı yok (ayrı küçük iş); ~~seslerin CC0 aday listesi (ajans)~~ (geldi, yukarıda); veri sorumlusu ve emeği
+**Sona kalan:** Fener taslak turunda duraklat yok (ayrı küçük iş; ~~vuruş sınırı~~ geldi, 25 Aralık); ~~seslerin CC0 aday listesi (ajans)~~ (geldi, yukarıda); veri sorumlusu ve emeği
 geçenler DK Lite'ın cevabını bekliyor; KKM'deki oyun bağlantısının düzeltilmesi (KKM işi); yeni turlarda delik ağzı sekmesi.
 
 

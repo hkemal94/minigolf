@@ -496,6 +496,7 @@ export type OyunBilgisi = {
   guc: number | null; // nişan alınırken 0–1, değilse null
   durum: 'oyun' | 'disari' | 'delikte';
   yildiz: number;
+  sinirda: boolean; // delik vuruş sınırına gelip bitti (top deliğe girmedi)
   kayit: YarimDelik; // telefona yazılacak hâli (turKaydi.ts): top yoldaysa ya da dışarıdaysa son vuruşun yeri, bekleyen ceza sayılmış
 };
 
@@ -508,6 +509,7 @@ type Durum = {
   bekle: number; // dışarıdan sonra topun geri gelmesine kalan süre
   nisan: { aktif: boolean; yonX: number; yonZ: number; guc: number; basX: number; basY: number; kimlik: number };
   bitti: boolean;
+  sinirda: boolean;
   saatDurdu?: boolean; // yalnız deneme kancası (?bot=1) durdurur
   sonDuruyor: boolean; // bir önceki karede top duruyor muydu (top durunca kamera topa döner)
   // Topa dönüş (Kemal, 9 Aralık 2026; GORUS, DENEME): kameranın yumuşakça gideceği hedef (top) ve kameranın ona göre yeri.
@@ -527,8 +529,9 @@ const yildizHesap = (par: number, vurus: number) => {
 // aradaki yer topun çevresinde şeffaflaşır (src/oyun/seffaflik.ts, Stadyum'daki gibi). topaDon: "Topa dön" düğmesine her basışta artar.
 // tur: hangi turun sesleri çalar (src/ses/turSesleri.ts; verilmezse Fener).
 // acilis: yarıda kalan deliğin kaydı; kayıttaki yer pistte değilse top deliğin başına konur, vuruş yine sayılı kalır.
+// sinir: delik başına vuruş sınırı (Fener turu verir: KURAL.vurusSiniri; 0 ya da verilmezse yok). Kural Stadyum'unki (src/oyun/Oyun.tsx).
 // delik: Fener dışındaki taslak delik (Zeytinyağı fabrikası deneme deliği, src/zeytinyagi/; 14 Aralık 2026). Verilmezse Fener'in no. deliği.
-export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, delik, tur = 'fener', acilis }: { no: number; kontrol: { current: OrbitControls | null }; bildir: (b: OyunBilgisi) => void; yeniden: number; engel?: { current: Group | null }; topaDon?: number; delik?: TaslakDelik; tur?: SesTuru ; acilis?: YarimDelik | null }) {
+export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, delik, tur = 'fener', acilis, sinir = 0 }: { no: number; kontrol: { current: OrbitControls | null }; bildir: (b: OyunBilgisi) => void; yeniden: number; engel?: { current: Group | null }; topaDon?: number; delik?: TaslakDelik; tur?: SesTuru; acilis?: YarimDelik | null; sinir?: number }) {
   const { camera, gl, size } = useThree();
   const d = delik ?? taslakDelik(no)!;
   // Delik açılınca efekt dosyaları önden iner; kapanınca yuvarlanma sesi durur (9 Aralık 2026).
@@ -555,6 +558,7 @@ export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, de
       bekle: 0,
       nisan: { aktif: false, yonX: 0, yonZ: -1, guc: 0, basX: 0, basY: 0, kimlik: -1 },
       bitti: false,
+      sinirda: false,
       sonDuruyor: true,
       ortala: null,
       ortalaSure: 0,
@@ -612,7 +616,7 @@ export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, de
     return { vurus: durum.vurus + (durum.bekle > 0 ? 1 : 0), top: t.duruyor && !t.disarida ? [t.x, t.y, t.z] : [...durum.onceki] };
   };
   const bilgi = (degisen: Partial<OyunBilgisi> = {}) =>
-    bildir({ no, vurus: durum.vurus, par: d.par, zorluk: d.zorluk, guc: durum.nisan.aktif ? durum.nisan.guc : null, durum: durum.bitti ? 'delikte' : 'oyun', yildiz: durum.bitti ? yildizHesap(d.par, durum.vurus) : 0, kayit: kayit(), ...degisen });
+    bildir({ no, vurus: durum.vurus, par: d.par, zorluk: d.zorluk, guc: durum.nisan.aktif ? durum.nisan.guc : null, durum: durum.bitti ? 'delikte' : 'oyun', yildiz: durum.bitti ? yildizHesap(d.par, durum.vurus) : 0, sinirda: durum.sinirda, kayit: kayit(), ...degisen });
 
   // Kamera deliğin başına (topun arkası); kontrol yakına izin verir.
   useLayoutEffect(() => {
@@ -951,6 +955,18 @@ export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, de
         k.target.add(fark);
         camera.position.add(fark);
       }
+    }
+    // Vuruş sınırı: sınıra gelen vuruştan sonra top durunca (delikte değilse) delik cezasız biter, skor = sınır. Ceza sayıyı sınırın üstüne
+    // çıkarsa da skor sınırda kalır; sınırı geçmiş eski yarım kayıt da açılınca böyle biter.
+    if (sinir > 0 && !durum.bitti && durum.vurus >= sinir && t.duruyor && !t.delikte && !t.disarida && durum.bekle <= 0) {
+      durum.bitti = true;
+      durum.sinirda = true;
+      durum.vurus = sinir;
+      if (durum.nisan.aktif) {
+        durum.nisan.aktif = false;
+        if (kontrol.current) kontrol.current.enabled = true;
+      }
+      bilgi();
     }
     // Top durunca (deliğe girmediyse) ya da dışarıdan geri gelince kamera kendiliğinden topa döner.
     const duruyor = t.duruyor && !t.disarida && durum.bekle <= 0;
