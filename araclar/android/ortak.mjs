@@ -5,7 +5,6 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const BILEREK = 'deneme: bilerek çıkarılan hata';
-const UZUN_BASMA_MS = 400; // tarayıcının sınırı 400–500 ms
 export const bekle = (sn) => new Promise((r) => setTimeout(r, sn * 1000));
 export const adb = (...a) => execFileSync('adb', a, { maxBuffer: 1 << 28, timeout: 90000 }).toString().replaceAll('\r', '');
 export const kabuk = (komut) => {
@@ -133,19 +132,26 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
       if (!y.acik) throw new Error(`düğmenin üstü kapalı: ${secici}`);
       kabuk(`input tap ${await noktalar([y.x, y.y])}`);
     };
-    // Dokunur, `kosul` gerçekleşene kadar bekler. Simülatör çok yavaşsa parmağın basması ile kalkması arasına yarım saniye
-    // girer; tarayıcı bunu "uzun basma" sayar, düğmeye tıklanmamış olur (24 Aralık 2026). Basma süresi sayfada ölçülür; yalnız
+    // Dokunur, `kosul` (sayfada okunan ifade ya da işlev) gerçekleşene kadar bekler. Simülatör çok yavaşsa parmağın basması ile
+    // kalkması arasına yarım saniye girer; tarayıcı bunu "uzun basma" sayar, düğmeye tıklanmamış olur (24 Aralık 2026). Yalnız
     // uzun basma olduysa yeniden dokunulur. Kısa dokunuştan sonra koşul gerçekleşmezse oyunun hatasıdır.
+    // Uzun basmayı tarayıcının kendi işareti (contextmenu) gösterir. Olayların saatinden okunmaz: "input tap" basmaya ve kalkmaya
+    // aynı saati yazar, fark hep 0 çıkar (25 Aralık 2026, Android 16). Yazılan süre sayfanın iki olayı gördüğü anların arasıdır.
     const dokunOlana = async (secici, kosul, sn) => {
+      const oldu = typeof kosul === 'function' ? () => bekleOlana(kosul, sn) : () => olana(kosul, sn);
       for (let i = 0; i < 3; i++) {
-        await oku(`(() => { const b = (window.denemeBasma ??= {}); b.sure = 0; if (b.kurulu) return; b.kurulu = true;
-          addEventListener('pointerdown', (e) => (b.an = e.timeStamp), true);
-          for (const t of ['pointerup', 'pointercancel']) addEventListener(t, (e) => (b.sure = e.timeStamp - b.an), true); })()`);
+        await oku(`(() => { const b = (window.denemeBasma ??= {}); b.sure = -1; b.uzun = false; if (b.kurulu) return; b.kurulu = true;
+          addEventListener('pointerdown', () => (b.an = performance.now()), true);
+          addEventListener('contextmenu', () => (b.uzun = true), true);
+          for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => (b.sure = Math.round(performance.now() - b.an)), true); })()`);
         await dokun(secici);
-        if (await olana(kosul, sn)) return true;
-        const sure = Math.round(await oku('window.denemeBasma.sure'));
-        console.log(`${secici}: sonuç gelmedi; basma süresi ${sure} ms`);
-        if (sure < UZUN_BASMA_MS) return false;
+        if (await oldu()) {
+          if (typeof kosul !== 'function') console.log(`${secici}: oldu; basma ${await oku('window.denemeBasma.sure')} ms`);
+          return true;
+        }
+        const { sure, uzun } = await oku('({ sure: denemeBasma.sure, uzun: denemeBasma.uzun })');
+        console.log(`${secici}: sonuç gelmedi; ${sure < 0 ? 'dokunuş sayfaya ulaşmadı' : `basma ${sure} ms, ${uzun ? 'uzun basma sayıldı' : 'kısa dokunuş'}`}`);
+        if (!uzun) return false;
       }
       return false;
     };
@@ -181,6 +187,14 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
     return kabuk('cat /sdcard/ekran.xml');
   };
   return { hatalar, sorun, goruntu, gunlukBak, ac, sayfa, betikDenetimi, ekranAgaci, surec, yaz, adimAdi: (a) => (adim = a) };
+}
+
+async function bekleOlana(kosul, sn) {
+  for (const son = Date.now() + sn * 1000; Date.now() < son; ) {
+    if (await kosul()) return true;
+    await bekle(0.5);
+  }
+  return false;
 }
 
 // Emülatör açılınca bir süre kendi işlerini yapar (yük 20'nin üstünde). O sırada ölçülen, uygulama değil emülatördür.

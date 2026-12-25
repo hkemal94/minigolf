@@ -1,3 +1,4 @@
+import { WEB_DENEMESI } from '../oyun/deneme';
 import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import { DILLER, dilSec, m, seciliDil, type Dil, type MetinAnahtari } from '../metinler';
 import { CILA, KURAL, PUAN } from '../oyun/ayarlar';
@@ -147,7 +148,8 @@ export function AyarlarPaneli({ hakkindaAc, dilDegisti }: { hakkindaAc?: () => v
         {!sesDosyasiVar() && <small className="mn-kucuk-not">{m('ayar.sesYakinda')}</small>}
       </Grup>
       <Grup baslik="ayar.grup.titresim">
-        <Anahtar baslik="ayar.titresim" not={m('ayar.titresimNot')} acik={ses.titresim} degis={(v) => sesDegis({ titresim: v })} deneme="titresim" />
+        {/* Not web sürümünü anlatır; telefon uygulamasında yok (Cards Club'daki gibi; 25 Aralık 2026) */}
+        <Anahtar baslik="ayar.titresim" not={WEB_DENEMESI ? m('ayar.titresimNot') : undefined} acik={ses.titresim} degis={(v) => sesDegis({ titresim: v })} deneme="titresim" />
       </Grup>
       <Grup baslik="ayar.grup.gorunum">
         <div className="oy-ayar-satir">

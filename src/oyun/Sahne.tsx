@@ -1,5 +1,6 @@
 import { kenarGeolari } from '../sahne/yumusakGeo';
-import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
+import { Isinma } from '../sahne/Isinma';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { meshoptBagla } from '../sahne/meshopt';
@@ -473,6 +474,7 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
   const isik = useMemo(() => new DirectionalLight(), []);
   // Kalite ölçümü: kare hızı düşükse gölgeler kapanır (GORUNUS.golgeKapatFps; DENEME).
   const olcum = useRef({ sure: 0, kare: 0, bekleme: GORUNUS.olcumBekleme as number, dusuk: 0, bitti: KALITE === 'yuksek' || golgeKapandi });
+  const [golgeKapaniyor, setGolgeKapaniyor] = useState(false);
   const donus = useMemo(() => ({ eksen: new Vector3(), q: new Quaternion() }), []);
   useLayoutEffect(() => {
     durum.cizim.golge = !golgeKapandi;
@@ -802,7 +804,7 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
 
     // --- Kalite: kare hızı düşükse gölgeler kapanır (bir kez; o açılış için)
     const o = olcum.current;
-    if (!o.bitti) {
+    if (!o.bitti && s.internal.priority === 0) { // sahne ısınırken (Isinma.tsx) hız ölçülmez
       if (o.bekleme > 0) o.bekleme -= gecen;
       else {
         o.sure += gecen;
@@ -813,12 +815,7 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
           o.kare = 0;
           if (o.dusuk >= 2) {
             o.bitti = true;
-            golgeKapandi = true;
-            isik.castShadow = false;
-            isik.shadow.map?.dispose();
-            isik.shadow.map = null;
-            d.cizim.golge = false;
-            d.cizim.dokuMB = dokuBellegi([...yuklenen, gamze, fileDokusu()], 0);
+            setGolgeKapaniyor(true);
           }
         }
       }
@@ -831,8 +828,20 @@ export function OyunSahnesi({ durum, olay, kare, renkKorlugu = false }: Ozellik)
     kare(d);
   });
 
+  // Gölgesiz hâlin programları önce arkada, parça parça hazırlanır; gölgeler sonra kapanır (yoksa oyun ortasında ekran bir an donuyordu).
+  const golgesiz = useMemo(() => ({ yeni: () => void (isik.castShadow = false), eski: () => void (isik.castShadow = true) }), [isik]);
+  const golgeyiKapat = () => {
+    golgeKapandi = true;
+    isik.castShadow = false;
+    isik.shadow.map?.dispose();
+    isik.shadow.map = null;
+    durum.cizim.golge = false;
+    durum.cizim.dokuMB = dokuBellegi([...yuklenen, gamze, fileDokusu()], 0);
+  };
+
   return (
     <>
+      {golgeKapaniyor && <Isinma gecis={golgesiz} bitti={golgeyiKapat} />}
       {/* Işık: sakin gün ışığı. Tek güneş (gölge veren tek ışık) ve gökten, yerden gelen dolgu. Değerler DENEME. */}
       <hemisphereLight args={[GORUNUS.gokRenk, GORUNUS.yerRenk, GORUNUS.dolguGuc]} />
       <primitive

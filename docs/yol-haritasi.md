@@ -10,6 +10,14 @@
 
 **Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Bu oyunda deneme iş akışı kuruldu (25 Aralık; `docs/magaza/android-paketi.md`).
 
+## Sahne ekranı dondurmadan açılıyor (25 Aralık 2026; öneri, `ajans/paket-oncesi-eksikler`)
+
+**Oyunda:** Stadyum ve Fener açılırken bütün sahne tek karede hazırlanıyordu: o kare olağan karenin 11 katı sürüyor, yavaş telefonda ekran donuyordu (Android 14
+simülatöründe 5 saniye, telefon "yanıt vermiyor" diyordu). Artık "yükleniyor" yazısının arkasında parça parça hazırlanır (`src/sahne/Isinma.tsx`). Yavaş
+telefonda gölgeler kapanırken oyun ortasındaki donma da böyle kalktı. Fener'de arazi en son çizilir: 1. delikte kare süresi üçte bire indi. Görüntü aynı
+(eski ve yeni ekran görüntüleri nokta nokta karşılaştırıldı). Titreşimdeki "Web'de iPhone Safari…" notu telefon uygulamasında yok. **Denetim:** `npm run
+denetim:hata` → "Isınma". **Denenmedi:** gerçek telefon.
+
 ## Paketten önce dört eksik (25 Aralık 2026; öneri, `ajans/paket-oncesi-eksikler`)
 
 **Oyunda:** (1) Lisanslar ve emeği geçenler'de yer tutucu yerine yalnız "Kems Company" (Kemal, 23 Aralık); (2) gizlilik, KVKK ve koşulların başında "Kapalı test

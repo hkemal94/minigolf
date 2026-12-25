@@ -1,9 +1,10 @@
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { BackSide, BufferGeometry, Color, CylinderGeometry, DirectionalLight, Float32BufferAttribute, IcosahedronGeometry, Mesh, SphereGeometry, type Material } from 'three';
 import { GORUNUS } from '../oyun/ayarlar';
 import { DENEME as GORUNUM_DENEMESI } from '../oyun/gorunumDenemesi';
+import { Isinma } from './Isinma';
 import { TARZ } from './tarz';
 
 // ORTAK TARZ · ışık, gök, parça birleştirme ve zeytin ağacı (14 Aralık 2026). Zeytinyağı fabrikasının deneme deliğinde (#87) yapıldı;
@@ -64,10 +65,11 @@ export function GunIsigi({ hedef, kutu, uzaklik, yakin, uzak, golgeBoyu = GORUNU
       isik.dispose();
     };
   }, [scene, isik]);
+  const [golgeKapaniyor, setGolgeKapaniyor] = useState(false);
   const olcum = useRef({ sure: 0, kare: 0, bekleme: GORUNUS.olcumBekleme as number, dusuk: 0, bitti: KALITE !== null || ADRES.has('bot') });
-  useFrame((_, gecen) => {
+  useFrame((s, gecen) => {
     const o = olcum.current;
-    if (o.bitti) return;
+    if (o.bitti || s.internal.priority > 0) return; // sahne ısınırken hız ölçülmez
     if (o.bekleme > 0) {
       o.bekleme -= gecen;
       return;
@@ -80,12 +82,22 @@ export function GunIsigi({ hedef, kutu, uzaklik, yakin, uzak, golgeBoyu = GORUNU
     o.kare = 0;
     if (o.dusuk >= 2) {
       o.bitti = true;
-      isik.castShadow = false;
-      isik.shadow.map?.dispose();
-      isik.shadow.map = null;
+      setGolgeKapaniyor(true);
     }
   });
-  return <hemisphereLight args={[GORUNUS.gokRenk, yerRenk, GORUNUS.dolguGuc]} />;
+  // Gölgesiz hâl önce arkada hazırlanır, gölgeler sonra kapanır (Isinma.tsx).
+  const golgesiz = useMemo(() => ({ yeni: () => void (isik.castShadow = false), eski: () => void (isik.castShadow = true) }), [isik]);
+  const golgeyiKapat = () => {
+    isik.castShadow = false;
+    isik.shadow.map?.dispose();
+    isik.shadow.map = null;
+  };
+  return (
+    <>
+      {golgeKapaniyor && <Isinma gecis={golgesiz} bitti={golgeyiKapat} />}
+      <hemisphereLight args={[GORUNUS.gokRenk, yerRenk, GORUNUS.dolguGuc]} />
+    </>
+  );
 }
 
 // ---------- Gök: ufukta krem, tepede açık mavi ----------

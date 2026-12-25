@@ -374,6 +374,33 @@ await dene('Vitrin boştayken çizmiyor', {}, async (p, c) => {
   await p.waitForTimeout(2500);
   dogrula((await sayi()) > ilk, '3B belleği geri gelince yeniden çiziliyor');
 });
+// Sahne parça parça ısınır (src/sahne/Isinma.tsx; 25 Aralık 2026): bütün programlar tek karede derlenince yavaş telefonda ekran saniyelerce donuyordu.
+for (const tur of ['stadyum', 'fener'])
+  await dene(`Isınma: ilk kare ekranı dondurmuyor (${tur})`, { soru: `?bot=1${tur === 'fener' ? '&ekran=turlar' : ''}` }, async (p, c) => {
+    await c.addInitScript(() => {
+      const kareler = (window.programlar = []); // her karede derlenen program sayısı
+      const asil = WebGL2RenderingContext.prototype.linkProgram;
+      WebGL2RenderingContext.prototype.linkProgram = function (x) {
+        kareler[kareler.length - 1]++;
+        return asil.call(this, x);
+      };
+      const kare = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = (is) => kare((t) => (kareler.push(0), is(t)));
+    });
+    await p.reload();
+    await p.waitForTimeout(3000);
+    await p.evaluate(() => (window.programlar.length = 0, window.programlar.push(0)));
+    if (tur === 'fener') {
+      if (!(await fenerAc(p))) return;
+      await fenerHazir(p);
+    } else {
+      await p.tap(s('oyna'));
+      await hazir(p);
+    }
+    await p.waitForTimeout(600);
+    const { enCok, toplam } = await p.evaluate(() => ({ enCok: Math.max(...window.programlar), toplam: window.programlar.reduce((a, b) => a + b, 0) }));
+    dogrula(toplam > 5 && enCok <= toplam / 2, `${toplam} program birden çok kareye yayılıyor (tek karede en çok ${enCok})`);
+  });
 // Eski tarayıcı (25 Aralık 2026): oyun yerine "Tarayıcını güncelle" sayfası çıkar. Burada tarayıcı eskiymiş gibi yapılır.
 for (const [dil, yazi] of [['tr', 'Tarayıcını güncelle'], ['en', 'Update your browser']])
   await dene(`Eski tarayıcı (${dil})`, { boy: [320, 568], kayit: { 'minigolf.dil': dil } }, async (p, c) => {

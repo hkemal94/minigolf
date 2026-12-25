@@ -58,9 +58,13 @@ Henüz yok. Anahtar ve parola depoya, belgeye, sohbete yazılmaz; ajansa ve Kol'
   kalıyor ya da hiç olmuyordu. Artık güç ve yön parmağın kalktığı yerden hesaplanır (Stadyum ve Fener).
 - **Tur kartının çubuğu yoktu.** Android'in içindeki eski tarayıcıda (Chrome 124) ana ekrandaki kart sola toplanıyordu.
 
-**Simülatörün sınırı:** ekran kartı yok, 3B'yi işlemci çizer; oyunun gerçek hızı buradan anlaşılmaz. Tam boy ekranda Fener kare başına 4 saniyeyi
-geçti, Stadyum'da bir kez simülatörün ekran kartı taklidi takıldı (Android 14). Bu yüzden iki turda
-ekran aynı düzenle daha az noktayla çizilir; adımlar ve denetimler aynı. Kemal'in telefonunda önce **Fener'in akıcılığına** bakılsın.
+**Android 14'teki "yanıt vermiyor" (25 Aralık 2026, düzeldi):** üç denemede kırmızı oldu, ikisi aynı nedenden: sahnenin ilk karesi 5 saniye sürdü. Oyun bütün
+renk programlarını, dokuları ve gölgeyi o karede birden hazırlatıyordu; ekran kartının işi 4 saniyeyi geçince Android 14 "Buffer processing hung up due to
+stuck fence" diye uygulamayı durduruyor (öbür sürümler bunu bildirmiyor ya da beklemiyor). Oyunda düzeltildi: hazırlık kareler arasına yayıldı (`src/sahne/Isinma.tsx`).
+Üçüncüsünde "Devam et" dokunuşu sayfaya ulaşmamıştı; ana ekranın boşuna çizdiği stat görüntüsü sayfayı meşgul ediyordu, o da kalktı.
+
+**Simülatörün sınırı:** ekran kartı yok, 3B'yi işlemci çizer; oyunun gerçek hızı buradan anlaşılmaz. İki turda ekran aynı düzenle daha az noktayla çizilir;
+adımlar ve denetimler aynı. Kemal'in telefonunda önce **Fener'in akıcılığına** bakılsın.
 
 **Denenmedi:** gerçek telefon (hız, titreşim, kamera deliği, simge), imza işi.
 

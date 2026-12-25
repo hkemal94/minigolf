@@ -11,6 +11,7 @@ import { renkKorluguOku } from './gorunum';
 import { Duraklat, type DuraklatGorunumu } from './Duraklat';
 import { alttakiZemin, vur, yeniTop } from './fizik';
 import { deligeGirdi, efekt, suyaDustu } from '../ses/ses';
+import { Isinma } from '../sahne/Isinma';
 import { useOrtamSesi } from '../ses/ortam';
 import { vurusHizi } from './tahmin';
 import { KucukPlan, planNoktasi } from './KucukPlan';
@@ -179,6 +180,11 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
   const hareket = useRef<Hareket>({ tur: 'yok' });
   const sonUzaklik = useRef('');
   const yuklendiRef = useRef(false);
+  // "Yükleniyor" yazısı sahne ısınınca kalkar (src/sahne/Isinma.tsx).
+  const isindiRef = useRef(false);
+  const isindi = useCallback(() => {
+    isindiRef.current = true;
+  }, []);
 
   // Deneme için (yalnız ?bot=1 ile): oyunun hâlini okumaya yarar; oyunu değiştirmez.
   useEffect(() => {
@@ -375,7 +381,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
       nokta.setAttribute('cx', px.toFixed(1));
       nokta.setAttribute('cy', py.toFixed(1));
     }
-    if (!yuklendiRef.current && d.kamera) {
+    if (!yuklendiRef.current && d.kamera && isindiRef.current) {
       yuklendiRef.current = true;
       setYuklendi(true);
     }
@@ -619,6 +625,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
         >
           <Suspense fallback={null}>
             <OyunSahnesi key={`${no}-${tekrar}`} durum={durum} olay={olay} kare={kare} renkKorlugu={renkKorlugu} />
+            <Isinma bitti={isindi} />
           </Suspense>
         </Canvas>
       </div>
