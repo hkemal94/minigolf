@@ -664,7 +664,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
           <div className="oy-sayilar">
             <span className="oy-vurus">
               <Simge ad="top" boy={13} kalinlik={1.7} />
-              {m('oyna.vurus')} <b data-deneme="vurus">{vuruslar[sira]}</b>
+              {m('oyna.vurus', vuruslar[sira])} <b data-deneme="vurus">{vuruslar[sira]}</b>
             </span>
             <span data-deneme="par">
               {m('oyna.par', parDegeri(no))}
@@ -782,7 +782,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
             <Kurdele className={`oy-kurdele${sinirda[sira] ? ' oy-kurdele-genis' : ''}`}>{sinirda[sira] ? m('oyna.sinirBaslik', no) : m('oyna.delikBitti', no)}</Kurdele>
             <div className="oy-kart-sayi">{vuruslar[sira]}</div>
             <div className="oy-kart-alt">
-              {m('oyna.vurus')} · <span data-deneme="delik-par">{m('oyna.par', parDegeri(no))}</span>
+              {m('oyna.vurus', vuruslar[sira])} · <span data-deneme="delik-par">{m('oyna.par', parDegeri(no))}</span>
             </div>
             {sinirda[sira] && (
               <div className="oy-sinir-not" data-deneme="vurus-siniri">

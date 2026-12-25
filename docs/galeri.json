@@ -144,6 +144,15 @@
     },
     {
       "bolum": "eski",
+      "grup": "Fener 7 · kıyının kenarı yarımken (25 Aralık öncesi)",
+      "baslik": "Fener 7 · açılış (eski)",
+      "tarih": "2026-12-22",
+      "durum": "taslak",
+      "yol": "docs/galeri/eski/fener-07-kiyi-oncesi/fener-07-acilis.jpg",
+      "not": "Kıyıda beyaz lekeler, testere dişi kenar, suyun üstünde sivri levha. 25 Aralık'ta düzeldi."
+    },
+    {
+      "bolum": "eski",
       "grup": "Stadyum · yumuşak görünümden önce (16 Aralık)",
       "baslik": "Stadyum 1 başlangıç · eski görünüm (telefon boyu)",
       "tarih": "2026-12-16",
@@ -276,6 +285,24 @@
       "durum": "taslak",
       "yol": "docs/ekranlar/dar-aralik-titreme/fener-13-sonra-390x844.jpg",
       "not": "Telefon boyu (390 × 844). Alttaki çalı ile sol kenar arasında top bir kez sekip duruyor."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener 7 ve 18 · görüntü kusurları (25 Aralık; öneri)",
+      "baslik": "Fener 7 · kroki, önce, sonra",
+      "tarih": "2026-12-25",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/goruntu-kusurlari/1-fener-7-kroki-once-sonra.jpg",
+      "not": "Kıyı kesintisiz; pist, delik, köprü, kenar aynı. Bilgisayarda telefon boyunda; gerçek telefonda denenmedi."
+    },
+    {
+      "bolum": "fener",
+      "grup": "Fener 7 ve 18 · görüntü kusurları (25 Aralık; öneri)",
+      "baslik": "Fener 18 · kroki, önce, sonra",
+      "tarih": "2026-12-25",
+      "durum": "taslak",
+      "yol": "docs/ekranlar/goruntu-kusurlari/2-fener-18-kroki-once-sonra.jpg",
+      "not": "Deliğin önündeki çimde ek yeri çizgisi kalktı. Bilgisayarda telefon boyunda; gerçek telefonda denenmedi."
     },
     {
       "bolum": "fener",

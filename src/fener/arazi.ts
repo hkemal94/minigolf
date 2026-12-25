@@ -131,7 +131,9 @@ function yaslan(h: number, x: number, z: number, merkezX: number, merkezZ: numbe
 // DENEME · 6. ve 7. deliğin kıyı sekisi (9 Aralık 2026). Kıyı çizgisinin çapadaki yönü boyunca (yön kıyıdan hesaplanır, delik de bunu
 // okur): kara yanında sekiDuz metre düz kaya, sonra gecis metrede doğal yara karışır; deniz yanı en az denizDibi derinliğinde (su
 // görünsün). Kıyı boyunca kuzey / güney metre tam, uclar metrede söner. Ölçüler kroki ölçeğinden (docs/galeri/fener-plan/delik-07.svg); Kemal onaylamadı.
-export const KIYI_SEKISI = { gecis: 4, denizDibi: -1.2, uclar: 5 } as const;
+// yali: alçak sekide (7) kaya denize dik bir basamakla değil, bu kadar metrede iner (25 Aralık 2026; basamak arazinin karelerinde testere
+// dişi gibi görünüyordu). Yüksek yarda (6) yok.
+export const KIYI_SEKISI = { gecis: 4, denizDibi: -1.2, uclar: 5, yali: 1.5 } as const;
 // Çapadaki kıyı yönü (kuzeye giden birim vektör; x, z) ve karaya bakan yan (doğu yanı).
 export function kiyiYonu(z: number): { kuzey: [number, number]; kara: [number, number] } {
   const e = 0.01;
@@ -152,7 +154,10 @@ function kiyiSekisi(h: number, x: number, z: number, s: Duzluk): number {
   if (w <= 0) return h;
   const sekiY = s.y ?? 0;
   let hedef: number;
-  if (yan < 0) hedef = Math.min(h, K.denizDibi);
+  if (yan < 0) {
+    hedef = Math.min(h, K.denizDibi);
+    if (sekiY < 1) hedef = sekiY + (hedef - sekiY) * Math.min(1, -yan / K.yali);
+  }
   else if (yan <= k.sekiDuz) hedef = sekiY;
   else hedef = sekiY + (Math.max(h, sekiY) - sekiY) * ss(k.sekiDuz, k.sekiDuz + K.gecis, yan);
   return h + (hedef - h) * w;
