@@ -5,6 +5,7 @@ import { DENEME_KODU } from '../oyun/ayarlar';
 import { HUKUKI_SAYFALAR, LISANSLAR, bolumler, sayfaBasligi, webAdresi, type HukukiSayfa } from '../hukuk/metinler';
 import { Logo } from '../marka/Logo';
 import { Simge } from '../marka/Simge';
+import { SURUM } from '../oyun/surum';
 import { useGeriTusu } from './geriTusu';
 
 // HAKKINDA (çıkışa hazırlık, 8 Aralık 2026; Kemal: menüler ferah ve kompakt, en fazla bir alt seviye). Ayarlar'dan açılan
@@ -12,7 +13,7 @@ import { useGeriTusu } from './geriTusu';
 // aydınlatma metni, lisanslar ve emeği geçenler. Metinler aynı sayfanın içinde açılır kapanır (yeni sayfa açılmaz).
 // Hukuki metinler taslak (src/hukuk/metinler.ts). Gizli deneme girişi iki aşamalı (Kemal, 13 Aralık 2026; src/oyun/deneme.ts):
 // Sürüm satırı aynı sayfada açılır, içinde "Deneme kodu" düğmesi; ona basınca kod alanı ve "Aç" gelir. 5 Aralık'taki
-// 7 dokunuş kalktı. Mağaza derlemesinde (VITE_DENEME_GIRISI=kapali) Sürüm satırı yok.
+// 7 dokunuş kalktı. Mağaza derlemesinde (VITE_DENEME_GIRISI=kapali) giriş yok, satırda sürüm numarası yazar.
 
 type Acik = HukukiSayfa | 'lisanslar' | null;
 
@@ -46,7 +47,7 @@ export function HakkindaIcerik() {
 
       <div className="mn-kart mn-grup-kart">
         {/* Sürüm satırı. Web deneme sürümünde açılır: içinde "Deneme kodu" düğmesi (iki aşamalı giriş, 13 Aralık 2026).
-            Deneme modu açıkken düz yazı. Mağaza derlemesinde satır yok: gösterecek sürüm numarası belli değil (22 Aralık 2026). */}
+            Deneme modu açıkken düz yazı. Mağaza derlemesinde yalnız sürüm numarası (25 Aralık 2026). */}
         {DENEME_GIRISI && !deneme ? (
           <div className="mn-ac-oge" data-deneme="surum-kutu">
             <button
@@ -89,7 +90,13 @@ export function HakkindaIcerik() {
             <span>{m('menu.surum')}</span>
             <b data-deneme="web-deneme-yazisi">{m('ust.surum')}</b>
           </div>
-        ) : null}
+        ) : (
+          // Mağaza paketi: sürüm numarası, düz yazı (android/app/build.gradle'dan; src/oyun/surum.ts)
+          <div className="mn-bilgi-satir" data-deneme="surum-numarasi">
+            <span>{m('menu.surum')}</span>
+            <b>{SURUM}</b>
+          </div>
+        )}
         {DENEME_GIRISI && deneme && (
           <div className="mn-bilgi-satir mn-deneme-satir" data-deneme="deneme-acik">
             <span>{m('deneme.acik')}</span>
@@ -121,6 +128,10 @@ export function HakkindaIcerik() {
             {acik === s && (
               <div className="mn-hukuk" data-deneme={`hukuk-${s}`}>
                 <p className="mn-taslak">{m('hukuk.taslak')}</p>
+                {/* Reklamlı sürümle birlikte kalkar (Cards Club'daki cümle; Kemal, 24 Aralık 2026) */}
+                <p>
+                  <b>{m('hukuk.kapaliTest')}</b>
+                </p>
                 {bolumler(s).map(({ b, m: y }) => (
                   <p key={b}>
                     <b>{m(b)}</b>

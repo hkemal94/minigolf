@@ -1,5 +1,5 @@
 // YER TUTUCU DENETİMİ (Kemal, 1 Aralık 2026: ekrana "[YER TUTUCU: …]" ve "[Kemal]" yazıları çıkıyordu).
-// Derlemeden önce ekranda görünen yazı dosyalarını tarar; "[YER TUTUCU", "[PLACEHOLDER", "[Kemal]" bulursa
+// Derlemeden önce ekranda görünen yazı dosyalarını tarar; "[YER TUTUCU", "[PLACEHOLDER", "[Kemal]" ("[Kemal: …]" dahil) bulursa
 // açık bir UYARI yazar. Derlemeyi durdurmaz (her zaman 0 ile biter). Ad ve kurgu ekranda gizlenir, adayları Kemal'e sorulur.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -7,7 +7,7 @@ import { join } from 'node:path';
 // Taranan dosyalar: ekrandaki yazıların tek kaynağı ve sayfa başlığı.
 const KLASORLER = ['src/metinler'];
 const TEK_DOSYALAR = ['index.html'];
-const KALIP = /\[(YER TUTUCU|PLACEHOLDER)|\[Kemal\]|\[ad: ?Kemal\]/i;
+const KALIP = /\[(YER TUTUCU|PLACEHOLDER)|\[(ad: ?)?Kemal\b[^\]]*\]/i;
 
 const dosyalar = [];
 for (const k of KLASORLER) {

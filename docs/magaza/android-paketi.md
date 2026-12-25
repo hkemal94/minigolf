@@ -8,7 +8,7 @@ Yöntem Cards Club ve DK Lite'taki gibi (Capacitor: oyun paketin içinde durur, 
 | Alan | Değer | Nerede |
 |---|---|---|
 | Uygulama kimliği | `company.kems.minigolfclub` **(geçici). Play'e ilk yüklemeden önce Kemal onaylar; yüklendikten sonra değişmez** | `capacitor.config.json`, `android/app/build.gradle`, `araclar/android/deneme-ayari.mjs` |
-| Sürüm | 1.0.0 (versionCode 1). Oyunun içinde sürüm yazmıyor (Hakkında'da satır yok) | `android/app/build.gradle` |
+| Sürüm | 1.0.0 (versionCode 1). Oyunda (Hakkında → Sürüm) "1.0" yazar, buradan okunur | `android/app/build.gradle` |
 | Telefondaki ad | **Minigolf Club** (geçici; Cards Club'daki gibi kısa ad. "Düzada Minigolf Club" simgenin altına sığmaz) `[Kemal]` | `android/app/src/main/res/values/strings.xml` |
 | Ekran | Dikey, tam ekran; çubuklar kenardan kaydırınca görünür | `AndroidManifest.xml`, `MainActivity.java` |
 | Simge | Onaylı uygulama ikonu (`public/ikon/`; Kemal, 30 Kasım) olduğu gibi, köşeleri lacivert. Tek renk katman yok | `res/mipmap-*` |
@@ -61,5 +61,8 @@ Henüz yok. Anahtar ve parola depoya, belgeye, sohbete yazılmaz; ajansa ve Kol'
 **Simülatörün sınırı:** ekran kartı yok, 3B'yi işlemci çizer; oyunun gerçek hızı buradan anlaşılmaz. Fener tam boy ekranda kare başına 4 saniyeyi
 geçtiği için yalnız o turda ekran aynı düzenle daha az noktayla çizilir; adımlar aynı. Kemal'in telefonunda önce **Fener'in akıcılığına** bakılsın.
 
-**Denenmedi:** gerçek telefon (hız, titreşim, kamera deliği, simge), imza işi, tarayıcısı güncellenmemiş eski Android (Cards Club'daki "Tarayıcını
-güncelle" sayfası bu oyunda yok).
+**Denenmedi:** gerçek telefon (hız, titreşim, kamera deliği, simge), imza işi.
+
+**Eski tarayıcı (25 Aralık 2026, gerçek eski Chromium'larla bilgisayarda):** Android'in içindeki tarayıcı Chrome 88'den eskiyse oyun yerine
+"Tarayıcını güncelle" sayfası çıkar (`public/tarayici-guncelle.html`, Cards Club'ın metni). 86 ve 87'de sayfa geldi; 88'de ana ekran, Hakkında ve 1. deliğin
+3B sahnesi açıldı (`docs/ekranlar/paket-oncesi-eksikler/`).

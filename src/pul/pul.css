@@ -1,6 +1,6 @@
 /* Pul koleksiyonu (src/pul; Kemal 15 Kasım, Minigolf'e 5 Aralık 2026): kart oyunundaki .pul kuralları. Krem zemin,
    lacivert ince çizgi, tırtıklı kenar. Kazanılmamış pul soluk; açılmamış turun pulu daha soluk ve kilitli.
-   Renkler jetonlardan (src/marka/tema.ts); ara tonlar color-mix ile aynı iki renkten. */
+   Renkler jetonlardan (src/marka/tema.ts); ara tonlar color-mix ile aynı iki renkten; color-mix bilmeyen eski Chrome (111 öncesi) hazır rengi görür (dosyanın sonu). */
 .pul { display: block; flex: none; width: 50px; height: auto; overflow: visible; }
 .pul.buyuk { width: 66px; }
 .pul-zemin { fill: var(--krem); }
@@ -9,12 +9,12 @@
 .pul.kazanildi { filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); }
 /* Soluk pul (Kemal, 1 Aralık 2026: "pul deseni gidiyor"): kâğıt ve tırtıklı kenar her durumda net; soluk olan yalnız iç. */
 .pul-kagit-renk { flood-color: var(--krem); }
-.pul-siluet-renk { flood-color: color-mix(in srgb, var(--lacivert) 45%, var(--krem)); }
-.pul-bos-ic { fill: color-mix(in srgb, var(--lacivert) 45%, var(--krem)); }
+.pul-siluet-renk { flood-color: #8c90a3; }
+.pul-bos-ic { fill: #8c90a3; }
 .pul.eksik .pul-cizgi { stroke: rgba(14, 28, 79, 0.35); }
 .pul.eksik .pul-sus { fill: rgba(14, 28, 79, 0.35); }
-.pul.kilitli .pul-zemin { fill: color-mix(in srgb, var(--lacivert) 55%, var(--krem)); }
-.pul.kilitli .pul-bos-ic { fill: color-mix(in srgb, var(--lacivert) 75%, var(--krem)); }
+.pul.kilitli .pul-zemin { fill: #757b94; }
+.pul.kilitli .pul-bos-ic { fill: #475175; }
 .pul.kilitli .pul-cizgi { stroke: rgba(14, 28, 79, 0.3); }
 .pul.kilitli .pul-sus { fill: rgba(14, 28, 79, 0.3); }
 .pul-kilit { fill: none; stroke: rgba(243, 239, 232, 0.55); stroke-width: 0.9; }
@@ -35,7 +35,7 @@ html[data-hareket='az'] .pul.pul-acilis .pul-renk { animation: pul-acilis-renk 0
 /* Küçük telefonda (ör. 360 × 640) sığmazsa kendi alanında kayar (.mn-pul-alan); alt menü yerinde kalır. */
 .pul-sayac { margin: 0; font-size: 12px; font-weight: 600; text-align: center; }
 .pul-tur { flex: 1 0 auto; margin: 0; background: var(--lacivert); color: var(--krem); border-radius: 14px; padding: 10px 14px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
-.pul-tur.kilitli { background: color-mix(in srgb, var(--lacivert) 82%, var(--krem)); }
+.pul-tur.kilitli { background: #37426b; }
 .pul-tur-ust { align-self: stretch; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .pul-tur h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
 .pul-tur-durum { font-size: 11px; opacity: 0.75; white-space: nowrap; }
@@ -47,3 +47,11 @@ html[data-hareket='az'] .pul.pul-acilis .pul-renk { animation: pul-acilis-renk 0
 .pul-hucre.kilitli .pul-ay { opacity: 0.45; }
 .pul-koleksiyonu .pul { width: clamp(40px, 8vh, 64px); }
 .pul-koleksiyonu .pul.buyuk { width: clamp(52px, 10.5vh, 84px); }
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .pul-siluet-renk { flood-color: color-mix(in srgb, var(--lacivert) 45%, var(--krem)); }
+  .pul-bos-ic { fill: color-mix(in srgb, var(--lacivert) 45%, var(--krem)); }
+  .pul.kilitli .pul-zemin { fill: color-mix(in srgb, var(--lacivert) 55%, var(--krem)); }
+  .pul.kilitli .pul-bos-ic { fill: color-mix(in srgb, var(--lacivert) 75%, var(--krem)); }
+  .pul-tur.kilitli { background: color-mix(in srgb, var(--lacivert) 82%, var(--krem)); }
+}

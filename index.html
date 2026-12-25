@@ -13,6 +13,11 @@
     <title>Düzada Minigolf Club</title>
   </head>
   <body>
+    <!-- Eski tarayıcı oyunun kodunu okuyamaz, ekran boş kalırdı: oyundan önce bakılır, uyarı sayfasına gidilir (Cards Club'daki yöntem).
+         Sınır Chrome 88: oyunun stilleri ":where" ile yazılı, derleme de ona göre (vite.config.ts → TARAYICILAR). Bu betik eski yazımla kalmalı. -->
+    <script>
+      if (!(window.CSS && CSS.supports && CSS.supports('selector(:where(a))'))) location.replace('tarayici-guncelle.html');
+    </script>
     <div id="kok"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

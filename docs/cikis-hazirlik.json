@@ -51,10 +51,10 @@
     "tarih": "2026-12-14"
    },
    "lisanslar": {
-    "durum": "taslak",
+    "durum": "yapildi",
     "sira": "Ajans",
     "kanit": "docs/lisanslar.md",
-    "not": "Oyunda Hakkında'da lisanslar var; emeği geçenler satırı ekranda hâlâ boş yer tutucu. DK Lite'ta \"yalnız Kems Company\" kararı 23 Aralık'ta geldi (Kemal: ikisi aynı olsun); oyuna işlenmedi.",
+    "not": "Oyunda Hakkında'da lisanslar var; Yapım satırı \"Kems Company\" (Kemal, 23 Aralık: yalnız Kems Company; 25 Aralık'ta işlendi).",
     "tarih": "2026-12-24"
    },
    "app-ads": {
@@ -227,7 +227,7 @@
      "id": "hakkinda",
      "ad": "Hakkında / künye",
      "durum": "var",
-     "not": "src/menu/Hakkinda.tsx: Ayarlar'dan açılan tek alt sayfa: logo, Kems Company, Sürüm (yalnız web sürümünde; içinde iki aşamalı deneme girişi, 13 Aralık; mağaza paketinde satır yok, sürüm numarası belli olunca gelir), Destek e-postası, Gizlilik, Kullanım koşulları, KVKK, Lisanslar ve emeği geçenler aynı sayfada açılır kapanır"
+     "not": "src/menu/Hakkinda.tsx: Ayarlar'dan açılan tek alt sayfa: logo, Kems Company, Sürüm (yalnız web sürümünde; içinde iki aşamalı deneme girişi, 13 Aralık; mağaza paketinde düz yazı sürüm numarası), Destek e-postası, Gizlilik, Kullanım koşulları, KVKK, Lisanslar ve emeği geçenler aynı sayfada açılır kapanır"
     }
    ]
   },
@@ -382,8 +382,8 @@
     {
      "id": "lisanslarEmegiGecenler",
      "ad": "Lisanslar ve emeği geçenler",
-     "durum": "yarim",
-     "not": "Oyun içinde Hakkında → Lisanslar ve emeği geçenler (docs/lisanslar.md'den: yazı tipi, yazılım, doku ve ses kaynakları, Kems Company modelleri, logo ve pullar). Emeği geçenler satırı yer tutucu; DK Lite'taki gibi \"yalnız Kems Company\" yazılacak"
+     "durum": "var",
+     "not": "Oyun içinde Hakkında → Lisanslar ve emeği geçenler (docs/lisanslar.md'den: yazı tipi, yazılım, doku ve ses kaynakları, Kems Company modelleri, logo ve pullar). Yapım: yalnız Kems Company"
     }
    ]
   },

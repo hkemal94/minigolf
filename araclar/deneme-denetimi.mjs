@@ -31,19 +31,27 @@ function dosyalar(klasor) {
 
 // Taslak ekranların derlenmiş parçaları, açan adresleri ve yalnız onların modelleri.
 const TASLAK_PARCA = /^(Maket|MarkaSayfasi|FenerOnizleme|MerkezOnizleme|ZeytinyagiTuru|ImperialTuru)-/;
+// Eski tarayıcı uyarısı pakette ve eski yazımla mı (index.html oyundan önce bakar).
+const UYARI = 'tarayici-guncelle.html';
 const TASLAK_YAZILARI = ['fenerOnizleme', 'merkezOnizleme', 'imperialOnizleme', 'fo-liste'];
 const TASLAK_KLASORLERI = ['modeller/merkez'];
 
+const yerTutucu = new Set(); // derlemeyi durdurmaz, uyarır
 const bulunan = TASLAK_KLASORLERI.filter((k) => existsSync(join(DIST, k))).map((k) => `dist/${k}: taslak modelleri`);
 for (const yol of dosyalar(DIST)) {
   const ic = readFileSync(yol, 'utf8');
   const ad = yol.slice(KOK.length + 1);
   for (const a of ARANANLAR) if (ic.includes(a)) bulunan.push(`${ad}: ${a}`);
   if (TASLAK_PARCA.test(ad.split(/[\\/]/).pop())) bulunan.push(`${ad}: taslak ekran`);
+  for (const y of ic.match(/\[(?:YER TUTUCU|PLACEHOLDER|(?:ad: ?)?Kemal\b)[^\]]{0,60}\]/gi) ?? []) yerTutucu.add(`${ad}: ${y}`);
   if (ad.endsWith('.js')) for (const a of TASLAK_YAZILARI) if (ic.includes(a)) bulunan.push(`${ad}: ${a} (taslak ekran)`);
 }
+if (!/<script>\s*if \(!\(window\.CSS[^]*location\.replace\('tarayici-guncelle\.html'\)[^]*<\/script>[^]*id="kok"/.test(readFileSync(join(DIST, 'index.html'), 'utf8'))) bulunan.push('index.html: eski tarayıcı bakışı yok');
+const uyariBetigi = existsSync(join(DIST, UYARI)) ? readFileSync(join(DIST, UYARI), 'utf8').split('<script>')[1] : '';
+if (!uyariBetigi || /=>|`|\b(const|let|class|async)\b|\?\.|\?\?/.test(uyariBetigi)) bulunan.push(`${UYARI}: yok ya da betiği eski yazımla değil`);
 if (bulunan.length) {
-  console.error('deneme-denetimi: mağaza paketinde deneme girişi, deneme yazısı ya da taslak ekran kalmış:\n  ' + bulunan.join('\n  '));
+  console.error('deneme-denetimi: mağaza paketinde sorun (deneme girişi, deneme yazısı, taslak ekran ya da eksik uyarı sayfası):\n  ' + bulunan.join('\n  '));
   process.exit(1);
 }
+if (yerTutucu.size) console.warn('UYARI: mağaza paketinde yer tutucu kalmış:\n  ' + [...yerTutucu].join('\n  '));
 console.log('Mağaza paketinde deneme girişi, deneme yazısı ve taslak ekran yok');

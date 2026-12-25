@@ -10,6 +10,14 @@
 
 **Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Bu oyunda deneme iş akışı kuruldu (25 Aralık; `docs/magaza/android-paketi.md`).
 
+## Paketten önce dört eksik (25 Aralık 2026; öneri, `ajans/paket-oncesi-eksikler`)
+
+**Oyunda:** (1) Lisanslar ve emeği geçenler'de yer tutucu yerine yalnız "Kems Company" (Kemal, 23 Aralık); (2) gizlilik, KVKK ve koşulların başında "Kapalı test
+sürümünde reklam yoktur; reklam bölümleri reklamlı sürümle geçerli olur." (Cards Club'ın cümlesi; hukukçu bakmadı); (3) telefon uygulamasında Hakkında → Sürüm "1.0"
+yazar, Android paketinden okunur; (4) tarayıcısı çok eski telefonda (Chrome 88 öncesi) boş ekran yerine "Tarayıcını güncelle" sayfası çıkar. Chrome 111'den
+eskisinde kilitli pullar siyah görünüyordu, düzeldi. **Denetim:** `npm run denetim:hata` → "Eski tarayıcı", "Hakkında"; mağaza derlemesi yer tutucu kalırsa
+uyarır, uyarı sayfası yoksa durur. **Denenmedi:** gerçek telefon.
+
 ## Android paketi iskeleti ve simülatör denemesi (25 Aralık 2026; öneri, `ajans/android-iskelet`)
 
 Telefon uygulamasının iskeleti geldi (Cards Club'daki yöntem): dikey, tam ekran, çentik payı, titreşim, geri tuşu; "Çıkmak istiyor musun? → Evet"

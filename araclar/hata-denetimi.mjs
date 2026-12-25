@@ -348,6 +348,23 @@ for (const [dil, boy] of [['tr', [390, 844]], ['en', [320, 568]]])
       await p.tap('[data-sekme="turlar"]');
     }
   });
+// Eski tarayıcı (25 Aralık 2026): oyun yerine "Tarayıcını güncelle" sayfası çıkar. Burada tarayıcı eskiymiş gibi yapılır.
+for (const [dil, yazi] of [['tr', 'Tarayıcını güncelle'], ['en', 'Update your browser']])
+  await dene(`Eski tarayıcı (${dil})`, { boy: [320, 568], kayit: { 'minigolf.dil': dil } }, async (p, c) => {
+    await c.addInitScript(() => (CSS.supports = () => false));
+    await p.reload();
+    await p.waitForURL('**/tarayici-guncelle.html', { timeout: 8000 }).catch(() => {});
+    await cek(p, `eski-tarayici-${dil}`);
+    dogrula((await p.innerText('body')).startsWith(yazi), `"${yazi}" sayfası geliyor, seçili dilde`);
+  });
+await dene('Hakkında: yer tutucu yok, kapalı test notu var', { soru: '?ekran=hakkinda' }, async (p) => {
+  await p.tap(s('hakkinda-lisanslar'));
+  dogrula(!/\[/.test(await p.innerText(s('lisanslar'))), 'Lisanslar ve emeği geçenler: köşeli yer tutucu yok');
+  for (const sayfa of ['gizlilik', 'kosullar', 'kvkk']) {
+    await p.tap(s(`hakkinda-${sayfa}`));
+    dogrula((await p.innerText(s(`hukuk-${sayfa}`))).includes('Kapalı test sürümünde reklam yoktur'), `${sayfa}: kapalı test cümlesi`);
+  }
+});
 await dene('Dil değişince', { soru: '?bot=1&ekran=ayarlar' }, async (p) => {
   await p.tap('[data-dil="en"]');
   await p.waitForTimeout(200);
