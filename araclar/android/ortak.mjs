@@ -96,10 +96,10 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
       bekleyen.get(m.id)?.(m);
       bekleyen.delete(m.id);
     };
-    const oku = (kod) =>
+    const oku = (kod, sn = 15) =>
       new Promise((r, h) => {
         const id = ++no;
-        const sure = setTimeout(() => h(new Error('sayfa 15 saniyede cevap vermedi')), 15000);
+        const sure = setTimeout(() => h(new Error(`sayfa ${sn} saniyede cevap vermedi`)), sn * 1000);
         bekleyen.set(id, (m) => {
           clearTimeout(sure);
           m.result?.exceptionDetails ? h(new Error(m.result.exceptionDetails.exception?.description ?? 'sayfa hatası')) : r(m.result?.result?.value);
@@ -151,11 +151,11 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
     };
     // Yavaş simülatörde ekran, sayfanın birkaç saniye gerisinde kalır: görüntüden önce yeni kareler beklenir.
     const cizildi = async () => {
-      await oku('new Promise((r) => { let n = 4; const k = () => (n-- ? requestAnimationFrame(k) : r(1)); k(); })');
+      await oku('new Promise((r) => { let n = 4; const k = () => (n-- ? requestAnimationFrame(k) : r(1)); k(); })', 60);
       await bekle(3);
     };
     const olana = async (kosul, sn) => {
-      for (let i = 0; i < sn * 2; i++) {
+      for (const son = Date.now() + sn * 1000; Date.now() < son; ) {
         if (await oku(kosul)) return true;
         await bekle(0.5);
       }

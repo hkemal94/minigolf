@@ -42,7 +42,13 @@ export default async function oyunAkisi(d, { ucak, ozet }) {
     ozet.push([ad, d.hatalar.length === once ? 'temiz' : 'HATA']);
   };
   await adim('Stadyum: sahne, vuruş, geri tuşu, kapat-aç', () => birTur(d, 'stadyum', '4-stadyum', ucak));
+  // Fener'in sahnesini ekran kartı olmayan simülatör çok yavaş çizer (tam boy ekranda kare başına 4 saniyeden uzun): yalnız bu turda ekran aynı
+  // düzenle (411 × 914) daha az noktayla çizilir. Denenen adımlar aynı.
+  kabuk('wm size 540x1200; wm density 210');
+  await bekle(5);
   await adim('Fener: sahne, vuruş, geri tuşu, kapat-aç', () => birTur(d, 'fener', '5-fener', ucak));
+  kabuk('wm size reset; wm density reset');
+  await bekle(5);
   await adim('Çıkış: geri tuşu, "Evet" uygulamayı kapatır', () => cikis(d));
 }
 
@@ -90,6 +96,8 @@ async function sahne(d, s, t, ad) {
     d.goruntu(`${ad}-sahne-yok`);
     throw new Error(`${t.ad}: 3B sahne ${SAHNE_SN} saniyede gelmedi`);
   }
+  const kare = await s.oku('new Promise((r) => { const a = performance.now(); let n = 5; const k = () => (n-- ? requestAnimationFrame(k) : r((performance.now() - a) / 5)); requestAnimationFrame(k); })', 120);
+  console.log(`${t.ad}: kare ${Math.round(kare)} ms (simülatör işlemciyle çiziyor; telefonun hızı değil)`);
   console.log(`${t.ad}: sahne ${Math.round((Date.now() - once) / 1000)} sn'de geldi`);
   await s.cizildi();
   d.goruntu(`${ad}-sahne`);
