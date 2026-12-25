@@ -65,7 +65,7 @@ Oyunda düzeltildi: hazırlık kareler arasına yayıldı (`src/sahne/Isinma.tsx
 telefonda çizim kuyruğu da birikmiyor (`src/sahne/KuyrukSiniri.tsx`).
 Üçüncüsünde "Devam et" dokunuşu sayfaya ulaşmamıştı; ana ekranın boşuna çizdiği stat görüntüsü sayfayı meşgul ediyordu, o da kalktı.
 
-**Simülatörün sınırı:** ekran kartı yok, 3B'yi işlemci çizer; oyunun gerçek hızı buradan anlaşılmaz. İki turda ekran aynı düzenle daha az noktayla çizilir;
+**Simülatörün sınırı:** ekran kartı yok, 3B'yi işlemci çizer; oyunun gerçek hızı buradan anlaşılmaz. İki turda ekran aynı düzenle (411 × 914), daha az noktayla çizilir;
 adımlar ve denetimler aynı. Kemal'in telefonunda önce **Fener'in akıcılığına** bakılsın.
 
 **Denenmedi:** gerçek telefon (hız, titreşim, kamera deliği, simge), imza işi.
