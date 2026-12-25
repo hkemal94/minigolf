@@ -352,7 +352,8 @@ export function gokYansimasi(gl: WebGLRenderer): Texture {
   kure.setAttribute('color', new Float32BufferAttribute(renkler, 3));
   sahne.add(new Mesh(kure, new MeshBasicMaterial({ vertexColors: true, side: BackSide })));
   const uretici = new PMREMGenerator(gl);
-  gokDeposu = uretici.fromScene(sahne, 0.04).texture;
+  // 64: gök yumuşak bir geçiş, yansıması yalnız topta; 256 ile ekranda ayırt edilmiyor (en çok 1/255 fark), hazırlığı üçte birden kısa.
+  gokDeposu = uretici.fromScene(sahne, 0.04, 0.1, 100, { size: 64 }).texture;
   uretici.dispose();
   kure.dispose();
   return gokDeposu;
