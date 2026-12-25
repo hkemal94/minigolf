@@ -62,7 +62,8 @@ Henüz yok. Anahtar ve parola depoya, belgeye, sohbete yazılmaz; ajansa ve Kol'
 renk programlarını, dokuları ve gölgeyi o karede birden hazırlatıyordu; ekran kartının işi 4 saniyeyi geçince Android 14 "Buffer processing hung up due to
 stuck fence" diye uygulamayı durduruyor (öbür üç sürümde bu uyarı görülmedi).
 Oyunda düzeltildi: hazırlık kareler arasına yayıldı (`src/sahne/Isinma.tsx`), topun gök yansıması küçük hazırlanıyor (`src/oyun/dokular.ts`). Yavaş
-telefonda çizim kuyruğu da birikmiyor (`src/sahne/KuyrukSiniri.tsx`).
+telefonda çizim kuyruğu da birikmiyor (`src/sahne/KuyrukSiniri.tsx`). Android 14'te en uzun kare 5 saniyeden 2 saniyenin altına indi (son iki
+denemede oyun içinde en çok 1,9 ve 1,3 sn); günlükte her adımda "en uzun kare" yazar.
 Üçüncüsünde "Devam et" dokunuşu sayfaya ulaşmamıştı; ana ekranın boşuna çizdiği stat görüntüsü sayfayı meşgul ediyordu, o da kalktı.
 
 **Simülatörün sınırı:** ekran kartı yok, 3B'yi işlemci çizer; oyunun gerçek hızı buradan anlaşılmaz. İki turda ekran aynı düzenle (411 × 914), daha az noktayla çizilir;

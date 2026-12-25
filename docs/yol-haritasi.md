@@ -14,7 +14,7 @@
 
 **Oyunda:** Stadyum ve Fener açılırken bütün sahne tek karede hazırlanıyordu: o kare olağan karenin 11 katı sürüyor, yavaş telefonda ekran donuyordu (Android 14
 simülatöründe 5 saniye, telefon "yanıt vermiyor" diyordu). Artık "yükleniyor" yazısının arkasında parça parça hazırlanır (`src/sahne/Isinma.tsx`). Yavaş
-telefonda gölgeler kapanırken oyun ortasındaki donma da böyle kalktı. Fener'de arazi en son çizilir: 1. delikte kare süresi üçte bire indi. Görüntü aynı
+telefonda gölgeler kapanırken oyun ortasındaki donma da böyle kalktı. Fener'de arazi en son çizilir: 1. delikte kare süresi üçte bire indi. Kare 100 ms'den uzunsa çizim kuyruğu biriktirilmez. Görüntü aynı
 (eski ve yeni ekran görüntüleri nokta nokta karşılaştırıldı). Titreşimdeki "Web'de iPhone Safari…" notu telefon uygulamasında yok. **Denetim:** `npm run
 denetim:hata` → "Isınma". **Denenmedi:** gerçek telefon.
 
