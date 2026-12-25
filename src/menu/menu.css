@@ -56,9 +56,9 @@
 .mn-altmenu { flex: none; margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding-top: 2px; }
 
 /* Başlık: geri düğmesi, kurdele, DMC monogramı; altında kısa açıklama */
-.mn-baslik-serit { flex: none; display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; row-gap: 1px; }
+.mn-baslik-serit { flex: none; display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; align-items: center; row-gap: 1px; }
 .mn-ekran .mn-geri { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 1.6px solid var(--lacivert); }
-.mn-kurdele { width: 220px; height: 46px; }
+.mn-kurdele { width: 220px; max-width: 100%; height: 46px; }
 .mn-baslik-dmc { justify-self: end; }
 .mn-alt-baslik { grid-column: 1 / -1; text-align: center; font-size: 10.5px; opacity: 0.75; }
 

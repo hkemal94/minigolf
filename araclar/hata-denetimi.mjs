@@ -83,6 +83,9 @@ async function gitGel(p) {
   return arkada;
 }
 
+const DENEME_YAZISI = /DENEME|TEST VALUE|TRIAL|\((deneme|trial)\)/;
+const denemeYazisiYok = async (p, ne) => dogrula(!DENEME_YAZISI.test(await p.evaluate(() => document.getElementById('kok').textContent)), `${ne}: "(DENEME)" yazısı yok`);
+
 await dene('Ses · menüdeyken arka plan', {}, async (p) => {
   await p.tap(s('delik-sec'));
   await p.waitForTimeout(400);
@@ -259,6 +262,7 @@ await dene('Fener sınır: sınıra gelen vuruş delikte değilse delik biter', 
   dogrula(bitti, `${SINIR}. vuruştan sonra delik bitiyor, kartta sınır notu var`);
   if (!bitti) return console.log(`        (vuruş ${(await fenerOyun(p)).vurus}, kart yok)`);
   dogrula((await p.textContent('.oy-kart-sayi')) === String(SINIR), `skor ${SINIR}`);
+  await denemeYazisiYok(p, 'Fener delik sonu');
   dogrula((await p.getAttribute(s('yildiz'), 'data-adet')) === '1', 'yıldız Stadyum kuralıyla 1');
   await p.reload();
   dogrula(/2$/.test(await p.textContent(s('fener-en-iyi'))), 'kart açıkken yenileyince sıradaki delikten sürüyor');
@@ -281,6 +285,7 @@ await dene('Fener sınır: sınırı geçmiş eski kayıt', { soru: '?bot=1&ekra
   await p.waitForSelector(s('tur-sonu-pul'));
   await cek(p, 'fener-sinir-tur-sonu');
   dogrula((await p.textContent(s('toplam'))).trim() === String(17 * 3 + SINIR), 'tur sonu toplamı sınırlı skorla');
+  await denemeYazisiYok(p, 'Fener tur sonu');
   dogrula((await p.locator(s('sinir-isaret')).count()) === 1 && (await p.isVisible(s('sinir-aciklama'))), 'yalnız o delikte SINIR işareti, altında açıklaması');
 });
 await dene('Fener baştan başla', { boy: [320, 568], soru: '?bot=1&ekran=turlar', kayit: { ...fenerKaydi(6, { vurus: 2, top: [500, 0, 500] }), 'minigolf.dil': 'en' } }, async (p) => {
@@ -363,6 +368,7 @@ for (const boy of [[360, 640], [390, 844], [412, 915]])
         dogrula(tasan <= 0, 'delik sonu başlığı kesilmiyor');
         await p.tap(s('sonraki'));
         await p.waitForSelector(s('tur-sonu-pul'));
+        await denemeYazisiYok(p, 'Stadyum tur sonu');
         const kart = await kutu(p, s('tur-sonu'));
         dogrula(kart.y >= 0 && kart.y + kart.height <= boy[1], 'tur sonu kartı ekrana sığıyor (gerekirse içi kayıyor)');
         const ana = await kutu(p, s('tur-sonu-ana'));
@@ -372,6 +378,26 @@ for (const boy of [[360, 640], [390, 844], [412, 915]])
         await cek(p, `tur-sonu-${kod}`);
       });
     }
+
+// Menü ekranlarının başlığı en dar telefonda çerçevede kalıyor mu, oyuncuya "(DENEME)" görünüyor mu (25 Aralık 2026; DMC işareti taşıyordu).
+for (const dil of ['tr', 'en'])
+  for (const yazi of ['normal', 'buyuk'])
+    await dene(`Başlık 320 ${dil} ${yazi}`, { boy: [320, 568], kayit: { 'minigolf.dil': dil, 'minigolf.yaziBoyu': yazi } }, async (p) => {
+      await denemeYazisiYok(p, 'ana');
+      for (const ekran of ['delikler', 'turlar', 'pullar', 'ayarlar', 'hakkinda']) {
+        await p.goto(`${ADRES}?bot=1&ekran=${ekran}`);
+        await p.waitForSelector('.mn-kurdele');
+        const tasan = await p.evaluate(() => {
+          const c = document.querySelector('.mn-cerceve').getBoundingClientRect();
+          const l = [...document.querySelector('.mn-kurdele').parentElement.children].map((e) => e.getBoundingClientRect());
+          const y = document.querySelector('.mn-kurdele .kurdele-yazi');
+          return l.some((k) => k.left < c.left + 6 || k.right > c.right - 6) || y.scrollWidth > y.clientWidth;
+        });
+        await cek(p, `baslik-320-${dil}-${yazi}-${ekran}`);
+        dogrula(!tasan, `${ekran}: başlık çerçevede, yazısı kesilmiyor`);
+        await denemeYazisiYok(p, ekran);
+      }
+    });
 
 // Oyunun üst paneli ve alt düğmeleri (24 Aralık 2026: İngilizcede "0.9 m to the hole" panelden taşıyordu). Yazının kendisi ölçülür, kutusu değil.
 // Oyunda gerçek kayıtla açılır (9 vuruş); sonra 18 deliğin adı, 10 vuruş ve 10.5 m aynı kutulara yazılıp yeniden ölçülür.

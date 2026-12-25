@@ -174,7 +174,7 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
             <Kurdele className={`oy-kurdele${sinirda[sira] ? ' oy-kurdele-genis' : ''}`}>{sinirda[sira] ? m('oyna.sinirBaslik', no) : m('oyna.delikBitti', no)}</Kurdele>
             <div className="oy-kart-sayi">{vuruslar[sira]}</div>
             <div className="oy-kart-alt">
-              {m('oyna.vurus')} · {m('fener.tur.par', d.par)}
+              {m('oyna.vurus')} · {m('oyna.par', d.par)}
             </div>
             {sinirda[sira] && (
               <div className="oy-sinir-not" data-deneme="vurus-siniri">
