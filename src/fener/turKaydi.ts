@@ -10,7 +10,8 @@ export const FENER_DELIK_SAYISI = 18;
 // yarim: oynanan delikte vuruş yapıldıysa vuruş sayısı (cezalar içinde) ve topun yeri. 24 Aralık 2026'ya kadar saklanmıyordu: sayfa yenilenince
 // delik sıfır vuruşla baştan açılıyor, ceza siliniyordu. Stadyum'daki gibi (src/oyun/kayit.ts) aynı vuruşla aynı yerden sürer.
 export type YarimDelik = { vurus: number; top: [number, number, number] };
-export type FenerKaydi = { sira: number; vuruslar: number[]; yildizlar: number[]; yarim?: YarimDelik | null };
+export type FenerKaydi = { sira: number; vuruslar: number[]; yildizlar: number[]; yarim?: YarimDelik | null; sinirda?: boolean[] };
+// sinirda: vuruş sınırına gelip biten delikler (25 Aralık 2026; eski kayıtta yok, hepsi hayır sayılır).
 // Anahtarın adı taslak günlerinden; eski kayıtlar okunmaya devam etsin diye değişmedi.
 const ANAHTAR = 'minigolf.fenerTaslakTur';
 
@@ -33,7 +34,7 @@ export function fenerKaydiOku(): FenerKaydi | null {
     const yarim = v.sira < FENER_HAZIR.length ? yarimOku(v.yarim) : null;
     // İlk delikte hiç vuruş yapılmadıysa devam edilecek bir şey yok.
     if (v.sira === 0 && !yarim) return null;
-    return { sira: v.sira, vuruslar: v.vuruslar, yildizlar: v.yildizlar, yarim };
+    return { sira: v.sira, vuruslar: v.vuruslar, yildizlar: v.yildizlar, yarim, sinirda: FENER_HAZIR.map((_, i) => Array.isArray(v.sinirda) && v.sinirda[i] === true) };
   } catch {
     return null;
   }

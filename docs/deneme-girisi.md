@@ -37,6 +37,8 @@ dosyasından okur (`vite build --mode magaza`).
 Mağaza derlemesinde:
 
 - Hakkında'da Sürüm satırı yok (22 Aralık 2026; sürüm numarası belli olunca düz yazıyla geri gelir).
+- Taslak turlar, önizlemeler ve maketler (`?maket=…`, `?marka=1`, `?fenerOnizleme=1`, `?merkezOnizleme=1`, `?tur=zeytinyagi`, `?imperialOnizleme=1`)
+  ve yalnız onların modelleri yok (25 Aralık 2026; `src/main.tsx`, `vite.config.ts`). `araclar/deneme-denetimi.mjs` ikisini de denetler.
 - "Deneme sürümü" yazısı (ana ekran, oyun) yok; tur sonunda "Tur bitti" ve "Rozetler" yazar (`src/oyun/deneme.ts` → `WEB_DENEMESI`).
 - Telefonda eskiden kalmış "deneme modu açık" kaydı olsa bile deneme modu açılmaz.
 - Kod ve girişin parçaları pakete hiç girmez.

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { m, type MetinAnahtari } from '../metinler';
-import { PUAN } from '../oyun/ayarlar';
+import { KURAL, PUAN } from '../oyun/ayarlar';
 import { Simge } from '../marka/Simge';
 import { Kurdele, YildizRozet } from '../marka/Parcalar';
 import { useGeriTusu } from '../menu/geriTusu';
@@ -38,6 +38,8 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
   const [sira, setSira] = useState(() => (devam ? Math.min(devam.sira, FENER_HAZIR.length) : 0));
   const [vuruslar, setVuruslar] = useState<number[]>(() => (devam ? [...devam.vuruslar] : FENER_HAZIR.map(() => 0)));
   const [yildiz, setYildiz] = useState<number[]>(() => (devam ? [...devam.yildizlar] : FENER_HAZIR.map(() => 0)));
+  // Vuruş sınırına gelip biten delikler (Kemal, 9 Aralık 2026; KURAL.vurusSiniri): Stadyum'daki gibi kartta not, tur sonunda işaret.
+  const [sinirda, setSinirda] = useState<boolean[]>(() => (devam?.sinirda ? [...devam.sinirda] : FENER_HAZIR.map(() => false)));
   const [yeniden, setYeniden] = useState(0);
   // "Topa dön" düğmesi (Kemal, 9 Aralık 2026): her basışta artar, sahne kamerayı topa döndürür.
   const [topaDon, setTopaDon] = useState(0);
@@ -66,8 +68,8 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
     const yeni = JSON.stringify([b.no, b.durum === 'delikte', b.kayit]);
     if (yeni === sonYazilan.current) return;
     sonYazilan.current = yeni;
-    if (b.durum === 'delikte') fenerKaydiYaz({ sira: sira + 1, vuruslar: vuruslar.map((x, i) => (i === sira ? b.vurus : x)), yildizlar: yildiz.map((x, i) => (i === sira ? b.yildiz : x)) });
-    else fenerKaydiYaz({ sira, vuruslar, yildizlar: yildiz, yarim: b.kayit });
+    if (b.durum === 'delikte') fenerKaydiYaz({ sira: sira + 1, vuruslar: vuruslar.map((x, i) => (i === sira ? b.vurus : x)), yildizlar: yildiz.map((x, i) => (i === sira ? b.yildiz : x)), sinirda: sinirda.map((x, i) => (i === sira ? b.sinirda : x)) });
+    else fenerKaydiYaz({ sira, vuruslar, yildizlar: yildiz, sinirda, yarim: b.kayit });
   };
 
   // Top deliğe girince kısa bir an sonra delik sonu kartı (top delikte görünsün).
@@ -76,10 +78,11 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
     const z = window.setTimeout(() => {
       setVuruslar(vuruslar.map((x, i) => (i === sira ? bilgi.vurus : x)));
       setYildiz(yildiz.map((x, i) => (i === sira ? bilgi.yildiz : x)));
+      setSinirda(sinirda.map((x, i) => (i === sira ? bilgi.sinirda : x)));
       setDelikSonu(true);
     }, 900);
     return () => window.clearTimeout(z);
-  }, [bilgi, delikSonu, turSonu, no, sira, vuruslar, yildiz]);
+  }, [bilgi, delikSonu, turSonu, no, sira, vuruslar, yildiz, sinirda]);
 
   const sonraki = () => {
     setDelikSonu(false);
@@ -97,6 +100,7 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
     setTurPulu(null);
     setVuruslar(FENER_HAZIR.map(() => 0));
     setYildiz(FENER_HAZIR.map(() => 0));
+    setSinirda(FENER_HAZIR.map(() => false));
     setDelikSonu(false);
     setBilgi(null);
     setSira(0);
@@ -122,7 +126,7 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
 
   return (
     <div className="fo-sayfa" data-deneme="fener-turu">
-      <FenerSahnesi gorunus="fener" sayac={0} oyna={no} yeniden={yeniden} bildir={sahneBildir} kontrolRef={kontrolRef} topaDon={topaDon} acilis={acilis} yuklendi={() => setYuklendi(true)} />
+      <FenerSahnesi gorunus="fener" sayac={0} oyna={no} yeniden={yeniden} bildir={sahneBildir} kontrolRef={kontrolRef} topaDon={topaDon} acilis={acilis} sinir={KURAL.vurusSiniri} yuklendi={() => setYuklendi(true)} />
       {!yuklendi && (
         <div className="oy-yukleniyor fo-yukleniyor" data-deneme="fener-yukleniyor">
           {m('fener.tur.yukleniyor')}
@@ -167,11 +171,16 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
       {delikSonu && no !== null && d && (
         <div className="oy-perde">
           <div className="oy-kart cift-cerceve" data-deneme="delik-sonu">
-            <Kurdele className="oy-kurdele">{m('oyna.delikBitti', no)}</Kurdele>
+            <Kurdele className={`oy-kurdele${sinirda[sira] ? ' oy-kurdele-genis' : ''}`}>{sinirda[sira] ? m('oyna.sinirBaslik', no) : m('oyna.delikBitti', no)}</Kurdele>
             <div className="oy-kart-sayi">{vuruslar[sira]}</div>
             <div className="oy-kart-alt">
               {m('oyna.vurus')} · {m('fener.tur.par', d.par)}
             </div>
+            {sinirda[sira] && (
+              <div className="oy-sinir-not" data-deneme="vurus-siniri">
+                {m('oyna.sinirNot', KURAL.vurusSiniri)}
+              </div>
+            )}
             <div className="oy-yildizlar" data-deneme="yildiz" data-adet={yildiz[sira]}>
               {yildizlar(yildiz[sira], 34)}
             </div>
@@ -218,7 +227,14 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
                       <div className="oy-tablo-yer">{m(`fener.yer.${n}` as MetinAnahtari)}</div>
                     </td>
                     <td className="oy-tablo-orta">{taslakDelik(n)!.par}</td>
-                    <td className="oy-tablo-orta oy-tablo-sayi">{vuruslar[i]}</td>
+                    <td className="oy-tablo-orta oy-tablo-sayi">
+                      {vuruslar[i]}
+                      {sinirda[i] && (
+                        <span className="oy-sinir-isaret" title={m('oyna.sinirAciklama', KURAL.vurusSiniri)} data-deneme="sinir-isaret">
+                          {m('oyna.sinirIsaret')}
+                        </span>
+                      )}
+                    </td>
                     <td className="oy-tablo-sag">
                       <div className="oy-yildizlar oy-yildizlar-kucuk">{yildizlar(yildiz[i], 12)}</div>
                     </td>
@@ -237,6 +253,11 @@ export default function FenerTuru({ anaEkran, devam }: { anaEkran: () => void; d
                 </tr>
               </tbody>
             </table>
+            {sinirda.some(Boolean) && (
+              <div className="oy-sinir-aciklama" data-deneme="sinir-aciklama">
+                <span className="oy-sinir-isaret">{m('oyna.sinirIsaret')}</span> {m('oyna.sinirAciklama', KURAL.vurusSiniri)}
+              </div>
+            )}
             {turPulu === 'tamam' ? (
               // Serinin üç pulu ve büyük pulu zaten alınmış: bu bitiş pul vermez
               <div className="oy-pul-kazanildi" data-deneme="tur-sonu-pul" data-pul="tamam">
