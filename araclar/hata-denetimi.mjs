@@ -249,6 +249,32 @@ await dene('Fener: eski ve bozuk yarım delik kaydı', { soru: '?bot=1&ekran=tur
   }, FENER_KAYIT);
   dogrula((await fenerYenile(p)).vurus === 0, 'bozuk ya da eski kayıtta delik baştan açılıyor');
 });
+// Telefon yavaşken (25 Aralık 2026; Android simülatöründe görüldü): parmak hızla çekilip kalkınca sayfa son hareketi ayrı haber vermeyebilir;
+// güç parmağın kalktığı yerden hesaplanmalı. Burada son hareket bilerek gönderilmez.
+for (const tur of ['stadyum', 'fener'])
+  await dene(`Yavaş telefonda vuruş (${tur})`, { soru: `?bot=1${tur === 'fener' ? '&ekran=turlar' : ''}` }, async (p, c) => {
+    if (tur === 'fener') {
+      if (!(await fenerAc(p))) return;
+      await fenerHazir(p);
+    } else {
+      await p.tap(s('oyna'));
+      await hazir(p);
+      await p.waitForTimeout(800);
+    }
+    const [x, y] = tur === 'fener' ? (await fenerOyun(p)).ekran : (await durum(p)).topEkran;
+    const vurus = async () => (tur === 'fener' ? (await fenerOyun(p)).vurus : (await durum(p)).vuruslar[0]);
+    await p.evaluate(([x, y]) => {
+      const alan = document.elementFromPoint(x, y);
+      const olay = (tip, yy) => alan.dispatchEvent(new PointerEvent(tip, { pointerId: 1, pointerType: 'touch', isPrimary: true, bubbles: true, cancelable: true, clientX: x, clientY: yy }));
+      const asil = Element.prototype.setPointerCapture; // uydurma parmak yakalanamaz
+      Element.prototype.setPointerCapture = () => {};
+      olay('pointerdown', y);
+      olay('pointermove', y + 5);
+      olay('pointerup', y + 70);
+      Element.prototype.setPointerCapture = asil;
+    }, [x, y]);
+    dogrula(await vurus().then(async (v) => v === 1 || (await p.waitForTimeout(1500), (await vurus()) === 1)), 'hızlı çekip bırakınca topa vuruluyor');
+  });
 // Fener'de vuruş sınırı ve "Baştan başla" (25 Aralık 2026). Sınırın değeri src/oyun/ayarlar.ts → KURAL.vurusSiniri.
 const SINIR = Number(readFileSync(new URL('../src/oyun/ayarlar.ts', import.meta.url), 'utf8').match(/^\s*vurusSiniri: (\d+)/m)[1]);
 const kisaBekle = (p, secici, ms = 8000) => p.waitForSelector(secici, { timeout: ms }).then(() => true, () => false);
@@ -322,6 +348,76 @@ for (const [dil, boy] of [['tr', [390, 844]], ['en', [320, 568]]])
       await p.tap('[data-sekme="turlar"]');
     }
   });
+// Ana ekranın stat vitrini kıpırdamaz; boştayken çizmemeli (25 Aralık 2026: saniyede yüzlerce çizim yapıyordu, telefonu boşuna yorar).
+await dene('Vitrin boştayken çizmiyor', {}, async (p, c) => {
+  await c.addInitScript(() => {
+    window.cizim = 0;
+    const asil = WebGL2RenderingContext.prototype.drawElements;
+    WebGL2RenderingContext.prototype.drawElements = function (...x) {
+      window.cizim++;
+      return asil.apply(this, x);
+    };
+  });
+  await p.reload();
+  await p.waitForFunction(() => window.cizim > 0);
+  await p.waitForTimeout(4000);
+  const sayi = () => p.evaluate(() => window.cizim);
+  const ilk = await sayi();
+  await p.waitForTimeout(2000);
+  dogrula((await sayi()) === ilk, 'boştayken yeni çizim yok');
+  await p.evaluate(() => {
+    window.kayip = document.querySelector('.mn-vitrin canvas').getContext('webgl2').getExtension('WEBGL_lose_context');
+    window.kayip.loseContext();
+  });
+  await p.waitForTimeout(500);
+  await p.evaluate(() => window.kayip.restoreContext());
+  await p.waitForTimeout(2500);
+  dogrula((await sayi()) > ilk, '3B belleği geri gelince yeniden çiziliyor');
+});
+// Sahne parça parça ısınır (src/sahne/Isinma.tsx; 25 Aralık 2026): bütün programlar tek karede derlenince yavaş telefonda ekran saniyelerce donuyordu.
+for (const tur of ['stadyum', 'fener'])
+  await dene(`Isınma: ilk kare ekranı dondurmuyor (${tur})`, { soru: `?bot=1${tur === 'fener' ? '&ekran=turlar' : ''}` }, async (p, c) => {
+    await c.addInitScript(() => {
+      const kareler = (window.programlar = []); // her karede derlenen program sayısı
+      const asil = WebGL2RenderingContext.prototype.linkProgram;
+      WebGL2RenderingContext.prototype.linkProgram = function (x) {
+        kareler[kareler.length - 1]++;
+        return asil.call(this, x);
+      };
+      const kare = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = (is) => kare((t) => (kareler.push(0), is(t)));
+    });
+    await p.reload();
+    await p.waitForTimeout(3000);
+    await p.evaluate(() => (window.programlar.length = 0, window.programlar.push(0)));
+    if (tur === 'fener') {
+      if (!(await fenerAc(p))) return;
+      await fenerHazir(p);
+    } else {
+      await p.tap(s('oyna'));
+      await hazir(p);
+    }
+    await p.waitForTimeout(600);
+    const { enCok, toplam } = await p.evaluate(() => ({ enCok: Math.max(...window.programlar), toplam: window.programlar.reduce((a, b) => a + b, 0) }));
+    dogrula(toplam > 5 && enCok <= toplam / 2, `${toplam} program birden çok kareye yayılıyor (tek karede en çok ${enCok})`);
+  });
+// Eski tarayıcı (25 Aralık 2026): oyun yerine "Tarayıcını güncelle" sayfası çıkar. Burada tarayıcı eskiymiş gibi yapılır.
+for (const [dil, yazi] of [['tr', 'Tarayıcını güncelle'], ['en', 'Update your browser']])
+  await dene(`Eski tarayıcı (${dil})`, { boy: [320, 568], kayit: { 'minigolf.dil': dil } }, async (p, c) => {
+    await c.addInitScript(() => (CSS.supports = () => false));
+    await p.reload();
+    await p.waitForURL('**/tarayici-guncelle.html', { timeout: 8000 }).catch(() => {});
+    await cek(p, `eski-tarayici-${dil}`);
+    dogrula((await p.innerText('body')).startsWith(yazi), `"${yazi}" sayfası geliyor, seçili dilde`);
+  });
+await dene('Hakkında: yer tutucu yok, kapalı test notu var', { soru: '?ekran=hakkinda' }, async (p) => {
+  await p.tap(s('hakkinda-lisanslar'));
+  dogrula(!/\[/.test(await p.innerText(s('lisanslar'))), 'Lisanslar ve emeği geçenler: köşeli yer tutucu yok');
+  for (const sayfa of ['gizlilik', 'kosullar', 'kvkk']) {
+    await p.tap(s(`hakkinda-${sayfa}`));
+    dogrula((await p.innerText(s(`hukuk-${sayfa}`))).includes('Kapalı test sürümünde reklam yoktur'), `${sayfa}: kapalı test cümlesi`);
+  }
+});
 await dene('Dil değişince', { soru: '?bot=1&ekran=ayarlar' }, async (p) => {
   await p.tap('[data-dil="en"]');
   await p.waitForTimeout(200);

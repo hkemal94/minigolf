@@ -33,6 +33,7 @@ function dilBolumu(s, d, dil) {
     <p class="taslak">${kacir(d['hukuk.taslak'])}</p>
     <h1>${kacir(d[`hukuk.${s}.baslik`])}</h1>
     <p class="alt">${kacir(d['oyun.ad'])} · ${kacir(d['oyun.sirket'])} · ${kacir(d['hukuk.sonGuncelleme'])}</p>
+    <p class="not">${kacir(d['hukuk.kapaliTest'])}</p>
 ${govde}
     <p class="imza">${kacir(d['marka.imza'])}</p>
   </section>`;
@@ -62,6 +63,7 @@ function sayfa(s) {
     .alt { margin: 2px 0 12px; font-size: 12.5px; opacity: 0.7; }
     h2 { margin: 16px 0 2px; font-size: 15px; font-weight: 600; }
     p { margin: 0; font-size: 14.5px; overflow-wrap: anywhere; }
+    .not { font-weight: 600; }
     .imza { margin-top: 18px; font-size: 12.5px; opacity: 0.7; }
   </style>
 </head>

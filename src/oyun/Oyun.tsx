@@ -11,6 +11,8 @@ import { renkKorluguOku } from './gorunum';
 import { Duraklat, type DuraklatGorunumu } from './Duraklat';
 import { alttakiZemin, vur, yeniTop } from './fizik';
 import { deligeGirdi, efekt, suyaDustu } from '../ses/ses';
+import { Isinma } from '../sahne/Isinma';
+import { KuyrukSiniri } from '../sahne/KuyrukSiniri';
 import { useOrtamSesi } from '../ses/ortam';
 import { vurusHizi } from './tahmin';
 import { KucukPlan, planNoktasi } from './KucukPlan';
@@ -179,6 +181,11 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
   const hareket = useRef<Hareket>({ tur: 'yok' });
   const sonUzaklik = useRef('');
   const yuklendiRef = useRef(false);
+  // "Yükleniyor" yazısı sahne ısınınca kalkar (src/sahne/Isinma.tsx).
+  const isindiRef = useRef(false);
+  const isindi = useCallback(() => {
+    isindiRef.current = true;
+  }, []);
 
   // Deneme için (yalnız ?bot=1 ile): oyunun hâlini okumaya yarar; oyunu değiştirmez.
   useEffect(() => {
@@ -375,7 +382,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
       nokta.setAttribute('cx', px.toFixed(1));
       nokta.setAttribute('cy', py.toFixed(1));
     }
-    if (!yuklendiRef.current && d.kamera) {
+    if (!yuklendiRef.current && d.kamera && isindiRef.current) {
       yuklendiRef.current = true;
       setYuklendi(true);
     }
@@ -484,6 +491,8 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
 
   const kalkti = (e: ReactPointerEvent) => {
     if (!parmaklar.current.has(e.pointerId)) return;
+    // Güç ve yön parmağın kalktığı yerden: telefon yavaşken son hareket ayrı haber verilmeyebiliyor, vuruş kısa kalıyor ya da hiç olmuyordu (25 Aralık 2026).
+    if (e.type === 'pointerup' && hareket.current.tur === 'nisan') oynadi(e);
     parmaklar.current.delete(e.pointerId);
     const h = hareket.current;
     if (h.tur === 'nisan' && h.kimlik === e.pointerId) {
@@ -617,7 +626,9 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
         >
           <Suspense fallback={null}>
             <OyunSahnesi key={`${no}-${tekrar}`} durum={durum} olay={olay} kare={kare} renkKorlugu={renkKorlugu} />
+            <Isinma bitti={isindi} />
           </Suspense>
+          <KuyrukSiniri />
         </Canvas>
       </div>
 

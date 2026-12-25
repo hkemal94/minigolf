@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Capacitor } from '@capacitor/core';
 
 // TELEFONUN GERİ TUŞU (Kemal, 8 Aralık 2026: "geri oyunu hiçbir zaman kapatmaz"). Oyun tek sayfa; eskiden tarayıcının
 // geçmişinde oyuna ait kayıt yoktu, Android'in geri tuşu (ya da geri kaydırma) oyundan çıkıp bir önceki siteye dönüyordu.
@@ -7,6 +8,8 @@ import { useEffect, useRef } from 'react';
 //   açık pencere → kapanır · delik → ana ekran (ilerleme korunur) · Ayarlar, Hakkında, açık metin → bir üst
 //   ana ekran → "Çıkmak istiyor musun?"; Evet → tarayıcının kendi geri davranışı (tarayiciyaBirak).
 // Geri işleri bir yığında durur: en son açılan (en üstteki) önce çalışır. Ekran useGeriTusu(is, aktif) der.
+// Telefon uygulamasında (25 Aralık 2026) geçmiş kullanılmaz: geri tuşu doğrudan Android'den gelir (MainActivity.java → "telefonGeri"),
+// "Evet" uygulamayı kapatır. Yöntem Cards Club'daki gibi.
 // Kart oyunundaki (Cards Club, src/oyun/geriYigini.ts) yapının bu oyuna uyarlanmışı.
 
 type Kayit = { no: number; is: () => void };
@@ -17,10 +20,11 @@ let araKayit = false; // geçmişte bizim koyduğumuz ara kayıt duruyor mu
 let yoksay = 0; // kendi geri almamızdan gelecek "popstate" sayısı
 let birakildi = false; // Evet denince: geri tuşu tarayıcıya bırakıldı
 
+const TELEFON = Capacitor.isNativePlatform();
 const ARA = { minigolfGeri: true };
 
 function araKoy() {
-  if (araKayit || birakildi || yigin.length === 0) return;
+  if (TELEFON || araKayit || birakildi || yigin.length === 0) return;
   window.history.pushState(ARA, '');
   araKayit = true;
 }
@@ -43,6 +47,10 @@ function geriBasildi() {
 function kur() {
   if (kuruldu) return;
   kuruldu = true;
+  if (TELEFON) {
+    window.addEventListener('telefonGeri', () => yigin[yigin.length - 1]?.is());
+    return;
+  }
   window.addEventListener('popstate', geriBasildi);
   // Evet'ten sonra tarayıcı geri gidemediyse (önceki sayfa yok) oyun açık kalır: ilk dokunuşta geri tuşu yeniden oyunun olur.
   window.addEventListener('pointerdown', () => {
@@ -71,6 +79,10 @@ export function useGeriTusu(is: () => void, aktif = true) {
 
 // "Çıkmak istiyor musun?" → Evet: ara kaydı geri alır, sonra tarayıcı kendi geri davranışını yapar.
 export function tarayiciyaBirak() {
+  if (TELEFON) {
+    void import('@capacitor/app').then(({ App }) => App.exitApp());
+    return;
+  }
   birakildi = true;
   if (araKayit) {
     araKayit = false;

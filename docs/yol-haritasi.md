@@ -8,7 +8,32 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
-**Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Bu oyunun Android paketi henüz yok; deneme iş akışı paket işi başlarken ilk adım olarak kurulur.
+**Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Bu oyunda deneme iş akışı kuruldu (25 Aralık; `docs/magaza/android-paketi.md`).
+
+## Sahne ekranı dondurmadan açılıyor (25 Aralık 2026; öneri, `ajans/paket-oncesi-eksikler`)
+
+**Oyunda:** Stadyum ve Fener açılırken bütün sahne tek karede hazırlanıyordu: o kare olağan karenin 11 katı sürüyor, yavaş telefonda ekran donuyordu (Android 14
+simülatöründe 5 saniye, telefon "yanıt vermiyor" diyordu). Artık "yükleniyor" yazısının arkasında parça parça hazırlanır (`src/sahne/Isinma.tsx`). Yavaş
+telefonda gölgeler kapanırken oyun ortasındaki donma da böyle kalktı. Fener'de arazi en son çizilir: 1. delikte kare süresi üçte bire indi. Kare 100 ms'den uzunsa çizim kuyruğu biriktirilmez. Görüntü aynı
+(eski ve yeni ekran görüntüleri nokta nokta karşılaştırıldı). Titreşimdeki "Web'de iPhone Safari…" notu telefon uygulamasında yok. **Denetim:** `npm run
+denetim:hata` → "Isınma". **Denenmedi:** gerçek telefon.
+
+## Paketten önce dört eksik (25 Aralık 2026; öneri, `ajans/paket-oncesi-eksikler`)
+
+**Oyunda:** (1) Lisanslar ve emeği geçenler'de yer tutucu yerine yalnız "Kems Company" (Kemal, 23 Aralık); (2) gizlilik, KVKK ve koşulların başında "Kapalı test
+sürümünde reklam yoktur; reklam bölümleri reklamlı sürümle geçerli olur." (Cards Club'ın cümlesi; hukukçu bakmadı); (3) telefon uygulamasında Hakkında → Sürüm "1.0"
+yazar, Android paketinden okunur; (4) tarayıcısı çok eski telefonda (Chrome 88 öncesi) boş ekran yerine "Tarayıcını güncelle" sayfası çıkar. Chrome 111'den
+eskisinde kilitli pullar siyah görünüyordu, düzeldi. Ana ekrandaki ve Turlar'daki stat görüntüsü artık yalnız gerekince çizilir (görüntü birebir aynı, telefon boşuna yorulmaz). **Denetim:** `npm run denetim:hata` → "Eski tarayıcı", "Hakkında"; mağaza derlemesi yer tutucu kalırsa
+uyarır, uyarı sayfası yoksa durur. **Denenmedi:** gerçek telefon.
+
+## Android paketi iskeleti ve simülatör denemesi (25 Aralık 2026; öneri, `ajans/android-iskelet`)
+
+Telefon uygulamasının iskeleti geldi (Cards Club'daki yöntem): dikey, tam ekran, çentik payı, titreşim, geri tuşu; "Çıkmak istiyor musun? → Evet"
+uygulamayı kapatır. Reklam ve satın alma yok. İmza yok, Play'e yüklenen yok. Paket kimliği ve telefondaki ad **geçici**, Kemal onaylayacak.
+Ayrıntı `docs/magaza/android-paketi.md`. Her paket Android 13–16 simülatöründe açılır, Stadyum ve Fener'de vuruş yapılır; yeşil olmadan imzalanmaz.
+**Denemenin bulduğu iki kusur, web'de de düzeldi:** telefon yavaşken hızlı çekip bırakınca vuruş kısa kalıyor ya da hiç olmuyordu; eski Chrome'da ana
+ekrandaki tur kartının çubuğu görünmüyordu. **Metin:** telefonun Google yedeklemesi (gizlilik, koşullar, KVKK; Cards Club'ın cümleleri, hukukçu bakmadı).
+Görüntü: `docs/ekranlar/android-iskelet/`. **Denenmedi:** gerçek telefon (hız, titreşim, çentik, simge), imza.
 
 ## Kapalı testten önce küçükler (25 Aralık 2026; öneri, `ajans/test-oncesi-kucukler`)
 

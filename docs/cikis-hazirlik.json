@@ -51,10 +51,10 @@
     "tarih": "2026-12-14"
    },
    "lisanslar": {
-    "durum": "taslak",
+    "durum": "yapildi",
     "sira": "Ajans",
     "kanit": "docs/lisanslar.md",
-    "not": "Oyunda Hakkında'da lisanslar var; emeği geçenler satırı ekranda hâlâ boş yer tutucu. DK Lite'ta \"yalnız Kems Company\" kararı 23 Aralık'ta geldi (Kemal: ikisi aynı olsun); oyuna işlenmedi.",
+    "not": "Oyunda Hakkında'da lisanslar var; Yapım satırı \"Kems Company\" (Kemal, 23 Aralık: yalnız Kems Company; 25 Aralık'ta işlendi).",
     "tarih": "2026-12-24"
    },
    "app-ads": {
@@ -111,21 +111,23 @@
     "not": "Uygulama içeriği beyanları taslağı yok."
    },
    "android-paketi": {
-    "durum": "yapilmadi",
-    "sira": "sonra",
-    "kanit": "docs/deneme-girisi.md",
-    "not": "Telefon uygulaması paketi yok; yalnız mağaza için web derlemesi var."
+    "durum": "taslak",
+    "sira": "Kemal",
+    "kanit": "docs/magaza/android-paketi.md",
+    "not": "25 Ara: paketin iskeleti (1.0.0) hazır, reklamsız, imzasız; Android 13–16 simülatöründe açılıp oynandı. Uygulama kimliği (company.kems.minigolfclub) ve telefondaki ad (Minigolf Club) geçici: Kemal ilk yüklemeden önce onaylar. Gerçek telefonda açılmadı.",
+    "tarih": "2026-12-25"
    },
    "acilis-denemesi": {
-    "durum": "yapilmadi",
+    "durum": "yapildi",
     "sira": "sonra",
-    "not": "Android paketi henüz yok. Paket yapılınca imzadan önce simülatörde açılış denemesinden geçer (Kemal, 24 Aralık).",
-    "tarih": "2026-12-24"
+    "not": "Android 13–16: üç açılış (biri uçak modunda), Stadyum ve Fener’de vuruş, geri tuşu, kapat-aç, çıkış. Her pakette yeniden çalışır; yeşil olmadan imzalanmaz (Kemal, 24 Aralık).",
+    "tarih": "2026-12-25",
+    "kanit": "docs/magaza/android-paketi.md"
    },
    "yukleme-anahtari": {
     "durum": "yapilmadi",
     "sira": "sonra",
-    "not": "Android paketi olmadığı için yükleme anahtarı ve sırlar yok."
+    "not": "Anahtar ve sırlar yok; paket imzalanmadı. Yolu docs/magaza/android-paketi.md’de."
    },
    "play-uygulama": {
     "durum": "yapilmadi",
@@ -137,14 +139,14 @@
     "durum": "yapilmadi",
     "sira": "sonra",
     "kanit": "docs/magaza/kapali-test.md",
-    "not": "Android paketi yok; önce Cards Club çıkar. AdMob'da bu oyunun kaydı açılmadı.",
+    "not": "Önce Cards Club çıkar. AdMob'da bu oyunun kaydı açılmadı.",
     "tarih": "2026-12-24"
    },
    "testci-listesi": {
     "durum": "yapilmadi",
     "sira": "sonra",
     "kanit": "docs/magaza/kapali-test.md",
-    "not": "Android paketi yok; önce Cards Club çıkar. Play'de uygulama ve test kanalı yok.",
+    "not": "Önce Cards Club çıkar. Play'de uygulama ve test kanalı yok.",
     "tarih": "2026-12-24"
    },
    "testci-siparisi": {
@@ -158,7 +160,7 @@
     "durum": "yapilmadi",
     "sira": "sonra",
     "kanit": "docs/magaza/kapali-test.md",
-    "not": "Android paketi yok. Paket çıkınca dahili uygulama paylaşımıyla Kemal'in telefonunda açılır.",
+    "not": "Paket imzalanınca dahili uygulama paylaşımıyla Kemal'in telefonunda açılır.",
     "tarih": "2026-12-24"
    },
    "kapali-test": {
@@ -225,7 +227,7 @@
      "id": "hakkinda",
      "ad": "Hakkında / künye",
      "durum": "var",
-     "not": "src/menu/Hakkinda.tsx: Ayarlar'dan açılan tek alt sayfa: logo, Kems Company, Sürüm (yalnız web sürümünde; içinde iki aşamalı deneme girişi, 13 Aralık; mağaza paketinde satır yok, sürüm numarası belli olunca gelir), Destek e-postası, Gizlilik, Kullanım koşulları, KVKK, Lisanslar ve emeği geçenler aynı sayfada açılır kapanır"
+     "not": "src/menu/Hakkinda.tsx: Ayarlar'dan açılan tek alt sayfa: logo, Kems Company, Sürüm (yalnız web sürümünde; içinde iki aşamalı deneme girişi, 13 Aralık; mağaza paketinde düz yazı sürüm numarası), Destek e-postası, Gizlilik, Kullanım koşulları, KVKK, Lisanslar ve emeği geçenler aynı sayfada açılır kapanır"
     }
    ]
   },
@@ -380,8 +382,8 @@
     {
      "id": "lisanslarEmegiGecenler",
      "ad": "Lisanslar ve emeği geçenler",
-     "durum": "yarim",
-     "not": "Oyun içinde Hakkında → Lisanslar ve emeği geçenler (docs/lisanslar.md'den: yazı tipi, yazılım, doku ve ses kaynakları, Kems Company modelleri, logo ve pullar). Emeği geçenler satırı yer tutucu; DK Lite'taki gibi \"yalnız Kems Company\" yazılacak"
+     "durum": "var",
+     "not": "Oyun içinde Hakkında → Lisanslar ve emeği geçenler (docs/lisanslar.md'den: yazı tipi, yazılım, doku ve ses kaynakları, Kems Company modelleri, logo ve pullar). Yapım: yalnız Kems Company"
     }
    ]
   },

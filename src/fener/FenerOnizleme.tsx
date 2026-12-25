@@ -46,6 +46,8 @@ import { OynaSahne, TaslakPistler, type OyunBilgisi } from './Oyna';
 import type { YarimDelik } from './turKaydi';
 import { DELIK_15, TASLAK_DELIKLER, dunyaya, taslakDelik, yerele } from './deliklerTaslak';
 import { ARAZI_RENGI as FENER_ARAZI, MODEL_RENGI } from './renkler';
+import { Isinma } from '../sahne/Isinma';
+import { KuyrukSiniri } from '../sahne/KuyrukSiniri';
 import { GunGogu, GunIsigi, agacBicimi, birlestir } from '../sahne/GunIsigi';
 import { ETEK, HARPUSTA, TARZ } from '../sahne/tarz';
 import './fener.css';
@@ -143,7 +145,8 @@ function Arazi() {
   }, [dokular]);
   return (
     <group>
-      <mesh geometry={geo} material={malzeme} receiveShadow castShadow />
+      {/* Arazinin rengi pahalı hesaplanır: en son çizilir, binaların ve pistlerin kapattığı yer hiç hesaplanmaz (görüntü aynı) */}
+      <mesh geometry={geo} material={malzeme} receiveShadow castShadow renderOrder={1} />
       <mesh geometry={etek} material={etekM} />
     </group>
   );
@@ -985,6 +988,7 @@ function Yuklendi({ bildir }: { bildir: () => void }) {
 // topaDon: "Topa dön" düğmesine her basışta artar (Fener turu; 9 Aralık 2026).
 export function FenerSahnesi({ gorunus, sayac, oyna, yeniden, bildir, kontrolRef, topaDon = 0, acilis, yuklendi, sinir }: { gorunus: Gorunus; sayac: number; oyna: number | null; yeniden: number; bildir: (b: OyunBilgisi) => void; kontrolRef: { current: OrbitControls | null }; topaDon?: number; acilis?: YarimDelik | null; yuklendi?: () => void; sinir?: number }) {
   const [uzak, setUzak] = useState(true);
+  const [isindi, setIsindi] = useState(false); // Fener turu: sahne "yükleniyor" yazısının arkasında ısınır (src/sahne/Isinma.tsx)
   // Topun önünde kalınca şeffaflaşabilen her şey (arazi, yollar, bitki ve kaya, duvarlar, fener, pistler; src/fener/Oyna.tsx).
   const engelRef = useRef<Group>(null);
   return (
@@ -1006,10 +1010,12 @@ export function FenerSahnesi({ gorunus, sayac, oyna, yeniden, bildir, kontrolRef
           <Pistler />
           </group>
           <Siglik />
-          {yuklendi && <Yuklendi bildir={yuklendi} />}
+          {yuklendi && !isindi && <Isinma bitti={() => setIsindi(true)} />}
+          {yuklendi && isindi && <Yuklendi bildir={yuklendi} />}
         </DokuluSahne>
       </Suspense>
       <Deniz />
+      <KuyrukSiniri />
       {oyna === null && !ISARETSIZ && <Isaretler uzakGrup={uzak} />}
       <Kontrol gorunus={gorunus} sayac={sayac} kontrolRef={kontrolRef} uzaklikBildir={setUzak} />
       {OLCUM && <Olcum />}

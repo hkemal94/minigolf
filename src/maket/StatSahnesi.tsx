@@ -114,20 +114,25 @@ type Ozellik = {
   // Model çizilmesin (modelde olmayan kapalı yerler: duşlar).
   modelsiz?: boolean;
   kesimler?: Kesim[];
+  // Kıpırdamayan sahne: yalnız bir şey değişince çizilir (ana ekranın ve Turlar'ın vitrini; 25 Aralık 2026). Sürekli çizmek telefonu boşuna yorar.
+  durgun?: boolean;
   children?: ReactNode;
 };
 
-export function StatSahnesi({ konum, hedef, zoom, golgeMerkez = hedef, golgeYaricap = 40, arkaPlan = renk.krem, gorusAcisi, modelsiz = false, kesimler, children }: Ozellik) {
+export function StatSahnesi({ konum, hedef, zoom, golgeMerkez = hedef, golgeYaricap = 40, arkaPlan = renk.krem, gorusAcisi, modelsiz = false, kesimler, durgun = false, children }: Ozellik) {
   const [gx, gy, gz] = golgeMerkez;
   return (
     <Canvas
       shadows
+      frameloop={durgun ? 'demand' : 'always'}
       orthographic={!gorusAcisi}
       dpr={[1, 2]}
       camera={gorusAcisi ? { position: konum, fov: gorusAcisi, near: 0.1, far: 1000 } : { position: konum, zoom, near: 0.1, far: 1000 }}
       gl={{ preserveDrawingBuffer: true }}
-      onCreated={({ gl }) => {
+      onCreated={({ gl, invalidate }) => {
         gl.localClippingEnabled = true;
+        // Telefon arka plandayken 3B belleği geri alırsa dönünce yeniden çizilsin.
+        if (durgun) gl.domElement.addEventListener('webglcontextrestored', () => invalidate());
       }}
     >
       <Kamera konum={konum} hedef={hedef} zoom={zoom} />
