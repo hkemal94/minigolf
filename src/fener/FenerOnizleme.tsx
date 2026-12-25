@@ -47,6 +47,7 @@ import type { YarimDelik } from './turKaydi';
 import { DELIK_15, TASLAK_DELIKLER, dunyaya, taslakDelik, yerele } from './deliklerTaslak';
 import { ARAZI_RENGI as FENER_ARAZI, MODEL_RENGI } from './renkler';
 import { Isinma } from '../sahne/Isinma';
+import { KuyrukSiniri } from '../sahne/KuyrukSiniri';
 import { GunGogu, GunIsigi, agacBicimi, birlestir } from '../sahne/GunIsigi';
 import { ETEK, HARPUSTA, TARZ } from '../sahne/tarz';
 import './fener.css';
@@ -1014,6 +1015,7 @@ export function FenerSahnesi({ gorunus, sayac, oyna, yeniden, bildir, kontrolRef
         </DokuluSahne>
       </Suspense>
       <Deniz />
+      <KuyrukSiniri />
       {oyna === null && !ISARETSIZ && <Isaretler uzakGrup={uzak} />}
       <Kontrol gorunus={gorunus} sayac={sayac} kontrolRef={kontrolRef} uzaklikBildir={setUzak} />
       {OLCUM && <Olcum />}

@@ -12,6 +12,7 @@ import { Duraklat, type DuraklatGorunumu } from './Duraklat';
 import { alttakiZemin, vur, yeniTop } from './fizik';
 import { deligeGirdi, efekt, suyaDustu } from '../ses/ses';
 import { Isinma } from '../sahne/Isinma';
+import { KuyrukSiniri } from '../sahne/KuyrukSiniri';
 import { useOrtamSesi } from '../ses/ortam';
 import { vurusHizi } from './tahmin';
 import { KucukPlan, planNoktasi } from './KucukPlan';
@@ -627,6 +628,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
             <OyunSahnesi key={`${no}-${tekrar}`} durum={durum} olay={olay} kare={kare} renkKorlugu={renkKorlugu} />
             <Isinma bitti={isindi} />
           </Suspense>
+          <KuyrukSiniri />
         </Canvas>
       </div>
 

@@ -61,8 +61,8 @@ Henüz yok. Anahtar ve parola depoya, belgeye, sohbete yazılmaz; ajansa ve Kol'
 **Android 14'teki "yanıt vermiyor" (25 Aralık 2026, düzeldi):** üç denemede kırmızı oldu, ikisi aynı nedenden: sahnenin ilk karesi 5 saniye sürdü. Oyun bütün
 renk programlarını, dokuları ve gölgeyi o karede birden hazırlatıyordu; ekran kartının işi 4 saniyeyi geçince Android 14 "Buffer processing hung up due to
 stuck fence" diye uygulamayı durduruyor (öbür üç sürümde bu uyarı görülmedi).
-Oyunda düzeltildi: hazırlık kareler arasına yayıldı (`src/sahne/Isinma.tsx`), topun gök yansıması küçük hazırlanıyor (`src/oyun/dokular.ts`). En uzun kare Android 14'te
-5 saniyeden yaklaşık 2,4 saniyeye indi (işlemciyle çizen simülatörde); aynı kod art arda denemelerde dört sürümde de yeşil.
+Oyunda düzeltildi: hazırlık kareler arasına yayıldı (`src/sahne/Isinma.tsx`), topun gök yansıması küçük hazırlanıyor (`src/oyun/dokular.ts`). Yavaş
+telefonda çizim kuyruğu da birikmiyor (`src/sahne/KuyrukSiniri.tsx`).
 Üçüncüsünde "Devam et" dokunuşu sayfaya ulaşmamıştı; ana ekranın boşuna çizdiği stat görüntüsü sayfayı meşgul ediyordu, o da kalktı.
 
 **Simülatörün sınırı:** ekran kartı yok, 3B'yi işlemci çizer; oyunun gerçek hızı buradan anlaşılmaz. İki turda ekran aynı düzenle daha az noktayla çizilir;
