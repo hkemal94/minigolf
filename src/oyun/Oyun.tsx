@@ -484,6 +484,8 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
 
   const kalkti = (e: ReactPointerEvent) => {
     if (!parmaklar.current.has(e.pointerId)) return;
+    // Güç ve yön parmağın kalktığı yerden: telefon yavaşken son hareket ayrı haber verilmeyebiliyor, vuruş kısa kalıyor ya da hiç olmuyordu (25 Aralık 2026).
+    if (e.type === 'pointerup' && hareket.current.tur === 'nisan') oynadi(e);
     parmaklar.current.delete(e.pointerId);
     const h = hareket.current;
     if (h.tur === 'nisan' && h.kimlik === e.pointerId) {

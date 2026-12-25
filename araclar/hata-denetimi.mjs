@@ -249,6 +249,32 @@ await dene('Fener: eski ve bozuk yarım delik kaydı', { soru: '?bot=1&ekran=tur
   }, FENER_KAYIT);
   dogrula((await fenerYenile(p)).vurus === 0, 'bozuk ya da eski kayıtta delik baştan açılıyor');
 });
+// Telefon yavaşken (25 Aralık 2026; Android simülatöründe görüldü): parmak hızla çekilip kalkınca sayfa son hareketi ayrı haber vermeyebilir;
+// güç parmağın kalktığı yerden hesaplanmalı. Burada son hareket bilerek gönderilmez.
+for (const tur of ['stadyum', 'fener'])
+  await dene(`Yavaş telefonda vuruş (${tur})`, { soru: `?bot=1${tur === 'fener' ? '&ekran=turlar' : ''}` }, async (p, c) => {
+    if (tur === 'fener') {
+      if (!(await fenerAc(p))) return;
+      await fenerHazir(p);
+    } else {
+      await p.tap(s('oyna'));
+      await hazir(p);
+      await p.waitForTimeout(800);
+    }
+    const [x, y] = tur === 'fener' ? (await fenerOyun(p)).ekran : (await durum(p)).topEkran;
+    const vurus = async () => (tur === 'fener' ? (await fenerOyun(p)).vurus : (await durum(p)).vuruslar[0]);
+    await p.evaluate(([x, y]) => {
+      const alan = document.elementFromPoint(x, y);
+      const olay = (tip, yy) => alan.dispatchEvent(new PointerEvent(tip, { pointerId: 1, pointerType: 'touch', isPrimary: true, bubbles: true, cancelable: true, clientX: x, clientY: yy }));
+      const asil = Element.prototype.setPointerCapture; // uydurma parmak yakalanamaz
+      Element.prototype.setPointerCapture = () => {};
+      olay('pointerdown', y);
+      olay('pointermove', y + 5);
+      olay('pointerup', y + 70);
+      Element.prototype.setPointerCapture = asil;
+    }, [x, y]);
+    dogrula(await vurus().then(async (v) => v === 1 || (await p.waitForTimeout(1500), (await vurus()) === 1)), 'hızlı çekip bırakınca topa vuruluyor');
+  });
 // Fener'de vuruş sınırı ve "Baştan başla" (25 Aralık 2026). Sınırın değeri src/oyun/ayarlar.ts → KURAL.vurusSiniri.
 const SINIR = Number(readFileSync(new URL('../src/oyun/ayarlar.ts', import.meta.url), 'utf8').match(/^\s*vurusSiniri: (\d+)/m)[1]);
 const kisaBekle = (p, secici, ms = 8000) => p.waitForSelector(secici, { timeout: ms }).then(() => true, () => false);

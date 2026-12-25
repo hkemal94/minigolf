@@ -785,6 +785,8 @@ export function OynaSahne({ no, kontrol, bildir, yeniden, engel, topaDon = 0, de
     const kalkti = (e: PointerEvent) => {
       const n = durum.nisan;
       if (!n.aktif || e.pointerId !== n.kimlik) return;
+      // Güç ve yön parmağın kalktığı yerden: telefon yavaşken son hareket ayrı haber verilmeyebiliyor, vuruş kısa kalıyor ya da hiç olmuyordu (25 Aralık 2026).
+      if (e.type === 'pointerup') oynadi(e);
       n.aktif = false;
       if (kontrol.current) kontrol.current.enabled = true;
       if (e.type === 'pointerup' && n.guc > 0) {
