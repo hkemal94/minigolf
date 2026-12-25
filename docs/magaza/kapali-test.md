@@ -11,7 +11,7 @@ Dördü de hazır olmadan paket testçiye gitmez. Bugün dördü de yapılmadı.
 
 Test sürerken en az üç güncelleme çıkar; üretim başvurusu ondan sonra.
 
-## Durum (24 Aralık 2026)
+## Durum (25 Aralık 2026)
 
-Android paketi ve Play'de uygulama yok. Çıkış sırası: DK Lite, Cards Club, Minigolf. Baştan sona adımlar paket işi başlayınca Cards Club'daki
-listeden yazılır: https://github.com/hkemal94/kart-oyunu/blob/main/docs/magaza/kapali-test.md
+Android paketinin iskeleti var (`android-paketi.md`), Play'e hiçbir şey yüklenmedi, Play'de uygulama yok. Çıkış sırası: DK Lite, Cards Club, Minigolf.
+Baştan sona adımlar Cards Club'daki listeden yazılır: https://github.com/hkemal94/kart-oyunu/blob/main/docs/magaza/kapali-test.md

@@ -82,7 +82,11 @@ async function sahne(d, s, t, ad) {
   await s.oku(`history.replaceState(history.state, '', '?bot=1'); 1`);
   await t.ac(s);
   const once = Date.now();
-  if (!(await s.olana(t.hazir, SAHNE_SN))) {
+  // Sahne kurulurken sayfa, işlemciyle çizen simülatörde 15 saniyeden uzun cevap vermeyebilir (Fener); süre dolana kadar yeniden sorulur.
+  // Uygulamanın gerçekten yanıt vermemesi (ANR) ayrıca günlükten yakalanır.
+  let geldi = false;
+  while (!geldi && Date.now() - once < SAHNE_SN * 1000) geldi = await s.oku(t.hazir).catch(() => false) || (await bekle(0.5), false);
+  if (!geldi) {
     d.goruntu(`${ad}-sahne-yok`);
     throw new Error(`${t.ad}: 3B sahne ${SAHNE_SN} saniyede gelmedi`);
   }

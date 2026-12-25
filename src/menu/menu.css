@@ -206,7 +206,7 @@ html[data-hareket='az'] .oy-anahtar,
 html[data-hareket='az'] .oy-anahtar::after { transition: none; }
 
 /* Tur seçimi (8 Aralık 2026): ana ekrandaki tur kartı Turlar'a götürür; Turlar'da Fener turu (taslak) kartı. */
-.mn-ekran button.mn-tur-kart { width: 100%; text-align: left; }
+.mn-ekran button.mn-tur-kart { width: 100%; text-align: left; align-items: stretch; } /* eski Chrome düğmenin içini sola toplar, tur çubuğu kaybolur (Android 15 simülatöründe görüldü) */
 .mn-tur-sec { display: inline-flex; align-items: center; gap: 3px; }
 .mn-fener-kart { flex: none; border: 1.5px solid var(--lacivert); border-radius: 16px; padding: 8px; display: flex; flex-direction: column; gap: 7px; background: var(--kagit); }
 .mn-fener-delikler { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; padding: 0 4px; }

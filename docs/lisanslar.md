@@ -55,6 +55,9 @@ oyunda kullanılabilir (Kemal, 16 Kasım); tünel ve soyunma odası modelde yok,
 Arka plan (`public/modeller/arka-plan.glb`, 19 Kasım): Kemal'in kendi KKM haritasından (`hkemal94/duzada-harita`)
 üretildi; dış kaynak yok.
 
+Telefon uygulaması (25 Aralık 2026): Capacitor (çekirdek, Android, App eklentisi; çekirdeğin küçük bir parçası web'de de) MIT; AndroidX, Gradle
+ve Android Gradle eklentisi Apache 2.0.
+
 Yazılım kütüphaneleri (React, Three.js, React Three Fiber, Vite, TypeScript) MIT ve Apache 2.0
 lisanslıdır. 8 Aralık 2026'dan beri oyunun içinde de görünürler: Ayarlar → Hakkında → Lisanslar ve emeği geçenler (bu dosyadan
 kısa liste; yazılar `src/metinler/tr.json` ve `en.json` → `lisans.<n>`). Bu dosyaya yeni kaynak girince oradaki listeye de satır eklenir.
