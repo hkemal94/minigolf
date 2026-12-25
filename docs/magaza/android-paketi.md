@@ -44,3 +44,22 @@ Henüz yok. Anahtar ve parola depoya, belgeye, sohbete yazılmaz; ajansa ve Kol'
 **Anahtarı oluştur**, sonra bu deponun Settings → Secrets and variables → Actions sayfasına dört sır: `UPLOAD_KEYSTORE_BASE64`,
 `UPLOAD_KEYSTORE_PASSWORD`, `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`.
 
+## Ne denendi (25 Aralık 2026)
+
+| Bakılan | Sonuç |
+|---|---|
+| Derleme (GitHub) | Hatasız |
+| Paketin içi | Adıyla kurulan sınıflar yerinde; reklam kodu, reklam kimliği izni, satın alma yok |
+| Android 13, 14, 15, 16 simülatörü | Yukarıdaki adımların hepsi geçti; aynı vuruşta top dört sürümde de aynı yere gitti (`docs/ekranlar/android-iskelet/android-16.jpg`) |
+
+**Denemenin bulduğu iki oyun kusuru (düzeldi, web'de de):**
+
+- **Hızlı vuruş kayboluyordu.** Telefon yavaşken parmağın son hareketi oyuna ayrı haber verilmeyebiliyor; güç eski yerden hesaplanıyor, vuruş kısa
+  kalıyor ya da hiç olmuyordu. Artık güç ve yön parmağın kalktığı yerden hesaplanır (Stadyum ve Fener).
+- **Tur kartının çubuğu yoktu.** Android'in içindeki eski tarayıcıda (Chrome 124) ana ekrandaki kart sola toplanıyordu.
+
+**Simülatörün sınırı:** ekran kartı yok, 3B'yi işlemci çizer; oyunun gerçek hızı buradan anlaşılmaz. Fener tam boy ekranda kare başına 4 saniyeyi
+geçtiği için yalnız o turda ekran aynı düzenle daha az noktayla çizilir; adımlar aynı. Kemal'in telefonunda önce **Fener'in akıcılığına** bakılsın.
+
+**Denenmedi:** gerçek telefon (hız, titreşim, kamera deliği, simge), imza işi, tarayıcısı güncellenmemiş eski Android (Cards Club'daki "Tarayıcını
+güncelle" sayfası bu oyunda yok).

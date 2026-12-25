@@ -8,7 +8,16 @@
 > her adımın sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Kemal "şimdi" derse bir
 > adım öne geçer.
 
-**Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Bu oyunun Android paketi henüz yok; deneme iş akışı paket işi başlarken ilk adım olarak kurulur.
+**Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Bu oyunda deneme iş akışı kuruldu (25 Aralık; `docs/magaza/android-paketi.md`).
+
+## Android paketi iskeleti ve simülatör denemesi (25 Aralık 2026; öneri, `ajans/android-iskelet`)
+
+Telefon uygulamasının iskeleti geldi (Cards Club'daki yöntem): dikey, tam ekran, çentik payı, titreşim, geri tuşu; "Çıkmak istiyor musun? → Evet"
+uygulamayı kapatır. Reklam ve satın alma yok. İmza yok, Play'e yüklenen yok. Paket kimliği ve telefondaki ad **geçici**, Kemal onaylayacak.
+Ayrıntı `docs/magaza/android-paketi.md`. Her paket Android 13–16 simülatöründe açılır, Stadyum ve Fener'de vuruş yapılır; yeşil olmadan imzalanmaz.
+**Denemenin bulduğu iki kusur, web'de de düzeldi:** telefon yavaşken hızlı çekip bırakınca vuruş kısa kalıyor ya da hiç olmuyordu; eski Chrome'da ana
+ekrandaki tur kartının çubuğu görünmüyordu. **Metin:** telefonun Google yedeklemesi (gizlilik, koşullar, KVKK; Cards Club'ın cümleleri, hukukçu bakmadı).
+Görüntü: `docs/ekranlar/android-iskelet/`. **Denenmedi:** gerçek telefon (hız, titreşim, çentik, simge), imza.
 
 ## Kapalı testten önce küçükler (25 Aralık 2026; öneri, `ajans/test-oncesi-kucukler`)
 
