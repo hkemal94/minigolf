@@ -58,8 +58,9 @@ Henüz yok. Anahtar ve parola depoya, belgeye, sohbete yazılmaz; ajansa ve Kol'
   kalıyor ya da hiç olmuyordu. Artık güç ve yön parmağın kalktığı yerden hesaplanır (Stadyum ve Fener).
 - **Tur kartının çubuğu yoktu.** Android'in içindeki eski tarayıcıda (Chrome 124) ana ekrandaki kart sola toplanıyordu.
 
-**Simülatörün sınırı:** ekran kartı yok, 3B'yi işlemci çizer; oyunun gerçek hızı buradan anlaşılmaz. Fener tam boy ekranda kare başına 4 saniyeyi
-geçtiği için yalnız o turda ekran aynı düzenle daha az noktayla çizilir; adımlar aynı. Kemal'in telefonunda önce **Fener'in akıcılığına** bakılsın.
+**Simülatörün sınırı:** ekran kartı yok, 3B'yi işlemci çizer; oyunun gerçek hızı buradan anlaşılmaz. Tam boy ekranda Fener kare başına 4 saniyeyi
+geçti, Stadyum'da bir kez simülatörün ekran kartı taklidi takıldı (Android 14). Bu yüzden iki turda
+ekran aynı düzenle daha az noktayla çizilir; adımlar ve denetimler aynı. Kemal'in telefonunda önce **Fener'in akıcılığına** bakılsın.
 
 **Denenmedi:** gerçek telefon (hız, titreşim, kamera deliği, simge), imza işi.
 
