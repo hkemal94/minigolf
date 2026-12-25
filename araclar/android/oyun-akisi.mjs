@@ -44,7 +44,8 @@ export default async function oyunAkisi(d, { ucak, ozet }) {
   // Simülatörde ekran kartı yok, 3B'yi işlemci çizer: tam boy ekranda Fener kare başına 4 saniyeyi geçiyor, Stadyum'da yavaş bir makinede
   // simülatörün ekran kartı taklidi takıldı ("stuck fence. Indicates GPU hang", 25 Aralık 2026). İki turda da ekran aynı düzenle (411 × 914)
   // daha az noktayla çizilir; açılışlar ve çıkış tam boy. Denenen adımlar ve "yanıt vermiyor" denetimi aynı.
-  kabuk('wm size 411x914; wm density 160');
+  // Boy, gerçek ekranın tam onda dördü: yuvarlak olmayan boyda (411 × 914) Android 13 ve 14'ün simülatörü dört denemede dört kez kapandı.
+  kabuk('wm size 432x960; wm density 168');
   await bekle(5);
   await adim('Stadyum: sahne, vuruş, geri tuşu, kapat-aç', () => birTur(d, 'stadyum', '4-stadyum', ucak));
   await adim('Fener: sahne, vuruş, geri tuşu, kapat-aç', () => birTur(d, 'fener', '5-fener', ucak));
