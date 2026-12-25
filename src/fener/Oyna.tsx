@@ -67,10 +67,17 @@ function kutuMesh(p: Parca, malzeme: Material, dokuBoyu?: number): Mesh {
   const yukseklik = k.y1 - k.y0;
   const egik = k.egim !== undefined;
   if (p.cokgen) return cokgenMesh(p, malzeme, dokuBoyu);
-  const geo = k.silindir ? new CylinderGeometry(k.hx, k.hx, yukseklik, 14) : new BoxGeometry(k.hx * 2, egik ? 0.3 : yukseklik, egik ? Math.hypot(k.hz * 2, k.hz * 2 * k.egim!) : k.hz * 2);
+  const geo = k.silindir ? new CylinderGeometry(k.hx, k.hx, yukseklik, 14) : new BoxGeometry(k.hx * 2, egik ? 0.3 : yukseklik, k.hz * 2);
+  if (egik) {
+    // Yokuş döndürülmez, köşeleri kaydırılır (çokgende de öyle): döndürünce üst ucu komşusundan 1-2 cm geri kalıyor, çimde ince bir ek
+    // yeri çizgisi görünüyordu (18; 25 Aralık 2026). Üst yüz fizikteki düzlemle birebir.
+    const y = geo.getAttribute('position');
+    for (let i = 0; i < y.count; i++) y.setY(i, y.getY(i) + k.egim! * y.getZ(i));
+    geo.computeVertexNormals();
+  }
   const m: Mesh = new Mesh(geo, malzeme);
   m.position.set(k.cx, egik ? k.y1 - 0.15 : (k.y0 + k.y1) / 2, k.cz);
-  m.rotation.copy(new Euler(egik ? -Math.atan(k.egim!) : 0, -Math.atan2(k.sin, k.cos), 0, 'YXZ'));
+  m.rotation.copy(new Euler(0, -Math.atan2(k.sin, k.cos), 0));
   m.castShadow = true;
   m.receiveShadow = true;
   m.updateMatrix();
@@ -145,8 +152,8 @@ function zemindeMi(zeminler: Parca[], x: number, z: number): boolean {
   });
 }
 // Zincir boyunca tek şerit (22 Aralık 2026, yumuşak köşe; önce parça parçaydı): yayda da kesintisiz. İçe bakan yayda etek yayın merkezini
-// geçmez; açık uçta eskisi gibi en kadar uzar (komşu dolguyla örtüşür).
-function dolgu(z: KenarZinciri, zeminler: Parca[], malzeme: Material, dokuBoyu: number | null): Mesh | null {
+// geçmez; açık uçta en kadar uzar (komşu dolguyla örtüşür). 7'nin açık uçları suda biter, orada uzamaz (uc = 0): suyun üstünde sivri levha kalıyordu.
+function dolgu(z: KenarZinciri, zeminler: Parca[], malzeme: Material, dokuBoyu: number | null, uc: number = DOLGU.en): Mesh | null {
   const { n, y, kapali } = z;
   const { en, inis } = DOLGU;
   const e = OLCU.bordurEn / 2;
@@ -174,7 +181,7 @@ function dolgu(z: KenarZinciri, zeminler: Parca[], malzeme: Material, dokuBoyu: 
     const donus = Math.asin(Math.max(-1, Math.min(1, (a.d[0] * b.d[1] - a.d[1] * b.d[0]) * disi))); // artı: dış yana döner (içe bakan yay)
     const r = donus > 1e-3 ? Math.min(a.boy, b.boy) / donus : Infinity;
     const g = Math.min(en, r * 0.95);
-    const uzat = kapali ? 0 : i === 0 ? -en : i === son ? en : 0;
+    const uzat = kapali ? 0 : i === 0 ? -uc : i === son ? uc : 0;
     return {
       ust: [p[0] + dis[0] * e, y[i], p[1] + dis[1] * e],
       alt: [p[0] + dis[0] * (e + g) + b.d[0] * uzat, y[i] - (inis * g) / en, p[1] + dis[1] * (e + g) + b.d[1] * uzat],
@@ -299,7 +306,7 @@ export function TaslakPistler({ dokular }: { dokular: Dokular }) {
       const zincirler = kenarZincirleri(d.parcalar);
       if (gomulu) {
         for (const z of zincirler) {
-          const dm = d.no === 7 ? dolgu(z, zeminler, dolguKaya, null) : dolgu(z, zeminler, dolguOt, GORUNUS.dokuBoyu.kuruot);
+          const dm = d.no === 7 ? dolgu(z, zeminler, dolguKaya, null, 0) : dolgu(z, zeminler, dolguOt, GORUNUS.dokuBoyu.kuruot);
           if (dm) parcalar.push(dm);
         }
       }

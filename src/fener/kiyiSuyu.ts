@@ -1,7 +1,7 @@
 import { BufferGeometry, Color, DataTexture, Float32BufferAttribute, LinearFilter, MeshStandardMaterial, RGFormat, UnsignedByteType, Vector4, type Material } from 'three';
 import { DENEME as ARAZI, kiyidanUzaklik } from './arazi';
 import { TASLAK_DELIKLER, yerele } from './deliklerTaslak';
-import { GURULTU, gorunenYukseklik } from './zeminGecisi';
+import { DIP_Y, GURULTU, cizilenYukseklik } from './zeminGecisi';
 
 // FENER · KIYI SUYU (12 Aralık 2026). Kemal (9 Aralık, Fener 7): "Su kenarı sığ kıyı, renk geçişi, dalga ve köpükle; dik kenarlı düz su
 // (küvet) yok." Eskiden deniz tek renkli, düz ve neredeyse opak bir yüzeydi; 7'nin kaya yatağı sudan dik bir kutu gibi çıkıyordu.
@@ -10,7 +10,7 @@ import { GURULTU, gorunenYukseklik } from './zeminGecisi';
 //   2. Renk geçişi: suyun rengi derinliğe göre; sığda açık ve saydam (dip görünür), derinde koyu.
 //   3. Dalga ve köpük: yüzeyde hafif, yavaş kıpırtı (ışık oynar); suyun kayaya ve kıyıya değdiği yerde titrek köpük, sığda kıyıya
 //      doğru gelen ince açık çizgiler. "Hareketi azalt" açıkken su durur.
-// Derinlik arazinin kendi yüksekliğinden (zeminGecisi.ts → gorunenYukseklik) ve sığlıktan okunur; bütün Fener denizi aynı yolla çizilir.
+// Derinlik arazinin kendi yüksekliğinden (zeminGecisi.ts → cizilenYukseklik) ve sığlıktan okunur; bütün Fener denizi aynı yolla çizilir.
 // Bütün değerler DENEME (yalnız görünüş; Kemal onaylamadı).
 
 export const KIYI_SUYU = {
@@ -20,8 +20,9 @@ export const KIYI_SUYU = {
   // Sığlığın ve yakın derinlik haritasının pistin çevresinde kapladığı pay (m) ve ızgarası (m).
   pay: 3,
   aralik: 0.1,
+  gecisPayi: 2,
   // Derinlik haritaları: yakın (pist çevresi) ve genel (bütün deniz; ızgara m). Haritada saklanan en büyük derinlik (m).
-  genelAralik: 1,
+  genelAralik: 0.5,
   yakinEnCok: 4,
   genelEnCok: 16,
   // Renk geçişi için derinliğin yumuşatıldığı yarıçap (m): yakın, genel.
@@ -74,7 +75,7 @@ function kayayaUzaklik(x: number, z: number): number {
 }
 
 // Sığlığın yüksekliği (m; deniz yüzeyi 0). Arazi daha yukarıdaysa arazi.
-const sigY = (x: number, z: number) => Math.max(-K.sigUst - K.sigEgim * kayayaUzaklik(x, z), gorunenYukseklik(x, z));
+const sigY = (x: number, z: number) => Math.max(-K.sigUst - K.sigEgim * kayayaUzaklik(x, z), cizilenYukseklik(x, z));
 
 // Sığlığın ve yakın haritanın alanı (dünyada): sudaki kayaların çevresi.
 const YAKIN = (() => {
@@ -105,7 +106,7 @@ export function sigGeometrisi(): BufferGeometry | null {
   const Y = (i: number, j: number) => {
     const x = x0 + i * K.aralik;
     const z = z0 + j * K.aralik;
-    const zemin = gorunenYukseklik(x, z);
+    const zemin = cizilenYukseklik(x, z);
     const sig = -K.sigUst - K.sigEgim * kayayaUzaklik(x, z);
     return [x, sig > zemin ? sig : zemin - 0.05, z];
   };
@@ -116,7 +117,9 @@ export function sigGeometrisi(): BufferGeometry | null {
     for (let j = 0; j < nz; j++) {
       const [a, b, c, d] = [n(i, j), n(i, j + 1), n(i + 1, j + 1), n(i + 1, j)];
       // Bütünüyle arazinin altındaki kare çizilmez.
-      if ([a, b, c, d].every((p) => p[1] < gorunenYukseklik(p[0], p[2]) - 0.01)) continue;
+      if ([a, b, c, d].every((p) => p[1] < cizilenYukseklik(p[0], p[2]) - 0.01)) continue;
+      // Derinde üstündeki su neredeyse opak: çizilmez (arazinin tek renk dibi yeter; kare süresi, 25 Aralık 2026).
+      if ([a, b, c, d].every((p) => p[1] < 1.5 * DIP_Y)) continue;
       konum.push(...a, ...b, ...c, ...a, ...c, ...d);
     }
   const g = new BufferGeometry();
@@ -173,7 +176,7 @@ function genelHarita() {
   for (let z = D.zMin; z <= D.zMax; z += 1) xSon = Math.max(xSon, D.xMin + 1, -kiyidanUzaklik(0, z) + 4);
   const nx = Math.ceil((xSon - D.xMin) / K.genelAralik);
   const nz = Math.ceil((D.zMax - D.zMin) / K.genelAralik);
-  return harita(D.xMin, D.zMin, nx, nz, K.genelAralik, K.genelEnCok, K.genelYumusak, (x, z) => (kiyidanUzaklik(x, z) > 3 ? 0 : -gorunenYukseklik(x, z)));
+  return harita(D.xMin, D.zMin, nx, nz, K.genelAralik, K.genelEnCok, K.genelYumusak, (x, z) => (kiyidanUzaklik(x, z) > 3 ? 0 : -cizilenYukseklik(x, z)));
 }
 
 // ---------- Suyun malzemesi ----------
@@ -211,7 +214,10 @@ export function kiyiSuyuMalzemesi(deniz: Color): MeshStandardMaterial {
       vec2 ksDerinlik(vec2 p) {
         vec2 d = texture2D(uKsGenel, (p - uKsGenelAlan.xy) * uKsGenelAlan.zw).rg * ${s(K.genelEnCok)};
         vec2 v = (p - uKsYakinAlan.xy) * uKsYakinAlan.zw;
-        if (uKsYakinAlan.z > 0.0 && v.x > 0.0 && v.y > 0.0 && v.x < 1.0 && v.y < 1.0) d = texture2D(uKsYakin, v).rg * ${s(K.yakinEnCok)};
+        // Yakın haritanın kenarında (gecisPayi metrede) genel haritaya karışır: suda dikdörtgen sınır görünmesin.
+        vec2 kenar = min(v, 1.0 - v) / uKsYakinAlan.zw;
+        float pay = uKsYakinAlan.z > 0.0 ? smoothstep(0.0, ${s(K.gecisPayi)}, min(kenar.x, kenar.y)) : 0.0;
+        if (pay > 0.0) d = mix(d, texture2D(uKsYakin, v).rg * ${s(K.yakinEnCok)}, pay);
         return d;
       }
       float ksDalga(vec2 p) {

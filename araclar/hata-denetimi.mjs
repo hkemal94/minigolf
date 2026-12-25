@@ -410,6 +410,33 @@ for (const [dil, yazi] of [['tr', 'Tarayıcını güncelle'], ['en', 'Update you
     await cek(p, `eski-tarayici-${dil}`);
     dogrula((await p.innerText('body')).startsWith(yazi), `"${yazi}" sayfası geliyor, seçili dilde`);
   });
+// 25 Aralık 2026: İngilizcede 1 vuruşta tekil. Kısa telefonda ışık direğinin tepesi kesilmesin; "Oyna" altındaki yazıya değmesin.
+await dene('Tekil çoğul (en)', { kayit: { 'minigolf.dil': 'en', 'minigolf.yarimTur': yarimTur(2, { vuruslar: TUR.map((n) => (n === 1 ? 1 : 0)) }) } }, async (p) => {
+  const devam = await p.innerText(s('oyna'));
+  dogrula(/· 1 stroke$/m.test(devam), `ana ekran: "${devam.split('\n').pop()}"`);
+  await p.tap(s('oyna'));
+  await hazir(p);
+  const ust = await p.innerText('.oy-vurus');
+  dogrula(/^Strokes\s*0$/.test(ust.trim()), `üst panel, vuruş yokken: "${ust.trim().replace(/\s+/g, ' ')}"`);
+  dogrula(!/[{|}]/.test(await p.innerText('body')), 'ekranda çözülmemiş {…} yok');
+});
+for (const boy of [[360, 640], [360, 780], [432, 768]])
+  await dene(`Ana ekran kadrajı ${boy.join('x')}`, { boy }, async (p) => {
+    await p.waitForSelector('.mn-vitrin canvas');
+    await p.waitForTimeout(3000);
+    // Vitrinin en üst satırında zeminden başka renk yok: direğin tepesi kesilmemiş.
+    const dolu = await p.evaluate(() => {
+      const c = document.querySelector('.mn-vitrin canvas');
+      const k = Object.assign(document.createElement('canvas'), { width: c.width, height: c.height }).getContext('2d');
+      k.drawImage(c, 0, 0);
+      const d = k.getImageData(0, 0, c.width, c.height).data;
+      const fark = (i) => Math.abs(d[i] - d[0]) + Math.abs(d[i + 1] - d[1]) + Math.abs(d[i + 2] - d[2]) > 30;
+      let [ust, hepsi] = [0, 0];
+      for (let i = 0; i < d.length; i += 4) if (fark(i)) (hepsi++, i < c.width * 8 && ust++);
+      return { ust, hepsi };
+    });
+    dogrula(dolu.hepsi > 1000 && dolu.ust === 0, `stat çizili, üst kenarda kesilen yer yok (${dolu.ust} nokta)`);
+  });
 await dene('Hakkında: yer tutucu yok, kapalı test notu var', { soru: '?ekran=hakkinda' }, async (p) => {
   await p.tap(s('hakkinda-lisanslar'));
   dogrula(!/\[/.test(await p.innerText(s('lisanslar'))), 'Lisanslar ve emeği geçenler: köşeli yer tutucu yok');

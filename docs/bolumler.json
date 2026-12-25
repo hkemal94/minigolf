@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncellendi": "2026-12-22",
+  "guncellendi": "2026-12-25",
   "turlar": [
     {
       "id": "stadyum",
@@ -285,7 +285,7 @@
           "deneme": true,
           "kroki": "docs/galeri/fener-plan/delik-07.svg",
           "oyunda": "docs/bolumler/fener-07.jpg",
-          "goruntuTarihi": "2026-12-22"
+          "goruntuTarihi": "2026-12-25"
         },
         {
           "no": 8,
@@ -384,7 +384,7 @@
           "deneme": true,
           "kroki": "docs/galeri/fener-plan/delik-16.svg",
           "oyunda": "docs/bolumler/fener-16.jpg",
-          "goruntuTarihi": "2026-12-14"
+          "goruntuTarihi": "2026-12-25"
         },
         {
           "no": 17,
@@ -395,7 +395,7 @@
           "deneme": true,
           "kroki": "docs/galeri/fener-plan/delik-17.svg",
           "oyunda": "docs/bolumler/fener-17.jpg",
-          "goruntuTarihi": "2026-12-14"
+          "goruntuTarihi": "2026-12-25"
         },
         {
           "no": 18,
@@ -406,7 +406,7 @@
           "deneme": true,
           "kroki": "docs/galeri/fener-plan/delik-18.svg",
           "oyunda": "docs/bolumler/fener-18.jpg",
-          "goruntuTarihi": "2026-12-22"
+          "goruntuTarihi": "2026-12-25"
         }
       ]
     },

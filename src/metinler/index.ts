@@ -43,9 +43,10 @@ export function dilSec(yeni: Dil): void {
 
 export const seciliDil = (): Dil => dil;
 
-// Metni seçili dilde verir; {0}, {1} yerine verilen değerler gelir.
+// Metni seçili dilde verir; {0}, {1} yerine verilen değerler gelir. {0|tekil|çoğul}: değer 1 ise tekil, değilse (ya da değer
+// verilmediyse) çoğul yazılır (İngilizce: 1 stroke, 2 strokes; Türkçede sayıdan sonra çoğul yok).
 export function m(anahtar: MetinAnahtari, ...degerler: (string | number)[]): string {
-  let s = SOZLUKLER[dil][anahtar];
+  let s = SOZLUKLER[dil][anahtar].replace(/\{(\d+)\|([^|{}]*)\|([^|{}]*)\}/g, (_, i, tekil, cogul) => (Number(degerler[i]) === 1 ? tekil : cogul));
   degerler.forEach((d, i) => {
     s = s.replace(`{${i}}`, String(d));
   });

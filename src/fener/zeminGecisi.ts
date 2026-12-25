@@ -157,15 +157,51 @@ function cizgiler(bas: number, son: number, araliklar: [number, number][]): numb
   return [...c].sort((p, q) => p - q);
 }
 
-export function gecisliAraziGeometrisi(): BufferGeometry {
+// Arazinin çizilen ızgarası (bir kez hesaplanır): çizgiler ve köşelerin yüksekliği.
+let izgaraHazir: { xs: number[]; zs: number[]; h: Float32Array } | null = null;
+function araziIzgarasi() {
+  if (izgaraHazir) return izgaraHazir;
   const D = ARAZI;
   const alanlar = kiyiSekisiAlani();
   const xs = cizgiler(D.xMin, D.xMax, alanlar.map((k) => [k[0], k[1]]));
   const zs = cizgiler(D.zMin, D.zMax, alanlar.map((k) => [k[2], k[3]]));
+  const h = new Float32Array(xs.length * zs.length);
+  xs.forEach((x, i) => zs.forEach((z, j) => (h[i * zs.length + j] = gorunenYukseklik(x, z))));
+  return (izgaraHazir = { xs, zs, h });
+}
+
+// Çizilen üçgenlerin bu noktadaki yüksekliği (m). gorunenYukseklik köşelerin arasında bundan ayrılır: kıyıda su onu okuyunca arazinin
+// bittiği yerle suyun başladığı yer tutmuyor, arada geniş beyaz köpük lekeleri kalıyordu (25 Aralık 2026; kiyiSuyu.ts bunu okur).
+export function cizilenYukseklik(x: number, z: number): number {
+  const { xs, zs, h } = araziIzgarasi();
+  const hucre = (c: number[], v: number) => {
+    let [a, b] = [0, c.length - 1];
+    while (b - a > 1) {
+      const o = (a + b) >> 1;
+      if (c[o] <= v) a = o;
+      else b = o;
+    }
+    return a;
+  };
+  const i = hucre(xs, x);
+  const j = hucre(zs, z);
+  const u = Math.min(1, Math.max(0, (x - xs[i]) / (xs[i + 1] - xs[i])));
+  const v = Math.min(1, Math.max(0, (z - zs[j]) / (zs[j + 1] - zs[j])));
+  const s = zs.length;
+  const [a, b, c, d] = [h[i * s + j], h[i * s + j + 1], h[(i + 1) * s + j + 1], h[(i + 1) * s + j]]; // (0,0) (0,1) (1,1) (1,0)
+  // Köşegen aşağıdaki geometridekiyle aynı.
+  if ((i + j) % 2 === 0) return v > u ? a + (b - a) * v + (c - b) * u : a + (d - a) * u + (c - d) * v;
+  return u + v <= 1 ? a + (d - a) * u + (b - a) * v : c + (b - c) * (1 - u) + (d - c) * (1 - v);
+}
+
+// Üç parça: arazi (sudan yukarısı), kiyi (suya değen ve sığdaki kareler; aynı boya, sudan önce çizilir), dip.
+// Suyun bu kadar (m) altındaki kareler ayrı: üstündeki su neredeyse opak (kiyiSuyu.ts → saydamSon), arazinin pahalı boyası orada
+// görünmez. dip: yalnız konum; tek renk çizilir (FenerOnizleme.tsx → Arazi).
+export const DIP_Y = -0.7;
+export function gecisliAraziGeometrisi(): { arazi: BufferGeometry; kiyi: BufferGeometry; dip: BufferGeometry } {
+  const { xs, zs, h } = araziIzgarasi();
   const nx = xs.length - 1;
   const nz = zs.length - 1;
-  const h = new Float32Array((nx + 1) * (nz + 1));
-  for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) h[i * (nz + 1) + j] = gorunenYukseklik(xs[i], zs[j]);
   const H = (i: number, j: number) => h[Math.min(nx, Math.max(0, i)) * (nz + 1) + Math.min(nz, Math.max(0, j))];
   const X = (i: number) => xs[Math.min(nx, Math.max(0, i))];
   const Zc = (j: number) => zs[Math.min(nz, Math.max(0, j))];
@@ -187,10 +223,14 @@ export function gecisliAraziGeometrisi(): BufferGeometry {
       payB.push(ki);
     }
   }
-  const sira: number[] = [];
+  const araziSira: number[] = [];
+  const kiyiSira: number[] = [];
+  const dipSira: number[] = [];
   const no = (i: number, j: number) => i * (nz + 1) + j;
   for (let i = 0; i < nx; i++) {
     for (let j = 0; j < nz; j++) {
+      const dortY = [H(i, j), H(i, j + 1), H(i + 1, j), H(i + 1, j + 1)];
+      const sira = Math.max(...dortY) < DIP_Y ? dipSira : Math.min(...dortY) < 0 ? kiyiSira : araziSira;
       // Köşegen yönü sırayla değişir (düz ızgara görünmesin); yüzler yukarı bakar.
       if ((i + j) % 2 === 0) sira.push(no(i, j), no(i, j + 1), no(i + 1, j + 1), no(i, j), no(i + 1, j + 1), no(i + 1, j));
       else sira.push(no(i, j), no(i, j + 1), no(i + 1, j), no(i + 1, j), no(i, j + 1), no(i + 1, j + 1));
@@ -201,9 +241,16 @@ export function gecisliAraziGeometrisi(): BufferGeometry {
   g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
   g.setAttribute('aZgPay', new Float32BufferAttribute(payA, 4));
   g.setAttribute('aZgKiyi', new Float32BufferAttribute(payB, 1));
-  g.setIndex(new Uint32BufferAttribute(sira, 1));
+  // Köşe yönleri bütün araziden hesaplanır (parçaların arasında gölge çizgisi olmasın), sonra parçalar ayrılır.
+  g.setIndex(new Uint32BufferAttribute([...araziSira, ...kiyiSira, ...dipSira], 1));
   g.computeVertexNormals();
-  return g;
+  g.setIndex(new Uint32BufferAttribute(araziSira, 1));
+  const kiyi = new BufferGeometry();
+  for (const ad of Object.keys(g.attributes)) kiyi.setAttribute(ad, g.getAttribute(ad));
+  kiyi.setIndex(new Uint32BufferAttribute(kiyiSira, 1));
+  const dip = new BufferGeometry();
+  dip.setAttribute('position', new Float32BufferAttribute(dipSira.flatMap((n) => konum.slice(n * 3, n * 3 + 3)), 3));
+  return { arazi: g, kiyi, dip };
 }
 
 // ---------- Malzeme ----------

@@ -70,6 +70,8 @@ const YOL_RENGI = FENER_ARAZI.sahilYolu;
 const DENIZ_RENGI = new Color(FENER_ARAZI.deniz);
 const PATIKA_RENGI = FENER_ARAZI.patika;
 const ETEK_RENGI = FENER_ARAZI.etek;
+// Derin dip ışıksız çizilir: kayanın su altında ışık almış hâline yakın koyuluk.
+const DIP_RENGI = new Color(FENER_ARAZI.kaya).multiplyScalar(0.4);
 // Akşam görünüşü (6 Aralık kararı: tur akşam geçer) yalnız adresle: ?aksam=1. 14 Aralık'tan beri Fener gün ışığında (Kemal'in
 // isteği: Zeytinyağı'nın ışığı); iki karar arasındaki soru tasarım belgesinin 7. bölümünde.
 // Önizlemede delik numaraları gizli (yalnız ekran görüntüsü için: &isaretsiz).
@@ -135,7 +137,7 @@ function Pistler() {
 // Arazi: geçişli zemin ve yumuşak rakım (src/fener/zeminGecisi.ts; Kemal 9 Aralık 2026: eski köşeli arazi kalktı).
 function Arazi() {
   const dokular = useDokular();
-  const geo = useMemo(gecisliAraziGeometrisi, []);
+  const { arazi: geo, kiyi, dip } = useMemo(gecisliAraziGeometrisi, []);
   const etek = useMemo(etekGeometrisi, []);
   const malzeme = useMemo(() => gecisliAraziMalzemesi(dokular, ARAZI_RENGI), [dokular]);
   const etekM = useMemo(() => {
@@ -147,6 +149,13 @@ function Arazi() {
     <group>
       {/* Arazinin rengi pahalı hesaplanır: en son çizilir, binaların ve pistlerin kapattığı yer hiç hesaplanmaz (görüntü aynı) */}
       <mesh geometry={geo} material={malzeme} receiveShadow castShadow renderOrder={1} />
+      {/* Arazi oynarken saydam çizilir (seffaflik.ts), sıra önemli: suyun altı sudan önce (yoksa dibin yerinde gök görünür), suyun
+          üstündeki arazi sudan sonra (kameranın önünde saydamlaşan yamacın ardında deniz görünsün). 25 Aralık 2026. */}
+      <mesh geometry={kiyi} material={malzeme} receiveShadow castShadow renderOrder={0.5} />
+      {/* Derin deniz dibi: üstündeki su neredeyse opak, tek renk yeter */}
+      <mesh geometry={dip} renderOrder={0.5}>
+        <meshBasicMaterial color={DIP_RENGI} />
+      </mesh>
       <mesh geometry={etek} material={etekM} />
     </group>
   );
@@ -161,7 +170,7 @@ function Deniz() {
   });
   return (
     <group>
-      <mesh rotation-x={-Math.PI / 2} position={[(D.xMin + D.xMax) / 2, 0, (D.zMin + D.zMax) / 2]} material={malzeme}>
+      <mesh rotation-x={-Math.PI / 2} position={[(D.xMin + D.xMax) / 2, 0, (D.zMin + D.zMax) / 2]} material={malzeme} renderOrder={0.75}>
         <planeGeometry args={[D.xMax - D.xMin, D.zMax - D.zMin]} />
       </mesh>
     </group>

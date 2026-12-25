@@ -119,7 +119,7 @@ function AnaEkran({ oyna, devam, bastan, git }: { oyna: () => void; devam: Yarim
         <div className="mn-vitrin">
           <Suspense fallback={<div className="mn-yukleniyor">{m('maket.yukleniyor')}</div>}>
             <HataSiniri yedek={null}>
-              <Vitrin zoom={3.05} />
+              <Vitrin zoom={3.05} sigdir />
             </HataSiniri>
           </Suspense>
         </div>
