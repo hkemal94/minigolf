@@ -3,7 +3,7 @@
 .fo-sayfa canvas { display: block; }
 .fo-yukleniyor { pointer-events: auto; color: var(--lacivert); } /* sahne gelmeden görünmeyen topa vurulmasın */
 .fo-ust-kutu {
-  position: absolute; top: 10px; left: 10px; right: 10px; bottom: 100px; display: flex; flex-direction: column; gap: 8px;
+  position: absolute; top: calc(10px + env(safe-area-inset-top)); left: 10px; right: 10px; bottom: 100px; display: flex; flex-direction: column; gap: 8px;
   align-items: flex-start; pointer-events: none;
 }
 .fo-ust {
@@ -14,7 +14,7 @@
 .fo-ust small { font-size: 11px; opacity: 0.85; }
 .fo-rozet { align-self: flex-start; font-size: 10px; letter-spacing: 0.08em; color: var(--kiremit); font-weight: 600; }
 .fo-alt {
-  position: absolute; left: 8px; right: 8px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+  position: absolute; left: 8px; right: 8px; bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
 }
 .fo-alt button {
   font: 600 12px 'Poppins', system-ui, sans-serif; padding: 7px 11px; border-radius: 999px; border: 1.5px solid var(--lacivert);
