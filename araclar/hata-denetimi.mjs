@@ -348,6 +348,32 @@ for (const [dil, boy] of [['tr', [390, 844]], ['en', [320, 568]]])
       await p.tap('[data-sekme="turlar"]');
     }
   });
+// Ana ekranın stat vitrini kıpırdamaz; boştayken çizmemeli (25 Aralık 2026: saniyede yüzlerce çizim yapıyordu, telefonu boşuna yorar).
+await dene('Vitrin boştayken çizmiyor', {}, async (p, c) => {
+  await c.addInitScript(() => {
+    window.cizim = 0;
+    const asil = WebGL2RenderingContext.prototype.drawElements;
+    WebGL2RenderingContext.prototype.drawElements = function (...x) {
+      window.cizim++;
+      return asil.apply(this, x);
+    };
+  });
+  await p.reload();
+  await p.waitForFunction(() => window.cizim > 0);
+  await p.waitForTimeout(4000);
+  const sayi = () => p.evaluate(() => window.cizim);
+  const ilk = await sayi();
+  await p.waitForTimeout(2000);
+  dogrula((await sayi()) === ilk, 'boştayken yeni çizim yok');
+  await p.evaluate(() => {
+    window.kayip = document.querySelector('.mn-vitrin canvas').getContext('webgl2').getExtension('WEBGL_lose_context');
+    window.kayip.loseContext();
+  });
+  await p.waitForTimeout(500);
+  await p.evaluate(() => window.kayip.restoreContext());
+  await p.waitForTimeout(2500);
+  dogrula((await sayi()) > ilk, '3B belleği geri gelince yeniden çiziliyor');
+});
 // Eski tarayıcı (25 Aralık 2026): oyun yerine "Tarayıcını güncelle" sayfası çıkar. Burada tarayıcı eskiymiş gibi yapılır.
 for (const [dil, yazi] of [['tr', 'Tarayıcını güncelle'], ['en', 'Update your browser']])
   await dene(`Eski tarayıcı (${dil})`, { boy: [320, 568], kayit: { 'minigolf.dil': dil } }, async (p, c) => {

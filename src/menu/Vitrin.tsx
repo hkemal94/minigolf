@@ -10,5 +10,5 @@ export default function Vitrin({ zoom = 3.05, arkaPlan = renk.krem }: { zoom?: n
   const [x0, , z0] = ORTA_YUVARLAK;
   const x = x0 + KADRAJ_KAYMA[0];
   const z = z0 + KADRAJ_KAYMA[1];
-  return <StatSahnesi konum={[x + 70, 75, z + 90]} hedef={[x, 0, z - 4]} zoom={zoom} golgeYaricap={80} arkaPlan={arkaPlan} />;
+  return <StatSahnesi konum={[x + 70, 75, z + 90]} hedef={[x, 0, z - 4]} zoom={zoom} golgeYaricap={80} arkaPlan={arkaPlan} durgun />;
 }

@@ -15,7 +15,7 @@
 **Oyunda:** (1) Lisanslar ve emeği geçenler'de yer tutucu yerine yalnız "Kems Company" (Kemal, 23 Aralık); (2) gizlilik, KVKK ve koşulların başında "Kapalı test
 sürümünde reklam yoktur; reklam bölümleri reklamlı sürümle geçerli olur." (Cards Club'ın cümlesi; hukukçu bakmadı); (3) telefon uygulamasında Hakkında → Sürüm "1.0"
 yazar, Android paketinden okunur; (4) tarayıcısı çok eski telefonda (Chrome 88 öncesi) boş ekran yerine "Tarayıcını güncelle" sayfası çıkar. Chrome 111'den
-eskisinde kilitli pullar siyah görünüyordu, düzeldi. **Denetim:** `npm run denetim:hata` → "Eski tarayıcı", "Hakkında"; mağaza derlemesi yer tutucu kalırsa
+eskisinde kilitli pullar siyah görünüyordu, düzeldi. Ana ekrandaki ve Turlar'daki stat görüntüsü artık yalnız gerekince çizilir (görüntü birebir aynı, telefon boşuna yorulmaz). **Denetim:** `npm run denetim:hata` → "Eski tarayıcı", "Hakkında"; mağaza derlemesi yer tutucu kalırsa
 uyarır, uyarı sayfası yoksa durur. **Denenmedi:** gerçek telefon.
 
 ## Android paketi iskeleti ve simülatör denemesi (25 Aralık 2026; öneri, `ajans/android-iskelet`)
