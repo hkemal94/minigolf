@@ -10,6 +10,14 @@
 
 **Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Bu oyunun Android paketi henüz yok; deneme iş akışı paket işi başlarken ilk adım olarak kurulur.
 
+## Kapalı testten önce küçükler (25 Aralık 2026; öneri, `ajans/test-oncesi-kucukler`)
+
+**Oyunda:** (1) Fener'in delik sonu kartındaki "Par 2 (DENEME)" ve web'de tur sonundaki "Rozetler (deneme)" yazılarından "deneme" kalktı (değerler kodda
+DENEME işaretli); (2) 320 enli telefonda menü başlıklarındaki DMC işareti çerçeveden taşmıyor; (3) gizlilik ve KVKK metninde DK Lite'ın cümleleri: oyun
+hiçbir ülkede kişiselleştirilmiş reklam istemez (Kemal, 24 Aralık), "henüz belirlenmedi" yazan üç yer doldu. **Hukukçu bakmadı** (sorular
+`docs/hukuki-kontrol.md`). Oyunda reklam kodu yok. **Denetim:** `npm run denetim:hata` → "Başlık". Görüntü: `docs/ekranlar/test-oncesi-kucukler/`.
+**Denenmedi:** gerçek telefon.
+
 ## Kapalı testten önce dört düzeltme (25 Aralık 2026; öneri, `ajans/test-oncesi-duzeltme`)
 
 **Oyunda:** (1) Fener'de de delik başına vuruş sınırı 10 (Kemal'in 9 Aralık kararı, Stadyum'daki kural): delik cezasız biter, skor 10, kartta not, tur

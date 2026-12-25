@@ -878,7 +878,7 @@ export default function Oyun({ delikler, mod, turDelikSayisi, turKimlik, anaEkra
             )}
             {/* Rozetlerin açıklaması: adlar Kemal'in (1 Aralık); simgeler deneme */}
             <div className="oy-rozet-aciklama" data-deneme="rozet-aciklama">
-              <span>{m(WEB_DENEMESI ? 'oyna.rozet.baslik' : 'oyna.rozet.baslik.magaza')}</span>
+              <span>{m('oyna.rozet.baslik')}</span>
               {PUAN.rozetler.map((r) => (
                 <span key={r}>
                   <RozetSimgesi tur={r} />
